@@ -1,0 +1,27 @@
+# 服裝版型與垂墜訓練資料
+
+2026-12-18，W1/W2，G1/G2/G4，R07/R14。父基線 MAB-1.1，依 [W1–W3 實驗協議](P0_WEARABLES_PROTOCOL.md) 使用第一批標準體型。供離線研究、校準和訓練，無須在部署時存取資料站。
+
+## 來源
+
+- Maria Korosteleva、Timur Levent Kesdogan、Fabian Kemper、Stephan Wenninger、Jasmin Koller、Yuhan Zhang、Mario Botsch、Olga Sorkine-Hornung，*GarmentCodeData: A Dataset of 3D Made-to-Measure Garments With Sewing Patterns*，ECCV 2024。[專案](https://igl.ethz.ch/projects/GarmentCodeData/)及 [ETH Zurich v2 資料](https://doi.org/10.3929/ethz-b-000690432)。
+- K. S. Ernest (iFire) Lee [Parquet 重封裝](https://huggingface.co/datasets/chibifire/datasource-garmentcodedata-v2-parquet/tree/4c24cf90b078d260f41a874e13bf7096477ba2c3)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。來源版本、原始碼外資料檔大小與 Git blob 或 SHA-256 摘要見 [版本鎖](../configs/garments.lock.json)。本專案調整座標與單位、合併 UV 重複頂點、提取幾何和標籤，日後衍生圖樣或網格須保留署名與變更紀錄。
+
+## 重建
+
+```bash
+.venv/bin/python -m pip install -e '.[garments,geometry,test]'
+.venv/bin/python scripts/fetch_garments.py
+.venv/bin/python scripts/prepare_garments.py
+.venv/bin/python -m pytest -q tests/test_garment_input.py
+```
+
+下載檔案存在時核對雜湊，部分檔案可續傳，轉換目錄須為新路徑。預設來源為 `workspace/p3/garments`，轉換後位於 `workspace/p3/drapes`。封存的批次共 3,123,915,966 bytes，沒有下載其餘批次。來源 sim_mesh 單位為公分、參照體型單位為公尺。統一轉成公尺，原 (X,Y,Z) 轉 (X,−Z,Y)，朝向 −Y，Z 向上。幾何資料只有 v、f。捨棄的 UV 可從原始 PLY 重新取得。身體僅作碰撞與尺寸參照。
+
+| 官方分割 | 上衣 | 褲裝 | 裙裝 | 洋裝 | 連身褲 | 合計 | 原始紀錄中身體／自碰撞數皆為零 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 訓練 | 677 | 220 | 663 | 908 | 147 | 2615 | 1415 |
+| 驗證 | 46 | 13 | 45 | 56 | 13 | 173 | 100 |
+| 測試 | 52 | 17 | 41 | 52 | 3 | 165 | 101 |
+
+3,450 件模擬網格中 497 件不在官方分割，記入 rejected，2,953 件完成轉換，分割內無缺失或重複頂點集合。以來源、面數、方向、尺度、有限值和雜湊檢查。實測索引 SHA-256 為 `a954dbb1a6215982c1787f8d38df8ff0ef47769cc818df60a4e5bbf6ba11d311`。三項資料測試通過。模擬器原始碰撞紀錄和 GENESIS 幾何檢驗的定義不同，不能據此認定任何服裝都安全。這批資料不涵蓋所有體型、姿勢與材料，沒有真實穿搭語言、飾品或動作的獨立標註。
