@@ -186,3 +186,17 @@ def read_topology(payload: Path, links: Path, *, payload_sha: str, links_sha: st
     mate = np.full(count, -1, dtype=np.int32)
     mate[paired] = hit[other]
     return SurfaceTopology(data, face, hit, mate)
+
+
+def write_boundary(vertices, faces, payload: Path, dest: Path) -> np.ndarray:
+    """Encode one open bit per incidence. Return mates only for offline scoring."""
+    with payload.open("rb") as stream:
+        hasher = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(65536), b""):
+            hasher.update(chunk)
+    sha = hasher.digest()
+    data = DirectedEdges.read(payload, sha256=sha.hex())
+    labels = trace_links(vertices, faces, data)
+    bits = np.packbits(labels == 255, bitorder="little")
+    atomic_bytes(dest, b"GXB1"+sha+bits.tobytes())
+    return labels

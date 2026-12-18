@@ -175,3 +175,37 @@ def test_training_links_and_verified_energy(tmp_path):
     model.write_bytes(b"GLE1"+weights.tobytes())
     run(payload, tmp_path/"nan", *flags, sha256(model.read_bytes()).hexdigest(),
         mode="decode", fails=True)
+
+
+def test_boundary_distinguishes_identical_hits_and_rejects_invalid_masks(tmp_path):
+    from hashlib import sha256
+    from genesis_lite.gre.layers.face_links import write_boundary
+
+    v = np.vstack([plane(0)[[0, 1, 2, 5]], plane(.002)[[0, 1, 2, 5]]])
+    faces = [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]]
+    src = tmp_path/"raw"
+    mask = tmp_path/"boundary"
+    args = ["--sheet", "--boundary", mask, "--boundary-sha"]
+    scans = []
+    for name, extra, components in [("open", [], 2), ("fold", [[2, 1, 5], [2, 5, 6]], 1)]:
+        f = np.array(faces+extra)
+        v[f].tofile(src)
+        scan = tmp_path/(name+"-scan")
+        run(src, scan, mode="scan")
+        payload = scan/"crossings.bin"
+        scans.append(payload.read_bytes())
+        truth = write_boundary(v, f, payload, mask)
+        raw = mask.read_bytes()
+        assert len(raw) == 36+100
+        dest = tmp_path/name
+        info = run(payload, dest, *args, sha256(raw).hexdigest(), mode="decode")
+        assert info["explicit_boundary"] and not info["explicit_links"]
+        assert (dest/"predicted.gxl").read_bytes() == b"GXL1"+raw[4:36]+truth.tobytes()
+        assert trimesh.load_mesh(dest/"mesh.obj", process=False).body_count == components
+    assert scans[0] == scans[1]
+    bad = tmp_path/"bad"
+    run(payload, bad, *args, "0"*64, mode="decode", fails=True)
+    for corrupt in [raw[:-1], b"GXB2"+raw[4:], raw[:4]+bytes(32)+raw[36:],
+                    raw[:36]+bytes([raw[36]^1])+raw[37:]]:
+        mask.write_bytes(corrupt)
+        run(payload, bad, *args, sha256(corrupt).hexdigest(), mode="decode", fails=True)

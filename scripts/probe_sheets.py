@@ -13,7 +13,7 @@ import trimesh
 from form_quality import BIN
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.metrics import audit
-from genesis_lite.gre.layers.face_links import write_links
+from genesis_lite.gre.layers.face_links import read_topology, write_boundary, write_links
 from genesis_lite.gre.wear import CATEGORIES, records
 from genesis_lite.io import atomic_bytes
 from wear_samples import CACHE, DATA
@@ -28,7 +28,25 @@ def sample(a, b):
     return np.sqrt(d)*1000, cos
 
 
-def probe(row, *, out, side, links, model, sha):
+def score_links(payload: Path, payload_sha: str, pred: Path, truth: np.ndarray) -> dict:
+    """Compare GXL1 ranks after decoding. Count each undirected arc once."""
+    top = read_topology(payload, pred, payload_sha=payload_sha, links_sha=digest(pred))
+    ranks = np.fromfile(pred, np.uint8, offset=36)
+    if not np.array_equal(ranks == 255, truth == 255):
+        raise ValueError("changed open ends")
+    starts = np.r_[0, np.flatnonzero(np.diff(top.face))+1]
+    base = np.repeat(starts, np.diff(np.r_[starts, len(truth)]))
+    pairs = np.flatnonzero((truth != 255) & (np.arange(len(truth)) < base+truth))
+    a, b = top.hit[pairs], top.hit[base[pairs]+truth[pairs]]
+    edge = np.repeat(np.arange(len(top.edges.edges)), np.diff(top.edges.offsets))
+    normal = top.edges.normal.astype(float)
+    returns = (edge[a] == edge[b]) & ((normal[a]*normal[b]).sum(1) < -.9)
+    return dict(predicted=digest(pred), wrong_pairs=int(np.sum(ranks[pairs] != truth[pairs])),
+                  pairs=len(pairs), blocked_pairs=int(returns.sum()),
+                  recovered=int(np.sum(returns & (ranks[pairs] == truth[pairs]))))
+
+
+def probe(row, *, out, side, links, boundary, model, sha):
     name = row["id"]
     path = DATA/(name+".npz")
     if digest(path) != row["source"]:
@@ -55,7 +73,16 @@ def probe(row, *, out, side, links, model, sha):
         result.update(links=digest(labels), link_bytes=labels.stat().st_size)
         result["bytes"] += result["link_bytes"]
         cmd.extend(["--links", labels])
-    elif model:
+    elif boundary:
+        mask = folder/"boundary.bin"
+        try:
+            truth = write_boundary((ref.vertices-center)/scale, ref.faces, payload, mask)
+        except ValueError as error:
+            return dict(result, rejected=f"boundary extraction failed {error}")
+        result.update(boundary=digest(mask), boundary_bytes=mask.stat().st_size)
+        result["bytes"] += mask.stat().st_size
+        cmd.extend(["--boundary", mask, "--boundary-sha", result["boundary"]])
+    if model:
         cmd.extend(["--link-model", model, "--link-sha", sha])
     run = subprocess.run(cmd, text=True, capture_output=True, timeout=120)
     if run.returncode:
@@ -63,8 +90,13 @@ def probe(row, *, out, side, links, model, sha):
             raise RuntimeError(run)
         return dict(result, rejected=run.stderr.strip())
     log = json.loads((dest/"report.json").read_text())
-    if log.get("link_model_sha256") != sha or log["explicit_links"] != links:
+    if (log.get("link_model_sha256") != sha or log["explicit_links"] != links
+            or log["explicit_boundary"] != boundary):
         raise ValueError("wrong decoder")
+    if boundary:
+        if log["boundary_sha256"] != result["boundary"]:
+            raise ValueError("wrong boundary")
+        result.update(score_links(payload, result["payload"], dest/"predicted.gxl", truth))
     mesh = trimesh.load_mesh(dest/"mesh.obj", process=False)
     mesh.vertices = mesh.vertices*scale+center
     d1, c1 = sample(ref, mesh)
@@ -91,12 +123,18 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
     p.add_argument("--side", type=int, default=64, choices=(64, 96, 128))
+    p.add_argument("--offset", type=int, default=0, help="Skip this many validation assets per class")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--link-model", type=Path)
+    p.add_argument("--boundary", action="store_true", help="Use only source open ends")
     mode.add_argument("--links", action="store_true", help="Use source slice connectivity for an oracle trial")
     a = p.parse_args()
+    if a.boundary and a.links:
+        p.error("boundary and explicit links are mutually exclusive")
     _, rows = records(CACHE, "val")
-    chosen = [r for c in CATEGORIES for r in [x for x in rows if x["category"] == c][:4]]
+    chosen = [r for c in CATEGORIES for r in [x for x in rows if x["category"] == c][a.offset:a.offset+4]]
+    if a.offset < 0 or len(chosen) != 4*len(CATEGORIES):
+        p.error("incomplete validation group")
     sha = None
     if a.link_model:
         report = json.loads(a.link_model.with_name("report.json").read_text())
@@ -106,13 +144,13 @@ def main():
     a.out.mkdir(parents=True)
     binary = digest(EXE)
     with ProcessPoolExecutor(4) as pool:
-        cases = list(pool.map(partial(probe, out=a.out, side=a.side, links=a.links,
+        cases = list(pool.map(partial(probe, out=a.out, side=a.side, links=a.links, boundary=a.boundary,
                                       model=a.link_model, sha=sha), chosen))
     if digest(EXE) != binary:
         raise ValueError("binary changed")
     if a.link_model and digest(a.link_model) != sha:
         raise ValueError("model changed")
-    summary = dict(format="directed-sheet-val-v2", side=a.side, links=a.links,
+    summary = dict(format="directed-sheet-val-v2", offset=a.offset, side=a.side, links=a.links, boundary=a.boundary,
                    binary=binary, model=sha, **scores(cases),
                    source_clear=scores([r for r in cases if not r["reference"]["intersection_pairs"]]))
     print(summary)

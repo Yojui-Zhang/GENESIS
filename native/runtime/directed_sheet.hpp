@@ -12,17 +12,17 @@ struct SheetBuilder : PatchBuilder {
     bool blocked(const Event& a,const Event& b) const {
         return int(a.order)==int(b.order) && dot(normals[a.index],normals[b.index])<-.9;
     }
-    void pairSheet(const Event* e,int m){
+    Pairs pairSheet(const Event* e,int m,bool complete=false){
         check(m<=96,"sheet face event budget");
         auto id=[m](int a,int b){return a*(m+1)+b;};
         std::vector<double> best((m+1)*(m+1));
         std::vector<int> partner(best.size(),-1);
         for(int span=1;span<=m;++span) for(int i=0;i+span<=m;++i){
             int end=i+span,idx=id(i,end);
-            best[idx]=(energy?0.:2.)+best[id(i+1,end)];
+            best[idx]=complete?std::numeric_limits<double>::infinity():(energy?0.:2.)+best[id(i+1,end)];
             for(int j=i+1;j<end;++j){
                 if(e[i].enter==e[j].enter) continue;
-                if(blocked(e[i],e[j])) continue;
+                if(!complete && blocked(e[i],e[j])) continue;
                 double local=energy?(*energy)(linkInput(*this,e[i],e[j],m)):cost(e[i],e[j]);
                 double score=best[id(i+1,j)]+best[id(j+1,end)]+local;
                 if(score<best[idx]){best[idx]=score;partner[idx]=j;}
@@ -37,7 +37,33 @@ struct SheetBuilder : PatchBuilder {
             self(self,a+1,mid);
             self(self,mid+1,b);
         };
+        check(std::isfinite(best[id(0,m)]),"infeasible boundary mask");
         walk(walk,0,m);
+        return pairs;
+    }
+    // GXB1 supplies only the open ends. The remaining hits must form a
+    // complete non-crossing matching. Preserve all ranks for GXL1 replay.
+    void boundaryFace(const Event* e,int m,size_t offset,const std::vector<uint8_t>& bits,
+                      uint8_t* output){
+        check(m<=96,"sheet face event budget");
+        std::array<int,96> ids;
+        for(int i=0;i<m;++i) ids[i]=e[i].index;
+        std::sort(ids.begin(),ids.begin()+m);
+        auto rank=[&](const Event& hit){
+            return std::lower_bound(ids.begin(),ids.begin()+m,hit.index)-ids.begin();
+        };
+        std::array<Event,96> interior;
+        int count=0;
+        for(int i=0;i<m;++i){
+            size_t bit=offset+rank(e[i]);
+            if(bits[bit/8]&(1u<<(bit%8))) ++ends;
+            else interior[count++]=e[i];
+        }
+        auto pairs=pairSheet(interior.data(),count,true);
+        for(const auto& [u,v]:pairs){
+            output[rank(u)]=uint8_t(rank(v));
+            output[rank(v)]=uint8_t(rank(u));
+        }
         connectFace(pairs);
     }
     // Labels are local ranks in ascending GXD1 hit order, or 255 for an
@@ -122,14 +148,22 @@ struct SheetBuilder : PatchBuilder {
         for(size_t i=1;i<path.size();++i) mesh.faces.push_back({id,path[i-1],path[i]});
         ++chains;
     }
-    Mesh sheet(Json::Value& info,const std::vector<uint8_t>& links){
+    Mesh sheet(Json::Value& info,const std::vector<uint8_t>& links,
+               const std::vector<uint8_t>& boundary,std::vector<uint8_t>& predicted){
         events();
         check(links.empty() || links.size()==perimeter.size(),"wrong face link count");
+        info["explicit_boundary"]=!boundary.empty();
+        if(!boundary.empty()){
+            check(links.empty() && boundary.size()==(perimeter.size()+7)/8,"wrong boundary length");
+            if(perimeter.size()%8) check(!(boundary.back()>>(perimeter.size()%8)),"boundary padding");
+            predicted.assign(perimeter.size(),255);
+        }
         info["explicit_links"]=!links.empty();
         for(size_t a=0,b;a<perimeter.size();a=b){
             b=a+1;
             while(b<perimeter.size() && perimeter[b].face==perimeter[a].face) ++b;
-            if(links.empty()) pairSheet(perimeter.data()+a,int(b-a));
+            if(!boundary.empty()) boundaryFace(perimeter.data()+a,int(b-a),a,boundary,predicted.data()+a);
+            else if(links.empty()) connectFace(pairSheet(perimeter.data()+a,int(b-a)));
             else linkedFace(perimeter.data()+a,int(b-a),links.data()+a);
         }
         std::vector<Event>().swap(perimeter);

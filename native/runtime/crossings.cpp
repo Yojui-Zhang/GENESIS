@@ -18,13 +18,14 @@ int number(const std::string& str,int max){
 int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
-    check(argc>=4,"genesis-crossings scan|encode|decode|examples INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--links FILE | --link-model FILE --link-sha HEX]]]");
+    check(argc>=4,"genesis-crossings scan|encode|decode|examples INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--boundary FILE --boundary-sha HEX | --links FILE | --link-model FILE --link-sha HEX]]]");
     std::string mode=argv[1];
     bool examples=mode=="examples";
     bool decode=mode=="decode" || examples;
     check(mode=="scan" || mode=="encode" || decode,"invalid mode");
     bool preview=true,directed=false,sheet=false;
-    fs::path links,model;
+    fs::path links,model,boundary;
+    std::string boundarySha;
     std::string sha;
     int n=70,limit=1000000,faces=1000000;
     for(int i=4;i<argc;++i) {
@@ -36,6 +37,14 @@ int main(int argc,char** argv) try {
         if(key=="--links" && links.empty()){
             links=argv[i];
             check(!links.empty(),"empty links path");
+        }
+        else if(key=="--boundary" && boundary.empty()){
+            boundary=argv[i];
+            check(!boundary.empty(),"empty boundary path");
+        }
+        else if(key=="--boundary-sha" && boundarySha.empty()){
+            boundarySha=argv[i];
+            check(!boundarySha.empty(),"empty boundary digest");
         }
         else if(key=="--link-model") model=argv[i];
         else if(key=="--link-sha") sha=argv[i];
@@ -49,6 +58,9 @@ int main(int argc,char** argv) try {
     check(links.empty() || (sheet && decode),"--links needs sheet decode");
     check(!examples || !links.empty(),"examples require face labels");
     check(model.empty()==sha.empty() && (model.empty() || (sheet && links.empty())),"invalid link model flags");
+    check(boundary.empty()==boundarySha.empty() &&
+          (boundary.empty() || (sheet && mode=="decode" && links.empty())),
+          "invalid boundary flags");
     Stage stage(argv[3]);
     Json::Value log;
     log["format"]=directed?"GXD1":"GXR1";
@@ -67,12 +79,22 @@ int main(int argc,char** argv) try {
     auto encoded=Clock::now();
     if(mode!="scan"){
         if(directed && !sheet) requireSolid(rays);
-        std::vector<uint8_t> labels;
+        std::vector<uint8_t> labels,bits,predicted;
+        unsigned char hash[SHA256_DIGEST_LENGTH];
+        if(!links.empty() || !boundary.empty()){
+            auto payload=read<uint8_t>(argv[2],12+sizeof(DirectedHit)*rays.events);
+            SHA256(payload.data(),payload.size(),hash);
+        }
+        if(!boundary.empty()){
+            const size_t size=36+(4*rays.events+7)/8;
+            auto raw=verifiedBytes(boundary,boundarySha,size);
+            check(raw.size()==size && !std::memcmp(raw.data(),"GXB1",4) &&
+                  std::equal(hash,hash+sizeof(hash),raw.begin()+4),"invalid GXB1 binding");
+            bits.assign(raw.begin()+36,raw.end());
+            log["boundary_sha256"]=boundarySha;
+        }
         if(!links.empty()){
             auto raw=read<uint8_t>(links,36+4*rays.events);
-            auto payload=read<uint8_t>(argv[2],12+sizeof(DirectedHit)*rays.events);
-            unsigned char hash[SHA256_DIGEST_LENGTH];
-            SHA256(payload.data(),payload.size(),hash);
             check(std::string(raw.begin(),raw.begin()+4)=="GXL1" &&
                   std::equal(hash,hash+sizeof(hash),raw.begin()+4),"face link digest mismatch");
             labels.assign(raw.begin()+36,raw.end());
@@ -86,7 +108,15 @@ int main(int argc,char** argv) try {
                 builder.energy=&*energy;
                 log["link_model_sha256"]=sha;
             }
-            auto mesh=sheet?builder.sheet(log,labels):builder.build(log);
+            auto mesh=sheet?builder.sheet(log,labels,bits,predicted):builder.build(log);
+            if(!predicted.empty()){
+                std::ofstream out(stage.path/"predicted.gxl",std::ios::binary);
+                out.write("GXL1",4);
+                out.write(reinterpret_cast<const char*>(hash),sizeof(hash));
+                out.write(reinterpret_cast<const char*>(predicted.data()),predicted.size());
+                out.close();
+                check(bool(out),"cannot write predicted links");
+            }
             writeMesh(stage.path,mesh,log,preview);
         }
     }
