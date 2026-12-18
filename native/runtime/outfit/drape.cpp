@@ -168,6 +168,113 @@ Mesh extractDrape(const Field& prediction,int n,const Drape& cfg,const Field& ob
     return mesh;
 }
 
+// The predicted field has a maximum at the garment surface. A robust low
+// contour produces two offset sheets, often thicker than the source. Move
+// them toward local maxima in bounded steps, retaining all vertex IDs.
+Mesh refineDrape(Mesh candidate,const Field& prediction,int n,const Drape& cfg,
+                 const Collider& body,JsonV& trace){
+    using namespace layer;
+    check(cfg.refinements>=0 && cfg.refinements<=12,"invalid garment refinement budget");
+    trace["iterations"]=cfg.refinements;
+    trace["history"]=JsonV(Json::arrayValue);
+    if(!cfg.refinements)return candidate;
+    const double pitch=1.92/n;
+    const bool fit=!body.sdf.empty();
+    auto sample=[&](const Field& data,const Vec& p){
+        return interp(data,n,p[0]/pitch+(n-1)*.5,(.86-p[2])/pitch+(n-1)*.5,p[1]/pitch+(n/2-1)*.5);
+    };
+    auto score=[&](const Mesh& m){
+        double sum=0;
+        for(const auto& p:m.points)sum+=sample(prediction,p);
+        return sum/m.points.size();
+    };
+    double previous=score(candidate);
+    trace["initial_mean_score"]=previous;
+    const auto size=candidate.points.size();
+    std::vector<Vec> normal(size),shift(size),avg(size);
+    std::vector<int> degree(size);
+    for(auto f:candidate.faces)for(int i:f)degree[i]+=2;
+    auto normalize=[](Vec& v){
+        double len=std::max(1.e-20,std::sqrt(dot(v,v)));
+        for(double& q:v)q/=len;
+    };
+    auto mix=[&](std::vector<Vec>& values,double self){
+        std::fill(avg.begin(),avg.end(),Vec{});
+        for(auto f:candidate.faces)for(int k=0;k<3;++k){
+            int a=f[k],b=f[(k+1)%3];
+            for(int d=0;d<3;++d){avg[a][d]+=values[b][d];avg[b][d]+=values[a][d];}
+        }
+        for(size_t i=0;i<size;++i)for(int d=0;d<3;++d)
+            values[i][d]=self*values[i][d]+(1-self)*avg[i][d]/degree[i];
+    };
+    for(int step=0;step<cfg.refinements;++step){
+        std::fill(normal.begin(),normal.end(),Vec{});
+        for(auto f:candidate.faces){
+            auto& p=candidate.points;
+            Vec v=cross(minus(p[f[1]],p[f[0]]),minus(p[f[2]],p[f[0]]));
+            for(int j:f)for(int d=0;d<3;++d)normal[j][d]+=v[d];
+        }
+        for(auto& v:normal)normalize(v);
+        mix(normal,.4);
+        for(size_t i=0;i<size;++i){
+            auto& p=candidate.points[i];auto& v=normal[i];
+            double stable=std::clamp((dot(v,v)-.6)*2.5,0.,1.);
+            normalize(v);
+            double orig=sample(prediction,p);
+            // A clipped internal face need not point towards a density peak.
+            // A flat profile or incoherent normals is a reason not to move.
+            double cap=std::clamp((.86-orig)*1.2,0.,.34)*pitch*stable;
+            double travel=0,best=orig;
+            for(int a=1;a<=4;++a){
+                Vec q=p;
+                for(int d=0;d<3;++d)q[d]-=v[d]*cap*a*.25;
+                if(fit && sample(body.sdf,q)<cfg.gap+.002)break;
+                double value=sample(prediction,q);
+                if(value>best+.00025){travel=cap*a*.25;best=value;}
+            }
+            for(int d=0;d<3;++d)shift[i][d]=-v[d]*travel;
+        }
+        mix(shift,.3);mix(shift,.4);
+        JsonV trial;
+        trial["accepted"]=false;
+        for(double alpha:{1.,.5,.25,.125}){
+            Mesh proposed=candidate;
+            double maxMove=0.;
+            for(size_t i=0;i<size;++i){
+                double amount=alpha;
+                if(fit && sample(body.sdf,candidate.points[i])<cfg.gap+.0015)amount=0;
+                for(int d=0;d<3;++d)proposed.points[i][d]+=amount*shift[i][d];
+                maxMove=std::max(maxMove,amount*std::sqrt(dot(shift[i],shift[i])));
+            }
+            double next=score(proposed);
+            if(next<=previous+1.e-5 || maxMove<1.e-6)break;
+            const auto& a=candidate.points;
+            const auto& b=proposed.points;
+            bool flip=false;
+            for(auto f:candidate.faces){
+                Vec x=cross(minus(a[f[1]],a[f[0]]),minus(a[f[2]],a[f[0]]));
+                Vec y=cross(minus(b[f[1]],b[f[0]]),minus(b[f[2]],b[f[0]]));
+                if(dot(x,y)<.05*dot(x,x)){flip=true;break;}
+            }
+            if(flip){trial["rejected"].append("fold");continue;}
+            JsonV verification;
+            try{verification=auditDrape(proposed,body);}
+            catch(const std::domain_error&){trial["rejected"].append("degenerate");continue;}
+            if(!contact::passed(verification)){
+                trial["rejected"].append(verification["status"]);continue;
+            }
+            trial["accepted"]=true;trial["max_mm"]=maxMove*1000;
+            trial["step_scale"]=alpha;trial["mean_score"]=next;
+            candidate=std::move(proposed);previous=next;
+            break;
+        }
+        trace["history"].append(trial);
+        if(!trial["accepted"].asBool())break;
+    }
+    trace["best_mean_score"]=previous;
+    return candidate;
+}
+
 void append(Mesh& all,const Mesh& part,JsonV data,JsonV& links){
     int offset=int(all.points.size());
     check(all.points.size()+part.points.size()<=5000000 && all.faces.size()+part.faces.size()<=5000000,

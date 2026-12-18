@@ -95,11 +95,21 @@ def main():
         checks["contact"] = reference["collision"]["status"]
         assert reference["body_checked"] and sheet["collision"]["status"] == "PASS"
         assert trimesh.load(root/"panels"/"mesh.obj", process=False).is_volume
+        refined = run(deploy, root/"refined", *files, *fit, "--gap-mm", "2", "--push-mm", "2",
+                      "--iso", ".6", "--refine", "4")
+        detail = refined["refinement"]
+        accepted = [r for r in detail["history"] if r["accepted"]]
+        assert len(accepted) >= 2 and detail["best_mean_score"] == accepted[-1]["mean_score"]
+        assert np.all(np.diff([detail["initial_mean_score"]]+[t["mean_score"] for t in accepted]) > 0)
+        assert max(t["max_mm"] for t in accepted) <= 4.081
+        checks["iterations"] = len(accepted)
+        assert digest(root/"refined"/"scores.f32") == digest(root/"panels"/"scores.f32")
         run(deploy, root/"denied", *files, "--collider", args.collider, "--strict", fail=2)
         for i, bad in enumerate((["--front", root/"front.png", "--back", root/"back.png"],
                                  ["--kind", "unknown"], ["--kind", "skirt", "--style", "not_a_tag"],
                                  ["--kind", "dress", "--steps", "0"], ["--kind", "pants", "--fit"],
-                                 [*files, "--max-faces", "10"], ["--sheet", root/"front.png"])):
+                                 [*files, "--max-faces", "10"], [*files, "--refine", "13"],
+                                 ["--sheet", root/"front.png"])):
             run(deploy, root/("invalid"+str(i)), *bad, fail=1)
         corrupt = root/"corrupt"
         shutil.copytree(deploy, corrupt)

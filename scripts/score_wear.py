@@ -21,7 +21,7 @@ from genesis_lite.io import atomic_bytes
 from wear_samples import CACHE, DATA
 
 BIN = Path("build/runtime/bin/genesis-drape")
-BODY = Path("workspace/p3/body-fit")
+BODY = Path("workspace/p3/body-fit2")
 # All variants see the same framing. Unfitted outputs are also diagnosed against the body.
 VARIANTS = {
     "hull": ["--hull"], "front": [], "three": [], "flat": [],
@@ -31,6 +31,11 @@ VARIANTS = {
     "thick": ["--fit", "--push-mm", "16", "--gap-mm", "4", "--smooth", "2"],
     "front_fit": ["--fit"], "flat_fit": ["--fit"]
 }
+for _n in (0, 1, 2, 4, 8):
+    VARIANTS[f"ridge{_n}"] = ["--fit", "--gap-mm", "2", "--push-mm", "2", "--smooth", "6",
+                              "--iso", ".6", "--refine", str(_n)]
+    for _condition in ("front", "flat"):
+        VARIANTS[f"{_condition}_ridge{_n}"] = VARIANTS[f"ridge{_n}"]
 
 
 def write_case(dest, x):
@@ -97,7 +102,7 @@ def score(row, *, a, n):
                 images = ["--front", root/"front.png"]
             else:
                 images = ["--sheet", root/("flat.png" if key.startswith("flat") else "views.png")]
-            cmd = [BIN, a.model, result, "--no-preview", "--collider", a.collider,
+            cmd = [a.binary, a.model, result, "--no-preview", "--collider", a.collider,
                    "--threads", "1", *images, *VARIANTS[key]]
             p = subprocess.run(cmd, capture_output=True, text=True)
             if p.returncode:
@@ -114,7 +119,9 @@ def score(row, *, a, n):
                         body_penetration=bool(audit["penetrating_pairs"]), self_intersection=bool(audit["self_intersecting_links"]),
                         depth_lower_mm=pair.get("witness", {}).get("sample_depth_mm", 0.),
                         ms=log["ms"], network_ms=log["network_ms"], peak_kib=log["peak_kib"],
-                        faces=log["faces"], mesh=digest(result/"mesh.obj"), **measure(ground, mesh, a.samples))
+                        faces=log["faces"], mesh=digest(result/"mesh.obj"),
+                        accepted=sum(r["accepted"] for r in log.get("refinement", {}).get("history", [])),
+                        **measure(ground, mesh, a.samples))
             if a.original_contacts:
                 hits = intersect_other(*original, np.asarray(mesh.vertices), np.asarray(mesh.faces), detect_only=True)
                 info["original_surface_pairs"] = len(hits[0])
@@ -140,7 +147,7 @@ def summarize(rows, keys):
             if count:
                 group[name] = sum(bool(v) for v in count)
         for name in ("mean_mm", "p95_mm", "normal_deg", "area_ratio", "f5", "f10", "f20", "ms",
-                     "network_ms", "depth_lower_mm", "faces", "body_count", "peak_kib"):
+                     "network_ms", "depth_lower_mm", "faces", "body_count", "peak_kib", "accepted"):
             values = [r[name] for r in scores if name in r]
             if values:
                 group[name] = float(np.mean(values))
@@ -154,6 +161,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("model", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--binary", type=Path, default=BIN)
     p.add_argument("--data", type=Path, default=CACHE)
     p.add_argument("--original", type=Path, default=DATA)
     p.add_argument("--collider", type=Path, default=BODY)
@@ -176,7 +184,7 @@ def main():
     if digest(a.original/"body.npz") != json.loads((a.original/"index.json").read_text())["body"]:
         p.error("original body digest")
     a.out.mkdir(parents=True)
-    cfg = dict(format="wear-mesh-eval-v1", binary=digest(BIN), data=digest(a.data/"index.json"),
+    cfg = dict(format="wear-mesh-eval-v1", binary=digest(a.binary), data=digest(a.data/"index.json"),
                model=digest(a.model/"manifest.json"), collider=digest(a.collider/"manifest.json"),
                variants={k: VARIANTS[k] for k in a.variant}, split=a.split, original=a.original_contacts,
                samples=a.samples, subjects=[r["id"] for r in rows])
@@ -186,6 +194,9 @@ def main():
         for item in pool.map(partial(score, a=a, n=n), rows):
             cases.append(item)
             print(len(cases), item["id"], *(f"{k} {v['status']} {v['f10']:.3f}" for k, v in item["methods"].items()), flush=True)
+    if (digest(a.binary), digest(a.model/"manifest.json"), digest(a.collider/"manifest.json")) != (
+            cfg["binary"], cfg["model"], cfg["collider"]):
+        raise ValueError("protocol artifacts changed during evaluation")
     report = dict(**cfg, summary=summarize(cases, a.variant), cases=cases,
                   categories={c: summarize([r for r in cases if r["category"] == c], a.variant) for c in CATEGORIES})
     atomic_bytes(a.out/"scores.json", json.dumps(report, indent=2, allow_nan=False).encode())

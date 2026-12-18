@@ -46,10 +46,10 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
 .venv/bin/python scripts/train_wear_flow.py workspace/p3/outline17
 .venv/bin/python scripts/train_wear_text.py workspace/p3/text17
-.venv/bin/python scripts/prepare_clearance.py workspace/p3/body-fit
+.venv/bin/python scripts/prepare_clearance.py workspace/p3/body-fit2
 .venv/bin/python scripts/export_outfit.py workspace/p3/v1 --field workspace/p3/field17/best.pt --outline workspace/p3/outline17/best.pt --text workspace/p3/text17/best.pt
 .venv/bin/python scripts/verify_drape.py workspace/p3/v1
-.venv/bin/python scripts/score_wear.py workspace/p3/v1/deploy workspace/p3/dev1 --per-class 4 --variant hull front three flat fit fit0 fit8 thin thick --samples 2048 --original-contacts
+.venv/bin/python scripts/score_wear.py workspace/p3/v1/deploy workspace/p3/dev2 --per-class 4 --variant ridge0 ridge1 ridge2 ridge4 ridge8 --original-contacts
 ```
 
 文字模型使用 50,000 筆合成句，獨立生成 2,048 筆同分布驗證句。輪廓模型僅從訓練影像估計投影基底，用類別與款式條件學習連續流。圖像到窄帶距離訓練 72 輪、輪廓 450 輪、文字 22 輪，先依三者各自驗證損失選第 68、401、12 輪。匯出後 4 張 ONNX 圖合計 3,414,073 個可訓練參數，另有投影基底與常數，推理不查詢訓練集。此處未測廣域自由語言。
@@ -60,8 +60,24 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
 
 ```bash
 build/runtime/bin/genesis-drape workspace/p3/v1/deploy --parse '穿著藍色長袖洋裝，配金色腰帶，不戴帽子'
-build/runtime/bin/genesis-drape workspace/p3/v1/deploy workspace/p3/one --prompt '藍色短袖洋裝' --collider workspace/p3/body-fit --fit --strict
-build/runtime/bin/genesis-drape workspace/p3/v1/deploy workspace/p3/two --sheet workspace/p3/one/input.png --collider workspace/p3/body-fit --fit --strict
+build/runtime/bin/genesis-drape workspace/p3/v1/deploy workspace/p3/one --prompt '藍色短袖洋裝' --collider workspace/p3/body-fit2 --fit --strict
+build/runtime/bin/genesis-drape workspace/p3/v1/deploy workspace/p3/two --sheet workspace/p3/one/input.png --collider workspace/p3/body-fit2 --fit --strict
 ```
 
 原生對照測試的最大絕對差，輪廓 1.97e−6、生成距離分數 3.40e−6、直接看圖 1.52e−6。分圖和橫排輸入的 OBJ 雜湊相同。另測過錯誤類別、缺圖、預算、摘要破損和拒絕後無輸出。20 件開發組只用於選擇提案，正式結果另列。
+
+### IDEA-W04 距離場峰值精修（G2/R02/W1）
+
+原始等值面厚度大，細小凸起也會落在取樣點之間。舊版參照場的 20 件驗證服裝有 1 件連帽服碰到耳朵。新版在身體頂點、邊中點和面重心量測三線性內插高估量，每個格點扣除相鄰見證的最大高估值。共調整 32,669 點，最大 5.411 mm。這只對取樣處提供保守修正，輸出仍檢查實際三角形。重建請使用新路徑 body-fit2。
+
+假設沿局部一致的反法線逐步往預測峰值移動，可以在保留拓撲的條件下減少殼厚偏差。固定 iso 0.6、間距與擴張各 2 mm、六輪平滑、每輪上限 0.34 個格距，若翻面、碰撞、退化或平均預測值未改善即縮步或回退。每一方向 8,192 個面積取樣點，距離對側三角面，F 值由雙向覆蓋率算調和平均。以下為每類前四件驗證設計，[逐件結果](results_wearables/ridge.json) 不代表全體表現。
+
+| 預算 | 平均接受輪數 | 雙向平均 mm | F@10mm | 無向法線角度 | 穿透、自交或原始體型面交集件數 |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 7.980 | .554 | 18.76° | 0 |
+| 1 | 1 | 6.440 | .745 | 18.69° | 0 |
+| 2 | 1.85 | 5.876 | .807 | 18.69° | 0 |
+| 4 | 2.70 | 5.651 | .825 | 18.70° | 0 |
+| 8 | 2.85 | 5.641 | .825 | 18.70° | 0 |
+
+第 8 輪邊際幫助小。全域縮步可能被少數折角限制，後續對照局部約束。法線精度仍不足，固定拓撲不能藉此修復缺失部件。

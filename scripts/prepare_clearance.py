@@ -18,6 +18,42 @@ from wear_samples import DATA
 from fetch_garments import ROOT, LOCK, verify
 
 
+def compensate(sdf, vertices, faces, n):
+    """Local correction for protrusions that fall between grid samples.
+
+    Evaluate the trilinear distance approximation at real surface witnesses.
+    Every one of a witness's eight corners receives at least its positive
+    overestimate. The resulting interpolant cannot overestimate there anymore.
+    The final triangles are still audited separately.
+    """
+    adjustment = np.zeros(sdf.size, dtype=np.float32)
+    pitch = 1.92/n
+    def visit(points):
+        xyz = (points[:, [1, 2, 0]] - [0, .86, 0]) / [pitch, -pitch, pitch]
+        xyz += [(n//2-1)/2, (n-1)/2, (n-1)/2]
+        ijk = np.floor(xyz).astype(int)
+        if (ijk < 0).any() or (ijk >= [n//2-1, n-1, n-1]).any():
+            raise ValueError("body not inside correction volume")
+        r = xyz-ijk
+        base = ijk @ np.array([n*n, n, 1])
+        d = np.zeros(len(points))
+        indices = []
+        for i in range(8):
+            corner = np.array([i//4, (i//2) % 2, i % 2])
+            ids = base + corner @ [n*n, n, 1]
+            d += np.where(corner, r, 1-r).prod(1)*sdf[ids]
+            indices.append(ids)
+        for ids in indices:
+            np.maximum.at(adjustment, ids, d)
+    visit(vertices)
+    for start in range(0, len(faces), 4096):
+        t = vertices[faces[start:start+4096]]
+        visit(t.mean(1))
+        visit(((t+t[:, [1, 2, 0]])*.5).reshape(-1, 3))
+    return sdf - adjustment, dict(max_mm=float(adjustment.max()*1000),
+                                  affected=int((adjustment>0).sum()), over_mm=int((adjustment>.001).sum()))
+
+
 def reference(path, expected):
     # Retain the original disconnected indices at coincident vertices. A
     # single merged vertex would make two disjoint topological fans touch.
@@ -70,12 +106,13 @@ def prepare(v, f, n, out, source, repair):
     sdf = np.concatenate(values)
     if not (sdf.min() < 0 < sdf.max()):
         raise ValueError("no valid volume sampled")
+    sdf, correction = compensate(sdf, v, f, n)
     inputs = {"body.f64": v, "triangles.i32": f, "distance.f32": sdf}
     for name, data in inputs.items():
         data.tofile(out/name)
     meta = dict(format="outfit-collider-v1", side=n, vertices=len(v), faces=len(f), units="m",
                 center=[0., 0., .86], extent=[1.92, .96, 1.92], parent=source, repair=repair,
-                digest=digest(out/"body.f64"),
+                digest=digest(out/"body.f64"), subvoxel_correction=correction,
                 files={k: digest(out/k) for k in inputs})
     atomic_bytes(out/"manifest.json", json.dumps(meta, indent=2).encode())
     print(meta)

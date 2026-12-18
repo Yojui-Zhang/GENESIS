@@ -54,6 +54,7 @@ Args arguments(int argc,char** argv){
         else if(key=="--gap-mm")a.extraction.gap=real(s,0,120)/1000;
         else if(key=="--push-mm")a.extraction.push=real(s,0,200)/1000;
         else if(key=="--smooth")a.extraction.smooth=number(s,0,20);
+        else if(key=="--refine")a.extraction.refinements=number(s,0,12);
         else if(key=="--min-faces")a.extraction.minFaces=number(s,0,1000000);
         else if(key=="--max-faces")a.extraction.maxFaces=number(s,4,2000000);
         else if(key=="--seed")a.seed=number(s,0,2147483647);
@@ -127,6 +128,7 @@ int main(int argc,char** argv)try{
         log["collider_sha256"]=body.source;
     }
     auto mesh=extractDrape(g.values,n,a.extraction,a.fit?body.sdf:Field{},log["extraction"]);
+    mesh=refineDrape(std::move(mesh),g.values,n,a.extraction,body,log["refinement"]);
     log["collision"]=auditDrape(mesh,body);
     log["body_checked"]=!body.mesh.points.empty();
     log["diagnostic_only"]=!contact::passed(log["collision"]);
