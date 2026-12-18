@@ -6,6 +6,7 @@ import subprocess
 
 import numpy as np
 import pytest
+from PIL import Image
 
 BIN = Path("build/runtime/bin")
 RIG = Path("configs/outfit_rig.json")
@@ -86,3 +87,26 @@ def test_unseen_rig_does_not_require_retraining(tmp_path):
     data.write_text(json.dumps(rig))
     run("genesis-outfit", "rig", data, tmp_path/"two")
     assert json.loads((tmp_path/"two/report.json").read_text())["collision"]["verified_pairs"] == 1
+
+
+def test_studio_preserves_assets_and_changes_only_observation(tmp_path):
+    source = tmp_path/"source"
+    run("genesis-outfit", "rig", RIG, source)
+    before = {p.name: p.read_bytes() for p in source.iterdir()}
+    def shot(name, *args, code=0):
+        path = tmp_path/(name+".png")
+        run("genesis-outfit", "render", source, path, "--size", "192", "--alpha", *args, code=code)
+        if code:
+            assert not path.exists()
+            return
+        with Image.open(path) as im:
+            return np.asarray(im)
+    a, b, c = shot("a"), shot("b", "--light-yaw", "125"), shot("c", "--yaw", "90")
+    assert a.shape == (192, 192, 4) and 0 < (a[:, :, 3] > 0).sum() < 192*192/2
+    assert np.array_equal(a[:, :, 3], b[:, :, 3]) and not np.array_equal(a, b)
+    assert not np.array_equal(a[:, :, 3], c[:, :, 3])
+    assert np.array_equal(a, shot("repeat"))
+    shot("large", "--size", "9999", code=1)
+    shot("oversample", "--aa", "128", code=1)
+    shot("distance", "--span", "0", code=1)
+    assert before == {p.name: p.read_bytes() for p in source.iterdir()}
