@@ -52,7 +52,26 @@ def experiments(a: argparse.Namespace) -> list[dict]:
 
 
 def run(row: dict, *, a: argparse.Namespace) -> dict:
-    directory = a.out / row["id"]
+    final = a.out / row["id"]
+    if a.resume and final.is_dir():
+        saved = json.loads((final/"record.json").read_text())
+        result = saved["case"]
+        if saved["trial"] != a.frozen or any(result[k] != v for k, v in row.items()):
+            raise ValueError("case protocol mismatch")
+        if "rejected" not in result and digest(final/"projection.npy") != result["projection"]:
+            raise ValueError("projection changed")
+        return result
+    with TemporaryDirectory(dir=a.out) as staging:
+        directory = Path(staging)/"result"
+        result = generate(row, a, directory)
+        directory.mkdir(exist_ok=True)
+        atomic_bytes(directory/"record.json", json.dumps(
+            dict(trial=a.frozen, case=result), ensure_ascii=False, allow_nan=False).encode())
+        directory.rename(final)
+    return result
+
+
+def generate(row: dict, a: argparse.Namespace, directory: Path) -> dict:
     with TemporaryDirectory(dir=a.out) as scratch:
         dest = Path(scratch) / "sample" if a.compact else directory
         cmd = [a.bin / "genesis-run", a.model, row["prompt"], dest, "--gray", "--size", str(a.size),
@@ -110,6 +129,7 @@ def main() -> None:
     p.add_argument("--offset", nargs="+", type=float, default=[0.])
     p.add_argument("--heun", action="store_true")
     p.add_argument("--compact", action="store_true", help="Discard meshes after independent scoring, retain all images")
+    p.add_argument("--resume", action="store_true", help="Only with an identical, incomplete trial")
     p.add_argument("--mode", choices=("coarse", "guard", "free"), default="coarse")
     p.add_argument("--size", type=int, default=224)
     p.add_argument("--restore", action="store_true")
@@ -124,11 +144,17 @@ def main() -> None:
             p.error("incompatible model or refinement options")
         a.iterations = a.iterations or ([0] if a.mode == "coarse" else [2])
     rows = experiments(a)
-    a.out.mkdir(parents=True)
+    a.out.mkdir(parents=True, exist_ok=a.resume)
     config = dict(format="native-form-trial-v1", suite=a.suite, binary=digest(a.bin / "genesis-run"),
                   model=digest(a.model / "manifest.json"), mode=a.mode, heun=a.heun,
                   restore=a.restore, compact=a.compact, size=a.size, prompts=digest(PROMPTS))
-    atomic_bytes(a.out / "trial.json", json.dumps(dict(**config, cases=rows), indent=2).encode())
+    trial = a.out / "trial.json"
+    if a.resume:
+        if (a.out/"results.json").exists() or json.loads(trial.read_text()) != dict(**config, cases=rows):
+            p.error("expected an identical, incomplete trial")
+    else:
+        atomic_bytes(trial, json.dumps(dict(**config, cases=rows), indent=2).encode())
+    a.frozen = digest(trial)
     cases = []
     with ProcessPoolExecutor(a.workers) as pool:
         for i, rec in enumerate(pool.map(partial(run, a=a), rows), 1):
@@ -136,6 +162,9 @@ def main() -> None:
             if i % 12 == 0 or i == len(rows):
                 print(i, len(rows), "valid", sum(r["valid"] for r in cases),
                       "one body", sum(r["one_body"] for r in cases), flush=True)
+    if (a.frozen, config["binary"], config["model"]) != (
+            digest(trial), digest(a.bin/"genesis-run"), digest(a.model/"manifest.json")):
+        raise ValueError("trial protocol changed during execution")
     atomic_bytes(a.out / "results.json", json.dumps(dict(**config, cases=cases),
                  ensure_ascii=False, allow_nan=False, indent=2).encode())
 
