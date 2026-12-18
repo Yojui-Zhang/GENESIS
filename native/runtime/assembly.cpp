@@ -1,6 +1,7 @@
 // Posed asset replay. Each immutable field is sampled in its own rest frame.
 #include "replay_cells.hpp"
 #include "rigid.hpp"
+#include "contact.hpp"
 #include <chrono>
 #include <charconv>
 #include <iostream>
@@ -19,16 +20,22 @@ int positive(const char* raw,int limit) {
 struct Options {
     fs::path source,dest,joints;
     int links=64,blocks=50000,faces=1000000;
-    bool preview=true;
+    bool preview=true,strict=false;
+    contact::Options contact;
 };
 Options parse(int argc,char** argv) {
-    check(argc>=3,"genesis-assemble MANIFEST NEW_DIR [--joints ANGLES.json] [--no-preview] [--max-links N] [--max-cells N] [--max-faces N]");
+    check(argc>=3,"genesis-assemble MANIFEST NEW_DIR [--joints ANGLES.json] [--sweep|--from START.json] [--strict] [--no-preview] [--max-links N] [--max-cells N] [--max-faces N]");
     Options o;o.source=argv[1];o.dest=argv[2];
     for(int i=3;i<argc;++i) {
         std::string key=argv[i];
         if(key=="--no-preview"){o.preview=false;continue;}
+        if(key=="--strict"){o.strict=true;continue;}
+        if(key=="--sweep"){o.contact.sweep=true;continue;}
         check(++i<argc,"expected option value");
         if(key=="--joints") o.joints=argv[i];
+        else if(key=="--from"){o.contact.start=loadJson(argv[i]);o.contact.sweep=true;}
+        else if(key=="--max-probes")o.contact.max_probes=positive(argv[i],1000000);
+        else if(key=="--max-tests")o.contact.max_tests=positive(argv[i],2000000000);
         else if(key=="--max-links") o.links=positive(argv[i],10000);
         else if(key=="--max-cells") o.blocks=positive(argv[i],100000);
         else if(key=="--max-faces") o.faces=positive(argv[i],5000000);
@@ -106,7 +113,6 @@ Mesh assemble(const Options& opts, Json::Value& log) {
     }
     check(pose.empty(),"unknown or fixed joint");
     log["blocks"]=opts.blocks-budget;
-    log["inter_link_collision_checked"]=false;
     validate(result);
     return result;
 }
@@ -119,6 +125,13 @@ int main(int argc,char** argv) try {
     layer::Stage stage(opts.dest);
     Json::Value log;
     Mesh mesh=assemble(opts,log);
+    log["collision"]=contact::audit(mesh,log,opts.contact);
+    log["inter_link_collision_checked"]=log["collision"]["unverified"]==0;
+    log["diagnostic_only"]=!contact::passed(log["collision"]);
+    if(opts.strict&&log["diagnostic_only"].asBool()){
+        std::cerr<<log["collision"]<<'\n';
+        return log["collision"]["status"]=="FAIL"?2:3;
+    }
     layer::writeMesh(stage.path,mesh,log,false);
     if(opts.preview) {
         Vec lo=mesh.points.front(),hi=lo;

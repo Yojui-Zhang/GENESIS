@@ -1,6 +1,7 @@
 #include "runtime.hpp"
 #include "cell_runtime.hpp"
 #include "layer_io.hpp"
+#include "contact.hpp"
 #include <chrono>
 #include <fstream>
 #include <iostream>
@@ -22,17 +23,18 @@ int main(int argc,char** argv){
     const auto start=Clock::now();
     try{
         if(argc<4){
-            std::cerr<<"genesis-run MODEL_DIR PROMPT NEW_DIR [--steps N] [--iterations N] [--seed N] [--size N] [--views N] [--threads N] [--heun] [--lock MASK.u8] [--material TEXT] [--action TEXT --frames N | --story FILE] [--cell-iterations N] [--cell-gate] [--allow-cell-topology] [--max-cells N] [--restore] [--guidance S] [--coarse-only] [--gray] [--iso-offset CELLS] [--max-faces N] [--cell-stride 1|2|3]\n";
+            std::cerr<<"genesis-run MODEL_DIR PROMPT NEW_DIR [--steps N] [--iterations N] [--seed N] [--size N] [--views N] [--threads N] [--heun] [--lock MASK.u8] [--material TEXT] [--action TEXT --frames N | --story FILE] [--cell-iterations N] [--cell-gate] [--allow-cell-topology] [--max-cells N] [--restore] [--guidance S] [--coarse-only] [--gray] [--iso-offset CELLS] [--max-faces N] [--cell-stride 1|2|3] [--strict]\n";
             return 2;
         }
         Request req;
         layer::Options cells;
         bool cellFlag=false,coarseOnly=false,cellIterations=false,iterations=false;
-        bool cellLimit=false,strideSet=false;
+        bool cellLimit=false,strideSet=false,strict=false;
         req.model=argv[1];req.prompt=argv[2];req.out=argv[3];
         for(int i=4;i<argc;i++){
             std::string key=argv[i];
             if(key=="--heun"){req.heun=true;continue;}
+            if(key=="--strict"){strict=true;continue;}
             if(key=="--gray"){req.gray=true;continue;}
             if(key=="--coarse-only"){coarseOnly=true;continue;}
             if(key=="--cell-gate"){cells.gate=true;cellFlag=true;continue;}
@@ -106,6 +108,12 @@ int main(int argc,char** argv){
                 throw std::domain_error(log["rejected"].asString());
             report["mesh_source"]=log.isMember("fallback")?log["fallback"]:log["format"];
         } else if(cellFlag) throw std::invalid_argument("deployment has no cell model");
+        report["collision"]=contact::audit(mesh,report);
+        report["diagnostic_only"]=!contact::passed(report["collision"]);
+        if(strict && report["diagnostic_only"].asBool()){
+            std::cerr<<report["collision"]<<'\n';
+            return report["collision"]["status"]=="FAIL"?2:3;
+        }
         const auto finalPath=req.out;
         req.out=stage.path;
         auto scene=plan(mesh,req,report);

@@ -1,0 +1,3484 @@
+{
+  "format": "native-contact-study-v1",
+  "source": "3bea6df088d74e6f938f69727d14a2046fd65c91cf3c0cbdb17e143560261fd8",
+  "binary": "d0e7d855d5e925efc5a4904abeda430aab93822c052410ac2fc6f85ed9a08dc1",
+  "data": "b685b4db63adb6ea19eb10a864415e0c2cd211085bbb200413abaa8eb6b80690",
+  "summary": {
+    "closed": {
+      "PASS": 8,
+      "FAIL": 7,
+      "UNVERIFIED": 0,
+      "exact": 15
+    },
+    "half": {
+      "PASS": 10,
+      "FAIL": 5,
+      "UNVERIFIED": 0,
+      "exact": 15
+    },
+    "open": {
+      "PASS": 8,
+      "FAIL": 7,
+      "UNVERIFIED": 0,
+      "exact": 15
+    },
+    "interval": {
+      "PASS": 4,
+      "FAIL": 11,
+      "UNVERIFIED": 0,
+      "exact": null
+    }
+  },
+  "cases": [
+    {
+      "asset": "laptop",
+      "mode": "closed",
+      "manifest": "3df603c4f7c2198fb691a5675c8320e4dd12d9764a69a351e6adfa8f49b97f5b",
+      "mesh": "9e050d3d34af0454471b04d268bba22916348c00185d62ceb40f76e30034897f",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 195.712452,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.2922367437186072,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 4.0028081423894674e-10,
+        "triangle_tests": 2427793,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 22740,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 365
+    },
+    {
+      "asset": "laptop",
+      "mode": "half",
+      "manifest": "3df603c4f7c2198fb691a5675c8320e4dd12d9764a69a351e6adfa8f49b97f5b",
+      "mesh": "c5282e972ed8eae021ebf8c834735490afffc76b8bb1f7387012708429a85f75",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 181.81647,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.2922367437186072,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 697,
+              "face_a": 3914,
+              "face_b": 4197,
+              "inside_samples": 431,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.012685762080572092,
+              "sample_depth_mm": 3.707245802015372,
+              "t": 1,
+              "tested_samples": 919
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.4369527613316565e-10,
+        "triangle_tests": 2297357,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 22652,
+      "cgal_surface_pairs": 697,
+      "native_surface_pairs": 697,
+      "exact": true,
+      "source_contacts": 445
+    },
+    {
+      "asset": "laptop",
+      "mode": "open",
+      "manifest": "3df603c4f7c2198fb691a5675c8320e4dd12d9764a69a351e6adfa8f49b97f5b",
+      "mesh": "25fe98660b76c223fa5ddc8c437d254e7cb1115533550f610455eab57332bce2",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 203.260127,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.2922367437186072,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 1364,
+              "face_a": 3868,
+              "face_b": 4174,
+              "inside_samples": 495,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.016495657260633886,
+              "sample_depth_mm": 4.820637163345848,
+              "t": 1,
+              "tested_samples": 912
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.888440464502901e-10,
+        "triangle_tests": 2301474,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 22888,
+      "cgal_surface_pairs": 1364,
+      "native_surface_pairs": 1364,
+      "exact": true,
+      "source_contacts": 586
+    },
+    {
+      "asset": "laptop",
+      "mode": "interval",
+      "manifest": "3df603c4f7c2198fb691a5675c8320e4dd12d9764a69a351e6adfa8f49b97f5b",
+      "mesh": "25fe98660b76c223fa5ddc8c437d254e7cb1115533550f610455eab57332bce2",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 195.419523,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.2922367437186072,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 1364,
+              "face_a": 3868,
+              "face_b": 4174,
+              "inside_samples": 495,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.016495657260633886,
+              "sample_depth_mm": 4.820637163345848,
+              "t": 1,
+              "tested_samples": 912
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.888440464502901e-10,
+        "triangle_tests": 2301474,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 24472
+    },
+    {
+      "asset": "toilet",
+      "mode": "closed",
+      "manifest": "8744e8ec43a87dd408f40099ecb951cb2b9e315f12c8672bd92101f826a87236",
+      "mesh": "0d4d9f5bb835b0a3827543790956f3e3c5e89c557cee87ebab25b161960d5783",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 259.394725,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4687500009659616,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 4.233605075105693e-10,
+        "triangle_tests": 2663391,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 26564,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "toilet",
+      "mode": "half",
+      "manifest": "8744e8ec43a87dd408f40099ecb951cb2b9e315f12c8672bd92101f826a87236",
+      "mesh": "41f38ffefebfa077903f1d312257f7c20536e79cf7190faa5e394ab9e982029e",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 286.048389,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4687500009659616,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 425,
+              "face_a": 5407,
+              "face_b": 2487,
+              "inside_samples": 404,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.010254811681206228,
+              "sample_depth_mm": 4.806942985471173,
+              "t": 1,
+              "tested_samples": 917
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.199916968656761e-10,
+        "triangle_tests": 2507579,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 26576,
+      "cgal_surface_pairs": 425,
+      "native_surface_pairs": 425,
+      "exact": true,
+      "source_contacts": 78
+    },
+    {
+      "asset": "toilet",
+      "mode": "open",
+      "manifest": "8744e8ec43a87dd408f40099ecb951cb2b9e315f12c8672bd92101f826a87236",
+      "mesh": "bc3a3cc2c3f98950ea6903a7f67d867f0aa823439bc013ac76d6040bc799ce68",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 276.247674,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4687500009659616,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 427,
+              "face_a": 5394,
+              "face_b": 2907,
+              "inside_samples": 487,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.008407245312552561,
+              "sample_depth_mm": 3.9408962483800893,
+              "t": 1,
+              "tested_samples": 917
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.306789992610142e-10,
+        "triangle_tests": 2494651,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 26432,
+      "cgal_surface_pairs": 427,
+      "native_surface_pairs": 427,
+      "exact": true,
+      "source_contacts": 71
+    },
+    {
+      "asset": "toilet",
+      "mode": "interval",
+      "manifest": "8744e8ec43a87dd408f40099ecb951cb2b9e315f12c8672bd92101f826a87236",
+      "mesh": "bc3a3cc2c3f98950ea6903a7f67d867f0aa823439bc013ac76d6040bc799ce68",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 277.052712,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4687500009659616,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 427,
+              "face_a": 5394,
+              "face_b": 2907,
+              "inside_samples": 487,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.008407245312552561,
+              "sample_depth_mm": 3.9408962483800893,
+              "t": 1,
+              "tested_samples": 917
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.306789992610142e-10,
+        "triangle_tests": 2494651,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 27600
+    },
+    {
+      "asset": "trash-bin",
+      "mode": "closed",
+      "manifest": "3d03b8c2a0c1e22872a2b2ac6584d7d89a418f0535079b7027a6476fb4b6e972",
+      "mesh": "704bee57e4b6cfcbed7fccdf881f482d48b5fda1f819edc8ce668645863652a1",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 493.756414,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5456277063626922,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 4.488314668188318e-10,
+        "triangle_tests": 4648340,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 39016,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "trash-bin",
+      "mode": "half",
+      "manifest": "3d03b8c2a0c1e22872a2b2ac6584d7d89a418f0535079b7027a6476fb4b6e972",
+      "mesh": "e4b43263925b91be772c2130a1f42d8699bec0a2372831bbe4a7530642d41a60",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 446.211387,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5456277063626922,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.563634888781003e-10,
+        "triangle_tests": 4537121,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 39140,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "trash-bin",
+      "mode": "open",
+      "manifest": "3d03b8c2a0c1e22872a2b2ac6584d7d89a418f0535079b7027a6476fb4b6e972",
+      "mesh": "297d285e7d3990717c59db4faec41c25ea0e3dfdcf86f6f963fdeb3a6390aa0c",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 449.374071,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5456277063626922,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.909654419889766e-10,
+        "triangle_tests": 4552738,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 39308,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "trash-bin",
+      "mode": "interval",
+      "manifest": "3d03b8c2a0c1e22872a2b2ac6584d7d89a418f0535079b7027a6476fb4b6e972",
+      "mesh": "297d285e7d3990717c59db4faec41c25ea0e3dfdcf86f6f963fdeb3a6390aa0c",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 514.744402,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5456277063626922,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 59,
+            "probes": 115,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 115,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.909654419889766e-10,
+        "triangle_tests": 4718030,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 40960
+    },
+    {
+      "asset": "jewelry-box",
+      "mode": "closed",
+      "manifest": "a6deb637d50344e0cc637508ce39daecb34500cd198a92841259c83474ae738c",
+      "mesh": "babcd8e55e7a938e92a930b4d9987debd2ad3979db2991c249104c988d3bdd7d",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 458.532215,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.18457993859679553,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 4.387905902914072e-10,
+        "triangle_tests": 4720553,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 31204,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "jewelry-box",
+      "mode": "half",
+      "manifest": "a6deb637d50344e0cc637508ce39daecb34500cd198a92841259c83474ae738c",
+      "mesh": "4bf00c268df504596dd448644c0f15bc0fb59383f9c1b24f06ff2c45376c58fc",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 478.219979,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.18457993859679553,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.663017634491599e-10,
+        "triangle_tests": 4376225,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 31260,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "jewelry-box",
+      "mode": "open",
+      "manifest": "a6deb637d50344e0cc637508ce39daecb34500cd198a92841259c83474ae738c",
+      "mesh": "3c71a57d40ec6c9af5b033a819dd321e19ca539e9c97b09ac4da6fc76bc40a9a",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 434.686688,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.18457993859679553,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 6.431486418759993e-10,
+        "triangle_tests": 4370832,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 31156,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "jewelry-box",
+      "mode": "interval",
+      "manifest": "a6deb637d50344e0cc637508ce39daecb34500cd198a92841259c83474ae738c",
+      "mesh": "3c71a57d40ec6c9af5b033a819dd321e19ca539e9c97b09ac4da6fc76bc40a9a",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 775.896955,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.18457993859679553,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 167,
+            "probes": 331,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 331,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 6.431486418759993e-10,
+        "triangle_tests": 8291911,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 32876
+    },
+    {
+      "asset": "kitchen-cabinet",
+      "mode": "closed",
+      "manifest": "738888f1f74db255dc0eb134d6edc968344968b7e58e6d8e23fd6cfb3add429f",
+      "mesh": "946fbe223e7601e0bf80bc2bf7a76a0e4c63af362e4806db7f5c8b363eb180f7",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 619.564141,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4374999993447645,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 508,
+              "face_a": 51793,
+              "face_b": 11502,
+              "inside_samples": 350,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.003036315819526922,
+              "sample_depth_mm": 1.3283881690535266,
+              "t": 1,
+              "tested_samples": 906
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.813665754986409e-10,
+        "triangle_tests": 6671558,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 43352,
+      "cgal_surface_pairs": 508,
+      "native_surface_pairs": 508,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "kitchen-cabinet",
+      "mode": "half",
+      "manifest": "738888f1f74db255dc0eb134d6edc968344968b7e58e6d8e23fd6cfb3add429f",
+      "mesh": "150e1a325d4fcd3938b5e20788d509d6540cd9c7ec1f95df2b1c12800b55ebab",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 561.217849,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4374999993447645,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.892179953772068e-10,
+        "triangle_tests": 6430623,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 43780,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "kitchen-cabinet",
+      "mode": "open",
+      "manifest": "738888f1f74db255dc0eb134d6edc968344968b7e58e6d8e23fd6cfb3add429f",
+      "mesh": "e3e17c7d029044957bac1b73fc8958f81f15a118645dcba1996f6627f8300809",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 598.917567,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4374999993447645,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 6.504184286234042e-10,
+        "triangle_tests": 6453825,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 43592,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "kitchen-cabinet",
+      "mode": "interval",
+      "manifest": "738888f1f74db255dc0eb134d6edc968344968b7e58e6d8e23fd6cfb3add429f",
+      "mesh": "e3e17c7d029044957bac1b73fc8958f81f15a118645dcba1996f6627f8300809",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 603.646113,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4374999993447645,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 2,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 508,
+              "face_a": 51793,
+              "face_b": 11502,
+              "inside_samples": 369,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.004381107686250949,
+              "sample_depth_mm": 1.916734609864133,
+              "t": 0,
+              "tested_samples": 955
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 2,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 6.504184286234042e-10,
+        "triangle_tests": 6492922,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 46556
+    },
+    {
+      "asset": "toolbox",
+      "mode": "closed",
+      "manifest": "e3ae3f45a04de668de5be013de37b0068c0d229a4e8c0cc5d2dfe91fc87ed1fb",
+      "mesh": "06d7bac286c227bb324c5186a8c530d49d821c008248c5f0ae711f64b2550880",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 406.978628,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.26659626617567517,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 335,
+              "face_a": 7405,
+              "face_b": 101,
+              "inside_samples": 390,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.01477223863164725,
+              "sample_depth_mm": 3.9382236622532223,
+              "t": 1,
+              "tested_samples": 907
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.0975977684622527e-10,
+        "triangle_tests": 5650907,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 29704,
+      "cgal_surface_pairs": 335,
+      "native_surface_pairs": 335,
+      "exact": true,
+      "source_contacts": 292
+    },
+    {
+      "asset": "toolbox",
+      "mode": "half",
+      "manifest": "e3ae3f45a04de668de5be013de37b0068c0d229a4e8c0cc5d2dfe91fc87ed1fb",
+      "mesh": "4848d3202b54ba94b46b0347578e3397062700075b7122c9c1d69321cb36e034",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 380.939715,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.26659626617567517,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 105,
+              "face_a": 22090,
+              "face_b": 9042,
+              "inside_samples": 358,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.013290806286114442,
+              "sample_depth_mm": 3.5432793303423025,
+              "t": 1,
+              "tested_samples": 718
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.6419190168635664e-10,
+        "triangle_tests": 5309015,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 30372,
+      "cgal_surface_pairs": 105,
+      "native_surface_pairs": 105,
+      "exact": true,
+      "source_contacts": 166
+    },
+    {
+      "asset": "toolbox",
+      "mode": "open",
+      "manifest": "e3ae3f45a04de668de5be013de37b0068c0d229a4e8c0cc5d2dfe91fc87ed1fb",
+      "mesh": "5b5b7e3309c2649a73ceb21fe4d13ab7d9d275cfd4af6d3b1cf643cd861d6994",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 384.384703,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.26659626617567517,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 50,
+              "face_a": 22088,
+              "face_b": 9064,
+              "inside_samples": 110,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.001953662798730376,
+              "sample_depth_mm": 0.5208392075078377,
+              "t": 1,
+              "tested_samples": 347
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.947764000986978e-10,
+        "triangle_tests": 5310139,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 30420,
+      "cgal_surface_pairs": 50,
+      "native_surface_pairs": 50,
+      "exact": true,
+      "source_contacts": 104
+    },
+    {
+      "asset": "toolbox",
+      "mode": "interval",
+      "manifest": "e3ae3f45a04de668de5be013de37b0068c0d229a4e8c0cc5d2dfe91fc87ed1fb",
+      "mesh": "5b5b7e3309c2649a73ceb21fe4d13ab7d9d275cfd4af6d3b1cf643cd861d6994",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 362.392469,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.26659626617567517,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 50,
+              "face_a": 22088,
+              "face_b": 9064,
+              "inside_samples": 110,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.001953662798730376,
+              "sample_depth_mm": 0.5208392075078377,
+              "t": 1,
+              "tested_samples": 347
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.947764000986978e-10,
+        "triangle_tests": 5310139,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 31692
+    },
+    {
+      "asset": "bread-box",
+      "mode": "closed",
+      "manifest": "f7dd68b546df6160030bca91eb69b2c938e8bf8cb2266dbf68508ff66aa36c49",
+      "mesh": "b1997276c501d225e7bc9b6cb932d1830496ec40a30dcc5dc57b8adcebc89e39",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 511.227497,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.21043603393159466,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 4.52503931186617e-10,
+        "triangle_tests": 6164017,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 35232,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "bread-box",
+      "mode": "half",
+      "manifest": "f7dd68b546df6160030bca91eb69b2c938e8bf8cb2266dbf68508ff66aa36c49",
+      "mesh": "5341a13b3dafa56cde2d850bcf81492108ff615cfb70005e0db36dabadb5e6a6",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 486.276593,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.21043603393159466,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.156518562553988e-10,
+        "triangle_tests": 5936606,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 35344,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "bread-box",
+      "mode": "open",
+      "manifest": "f7dd68b546df6160030bca91eb69b2c938e8bf8cb2266dbf68508ff66aa36c49",
+      "mesh": "c4950e62d036e04de0f8956863f9f04d8404a36eca15d4753e2f4a87966836ec",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 504.539072,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.21043603393159466,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 149,
+              "face_a": 10733,
+              "face_b": 60,
+              "inside_samples": 477,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.016990712017801196,
+              "sample_depth_mm": 3.575458050699966,
+              "t": 1,
+              "tested_samples": 912
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 5.597824099524124e-10,
+        "triangle_tests": 6014070,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 35516,
+      "cgal_surface_pairs": 149,
+      "native_surface_pairs": 149,
+      "exact": true,
+      "source_contacts": 246
+    },
+    {
+      "asset": "bread-box",
+      "mode": "interval",
+      "manifest": "f7dd68b546df6160030bca91eb69b2c938e8bf8cb2266dbf68508ff66aa36c49",
+      "mesh": "c4950e62d036e04de0f8956863f9f04d8404a36eca15d4753e2f4a87966836ec",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 462.486178,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.21043603393159466,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 149,
+              "face_a": 10733,
+              "face_b": 60,
+              "inside_samples": 477,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.016990712017801196,
+              "sample_depth_mm": 3.575458050699966,
+              "t": 1,
+              "tested_samples": 912
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 5.597824099524124e-10,
+        "triangle_tests": 6014070,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 38172
+    },
+    {
+      "asset": "cooler",
+      "mode": "closed",
+      "manifest": "806f6c5be9e936dc98379b12ebb7a58c94f990e2935c5c7a07f01561a8be0d0a",
+      "mesh": "0c814afbeea158d39a0b5f1386831c58bfd32568f1ae2da5e5fe77a8ea307817",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 452.275018,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4492755630749256,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 4.350067775787241e-10,
+        "triangle_tests": 6256956,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 29828,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "cooler",
+      "mode": "half",
+      "manifest": "806f6c5be9e936dc98379b12ebb7a58c94f990e2935c5c7a07f01561a8be0d0a",
+      "mesh": "ad7c55724d435d09b82637c19d048cca8172a5040c1a4876c56df308ae60796f",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 436.987032,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4492755630749256,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.279733205901569e-10,
+        "triangle_tests": 6103603,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 30172,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "cooler",
+      "mode": "open",
+      "manifest": "806f6c5be9e936dc98379b12ebb7a58c94f990e2935c5c7a07f01561a8be0d0a",
+      "mesh": "535c222c77c0155c6d143b57891863625464027b5e4bbfd883f2517c55f7321d",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 457.037602,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4492755630749256,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 795,
+              "face_a": 2293,
+              "face_b": 760,
+              "inside_samples": 410,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.010914129407038326,
+              "sample_depth_mm": 4.903451634819748,
+              "t": 1,
+              "tested_samples": 907
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 5.607674284576727e-10,
+        "triangle_tests": 6251535,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 29872,
+      "cgal_surface_pairs": 795,
+      "native_surface_pairs": 795,
+      "exact": true,
+      "source_contacts": 300
+    },
+    {
+      "asset": "cooler",
+      "mode": "interval",
+      "manifest": "806f6c5be9e936dc98379b12ebb7a58c94f990e2935c5c7a07f01561a8be0d0a",
+      "mesh": "535c222c77c0155c6d143b57891863625464027b5e4bbfd883f2517c55f7321d",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 429.384323,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.4492755630749256,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 795,
+              "face_a": 2293,
+              "face_b": 760,
+              "inside_samples": 410,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.010914129407038326,
+              "sample_depth_mm": 4.903451634819748,
+              "t": 1,
+              "tested_samples": 907
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 5.607674284576727e-10,
+        "triangle_tests": 6251535,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 31572
+    },
+    {
+      "asset": "toy-chest",
+      "mode": "closed",
+      "manifest": "ab41a3e02cf121251897fa3396f91f134174325f08ba7e88f892a2032eb88fb1",
+      "mesh": "b182abdda9df93ddd83f2a1354b032353155e523c699e8af257447e5c2eccd0f",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 398.022031,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5321863212033683,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 31,
+              "face_a": 24106,
+              "face_b": 161,
+              "inside_samples": 44,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.0008680679262544886,
+              "sample_depth_mm": 0.46197387622801306,
+              "t": 1,
+              "tested_samples": 212
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.1516966606520233e-10,
+        "triangle_tests": 5457265,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 29440,
+      "cgal_surface_pairs": 31,
+      "native_surface_pairs": 31,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "toy-chest",
+      "mode": "half",
+      "manifest": "ab41a3e02cf121251897fa3396f91f134174325f08ba7e88f892a2032eb88fb1",
+      "mesh": "95cc42b9efdaf508fdd39340d9a47f6d6bf976103ff82a09dc350a57de63ac7c",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 398.982,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5321863212033683,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.109764153039298e-10,
+        "triangle_tests": 5204478,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 29420,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "toy-chest",
+      "mode": "open",
+      "manifest": "ab41a3e02cf121251897fa3396f91f134174325f08ba7e88f892a2032eb88fb1",
+      "mesh": "4d0243281fd46cb3589f89357f0aa6f1a85f6ee5ecefbee676296c607eef4601",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 377.535768,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5321863212033683,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.165420412945264e-10,
+        "triangle_tests": 5225896,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 29628,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "toy-chest",
+      "mode": "interval",
+      "manifest": "ab41a3e02cf121251897fa3396f91f134174325f08ba7e88f892a2032eb88fb1",
+      "mesh": "4d0243281fd46cb3589f89357f0aa6f1a85f6ee5ecefbee676296c607eef4601",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 375.235833,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5321863212033683,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 2,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 31,
+              "face_a": 24106,
+              "face_b": 161,
+              "inside_samples": 44,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.0008680679262543214,
+              "sample_depth_mm": 0.46197387622792413,
+              "t": 0,
+              "tested_samples": 212
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 2,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 5.165420412945264e-10,
+        "triangle_tests": 5236444,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 31188
+    },
+    {
+      "asset": "medicine-cabinet",
+      "mode": "closed",
+      "manifest": "a381e211a518a4317dddf47ba46842d98f3b887ea7f1df462b881498010f4d37",
+      "mesh": "aa0a94ae3a10e2b764c51e546a42311550eb14bfec54e9ad44a9614199036ff0",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 218.800962,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.6638995185089419,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 3.6629644530241527e-10,
+        "triangle_tests": 2513476,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 25592,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "medicine-cabinet",
+      "mode": "half",
+      "manifest": "a381e211a518a4317dddf47ba46842d98f3b887ea7f1df462b881498010f4d37",
+      "mesh": "d6b26413f4686cea71e2f3327336af051e425976d171ef7a9bf96e20eb11de87",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 213.82094,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.6638995185089419,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 4.601247148663557e-10,
+        "triangle_tests": 2413203,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 25712,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "medicine-cabinet",
+      "mode": "open",
+      "manifest": "a381e211a518a4317dddf47ba46842d98f3b887ea7f1df462b881498010f4d37",
+      "mesh": "22df8be9a5a44e7e268997b37cf47bcea4def46143e296ce4a168a3a408ebb0f",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 205.75786,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.6638995185089419,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.333825225289261e-10,
+        "triangle_tests": 2457116,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 25716,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "medicine-cabinet",
+      "mode": "interval",
+      "manifest": "a381e211a518a4317dddf47ba46842d98f3b887ea7f1df462b881498010f4d37",
+      "mesh": "22df8be9a5a44e7e268997b37cf47bcea4def46143e296ce4a168a3a408ebb0f",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 323.324773,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.6638995185089419,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 121,
+            "probes": 239,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 239,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.333825225289261e-10,
+        "triangle_tests": 4081023,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 26472
+    },
+    {
+      "asset": "minifridge",
+      "mode": "closed",
+      "manifest": "7af95e893eafaf881605680465e9fec3b20bffae881b2a5088e420f6b727fb14",
+      "mesh": "970fee36e77070aed508b5f19ecdd8bbc59c4b9f448c68cb083d6486a8e80f04",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 1139.676528,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5312499930606248,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 130,
+              "face_a": 279463,
+              "face_b": 14216,
+              "inside_samples": 465,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.03045360717173695,
+              "sample_depth_mm": 16.17847859865625,
+              "t": 1,
+              "tested_samples": 941
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 5.290840432634386e-10,
+        "triangle_tests": 10674468,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 70624,
+      "cgal_surface_pairs": 130,
+      "native_surface_pairs": 130,
+      "exact": true,
+      "source_contacts": 134
+    },
+    {
+      "asset": "minifridge",
+      "mode": "half",
+      "manifest": "7af95e893eafaf881605680465e9fec3b20bffae881b2a5088e420f6b727fb14",
+      "mesh": "afcfff847d21f8cce97ecab26728fc4780d81fbbfdd02745bd79d605e851985f",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 1146.374521,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5312499930606248,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 6.60399008966665e-10,
+        "triangle_tests": 10449611,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 70804,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "minifridge",
+      "mode": "open",
+      "manifest": "7af95e893eafaf881605680465e9fec3b20bffae881b2a5088e420f6b727fb14",
+      "mesh": "3bd03013d80df74b42acadc262118efca8482edafcf5a8d6119af3f50b626a8b",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 1024.584231,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5312499930606248,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 447,
+              "face_a": 277973,
+              "face_b": 58,
+              "inside_samples": 359,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.0037529562880957946,
+              "sample_depth_mm": 1.993758002007719,
+              "t": 1,
+              "tested_samples": 941
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 7.334965456393569e-10,
+        "triangle_tests": 10510499,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 70748,
+      "cgal_surface_pairs": 447,
+      "native_surface_pairs": 447,
+      "exact": true,
+      "source_contacts": 130
+    },
+    {
+      "asset": "minifridge",
+      "mode": "interval",
+      "manifest": "7af95e893eafaf881605680465e9fec3b20bffae881b2a5088e420f6b727fb14",
+      "mesh": "3bd03013d80df74b42acadc262118efca8482edafcf5a8d6119af3f50b626a8b",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 1062.311833,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5312499930606248,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 447,
+              "face_a": 277973,
+              "face_b": 58,
+              "inside_samples": 359,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.0037529562880957946,
+              "sample_depth_mm": 1.993758002007719,
+              "t": 1,
+              "tested_samples": 941
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 7.334965456393569e-10,
+        "triangle_tests": 10510499,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 74372
+    },
+    {
+      "asset": "microwave",
+      "mode": "closed",
+      "manifest": "fc60d65ffb3fd0cff666d2db7c9aa19cce13eb6c313500799811ff22f9b416fa",
+      "mesh": "f9e6150ad946a9fba41227ebe9d9203dd44e4036f803c06e4f5e96e841e069bd",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 712.647564,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.317524608000316,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 759,
+              "face_a": 159859,
+              "face_b": 1656,
+              "inside_samples": 385,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.0038683782300123638,
+              "sample_depth_mm": 1.228305281081632,
+              "t": 1,
+              "tested_samples": 918
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.4538959127768714e-10,
+        "triangle_tests": 8002636,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 45288,
+      "cgal_surface_pairs": 759,
+      "native_surface_pairs": 759,
+      "exact": true,
+      "source_contacts": 181
+    },
+    {
+      "asset": "microwave",
+      "mode": "half",
+      "manifest": "fc60d65ffb3fd0cff666d2db7c9aa19cce13eb6c313500799811ff22f9b416fa",
+      "mesh": "3f422363fba62b15ab92b8b51f03d3523e3c4dab54e96090fca808b571ce81e2",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 654.570037,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.317524608000316,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.452731855434244e-10,
+        "triangle_tests": 7719622,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 45408,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "microwave",
+      "mode": "open",
+      "manifest": "fc60d65ffb3fd0cff666d2db7c9aa19cce13eb6c313500799811ff22f9b416fa",
+      "mesh": "0cfb6993034d73153a8cf1edc0908dd1f852a6ea0960aec733a283dd6bb6e89c",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 664.268948,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.317524608000316,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.944241587321921e-10,
+        "triangle_tests": 7760305,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 45364,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "microwave",
+      "mode": "interval",
+      "manifest": "fc60d65ffb3fd0cff666d2db7c9aa19cce13eb6c313500799811ff22f9b416fa",
+      "mesh": "0cfb6993034d73153a8cf1edc0908dd1f852a6ea0960aec733a283dd6bb6e89c",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 703.477953,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.317524608000316,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 2,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 759,
+              "face_a": 159860,
+              "face_b": 1658,
+              "inside_samples": 426,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.008426253941764102,
+              "sample_depth_mm": 2.6755429797697645,
+              "t": 0,
+              "tested_samples": 939
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 2,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 5.944241587321921e-10,
+        "triangle_tests": 7822406,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 47236
+    },
+    {
+      "asset": "safe",
+      "mode": "closed",
+      "manifest": "115b9361c989e27ed2e7c8f20d4c7f91eda3e1b27ecf1871d416053e315a77b6",
+      "mesh": "15a191a8549fdb988081816359d6d7a4231f8878baa92a9202a734b20f5db4c6",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 816.587159,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5353935795686053,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 4.3601287888552083e-10,
+        "triangle_tests": 9976508,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 47448,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "safe",
+      "mode": "half",
+      "manifest": "115b9361c989e27ed2e7c8f20d4c7f91eda3e1b27ecf1871d416053e315a77b6",
+      "mesh": "e4b2e084db1edf84b86a29c82f600f248f37967ab24e49e980667225feb80a09",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 812.872475,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5353935795686053,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.417149655704666e-10,
+        "triangle_tests": 9848048,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 47648,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "safe",
+      "mode": "open",
+      "manifest": "115b9361c989e27ed2e7c8f20d4c7f91eda3e1b27ecf1871d416053e315a77b6",
+      "mesh": "33f3d357ec37c27575da248e624aa865d1f8b17fca0242bea5bcc7ab3a870c39",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 792.869569,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5353935795686053,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.977399332568668e-10,
+        "triangle_tests": 9883620,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 47484,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "safe",
+      "mode": "interval",
+      "manifest": "115b9361c989e27ed2e7c8f20d4c7f91eda3e1b27ecf1871d416053e315a77b6",
+      "mesh": "33f3d357ec37c27575da248e624aa865d1f8b17fca0242bea5bcc7ab3a870c39",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 820.811831,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.5353935795686053,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 37,
+            "probes": 71,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 71,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.977399332568668e-10,
+        "triangle_tests": 9927245,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 50192
+    },
+    {
+      "asset": "locker",
+      "mode": "closed",
+      "manifest": "7d13ddf2bb684b8d94822d526bfbb3abf220412cb7c3947f4c34c1ff27c1d0b3",
+      "mesh": "2fef64645734fc63cc9ee56c75ee0e2237a848918ca216c746401a1740076744",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 150.015181,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 1.124999993723927,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 286,
+              "face_a": 19447,
+              "face_b": 2405,
+              "inside_samples": 455,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.013869068267341467,
+              "sample_depth_mm": 15.602701713715867,
+              "t": 1,
+              "tested_samples": 898
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 3.4548977081745087e-10,
+        "triangle_tests": 1907184,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 19508,
+      "cgal_surface_pairs": 286,
+      "native_surface_pairs": 286,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "locker",
+      "mode": "half",
+      "manifest": "7d13ddf2bb684b8d94822d526bfbb3abf220412cb7c3947f4c34c1ff27c1d0b3",
+      "mesh": "e0c98bf723ce3280dc361e9475951f97658be8ac08fd474f1980be482b89c7e3",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 137.315076,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 1.124999993723927,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 52,
+              "face_a": 38883,
+              "face_b": 12280,
+              "inside_samples": 164,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.008535802940702246,
+              "sample_depth_mm": 9.602778254718704,
+              "t": 1,
+              "tested_samples": 359
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 3.625393265310928e-10,
+        "triangle_tests": 1815850,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 19432,
+      "cgal_surface_pairs": 52,
+      "native_surface_pairs": 52,
+      "exact": true,
+      "source_contacts": 20
+    },
+    {
+      "asset": "locker",
+      "mode": "open",
+      "manifest": "7d13ddf2bb684b8d94822d526bfbb3abf220412cb7c3947f4c34c1ff27c1d0b3",
+      "mesh": "c3641367516da6c5c9118d12efc40a365758655ada78d7b83cf19c9ad98dfd04",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 132.743581,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 1.124999993723927,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 930,
+              "face_a": 29392,
+              "face_b": 10645,
+              "inside_samples": 500,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.012453366649985092,
+              "sample_depth_mm": 14.01003740307499,
+              "t": 1,
+              "tested_samples": 898
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 3.6858869192249675e-10,
+        "triangle_tests": 1904167,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 19640,
+      "cgal_surface_pairs": 930,
+      "native_surface_pairs": 930,
+      "exact": true,
+      "source_contacts": 362
+    },
+    {
+      "asset": "locker",
+      "mode": "interval",
+      "manifest": "7d13ddf2bb684b8d94822d526bfbb3abf220412cb7c3947f4c34c1ff27c1d0b3",
+      "mesh": "c3641367516da6c5c9118d12efc40a365758655ada78d7b83cf19c9ad98dfd04",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 141.117554,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 1.124999993723927,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 930,
+              "face_a": 29392,
+              "face_b": 10645,
+              "inside_samples": 500,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.012453366649985092,
+              "sample_depth_mm": 14.01003740307499,
+              "t": 1,
+              "tested_samples": 898
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 3.6858869192249675e-10,
+        "triangle_tests": 1904167,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 20224
+    },
+    {
+      "asset": "wooden-box",
+      "mode": "closed",
+      "manifest": "d1d92d5dba91d93d27c61b9779d1ca8a57dcbe027f4a3f068aa63de5b8ebfbad",
+      "mesh": "3cc5f10e2679f879a621097c5571050f6051c2103f5ef9f34d5374c088e6ec37",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 296.765382,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.29711926740017264,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 603,
+              "face_a": 31444,
+              "face_b": 10202,
+              "inside_samples": 438,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.01572308190357343,
+              "sample_depth_mm": 4.67163057646265,
+              "t": 1,
+              "tested_samples": 926
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 3.956620575416732e-10,
+        "triangle_tests": 3634190,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 27388,
+      "cgal_surface_pairs": 603,
+      "native_surface_pairs": 603,
+      "exact": true,
+      "source_contacts": 755
+    },
+    {
+      "asset": "wooden-box",
+      "mode": "half",
+      "manifest": "d1d92d5dba91d93d27c61b9779d1ca8a57dcbe027f4a3f068aa63de5b8ebfbad",
+      "mesh": "7bcbbf73600bb726fa009064fb3cfcf856b00a0fd26912b40c6c57623a53ac1d",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 311.888633,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.29711926740017264,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 0,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 402,
+              "face_a": 31357,
+              "face_b": 10205,
+              "inside_samples": 449,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.011506919438946193,
+              "sample_depth_mm": 3.4189274737324986,
+              "t": 1,
+              "tested_samples": 905
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 4.757336908285565e-10,
+        "triangle_tests": 3441703,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 27612,
+      "cgal_surface_pairs": 402,
+      "native_surface_pairs": 402,
+      "exact": true,
+      "source_contacts": 380
+    },
+    {
+      "asset": "wooden-box",
+      "mode": "open",
+      "manifest": "d1d92d5dba91d93d27c61b9779d1ca8a57dcbe027f4a3f068aa63de5b8ebfbad",
+      "mesh": "670c09ab7410dba1eb89ab99705a113e7bb9f7b7d7e4ad388ca9039133949457",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 290.663087,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.29711926740017264,
+        "motion": "static",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 1,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "PASS"
+          }
+        ],
+        "penetrating_pairs": 0,
+        "probes": 1,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "PASS",
+        "tolerance": 5.096970568926969e-10,
+        "triangle_tests": 3381581,
+        "unverified": 0,
+        "verified_pairs": 1
+      },
+      "peak_kib": 27688,
+      "cgal_surface_pairs": 0,
+      "native_surface_pairs": 0,
+      "exact": true,
+      "source_contacts": 0
+    },
+    {
+      "asset": "wooden-box",
+      "mode": "interval",
+      "manifest": "d1d92d5dba91d93d27c61b9779d1ca8a57dcbe027f4a3f068aa63de5b8ebfbad",
+      "mesh": "670c09ab7410dba1eb89ab99705a113e7bb9f7b7d7e4ad388ca9039133949457",
+      "audit": {
+        "clearance": 0,
+        "elapsed_ms": 279.099408,
+        "format": "contact-audit-v1",
+        "max_contact_samples": 128,
+        "max_depth": 12,
+        "max_probes": 4096,
+        "max_tests": 250000000,
+        "meters_per_unit": 0.29711926740017264,
+        "motion": "linear-hinge-interval",
+        "pair_count": 1,
+        "pairs": [
+          {
+            "a": "local24-base",
+            "b": "local24-lid",
+            "certified_intervals": 1,
+            "probes": 2,
+            "role_a": "object",
+            "role_b": "object",
+            "status": "FAIL",
+            "witness": {
+              "classification": "penetration",
+              "contact_triangle_pairs": 0,
+              "crossing_triangle_pairs": 603,
+              "face_a": 31444,
+              "face_b": 8452,
+              "inside_samples": 439,
+              "overlapping_faces": 0,
+              "sample_depth_lower_bound": 0.015723081903573553,
+              "sample_depth_mm": 4.671630576462686,
+              "t": 0,
+              "tested_samples": 905
+            }
+          }
+        ],
+        "penetrating_pairs": 1,
+        "probes": 2,
+        "self": [
+          {
+            "id": "local24-base",
+            "status": "PASS"
+          },
+          {
+            "id": "local24-lid",
+            "status": "PASS"
+          }
+        ],
+        "self_intersecting_links": 0,
+        "status": "FAIL",
+        "tolerance": 5.096970568926969e-10,
+        "triangle_tests": 3440241,
+        "unverified": 0,
+        "verified_pairs": 0
+      },
+      "peak_kib": 28720
+    }
+  ]
+}

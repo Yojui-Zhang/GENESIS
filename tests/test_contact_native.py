@@ -1,0 +1,124 @@
+"""Actual native BVH, solid and motion checks. Build with scripts/build_runtime.sh."""
+import json
+from pathlib import Path
+import subprocess
+
+import numpy as np
+import pytest
+import trimesh
+
+BIN = Path("build/runtime/bin/genesis-check")
+pytestmark = pytest.mark.skipif(not BIN.is_file(), reason="build native contact runtime first")
+
+
+def box(point, side=1):
+    return trimesh.creation.box(extents=np.broadcast_to(side, 3)).apply_translation(point)
+
+
+def asset(folder, parts, angle=None):
+    links, v, f = [], 0, 0
+    for i, part in enumerate(parts):
+        links.append(dict(id=f"part{i}", first_vertex=v, first_face=f,
+                          vertices=len(part.vertices), faces=len(part.faces)))
+        v += len(part.vertices)
+        f += len(part.faces)
+    pose = {}
+    if angle is not None:
+        links[1].update(parent=links[0]["id"], joint=dict(type="revolute", axis=[0, 0, 1],
+                        pivot=[0, 0, 0], limit=[-np.pi, np.pi]))
+        pose[links[1]["id"]] = angle
+    data = dict(links=links, pose=pose, meters_per_unit=.1)
+    mesh = trimesh.util.concatenate(parts)
+    with (folder / "mesh.obj").open("w") as out:
+        for p in mesh.vertices:
+            print("v", *p, file=out)
+        for t in mesh.faces:
+            print("f", *(t + 1), file=out)
+    (folder / "report.json").write_text(json.dumps(data))
+    return data
+
+
+def check(folder, status, *args):
+    p = subprocess.run([BIN, folder, *args], capture_output=True, text=True)
+    assert p.returncode == dict(PASS=0, FAIL=2, UNVERIFIED=3, invalid=1)[status], (p.stdout, p.stderr)
+    if status == "invalid":
+        assert p.stderr
+        return
+    report = json.loads(p.stdout)
+    assert report["status"] == status
+    return report
+
+
+@pytest.mark.parametrize("offset,status", [
+    ((2, 0, 0), "PASS"), ((1, 0, 0), "PASS"), ((1, 1, 0), "PASS"), ((1, 1, 1), "PASS"),
+    ((.999999, 0, 0), "FAIL"), ((0, 0, 0), "FAIL"), ((.03, .4, .45), "FAIL"),
+])
+def test_contact_vs_penetration(tmp_path, offset, status):
+    asset(tmp_path, [box([0]*3), box(offset)])
+    r = check(tmp_path, status)
+    assert r["self_intersecting_links"] == 0
+    if max(offset) == 1:
+        assert r["pairs"][0]["touch"]["classification"] == "contact"
+
+
+def test_contained_and_hollow(tmp_path):
+    shell = box([0]*3, 4)
+    cavity = box([0]*3, 2)
+    cavity.invert()
+    small = box([0]*3)
+    asset(tmp_path, [shell, small])
+    w = check(tmp_path, "FAIL")["pairs"][0]["witness"]
+    assert w["inside_samples"] and not w["crossing_triangle_pairs"]
+    assert w["sample_depth_mm"] == pytest.approx(150)
+    asset(tmp_path, [trimesh.util.concatenate([shell, cavity]), small])
+    check(tmp_path, "PASS")
+
+
+def test_crossing_without_inside_vertices_and_self(tmp_path):
+    x, y = box([0]*3, (5, .05, .1)), box([0]*3, (.07, 5, .08))
+    asset(tmp_path, [x, y])
+    assert check(tmp_path, "FAIL")["pairs"][0]["witness"]["crossing_triangle_pairs"] > 0
+    asset(tmp_path, [trimesh.util.concatenate([x, y])])
+    assert check(tmp_path, "FAIL")["self_intersecting_links"] == 1
+
+
+def test_motion_intermediate_and_budget(tmp_path):
+    # At t=0 and t=1 and t=1/2 this thin rotating link is clear.
+    theta = np.pi/4
+    fixed = box([np.cos(theta), np.sin(theta), 0], .02)
+    asset(tmp_path, [fixed, box([-1, 0, 0], .01)], np.pi)
+    check(tmp_path, "PASS")
+    report = check(tmp_path, "FAIL", "--sweep")
+    assert report["pairs"][0]["witness"]["t"] == pytest.approx(.25)
+    check(tmp_path, "UNVERIFIED", "--sweep", "--max-depth", "0")
+    check(tmp_path, "UNVERIFIED", "--sweep", "--max-probes", "1")
+    check(tmp_path, "UNVERIFIED", "--max-tests", "1")
+    asset(tmp_path, [fixed, box([-1, 0, .3], .01)], np.pi)
+    result = check(tmp_path, "PASS", "--sweep")
+    assert result["pairs"][0]["certified_intervals"] > 0
+
+
+def test_unit_invalid_pose_range_and_open_mesh(tmp_path):
+    a, b = box([0]*3), box([2, 0, 0])
+    data = asset(tmp_path, [a, b], 0.)
+    check(tmp_path, "UNVERIFIED", "--clearance", "1.2")
+    check(tmp_path, "invalid", "--clearance", "nan")
+    for key, value in [("pose", {"part1": 4}), ("pose", {"unknown": 1}), ("meters_per_unit", 0)]:
+        (tmp_path / "report.json").write_text(json.dumps({**data, key: value}))
+        check(tmp_path, "invalid")
+    data["links"][1]["first_vertex"] -= 1
+    (tmp_path / "report.json").write_text(json.dumps(data))
+    check(tmp_path, "invalid")
+    b.update_faces(np.arange(10))
+    asset(tmp_path, [a, b])
+    check(tmp_path, "invalid")
+
+
+def test_pinched_vertex_and_contact_budget(tmp_path):
+    m = trimesh.util.concatenate([box([0, 0, 0]), box([1, 1, 1])])
+    m.merge_vertices()
+    asset(tmp_path, [m])
+    check(tmp_path, "invalid")
+    asset(tmp_path, [box([0]*3), box([1, 0, 0])])
+    check(tmp_path, "UNVERIFIED", "--max-contact-samples", "1")
+    check(tmp_path, "PASS", "--max-contact-samples", "500")

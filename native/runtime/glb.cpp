@@ -235,14 +235,15 @@ void add(Writer& file,const Mesh& mesh,const JsonValue& link,const JsonValue& an
 } // namespace
 
 int main(int argc,char** argv) try {
-    check(argc>=3,"genesis-glb ASSET_DIR NEW_FILE.glb [--gray] [--meters-per-unit VALUE]");
+    check(argc>=3,"genesis-glb ASSET_DIR NEW_FILE.glb [--gray] [--meters-per-unit VALUE] [--diagnostic]");
     fs::path dir=argv[1],target=argv[2];
     check(target.extension()==".glb" && !fs::exists(target),"new .glb file required");
-    bool gray=false;
+    bool gray=false,diagnostic=false;
     double scale=0;
     for(int i=3;i<argc;++i) {
         string key=argv[i];
         if(key=="--gray") gray=true;
+        else if(key=="--diagnostic") diagnostic=true;
         else if(key=="--meters-per-unit" && ++i<argc){
             string val=argv[i];
             size_t used=0;
@@ -252,10 +253,13 @@ int main(int argc,char** argv) try {
     }
     const auto meta=loadJson(dir/"report.json");
     check(!meta.isMember("rejected") && !fs::exists(dir/"REJECTED.json"),"rejected asset");
+    check(diagnostic || !meta.get("diagnostic_only",false).asBool(),"collision gate did not pass; diagnostic export only");
     const auto mesh=loadMesh(dir/"mesh.obj");
     Writer file;
     std::map<string,Part> nodes;
     auto& extra=file.doc["asset"]["extras"];
+    extra["diagnostic_only"]=meta.get("diagnostic_only",false);
+    extra["collision_status"]=meta["collision"].get("status","UNVERIFIED");
     extra["unit_source"]=scale!=0?"user":meta.isMember("meters_per_unit")?"recorded":"normalized";
     if(!scale)scale=scalar(meta.get("meters_per_unit",1.));
     check(scale>1.e-9,"invalid scale factor");
