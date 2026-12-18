@@ -16,6 +16,20 @@
 .venv/bin/python -m pytest -q tests/test_garment_input.py
 ```
 
+接著製作三張正交觀測圖和獨立窄帶距離監督，訓練圖像到服裝形狀的模型。
+
+```bash
+bash scripts/build_runtime.sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
+.venv/bin/python scripts/wear_samples.py --workers 5
+.venv/bin/python scripts/train_wear.py workspace/p3/field17 --epochs 72 --batch 8
+.venv/bin/python -m pytest -q tests/test_wear_maps.py
+```
+
+中斷後用相同參數加 `--resume` 載入 last.pt。訓練從 train 取三張 160² 前景亮度影像，從 val 的場誤差選 best.pt，匯出 wear.onnx。單面和無陰影消融另列。正面朝 −Y，右側從 +X 觀測，背面從 +Y，背景零，取景邊長 1.92 m，中心 (0,0,0.86)。目標是 160×80×160 格的截斷無符號距離，每格 12 mm，2.5 格外截斷。這是布面位置的近似，暫無實測布料厚度。沒有從測試影像調權重。訓練 37 件、驗證 2 件有部分頂點超出設定空間，保留在分母內。
+
+幾何標籤以 C++ 逐三角形距離算出，與 libigl 獨立核對。只取影像和同時製作監督的兩條路必須輸出完全相同的影像。另以 4 件、CPU、兩輪的微型訓練核對中途恢復和一次完成的 ONNX 位元組相同。後者只驗證續訓機制。
+
 下載檔案存在時核對雜湊，部分檔案可續傳，轉換目錄須為新路徑。預設來源為 `workspace/p3/garments`，轉換後位於 `workspace/p3/drapes`。封存的批次共 3,123,915,966 bytes，沒有下載其餘批次。來源 sim_mesh 單位為公分、參照體型單位為公尺。統一轉成公尺，原 (X,Y,Z) 轉 (X,−Z,Y)，朝向 −Y，Z 向上。幾何資料只有 v、f。捨棄的 UV 可從原始 PLY 重新取得。身體僅作碰撞與尺寸參照。
 
 | 官方分割 | 上衣 | 褲裝 | 裙裝 | 洋裝 | 連身褲 | 合計 | 原始紀錄中身體／自碰撞數皆為零 |
