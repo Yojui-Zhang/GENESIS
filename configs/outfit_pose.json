@@ -1,0 +1,10 @@
+{
+  "format": "outfit-intent-v1",
+  "actor": "aster",
+  "event_id": "look_left",
+  "expected_revision": 0,
+  "op": "pose",
+  "angles": {
+    "head": 0.55
+  }
+}

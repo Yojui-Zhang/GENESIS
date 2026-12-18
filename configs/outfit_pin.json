@@ -1,0 +1,12 @@
+{
+  "format": "outfit-intent-v1",
+  "actor": "aster",
+  "event_id": "wear_rosette",
+  "expected_revision": 2,
+  "op": "equip",
+  "item": {
+    "id": "lapel",
+    "kind": "brooch",
+    "color": "#b7233a"
+  }
+}

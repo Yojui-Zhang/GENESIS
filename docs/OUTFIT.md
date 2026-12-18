@@ -45,3 +45,31 @@ build/runtime/bin/genesis-glb "$W/r000000" "$W/initial.glb"
 * 學習造型目前限定 upper_garment、dress、skirt、pants、jumpsuit。靴子、下身衣物先於上身建立，將單件實際三角面產生的有號距離場作為下一件的擬合條件。對組合後整個人偶作 W1 審核。這個人偶和學習資料中的固定參照體型不同。不能以其通過率取代原體型測試。
 * hat、glasses、bracelet、belt、brooch、bag、backpack、necklace、earrings、scarf、boots 屬可替換程序模板。顏色、位置、大小、骨架節點獨立。腰帶在註冊位置周圍 11 cm 以下至 3 cm 以上尋找窄處，記錄移動量。局部碰撞與物件漂浮是兩個檢查面向，通過前者不能證明後者。衣物表面顏色、滾邊與花紋同樣為程序性外觀。
 * [原生測試紀錄](results_wearables/native-items.json) 含 11 種單件及上述中文組合，皆通過剛體網格檢查及獨立 CGAL 面交集檢查。另有 9 個應拒絕案例。原型開發時帽飾、背包、腰帶扣發生自交，胸針嵌入軀幹，寬袖誤導腰帶位置。依見證修正接縫、三角形支撐範圍及腰部選位後重測。這些已知案例用來回歸，未作外部泛化評分。
+
+## ADR-W07　裝備意圖及修訂歷史
+
+G2/G5、R01/R03/R08/R10。沿用上述 W 和 M，在剛建立的世界依序執行。新版本為 r000001 至 r000003，先轉頭，接著保留幾何換布色和圖案，再增加一枚胸針。
+
+```bash
+build/runtime/bin/genesis-outfit apply "$M" "$W" configs/outfit_pose.json
+build/runtime/bin/genesis-outfit apply "$M" "$W" configs/outfit_color.json
+build/runtime/bin/genesis-outfit apply "$M" "$W" configs/outfit_pin.json
+build/runtime/bin/genesis-outfit verify "$W"
+build/runtime/bin/genesis-outfit render "$W/r000003" "$W/edited.png" --dark --yaw 7 --pitch 4
+build/runtime/bin/genesis-glb "$W/r000003" "$W/edited.glb"
+.venv/bin/python scripts/verify_edits.py "$M"
+```
+
+所有意圖為 `outfit-intent-v1`，有 actor、event_id、expected_revision、op。ID 限 ASCII 字母、數字、底線或連字號。actor 為本地邏輯控制者，需等於 owner，無網路身分認證。支援下列操作，未知欄位拒絕。
+
+| op | 其他欄位 | 契約 |
+|---|---|---|
+| pose | angles | 按關節 ID 修改角度，未指定沿用前版，檢查前後及整段關節路徑 |
+| adjust | id、changes | 服裝可改 color、pattern、trim，配件可改 color、scale、offset_mm。配件偏移採靜止座標絕對偏移，調色不得改變幾何 |
+| equip | item | 建立完整新件，其他件不重新生成 |
+| unequip | id | 僅移除指定裝備，例如 `{"format":"outfit-intent-v1","actor":"aster","event_id":"unpin","expected_revision":3,"op":"unequip","id":"lapel"}` |
+| replace | item（須含既存 id） | 在候選中原子替換同一物件，可改版型。若撞到既有配件則整次拒絕 |
+
+每次操作鎖住世界目錄並核對已有修訂鏈、模型、目前檔案、重播及版本。保存靜止點、顏色和實際姿勢，檢查後由單次目錄 rename 發布，沒有可覆寫舊版的指令。`verify` 全查歷史摘要，無法抵抗有寫入權者整條重建。此為本機單角色裝備歷史，不包含一般世界的分支合併、多個作者或斷電耐受協議。換裝屬離散資產變更，未模擬穿脫過程。未接上自行決策的行為策略。
+
+[實測](results_wearables/events.json) 轉頭 0.55 rad 的 303 次探測通過，眼鏡與帽子隨動。改格紋時 OBJ 摘要逐位元相同。兩個相同版本的競爭寫入只接受一個。11 個負例、2 類竄改均被拒絕。短袖洋裝測試前臂 −0.35 rad 在剛體衣袖模式發生 61 組相交面，取樣穿透下界 4.61 mm，拒絕整次變更。這是後續動態衣袖的固定失敗對照。

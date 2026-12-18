@@ -1,0 +1,13 @@
+{
+  "format": "outfit-intent-v1",
+  "actor": "aster",
+  "event_id": "edit_fabric",
+  "expected_revision": 1,
+  "op": "adjust",
+  "id": "dress",
+  "changes": {
+    "color": "#235456",
+    "trim": "#cfb990",
+    "pattern": "check"
+  }
+}

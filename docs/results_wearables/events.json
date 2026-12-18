@@ -1,0 +1,300 @@
+{
+  "format": "wardrobe-events-probe-v1",
+  "model": "16b675b59bdd7cdea6c5ae15262514bfc7ce7c1f7f5cb2d8bab6a466b37befec",
+  "binary": "bb585b3bed6559b86c25e525db34e5eea7a6343b0f26e2e3eb8fa93e2a9ee7b8",
+  "revisions": [
+    {
+      "links": 19,
+      "faces": 81536,
+      "pieces": 28,
+      "pairs": 171,
+      "cgal_pairs": 0,
+      "items": {
+        "belt": {
+          "color": "#cf3442",
+          "id": "belt",
+          "kind": "belt",
+          "styles": []
+        },
+        "bracelet": {
+          "color": "#c3cdda",
+          "id": "bracelet",
+          "kind": "bracelet",
+          "styles": []
+        },
+        "dress": {
+          "color": "#2e61b4",
+          "id": "dress",
+          "kind": "dress",
+          "styles": [
+            "short_sleeve"
+          ]
+        },
+        "glasses": {
+          "color": "#deb34f",
+          "id": "glasses",
+          "kind": "glasses",
+          "styles": []
+        },
+        "hat": {
+          "color": "#222432",
+          "id": "hat",
+          "kind": "hat",
+          "styles": []
+        }
+      },
+      "sha256": "1279c62431c2ed60ffa5dca5c8b8946d4bd13526673be6d83f7bcb104cf59150",
+      "kib": 161084,
+      "ms": 4825.518555
+    },
+    {
+      "links": 19,
+      "faces": 81536,
+      "pieces": 28,
+      "pairs": 171,
+      "cgal_pairs": 0,
+      "items": {
+        "belt": {
+          "color": "#cf3442",
+          "id": "belt",
+          "kind": "belt",
+          "styles": []
+        },
+        "bracelet": {
+          "color": "#c3cdda",
+          "id": "bracelet",
+          "kind": "bracelet",
+          "styles": []
+        },
+        "dress": {
+          "color": "#2e61b4",
+          "id": "dress",
+          "kind": "dress",
+          "styles": [
+            "short_sleeve"
+          ]
+        },
+        "glasses": {
+          "color": "#deb34f",
+          "id": "glasses",
+          "kind": "glasses",
+          "styles": []
+        },
+        "hat": {
+          "color": "#222432",
+          "id": "hat",
+          "kind": "hat",
+          "styles": []
+        }
+      },
+      "sha256": "3238f628572a2c20e55079d22099f95b9ebbc92ab0a3a1d97e06fa53a9913100",
+      "kib": 37220,
+      "ms": 560.615074
+    },
+    {
+      "links": 19,
+      "faces": 81536,
+      "pieces": 28,
+      "pairs": 171,
+      "cgal_pairs": 0,
+      "items": {
+        "belt": {
+          "color": "#cf3442",
+          "id": "belt",
+          "kind": "belt",
+          "styles": []
+        },
+        "bracelet": {
+          "color": "#c3cdda",
+          "id": "bracelet",
+          "kind": "bracelet",
+          "styles": []
+        },
+        "dress": {
+          "color": "#235456",
+          "id": "dress",
+          "kind": "dress",
+          "pattern": "check",
+          "styles": [
+            "short_sleeve"
+          ],
+          "trim": "#cfb990"
+        },
+        "glasses": {
+          "color": "#deb34f",
+          "id": "glasses",
+          "kind": "glasses",
+          "styles": []
+        },
+        "hat": {
+          "color": "#222432",
+          "id": "hat",
+          "kind": "hat",
+          "styles": []
+        }
+      },
+      "sha256": "3238f628572a2c20e55079d22099f95b9ebbc92ab0a3a1d97e06fa53a9913100",
+      "kib": 37052,
+      "ms": 686.719065
+    },
+    {
+      "links": 20,
+      "faces": 84600,
+      "pieces": 38,
+      "pairs": 190,
+      "cgal_pairs": 0,
+      "items": {
+        "belt": {
+          "color": "#cf3442",
+          "id": "belt",
+          "kind": "belt",
+          "styles": []
+        },
+        "bracelet": {
+          "color": "#c3cdda",
+          "id": "bracelet",
+          "kind": "bracelet",
+          "styles": []
+        },
+        "dress": {
+          "color": "#235456",
+          "id": "dress",
+          "kind": "dress",
+          "pattern": "check",
+          "styles": [
+            "short_sleeve"
+          ],
+          "trim": "#cfb990"
+        },
+        "glasses": {
+          "color": "#deb34f",
+          "id": "glasses",
+          "kind": "glasses",
+          "styles": []
+        },
+        "hat": {
+          "color": "#222432",
+          "id": "hat",
+          "kind": "hat",
+          "styles": []
+        },
+        "lapel": {
+          "color": "#b7233a",
+          "id": "lapel",
+          "kind": "brooch",
+          "styles": []
+        }
+      },
+      "sha256": "ecea7435940b5124cc40505501566f10a1c43061ec95cec2e2c0a535105760fe",
+      "kib": 36656,
+      "ms": 685.931758
+    },
+    {
+      "links": 19,
+      "faces": 81536,
+      "pieces": 28,
+      "pairs": 171,
+      "cgal_pairs": 0,
+      "items": {
+        "belt": {
+          "color": "#cf3442",
+          "id": "belt",
+          "kind": "belt",
+          "styles": []
+        },
+        "bracelet": {
+          "color": "#bd573a",
+          "id": "bracelet",
+          "kind": "bracelet",
+          "scale": 1.04,
+          "styles": []
+        },
+        "dress": {
+          "color": "#235456",
+          "id": "dress",
+          "kind": "dress",
+          "pattern": "check",
+          "styles": [
+            "short_sleeve"
+          ],
+          "trim": "#cfb990"
+        },
+        "glasses": {
+          "color": "#deb34f",
+          "id": "glasses",
+          "kind": "glasses",
+          "styles": []
+        },
+        "hat": {
+          "color": "#222432",
+          "id": "hat",
+          "kind": "hat",
+          "styles": []
+        }
+      },
+      "sha256": "644355cb54dc4c028e7e01fed556965d50097eff9ce169ab5741686161b7a235",
+      "kib": 36528,
+      "ms": 603.823308
+    }
+  ],
+  "rejections": [
+    {
+      "id": "wear_rosette",
+      "code": 1,
+      "reason": "event replay"
+    },
+    {
+      "id": "old",
+      "code": 1,
+      "reason": "stale revision"
+    },
+    {
+      "id": "wrong_owner",
+      "code": 1,
+      "reason": "wrong actor"
+    },
+    {
+      "id": "close",
+      "code": 2,
+      "reason": "FAIL"
+    },
+    {
+      "id": "far",
+      "code": 1,
+      "reason": "socket offset budget"
+    },
+    {
+      "id": "blocked",
+      "code": 2,
+      "reason": "FAIL"
+    },
+    {
+      "id": "sleeve",
+      "code": 2,
+      "reason": "FAIL"
+    },
+    {
+      "id": "missing",
+      "code": 1,
+      "reason": "missing item"
+    },
+    {
+      "id": "duplicate",
+      "code": 1,
+      "reason": "item conflict or budget"
+    },
+    {
+      "id": "limit",
+      "code": 1,
+      "reason": "invalid hinge or joint limit"
+    },
+    {
+      "id": "unsafe_field",
+      "code": 1,
+      "reason": "unexpected key parent"
+    }
+  ],
+  "pose_probes": 303,
+  "competing_commits": 1,
+  "tamper_rejections": 2
+}

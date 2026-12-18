@@ -18,5 +18,6 @@ void equip(Outfit&,Models&,const JsonV& item,FieldResult* design=nullptr);
 Outfit generate(Models&,const Create&,const fs::path& dir);
 void create(const Create&);
 void apply(const fs::path& model,const fs::path& world,const fs::path& event);
+void verifyHistory(const fs::path& world);
 int wardrobeCommand(int argc,char** argv);
 } // namespace outfit

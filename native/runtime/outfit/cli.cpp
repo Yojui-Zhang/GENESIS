@@ -67,7 +67,9 @@ int main(int argc,char** argv)try{
     if(argc>=2 && string(argv[1])=="rig")return rigCheck(argc,argv);
     if(argc>=2 && string(argv[1])=="render")return renderCommand(argc,argv);
     if(argc>=2 && string(argv[1])=="create")return wardrobeCommand(argc,argv);
-    throw std::invalid_argument("genesis-outfit rig RIG.json NEW_DIR [POSE.json]");
+    if(argc==5 && string(argv[1])=="apply"){outfit::apply(argv[2],argv[3],argv[4]);return 0;}
+    if(argc==3 && string(argv[1])=="verify"){verifyHistory(argv[2]);return 0;}
+    throw std::invalid_argument("genesis-outfit create|rig|render|apply MODEL WORLD INTENT.json|verify WORLD");
 }catch(const outfit::ClearanceError& e){
     std::cerr<<e.what()<<'\n';return e.code;
 }catch(const std::exception& e){
