@@ -18,21 +18,33 @@ from train_layers import save
 from wear_samples import CACHE
 
 
-def dataset(root, split, device, limit):
-    n, rows = records(root, split)
-    rows = rows[:limit]
-    images = torch.empty((len(rows), 3, n, n), dtype=torch.uint8)
-    targets = torch.empty((len(rows), n//2, n, n), dtype=torch.uint8)
-    def load(k):
-        row = rows[k]
-        for ext, buffer in [("img", images), ("udf", targets)]:
-            src = root/(row["id"]+"."+ext)
-            array = read_plane(src, row["hashes"][ext], tuple(buffer.shape[1:]))
-            buffer[k].numpy()[:] = array
-    with ThreadPoolExecutor(4) as pool:
-        list(pool.map(load, range(len(rows))))
-    tags = torch.tensor([labels(r) for r in rows], device=device)
-    return images.to(device), targets.to(device), tags
+class Maps:
+    """Keep the index on the host. Only expand the current batch's compressed planes."""
+
+    def __init__(self, root: Path, rows: list[dict], n: int, device: torch.device, pool: ThreadPoolExecutor):
+        self.root, self.rows, self.side = root, rows, n
+        self.device, self.pool = device, pool
+        self.tags = torch.tensor([labels(r) for r in rows])
+
+    def __len__(self):
+        return len(self.rows)
+
+    def __getitem__(self, idx: torch.Tensor):
+        n = self.side
+        def allocate(channels):
+            return torch.empty((len(idx), channels, n, n), dtype=torch.uint8, pin_memory=self.device.type == "cuda")
+        images, targets = allocate(3), allocate(n//2)
+
+        def load(pair):
+            k, i = pair
+            row = self.rows[i]
+            for ext, buffer in (("img", images), ("udf", targets)):
+                src = self.root / (row["id"]+"."+ext)
+                buffer[k].numpy()[:] = read_plane(src, row["hashes"][ext], tuple(buffer.shape[1:]))
+
+        list(self.pool.map(load, enumerate(idx.tolist())))
+        return tuple(buf.to(self.device, non_blocking=True)
+                     for buf in (images, targets, self.tags.index_select(0, idx)))
 
 
 @torch.inference_mode()
@@ -41,7 +53,8 @@ def evaluate(model, data, batch, modes):
     probes = {}
     for mode in modes:
         scores = []
-        for x, y, tags in zip(*(v.split(batch) for v in data)):
+        for lo in range(0, len(data), batch):
+            x, y, tags = data[torch.arange(lo, min(lo+batch, len(data)))]
             x = x.float()/255
             if mode == "front":
                 x[:, 1:] = 0
@@ -78,7 +91,7 @@ def export(out, cfg):
     atomic_bytes(out/"manifest.json", json.dumps(info, indent=2).encode())
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
     p.add_argument("--data", type=Path, default=CACHE)
@@ -91,20 +104,27 @@ def main():
     p.add_argument("--stop-after", type=int)
     p.add_argument("--device", default="cuda")
     p.add_argument("--resume", action="store_true")
-    a = p.parse_args()
+    p.add_argument("--workers", type=int, default=4, choices=range(1, 9))
+    a = p.parse_args(argv)
     if not (0 < a.epochs <= 10000 and 1 <= a.batch <= 64 and .0 < a.lr <= .1 and
             (a.limit is None or a.limit > 0) and (a.stop_after is None or 0 < a.stop_after < a.epochs)):
         p.error("training budget")
+    with ThreadPoolExecutor(a.workers) as pool:
+        train_field(a, pool)
+
+
+def train_field(a, pool):
     torch.manual_seed(a.seed)
     device = torch.device(a.device)
     torch.use_deterministic_algorithms(True)
     if device.type == "cuda":
         torch.cuda.set_device(device.index or 0)
+    data_hash = digest(a.data/"index.json")
     n, train = records(a.data, "train")
     nv, val = records(a.data, "val")
-    if nv != n:
-        raise ValueError("map grid mismatch")
-    cfg = dict(format=FORMAT, labels=LABELS, data=digest(a.data/"index.json"), band=BAND, side=n,
+    if nv != n or data_hash != digest(a.data/"index.json"):
+        raise ValueError("map grid or index mismatch")
+    cfg = dict(format=FORMAT, labels=LABELS, data=data_hash, band=BAND, side=n,
                width=a.width, train=len(train[:a.limit]), val=len(val[:a.limit]), seed=a.seed, lr=a.lr,
                epochs=a.epochs, batch=a.batch, limit=a.limit,
                supervision="draped-mesh-udf", units="m", center=[0, 0, .86], extent=[1.92, .96, 1.92])
@@ -127,20 +147,20 @@ def main():
     else:
         a.out.mkdir(parents=True)
     print(json.dumps(cfg), flush=True)
-    training = dataset(a.data, "train", device, a.limit)
-    validation = dataset(a.data, "val", device, a.limit)
-    m = len(training[0])
-    print("loaded seconds", time.monotonic()-start, "parameters", sum(p.numel() for p in model.parameters()), flush=True)
+    training = Maps(a.data, train[:a.limit], n, device, pool)
+    validation = Maps(a.data, val[:a.limit], n, device, pool)
+    m = len(training)
+    print("indexed seconds", time.monotonic()-start, "parameters", sum(p.numel() for p in model.parameters()), flush=True)
     for epoch in range(begin, a.epochs):
         model.train()
-        order = torch.randperm(m, generator=rng, device=device)
+        order = torch.randperm(m, generator=rng, device=device).cpu()
         sums = torch.zeros(3, device=device)
         for i, idx in enumerate(order.split(a.batch)):
             frac = (epoch+i*a.batch/m)/a.epochs
             lr = a.lr*(.04+.96*(.5+.5*math.cos(math.pi*frac)))*min(1., (1+epoch+i*a.batch/m)/3.)
             for group in opt.param_groups:
                 group["lr"] = lr
-            x, y, tags = (buf.index_select(0, idx) for buf in training)
+            x, y, tags = training[idx]
             x, y = augment(x.float()/255, y)
             opt.zero_grad(set_to_none=True)
             err, geo, sem = loss(*model(x), y, tags)

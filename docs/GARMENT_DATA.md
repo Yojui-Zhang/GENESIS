@@ -99,6 +99,12 @@ build/runtime/bin/genesis-drape workspace/p3/v1/deploy workspace/p3/two --sheet 
 
 八組都 20/20 通過此靜態檢查，皆完成各自預算。採 fair8_65 作主測，以 0.15 個百分點 F@10 的開發組差距換取較低的平均距離及法線角度，另報延遲。原生命令加 `--fit --collider workspace/p3/body-fit2 --iso .6 --gap-mm 2 --push-mm 2 --smooth 6 --refine 8 --local --regularize .65 --strict`。正式協議見 [W05](P0_WEARABLES_PROTOCOL.md)。
 
+## ADR-W08　距離標籤按批次解壓
+
+G2、R12–15。資料已按樣本獨立壓縮及雜湊，直接用 `--workers 4` 依取樣順序讀取，每次重查 SHA-256。記憶體保留索引、標籤和打散順序，解壓的場只隨批次與解析度成長。若擴到多磁碟讀取受限，對照分片或順序預取，同資料次序和精度下不得改變結果。
+
+GTX 1080 Ti，seed 17、160²、2615/173 件、`--epochs 72 --batch 8 --stop-after 1`。比較 [原訓練器](https://github.com/Yojui-Zhang/GENESIS/blob/c475bb9/scripts/train_wear.py) 與按批讀取。PyTorch 峰值 allocated 7,356,133,888 → 1,430,633,472 bytes，GNU time 最高 RSS 6,183,476 → 1,455,708 KiB。含啟動首輪 39.94 → 30.19 秒，含舊流程的一次預載成本。兩次以 `torch.equal` 比較所有模型與 AdamW 張量、亂數、順序與驗證值均一致，場誤差 0.2117774784564972。此對照只改讀取方式。
+
 ## W05　官方測試切分
 
 按 [c3f9179 預先登記](https://github.com/Yojui-Zhang/GENESIS/blob/c3f9179/docs/P0_WEARABLES_PROTOCOL.md) 執行。[全 165 件、13 種配置、配對差與逐件結果](results_wearables/heldout.json) 保留 2 件裁切樣本。中斷後採同一凍結執行檔完整重跑，前 97 件的狀態與三位小數 F 日誌相同，未依結果重選。重現時在評測命令使用 `--binary workspace/p3/locked/fair/bin/genesis-drape` 或核對相同摘要的建置。
