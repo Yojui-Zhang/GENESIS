@@ -93,6 +93,15 @@ def score(row, *, a, n):
     img = read_plane(a.data/(name+".img"), row["hashes"]["img"], (3, n, n))
     meta = dict(id=name, category=row["category"], cropped_vertices=row["cropped_vertices"],
                 source=row["source"], observations=row["hashes"]["img"])
+    cache = a.out/"observations"/(name+".json")
+    if not cache.resolve().is_relative_to((a.out/"observations").resolve()):
+        raise ValueError("unsafe design ID")
+    if a.resume and cache.exists():
+        entry = json.loads(cache.read_text())
+        if (entry["protocol"] != a.frozen or any(entry["row"][k] != v for k, v in meta.items()) or
+                list(entry["row"]["methods"]) != a.variant):
+            raise ValueError("attempted to mix evaluation protocols")
+        return entry["row"]
     cases = {}
     if a.original_contacts:
         with np.load(a.original/"body.npz", allow_pickle=False) as src:
@@ -138,7 +147,9 @@ def score(row, *, a, n):
                 result.rename(a.out/(name+"-"+key))
         if a.keep:
             (root/"views.png").rename(a.out/(name+".png"))
-    return dict(**meta, methods=cases)
+    item = dict(**meta, methods=cases)
+    atomic_bytes(cache, json.dumps(dict(protocol=a.frozen, row=item), allow_nan=False).encode())
+    return item
 
 
 def summarize(rows, keys):
@@ -177,6 +188,7 @@ def main():
     p.add_argument("--samples", type=int, choices=[2048, 4096, 8192], default=8192)
     p.add_argument("--workers", type=int, choices=range(1, 7), default=4)
     p.add_argument("--keep", action="store_true")
+    p.add_argument("--resume", action="store_true", help="Resume identical protocol after interruption")
     p.add_argument("--original-contacts", action="store_true")
     a = p.parse_args()
     if a.split == "test" and (a.per_class or a.samples != 8192):
@@ -189,18 +201,25 @@ def main():
         p.error("reference set changed")
     if digest(a.original/"body.npz") != json.loads((a.original/"index.json").read_text())["body"]:
         p.error("original body digest")
-    a.out.mkdir(parents=True)
+    a.out.mkdir(parents=True, exist_ok=a.resume)
     cfg = dict(format="wear-mesh-eval-v1", binary=digest(a.binary), data=digest(a.data/"index.json"),
                model=digest(a.model/"manifest.json"), collider=digest(a.collider/"manifest.json"),
                variants={k: VARIANTS[k] for k in a.variant}, split=a.split, original=a.original_contacts,
                samples=a.samples, subjects=[r["id"] for r in rows])
-    atomic_bytes(a.out/"protocol.json", json.dumps(cfg, indent=2).encode())
+    protocol = a.out/"protocol.json"
+    if a.resume:
+        if a.keep or (a.out/"scores.json").exists() or json.loads(protocol.read_text()) != cfg:
+            p.error("resume only an unfinished identical protocol without --keep")
+    else:
+        atomic_bytes(protocol, json.dumps(cfg, indent=2).encode())
+    (a.out/"observations").mkdir(exist_ok=a.resume)
+    a.frozen = digest(protocol)
     cases = []
     with ProcessPoolExecutor(a.workers) as pool:
         for item in pool.map(partial(score, a=a, n=n), rows):
             cases.append(item)
             print(len(cases), item["id"], *(f"{k} {v['status']} {v['f10']:.3f}" for k, v in item["methods"].items()), flush=True)
-    if (digest(a.binary), digest(a.model/"manifest.json"), digest(a.collider/"manifest.json")) != (
+    if digest(protocol) != a.frozen or (digest(a.binary), digest(a.model/"manifest.json"), digest(a.collider/"manifest.json")) != (
             cfg["binary"], cfg["model"], cfg["collider"]):
         raise ValueError("protocol artifacts changed during evaluation")
     report = dict(**cfg, summary=summarize(cases, a.variant), cases=cases,
