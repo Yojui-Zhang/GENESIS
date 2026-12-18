@@ -1,8 +1,10 @@
 # GENESIS 研發總計畫
 
+> 唯一現行架構與路線見 [AL-1.0](docs/ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
+
 ## 現行順序
 
-依發起人最近指示，**P0 先驗證 G2**，達到幾何、語意可控、局部編輯和穿模門檻後，才依序擴展 G3、G4、G5 等工作。G1 先支援必要的幾何條件。M1、M2 和 [MAB-1.1](AGENTS.md) 各項驗收維持獨立。每小段檢查測試、清理碰到的重複程式、提交及核對 GitHub。
+方案 3 已核准。WP-A 共同契約 → WP-B 最小垂直切片 → WP-C 有向拓撲，並行必要 WP-D 資源接口。G2 稀疏編解碼、條件生成、局部精修與穿模各自驗收後，先完成 G2 統一主幹，再依 AL-1.0 §6 推進。
 
 - [本輪架構決策與分組實驗](docs/G2_DECISIONS.md) 說明 v2 建議的取捨、可證偽假設與退出條件。
 - [表面](docs/P0_SURFACE.md)、[深度](docs/P0_DEPTH.md)、[分層幾何與文字](docs/P0_LAYERS_PROTOCOL.md)、[服裝測量](docs/GARMENT_DATA.md)、[穿模](docs/CONTACT.md)、[可編輯配件](docs/OUTFIT.md) 各自追蹤。測試或訓練產物不能當作整個 G2 達標。
@@ -19,7 +21,7 @@
 
 | 閱讀目的 | 文件 |
 |---|---|
-| 確認硬目標、權責與歷史 | [MAB-1.1](AGENTS.md) 是唯一總綱。[v0.9.0 基線盤點](BASELINE_AUDIT.md) 保留歷史語境 |
+| 確認硬目標、權責與歷史 | [MAB-1.1](AGENTS.md) 是原始需求總綱。[v0.9.0 基線盤點](BASELINE_AUDIT.md) 保留歷史語境 |
 | 決定先後順序、交付與停止條件 | 本文 |
 | 選框架、定介面、處理提交、重播與失敗 | [架構與技術決策草案](docs/ARCHITECTURE_PLAN.md) |
 | 直接接手第一批 G2 實驗 | [G2 實施與驗收手冊](docs/G2_IMPLEMENTATION_PLAN.md) |

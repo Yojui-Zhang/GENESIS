@@ -1,5 +1,7 @@
 # GENESIS 品質優先研發計畫
 
+> 唯一現行架構與路線見 [AL-1.0](ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
+
 最新 P0 執行紀錄見 [第二階段深度重建](P0_DEPTH.md)。第一階段見 [真實掃描、局部精修與拓撲驗證](P0_SURFACE.md)。
 
 規劃稿 2，2026-12-15，父基線 MAB-1.1、Lite v0.10.1、production-wtjButX4。這是執行順序與實驗提案，未修改硬目標。下列樣本數、時長和判定方法都是可校準的 METHOD，須在正式測試前固定。

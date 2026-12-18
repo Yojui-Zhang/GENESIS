@@ -1,5 +1,7 @@
 # G2 自主生成與迭代精修實施手冊
 
+> 唯一現行架構與路線見 [AL-1.0](ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
+
 最新格式 4 的重訓數據與限制見 [多輪精修對照](G2_MULTIPASS.md)。
 
 [總計畫](../PROJECT_PLAN.md) · [架構草案](ARCHITECTURE_PLAN.md) · [歷史報告](G2_QUALITY_v0.10.1.md)
