@@ -91,3 +91,26 @@ def test_preserve_two_hits_in_one_fraction_bin_with_bounded_shift(tmp_path):
     assert np.all(np.diff(labels.fraction.reshape(-1, 2), axis=1) == 1/65536)
     np.concatenate([plane(z+i*3.e-7) for i in (1, 2, 3)]).tofile(src)
     assert "unresolved" in run(src, tmp_path/"bad", mode="scan", fails=True)
+
+
+def test_indexed_slice_links_replay_and_reject_wrong_source(tmp_path):
+    from genesis_lite.gre.layers.face_links import write_links
+
+    src = tmp_path/"raw"
+    vertices = np.vstack([plane(0)[[0, 1, 2, 5]], plane(.002)[[0, 1, 2, 5]]])
+    faces = np.array([[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]])
+    vertices[faces].tofile(src)
+    run(src, tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    labels = tmp_path/"labels"
+    write_links(vertices, faces, payload, labels)
+    raw = labels.read_bytes()
+    assert len(raw) == 36+800 and raw[36:].count(255) == 80
+    src.unlink()
+    args = ["--sheet", "--links", labels]
+    info = run(payload, tmp_path/"replay", *args, mode="decode")
+    assert info["explicit_links"] and info["unpaired_face_hits"] == 80
+    assert trimesh.load_mesh(tmp_path/"replay/mesh.obj", process=False).body_count == 2
+    for bad in [raw[:-1], raw[:4]+bytes(32)+raw[36:], raw[:36]+bytes(800)]:
+        labels.write_bytes(bad)
+        run(payload, tmp_path/"refused", *args, mode="decode", fails=True)

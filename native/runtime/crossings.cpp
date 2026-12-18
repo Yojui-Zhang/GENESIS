@@ -1,5 +1,6 @@
 #include "directed_sheet.hpp"
 #include "directed_rays.hpp"
+#include <openssl/sha.h>
 #include <chrono>
 #include <charconv>
 #include <iostream>
@@ -16,10 +17,11 @@ int number(const std::string& str,int max){
 int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
-    check(argc>=4,"genesis-crossings scan|encode|decode INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet]]");
+    check(argc>=4,"genesis-crossings scan|encode|decode INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--links FILE]]]");
     std::string mode=argv[1];
     check(mode=="scan" || mode=="encode" || mode=="decode","invalid mode");
     bool preview=true,directed=false,sheet=false;
+    fs::path links;
     int n=70,limit=1000000,faces=1000000;
     for(int i=4;i<argc;++i) {
         std::string key=argv[i];
@@ -27,13 +29,18 @@ int main(int argc,char** argv) try {
         if(key=="--directed"){directed=true;continue;}
         if(key=="--no-preview"){preview=false;continue;}
         check(++i<argc,"missing value");
-        if(key=="--side" && mode!="decode") n=number(argv[i],513);
+        if(key=="--links" && links.empty()){
+            links=argv[i];
+            check(!links.empty(),"empty links path");
+        }
+        else if(key=="--side" && mode!="decode") n=number(argv[i],513);
         else if(key=="--max-events") limit=number(argv[i],3000000);
         else if(key=="--max-faces") faces=number(argv[i],5000000);
         else throw std::invalid_argument("invalid option");
     }
     check(n>=4,"resolution too low");
     check(!sheet || (directed && mode!="scan"),"--sheet needs directed mesh output");
+    check(links.empty() || (sheet && mode=="decode"),"--links needs sheet decode");
     Stage stage(argv[3]);
     Json::Value log;
     log["format"]=directed?"GXD1":"GXR1";
@@ -52,7 +59,17 @@ int main(int argc,char** argv) try {
     auto encoded=Clock::now();
     if(mode!="scan"){
         if(directed && !sheet) requireSolid(rays);
-        auto mesh=sheet?SheetBuilder(rays,faces).sheet(log):PatchBuilder(rays,faces).build(log);
+        std::vector<uint8_t> labels;
+        if(!links.empty()){
+            auto raw=read<uint8_t>(links,36+4*rays.events);
+            auto payload=read<uint8_t>(argv[2],12+sizeof(DirectedHit)*rays.events);
+            unsigned char hash[SHA256_DIGEST_LENGTH];
+            SHA256(payload.data(),payload.size(),hash);
+            check(std::string(raw.begin(),raw.begin()+4)=="GXL1" &&
+                  std::equal(hash,hash+sizeof(hash),raw.begin()+4),"face link digest mismatch");
+            labels.assign(raw.begin()+36,raw.end());
+        }
+        auto mesh=sheet?SheetBuilder(rays,faces).sheet(log,labels):PatchBuilder(rays,faces).build(log);
         writeMesh(stage.path,mesh,log,preview);
     }
     log["encode_or_read_ms"]=std::chrono::duration<double,std::milli>(encoded-start).count();

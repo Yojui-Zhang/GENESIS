@@ -37,6 +37,20 @@ struct SheetBuilder : PatchBuilder {
         walk(walk,0,m);
         connectFace(pairs);
     }
+    // Labels are local ranks in ascending GXD1 hit order, or 255 for an
+    // open end. No source vertices or triangle indices reach the decoder.
+    void linkedFace(Event* e,int m,const uint8_t* links){
+        check(m<=96,"sheet face event budget");
+        std::sort(e,e+m,[](const Event& a,const Event& b){return a.index<b.index;});
+        Pairs pairs;
+        for(int i=0;i<m;++i){
+            int j=links[i];
+            if(j==255){++ends;continue;}
+            check(j<m && j!=i && links[j]==i && e[i].enter!=e[j].enter,"invalid directed face links");
+            if(i<j) pairs.emplace_back(e[i],e[j]);
+        }
+        connectFace(pairs);
+    }
     void strip(const std::vector<int>& path,const Coord& cell){
         // Leave the final segment open. The same measured face arc is used
         // by both incident cells, with opposite winding.
@@ -52,12 +66,15 @@ struct SheetBuilder : PatchBuilder {
         for(size_t i=1;i<path.size();++i) mesh.faces.push_back({id,path[i-1],path[i]});
         ++chains;
     }
-    Mesh sheet(Json::Value& info){
+    Mesh sheet(Json::Value& info,const std::vector<uint8_t>& links){
         events();
+        check(links.empty() || links.size()==perimeter.size(),"wrong face link count");
+        info["explicit_links"]=!links.empty();
         for(size_t a=0,b;a<perimeter.size();a=b){
             b=a+1;
             while(b<perimeter.size() && perimeter[b].face==perimeter[a].face) ++b;
-            pairSheet(perimeter.data()+a,int(b-a));
+            if(links.empty()) pairSheet(perimeter.data()+a,int(b-a));
+            else linkedFace(perimeter.data()+a,int(b-a),links.data()+a);
         }
         std::vector<Event>().swap(perimeter);
         std::sort(arcs.begin(),arcs.end(),[](const Arc& a,const Arc& b){
