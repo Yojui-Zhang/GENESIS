@@ -1,0 +1,74 @@
+#pragma once
+#include "crossing_rays.hpp"
+
+namespace crossings {
+// GXD1 stores only active edge events. Edge = column*n + interval.
+// Fraction is a midpoint in one of 65536 bins. Signed normals carry winding.
+struct DirectedHit {
+    uint32_t edge;
+    uint16_t fraction;
+    int16_t normal[3];
+};
+static_assert(sizeof(DirectedHit)==12);
+
+inline void writeDirected(const Rays& rays,const fs::path& file){
+    std::ofstream out(file,std::ios::binary);
+    uint32_t header[]={uint32_t(rays.n),uint32_t(rays.events)};
+    out.write("GXD1",4);
+    out.write(reinterpret_cast<const char*>(header),sizeof(header));
+    for(size_t col=0;col<rays.columns.size();++col){
+        int64_t last=-1;
+        for(const auto& h:rays.columns[col]){
+            const int64_t bin=int64_t(h.t*65536.);
+            check(bin>last,"unresolved directed layers");
+            last=bin;
+            DirectedHit hit{uint32_t(col*rays.n+(bin>>16)),uint16_t(bin),{}};
+            for(int d=0;d<3;++d){
+                int q=int(std::round(h.normal[d]*32767));
+                if(!q && d==int(col)/(rays.n*rays.n)) q=h.normal[d]<0?-1:1;
+                hit.normal[d]=int16_t(q);
+            }
+            out.write(reinterpret_cast<const char*>(&hit),sizeof(hit));
+        }
+    }
+    out.close();
+    check(bool(out),"cannot write GXD1");
+}
+
+inline Rays loadDirected(const fs::path& file,size_t limit){
+    std::ifstream in(file,std::ios::binary);
+    char magic[4];
+    uint32_t head[2];
+    check(bool(in.read(magic,4)) && std::string(magic,4)=="GXD1" &&
+          bool(in.read(reinterpret_cast<char*>(head),sizeof(head))),"invalid GXD1 header");
+    check(head[0]>=4 && head[0]<=513 && head[1]>0 && head[1]<=limit &&
+          fs::file_size(file)==12+sizeof(DirectedHit)*head[1],"invalid GXD1 size");
+    int n=int(head[0]);
+    Rays rays(n);
+    int64_t last=-1;
+    for(unsigned i=0;i<head[1];++i){
+        DirectedHit h;
+        check(bool(in.read(reinterpret_cast<char*>(&h),sizeof(h))),"short GXD1");
+        int64_t key=(int64_t(h.edge)<<16)+h.fraction;
+        check(key>last && h.edge<uint32_t(3*n*n*n) && h.edge%n!=unsigned(n-1),"invalid directed edge");
+        last=key;
+        int col=int(h.edge)/n;
+        check(col%n>0 && col%n<n-1 && col/n%n>0 && col/n%n<n-1,"outer directed ray");
+        Vec normal{};
+        for(int d=0;d<3;++d) normal[d]=h.normal[d]/32767.;
+        check(std::abs(dot(normal,normal)-1)<.00006 && normal[col/(n*n)]!=0,"invalid directed normal");
+        rays.columns[col].push_back({h.edge%n+(h.fraction+.5)/65536.,normal});
+        ++rays.events;
+    }
+    return rays;
+}
+
+inline void requireSolid(const Rays& rays){
+    for(size_t i=0;i<rays.columns.size();++i){
+        const auto& col=rays.columns[i];
+        check(col.size()%2==0,"odd directed ray in solid");
+        for(size_t k=0;k<col.size();++k)
+            check((col[k].normal[i/(rays.n*rays.n)]<0)==(k%2==0),"directed winding conflict in solid");
+    }
+}
+} // namespace crossings

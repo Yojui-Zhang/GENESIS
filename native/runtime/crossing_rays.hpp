@@ -27,7 +27,7 @@ struct Rays {
     int index(int d,int i,int j) const { return (d*n+i)*n+j; }
     double position(int d,double x) const { return (x+shift[d])*2/(n-1)-1; }
 
-    void finish(){
+    void finish(bool directed=false){
         for(size_t i=0;i<columns.size();++i){
             auto& hits=columns[i];
             if(hits.empty()) continue;
@@ -37,6 +37,11 @@ struct Rays {
             for(size_t a=0,b;a<hits.size();a=b){
                 b=a+1;
                 while(b<hits.size() && hits[b].t-hits[a].t<=coincidence) ++b;
+                if(directed){
+                    check(b==a+1,"ambiguous coincident directed events");
+                    hits[w++]=hits[a];
+                    continue;
+                }
                 if((b-a)%2==0) continue;
                 auto h=hits[a];
                 if((h.normal[d]<0) != (w%2==0)){
@@ -45,7 +50,7 @@ struct Rays {
                 }
                 hits[w++]=h;
             }
-            check(w%2==0,"odd ray parity: open or ambiguous source");
+            check(directed || w%2==0,"odd ray parity: open or ambiguous source");
             collapsed+=hits.size()-w;
             hits.resize(w);
             events+=w;
@@ -130,7 +135,7 @@ inline Rays load(const fs::path& path,size_t limit){
 }
 
 // Offline only. Project the mesh, retaining every ordered crossing, not just extrema.
-inline Rays scan(const fs::path& path,int n,size_t limit){
+inline Rays scan(const fs::path& path,int n,size_t limit,bool directed=false){
     const auto bytes=fs::file_size(path);
     check(bytes>0 && bytes%36==0 && bytes/36<=2000000,"invalid triangle count");
     std::ifstream in(path,std::ios::binary);
@@ -167,7 +172,7 @@ inline Rays scan(const fs::path& path,int n,size_t limit){
             }
         }
     }
-    result.finish();
+    result.finish(directed);
     return result;
 }
 } // namespace crossings

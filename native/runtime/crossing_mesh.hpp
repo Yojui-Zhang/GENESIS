@@ -64,7 +64,7 @@ struct PatchBuilder {
                         bool horizontal=d==(q+1)%3;
                         bool forward=horizontal?!high:bool(high);
                         int side=horizontal?(high?2:0):(high?1:3);
-                        perimeter.push_back({3*key(f)+q,id,side+(forward?t:1-t),forward==(k%2==0)});
+                        perimeter.push_back({3*key(f)+q,id,side+(forward?t:1-t),forward==(hit.normal[d]<0)});
                     }
                 }
             }

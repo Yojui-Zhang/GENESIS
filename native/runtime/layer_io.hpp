@@ -71,7 +71,7 @@ inline double dot(const Vec& a,const Vec& b) {
     return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 }
 
-inline void validate(Mesh& mesh) {
+inline size_t validate(Mesh& mesh,bool sheet=false) {
     if (mesh.faces.empty()) throw std::domain_error("empty mesh");
     std::unordered_map<uint64_t,int> edges;
     double volume=0;
@@ -91,15 +91,19 @@ inline void validate(Mesh& mesh) {
             }
         }
     }
-    for (auto [key,side]:edges) if(side) throw std::domain_error("open boundary");
+    size_t boundary=0;
+    for (auto [key,side]:edges) if(side) ++boundary;
+    if(sheet) return boundary;
+    if(boundary) throw std::domain_error("open boundary");
     if (!(std::abs(volume)>0)) throw std::domain_error("invalid volume");
     if (volume<0) for(auto& f:mesh.faces) std::swap(f[1],f[2]);
+    return 0;
 }
 
 inline void writeMesh(const fs::path& dir,const Mesh& mesh,Json::Value& log,bool preview,int digits=12) {
     log["faces"]=Json::UInt64(mesh.faces.size());
     log["vertices"]=Json::UInt64(mesh.points.size());
-    for(int e:topology(mesh)) log["euler"].append(e);
+    if(!log.isMember("boundary_edges")) for(int e:topology(mesh)) log["euler"].append(e);
     std::ofstream out(dir/"mesh.obj");
     out.precision(digits);
     for (auto v:mesh.points) out<<"v "<<v[0]<<" "<<v[1]<<" "<<v[2]<<'\n';

@@ -1,0 +1,80 @@
+"""Exercise native directed storage, winding, layer multiplicity and rejection."""
+import json
+from pathlib import Path
+import subprocess
+
+import numpy as np
+import pytest
+import trimesh
+
+from genesis_lite.gre.layers.directed import DirectedEdges
+
+BIN = Path("build/runtime/bin/genesis-crossings")
+pytestmark = pytest.mark.skipif(not BIN.is_file(), reason="build native runtime first")
+
+
+def run(src, dest, *args, mode="encode", fails=False):
+    cmd = [BIN, mode, src, dest, "--directed", "--no-preview", *args]
+    if mode != "decode":
+        cmd.extend(["--side", "16"])
+    result = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
+    if fails:
+        assert result.returncode == 1 and not dest.exists()
+        return result.stderr
+    assert not result.returncode, result.stderr
+    return json.loads((dest/"report.json").read_text())
+
+
+def plane(z):
+    points = np.array([[-.7, -.7, z], [.7, -.7, z], [.7, .7, z], [-.7, .7, z]], "<f4")
+    return points[[0, 1, 2, 0, 2, 3]]
+
+
+@pytest.mark.parametrize("reverse", [True, False])
+def test_directed_open_sheet(tmp_path, reverse):
+    src = tmp_path/"raw"
+    plane(0)[::-1 if reverse else 1].tofile(src)
+    assert "odd directed" in run(src, tmp_path/"solid", fails=True)
+    info = run(src, tmp_path/"out", "--sheet")
+    assert info["boundary_edges"] > 0 and info["unused_hits"] == 0 and "euler" not in info
+    m = trimesh.load_mesh(tmp_path/"out/mesh.obj", process=False)
+    assert np.all(m.face_normals[:, 2] * (-1 if reverse else 1) > .999)
+    assert not m.is_watertight and m.body_count == 1
+
+
+def test_subvoxel_pair_and_replay(tmp_path):
+    src = tmp_path/"pair"
+    np.concatenate([plane(0), plane(.002)[::-1]]).tofile(src)
+    info = run(src, tmp_path/"out", "--sheet")
+    assert info["max_events_per_edge"] == 2 and info["multi_crossing_edges"] == 100
+    mesh = trimesh.load_mesh(tmp_path/"out/mesh.obj", process=False)
+    assert mesh.body_count == 2 and not mesh.is_watertight
+    assert np.ptp(mesh.vertices[:, 2]) == pytest.approx(.002, abs=3.e-6)
+    payload = tmp_path/"out/crossings.bin"
+    assert payload.stat().st_size == 12 + 12*info["events"]
+    labels = DirectedEdges.read(payload)
+    assert labels.edges.shape == (100, 4)
+    assert np.all(labels.edges[:, 2:] == [7, 2])
+    assert np.all(np.diff(labels.offsets) == 2)
+    assert np.all(labels.normal[:, 2].reshape(-1, 2) == [1, -1])
+    src.unlink()
+    run(payload, tmp_path/"decoded", "--sheet", mode="decode")
+    assert (tmp_path/"decoded/mesh.obj").read_bytes() == (tmp_path/"out/mesh.obj").read_bytes()
+
+
+def test_directed_solid_and_guards(tmp_path):
+    src = tmp_path/"raw"
+    tris = trimesh.creation.box(extents=[1, 1, .004]).triangles.astype("<f4")
+    tris.tofile(src)
+    info = run(src, tmp_path/"out")
+    assert info["euler"] == [2] and info["orientation_reconciled"] == 0
+    tris[:, ::-1].tofile(src)
+    assert "winding" in run(src, tmp_path/"inverted", fails=True)
+    assert "budget" in run(src, tmp_path/"limit", "--max-events", "1", fails=True)
+    raw = (tmp_path/"out/crossings.bin").read_bytes()
+    for i, data in enumerate((raw[:-1], raw+b"x", raw[:12]+raw[12:24]+raw[12:24]+raw[36:],
+                              raw[:18]+bytes(6)+raw[24:], raw[:12]+b"\xff"*4+raw[16:])):
+        src.write_bytes(data)
+        with pytest.raises(ValueError):
+            DirectedEdges.read(src)
+        assert "invalid" in run(src, tmp_path/f"corrupt{i}", mode="decode", fails=True)
