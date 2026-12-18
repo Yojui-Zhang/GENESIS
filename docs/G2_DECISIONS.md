@@ -45,3 +45,40 @@ args=(--fine workspace/p2/fields64 --subset clean --epochs 280 --batch 16 --seed
 | G4 | [CoACD](https://github.com/SarahWeiii/CoACD) 代理可能封住空隙，[UniRig](https://github.com/VAST-AI-Research/UniRig) 骨架與權重另驗。檢查掃掠區間、視覺表面、質量慣性、關節、接觸及時間步。[MuJoCo 軟接觸](https://mujoco.readthedocs.io/en/stable/computation/index.html) 仍需量穿透。靜態資產不得直接開啟動態。 |
 | G5 | [INTACT](https://arxiv.org/abs/2607.26056)、[H-JEPA](https://arxiv.org/abs/2610.06805)、[Roll-JEPA](https://github.com/teee000/Roll-JEPA) 只列策略對照，分開估算編碼、決策、求解和記憶。以總綱兩動物反事實、離屏因果與重播測自主性。1–5 ms、85% 和 20M 都待本機驗證。 |
 | 世界與發版 | 延用唯一提交者、revision 與子資產摘要，保留控制、資料許可、鎖區及拒絕歷史。先做可讀舊版的增量契約，拒絕再建第二份可任意改寫的世界真值。單一 checkpoint 與跨專家共同表徵收益分開驗證。 |
+
+## 2b58a1f 實測與交接
+
+2026-12-18，父基線 7ba015a，G2 / R02、R09、R13–15。[完整分項、摘要與校驗碼](results_layers/codec_val.json) 只涵蓋 seed 17 的開發集。來源為 notjustchairs.ai 的 [Household Objects: Verified 3D](https://huggingface.co/datasets/leejason2025/njc-household)，CC BY 4.0，經正規化、重取樣與網格重建。未使用 test 或 unseen 選模型。
+
+| 36 件有參照重建 | 距離 % | F@0.5% | 法線 ° | 單連通 | 拓撲符合 |
+|---|---:|---:|---:|---:|---:|
+| 全域 192 維 | 1.827 | .317 | 41.06 | 12 | 6 |
+| 4³ × 3 | 1.368 | .410 | 37.22 | 11 | 8 |
+| 8³ × 12 | .762 | .700 | 25.27 | 14 | 8 |
+| 8³ × 12 加局部斜率 | .339 | .813 | 16.79 | 29 | 18 |
+| 8³ × 12 整體加厚半格 | 1.022 | .067 | 14.36 | 32 | 20 |
+| 64³ 取樣直接抽面 | .356 | .872 | 15.74 | 24 | 13 |
+
+8³ 編解碼器 657,995 參數，280 輪 211 秒，峰值 731 MB。33/36 距離改善，相對全域差 −1.065 百分點，配對 95% 區間 [−1.417, −.724]。九個偏移實驗為探索性，選 slope0 減去 0.35 格乘以 clamp((0.95−梯度長度)/0.6,0,1)，僅用於未鎖定的 patch-flow-v1，不和整體偏移並用。首件高腳椅從 10 個連通件降到 1，F@0.5% 從 .185 提高到 .910。局部修正仍可能誤封真孔。第一次對照期間重新建置造成摘要改變，已廢棄並固定程式完整重跑。離線重建先封外框，文字執行端在偏移後封外框，跨端偏移對照取距離外框兩格以上的內部。
+
+| 36 題繁中自由生成，無後續精修 | 單連通 | 四視角 CLIP top-1 |
+|---|---:|---:|
+| 全域，無偏移 / 整體 1 格 | 16 / 30 | 18 / 18 |
+| 8³，無偏移 / 整體 1 格 | 16 / 28 | 12 / 10 |
+| 8³，局部斜率 | 25 | 13 |
+
+均合法。固定 dev、16 步、guidance 1.5、兩種子 13/27，以 trial_forms.py 和 score_forms.py 評分。新流模型 320 輪、batch 16，舊版 1800 輪、batch 64，訓練預算不同。語意回歸未過，保留舊版 clean 部署。C++ 測「桌上花瓶」seed 43 時瓶身破洞，兩輪細節候選未過拓撲保護，回到 original64。材質與 3 幀動作渲染已執行。後續先比較多尺度條件流與跨區聯繫，再看未見類別與三種子。不得以重建成績替代自主生成。
+
+```bash
+# 沿用本文上方環境與已訓練的基準權重，使用未存在的輸出目錄
+.venv/bin/python scripts/probe_codec.py workspace/p4/val_stable --base workspace/p2/metric/cleancodec17/best.pt --candidate workspace/p4/patches17/best.pt --study-offsets --workers 5
+.venv/bin/python scripts/train_forms.py workspace/p2/form_data workspace/p4/patchflow17 --fine workspace/p2/fields64 --subset clean --codec workspace/p4/patches17/best.pt --batch 16 --epochs 320
+p=workspace/p4/patch17
+.venv/bin/python scripts/pack_forms.py "$p/production.pt" --production workspace/production-wtjButX4/train/production.pt --codec workspace/p4/patches17/best.pt --flow workspace/p4/patchflow17/best.pt --cell workspace/p2/study/wide17/best.pt --feedback workspace/p2/study/feedback17/best.pt
+.venv/bin/python scripts/export_native.py --production "$p/production.pt" --out "$p/deploy"
+.venv/bin/python scripts/verify_patch_flow.py "$p/production.pt" "$p/deploy"
+.venv/bin/python scripts/trial_forms.py "$p/deploy" workspace/p4/dev_slope --suite dev --mode coarse --guidance 1.5 --slope-offset
+.venv/bin/python scripts/score_forms.py workspace/p4/dev_slope
+```
+
+本機 bash scripts/build_runtime.sh 成功，bash scripts/test_cuda.sh 通過 134 項，1 項 Starlette 棄用警告。新流模型曾於第 5 輪暫停再以 --resume 恢復。兩例 C++ 對 PyTorch 最大場差 1.38e−7，內外號差異 0。部署包沿用材質及時間軸專家，未證實聯合學習收益。
