@@ -18,11 +18,12 @@ int number(const std::string& str,int max){
 int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
-    check(argc>=4,"genesis-crossings scan|encode|decode|examples INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--boundary FILE --boundary-sha HEX | --links FILE | --link-model FILE --link-sha HEX]]]");
+    check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]");
     std::string mode=argv[1];
-    bool examples=mode=="examples";
+    bool examples=mode=="examples" || mode=="structured";
     bool decode=mode=="decode" || examples;
     check(mode=="scan" || mode=="encode" || decode,"invalid mode");
+    bool trace=false;
     bool preview=true,directed=false,sheet=false;
     fs::path links,model,boundary;
     std::string boundarySha;
@@ -30,6 +31,7 @@ int main(int argc,char** argv) try {
     int n=70,limit=1000000,faces=1000000;
     for(int i=4;i<argc;++i) {
         std::string key=argv[i];
+        if(key=="--trace-links"){trace=true;continue;}
         if(key=="--sheet"){sheet=true;continue;}
         if(key=="--directed"){directed=true;continue;}
         if(key=="--no-preview"){preview=false;continue;}
@@ -61,6 +63,7 @@ int main(int argc,char** argv) try {
     check(boundary.empty()==boundarySha.empty() &&
           (boundary.empty() || (sheet && mode=="decode" && links.empty())),
           "invalid boundary flags");
+    check(!trace || (sheet && mode=="decode" && links.empty()),"trace requires inferred sheet links");
     Stage stage(argv[3]);
     Json::Value log;
     log["format"]=directed?"GXD1":"GXR1";
@@ -81,7 +84,8 @@ int main(int argc,char** argv) try {
         if(directed && !sheet) requireSolid(rays);
         std::vector<uint8_t> labels,bits,predicted;
         unsigned char hash[SHA256_DIGEST_LENGTH];
-        if(!links.empty() || !boundary.empty()){
+        if(trace) predicted.assign(4*rays.events,255);
+        if(trace || !links.empty() || !boundary.empty()){
             auto payload=read<uint8_t>(argv[2],12+sizeof(DirectedHit)*rays.events);
             SHA256(payload.data(),payload.size(),hash);
         }
@@ -100,7 +104,7 @@ int main(int argc,char** argv) try {
             labels.assign(raw.begin()+36,raw.end());
         }
         SheetBuilder builder(rays,faces);
-        if(examples) builder.examples(labels,stage.path/"pairs.f32",log);
+        if(examples) builder.examples(labels,stage.path/"pairs.f32",log,mode=="structured");
         else {
             std::optional<LinkEnergy> energy;
             if(!model.empty()){

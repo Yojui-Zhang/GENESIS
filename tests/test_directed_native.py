@@ -15,7 +15,7 @@ pytestmark = pytest.mark.skipif(not BIN.is_file(), reason="build native runtime 
 
 def run(src, dest, *args, mode="encode", fails=False):
     cmd = [BIN, mode, src, dest, "--directed", "--no-preview", *args]
-    if mode not in ("decode", "examples"):
+    if mode not in ("decode", "examples", "structured"):
         cmd.extend(["--side", "16"])
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
     if fails:
@@ -209,3 +209,38 @@ def test_boundary_distinguishes_identical_hits_and_rejects_invalid_masks(tmp_pat
                     raw[:36]+bytes([raw[36]^1])+raw[37:]]:
         mask.write_bytes(corrupt)
         run(payload, bad, *args, sha256(corrupt).hexdigest(), mode="decode", fails=True)
+
+
+def test_structured_energy_never_connects_opposite_parallel_rims(tmp_path):
+    from hashlib import sha256
+    from genesis_lite.gre.layers.face_links import write_links
+
+    src = tmp_path/"raw"
+    v = np.vstack([plane(0)[[0, 1, 2, 5]], plane(.002)[[0, 1, 2, 5]]])
+    f = np.array([[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]])
+    v[f].tofile(src)
+    run(src, tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    labels = tmp_path/"labels"
+    write_links(v, f, payload, labels)
+    run(payload, tmp_path/"features", "--sheet", "--links", labels, mode="structured")
+    rows = np.fromfile(tmp_path/"features/pairs.f32", "<f4").reshape(-1, 29)
+    assert len(rows) == 360 and np.all(rows[:, 24] == 1)
+    assert np.all(rows[:, 27] < rows[:, 28]) and np.isfinite(rows).all()
+    assert rows[:, 17].max() > 0
+    model = tmp_path/"energy"
+    weights = np.zeros(833, "<f4")
+    weights[-1] = 1  # Favor every eligible connection.
+    model.write_bytes(b"GLE2"+weights.tobytes())
+    args = ["--sheet", "--link-model", model, "--link-sha", sha256(model.read_bytes()).hexdigest()]
+    truth = labels.read_bytes()
+    labels.unlink()
+    src.unlink()
+    run(payload, tmp_path/"out", *args, "--trace-links", mode="decode")
+    run(payload, tmp_path/"plain", *args, mode="decode")
+    assert (tmp_path/"out/predicted.gxl").read_bytes() == truth
+    assert (tmp_path/"out/mesh.obj").read_bytes() == (tmp_path/"plain/mesh.obj").read_bytes()
+    assert trimesh.load_mesh(tmp_path/"out/mesh.obj", process=False).body_count == 2
+    model.write_bytes(b"GLE1"+weights.tobytes())
+    run(payload, tmp_path/"wrong", *args[:-1], sha256(model.read_bytes()).hexdigest(),
+        mode="decode", fails=True)

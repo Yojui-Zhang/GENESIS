@@ -13,7 +13,7 @@ import trimesh
 from form_quality import BIN
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.metrics import audit
-from genesis_lite.gre.layers.face_links import read_topology, write_boundary, write_links
+from genesis_lite.gre.layers.face_links import read_topology, trace_links, write_boundary, write_links
 from genesis_lite.gre.wear import CATEGORIES, records
 from genesis_lite.io import atomic_bytes
 from wear_samples import CACHE, DATA
@@ -28,11 +28,11 @@ def sample(a, b):
     return np.sqrt(d)*1000, cos
 
 
-def score_links(payload: Path, payload_sha: str, pred: Path, truth: np.ndarray) -> dict:
+def score_links(payload: Path, payload_sha: str, pred: Path, truth: np.ndarray, fixed: bool) -> dict:
     """Compare GXL1 ranks after decoding. Count each undirected arc once."""
     top = read_topology(payload, pred, payload_sha=payload_sha, links_sha=digest(pred))
     ranks = np.fromfile(pred, np.uint8, offset=36)
-    if not np.array_equal(ranks == 255, truth == 255):
+    if fixed and not np.array_equal(ranks == 255, truth == 255):
         raise ValueError("changed open ends")
     starts = np.r_[0, np.flatnonzero(np.diff(top.face))+1]
     base = np.repeat(starts, np.diff(np.r_[starts, len(truth)]))
@@ -41,7 +41,10 @@ def score_links(payload: Path, payload_sha: str, pred: Path, truth: np.ndarray) 
     edge = np.repeat(np.arange(len(top.edges.edges)), np.diff(top.edges.offsets))
     normal = top.edges.normal.astype(float)
     returns = (edge[a] == edge[b]) & ((normal[a]*normal[b]).sum(1) < -.9)
-    return dict(predicted=digest(pred), wrong_pairs=int(np.sum(ranks[pairs] != truth[pairs])),
+    return dict(predicted=digest(pred), open_truth=int((truth == 255).sum()),
+                open_pred=int((ranks == 255).sum()),
+                open_correct=int(((truth == 255) & (ranks == 255)).sum()),
+                wrong_pairs=int(np.sum(ranks[pairs] != truth[pairs])),
                   pairs=len(pairs), blocked_pairs=int(returns.sum()),
                   recovered=int(np.sum(returns & (ranks[pairs] == truth[pairs]))))
 
@@ -82,6 +85,8 @@ def probe(row, *, out, side, links, boundary, model, sha):
         result.update(boundary=digest(mask), boundary_bytes=mask.stat().st_size)
         result["bytes"] += mask.stat().st_size
         cmd.extend(["--boundary", mask, "--boundary-sha", result["boundary"]])
+    if not links and not boundary:
+        cmd.append("--trace-links")
     if model:
         cmd.extend(["--link-model", model, "--link-sha", sha])
     run = subprocess.run(cmd, text=True, capture_output=True, timeout=120)
@@ -96,7 +101,12 @@ def probe(row, *, out, side, links, boundary, model, sha):
     if boundary:
         if log["boundary_sha256"] != result["boundary"]:
             raise ValueError("wrong boundary")
-        result.update(score_links(payload, result["payload"], dest/"predicted.gxl", truth))
+    if not links:
+        if not boundary:
+            # Reference connectivity is computed only after inference has exited.
+            from genesis_lite.gre.layers.directed import DirectedEdges
+            truth = trace_links((ref.vertices-center)/scale, ref.faces, DirectedEdges.read(payload))
+        result.update(score_links(payload, result["payload"], dest/"predicted.gxl", truth, boundary))
     mesh = trimesh.load_mesh(dest/"mesh.obj", process=False)
     mesh.vertices = mesh.vertices*scale+center
     d1, c1 = sample(ref, mesh)
@@ -139,8 +149,8 @@ def main():
     if a.link_model:
         report = json.loads(a.link_model.with_name("report.json").read_text())
         sha = report["native"]
-        if report["format"] != "GLE1" or digest(a.link_model) != sha:
-            p.error("invalid GLE1 export")
+        if report["format"] not in ("GLE1", "GLE2") or digest(a.link_model) != sha:
+            p.error("invalid link model export")
     a.out.mkdir(parents=True)
     binary = digest(EXE)
     with ProcessPoolExecutor(4) as pool:

@@ -7,10 +7,11 @@ namespace crossings {
 struct SheetBuilder : PatchBuilder {
     using PatchBuilder::PatchBuilder;
     const LinkEnergy* energy=nullptr;
+    LinkContext context;
     int ends=0,chains=0;
     // Opposing parallel sheets may end on the same edge. Do not bridge rims.
     bool blocked(const Event& a,const Event& b) const {
-        return int(a.order)==int(b.order) && dot(normals[a.index],normals[b.index])<-.9;
+        return blockedPair(*this,a,b);
     }
     Pairs pairSheet(const Event* e,int m,bool complete=false){
         check(m<=96,"sheet face event budget");
@@ -23,7 +24,7 @@ struct SheetBuilder : PatchBuilder {
             for(int j=i+1;j<end;++j){
                 if(e[i].enter==e[j].enter) continue;
                 if(!complete && blocked(e[i],e[j])) continue;
-                double local=energy?(*energy)(linkInput(*this,e[i],e[j],m)):cost(e[i],e[j]);
+                double local=energy?(*energy)(context.input(*this,e[i],e[j],m)):cost(e[i],e[j]);
                 double score=best[id(i+1,j)]+best[id(j+1,end)]+local;
                 if(score<best[idx]){best[idx]=score;partner[idx]=j;}
             }
@@ -41,8 +42,8 @@ struct SheetBuilder : PatchBuilder {
         walk(walk,0,m);
         return pairs;
     }
-    // GXB1 supplies only the open ends. The remaining hits must form a
-    // complete non-crossing matching. Preserve all ranks for GXL1 replay.
+    // Empty bits predict open ends jointly with links. GXB1 instead fixes
+    // every open end. Preserve all original ranks for GXL1 replay.
     void boundaryFace(const Event* e,int m,size_t offset,const std::vector<uint8_t>& bits,
                       uint8_t* output){
         check(m<=96,"sheet face event budget");
@@ -56,10 +57,10 @@ struct SheetBuilder : PatchBuilder {
         int count=0;
         for(int i=0;i<m;++i){
             size_t bit=offset+rank(e[i]);
-            if(bits[bit/8]&(1u<<(bit%8))) ++ends;
+            if(!bits.empty() && (bits[bit/8]&(1u<<(bit%8)))) ++ends;
             else interior[count++]=e[i];
         }
-        auto pairs=pairSheet(interior.data(),count,true);
+        auto pairs=pairSheet(interior.data(),count,!bits.empty());
         for(const auto& [u,v]:pairs){
             output[rank(u)]=uint8_t(rank(v));
             output[rank(v)]=uint8_t(rank(u));
@@ -80,9 +81,10 @@ struct SheetBuilder : PatchBuilder {
         }
         connectFace(pairs);
     }
-    void examples(const std::vector<uint8_t>& links,const fs::path& file,Json::Value& info){
+    void examples(const std::vector<uint8_t>& links,const fs::path& file,Json::Value& info,bool structured){
         events();
         check(links.size()==perimeter.size(),"missing face labels");
+        if(structured) context.prepare(*this);
         std::ofstream out(file,std::ios::binary);
         size_t rows=0,conflicts=0;
         int count=0,open=0,orientation=0,rims=0,crossing=0;
@@ -114,13 +116,24 @@ struct SheetBuilder : PatchBuilder {
             rims+=blockedPair;
             crossing+=interleaved;
             if(reversed || blockedPair || interleaved){++conflicts;continue;}
+            // The supervision file uses ID order, but the partition function
+            // needs cyclic order. Emit ranks in both directions consistently.
+            std::array<int,96> rank{};
+            if(structured) for(size_t i=a;i<b;++i) for(size_t j=a;j<b;++j)
+                rank[i-a]+=perimeter[j].order<perimeter[i].order;
             for(size_t i=a;i<b;++i) for(size_t j=i+1;j<b;++j){
                 if(perimeter[i].enter==perimeter[j].enter || blocked(perimeter[i],perimeter[j])) continue;
                 check(++rows<=5000000,"training pair budget");
-                auto x=linkInput(*this,perimeter[i],perimeter[j],int(b-a));
+                auto u=i,v=j;
+                if(structured && rank[i-a]>rank[j-a]) std::swap(u,v);
+                auto x=context.input(*this,perimeter[u],perimeter[v],int(b-a));
                 float y=links[i]==j-a;
-                out.write(reinterpret_cast<const char*>(x.data()),sizeof(x));
+                out.write(reinterpret_cast<const char*>(x.data()),(structured?24:16)*sizeof(float));
                 out.write(reinterpret_cast<const char*>(&y),sizeof(y));
+                if(structured){
+                    float meta[]={float(count),float(b-a),float(rank[u-a]),float(rank[v-a])};
+                    out.write(reinterpret_cast<const char*>(meta),sizeof(meta));
+                }
             }
         }
         out.close();
@@ -152,6 +165,7 @@ struct SheetBuilder : PatchBuilder {
                const std::vector<uint8_t>& boundary,std::vector<uint8_t>& predicted){
         events();
         check(links.empty() || links.size()==perimeter.size(),"wrong face link count");
+        if(energy && energy->width==24) context.prepare(*this);
         info["explicit_boundary"]=!boundary.empty();
         if(!boundary.empty()){
             check(links.empty() && boundary.size()==(perimeter.size()+7)/8,"wrong boundary length");
@@ -162,7 +176,7 @@ struct SheetBuilder : PatchBuilder {
         for(size_t a=0,b;a<perimeter.size();a=b){
             b=a+1;
             while(b<perimeter.size() && perimeter[b].face==perimeter[a].face) ++b;
-            if(!boundary.empty()) boundaryFace(perimeter.data()+a,int(b-a),a,boundary,predicted.data()+a);
+            if(!predicted.empty()) boundaryFace(perimeter.data()+a,int(b-a),a,boundary,predicted.data()+a);
             else if(links.empty()) connectFace(pairSheet(perimeter.data()+a,int(b-a)));
             else linkedFace(perimeter.data()+a,int(b-a),links.data()+a);
         }

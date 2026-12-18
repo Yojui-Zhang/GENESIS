@@ -13,21 +13,22 @@ from torch import nn
 
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.wear import records
+from genesis_lite.gre.layers.matching import face_batch, matchings, matching_nll
 from genesis_lite.io import atomic_bytes, save_checkpoint
 from prepare_links import CACHE, EXE
 
 
-def examples(row, *, root):
+def examples(row, *, root, structured):
     folder = root/row["id"]
     payload, links = folder/"scan/crossings.bin", folder/"links.bin"
     if digest(payload) != row["payload"] or digest(links) != row["links"]:
         raise ValueError("changed labels")
     with TemporaryDirectory() as tmp:
         out = Path(tmp)/"sample"
-        subprocess.run([EXE, "examples", payload, out, "--directed", "--sheet", "--links", links],
+        subprocess.run([EXE, "structured" if structured else "examples", payload, out, "--directed", "--sheet", "--links", links],
                        timeout=120, check=True)
         report = json.loads((out/"report.json").read_text())
-        data = np.fromfile(out/"pairs.f32", "<f4").reshape(report["pairs"], 17)
+        data = np.fromfile(out/"pairs.f32", "<f4").reshape(report["pairs"], 29 if structured else 17)
         return data, {key: report[key] for key in (
             "grid_faces", "open_ends", "orientation_faces", "blocked_faces",
             "crossing_faces", "conflicting_faces")}
@@ -40,6 +41,7 @@ def main():
     p.add_argument("--device", default="cuda", choices=("cpu", "cuda"))
     p.add_argument("--seed", type=int, default=17)
     p.add_argument("--epochs", type=int, default=24)
+    p.add_argument("--structured", action="store_true")
     args = p.parse_args()
     path = args.root/"manifest.json"
     manifest_sha = digest(path)
@@ -54,22 +56,51 @@ def main():
     args.out.mkdir(parents=True)
     binary = digest(EXE)
     with ThreadPoolExecutor(4) as pool:
-        pairs, conflicts = zip(*pool.map(partial(examples, root=args.root), rows))
+        pairs, conflicts = zip(*pool.map(partial(examples, root=args.root, structured=args.structured), rows))
     if digest(EXE) != binary or digest(path) != manifest_sha:
         raise ValueError("extractor changed")
-    data = torch.from_numpy(np.concatenate(pairs)).to(args.device)
-    del pairs
+    width = 24 if args.structured else 16
+    groups = []
+    skipped = 0
+    if args.structured:
+        # Face IDs restart in each asset. Pack before concatenating.
+        for size, low in [(2, 0), (4, 2), (8, 4)]:
+            parts = []
+            for sample in pairs:
+                selected = sample[(sample[:, -3] > low) & (sample[:, -3] <= size)]
+                if len(selected):
+                    parts.append(face_batch(selected, size))
+            if parts:
+                groups.append((torch.from_numpy(np.concatenate(parts)).to(args.device),
+                               matchings(size).to(args.device)))
+        skipped = sum(len(np.unique(x[x[:, -3] > 8, -4])) for x in pairs)
+    else:
+        groups.append((torch.from_numpy(np.concatenate(pairs)).to(args.device), None))
+    units = sum(len(x) for x, _ in groups)
+    if not units:
+        p.error("no eligible examples")
+    used = [x[x[:, -3] <= 8] for x in pairs] if args.structured else pairs
+    examples_used = sum(map(len, used))
+    positives = sum(int(x[:, width].sum()) for x in used)
+    del pairs, used
     torch.manual_seed(args.seed)
     torch.use_deterministic_algorithms(True)
-    model = nn.Sequential(nn.Linear(16, 32), nn.ReLU(), nn.Linear(32, 1)).to(args.device)
+    model = nn.Sequential(nn.Linear(width, 32), nn.ReLU(), nn.Linear(32, 1)).to(args.device)
     opt = torch.optim.AdamW(model.parameters(), lr=.01)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, args.epochs, eta_min=.0005)
     for epoch in range(args.epochs):
         total = torch.zeros((), device=args.device)
-        for indices in torch.randperm(len(data), device=args.device).split(8192):
+        batches = [(data, idx, matrix) for data, matrix in groups
+                   for idx in torch.randperm(len(data), device=args.device).split(8192)]
+        order = torch.randperm(len(batches)).tolist() if args.structured else range(len(batches))
+        for k in order:
+            data, indices, matrix = batches[k]
             batch = data[indices]
-            logits = model(batch[:, :16]).flatten()
-            loss = nn.functional.binary_cross_entropy_with_logits(logits, batch[:, 16])
+            logits = model(batch[..., :width]).squeeze(-1)
+            if matrix is None:
+                loss = nn.functional.binary_cross_entropy_with_logits(logits, batch[:, width])
+            else:
+                loss = matching_nll(logits, batch, matrix).mean()
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
@@ -77,13 +108,14 @@ def main():
         schedule.step()
         if not torch.isfinite(total):
             raise ValueError("nonfinite link training")
-        print(epoch+1, float(total/len(data)), flush=True)
+        print(epoch+1, float(total/units), flush=True)
     audit = {key: sum(c[key] for c in conflicts) for key in conflicts[0]}
-    config = dict(format="GLE1", seed=args.seed, epochs=args.epochs, manifest=manifest_sha, binary=binary,
-                  examples=len(data), positives=int(data[:, 16].sum()), assets=len(rows),
-                  audit=audit, excluded_faces=audit["conflicting_faces"], train_bce=float(total/len(data)))
+    config = dict(format="GLE2" if args.structured else "GLE1", seed=args.seed, epochs=args.epochs, manifest=manifest_sha, binary=binary,
+                  examples=examples_used, positives=positives, assets=len(rows),
+                  audit=audit, excluded_faces=audit["conflicting_faces"]+skipped, over_budget_faces=skipped)
+    config["train_face_nll" if args.structured else "train_bce"] = float(total/units)
     save_checkpoint(dict(config=config, state=model.cpu().state_dict()), args.out/"links.pt")
-    raw = b"GLE1"+b"".join(w.detach().numpy().astype("<f4").tobytes() for w in model.parameters())
+    raw = config["format"].encode()+b"".join(w.detach().numpy().astype("<f4").tobytes() for w in model.parameters())
     atomic_bytes(args.out/"links.bin", raw)
     config.update(native=digest(args.out/"links.bin"), checkpoint=digest(args.out/"links.pt"))
     atomic_bytes(args.out/"report.json", json.dumps(config, indent=2, allow_nan=False).encode())
