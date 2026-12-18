@@ -11,7 +11,7 @@ import torch
 
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.forms import CODEC,FORM
-from genesis_lite.gre.layers.global_forms import GLOBAL_CODEC, GLOBAL_FLOW, REGION_CODEC
+from genesis_lite.gre.layers.global_forms import GLOBAL_CODEC, GLOBAL_FLOW, REGION_CODEC, PATCH_CODEC, PATCH_FLOW
 from genesis_lite.gre.layers.grid import FORMAT
 from genesis_lite.gre.layers.feedback import FEEDBACK
 
@@ -20,7 +20,7 @@ def validate(bundle: dict) -> dict:
     if bundle['version']!=2 or bundle['format']!='metric-production-v2':
         raise ValueError('unsupported production bundle')
     meta={}
-    for key,forms in [('codec',(CODEC,GLOBAL_CODEC,REGION_CODEC)),('flow',(FORM,GLOBAL_FLOW)),
+    for key,forms in [('codec',(CODEC,GLOBAL_CODEC,REGION_CODEC,PATCH_CODEC)),('flow',(FORM,GLOBAL_FLOW,PATCH_FLOW)),
                       ('cell',(FORMAT,)),('feedback',(FEEDBACK,)),('material',())]:
         data=bundle['experts'][key]
         if not isinstance(data,bytes) or len(data)>256*1024**2:
@@ -32,7 +32,7 @@ def validate(bundle: dict) -> dict:
             if item['format'] not in forms or item['config']['format']!=item['format']:
                 raise ValueError('wrong expert format')
             meta[key]=item
-    pairs=((CODEC,FORM),(GLOBAL_CODEC,GLOBAL_FLOW),(REGION_CODEC,GLOBAL_FLOW))
+    pairs=((CODEC,FORM),(GLOBAL_CODEC,GLOBAL_FLOW),(REGION_CODEC,GLOBAL_FLOW),(PATCH_CODEC,PATCH_FLOW))
     if ((meta['codec']['format'], meta['flow']['format']) not in pairs or
             meta['flow']['config']['codec']!=bundle['digests']['codec'] or
             meta['flow']['config'].get('fine')!=meta['codec']['config'].get('fine') or

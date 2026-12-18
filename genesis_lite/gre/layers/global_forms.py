@@ -10,10 +10,12 @@ from torch import nn
 from torch.nn import functional as F
 
 from ..data import digest
-from .forms import TEXT, records
+from .forms import LATENT, TEXT, records, rearrange
 
 GLOBAL_CODEC = "shape-codec-v1"
 REGION_CODEC = "shape-regions-v1"
+PATCH_CODEC = "shape-patches-v1"
+PATCH_FLOW = "patch-flow-v1"
 GLOBAL_FLOW = "shape-flow-v1"
 SIDE = 64
 DIM = 192
@@ -83,17 +85,48 @@ class ShapeCodec(nn.Module):
             nn.GroupNorm(8, 2*w), nn.SiLU(), nn.Conv3d(2*w, 64, 3, padding=1))
 
     def encode(self, x: torch.Tensor) -> torch.Tensor:
-        cells = (x / BAND).clamp(-1, 1).reshape(-1,16,4,16,4,16,4)
-        return self.encoder(cells.permute(0,2,4,6,1,3,5).reshape(-1,64,16,16,16))
+        return self.encoder(rearrange((x / BAND).clamp(-1, 1), side=SIDE))
 
     def decode(self, z: torch.Tensor) -> torch.Tensor:
-        blocks = self.decoder(z).reshape(-1,4,4,4,16,16,16)
-        return BAND * blocks.permute(0,4,1,5,2,6,3).reshape(-1,1,SIDE,SIDE,SIDE)
+        return BAND * rearrange(self.decoder(z), inverse=True, side=SIDE)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         z = self.encode(x)
         if self.training:
             z = z + .035 * torch.randn_like(z)
+        return self.decode(z)
+
+
+class PatchCodec(nn.Module):
+    """8³ local codes with a metric anchor per region. Decode with no source mesh or skip tensors."""
+
+    def __init__(self, width: int = 32):
+        super().__init__()
+        if width not in (16, 24, 32, 48, 64):
+            raise ValueError("unsupported patch width")
+        w = self.width = width
+        self.encoder = nn.Sequential(
+            nn.Conv3d(64, w, 1), Residual(w),
+            nn.Conv3d(w, 2*w, 2, 2), Residual(2*w), Residual(2*w),
+            nn.Conv3d(2*w, LATENT-1, 1), nn.Tanh())
+        self.decoder = nn.Sequential(
+            nn.Conv3d(LATENT, 2*w, 3, padding=1), Residual(2*w), Residual(2*w),
+            nn.ConvTranspose3d(2*w, w, 2, 2), Residual(w), Residual(w),
+            nn.Conv3d(w, 64, 3, padding=1))
+
+    def encode(self, x):
+        cells = rearrange((x / BAND).clamp(-1, 1), side=SIDE)
+        mean = F.avg_pool3d(cells.mean(dim=1, keepdim=True), 2)
+        return torch.cat((mean, self.encoder(cells)), dim=1)
+
+    def decode(self, z):
+        base = F.interpolate(z[:, :1], scale_factor=2., mode="nearest")
+        return BAND * rearrange(self.decoder(z)+base, inverse=True, side=SIDE)
+
+    def forward(self, x):
+        z = self.encode(x)
+        if self.training:
+            z = z + .012 * torch.randn_like(z)
         return self.decode(z)
 
 
@@ -148,10 +181,13 @@ class ShapeFlow(nn.Module):
         return (2*t-1)/var*z + self.final(x)/var.sqrt()
 
 
-def load_shape_codec(path: Path) -> ShapeCodec:
+def load_shape_codec(path: Path) -> ShapeCodec | PatchCodec:
     data = torch.load(path, map_location="cpu", weights_only=True)
-    if data["format"] not in (GLOBAL_CODEC, REGION_CODEC) or data["config"]["format"] != data["format"]:
+    if data["format"] not in (GLOBAL_CODEC, REGION_CODEC, PATCH_CODEC) or data["config"]["format"] != data["format"]:
         raise ValueError("wrong shape codec")
-    model = ShapeCodec(data["width"], regions=data["format"] == REGION_CODEC)
+    if data["format"] == PATCH_CODEC:
+        model = PatchCodec(data["width"])
+    else:
+        model = ShapeCodec(data["width"], regions=data["format"] == REGION_CODEC)
     model.load_state_dict(data["state"])
     return model.eval()

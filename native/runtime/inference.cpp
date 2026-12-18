@@ -141,14 +141,17 @@ Field infer(const Request& req,Json::Value& report,Mesh& mesh){
     Json::Value manifest;
     require(bool(file>>manifest),"invalid model manifest");
     const bool global=manifest["version"]==2 && manifest["field_generator"]=="shape-flow-v1";
-    const bool metric=global || (manifest["version"]==2 && manifest["field_generator"]=="metric-latent-flow-v1");
+    const bool patches=manifest["version"]==2 && manifest["field_generator"]=="patch-flow-v1";
+    const bool metric=global || patches || (manifest["version"]==2 && manifest["field_generator"]=="metric-latent-flow-v1");
     require(metric || manifest["version"]==1,"unsupported model manifest");
     require(metric || req.guidance==1.f,"guidance requires a metric flow model");
     require(req.isoOffset==0.f || (metric && req.lock.empty()),"iso offset requires unlocked metric generation");
+    require(!req.slopeOffset || (patches && req.lock.empty() && req.isoOffset==0.f),
+            "slope offset requires unlocked patch flow without a uniform offset");
     auto& cfg=manifest["config"];
     int n=cfg["resolution"].asInt(),d=cfg["text_dim"].asInt(),l=cfg["latent"].asInt();
     float t=cfg["truncation"].asFloat(), margin=metric?0.f:manifest["margin"].asFloat();
-    if(metric) require((global ? n==64 && l==192 : n==32 && l==12) && d==512 &&
+    if(metric) require((global ? n==64 && l==192 : n==(patches?64:32) && l==12) && d==512 &&
                        manifest.isMember("cell_detail"),"metric model dimensions");
     require(n>=16 && n<=128 && n%4==0 && d>=32 && d<=4096 && l>=2 && (global || l<=64) &&
             t>0 && t<=1 && margin>=0 && margin<=1,"invalid model configuration");
@@ -157,7 +160,8 @@ Field infer(const Request& req,Json::Value& report,Mesh& mesh){
     Ort::SessionOptions opts;
     opts.SetIntraOpNumThreads(req.threads);
     opts.DisableCpuMemArena();
-    Field c=features(req.prompt,d),z=noise(global?l:l*n*n*n/64,req.seed);
+    const int latentSide=metric ? 8 : n/4;
+    Field c=features(req.prompt,d),z=noise(global ? l : l*latentSide*latentSide*latentSide,req.seed);
     Field anchor(z.size()),coarse(n*n*n),fine(coarse.size()),critic(coarse.size()),field(coarse.size());
     auto network=[&](const char* name){return Network(env,opts,req.model/name,manifest["files"]);};
     if(!metric) {
@@ -199,6 +203,21 @@ Field infer(const Request& req,Json::Value& report,Mesh& mesh){
         report["iso_offset_units"]=req.isoOffset*2.f/(n-1);
         for(float& s:field) s-=req.isoOffset*2.f/(n-1);
         Field adjusted=field;
+        if(req.slopeOffset){
+            // Derive all shifts from the unmodified samples. Leave the domain boundary sealed.
+            const float dx=2.f/(n-1);
+            for(int x=1;x<n-1;++x) for(int y=1;y<n-1;++y) for(int z0=1;z0<n-1;++z0){
+                int i=(x*n+y)*n+z0;
+                float norm2=0;
+                for(int stride:{1,n,n*n}){
+                    float d=(field[i+stride]-field[i-stride])*.5f;
+                    norm2+=d*d;
+                }
+                adjusted[i]-=.35f*dx*std::clamp((.95f-std::sqrt(norm2)/dx)/.6f,0.f,1.f);
+            }
+            field=adjusted;
+            report["slope_offset"]="patch-slope-v1";
+        }
         int changes=0;
         for(int i=0;i<int(field.size());++i) {
             int a=i/(n*n),b=i/n%n,c0=i%n;

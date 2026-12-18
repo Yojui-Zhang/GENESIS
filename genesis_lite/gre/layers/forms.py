@@ -25,10 +25,11 @@ TEXT=512
 PROMPTS=Path('configs/household_prompts.json')
 
 
-def rearrange(x: torch.Tensor,inverse: bool=False) -> torch.Tensor:
+def rearrange(x: torch.Tensor,inverse: bool=False,*,side: int=SIDE) -> torch.Tensor:
+    n=side//4
     if inverse:
-        return x.reshape(-1,4,4,4,8,8,8).permute(0,4,1,5,2,6,3).reshape(-1,1,SIDE,SIDE,SIDE)
-    return x.reshape(-1,8,4,8,4,8,4).permute(0,2,4,6,1,3,5).reshape(-1,64,8,8,8)
+        return x.reshape(-1,4,4,4,n,n,n).permute(0,4,1,5,2,6,3).reshape(-1,1,side,side,side)
+    return x.reshape(-1,n,4,n,4,n,4).permute(0,2,4,6,1,3,5).reshape(-1,64,n,n,n)
 
 
 class Local(nn.Module):

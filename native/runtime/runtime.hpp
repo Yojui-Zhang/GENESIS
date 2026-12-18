@@ -18,7 +18,7 @@ struct Request {
     int frames=1;
     int steps=32, iterations=4, size=512, views=4, threads=2;
     unsigned seed=42;
-    bool heun=false, gray=false;
+    bool heun=false, gray=false, slopeOffset=false;
     float guidance=1.f, isoOffset=0.f;
 };
 std::vector<int> topology(const Mesh&);

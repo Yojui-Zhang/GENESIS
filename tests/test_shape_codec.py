@@ -2,17 +2,17 @@ import pytest
 import torch
 
 from genesis_lite.gre.layers.global_forms import (
-    DIM, GLOBAL_CODEC, REGION_CODEC, ShapeCodec, field_loss, load_shape_codec,
+    DIM, GLOBAL_CODEC, REGION_CODEC, PATCH_CODEC, PatchCodec, ShapeCodec, field_loss, load_shape_codec,
 )
 
 
-@pytest.mark.parametrize("fmt", [GLOBAL_CODEC, REGION_CODEC])
+@pytest.mark.parametrize("fmt", [GLOBAL_CODEC, REGION_CODEC, PATCH_CODEC])
 def test_shape_codec_round_trip_and_gradient(fmt, tmp_path):
     torch.manual_seed(44)
-    model = ShapeCodec(16, regions=fmt == REGION_CODEC).eval()
+    model = (PatchCodec(16) if fmt == PATCH_CODEC else ShapeCodec(16, regions=fmt == REGION_CODEC)).eval()
     volume = torch.rand(1, 1, 64, 64, 64)*.16-.08
     z = model.encode(volume)
-    assert z.shape == (1, DIM)
+    assert z.shape == ((1, 12, 8, 8, 8) if fmt == PATCH_CODEC else (1, DIM))
     decoded = model.decode(z)
     assert decoded.shape == volume.shape
     field_loss(decoded, volume).backward()

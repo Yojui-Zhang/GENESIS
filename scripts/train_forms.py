@@ -15,13 +15,14 @@ from torch.nn import functional as F
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.forms import (CODEC,FORM,PROMPTS,FormFlow,MetricCodec,
                                          augment,learning_batch,load_codec,reconstruction)
-from genesis_lite.gre.layers.global_forms import (GLOBAL_CODEC, GLOBAL_FLOW, REGION_CODEC, ShapeCodec,
+from genesis_lite.gre.layers.global_forms import (GLOBAL_CODEC, GLOBAL_FLOW, REGION_CODEC, PATCH_CODEC, PATCH_FLOW,
+    ShapeCodec, PatchCodec,
     ShapeFlow, field_loss, fine_batch, load_shape_codec)
 from genesis_lite.gre.layers.subsets import selection
 from genesis_lite.io import save_checkpoint
 
 
-def encoded(codec: MetricCodec | ShapeCodec,x: torch.Tensor) -> torch.Tensor:
+def encoded(codec: MetricCodec | ShapeCodec | PatchCodec,x: torch.Tensor) -> torch.Tensor:
     with torch.no_grad():
         return torch.cat([codec.encode(t) for t in x.split(24)])
 
@@ -37,8 +38,10 @@ def main() -> None:
     p.add_argument('root',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('--codec',type=Path,help='Train flow using this frozen codec')
-    p.add_argument('--fine',type=Path,help='Use a single global latent and 64³ supervision')
-    p.add_argument('--regions',action='store_true',help='Train a 4³ spatial codec with 3 values per region')
+    p.add_argument('--fine',type=Path,help='Use 64³ supervision')
+    layout=p.add_mutually_exclusive_group()
+    layout.add_argument('--regions',action='store_true',help='Train a 4³ spatial codec with 3 values per region')
+    layout.add_argument('--patches',action='store_true',help='Train an 8³ spatial codec with 12 values per region')
     p.add_argument('--subset',choices=['clean','matched'])
     p.add_argument('--audit',type=Path,default=Path('workspace/p2/reference/results.json'))
     p.add_argument('--device',default='cuda')
@@ -51,11 +54,14 @@ def main() -> None:
     a=p.parse_args()
     flow=a.codec is not None
     epochs=a.epochs if a.epochs is not None else (320 if flow else 140)
-    global_code=a.fine is not None
-    if a.regions and (not global_code or flow):
-        p.error('--regions is for training a fine codec. Flow training reads its format from --codec.')
-    width=a.width if a.width is not None else ((256 if flow else 32) if global_code else (32 if flow else 64))
-    if (epochs<1 or width<16 or width>(512 if global_code and flow else 128) or not 1<=a.batch<=128 or
+    fine=a.fine is not None
+    if (a.regions or a.patches) and (not fine or flow):
+        p.error('Layout flags train a fine codec. Flow training reads its format from --codec.')
+    source=torch.load(a.codec,map_location='cpu',weights_only=True)['config'] if flow else {}
+    patches=a.patches or source.get('format')==PATCH_CODEC
+    vector=fine and not patches
+    width=a.width if a.width is not None else ((256 if vector else 32) if flow else (32 if fine else 64))
+    if (epochs<1 or width<16 or width>(512 if vector and flow else 128) or not 1<=a.batch<=128 or
             a.stop_after is not None and not 0<a.stop_after<epochs):
         p.error('invalid training parameters')
     torch.manual_seed(a.seed)
@@ -66,12 +72,15 @@ def main() -> None:
         torch.cuda.set_device(device.index or 0)
     train=learning_batch(a.root,'train',device)
     val=learning_batch(a.root,'val',device)
-    format_name=(GLOBAL_FLOW if flow else GLOBAL_CODEC) if global_code else (FORM if flow else CODEC)
-    if a.regions:
-        format_name=REGION_CODEC
+    if patches:
+        format_name=PATCH_FLOW if flow else PATCH_CODEC
+    elif fine:
+        format_name=GLOBAL_FLOW if flow else (REGION_CODEC if a.regions else GLOBAL_CODEC)
+    else:
+        format_name=FORM if flow else CODEC
     cfg=dict(format=format_name,width=width,epochs=epochs,seed=a.seed,
              batch=a.batch,data=digest(a.root/'manifest.json'),device=a.device)
-    if global_code:
+    if fine:
         cfg['fine']=digest(a.fine/'manifest.json')
         train.field=fine_batch(a.root,a.fine,'train',device)
         val.field=fine_batch(a.root,a.fine,'val',device)
@@ -81,17 +90,16 @@ def main() -> None:
         train.words=train.words[indices]
         train.objects=[train.objects[i] for i in indices]
         cfg.update(subset=a.subset,indices=indices)
-    criterion=field_loss if global_code else reconstruction
+    criterion=field_loss if fine else reconstruction
     net: nn.Module
     extra={}
     if flow:
         cfg.update(codec=digest(a.codec),prompts=digest(PROMPTS))
-        source=torch.load(a.codec,map_location='cpu',weights_only=True)['config']
         if any(source.get(k)!=cfg.get(k) for k in ('data','fine','subset','indices')):
             raise ValueError('codec was trained on a different split')
-        codec=(load_shape_codec if global_code else load_codec)(a.codec).to(device)
+        codec=(load_shape_codec if fine else load_codec)(a.codec).to(device)
         latents=torch.stack([encoded(codec,augment(train.field,i)) for i in range(8)])
-        dims=(0,1) if global_code else (0,1,3,4,5)
+        dims=(0,1) if vector else (0,1,3,4,5)
         mean=latents.mean(dim=dims,keepdim=True)[0]
         std=latents.std(dim=dims,keepdim=True)[0].clamp_min(.02)
         latents=(latents-mean)/std
@@ -100,14 +108,17 @@ def main() -> None:
         # Keep a fixed validation distribution across all training seeds.
         validation_rng=torch.Generator(device='cpu').manual_seed(20261216)
         noises=torch.randn((4,*targets.shape),generator=validation_rng).to(device)
-        net=(ShapeFlow if global_code else FormFlow)(width).to(device)
+        net=(ShapeFlow if vector else FormFlow)(width).to(device)
         average=copy.deepcopy(net).eval().requires_grad_(False)
-        rate=.00045 if global_code else .00065
+        rate=.00045 if vector else .00065
         del codec
     else:
-        net=(ShapeCodec(width, regions=a.regions) if global_code else MetricCodec(width)).to(device)
+        if vector:
+            net=ShapeCodec(width, regions=a.regions).to(device)
+        else:
+            net=(PatchCodec if patches else MetricCodec)(width).to(device)
         average=net
-        rate=.00075 if global_code else .002
+        rate=.00075 if fine else .002
     opt=torch.optim.AdamW(net.parameters(),lr=rate,weight_decay=.01)
     lr=torch.optim.lr_scheduler.CosineAnnealingLR(opt,epochs,eta_min=rate/20)
     first,best,steps=1,float('inf'),0

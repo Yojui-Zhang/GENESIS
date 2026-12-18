@@ -23,7 +23,7 @@ int main(int argc,char** argv){
     const auto start=Clock::now();
     try{
         if(argc<4){
-            std::cerr<<"genesis-run MODEL_DIR PROMPT NEW_DIR [--steps N] [--iterations N] [--seed N] [--size N] [--views N] [--threads N] [--heun] [--lock MASK.u8] [--material TEXT] [--action TEXT --frames N | --story FILE] [--cell-iterations N] [--cell-gate] [--allow-cell-topology] [--max-cells N] [--restore] [--guidance S] [--coarse-only] [--gray] [--iso-offset CELLS] [--max-faces N] [--cell-stride 1|2|3] [--strict]\n";
+            std::cerr<<"genesis-run MODEL_DIR PROMPT NEW_DIR [--steps N] [--iterations N] [--seed N] [--size N] [--views N] [--threads N] [--heun] [--lock MASK.u8] [--material TEXT] [--action TEXT --frames N | --story FILE] [--cell-iterations N] [--cell-gate] [--allow-cell-topology] [--max-cells N] [--restore] [--guidance S] [--coarse-only] [--gray] [--iso-offset CELLS | --slope-offset] [--max-faces N] [--cell-stride 1|2|3] [--strict]\n";
             return 2;
         }
         Request req;
@@ -36,6 +36,7 @@ int main(int argc,char** argv){
             if(key=="--heun"){req.heun=true;continue;}
             if(key=="--strict"){strict=true;continue;}
             if(key=="--gray"){req.gray=true;continue;}
+            if(key=="--slope-offset"){req.slopeOffset=true;continue;}
             if(key=="--coarse-only"){coarseOnly=true;continue;}
             if(key=="--cell-gate"){cells.gate=true;cellFlag=true;continue;}
             if(key=="--restore"){cells.restore=req.model;cellFlag=true;continue;}

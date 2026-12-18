@@ -26,6 +26,21 @@ KEYS = ("valid", "match", "one_body", "mean_pct", "p95_pct", "degrees", "f025", 
         "silhouette", "view_depth_pct", "pieces", "faces")
 
 
+def corrections(field):
+    """Exploratory validation controls in voxel units. No access to target geometry."""
+    dx = 2/(SIDE-1)
+    slope = np.sqrt(sum(a*a for a in np.gradient(field)))/dx
+    curvature = sum(np.roll(field, 1, i)+np.roll(field, -1, i)-2*field for i in range(3))/dx
+    for i in range(1, 5):
+        yield f"uniform{i}", field-i*.125*dx
+    for i, (amplitude, threshold, scale) in enumerate(((.35, .95, .6), (.45, 1., .65))):
+        shift = amplitude*np.clip((threshold-slope)/scale, 0, 1)
+        yield f"slope{i}", field-shift*dx
+    for i, (amplitude, threshold, scale) in enumerate(((.35, 0., 1.25), (.375, .25, 1.1), (.45, .3, 1.5))):
+        shift = amplitude*np.clip((curvature-threshold)/scale, 0, 1)
+        yield f"curvature{i}", field-shift*dx
+
+
 def score_one(task):
     root, path, row, keys = task
     target = source_mesh(row, root)
@@ -76,8 +91,11 @@ def main():
     parser.add_argument("--split", choices=["val", "test", "unseen"], default="val")
     parser.add_argument("--base", nargs="+", type=Path, required=True)
     parser.add_argument("--candidate", nargs="+", type=Path)
+    parser.add_argument("--study-offsets", action="store_true", help="Validation only, one candidate")
     parser.add_argument("--workers", type=int, choices=range(1, 9), default=4)
     a = parser.parse_args()
+    if a.study_offsets and (a.split != "val" or len(a.candidate or []) != 1):
+        parser.error("offset study requires one validation candidate")
     torch.set_num_threads(1)
     rows = records(a.root, a.split)
     data, fine = digest(a.root/"manifest.json"), digest(a.fine/"manifest.json")
@@ -120,7 +138,13 @@ def main():
                     for axis in range(3):
                         np.swapaxes(f, 0, axis)[[0, -1]] = BAND
                     f.astype("<f4").tofile(folder/(key+".f32"))
-                task = a.root, folder, row, ["sampled", *models]
+                methods = ["sampled", *models]
+                if a.study_offsets:
+                    source = folder/(keys["candidate"][0]+".f32")
+                    for label, adjusted in corrections(np.fromfile(source, "<f4").reshape((SIDE,)*3)):
+                        adjusted.astype("<f4").tofile(folder/(label+".f32"))
+                        methods.append(label)
+                task = a.root, folder, row, methods
                 pending.append(pool.submit(score_one, task))
         for job in pending:
             result = job.result()
@@ -131,7 +155,7 @@ def main():
     config["seconds"] = time.monotonic()-start
     config["summary"] = {k: {p: float(np.mean(vals)) for p in KEYS
                              if (vals := [r["methods"][k][p] for r in config["cases"] if p in r["methods"][k]])}
-                         for k in ["sampled", *models]}
+                         for k in config["cases"][0]["methods"]}
     if a.candidate:
         config["paired"] = compare(config["cases"], keys["base"], keys["candidate"])
     atomic_bytes(a.out/"scores.json", json.dumps(config, allow_nan=False).encode())

@@ -78,6 +78,8 @@ def generate(row: dict, a: argparse.Namespace, directory: Path) -> dict:
                "--views", "4", "--threads", "1", "--steps", str(row["steps"]), "--seed", str(row["seed"])]
         if a.heun:
             cmd.append("--heun")
+        if a.slope_offset:
+            cmd.append("--slope-offset")
         if a.suite == "old":
             cmd += ["--iterations", str(row["iterations"])]
             if a.restore:
@@ -128,6 +130,7 @@ def main() -> None:
     p.add_argument("--guidance", nargs="+", type=float, default=[1.])
     p.add_argument("--offset", nargs="+", type=float, default=[0.])
     p.add_argument("--heun", action="store_true")
+    p.add_argument("--slope-offset", action="store_true")
     p.add_argument("--compact", action="store_true", help="Discard meshes after independent scoring, retain all images")
     p.add_argument("--resume", action="store_true", help="Only with an identical, incomplete trial")
     p.add_argument("--mode", choices=("coarse", "guard", "free"), default="coarse")
@@ -143,11 +146,15 @@ def main() -> None:
         if a.restore or (a.mode == "coarse" and a.iterations is not None):
             p.error("incompatible model or refinement options")
         a.iterations = a.iterations or ([0] if a.mode == "coarse" else [2])
+    if a.slope_offset and (a.suite == "old" or a.offset != [0.]):
+        p.error("slope adjustment needs patch flow without a uniform offset")
     rows = experiments(a)
     a.out.mkdir(parents=True, exist_ok=a.resume)
     config = dict(format="native-form-trial-v1", suite=a.suite, binary=digest(a.bin / "genesis-run"),
                   model=digest(a.model / "manifest.json"), mode=a.mode, heun=a.heun,
                   restore=a.restore, compact=a.compact, size=a.size, prompts=digest(PROMPTS))
+    if a.slope_offset:
+        config["slope_offset"] = True
     trial = a.out / "trial.json"
     if a.resume:
         if (a.out/"results.json").exists() or json.loads(trial.read_text()) != dict(**config, cases=rows):

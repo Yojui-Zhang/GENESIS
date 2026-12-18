@@ -17,6 +17,19 @@
 - 正式開封前另鎖定候選，54 件未見物件與 39 件未見類別分開報。每方向 8192 點到面、F@0.25/0.5/1%、P95、法線、八個斜角、連通數與 Euler、CGAL 自交和非流形。失敗留分母，失敗 F 計零。候選距離須相對減少 ≥5%，按物件配對重抽一萬次 95% 區間排除 0，F@0.5 提升，法線、合法率及結構符合率不退步。另以 31、47 重訓確認方向。未過則保留原預設，診斷資訊丟失處，禁止靠加厚遮掩孔或斷件。重建成功仍須獨立通過生成。
 - 文字改進比較雜湊、預訓練多語表徵與只用訓練資料中心化。使用反義編輯、名詞恆等、未見改寫與組合測試。[open_solved_jepa](https://github.com/vanwayplus/open_solved_jepa) 是非官方參考，靜態名詞不預設採用動作差向量。已開封題庫只作回歸。
 
+### 驗證集開發
+
+固定預算改用 4³ 區域後，36 件平均表面誤差從 1.827% 降至 1.368%，F@0.5% 從 .317 提升至 .410。單一連通體從 12 降至 11，第一件高腳椅仍有 9 個碎片。下一組允許更大的暫存表示，8³ 區域各含 1 個距離均值與 11 個局部特徵，6,144 個數為原來的 32 倍。相同場損失、資料、選權重準則和訓練輪數，模型、噪聲幅度與計算量不同。另於實際文字生成中對照 8³ 條件流，精細重建和語意需要分開驗收。
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
+args=(--fine workspace/p2/fields64 --subset clean --epochs 280 --batch 16 --seed 17)
+.venv/bin/python scripts/train_forms.py workspace/p2/form_data workspace/p4/regions17 "${args[@]}" --regions
+.venv/bin/python scripts/train_forms.py workspace/p2/form_data workspace/p4/patches17 "${args[@]}" --patches
+.venv/bin/python scripts/probe_codec.py workspace/p4/val_regions --base workspace/p2/metric/cleancodec17/best.pt --candidate workspace/p4/regions17/best.pt
+.venv/bin/python scripts/probe_codec.py workspace/p4/val_patches --base workspace/p2/metric/cleancodec17/best.pt --candidate workspace/p4/patches17/best.pt
+```
+
 ## ADR-G2-22　局部細節與資源
 
 * [現行原生場](../native/runtime/sparse_cells.hpp) 已用粗場窄帶、共用面及局部 7³ 點。每軸細格點數為 6(n−1)+1。粗場、索引仍為立方，活躍區成本取決於表面積、帶寬和結構。固定格寬的平滑表面可接近平方，多層薄件可能逼近立方。測 139、259、517 的實際覆蓋、遺漏、鎖區漂移、耗時和記憶體。解析度標號不能代表可分辨細節。
