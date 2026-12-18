@@ -7,7 +7,7 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import kdtree
+from mathutils import Matrix, Vector, kdtree
 
 
 def check(source: Path, glb: Path, output: Path) -> None:
@@ -26,21 +26,34 @@ def check(source: Path, glb: Path, output: Path) -> None:
     assert sum(len(obj.data.polygons) for obj in meshes) == report["faces"]
     if links:
         by_id = {obj.name: obj for obj in meshes}
+        transforms = {}
         for part in links:
             obj = by_id[part["id"]]
             assert len(obj.data.polygons) == part["faces"]
+            frame = Matrix.Identity(4)
             if "parent" in part:
                 assert obj.parent == by_id[part["parent"]]
+                frame = transforms[part["parent"]]
             if "joint" in part:
-                # Root hinge for this asset. Validate both rest pivot and current pose.
-                pivot = np.array(part["joint"]["pivot"])*report.get("meters_per_unit",1.)
-                assert np.linalg.norm(np.array(obj.matrix_world.translation)-pivot) < 1.e-5
+                joint = part["joint"]
+                pivot = Vector(joint["pivot"])*report.get("meters_per_unit", 1.)
+                assert (obj.matrix_world.translation-frame@pivot).length < 1.e-5
+                angle = report.get("pose", {}).get(part["id"], 0.)
+                rotation = Matrix.Rotation(angle, 4, Vector(joint["axis"]))
+                frame = frame @ Matrix.Translation(pivot) @ rotation @ Matrix.Translation(-pivot)
+            transforms[part["id"]] = frame
     if (source / "material.f32").exists():
         assert len(meshes[0].data.uv_layers) == 1
         assert len(bpy.data.images) >= 3
         assert all(v.packed_file for v in bpy.data.images)
     if (source / "color.f32").exists():
-        assert meshes[0].data.color_attributes
+        assert all(obj.data.color_attributes for obj in meshes)
+        if report.get("format") == "outfit-asset-v1":
+            for part in links:
+                obj = by_id[part["id"]]
+                assert obj.get("geometry_sha256") == part["geometry_sha256"]
+                assert obj.get("color_sha256") == part["color_sha256"]
+                assert obj.active_material is not None
     reference = kdtree.KDTree(len(points))
     for i, p in enumerate(points):
         reference.insert(p, i)

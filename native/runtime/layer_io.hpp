@@ -96,12 +96,12 @@ inline void validate(Mesh& mesh) {
     if (volume<0) for(auto& f:mesh.faces) std::swap(f[1],f[2]);
 }
 
-inline void writeMesh(const fs::path& dir,const Mesh& mesh,Json::Value& log,bool preview) {
+inline void writeMesh(const fs::path& dir,const Mesh& mesh,Json::Value& log,bool preview,int digits=12) {
     log["faces"]=Json::UInt64(mesh.faces.size());
     log["vertices"]=Json::UInt64(mesh.points.size());
     for(int e:topology(mesh)) log["euler"].append(e);
     std::ofstream out(dir/"mesh.obj");
-    out.precision(12);
+    out.precision(digits);
     for (auto v:mesh.points) out<<"v "<<v[0]<<" "<<v[1]<<" "<<v[2]<<'\n';
     for (auto f:mesh.faces) out<<"f "<<f[0]+1<<" "<<f[1]+1<<" "<<f[2]+1<<'\n';
     out.close();

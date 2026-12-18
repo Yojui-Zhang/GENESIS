@@ -1,6 +1,7 @@
 // Binary glTF 2.0 export of local GENESIS assets. No external buffers or scripts.
 #include "rigid.hpp"
 #include "asset_mesh.hpp"
+#include "verified_bytes.hpp"
 #include <png.h>
 #include <iostream>
 #include <sstream>
@@ -150,6 +151,8 @@ void add(Writer& file,const Mesh& mesh,const JsonValue& link,const JsonValue& an
     current.id=int(nodes.size());
     JsonValue node;
     node["name"]=name;node["mesh"]=current.id;
+    for(auto key:{"role","kind","item_id","geometry_sha256","color_sha256"})
+        if(link.isMember(key))node["extras"][key]=link[key];
     if(link.isMember("parent")) {
         const auto key=link["parent"].asString();
         check(nodes.count(key),"unresolved parent");
@@ -223,12 +226,22 @@ void add(Writer& file,const Mesh& mesh,const JsonValue& link,const JsonValue& an
     p["attributes"]["POSITION"]=file.positions(points);
     p["attributes"]["NORMAL"]=file.accessor(normals,"VEC3");
     if(!colors.empty()){
-        check(points.size()==colors.size(),"wrong color count");
-        p["attributes"]["COLOR_0"]=file.accessor(colors,"VEC3");
+        check(colors.size()==mesh.points.size() && points.size()==size_t(n),"wrong color count");
+        std::vector<Float3> partColors(colors.begin()+start,colors.begin()+start+n);
+        p["attributes"]["COLOR_0"]=file.accessor(partColors,"VEC3");
     }
     if(uv)p["attributes"]["TEXCOORD_0"]=file.accessor(coords,"VEC2");
     p["indices"]=file.accessor(indices,"SCALAR",true);
     p["material"]=0;
+    if(!colors.empty() && link.isMember("roughness")){
+        double rough=scalar(link["roughness"]),metal=scalar(link["metallic"]);
+        check(rough>=0 && rough<=1 && metal>=0 && metal<=1,"material outside range");
+        auto& mat=doc["materials"][current.id];
+        mat["name"]=name;
+        mat["pbrMetallicRoughness"]["metallicFactor"]=metal;
+        mat["pbrMetallicRoughness"]["roughnessFactor"]=rough;
+        p["material"]=current.id;
+    }
     doc["meshes"][current.id]["name"]=name;
     doc["meshes"][current.id]["primitives"].append(p);
 }
@@ -254,6 +267,14 @@ int main(int argc,char** argv) try {
     const auto meta=loadJson(dir/"report.json");
     check(!meta.isMember("rejected") && !fs::exists(dir/"REJECTED.json"),"rejected asset");
     check(diagnostic || !meta.get("diagnostic_only",false).asBool(),"collision gate did not pass; diagnostic export only");
+    const bool outfit=meta["format"]=="outfit-asset-v1";
+    if(outfit){
+        check(meta["collision"]["status"]=="PASS","uncleared outfit");
+        for(auto name:{"mesh.obj","color.f32"}){
+            check(!fs::is_symlink(dir/name),"invalid outfit asset");
+            verifiedBytes(dir/name,meta["files"][name].asString(),256ull<<20);
+        }
+    }
     const auto mesh=loadMesh(dir/"mesh.obj");
     Writer file;
     std::map<string,Part> nodes;
@@ -266,25 +287,27 @@ int main(int argc,char** argv) try {
     extra["meters_per_unit"]=scale;
     for(auto k:{"name","revision","seed","prompt","input_sha256","mesh_source"})
         if(meta.isMember(k))extra[k]=meta[k];
-    if(meta["format"]=="assembly-fields-v1") {
+    std::vector<Float3> colors;
+    auto color=dir/"color.f32",material=dir/"material.f32";
+    if(!gray && fs::exists(color)){
+        check(!fs::is_symlink(color),"invalid color source");
+        colors=read<Float3>(color,mesh.points.size());
+        for(auto& c:colors)for(float& x:c){
+            check(x>=0 && x<=1,"display color range");x=float(linear(x));
+        }
+    }
+    if(meta["format"]=="assembly-fields-v1" || outfit) {
         check(meta["links"].isArray() && meta["links"].size()>0 && meta["links"].size()<=10000,"invalid link count");
         int faces=0,vertices=0;
         for(const auto& link:meta["links"]) {
             check(link["first_face"]==faces && link["first_vertex"]==vertices,"non-contiguous links");
-            add(file,mesh,link,meta["pose"],nodes,scale,{},false);
+            add(file,mesh,link,meta["pose"],nodes,scale,colors,false);
             faces+=link["faces"].asInt();vertices+=link["vertices"].asInt();
         }
         check(faces==int(mesh.faces.size()) && vertices==int(mesh.points.size()),"incomplete links");
     } else {
-        std::vector<Float3> colors;
         bool uv=false;
-        auto color=dir/"color.f32",material=dir/"material.f32";
-        if(!gray && fs::exists(color)){
-            check(!fs::is_symlink(color),"invalid color source");
-            colors=read<Float3>(color,mesh.points.size());
-            for(auto& c:colors)for(float& x:c) {
-                check(x>=0 && x<=1,"display color range");x=float(linear(x));
-            }
+        if(!colors.empty()){
             auto& mat=file.doc["materials"][0];
             mat["name"]="Inferred vertex color";
             mat["extras"]["source"]="display-color estimate with lighting";

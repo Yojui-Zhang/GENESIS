@@ -297,17 +297,21 @@ public:
         const auto& v=mesh.faces[f];
         return {mesh.points[v[0]],mesh.points[v[1]],mesh.points[v[2]]};
     }
-    double depth(Vec p,Work& work)const{
-        if(nodes[0].box.squared(p)>eps*eps)return 0.;
-        double best=1.e100;closest(0,p,best,work);
+    double signedDistance(Vec p,double maximum,Work& work)const{
+        double best=maximum*maximum;closest(0,p,best,work);
         if(best<=eps*eps)return 0.;
+        if(nodes[0].box.squared(p)>eps*eps)return std::sqrt(best);
         for(Vec d:{Vec{1.,.3145349261,.7932473612},Vec{-.87903172,1.,.3620363},
                    Vec{.634762361,-.1337153,1.},Vec{-.416175,-.827621,-1.}}) {
             Vec inv{1./d[0],1./d[1],1./d[2]};
             auto count=ray(0,p,d,inv,work);
-            if(count>=0)return count%2?std::sqrt(best):0.;
+            if(count>=0)return (count%2?-1.:1.)*std::sqrt(best);
         }
         throw std::length_error("ambiguous solid membership");
+    }
+    double depth(Vec p,Work& work)const{
+        if(nodes[0].box.squared(p)>eps*eps)return 0.;
+        return std::max(0.,-signedDistance(p,1.e50,work));
     }
     template<class Visit>
     bool pairs(const Tree& other,double margin,Visit& visit,Work& work,int i=0,int j=0)const{
