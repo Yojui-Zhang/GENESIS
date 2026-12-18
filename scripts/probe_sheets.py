@@ -1,5 +1,6 @@
 """Directed open-sheet round trips. Full geometry is known, no image inference."""
 import argparse
+import hashlib
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 import json
@@ -138,6 +139,7 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--side", type=int, default=64, choices=(64, 96, 128))
     p.add_argument("--offset", type=int, default=0, help="Skip this many validation assets per class")
+    p.add_argument("--confirm", action="store_true", help="Frozen WP-C B04 cohort")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--link-model", type=Path)
     p.add_argument("--boundary", action="store_true", help="Use only source open ends")
@@ -149,9 +151,19 @@ def main():
     if a.boundary and a.links:
         p.error("boundary and explicit links are mutually exclusive")
     _, rows = records(CACHE, "val")
-    chosen = [r for c in CATEGORIES for r in [x for x in rows if x["category"] == c][a.offset:a.offset+4]]
-    if a.offset < 0 or len(chosen) != 4*len(CATEGORIES):
+    if a.confirm:
+        if a.offset or a.side != 64 or a.boundary or a.links:
+            p.error("confirmation requires 64 samples per axis and no source labels")
+        a.offset = 12
+    counts = (6, 6, 6, 1, 1) if a.confirm else (4,)*5
+    chosen = [r for c, n in zip(CATEGORIES, counts, strict=True)
+              for r in [x for x in rows if x["category"] == c][a.offset:a.offset+n]]
+    if a.offset < 0 or len(chosen) != sum(counts):
         p.error("incomplete validation group")
+    cohort = hashlib.sha256(json.dumps([(r["id"], r["source"]) for r in chosen],
+                                       separators=(",", ":")).encode()).hexdigest()
+    if a.confirm and cohort != "3f85804c0a78f2a99f128a25487cb71e0b3d35ed399ba1fea909973d3fcb63cd":
+        p.error("changed confirmation cohort")
     sha = None
     if a.link_model:
         report = json.loads(a.link_model.with_name("report.json").read_text())
@@ -169,7 +181,7 @@ def main():
         raise ValueError("binary changed")
     if a.link_model and digest(a.link_model) != sha:
         raise ValueError("model changed")
-    summary = dict(format="directed-sheet-val-v2", offset=a.offset, side=a.side, links=a.links, boundary=a.boundary,
+    summary = dict(format="directed-sheet-val-v2", offset=a.offset, cohort=cohort, side=a.side, links=a.links, boundary=a.boundary,
                    binary=binary, model=sha, fan_guard=a.fan_guard, **scores(cases),
                    source_clear=scores([r for r in cases if not r["reference"]["intersection_pairs"]]))
     print(summary)
