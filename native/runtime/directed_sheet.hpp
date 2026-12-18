@@ -8,7 +8,8 @@ struct SheetBuilder : PatchBuilder {
     using PatchBuilder::PatchBuilder;
     const LinkEnergy* energy=nullptr;
     LinkContext context;
-    bool fanGuard=false,rimTips=false;
+    bool fanGuard=false,rimTips=false,trackParts=false;
+    std::vector<int> hitParts;
     int ends=0,chains=0;
     // Opposing parallel sheets may end on the same edge. Do not bridge rims.
     bool blocked(const Event& a,const Event& b) const {
@@ -227,6 +228,7 @@ struct SheetBuilder : PatchBuilder {
         }
         if(fanGuard){
             constrainFans(*this,context,*energy,predicted,info);
+            if(trackParts) hitParts=components(perimeter,predicted,normals.size());
             ends=0;
             for(size_t a=0,b;a<perimeter.size();a=b){
                 b=a+1;

@@ -325,3 +325,56 @@ def test_guarded_rim_comparison_requires_matching_predictions():
     candidate["predicted"] = "modified"
     with pytest.raises(ValueError, match="link IDs"):
         compare(before, after)
+
+
+def test_rescan_preserves_accessory_and_recovers_subgrid_strip(tmp_path):
+    from hashlib import sha256
+
+    def rect(left, right, half):
+        points = plane(0)
+        points[:, 0] = np.where(points[:, 0] < 0, left, right)
+        points[:, 1] = np.sign(points[:, 1])*half
+        return points
+
+    src = tmp_path/"raw"
+    weights = np.zeros(833, "<f4")
+    weights[-1] = 1
+    model = tmp_path/"model"
+    model.write_bytes(b"GLE2"+weights.tobytes())
+    flags = ["--sheet", "--link-model", model, "--link-sha", sha256(model.read_bytes()).hexdigest(),
+             "--fan-guard", "--rim-tips", "--rescan"]
+    parts = [rect(-.8, -.15, .65), rect(.55, .65, .105)]
+    np.concatenate(parts).tofile(src)
+    separate = run(src, tmp_path/"separate", *flags)
+    assert separate["rescan"] == "fallback" and separate["side"] == 16
+    assert trimesh.load_mesh(tmp_path/"separate/mesh.obj", process=False).body_count == 2
+    np.concatenate(parts+[rect(-.15, .55, .025)]).tofile(src)
+    joined = run(src, tmp_path/"joined", *flags)
+    assert joined["rescan"] == "selected" and joined["side"] == 31
+    assert trimesh.load_mesh(tmp_path/"joined/mesh.obj", process=False).body_count == 1
+    assert (tmp_path/"separate/crossings.bin").read_bytes() == (tmp_path/"joined/coarse.bin").read_bytes()
+    run(tmp_path/"joined/crossings.bin", tmp_path/"replay", "--sheet", "--rim-tips",
+        "--links", tmp_path/"joined/predicted.gxl", mode="decode")
+    assert (tmp_path/"joined/mesh.obj").read_bytes() == (tmp_path/"replay/mesh.obj").read_bytes()
+    limited = run(src, tmp_path/"limited", *flags, "--max-events", str(joined["coarse_events"]))
+    assert limited["rescan"] == "fallback" and "budget" in limited["rescan_reason"]
+    assert (tmp_path/"limited/mesh.obj").read_bytes() == (tmp_path/"separate/mesh.obj").read_bytes()
+    run(src, tmp_path/"bad", "--sheet", "--rescan", fails=True)
+
+
+def test_rescan_comparison_binds_coarse_payload():
+    from scripts.compare_sheet_fans import compare
+
+    row = dict(id="a", source="mesh", payload="hits", reference=dict(intersection_pairs=0),
+               reference_pieces=1, pieces=2, intersection_pairs=0, nonmanifold_vertices=0,
+               predicted="links", wrong_pairs=1)
+    before = dict(model="model", fan_guard=True, rim_tips=True, n=1, links=False, boundary=False,
+                  format="directed-sheet-val-v2", side=64, offset=18, cases=[row])
+    fine = dict(row, coarse_payload="hits", payload="fine", predicted="new", pieces=1,
+                rescan="selected", side=127)
+    after = dict(before, rescan=True, cases=[fine])
+    result = compare(before, after)
+    assert result["gains"] == result["selected"] == 1
+    fine["coarse_payload"] = "mismatch"
+    with pytest.raises(ValueError, match="unmatched"):
+        compare(before, after)

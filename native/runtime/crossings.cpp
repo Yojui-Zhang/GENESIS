@@ -1,5 +1,4 @@
-#include "directed_sheet.hpp"
-#include "directed_rays.hpp"
+#include "sheet_rescan.hpp"
 #include <openssl/sha.h>
 #include <chrono>
 #include <charconv>
@@ -18,12 +17,12 @@ int number(const std::string& str,int max){
 int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
-    check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]");
+    check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips] [--rescan] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]");
     std::string mode=argv[1];
     bool examples=mode=="examples" || mode=="structured";
     bool decode=mode=="decode" || examples;
     check(mode=="scan" || mode=="encode" || decode,"invalid mode");
-    bool trace=false,fan=false,rims=false;
+    bool trace=false,fan=false,rims=false,rescan=false;
     bool preview=true,directed=false,sheet=false;
     fs::path links,model,boundary;
     std::string boundarySha;
@@ -31,6 +30,7 @@ int main(int argc,char** argv) try {
     int n=70,limit=1000000,faces=1000000;
     for(int i=4;i<argc;++i) {
         std::string key=argv[i];
+        if(key=="--rescan"){rescan=true;continue;}
         if(key=="--rim-tips"){rims=true;continue;}
         if(key=="--fan-guard"){fan=trace=true;continue;}
         if(key=="--trace-links"){trace=true;continue;}
@@ -65,9 +65,10 @@ int main(int argc,char** argv) try {
     check(boundary.empty()==boundarySha.empty() &&
           (boundary.empty() || (sheet && mode=="decode" && links.empty())),
           "invalid boundary flags");
-    check(!trace || (sheet && mode=="decode" && links.empty()),"trace requires inferred sheet links");
+    check(!rescan || (mode=="encode" && fan && rims),"rescan requires guarded encode with rim tips");
+    check(!trace || (sheet && (mode=="decode" || rescan) && links.empty()),"trace requires inferred sheet links");
     check(!fan || (!model.empty() && boundary.empty()),"fan guard requires inferred boundary and model");
-    check(!rims || (mode=="decode" && (fan || !links.empty())),"rim tips require guarded decode or link replay");
+    check(!rims || ((mode=="decode" || rescan) && (fan || !links.empty())),"rim tips require guarded decode or link replay");
     Stage stage(argv[3]);
     Json::Value log;
     log["format"]=directed?"GXD1":"GXR1";
@@ -89,7 +90,7 @@ int main(int argc,char** argv) try {
         std::vector<uint8_t> labels,bits,predicted;
         unsigned char hash[SHA256_DIGEST_LENGTH];
         if(trace) predicted.assign(4*rays.events,255);
-        if(trace || !links.empty() || !boundary.empty()){
+        if((trace && !rescan) || !links.empty() || !boundary.empty()){
             auto payload=read<uint8_t>(argv[2],12+sizeof(DirectedHit)*rays.events);
             SHA256(payload.data(),payload.size(),hash);
         }
@@ -109,6 +110,7 @@ int main(int argc,char** argv) try {
         }
         SheetBuilder builder(rays,faces);
         builder.rimTips=rims;
+        builder.trackParts=rescan;
         if(examples) builder.examples(labels,stage.path/"pairs.f32",log,mode=="structured");
         else {
             std::optional<LinkEnergy> energy;
@@ -120,6 +122,11 @@ int main(int argc,char** argv) try {
                 log["link_model_sha256"]=sha;
             }
             auto mesh=sheet?builder.sheet(log,labels,bits,predicted):builder.build(log);
+            if(rescan){
+                rescanSheet(argv[2],stage.path,builder,limit,mesh,predicted,log);
+                auto payload=read<uint8_t>(file,12+sizeof(DirectedHit)*(predicted.size()/4));
+                SHA256(payload.data(),payload.size(),hash);
+            }
             if(!predicted.empty()){
                 std::ofstream out(stage.path/"predicted.gxl",std::ios::binary);
                 out.write("GXL1",4);

@@ -50,7 +50,7 @@ def score_links(payload: Path, payload_sha: str, pred: Path, truth: np.ndarray, 
                   recovered=int(np.sum(returns & (ranks[pairs] == truth[pairs]))))
 
 
-def probe(row, *, out, side, links, boundary, model, sha, fan, rims):
+def probe(row, *, out, side, links, boundary, model, sha, fan, rims, rescan):
     name = row["id"]
     path = DATA/(name+".npz")
     if digest(path) != row["source"]:
@@ -71,6 +71,9 @@ def probe(row, *, out, side, links, boundary, model, sha, fan, rims):
     payload = scan/"crossings.bin"
     result.update(payload=digest(payload), bytes=payload.stat().st_size)
     cmd = [EXE, "decode", payload, dest, "--directed", "--sheet", "--no-preview"]
+    if rescan:
+        cmd = [EXE, "encode", folder/"triangles", dest, "--side", str(side),
+               "--directed", "--sheet", "--no-preview", "--rescan"]
     if links:
         labels = folder/"links.bin"
         write_links((ref.vertices-center)/scale, ref.faces, payload, labels)
@@ -103,6 +106,15 @@ def probe(row, *, out, side, links, boundary, model, sha, fan, rims):
     if (log.get("link_model_sha256") != sha or log["explicit_links"] != links
             or log["explicit_boundary"] != boundary):
         raise ValueError("wrong decoder")
+    if rescan:
+        payload = dest/"crossings.bin"
+        coarse = dest/"coarse.bin" if log["rescan"] == "selected" else payload
+        if digest(coarse) != result["payload"]:
+            raise ValueError("changed coarse input")
+        result.update(rescan=log["rescan"], coarse_payload=result["payload"],
+                      coarse_bytes=result["bytes"], side=log["side"],
+                      payload=digest(payload), bytes=payload.stat().st_size,
+                      rescan_reason=log.get("rescan_reason"))
     if rims:
         result.update(rim_completed=log["rim_completed"], rim_unresolved=log["rim_unresolved"])
     if fan:
@@ -152,7 +164,10 @@ def main():
     mode.add_argument("--links", action="store_true", help="Use source slice connectivity for an oracle trial")
     p.add_argument("--fan-guard", action="store_true")
     p.add_argument("--rim-tips", action="store_true")
+    p.add_argument("--rescan", action="store_true", help="Retry two-hit fragments from raw geometry")
     a = p.parse_args()
+    if a.rescan and not a.rim_tips:
+        p.error("rescan requires rim tips")
     if a.rim_tips and not a.fan_guard:
         p.error("rim tips require fan guard")
     if a.fan_guard and (a.boundary or not a.link_model):
@@ -189,13 +204,13 @@ def main():
     binary = digest(EXE)
     with ProcessPoolExecutor(4) as pool:
         cases = list(pool.map(partial(probe, out=a.out, side=a.side, links=a.links, boundary=a.boundary,
-                                      model=a.link_model, sha=sha, fan=a.fan_guard, rims=a.rim_tips), chosen))
+                                      model=a.link_model, sha=sha, fan=a.fan_guard, rims=a.rim_tips, rescan=a.rescan), chosen))
     if digest(EXE) != binary:
         raise ValueError("binary changed")
     if a.link_model and digest(a.link_model) != sha:
         raise ValueError("model changed")
     summary = dict(format="directed-sheet-val-v2", offset=a.offset, cohort=cohort, side=a.side, links=a.links, boundary=a.boundary,
-                   binary=binary, model=sha, fan_guard=a.fan_guard, rim_tips=a.rim_tips, **scores(cases),
+                   binary=binary, model=sha, fan_guard=a.fan_guard, rim_tips=a.rim_tips, rescan=a.rescan, **scores(cases),
                    source_clear=scores([r for r in cases if not r["reference"]["intersection_pairs"]]))
     print(summary)
     atomic_bytes(a.out/"scores.json", json.dumps(dict(summary, cases=cases), indent=2, allow_nan=False).encode())
