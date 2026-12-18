@@ -39,3 +39,29 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
 | 測試 | 52 | 17 | 41 | 52 | 3 | 165 | 101 |
 
 3,450 件模擬網格中 497 件不在官方分割，記入 rejected，2,953 件完成轉換，分割內無缺失或重複頂點集合。以來源、面數、方向、尺度、有限值和雜湊檢查。實測索引 SHA-256 為 `a954dbb1a6215982c1787f8d38df8ff0ef47769cc818df60a4e5bbf6ba11d311`。三項資料測試通過。模擬器原始碰撞紀錄和 GENESIS 幾何檢驗的定義不同，不能據此認定任何服裝都安全。這批資料不涵蓋所有體型、姿勢與材料，沒有真實穿搭語言、飾品或動作的獨立標註。
+
+## 文字、輪廓與參照體型
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
+.venv/bin/python scripts/train_wear_flow.py workspace/p3/outline17
+.venv/bin/python scripts/train_wear_text.py workspace/p3/text17
+.venv/bin/python scripts/prepare_clearance.py workspace/p3/body-fit
+.venv/bin/python scripts/export_outfit.py workspace/p3/v1 --field workspace/p3/field17/best.pt --outline workspace/p3/outline17/best.pt --text workspace/p3/text17/best.pt
+.venv/bin/python scripts/verify_drape.py workspace/p3/v1
+.venv/bin/python scripts/score_wear.py workspace/p3/v1/deploy workspace/p3/dev1 --per-class 4 --variant hull front three flat fit fit0 fit8 thin thick --samples 2048 --original-contacts
+```
+
+文字模型使用 50,000 筆合成句，獨立生成 2,048 筆同分布驗證句。輪廓模型僅從訓練影像估計投影基底，用類別與款式條件學習連續流。圖像到窄帶距離訓練 72 輪、輪廓 450 輪、文字 22 輪，先依三者各自驗證損失選第 68、401、12 輪。匯出後 4 張 ONNX 圖合計 3,414,073 個可訓練參數，另有投影基底與常數，推理不查詢訓練集。此處未測廣域自由語言。
+
+原體型 23,752 個頂點有 111 對自交面。合併重合頂點會額外產生一個非流形頂點。因此保留原始索引，對相交面頂點逐次執行最多 0.25 mm 鄰域修正，預設總位移上限 2 mm，超標拒絕。共 129 點改動，6 次後 CGAL 無自交，最大 1.500 mm，全體平均 0.00177 mm。保留原始及修正參照的摘要，原始體型只作第二個表面交集核對。舊的工作目錄 collider 不適用。
+
+單件診斷命令如下，輸出需為新目錄。加 --strict 遇到穿透或無法驗證即不提交。沒有 --collider 只檢查生成物自身。--sheet 為正、右、背三張等寬正方形橫排 PNG。亦可用 --front，或 --front、--side、--back 三張同尺寸 PNG。背景透明或四個角落同色。預覽圖須同一體型與取景。
+
+```bash
+build/runtime/bin/genesis-drape workspace/p3/v1/deploy --parse '穿著藍色長袖洋裝，配金色腰帶，不戴帽子'
+build/runtime/bin/genesis-drape workspace/p3/v1/deploy workspace/p3/one --prompt '藍色短袖洋裝' --collider workspace/p3/body-fit --fit --strict
+build/runtime/bin/genesis-drape workspace/p3/v1/deploy workspace/p3/two --sheet workspace/p3/one/input.png --collider workspace/p3/body-fit --fit --strict
+```
+
+原生對照測試的最大絕對差，輪廓 1.97e−6、生成距離分數 3.40e−6、直接看圖 1.52e−6。分圖和橫排輸入的 OBJ 雜湊相同。另測過錯誤類別、缺圖、預算、摘要破損和拒絕後無輸出。20 件開發組只用於選擇提案，正式結果另列。
