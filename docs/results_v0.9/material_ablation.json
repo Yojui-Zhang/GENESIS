@@ -1,0 +1,503 @@
+{
+  "legacy": {
+    "training_seconds": 5.601172289000033,
+    "evaluation": {
+      "split": "val",
+      "n": 7,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "steps": 12,
+      "integrator": "euler",
+      "reconstruction": {
+        "albedo_mae": 0.15925624328000204,
+        "roughness_mae": 0.053349406591483524,
+        "metallic_mae": 0.027942242633019174,
+        "normal_angle_deg": 10.830798421587263,
+        "metallic_mean_error": 0.02794224981750761,
+        "albedo_detail_mae": 0.04791380784341267
+      },
+      "generated_paired": {
+        "albedo_mae": 0.15680039886917388,
+        "roughness_mae": 0.05989902094006538,
+        "metallic_mae": 0.04825454648761522,
+        "normal_angle_deg": 10.520841734749931,
+        "metallic_mean_error": 0.0482545422301406,
+        "albedo_detail_mae": 0.044809213706425266
+      },
+      "generated_range_valid": true,
+      "generated_albedo_std": 0.011154809035360813,
+      "details": [
+        {
+          "asset": "asset-0",
+          "albedo_mae": 0.13629423081874847,
+          "roughness_mae": 0.053238995373249054,
+          "metallic_mae": 0.031988583505153656,
+          "normal_angle_deg": 11.267578125,
+          "metallic_mean_error": 0.03198862075805664,
+          "albedo_detail_mae": 0.03409496322274208,
+          "generated": {
+            "albedo_mae": 0.12765725453694662,
+            "roughness_mae": 0.06792200480898221,
+            "metallic_mae": 0.05487247183918953,
+            "normal_angle_deg": 11.096067746480307,
+            "metallic_mean_error": 0.05487245321273804,
+            "albedo_detail_mae": 0.03324106832345327
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.015337619930505753
+        },
+        {
+          "asset": "asset-5",
+          "albedo_mae": 0.21513725817203522,
+          "roughness_mae": 0.04934738576412201,
+          "metallic_mae": 0.024507276713848114,
+          "normal_angle_deg": 10.51900863647461,
+          "metallic_mean_error": 0.024507276713848114,
+          "albedo_detail_mae": 0.057325128465890884,
+          "generated": {
+            "albedo_mae": 0.21021762490272522,
+            "roughness_mae": 0.04855939497550329,
+            "metallic_mae": 0.04325589910149574,
+            "normal_angle_deg": 10.085881233215332,
+            "metallic_mean_error": 0.04325589910149574,
+            "albedo_detail_mae": 0.04983480150500933
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.007943594828248024
+        },
+        {
+          "asset": "asset-10",
+          "albedo_mae": 0.17558933794498444,
+          "roughness_mae": 0.04580359905958176,
+          "metallic_mae": 0.03018971160054207,
+          "normal_angle_deg": 10.460077285766602,
+          "metallic_mean_error": 0.03018971160054207,
+          "albedo_detail_mae": 0.051082637161016464,
+          "generated": {
+            "albedo_mae": 0.17737185458342233,
+            "roughness_mae": 0.04815691957871119,
+            "metallic_mae": 0.043013823529084526,
+            "normal_angle_deg": 10.09263547261556,
+            "metallic_mean_error": 0.043013823529084526,
+            "albedo_detail_mae": 0.05169368659456571
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.007876980118453503
+        },
+        {
+          "asset": "asset-15",
+          "albedo_mae": 0.20343615114688873,
+          "roughness_mae": 0.06343907862901688,
+          "metallic_mae": 0.02897901087999344,
+          "normal_angle_deg": 11.284908294677734,
+          "metallic_mean_error": 0.028979003429412842,
+          "albedo_detail_mae": 0.04485404118895531,
+          "generated": {
+            "albedo_mae": 0.18633737663427988,
+            "roughness_mae": 0.07703697681427002,
+            "metallic_mae": 0.0560467466711998,
+            "normal_angle_deg": 11.093698183695475,
+            "metallic_mean_error": 0.056046744187672935,
+            "albedo_detail_mae": 0.04268512626489004
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.016043128445744514
+        },
+        {
+          "asset": "asset-20",
+          "albedo_mae": 0.10904904454946518,
+          "roughness_mae": 0.04600197821855545,
+          "metallic_mae": 0.028896037489175797,
+          "normal_angle_deg": 10.480719566345215,
+          "metallic_mean_error": 0.028896037489175797,
+          "albedo_detail_mae": 0.04949561133980751,
+          "generated": {
+            "albedo_mae": 0.11075202127297719,
+            "roughness_mae": 0.05235523854692777,
+            "metallic_mae": 0.043063695232073464,
+            "normal_angle_deg": 10.091181755065918,
+            "metallic_mean_error": 0.043063695232073464,
+            "albedo_detail_mae": 0.048691485077142715
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.007889884524047375
+        },
+        {
+          "asset": "asset-25",
+          "albedo_mae": 0.18174628913402557,
+          "roughness_mae": 0.05057702213525772,
+          "metallic_mae": 0.0243217870593071,
+          "normal_angle_deg": 10.511520385742188,
+          "metallic_mean_error": 0.0243217870593071,
+          "albedo_detail_mae": 0.05664272606372833,
+          "generated": {
+            "albedo_mae": 0.1751246452331543,
+            "roughness_mae": 0.04956724618872007,
+            "metallic_mae": 0.0431633268793424,
+            "normal_angle_deg": 10.08871873219808,
+            "metallic_mean_error": 0.0431633268793424,
+            "albedo_detail_mae": 0.04958318422238032
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.007917530834674835
+        },
+        {
+          "asset": "asset-30",
+          "albedo_mae": 0.09354139119386673,
+          "roughness_mae": 0.0650377869606018,
+          "metallic_mae": 0.026713291183114052,
+          "normal_angle_deg": 11.291776657104492,
+          "metallic_mean_error": 0.026713311672210693,
+          "albedo_detail_mae": 0.04190154746174812,
+          "generated": {
+            "albedo_mae": 0.11014201492071152,
+            "roughness_mae": 0.07569536566734314,
+            "metallic_mae": 0.0543658621609211,
+            "normal_angle_deg": 11.097709019978842,
+            "metallic_mean_error": 0.054365853468577065,
+            "albedo_detail_mae": 0.037935143957535424
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.015074924565851688
+        }
+      ],
+      "note": "Autoencoder reconstruction differs from conditional sampling. Paired generation errors are diagnostics (a valid stochastic material need not match one target); no realism claim."
+    }
+  },
+  "balanced": {
+    "training_seconds": 4.2471538739999914,
+    "evaluation": {
+      "split": "val",
+      "n": 7,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "steps": 12,
+      "integrator": "euler",
+      "reconstruction": {
+        "albedo_mae": 0.158275200852326,
+        "roughness_mae": 0.05553943504180227,
+        "metallic_mae": 0.02677000766353948,
+        "normal_angle_deg": 10.886309623718262,
+        "metallic_mean_error": 0.02677000792963164,
+        "albedo_detail_mae": 0.033312292237366946
+      },
+      "generated_paired": {
+        "albedo_mae": 0.15811609831594287,
+        "roughness_mae": 0.06278927961275692,
+        "metallic_mae": 0.04434754238242195,
+        "normal_angle_deg": 10.774389176141648,
+        "metallic_mean_error": 0.04434754114065852,
+        "albedo_detail_mae": 0.032802686804816836
+      },
+      "generated_range_valid": true,
+      "generated_albedo_std": 0.009672224189021758,
+      "details": [
+        {
+          "asset": "asset-0",
+          "albedo_mae": 0.15430472791194916,
+          "roughness_mae": 0.061988625675439835,
+          "metallic_mae": 0.025824949145317078,
+          "normal_angle_deg": 11.249552726745605,
+          "metallic_mean_error": 0.02582496404647827,
+          "albedo_detail_mae": 0.02708105929195881,
+          "generated": {
+            "albedo_mae": 0.15186538298924765,
+            "roughness_mae": 0.07439057032267253,
+            "metallic_mae": 0.04067417358358701,
+            "normal_angle_deg": 11.136688550313314,
+            "metallic_mean_error": 0.040674169858296715,
+            "albedo_detail_mae": 0.030996078625321388
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.014522646553814411
+        },
+        {
+          "asset": "asset-5",
+          "albedo_mae": 0.20257878303527832,
+          "roughness_mae": 0.0456656776368618,
+          "metallic_mae": 0.02651025913655758,
+          "normal_angle_deg": 10.598104476928711,
+          "metallic_mean_error": 0.02651025913655758,
+          "albedo_detail_mae": 0.03520425036549568,
+          "generated": {
+            "albedo_mae": 0.19980643689632416,
+            "roughness_mae": 0.049241057286659874,
+            "metallic_mae": 0.04702724516391754,
+            "normal_angle_deg": 10.501631100972494,
+            "metallic_mean_error": 0.04702724516391754,
+            "albedo_detail_mae": 0.030323469390471775
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.005922455806285143
+        },
+        {
+          "asset": "asset-10",
+          "albedo_mae": 0.18023879826068878,
+          "roughness_mae": 0.047080475836992264,
+          "metallic_mae": 0.03341813385486603,
+          "normal_angle_deg": 10.609365463256836,
+          "metallic_mean_error": 0.03341813385486603,
+          "albedo_detail_mae": 0.033063676208257675,
+          "generated": {
+            "albedo_mae": 0.1813824325799942,
+            "roughness_mae": 0.04901613419254621,
+            "metallic_mae": 0.04679659381508827,
+            "normal_angle_deg": 10.504483222961426,
+            "metallic_mean_error": 0.04679659381508827,
+            "albedo_detail_mae": 0.03361076737443606
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.0058724544942379
+        },
+        {
+          "asset": "asset-15",
+          "albedo_mae": 0.19891206920146942,
+          "roughness_mae": 0.06937353312969208,
+          "metallic_mae": 0.023437414318323135,
+          "normal_angle_deg": 11.259990692138672,
+          "metallic_mean_error": 0.02343738079071045,
+          "albedo_detail_mae": 0.03840315341949463,
+          "generated": {
+            "albedo_mae": 0.1920891006787618,
+            "roughness_mae": 0.08344652503728867,
+            "metallic_mae": 0.041945796459913254,
+            "normal_angle_deg": 11.133214314778646,
+            "metallic_mean_error": 0.0419457753499349,
+            "albedo_detail_mae": 0.04008663818240166
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.015378857962787151
+        },
+        {
+          "asset": "asset-20",
+          "albedo_mae": 0.10442099720239639,
+          "roughness_mae": 0.04645494371652603,
+          "metallic_mae": 0.031626030802726746,
+          "normal_angle_deg": 10.612180709838867,
+          "metallic_mean_error": 0.031626030802726746,
+          "albedo_detail_mae": 0.028723403811454773,
+          "generated": {
+            "albedo_mae": 0.10756006588538487,
+            "roughness_mae": 0.05082242811719576,
+            "metallic_mae": 0.046859532594680786,
+            "normal_angle_deg": 10.503665924072266,
+            "metallic_mean_error": 0.046859532594680786,
+            "albedo_detail_mae": 0.028089826926589012
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.005885792896151543
+        },
+        {
+          "asset": "asset-25",
+          "albedo_mae": 0.17478983104228973,
+          "roughness_mae": 0.046689972281455994,
+          "metallic_mae": 0.026351993903517723,
+          "normal_angle_deg": 10.603404998779297,
+          "metallic_mean_error": 0.026351993903517723,
+          "albedo_detail_mae": 0.03506222367286682,
+          "generated": {
+            "albedo_mae": 0.16836984952290854,
+            "roughness_mae": 0.049521920581658684,
+            "metallic_mae": 0.046944476664066315,
+            "normal_angle_deg": 10.502762794494629,
+            "metallic_mean_error": 0.046944476664066315,
+            "albedo_detail_mae": 0.030608014514048893
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.0059038009494543076
+        },
+        {
+          "asset": "asset-30",
+          "albedo_mae": 0.09268119931221008,
+          "roughness_mae": 0.07152281701564789,
+          "metallic_mae": 0.020221272483468056,
+          "normal_angle_deg": 11.271568298339844,
+          "metallic_mean_error": 0.020221292972564697,
+          "albedo_detail_mae": 0.03564827889204025,
+          "generated": {
+            "albedo_mae": 0.10573941965897878,
+            "roughness_mae": 0.08308632175127666,
+            "metallic_mae": 0.040184978395700455,
+            "normal_angle_deg": 11.138278325398764,
+            "metallic_mean_error": 0.040184994538625084,
+            "albedo_detail_mae": 0.035904012620449066
+          },
+          "generated_range_valid": true,
+          "generated_albedo_std": 0.014219560660421848
+        }
+      ],
+      "note": "Autoencoder reconstruction differs from conditional sampling. Paired generation errors are diagnostics (a valid stochastic material need not match one target); no realism claim."
+    }
+  },
+  "balanced_heun": {
+    "split": "val",
+    "n": 7,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "steps": 12,
+    "integrator": "heun",
+    "reconstruction": {
+      "albedo_mae": 0.158275200852326,
+      "roughness_mae": 0.05553943504180227,
+      "metallic_mae": 0.02677000766353948,
+      "normal_angle_deg": 10.886309623718262,
+      "metallic_mean_error": 0.02677000792963164,
+      "albedo_detail_mae": 0.033312292237366946
+    },
+    "generated_paired": {
+      "albedo_mae": 0.1581822754371734,
+      "roughness_mae": 0.06300212850882894,
+      "metallic_mae": 0.044644847157455626,
+      "normal_angle_deg": 10.769659178597587,
+      "metallic_mean_error": 0.04464485176971981,
+      "albedo_detail_mae": 0.032883073247614365
+    },
+    "generated_range_valid": true,
+    "generated_albedo_std": 0.009428651870361396,
+    "details": [
+      {
+        "asset": "asset-0",
+        "albedo_mae": 0.15430472791194916,
+        "roughness_mae": 0.061988625675439835,
+        "metallic_mae": 0.025824949145317078,
+        "normal_angle_deg": 11.249552726745605,
+        "metallic_mean_error": 0.02582496404647827,
+        "albedo_detail_mae": 0.02708105929195881,
+        "generated": {
+          "albedo_mae": 0.1519070863723755,
+          "roughness_mae": 0.07467987388372421,
+          "metallic_mae": 0.04121258482336998,
+          "normal_angle_deg": 11.12981096903483,
+          "metallic_mean_error": 0.04121263821919759,
+          "albedo_detail_mae": 0.031072294960419338
+        },
+        "generated_range_valid": true,
+        "generated_albedo_std": 0.014026506803929806
+      },
+      {
+        "asset": "asset-5",
+        "albedo_mae": 0.20257878303527832,
+        "roughness_mae": 0.0456656776368618,
+        "metallic_mae": 0.02651025913655758,
+        "normal_angle_deg": 10.598104476928711,
+        "metallic_mean_error": 0.02651025913655758,
+        "albedo_detail_mae": 0.03520425036549568,
+        "generated": {
+          "albedo_mae": 0.19983329872290292,
+          "roughness_mae": 0.049252079178889595,
+          "metallic_mae": 0.04714612911144892,
+          "normal_angle_deg": 10.498499552408854,
+          "metallic_mean_error": 0.04714612911144892,
+          "albedo_detail_mae": 0.03041105220715205
+        },
+        "generated_range_valid": true,
+        "generated_albedo_std": 0.0058749024756252766
+      },
+      {
+        "asset": "asset-10",
+        "albedo_mae": 0.18023879826068878,
+        "roughness_mae": 0.047080475836992264,
+        "metallic_mae": 0.03341813385486603,
+        "normal_angle_deg": 10.609365463256836,
+        "metallic_mean_error": 0.03341813385486603,
+        "albedo_detail_mae": 0.033063676208257675,
+        "generated": {
+          "albedo_mae": 0.181399405002594,
+          "roughness_mae": 0.04902719333767891,
+          "metallic_mae": 0.046922809133927025,
+          "normal_angle_deg": 10.50151284535726,
+          "metallic_mean_error": 0.046922809133927025,
+          "albedo_detail_mae": 0.03368804603815079
+        },
+        "generated_range_valid": true,
+        "generated_albedo_std": 0.005834333598613739
+      },
+      {
+        "asset": "asset-15",
+        "albedo_mae": 0.19891206920146942,
+        "roughness_mae": 0.06937353312969208,
+        "metallic_mae": 0.023437414318323135,
+        "normal_angle_deg": 11.259990692138672,
+        "metallic_mean_error": 0.02343738079071045,
+        "albedo_detail_mae": 0.03840315341949463,
+        "generated": {
+          "albedo_mae": 0.19220413267612457,
+          "roughness_mae": 0.08395493775606155,
+          "metallic_mae": 0.04243827983736992,
+          "normal_angle_deg": 11.125957171122232,
+          "metallic_mean_error": 0.042438248793284096,
+          "albedo_detail_mae": 0.04016633331775665
+        },
+        "generated_range_valid": true,
+        "generated_albedo_std": 0.014811582863330841
+      },
+      {
+        "asset": "asset-20",
+        "albedo_mae": 0.10442099720239639,
+        "roughness_mae": 0.04645494371652603,
+        "metallic_mae": 0.031626030802726746,
+        "normal_angle_deg": 10.612180709838867,
+        "metallic_mean_error": 0.031626030802726746,
+        "albedo_detail_mae": 0.028723403811454773,
+        "generated": {
+          "albedo_mae": 0.10754857957363129,
+          "roughness_mae": 0.050876349210739136,
+          "metallic_mae": 0.046983896444241204,
+          "normal_angle_deg": 10.500649770100912,
+          "metallic_mean_error": 0.046983896444241204,
+          "albedo_detail_mae": 0.02817647097011407
+        },
+        "generated_range_valid": true,
+        "generated_albedo_std": 0.005845213308930397
+      },
+      {
+        "asset": "asset-25",
+        "albedo_mae": 0.17478983104228973,
+        "roughness_mae": 0.046689972281455994,
+        "metallic_mae": 0.026351993903517723,
+        "normal_angle_deg": 10.603404998779297,
+        "metallic_mean_error": 0.026351993903517723,
+        "albedo_detail_mae": 0.03506222367286682,
+        "generated": {
+          "albedo_mae": 0.16841170688470206,
+          "roughness_mae": 0.04953348015745481,
+          "metallic_mae": 0.047066611548264824,
+          "normal_angle_deg": 10.499687830607096,
+          "metallic_mean_error": 0.047066611548264824,
+          "albedo_detail_mae": 0.030698676283160847
+        },
+        "generated_range_valid": true,
+        "generated_albedo_std": 0.005859691184014082
+      },
+      {
+        "asset": "asset-30",
+        "albedo_mae": 0.09268119931221008,
+        "roughness_mae": 0.07152281701564789,
+        "metallic_mae": 0.020221272483468056,
+        "normal_angle_deg": 11.271568298339844,
+        "metallic_mean_error": 0.020221292972564697,
+        "albedo_detail_mae": 0.03564827889204025,
+        "generated": {
+          "albedo_mae": 0.10597171882788341,
+          "roughness_mae": 0.08369098603725433,
+          "metallic_mae": 0.040743619203567505,
+          "normal_angle_deg": 11.13149611155192,
+          "metallic_mean_error": 0.040743629137674965,
+          "albedo_detail_mae": 0.03596863895654678
+        },
+        "generated_range_valid": true,
+        "generated_albedo_std": 0.013748332858085632
+      }
+    ],
+    "note": "Autoencoder reconstruction differs from conditional sampling. Paired generation errors are diagnostics (a valid stochastic material need not match one target); no realism claim."
+  }
+}

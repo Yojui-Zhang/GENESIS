@@ -1,0 +1,56 @@
+{
+  "track": "B",
+  "backend": "reference",
+  "variant": "scalar_rgb",
+  "resolution": [
+    480,
+    270
+  ],
+  "supersample": 1,
+  "tone_map": "filmic",
+  "exposure_ev": 0,
+  "elapsed_seconds": 4.136168098999974,
+  "frames": [
+    {
+      "preset": "neutral",
+      "identity_hash": "4969645a37f409a2aa2747345dd4e843aaed5f1c0c93aa32c7a38fd54fdcd918",
+      "state_hash": "4a298354a33e01a8761116ff907d50f0e11ed6fb18a137bce3000d42baf8efa9",
+      "nonlight_hash": "c9a16c0ae3254539095e1aff663f1bc99d82d2a88f5721a98169c57df73979cd",
+      "image": "light-000.png",
+      "image_sha256": "6858b6ae3bc21e23938e6a798b20ab5d5efa036cdbbf93ec39315ea9a09b38f8",
+      "world_hash": "dfe9d7b25916a4d22e266030d9b587f65b21f706e95d6e3768d14b0db0197846",
+      "seconds": 1.4216385009999613,
+      "mean_display_rgb": 0.5982551574707031,
+      "clipped_fraction": 0.0,
+      "black_fraction": 0.0
+    },
+    {
+      "preset": "warm",
+      "identity_hash": "4969645a37f409a2aa2747345dd4e843aaed5f1c0c93aa32c7a38fd54fdcd918",
+      "state_hash": "4b01b6eefebc86985b60f0672dfe6d7bf09f1921e67ef930e7b4ae07b530669f",
+      "nonlight_hash": "c9a16c0ae3254539095e1aff663f1bc99d82d2a88f5721a98169c57df73979cd",
+      "image": "light-001.png",
+      "image_sha256": "9218b3d73f52c34b4a378045bc6c955bcb0a0b37d8b1c0f0176b6f117338240e",
+      "world_hash": "e28f07724cf14a119a8de5c01712da99b0099b50dc61358ec28688b39c19530c",
+      "seconds": 1.3481378689999701,
+      "mean_display_rgb": 0.5499926209449768,
+      "clipped_fraction": 0.0,
+      "black_fraction": 0.0
+    },
+    {
+      "preset": "cool",
+      "identity_hash": "4969645a37f409a2aa2747345dd4e843aaed5f1c0c93aa32c7a38fd54fdcd918",
+      "state_hash": "142223d1b77324df8063127a6ac58b3a2c09020297c06a9d216f9db44728eb3f",
+      "nonlight_hash": "c9a16c0ae3254539095e1aff663f1bc99d82d2a88f5721a98169c57df73979cd",
+      "image": "light-002.png",
+      "image_sha256": "92b1e6f89dffed21c1bb0e1955eb2eccfe44fa4240d9dc81243ca6d53a7b0e3e",
+      "world_hash": "87b449d06166c4b2467b7921713848408e274a211c731072a5e712ffdff92b43",
+      "seconds": 1.3082163990000026,
+      "mean_display_rgb": 0.5672820210456848,
+      "clipped_fraction": 0.0,
+      "black_fraction": 0.0
+    }
+  ],
+  "fixed_nonlight_hash": "c9a16c0ae3254539095e1aff663f1bc99d82d2a88f5721a98169c57df73979cd",
+  "note": "Display diagnostics and asset invariance only; reference rendering is not path tracing or proof of realism."
+}

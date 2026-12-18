@@ -1,0 +1,147 @@
+from __future__ import annotations
+from dataclasses import dataclass
+from typing import Any
+import hashlib, json, math
+from .contracts import World
+from .physics import PhysicsBackend
+from ..config import Settings
+
+
+def digest(value:Any)->str:
+    return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+
+
+def regions(world:World,size:float)->dict[str,list[str]]:
+    index:dict[str,list[str]]={}
+    for o in world.objects:
+        key=','.join(str(math.floor(x/size)) for x in o.position)
+        index.setdefault(key,[]).append(o.id)
+    return {k:sorted(v) for k,v in sorted(index.items())}
+
+
+def diff(before:World,after:World,size:float)->dict:
+    a,b=before.model_dump(mode='json'),after.model_dump(mode='json')
+    aa={o['id']:o for o in a['objects']};bb={o['id']:o for o in b['objects']}
+    changed=set(k for k in aa.keys()|bb.keys() if aa.get(k)!=bb.get(k))
+    defs={k:v for k,v in b['definitions'].items() if a['definitions'].get(k)!=v};deleted=sorted(set(a['definitions'])-set(b['definitions']))
+    affected=changed|{o.id for w in (before,after) for o in w.objects if o.kind in defs or o.kind in deleted}
+    globals_={k:v for k,v in b.items() if k not in ('objects','definitions') and a.get(k)!=v}
+    if 'environment' in globals_ or 'lights' in globals_:affected|=set(aa)|set(bb)
+    touched=sorted({key for w in (before,after) for key,ids in regions(w,size).items() if affected.intersection(ids)})
+    return {'upsert':{k:bb[k] for k in sorted(changed&bb.keys())},'remove':sorted(changed-bb.keys()),'order':[o['id'] for o in b['objects']] if [o['id'] for o in a['objects']]!=[o['id'] for o in b['objects']] else None,'definitions':defs,'delete_definitions':deleted,'globals':globals_,'regions':touched}
+
+
+def apply(world:World,patch:dict)->World:
+    raw=world.model_dump(mode='json');objects={o['id']:o for o in raw['objects']}
+    for key in patch['remove']:
+        if key not in objects:raise ValueError('event removes missing object')
+        del objects[key]
+    for key,obj in patch['upsert'].items():
+        if key!=obj['id']:raise ValueError('event ID mismatch')
+        objects[key]=obj
+    order=patch['order'] if patch['order'] is not None else list(objects)
+    if len(order)!=len(objects) or set(order)!=set(objects):raise ValueError('invalid event object order')
+    raw['objects']=[objects[k] for k in order]
+    for key in patch['delete_definitions']:del raw['definitions'][key]
+    raw['definitions'].update(patch['definitions'])
+    if not set(patch['globals'])<=set(raw)-{'objects','definitions','dt','version'}:raise ValueError('invalid event global patch')
+    raw.update(patch['globals']);return World.model_validate(raw)
+
+@dataclass(frozen=True)
+class Event:
+    parent:str
+    tick:int
+    patch:dict
+    cause:str
+    id:str
+    @classmethod
+    def make(cls,parent:str,tick:int,patch:dict,cause:str)->Event:
+        data={'parent':parent,'tick':tick,'patch':patch,'cause':cause};return cls(**data,id=digest(data))
+    def data(self)->dict:return {'parent':self.parent,'tick':self.tick,'patch':self.patch,'cause':self.cause,'id':self.id}
+
+class Timeline:
+    """Content-addressed append-only revision DAG; snapshots are acceleration hints, not event replacements."""
+    def __init__(self,world:World,physics:PhysicsBackend,settings:Settings)->None:
+        self.settings=settings;self.physics=physics;self.initial=World.model_validate(world.model_dump());self.root=digest(self.initial.model_dump(mode='json'))
+        self.events:dict[str,Event]={};self.head=self.root;self.tick=0;self.world=self.initial.model_copy(deep=True)
+        self.snapshots:dict[tuple[str,int],World]={(self.root,0):self.world.model_copy(deep=True)};self.branches:dict[str,str]={};self.branch_ticks:dict[str,int]={}
+    def path(self,head:str)->list[Event]:
+        out=[];seen=set()
+        while head!=self.root:
+            if head in seen or head not in self.events:raise ValueError('invalid event ancestry')
+            seen.add(head);e=self.events[head];out.append(e);head=e.parent
+        out.reverse()
+        if any(a.tick>b.tick for a,b in zip(out,out[1:])):raise ValueError('event time reversal')
+        return out
+    def _replay(self,target:int,head:str,*,allow_current:bool=True)->World:
+        if target<0:raise ValueError('negative tick')
+        path=self.path(head);ancestors={self.root: path[0].tick if path else math.inf}
+        for i,e in enumerate(path):ancestors[e.id]=path[i+1].tick if i+1<len(path) else math.inf
+        starts=[(t,w) for (h,t),w in self.snapshots.items() if h in ancestors and t<=target and t<ancestors[h]]
+        if allow_current and head==self.head and self.tick<=target:starts.append((self.tick,self.world))
+        if starts:
+            start,w=max(starts,key=lambda x:x[0]);w=w.model_copy(deep=True)
+        else:
+            start=0;w=self.initial.model_copy(deep=True)
+            for e in path:
+                if e.tick==0:w=apply(w,e.patch)
+        if target-start>self.settings.max_ticks:raise ValueError('seek exceeds replay budget; advance incrementally or use a keyframe')
+        by_tick:dict[int,list[Event]]={}
+        for e in path:
+            if start<e.tick<=target:by_tick.setdefault(e.tick,[]).append(e)
+        pending={}
+        for tick in range(start+1,target+1):
+            w=self.physics.step(w,tick*w.dt)
+            for e in by_tick.get(tick,[]):w=apply(w,e.patch)
+            if tick%self.settings.checkpoint_interval==0:pending[(head,tick)]=w.model_copy(deep=True)
+        self.snapshots.update(pending);return w
+    def seek(self,tick:int)->World:
+        w=self._replay(tick,self.head);self.tick,self.world=tick,w;return w.model_copy(deep=True)
+    def step(self,count:int)->World:
+        if count<0:raise ValueError('negative step')
+        return self.seek(self.tick+count)
+    def edit(self,world:World,cause:str='edit')->None:
+        w=World.model_validate(world.model_dump())
+        if w.dt!=self.initial.dt:raise ValueError('dt change requires a new timeline')
+        patch=diff(self.world,w,self.settings.region_size)
+        # After a historical edit, retain the old future as an accessible branch.
+        eligible=[e for e in self.path(self.head) if e.tick<=self.tick];parent=eligible[-1].id if eligible else self.root
+        e=Event.make(parent,self.tick,patch,cause)
+        if apply(self.world,patch)!=w:raise ValueError('event patch roundtrip mismatch')
+        if parent!=self.head:
+            name='history-'+self.head[:12];self.branches.setdefault(name,self.head);self.branch_ticks.setdefault(name,max(self.tick,self.path(self.head)[-1].tick))
+        self.events.setdefault(e.id,e);self.head=e.id;self.world=w.model_copy(deep=True)
+        if self.tick%self.settings.checkpoint_interval==0:self.snapshots[(self.head,self.tick)]=self.world.model_copy(deep=True)
+    def bookmark(self,name:str)->None:
+        if not name or name in self.branches:raise ValueError('duplicate or empty branch')
+        self.branches[name]=self.head;self.branch_ticks[name]=self.tick
+    def checkout(self,name:str,tick:int)->World:
+        head=self.branches[name];w=self._replay(tick,head,allow_current=False);self.head,self.tick,self.world=head,tick,w;return w.model_copy(deep=True)
+    def dump(self)->dict:
+        snaps=[]
+        # Persist periodic keyframes and the current cursor. Non-periodic edit snapshots remain an in-memory cache.
+        candidates={k:w for k,w in self.snapshots.items() if k[1]%self.settings.checkpoint_interval==0}
+        candidates[(self.head,self.tick)]=self.world
+        for (head,tick),w in sorted(candidates.items()):
+            row={'head':head,'tick':tick,'world':w.model_dump(mode='json')};snaps.append({**row,'hash':digest(row)})
+        return {'version':8,'backend':getattr(self.physics,'backend_id','reference-v1'),'backend_options':getattr(self.physics,'options',{}),'region_size':self.settings.region_size,'initial':self.initial.model_dump(mode='json'),'root':self.root,'events':[e.data() for e in self.events.values()],'head':self.head,'tick':self.tick,'branches':self.branches.copy(),'branch_ticks':self.branch_ticks.copy(),'keyframes':snaps}
+    @classmethod
+    def load(cls,data:dict,physics:PhysicsBackend,settings:Settings)->Timeline:
+        if data.get('version')!=8:raise ValueError('v0.8 timeline required; import a world snapshot, not a legacy history')
+        if data['backend']!=getattr(physics,'backend_id','reference-v1') or data.get('backend_options',{})!=getattr(physics,'options',{}):raise ValueError('physics backend/options mismatch')
+        if data['region_size']!=settings.region_size:raise ValueError('region size differs from history')
+        t=cls(World.model_validate(data['initial']),physics,settings)
+        if t.root!=data['root']:raise ValueError('initial hash mismatch')
+        for raw in data['events']:
+            e=Event.make(raw['parent'],raw['tick'],raw['patch'],raw['cause'])
+            if e.id!=raw['id'] or e.id in t.events or e.tick<0 or e.parent not in {t.root,*t.events}:raise ValueError('invalid append-only event')
+            t.events[e.id]=e;t.path(e.id)
+        for row in data['keyframes']:
+            core={k:row[k] for k in ('head','tick','world')}
+            if row['hash']!=digest(core) or row['tick']<0:raise ValueError('keyframe hash mismatch')
+            t.path(row['head']);w=World.model_validate(row['world'])
+            if w.dt!=t.initial.dt:raise ValueError('keyframe dt mismatch')
+            t.snapshots[(row['head'],row['tick'])]=w
+        t.branches=dict(data['branches']);t.branch_ticks=dict(data.get('branch_ticks',{}));[t.path(h) for h in t.branches.values()]
+        if set(t.branch_ticks)!=set(t.branches) or any(not isinstance(x,int) or x<0 for x in t.branch_ticks.values()):raise ValueError('invalid branch cursor')
+        t.head=data['head'];t.path(t.head);t.world=t._replay(int(data['tick']),t.head,allow_current=False);t.tick=int(data['tick']);return t

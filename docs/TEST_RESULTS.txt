@@ -1,0 +1,149 @@
+GENESIS Lite v0.8.0 — actual test records
+
+Python 3.13.5, PyTorch 2.10.0+cpu, CUDA available=False
+
+v0.7.0 baseline: 34 tests passed before refactoring.
+
+v0.8.0 final pytest -q -rs:
+
+..................................sss..                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_v8.py:209: could not import 'mujoco': No module named 'mujoco'
+SKIPPED [1] tests/test_v8.py:214: could not import 'mitsuba': No module named 'mitsuba'
+SKIPPED [1] tests/test_v8.py:219: CUDA unavailable
+36 passed, 3 skipped in 11.05s
+
+
+Native model CPU training, 16 procedural assets / 12 train / 4 val; width32 channels16 size32, 3 epochs; not teacher distillation:
+
+Training run parameters=29,896; default native model parameters=126,072 (excludes pretrained semantic and emotion).
+
+Order: codec reconstruction, latent flow, registry rank.
+
+{'train': [0.20884462694327036, 1.091859221458435, 1.3006368080774944], 'val': [0.19653581082820892, 1.0936613082885742, 1.7071764469146729], 'device': 'cpu', 'microbatch': 4}
+{'train': [0.20845633248488107, 1.0629984140396118, 1.088768223921458], 'val': [0.19646461308002472, 1.0804232358932495, 1.3925282955169678], 'device': 'cpu', 'microbatch': 4}
+{'train': [0.20776298145453134, 1.0339574019114177, 1.1734572649002075], 'val': [0.1961747407913208, 0.9748310446739197, 1.0075689554214478], 'device': 'cpu', 'microbatch': 4}
+
+
+Final held-out codec reconstruction (4 synthetic val assets):
+
+{
+  "split": "val",
+  "n": 4,
+  "reconstruction": {
+    "albedo_mae": 0.140421899035573,
+    "roughness_mae": 0.1247422844171524,
+    "metallic_mae": 0.4986129626631737,
+    "normal_angle_deg": 11.262557983398438
+  },
+  "generated_range_valid": true,
+  "details": [
+    {
+      "asset": "asset-0",
+      "albedo_mae": 0.06540855765342712,
+      "roughness_mae": 0.16371101140975952,
+      "metallic_mae": 0.4867304563522339,
+      "normal_angle_deg": 11.282219886779785,
+      "generated_range_valid": true
+    },
+    {
+      "asset": "asset-5",
+      "albedo_mae": 0.18639755249023438,
+      "roughness_mae": 0.08542338013648987,
+      "metallic_mae": 0.5101017355918884,
+      "normal_angle_deg": 11.246089935302734,
+      "generated_range_valid": true
+    },
+    {
+      "asset": "asset-10",
+      "albedo_mae": 0.18739299476146698,
+      "roughness_mae": 0.08550664782524109,
+      "metallic_mae": 0.5102129578590393,
+      "normal_angle_deg": 11.250435829162598,
+      "generated_range_valid": true
+    },
+    {
+      "asset": "asset-15",
+      "albedo_mae": 0.12248849123716354,
+      "roughness_mae": 0.16432809829711914,
+      "metallic_mae": 0.4874067008495331,
+      "normal_angle_deg": 11.271486282348633,
+      "generated_range_valid": true
+    }
+  ],
+  "note": "Autoencoder reconstruction is not generated material realism; range checks alone are not a visual quality benchmark."
+}
+
+Initial diagnostic normal mean 84.3435 deg; corrected version 11.2626 deg, with differing epoch counts; not controlled ablation. Metallic MAE ~0.50 remains poor.
+
+Emotion CPU fixture smoke training:
+
+{
+  "history": [
+    {
+      "train": 0.17590226729710898,
+      "val": 0.15729263424873352
+    },
+    {
+      "train": 0.16140888631343842,
+      "val": 0.14586636424064636
+    }
+  ]
+}
+
+
+Reference controlled grammar benchmark (NOT neural model accuracy):
+
+{
+  "model": "reference-command-grammar",
+  "parameters": null,
+  "benchmark_sha256": "36506affb978513f0aff58da80c661cfb0c7dc7e3339de53ec7c051e8a88c090",
+  "object_budget": 2048,
+  "token_budget": 8192,
+  "output_tokens": 2048,
+  "metrics": {
+    "n": 240,
+    "valid": 0.3458333333333333,
+    "exact": 0.3458333333333333,
+    "count_correct": 0.3458333333333333,
+    "attributes_correct": 0.3458333333333333,
+    "relations_correct": 0.3458333333333333,
+    "object_f1": 0.3458333333333333
+  },
+  "exact_wilson95": [
+    0.28851201281500544,
+    0.4080122882066413
+  ],
+  "categories": {
+    "controlled": {
+      "n": 83,
+      "valid": 1.0,
+      "exact": 1.0,
+      "count_correct": 1.0,
+      "attributes_correct": 1.0,
+      "relations_correct": 1.0,
+      "object_f1": 1.0
+    },
+    "natural": {
+      "n": 157,
+      "valid": 0.0,
+      "exact": 0.0,
+      "count_correct": 0.0,
+      "attributes_correct": 0.0,
+      "relations_correct": 0.0,
+      "object_f1": 0.0
+    }
+  },
+  "answer_nll": null,
+  "nll_rows": 0,
+  "nll_tokens": 0,
+  "tokenizer_sha256": null
+}
+
+Successful actual CLI reference operations: demo-data, train-native, eval-material, typed plan, material commit, render PNG, SQLite world save/reload, scene export, tick20 replay.
+
+Not run: Qwen 8B teacher output distillation; Qwen 0.6B SFT/inference and scaling gate on real weights; actual MuJoCo/Mitsuba/CUDA; ambientCG real training; hyperreal human/video visual benchmark.
+
+Dependency install blocker: network DNS failed (Temporary failure in name resolution), no external backend wheels or weights.
+
+Quality status: NOT EVALUATED for neural semantic threshold and photorealism; metallic reconstruction does NOT meet proposed quality threshold.

@@ -1,0 +1,1 @@
+{"memory":{"device":"cuda:0","cpu_fallback":false,"offload_after_stage":false,"precision":"fp16"}}

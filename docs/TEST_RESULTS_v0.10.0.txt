@@ -1,0 +1,31 @@
+v0.9 baseline:
+..................................sss.................                   [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_v8.py:209: could not import 'mujoco': No module named 'mujoco'
+SKIPPED [1] tests/test_v8.py:214: could not import 'mitsuba': No module named 'mitsuba'
+SKIPPED [1] tests/test_v8.py:219: CUDA unavailable
+51 passed, 3 skipped in 7.94s
+
+v0.10 final:
+....................................................sss................. [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_v8.py:209: could not import 'mujoco': No module named 'mujoco'
+SKIPPED [1] tests/test_v8.py:214: could not import 'mitsuba': No module named 'mitsuba'
+SKIPPED [1] tests/test_v8.py:219: CUDA unavailable
+69 passed, 3 skipped in 10.87s
+
+C++ Release:
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/gen10-native
+[ 50%] Building CXX object CMakeFiles/genesis_mesh.dir/mesh.cpp.o
+[100%] Linking CXX shared library libgenesis_mesh.so
+[100%] Built target genesis_mesh
+
+CLI generate and instantiate to SQLite and PNG: exit code 0, artifacts inspected

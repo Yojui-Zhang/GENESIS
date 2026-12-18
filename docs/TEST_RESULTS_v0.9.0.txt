@@ -1,0 +1,68 @@
+GENESIS Lite v0.9.0 | CPU test evidence
+Python 3.13.5
+torch 2.10.0+cpu CUDA False Linux-6.18.64-x86_64-with-glibc2.41
+
+v0.8 baseline
+..................................sss..                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_v8.py:209: could not import 'mujoco': No module named 'mujoco'
+SKIPPED [1] tests/test_v8.py:214: could not import 'mitsuba': No module named 'mitsuba'
+SKIPPED [1] tests/test_v8.py:219: CUDA unavailable
+36 passed, 3 skipped in 8.69s
+
+v0.9 final
+..................................sss.................                   [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_v8.py:209: could not import 'mujoco': No module named 'mujoco'
+SKIPPED [1] tests/test_v8.py:214: could not import 'mitsuba': No module named 'mitsuba'
+SKIPPED [1] tests/test_v8.py:219: CUDA unavailable
+51 passed, 3 skipped in 7.99s
+
+C++ Release build
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/gen9-native
+[ 50%] Building CXX object CMakeFiles/genesis_mesh.dir/mesh.cpp.o
+[100%] Linking CXX shared library libgenesis_mesh.so
+[100%] Built target genesis_mesh
+
+Material ablation final metrics
+legacy {'albedo_mae': 0.15925624328000204, 'roughness_mae': 0.053349406591483524, 'metallic_mae': 0.027942242633019174, 'normal_angle_deg': 10.830798421587263, 'metallic_mean_error': 0.02794224981750761, 'albedo_detail_mae': 0.04791380784341267} {'albedo_mae': 0.15680039886917388, 'roughness_mae': 0.05989902094006538, 'metallic_mae': 0.04825454648761522, 'normal_angle_deg': 10.520841734749931, 'metallic_mean_error': 0.0482545422301406, 'albedo_detail_mae': 0.044809213706425266} n 7
+balanced {'albedo_mae': 0.158275200852326, 'roughness_mae': 0.05553943504180227, 'metallic_mae': 0.02677000766353948, 'normal_angle_deg': 10.886309623718262, 'metallic_mean_error': 0.02677000792963164, 'albedo_detail_mae': 0.033312292237366946} {'albedo_mae': 0.15811609831594287, 'roughness_mae': 0.06278927961275692, 'metallic_mae': 0.04434754238242195, 'normal_angle_deg': 10.774389176141648, 'metallic_mean_error': 0.04434754114065852, 'albedo_detail_mae': 0.032802686804816836} n 7
+balanced_heun {'albedo_mae': 0.158275200852326, 'roughness_mae': 0.05553943504180227, 'metallic_mae': 0.02677000766353948, 'normal_angle_deg': 10.886309623718262, 'metallic_mean_error': 0.02677000792963164, 'albedo_detail_mae': 0.033312292237366946} {'albedo_mae': 0.1581822754371734, 'roughness_mae': 0.06300212850882894, 'metallic_mae': 0.044644847157455626, 'normal_angle_deg': 10.769659178597587, 'metallic_mean_error': 0.04464485176971981, 'albedo_detail_mae': 0.032883073247614365} n 7
+
+Long rollout
+{
+  "track": "A",
+  "backend": "articulated-v1",
+  "backend_options": {
+    "substeps": 2,
+    "iterations": 4,
+    "curve": "smooth"
+  },
+  "capture_sha256": "369ca87e703e54a32a44022989fe6a09a5056f547a77bf5e0386d8526688bdef",
+  "story_sha256": "00bc3c317913db29fcba71f7517ad2b415f521fddf77cf05a6db7f29ff803512",
+  "frames": 60,
+  "fps": 1.0,
+  "shot_count": 2,
+  "origin_tick": 0,
+  "aspect": 1.7777777777777777,
+  "minimum_aabb_corner_visibility": {
+    "long-a/arm": 1.0,
+    "long-b/arm": 1.0
+  },
+  "metrics": {
+    "simulation_ticks": 3600,
+    "duration_seconds": 60.0,
+    "identity_unchanged": true,
+    "max_root_speed_m_s": 1.7142741545784672e-19,
+    "max_velocity_acceleration_m_s2": 1.839952100020049e-17,
+    "max_joint_step_rad": 0.034050163741436115,
+    "max_joint_speed_rad_s": 2.042474332421554,
+    "joint_limit_violations": 0,
+    "max_visual_or_proxy_ground_penetration_m": 0.0,
+    "final_state_hash": "dc82bc4449aea81db88082a091e4ba4ef00046897a824f6a0e5c032b0c56aa0c"
+  },
+  "note": "AABB corner visibility is not occlusion or semantic understanding; no render quality measured.",
+  "elapsed_seconds": 13.218207923000023
+}

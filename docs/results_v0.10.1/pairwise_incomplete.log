@@ -1,0 +1,9 @@
+{'stage': 'proposal', 'epoch': 1, 'train': 0.4880740523338318, 'val': 0.3328827738761902}
+{'stage': 'proposal', 'epoch': 5, 'train': 0.21110031505425772, 'val': 0.19220370352268218}
+{'stage': 'proposal', 'epoch': 10, 'train': 0.17844317456086475, 'val': 0.16907422840595246}
+{'stage': 'proposal', 'epoch': 15, 'train': 0.1639194518327713, 'val': 0.15746368020772933}
+{'stage': 'proposal', 'epoch': 16, 'train': 0.17192058463891347, 'val': 0.16420592069625856}
+{'stage': 'critic', 'epoch': 1, 'train': 0.3889082968235016, 'val': 0.27522972971200943}
+{'stage': 'critic', 'epoch': 5, 'train': 0.18702601840098698, 'val': 0.17071177959442138}
+
+Stopped full pairwise training after the last logged epoch; not used as evidence of model quality.

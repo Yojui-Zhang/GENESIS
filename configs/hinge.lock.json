@@ -1,0 +1,628 @@
+{
+  "source": "https://huggingface.co/datasets/leejason2025/njc-articulated-hinge",
+  "revision": "a5e45b9598ba685848b35d7bb7977aac0d34a3bc",
+  "license": "CC-BY-4.0",
+  "credit": "\"Articulated Hinge Objects: Sim-Verified 3D\" by notjustchairs.ai, CC-BY-4.0.",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 8358,
+      "git_sha1": "457c1e60247495611ea39140ef090ab6edb78b23"
+    },
+    {
+      "path": "THIRD-PARTY-LICENSES.md",
+      "size": 686,
+      "git_sha1": "75e4404f8d8fa5aec318804e1abe70bac6ba81a2"
+    },
+    {
+      "path": "assets/bread-box/base.glb",
+      "size": 1297280,
+      "sha256": "b8ad44d4cb8ec3fcef461133c34a774747acafc46631eab892b859b2673aa518"
+    },
+    {
+      "path": "assets/bread-box/lid_closed.glb",
+      "size": 1772976,
+      "sha256": "123b991fa73ff0e63aef17f568896f1ab8166c867905d89712121bb74d7b2a5b"
+    },
+    {
+      "path": "assets/bread-box/meta.json",
+      "size": 1106,
+      "git_sha1": "6e46a0e0847baf7c0844b26bfe9e5d542fb6b7bb"
+    },
+    {
+      "path": "assets/bread-box/object.urdf",
+      "size": 12907,
+      "git_sha1": "3d7686a3ecb1e7ca55d36f1e6936279611e2caa5"
+    },
+    {
+      "path": "assets/bread-box/qc.json",
+      "size": 3057,
+      "git_sha1": "f5f7f9ccd648aac97dfee9901326ba61a5c8e6bd"
+    },
+    {
+      "path": "assets/bread-box/web_joint.json",
+      "size": 230,
+      "git_sha1": "633ba7a86995c50a328eecae2c2b2894bc24b6e6"
+    },
+    {
+      "path": "assets/cooler/base.glb",
+      "size": 1652396,
+      "sha256": "0d8930f00c939690b8482014be44ce24e949e5f726f3618d6afa7d5fff8e2d48"
+    },
+    {
+      "path": "assets/cooler/lid_closed.glb",
+      "size": 1334588,
+      "sha256": "e9258c04fdc88192ee84d516535a5c7a4d9a515e6235e20d2a6e554f5ce691f7"
+    },
+    {
+      "path": "assets/cooler/meta.json",
+      "size": 1127,
+      "git_sha1": "b8bd212e464f4ff37936eca0fd4fc379642200cb"
+    },
+    {
+      "path": "assets/cooler/object.urdf",
+      "size": 20035,
+      "git_sha1": "e58e05882373105324a537e5baa7cab3c3f5bccb"
+    },
+    {
+      "path": "assets/cooler/qc.json",
+      "size": 3063,
+      "git_sha1": "305e8c7e14aa22dbd98e4b8f0602ece09aa7b862"
+    },
+    {
+      "path": "assets/cooler/web_joint.json",
+      "size": 248,
+      "git_sha1": "aff5a184438237a9a6e6dcfa42297bc923aa9979"
+    },
+    {
+      "path": "assets/jewelry-box/base.glb",
+      "size": 1349204,
+      "sha256": "25c0695751a37472c591359027a85f92fe2f6b8e54aa9c9b2b304464d9f48e20"
+    },
+    {
+      "path": "assets/jewelry-box/lid_closed.glb",
+      "size": 1086228,
+      "sha256": "962a5290861c40845959b976981c70fd257b73d3af3e0fe8e7af7fee6fe38eeb"
+    },
+    {
+      "path": "assets/jewelry-box/meta.json",
+      "size": 1155,
+      "git_sha1": "0cba03a648a692de092e87622804a13eb796bf6e"
+    },
+    {
+      "path": "assets/jewelry-box/object.urdf",
+      "size": 9644,
+      "git_sha1": "277509b5c89db81641baa19ba253e2c1003aa5d1"
+    },
+    {
+      "path": "assets/jewelry-box/qc.json",
+      "size": 3056,
+      "git_sha1": "03ab240769f5744aae7c37d15b367afd9f520827"
+    },
+    {
+      "path": "assets/jewelry-box/web_joint.json",
+      "size": 278,
+      "git_sha1": "5f1224470aff3eb038e95df6c42858b1d5ccd931"
+    },
+    {
+      "path": "assets/kitchen-cabinet/base.glb",
+      "size": 1324784,
+      "sha256": "068016f75b3594d35a0470376beea146cc0b4624587bd93cb8a4a944b5d50a18"
+    },
+    {
+      "path": "assets/kitchen-cabinet/lid_closed.glb",
+      "size": 1074840,
+      "sha256": "5fc0653988825c299d12324a5f0dd519b3489fde18b285a0aad4c077d894c545"
+    },
+    {
+      "path": "assets/kitchen-cabinet/meta.json",
+      "size": 1123,
+      "git_sha1": "a5751965a4be7086424fd80253fb38233cf9a254"
+    },
+    {
+      "path": "assets/kitchen-cabinet/object.urdf",
+      "size": 20500,
+      "git_sha1": "8ec8ef33d3407cafc5442cc99e43c1fc6f927941"
+    },
+    {
+      "path": "assets/kitchen-cabinet/qc.json",
+      "size": 3056,
+      "git_sha1": "47c8eeb12bb8de56269192a3ee774846ef87072e"
+    },
+    {
+      "path": "assets/kitchen-cabinet/web_joint.json",
+      "size": 247,
+      "git_sha1": "a81e77c340047f8b7e9323cc5aecd3db078d864c"
+    },
+    {
+      "path": "assets/laptop/base.glb",
+      "size": 1407380,
+      "sha256": "1d2daf650b413562d7bfc0543b3ce9574cf537a38c66ce5eaa44ae61e6e4e3ed"
+    },
+    {
+      "path": "assets/laptop/lid_closed.glb",
+      "size": 1096264,
+      "sha256": "e0faf4c233a3e6757a5a52befa6be1f50c215c7ad51dbd913d860c1cf4904386"
+    },
+    {
+      "path": "assets/laptop/meta.json",
+      "size": 1161,
+      "git_sha1": "a74144b9f9d0b9c142ebaecefb74e86a97201302"
+    },
+    {
+      "path": "assets/laptop/object.urdf",
+      "size": 9467,
+      "git_sha1": "16488f73ccbd8e70bb3def33deccbf49340d241c"
+    },
+    {
+      "path": "assets/laptop/qc.json",
+      "size": 3055,
+      "git_sha1": "42ba50fa45b6b9939405012742b8acb6f59cfe02"
+    },
+    {
+      "path": "assets/laptop/web_joint.json",
+      "size": 282,
+      "git_sha1": "f8358f7e97ec126c65b024f60504b8e28979885c"
+    },
+    {
+      "path": "assets/locker/base.glb",
+      "size": 1046048,
+      "sha256": "8776bbd219355f3bee3c9d91fc7abc162cf87daae26a0a01f4fd90ae0dfb4d08"
+    },
+    {
+      "path": "assets/locker/lid_closed.glb",
+      "size": 980556,
+      "sha256": "3fcb0d7249a821a78fcdc156639e7c34d940d62516450db42a445cc406cb47bd"
+    },
+    {
+      "path": "assets/locker/meta.json",
+      "size": 1130,
+      "git_sha1": "80c9724df05bd64cd232f62186a03507e9db9a49"
+    },
+    {
+      "path": "assets/locker/object.urdf",
+      "size": 8889,
+      "git_sha1": "bba70ee9b57f6608e015713b2b3a0d7c28fe09da"
+    },
+    {
+      "path": "assets/locker/qc.json",
+      "size": 3055,
+      "git_sha1": "3d9e8b9e58fae128e78a86421f860914131ee52c"
+    },
+    {
+      "path": "assets/locker/web_joint.json",
+      "size": 251,
+      "git_sha1": "8f72d06b705cf70d022acdd98cf016c4aced2ea2"
+    },
+    {
+      "path": "assets/medicine-cabinet/base.glb",
+      "size": 1408960,
+      "sha256": "c5b49248db826572600cf4a1fe1fb84842e5333a3e03080f330fa5d6eddaa078"
+    },
+    {
+      "path": "assets/medicine-cabinet/lid_closed.glb",
+      "size": 1120336,
+      "sha256": "e56889d8dbd6266ca5b16b4202003135e4e0407c1dbb761e380cd9b489b18065"
+    },
+    {
+      "path": "assets/medicine-cabinet/meta.json",
+      "size": 1139,
+      "git_sha1": "32f96a81d51b94e9f958b7d48b39f21368d26185"
+    },
+    {
+      "path": "assets/medicine-cabinet/object.urdf",
+      "size": 12291,
+      "git_sha1": "11fadf71fafe01438e11920dc4ae512b12261e30"
+    },
+    {
+      "path": "assets/medicine-cabinet/qc.json",
+      "size": 3052,
+      "git_sha1": "88f591899961fe6ef81f2f57b9881632e56e6745"
+    },
+    {
+      "path": "assets/medicine-cabinet/web_joint.json",
+      "size": 249,
+      "git_sha1": "284af4640d1e3b654605291cf7681df1938fe436"
+    },
+    {
+      "path": "assets/microwave/base.glb",
+      "size": 1357192,
+      "sha256": "fce06e752c76455b3dd6e584e47e84b13330e491eebe1bab01e45d67eff33af5"
+    },
+    {
+      "path": "assets/microwave/lid_closed.glb",
+      "size": 1031496,
+      "sha256": "8ea49227849e0963112a40aa5c8323c1243e940a68ca54b548828d994e531c39"
+    },
+    {
+      "path": "assets/microwave/meta.json",
+      "size": 1126,
+      "git_sha1": "0bddbbde208df94f19992f1d0762486ed2ec38b3"
+    },
+    {
+      "path": "assets/microwave/object.urdf",
+      "size": 15718,
+      "git_sha1": "6321d7f3c425858ef27f8d3e9cf2d5113aacbaa9"
+    },
+    {
+      "path": "assets/microwave/qc.json",
+      "size": 3055,
+      "git_sha1": "f816acab6690107142356813231f4b455a994874"
+    },
+    {
+      "path": "assets/microwave/web_joint.json",
+      "size": 249,
+      "git_sha1": "f9c7778edd4a6c484917e8e948608e624903ba77"
+    },
+    {
+      "path": "assets/minifridge/base.glb",
+      "size": 1757416,
+      "sha256": "1900f6a16840b35aae8149eb94053706cf1e49b3496bb7e98069562675c51be6"
+    },
+    {
+      "path": "assets/minifridge/lid_closed.glb",
+      "size": 880952,
+      "sha256": "7c72478a2e309e8a699393291955bf073c7090c97d969fa275e53db646829d94"
+    },
+    {
+      "path": "assets/minifridge/meta.json",
+      "size": 1130,
+      "git_sha1": "de89fe3dbdd1f8ed08edfa1ff400f8192f0cc852"
+    },
+    {
+      "path": "assets/minifridge/object.urdf",
+      "size": 10410,
+      "git_sha1": "21637317d4008c74d562b3415f0478f4a1e18d70"
+    },
+    {
+      "path": "assets/minifridge/qc.json",
+      "size": 3055,
+      "git_sha1": "794119a11c55467e6fef04da1d2f2758e7e911b9"
+    },
+    {
+      "path": "assets/minifridge/web_joint.json",
+      "size": 247,
+      "git_sha1": "eb4ad2de9e0aaf41647cc713a785a7d1775ce9d5"
+    },
+    {
+      "path": "assets/safe/base.glb",
+      "size": 1795504,
+      "sha256": "194123b128a41aa3053a0261652f8431493f192e0a2ba4d9b50c289b688f6816"
+    },
+    {
+      "path": "assets/safe/lid_closed.glb",
+      "size": 1072660,
+      "sha256": "ae822b969c2a49649b48e77e6c64f2883e8cdca619e7bdfa5c59af42160f6df6"
+    },
+    {
+      "path": "assets/safe/meta.json",
+      "size": 1128,
+      "git_sha1": "115ca6238bb8a5eb67f3a0f1f820ea0fc9d39f04"
+    },
+    {
+      "path": "assets/safe/object.urdf",
+      "size": 13996,
+      "git_sha1": "70f70f056387e79f4a06ff7b4bf78c96b29fbb89"
+    },
+    {
+      "path": "assets/safe/qc.json",
+      "size": 3056,
+      "git_sha1": "78548f22598bbe5dfa24d1f6d55cd92e3787a8bf"
+    },
+    {
+      "path": "assets/safe/web_joint.json",
+      "size": 252,
+      "git_sha1": "83c4752623fc6e1a9bf736eab74bdd6b39542a97"
+    },
+    {
+      "path": "assets/toilet/base.glb",
+      "size": 1477996,
+      "sha256": "ac6f9760aaa6786e0c5d9b2e1b01d3c75ae134aeb8593ce2d20c4b23359599e8"
+    },
+    {
+      "path": "assets/toilet/lid_closed.glb",
+      "size": 1051104,
+      "sha256": "902f236c9ef6452a014e6a685232bd9dc17add9445dd60fa2bd1bae695b1045a"
+    },
+    {
+      "path": "assets/toilet/meta.json",
+      "size": 1158,
+      "git_sha1": "13609c8470a285d50c6bc5505f373fc63ade71ca"
+    },
+    {
+      "path": "assets/toilet/object.urdf",
+      "size": 20502,
+      "git_sha1": "8d87816acbb1bff348d7e08db1b4ee7b77d7d17d"
+    },
+    {
+      "path": "assets/toilet/qc.json",
+      "size": 3051,
+      "git_sha1": "e72fefc18707b343e0c08e27e785d8384cea2b67"
+    },
+    {
+      "path": "assets/toilet/web_joint.json",
+      "size": 279,
+      "git_sha1": "9958ed3b12de63793d66a64a5e363b61a90fab16"
+    },
+    {
+      "path": "assets/toolbox/base.glb",
+      "size": 1604664,
+      "sha256": "4f820a7971021ff1d8b8217a3095e981dd58cfe4c8a75680598d1177f9a89441"
+    },
+    {
+      "path": "assets/toolbox/lid_closed.glb",
+      "size": 1102420,
+      "sha256": "34d74529f99ed79bbde35f36171ad1a881df491f9c3637443a27284dd7524367"
+    },
+    {
+      "path": "assets/toolbox/meta.json",
+      "size": 1110,
+      "git_sha1": "b5fc3b27d7b53d4397d73b668a977f7b35990a1a"
+    },
+    {
+      "path": "assets/toolbox/object.urdf",
+      "size": 10570,
+      "git_sha1": "ef02abe8a320f96b46f56b32083618547258b80a"
+    },
+    {
+      "path": "assets/toolbox/qc.json",
+      "size": 3058,
+      "git_sha1": "3813ce61d691251888989fcea6d7f4f6ee200136"
+    },
+    {
+      "path": "assets/toolbox/web_joint.json",
+      "size": 233,
+      "git_sha1": "0df7de8069278db47ecdb78bdfb9a419de5f7493"
+    },
+    {
+      "path": "assets/toy-chest/base.glb",
+      "size": 1382876,
+      "sha256": "29eb6f93e264d4578f67e2bec1e745234593df1758e4136e254f40deb08bd0a5"
+    },
+    {
+      "path": "assets/toy-chest/lid_closed.glb",
+      "size": 1190976,
+      "sha256": "d0e946416cb3247b5f118a9b736b47fe32f963e26f5be5ba5b2245517bf9930b"
+    },
+    {
+      "path": "assets/toy-chest/meta.json",
+      "size": 1126,
+      "git_sha1": "f9cd171ac5d21deb367515447563c26b57eaba62"
+    },
+    {
+      "path": "assets/toy-chest/object.urdf",
+      "size": 21432,
+      "git_sha1": "ed7a671505708e2f37391ac8f4e06651d472accd"
+    },
+    {
+      "path": "assets/toy-chest/qc.json",
+      "size": 3059,
+      "git_sha1": "1e4afb0e54b337a6f8bb1c82a0494cc6e03da5dd"
+    },
+    {
+      "path": "assets/toy-chest/web_joint.json",
+      "size": 249,
+      "git_sha1": "f55423ba347ab07b48c9925dc7b17e2f76aef916"
+    },
+    {
+      "path": "assets/trash-bin/base.glb",
+      "size": 1553584,
+      "sha256": "2446d7d2cc1cc527dc7ee9cf47ea67615d3963702481d138b205a58682fe2f6b"
+    },
+    {
+      "path": "assets/trash-bin/lid_closed.glb",
+      "size": 1334524,
+      "sha256": "c600f6027ca41d2e8cb5d489a6fb2c3d9c7a62bf62a679aa91f7876db06d94dd"
+    },
+    {
+      "path": "assets/trash-bin/meta.json",
+      "size": 1161,
+      "git_sha1": "bb44c03e9870b8bbd93e7ba5fe9456d6bb9fd35b"
+    },
+    {
+      "path": "assets/trash-bin/object.urdf",
+      "size": 18332,
+      "git_sha1": "fcccc2c7740512d05c5f57dd725e4370d5b926a0"
+    },
+    {
+      "path": "assets/trash-bin/qc.json",
+      "size": 3062,
+      "git_sha1": "269671bd37639784def2482456b1acdfbe8ce18a"
+    },
+    {
+      "path": "assets/trash-bin/web_joint.json",
+      "size": 280,
+      "git_sha1": "5081954d3eea47d4f8227b04158888eaac144d10"
+    },
+    {
+      "path": "assets/wooden-box/base.glb",
+      "size": 1339424,
+      "sha256": "22a04f42aaf3461c52ebf6c79a98395925af45a5cf56598c5e78c17219b273d4"
+    },
+    {
+      "path": "assets/wooden-box/lid_closed.glb",
+      "size": 1137600,
+      "sha256": "54430cbad9f68972fb6bfc157bede07d768d489defd34f6b764cbf1b5af8dade"
+    },
+    {
+      "path": "assets/wooden-box/meta.json",
+      "size": 1163,
+      "git_sha1": "ca28bd980cdbea857fa3426a10418b7cb49684f2"
+    },
+    {
+      "path": "assets/wooden-box/object.urdf",
+      "size": 15506,
+      "git_sha1": "5aa1eb764b1c701314f7b3ec720aea0b903d7076"
+    },
+    {
+      "path": "assets/wooden-box/qc.json",
+      "size": 3059,
+      "git_sha1": "a93b4da3ee8e0fc049243ee8421865654ab9af5b"
+    },
+    {
+      "path": "assets/wooden-box/web_joint.json",
+      "size": 279,
+      "git_sha1": "af111b39181107119efc56793a243f0f5f0f2a89"
+    },
+    {
+      "path": "metadata.jsonl",
+      "size": 11691,
+      "git_sha1": "72479a6cc38a0de7042d0f2ca548735ff86d9142"
+    },
+    {
+      "path": "stats.json",
+      "size": 165,
+      "git_sha1": "51ad1a6729e7deca796444835f73655a6d7ea01e"
+    },
+    {
+      "path": "assets/bread-box/base_final.obj",
+      "size": 805187,
+      "git_sha1": "3dca33a6e5f4bf401692a687bcaf34907d5d24da"
+    },
+    {
+      "path": "assets/bread-box/lid_final.obj",
+      "size": 2240918,
+      "git_sha1": "9404e8c20c41487749d763ca5da10697c7271705"
+    },
+    {
+      "path": "assets/cooler/base_final.obj",
+      "size": 1907958,
+      "git_sha1": "24835a4326875e52041d972f790e1e76aff9364b"
+    },
+    {
+      "path": "assets/cooler/lid_final.obj",
+      "size": 928448,
+      "git_sha1": "573b2c57747179adb156667590c8252933b4e669"
+    },
+    {
+      "path": "assets/jewelry-box/base_final.obj",
+      "size": 1253903,
+      "git_sha1": "9b296abfb11844cd6f170fe322070acf5167f648"
+    },
+    {
+      "path": "assets/jewelry-box/lid_final.obj",
+      "size": 484665,
+      "git_sha1": "c512b3aa8162a5423b0840282f5e82af4f82f828"
+    },
+    {
+      "path": "assets/kitchen-cabinet/base_final.obj",
+      "size": 1065134,
+      "git_sha1": "a47437704477a222e37ad928fb0ee8436a726e6c"
+    },
+    {
+      "path": "assets/kitchen-cabinet/lid_final.obj",
+      "size": 349386,
+      "git_sha1": "f052b0f3828d2b408b3c6cb0829b9ddc6b1659a4"
+    },
+    {
+      "path": "assets/laptop/base_final.obj",
+      "size": 1274167,
+      "git_sha1": "5d4d5670c7e0c3b3c61cdf66c08d800bc0e61e75"
+    },
+    {
+      "path": "assets/laptop/lid_final.obj",
+      "size": 347014,
+      "git_sha1": "8ff710b091aa55980d6e724e9b82d36b9e929d23"
+    },
+    {
+      "path": "assets/locker/base_final.obj",
+      "size": 576021,
+      "git_sha1": "da01b77db6c8f9dae0eadf6ccdfda31b9cbd8553"
+    },
+    {
+      "path": "assets/locker/lid_final.obj",
+      "size": 386554,
+      "git_sha1": "7a47c3b943d6d7623a0fd041cceedde759c66cab"
+    },
+    {
+      "path": "assets/medicine-cabinet/base_final.obj",
+      "size": 1120872,
+      "git_sha1": "d4e5eb6971f75fa94ab047ad6c0cd1aa1c09613d"
+    },
+    {
+      "path": "assets/medicine-cabinet/lid_final.obj",
+      "size": 293502,
+      "git_sha1": "7f99268deadd1089ce184f515c9d5802fea3616c"
+    },
+    {
+      "path": "assets/microwave/base_final.obj",
+      "size": 1371324,
+      "git_sha1": "04d3e8eb2c5219985d95c009fab4f32ebc9d5fa1"
+    },
+    {
+      "path": "assets/microwave/lid_final.obj",
+      "size": 412919,
+      "git_sha1": "c4533e3ad701478835578f32056b7d6d7ef3efe8"
+    },
+    {
+      "path": "assets/minifridge/base_final.obj",
+      "size": 2899202,
+      "git_sha1": "b3d0cfb08cd53ab339d0dc4a5b61d6cc22058440"
+    },
+    {
+      "path": "assets/minifridge/lid_final.obj",
+      "size": 237767,
+      "git_sha1": "d4cf60a55ee0f66ca80c68cd050f928c3500238e"
+    },
+    {
+      "path": "assets/safe/base_final.obj",
+      "size": 3043564,
+      "git_sha1": "f7b8638127c1f717c0a36cc1bc4a1eb672447ce2"
+    },
+    {
+      "path": "assets/safe/lid_final.obj",
+      "size": 815926,
+      "git_sha1": "f358d6ea98664694ae419918c7dced05ce0c1aca"
+    },
+    {
+      "path": "assets/toilet/base_final.obj",
+      "size": 1307149,
+      "git_sha1": "c075eca0ca13aad2bad7a787ea15ed3565c59a5f"
+    },
+    {
+      "path": "assets/toilet/lid_final.obj",
+      "size": 68644,
+      "git_sha1": "3da9809a6c4567d74e8d5a8c9cfe7a69580a9fcc"
+    },
+    {
+      "path": "assets/toolbox/base_final.obj",
+      "size": 2349035,
+      "git_sha1": "d3eb753dc43a7ae7c833afa90fd61d3d244cb8ce"
+    },
+    {
+      "path": "assets/toolbox/lid_final.obj",
+      "size": 790419,
+      "git_sha1": "d2bf3393ca30f8b438ea36925d99af632f619e2e"
+    },
+    {
+      "path": "assets/toy-chest/base_final.obj",
+      "size": 1389795,
+      "git_sha1": "d7f10dd6e5da5183d1f693ccd072a8cec3a536bb"
+    },
+    {
+      "path": "assets/toy-chest/lid_final.obj",
+      "size": 827908,
+      "git_sha1": "250441598342e56faa6f954c41fbd9a8d2e9b2fb"
+    },
+    {
+      "path": "assets/trash-bin/base_final.obj",
+      "size": 1941150,
+      "git_sha1": "91f2a472350861c9d51af0ca1a666d4951ef35cc"
+    },
+    {
+      "path": "assets/trash-bin/lid_final.obj",
+      "size": 1271742,
+      "git_sha1": "95e4fb182f99e3ae8b7c81adb11dedfb928b3d98"
+    },
+    {
+      "path": "assets/wooden-box/base_final.obj",
+      "size": 1244582,
+      "git_sha1": "bc25f229239c4fcb243a32bda3ca85f306090acc"
+    },
+    {
+      "path": "assets/wooden-box/lid_final.obj",
+      "size": 662195,
+      "git_sha1": "85e1798a1dd1853b1dd1b917ed1e2ecda645580d"
+    }
+  ]
+}

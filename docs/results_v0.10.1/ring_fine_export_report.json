@@ -1,0 +1,20 @@
+{
+  "mode": "continuous-coordinate-detail",
+  "source_field_sha256": "359c90db907185775b31c91bbc0cc96b4a4fcb4126ec6029da96b3a6f5054230",
+  "detail_checkpoint_sha256": "a6ba0638fe838118464ca390d683793ba197d67ab04c7805b4e01bec1559768d",
+  "resolution": 64,
+  "kind": "gre_f9057bc38536e431f5c07841",
+  "prompt": "round ring with a central hole",
+  "field_sha256": "dd65e255abe9432214280effecc144583045f258969b15f185dcf30ca32f2df7",
+  "mesh": {
+    "vertices": 5682,
+    "faces": 11364,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "area": 4.135808078946963
+  },
+  "rig": "not generated",
+  "collision": "none; static visual asset only",
+  "uv": "not generated"
+}

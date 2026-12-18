@@ -1,0 +1,6 @@
+{
+  "student": "../models/qwen3-0.6b",
+  "adapter": "../workspace/semantic-lora",
+  "native_checkpoint": "../workspace/native.pt",
+  "emotion_checkpoint": "../workspace/emotion.pt"
+}

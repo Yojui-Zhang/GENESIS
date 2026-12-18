@@ -1,0 +1,200 @@
+[
+  {
+    "id": "ACE_Coffee_Mug_Kristen_16_oz_cup",
+    "family": "handle",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/ACE_Coffee_Mug_Kristen_16_oz_cup/1/ACE_Coffee_Mug_Kristen_16_oz_cup.zip",
+    "sha256": "fddd3b45d7b31f8cd81ff05e28af77a9ab8d60fb7c7c44c01d74c6ac88e8b104",
+    "revision": "9cfd94dc3e8630c1f137df3123ecd4cf4ec236b8",
+    "mesh_sha256": "edf06b108af231c8e48aea1a5e82d1c5c595e0c1964e0ec8480d985980f389cb",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White",
+    "family": "handle",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White/1/Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White.zip",
+    "sha256": "dc34f175364540e239ae74f71e5b951a48aa99ccb48aaaf8c8c11771c5c56aa1",
+    "revision": "95c41ae60f7be68758098c6c023f500d06ec8e2b",
+    "mesh_sha256": "54687d579123bd57cb0b3ea939f5bf2b98188dfa26a045dc65c7898beb5e3540",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Room_Essentials_Mug_White_Yellow",
+    "family": "handle",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Room_Essentials_Mug_White_Yellow/1/Room_Essentials_Mug_White_Yellow.zip",
+    "sha256": "b2ed3e3d8fc87621a090612efd400f78bb38ba27b9759a18aeb95bc36ac23167",
+    "revision": "d807ef49002a8f4c65a136dbd647a50e9152429b",
+    "mesh_sha256": "04e85728c4139d0a43f888c38b1f1d15077169cba7c972211d2b41f21b39600f",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Cole_Hardware_Mug_Classic_Blue",
+    "family": "handle",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Cole_Hardware_Mug_Classic_Blue/1/Cole_Hardware_Mug_Classic_Blue.zip",
+    "sha256": "077446e8c3509a48dae63f2d5e67a1dfe086e794b2facb552a26b890c725bd26",
+    "revision": "85b2df5919a91f80faf9a4a87598f61affa8c1e4",
+    "mesh_sha256": "de01da68fd544ed7ded9c3121ec0f6873fc9b36cfc0dbe35b20ce641abae3501",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Threshold_Porcelain_Pitcher_White",
+    "family": "handle",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Threshold_Porcelain_Pitcher_White/1/Threshold_Porcelain_Pitcher_White.zip",
+    "sha256": "8b3262924d9aa226d76c5a411ab3bb62cb6407b9dd34b7e96179b9c85db6b1a6",
+    "revision": "56175a70bfceade9e3e554f8e0963a5b032a0ea3",
+    "mesh_sha256": "0458fb14f62b3fb1e612d27bda0cc3fd6b7ced872f92d02b5a0cec44b122f93a",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Threshold_Porcelain_Teapot_White",
+    "family": "handle",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Threshold_Porcelain_Teapot_White/1/Threshold_Porcelain_Teapot_White.zip",
+    "sha256": "45c7f86892f983b59e28cfe80af5de473d7981bab321addae10bea7503e6b9cc",
+    "revision": "12fad5d3c51347cbd94c6810eb9dff2b60c0302e",
+    "mesh_sha256": "3573de18679033cdd4ad9e8f1a03753942987449a623539192e89d585473d28a",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Target_Basket_Medium",
+    "family": "hollow",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Target_Basket_Medium/1/Target_Basket_Medium.zip",
+    "sha256": "cb9e5b39db0e5498ec4eeeae978294197a9ea630969cbe2468e27762fc09d1b6",
+    "revision": "36728b20e328c7e38ad06a07f10d30df49b58e35",
+    "mesh_sha256": "4818cf9f9f44d007d095fb2facc5aaf2f611ea9cf59352bac342d57da25dd936",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Spritz_Easter_Basket_Plastic_Teal",
+    "family": "hollow",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Spritz_Easter_Basket_Plastic_Teal/1/Spritz_Easter_Basket_Plastic_Teal.zip",
+    "sha256": "5799f0c9c3f8b67282017c97c5619147102603235d6403c9bc2ee0391e5fca74",
+    "revision": "733ec018065dd7adc34e5ddb7e58408d7f1c06f5",
+    "mesh_sha256": "a4e201a9a17125212a0d1104d66119b8bc32f30dfcd3d66ccaa90654744871d2",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Markings_Letter_Holder",
+    "family": "hollow",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Markings_Letter_Holder/1/Markings_Letter_Holder.zip",
+    "sha256": "63a6634781ce6220652c7c277cb230104fe285f01d5fb194b32044bcd5d433dc",
+    "revision": "25fb9dd24e48628fb38e5134839418d4f0208d75",
+    "mesh_sha256": "45d615b118e832b8f47e3c00a50ccc3e4d7d098abde447b667cb025eb759f4a8",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Hefty_Waste_Basket_Decorative_Bronze_85_liter",
+    "family": "hollow",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Hefty_Waste_Basket_Decorative_Bronze_85_liter/1/Hefty_Waste_Basket_Decorative_Bronze_85_liter.zip",
+    "sha256": "dcf121b457dd91d9c1ceda821505d87d10ed6c14a3caefb86165ada604a53cd0",
+    "revision": "eb24fc7f0ba3b4a6198993de0726d9167f299799",
+    "mesh_sha256": "9b5ef2e169e43a1ee9e8b47d8f686d21f642d9658779169d5e83114fc72c9ef1",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Chefmate_8_Frypan",
+    "family": "hollow",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Chefmate_8_Frypan/1/Chefmate_8_Frypan.zip",
+    "sha256": "1c7ab7e1bb44c51926828ed2527293a5003d4364faf991c4f113b2070d96e73b",
+    "revision": "d9e28f21536d6e8de52e855ec7fad2b64e91a633",
+    "mesh_sha256": "52189648223560d1f14975b74138cc50e5785b6e22b8628c6fec56c34e53af30",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Chef_Style_Round_Cake_Pan_9_inch_pan",
+    "family": "hollow",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Chef_Style_Round_Cake_Pan_9_inch_pan/1/Chef_Style_Round_Cake_Pan_9_inch_pan.zip",
+    "sha256": "13f745409f412220a7d06a8e54f774a854f0becb39ec4c04614fd0f37a04c0af",
+    "revision": "cad4c579c6c3a8cdf77808c9db33b4883ad7ebef",
+    "mesh_sha256": "a744b8acfd41582ef2c75e7a0e643365f1432c5d7c81723892639d80b76dc9ab",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "3M_Vinyl_Tape_Green_1_x_36_yd",
+    "family": "aperture",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/3M_Vinyl_Tape_Green_1_x_36_yd/1/3M_Vinyl_Tape_Green_1_x_36_yd.zip",
+    "sha256": "fe37029ad3a12288fa7a55ea9e89ef1a7dd016db316266b6c495c15a66a7985a",
+    "revision": "85f7e0d78a1ad36bc0b911c41e027938673f874a",
+    "mesh_sha256": "026179b0d3e0bf61a02569d0d849cb05f2e51a455c95d40277df3a30cfdee615",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Shurtape_Tape_Purple_CP28",
+    "family": "aperture",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Shurtape_Tape_Purple_CP28/1/Shurtape_Tape_Purple_CP28.zip",
+    "sha256": "4796468a962eec81ee498ba36f0cda7d9c3d68d8ceb1ba6a6a3ca8433e2d16b1",
+    "revision": "a094d746e47f4be4109f0ea0cf37d519793f780a",
+    "mesh_sha256": "76cd2fea350c30eac37268ca3bc741ce2a0da006830aab02baf033ef5e3b7589",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Shurtape_Gaffers_Tape_Silver_2_x_60_yd",
+    "family": "aperture",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Shurtape_Gaffers_Tape_Silver_2_x_60_yd/1/Shurtape_Gaffers_Tape_Silver_2_x_60_yd.zip",
+    "sha256": "d9a429e4d7ff2bee213ece2a84ec34958c4886b4f88f39fb0531944c860482c5",
+    "revision": "e293216ffc7aae40b93968577bb34855db51bcb5",
+    "mesh_sha256": "fda02202f7d7979bfb9515bd0d1499a24abbb8ab02f47e0662645776bda2e76e",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Pony_C_Clamp_1440",
+    "family": "aperture",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Pony_C_Clamp_1440/1/Pony_C_Clamp_1440.zip",
+    "sha256": "e1203dc885d7e046ee5c7ad2c9aaa1abbf9209ae09ff985ac1bd1f81920abc80",
+    "revision": "db784a98ba9734589d3bfc8638f0bbe75c441b7c",
+    "mesh_sha256": "ba9230f0401d2e8e1499d17c8739a0522c442bf8e0aded989fb081c474a06c42",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Magnifying_Glassassrt",
+    "family": "aperture",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Magnifying_Glassassrt/1/Magnifying_Glassassrt.zip",
+    "sha256": "d2bea3ca3d911c9edbce5ea20789b3f02f296e9bf1c662c41570f355578e67da",
+    "revision": "4e0c60b979f18253da4f7c7d5193dc9f1d87d428",
+    "mesh_sha256": "625f4da7b3899a00dd9ccaaac521cd9459ab8991855d0c2b4d2b9b4fc48c18b1",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "Circo_Fish_Toothbrush_Holder_14995988",
+    "family": "aperture",
+    "split": "test",
+    "url": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/Circo_Fish_Toothbrush_Holder_14995988/1/Circo_Fish_Toothbrush_Holder_14995988.zip",
+    "sha256": "89626ada94098f9685f302ffc5d92eeb043b9ed70a6652cbd339a6e1885cccae",
+    "revision": "f5fa7b48054e58d1a884c1380259d5dd2d5540e7",
+    "mesh_sha256": "e7683638173e1a36cff93120650dcf4896ae7f1e4009addf50998228a13e712e",
+    "license": "CC-BY-4.0",
+    "attribution": "Google Scanned Objects, Copyright 2020 Google LLC, https://creativecommons.org/licenses/by/4.0/"
+  }
+]

@@ -1,0 +1,4345 @@
+{
+  "config": "8cdf64da1a06275e31382614e9ed5aad65e4537e80486ab199a8fb1f0251a1bb",
+  "records": [
+    {
+      "id": "njc-household-02664",
+      "path": "assets/njc-household-02664/mesh_normalized.glb",
+      "split": "test",
+      "object": "bar stool",
+      "caption": "A light brown wooden bar stool with a square seat and four legs.",
+      "source": "hh-03324",
+      "image_seed": 770539398,
+      "sha256": "987441f24a80a36afd4118acbc6ba57a2ae736e53ea6625ef170c6b7f7f46644"
+    },
+    {
+      "id": "njc-household-01675",
+      "path": "assets/njc-household-01675/mesh_normalized.glb",
+      "split": "test",
+      "object": "bar stool",
+      "caption": "A wooden bar stool with a simple, modern design.",
+      "source": "hh-02094",
+      "image_seed": 505714131,
+      "sha256": "726a2de594c2a3bf70767ec8d9597b85de64fc2a387b3b70e284310c75018dc0"
+    },
+    {
+      "id": "njc-household-00500",
+      "path": "assets/njc-household-00500/mesh_normalized.glb",
+      "split": "test",
+      "object": "bar stool",
+      "caption": "A white bar stool with a circular seat and four legs.",
+      "source": "hh-00602",
+      "image_seed": 2056834084,
+      "sha256": "a349e78502a7856b8c36356213b17220a73c7e96b381541c24ae7ec4ded96f8c"
+    },
+    {
+      "id": "njc-household-03696",
+      "path": "assets/njc-household-03696/mesh_normalized.glb",
+      "split": "val",
+      "object": "bar stool",
+      "caption": "A modern bar stool with a light gray cushion and wooden legs.",
+      "source": "hh-04604",
+      "image_seed": 1351865221,
+      "sha256": "4882857e29da8aba11e2f2f907fadca7fc56d300754c0d4180f516897ad1be89"
+    },
+    {
+      "id": "njc-household-04680",
+      "path": "assets/njc-household-04680/mesh_normalized.glb",
+      "split": "val",
+      "object": "bar stool",
+      "caption": "A sleek black bar stool with a round seat and four curved legs.",
+      "source": "hh-05812",
+      "image_seed": 612981709,
+      "sha256": "d609ba943c968ff2ea033df9a389ec0711aa5dea1d11203b6b082108c42ee637"
+    },
+    {
+      "id": "njc-household-00558",
+      "path": "assets/njc-household-00558/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A modern bar stool with a sleek, minimalist design.",
+      "source": "hh-00664",
+      "image_seed": 1346114973,
+      "sha256": "afd8d81eb6838bdabfaf643158d3d2f394f15b4591bcddbdac3b0db02699ee38"
+    },
+    {
+      "id": "njc-household-02226",
+      "path": "assets/njc-household-02226/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A modern bar stool with a dark gray cushioned seat and black metal legs.",
+      "source": "hh-02756",
+      "image_seed": 802027025,
+      "sha256": "947cbef89baa0ca7178b07d214a9dae493536422b06387241fcfe269a1359b29"
+    },
+    {
+      "id": "njc-household-01438",
+      "path": "assets/njc-household-01438/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A light wooden bar stool with a circular seat and four legs.",
+      "source": "hh-01792",
+      "image_seed": 1873179030,
+      "sha256": "38899e92e873e671421cd711256bfd7266452472ecf1bd8629fdfbf36dfc905c"
+    },
+    {
+      "id": "njc-household-05236",
+      "path": "assets/njc-household-05236/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A white bar stool with a circular seat and four legs.",
+      "source": "hh-06505",
+      "image_seed": 1299599454,
+      "sha256": "7c1d5fff573b3a17e2632cf4772abc15b44e344f5d4271c759496459433c3401"
+    },
+    {
+      "id": "njc-household-03988",
+      "path": "assets/njc-household-03988/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A wooden bar stool with a simple backrest and four legs.",
+      "source": "hh-04978",
+      "image_seed": 1968240259,
+      "sha256": "fe73ef2c35e333287f228b6a75c314f17b09e53dfc7a7652da1862a6ecc5a75c"
+    },
+    {
+      "id": "njc-household-03907",
+      "path": "assets/njc-household-03907/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A minimalist white bar stool with a circular seat and four legs.",
+      "source": "hh-04869",
+      "image_seed": 1310600082,
+      "sha256": "7feafef39b1632c003010f289a42ff3469787627b182c3497fb022f96dea525e"
+    },
+    {
+      "id": "njc-household-03178",
+      "path": "assets/njc-household-03178/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A sleek, modern bar stool with a dark gray upholstered seat and backrest.",
+      "source": "hh-03963",
+      "image_seed": 652623249,
+      "sha256": "b863b451647669ffead7c29bbce7a4914a16f4d431e430237410183aee9a6496"
+    },
+    {
+      "id": "njc-household-01832",
+      "path": "assets/njc-household-01832/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A wooden bar stool with a square top and four legs.",
+      "source": "hh-02274",
+      "image_seed": 1677705778,
+      "sha256": "4c52afef385e5a5077d9923684c276644e13c70b465a709369d25905aef73094"
+    },
+    {
+      "id": "njc-household-04794",
+      "path": "assets/njc-household-04794/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A wooden bar stool with a round seat and four legs.",
+      "source": "hh-05955",
+      "image_seed": 448386939,
+      "sha256": "731bc2096db0d78765217ad17b45fcb1005d32e6d67497db04ad24849257f8ad"
+    },
+    {
+      "id": "njc-household-03418",
+      "path": "assets/njc-household-03418/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A light wooden bar stool with a cushioned seat featuring decorative nailhead trim.",
+      "source": "hh-04255",
+      "image_seed": 759504308,
+      "sha256": "ed33726eac4988872cbe3301bc9e563ed70cea99d1c48c1194b514dde2498c70"
+    },
+    {
+      "id": "njc-household-02674",
+      "path": "assets/njc-household-02674/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A simple wooden bar stool with a curved seat and three legs.",
+      "source": "hh-03338",
+      "image_seed": 573078923,
+      "sha256": "7eb4d44e84183e9e363cbfc9dee980a2bd7a8e9345e4380757fb56179a2dc5c1"
+    },
+    {
+      "id": "njc-household-02663",
+      "path": "assets/njc-household-02663/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A minimalist white bar stool with a circular seat and four legs.",
+      "source": "hh-03323",
+      "image_seed": 998727328,
+      "sha256": "91255275962adf1f2fb991cd0085c6bea6a4124bf406894b56c6a884e093c9dc"
+    },
+    {
+      "id": "njc-household-05421",
+      "path": "assets/njc-household-05421/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A white bar stool with a slatted backrest and round seat.",
+      "source": "hh-06743",
+      "image_seed": 929932129,
+      "sha256": "9f4be1789a25ab48eca3f04ccd456ba8e032021a1d6d4867f6aee3e8d928ac77"
+    },
+    {
+      "id": "njc-household-02592",
+      "path": "assets/njc-household-02592/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A light wooden bar stool with a simple, modern design.",
+      "source": "hh-03231",
+      "image_seed": 875914256,
+      "sha256": "57612340cce1db20d8f7ea2640ec823239253c3672b722f9d58fdcb26ef780ea"
+    },
+    {
+      "id": "njc-household-01680",
+      "path": "assets/njc-household-01680/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A sleek black bar stool with a matte finish and four legs.",
+      "source": "hh-02100",
+      "image_seed": 2020006185,
+      "sha256": "5255518ba96cd20e4e708e716213fa2727f62cbbf2f56db9b69c72a83154eca7"
+    },
+    {
+      "id": "njc-household-04158",
+      "path": "assets/njc-household-04158/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A vibrant red bar stool with tufted upholstery and wooden legs.",
+      "source": "hh-05184",
+      "image_seed": 16727581,
+      "sha256": "50c592eb166f31dd5f595c0047608d5fc23d637ab085e46e34f05d32d7564de0"
+    },
+    {
+      "id": "njc-household-01018",
+      "path": "assets/njc-household-01018/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A light wooden bar stool with a backrest and four legs.",
+      "source": "hh-01249",
+      "image_seed": 36736150,
+      "sha256": "8fe432ecd3460ea181d2ded0cb3e3534aabfc86a0b1695ce17ce615f6fb20432"
+    },
+    {
+      "id": "njc-household-00095",
+      "path": "assets/njc-household-00095/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A light wooden bar stool with a simple backrest and four legs.",
+      "source": "hh-00112",
+      "image_seed": 2049375622,
+      "sha256": "132d343892ffd4b100948e971ce179493041186a9a2daefda925ecaeb6a20e36"
+    },
+    {
+      "id": "njc-household-00818",
+      "path": "assets/njc-household-00818/mesh_normalized.glb",
+      "split": "train",
+      "object": "bar stool",
+      "caption": "A modern bar stool with a red seat and black metal frame.",
+      "source": "hh-00994",
+      "image_seed": 995252556,
+      "sha256": "874862f2c614e7689b350c4d1a310d88d8da2a5ccf96c948411e41177b730e5d"
+    },
+    {
+      "id": "njc-household-04558",
+      "path": "assets/njc-household-04558/mesh_normalized.glb",
+      "split": "test",
+      "object": "step stool",
+      "caption": "A white step stool with a rectangular seat and four legs.",
+      "source": "hh-05652",
+      "image_seed": 82830243,
+      "sha256": "dcfbd1506a8aeb454a69ee09fdd8f8a56ee0ac6549dffb14a8d46d9192fcfcce"
+    },
+    {
+      "id": "njc-household-03145",
+      "path": "assets/njc-household-03145/mesh_normalized.glb",
+      "split": "test",
+      "object": "step stool",
+      "caption": "A light wooden step stool with a simple, minimalist design.",
+      "source": "hh-03923",
+      "image_seed": 365890033,
+      "sha256": "7bd867a60d71558456fe92de642115f2e4ff9bbbb978ae7463083e6c5336c8ba"
+    },
+    {
+      "id": "njc-household-01365",
+      "path": "assets/njc-household-01365/mesh_normalized.glb",
+      "split": "test",
+      "object": "step stool",
+      "caption": "A light wooden step stool with a simple, functional design.",
+      "source": "hh-01695",
+      "image_seed": 1064310311,
+      "sha256": "1a4d7f7fc627cd555a3c668f45c16e838b404406226cc83f16d91f20acade119"
+    },
+    {
+      "id": "njc-household-00404",
+      "path": "assets/njc-household-00404/mesh_normalized.glb",
+      "split": "val",
+      "object": "step stool",
+      "caption": "A beige step stool with a cushioned seat and backrest.",
+      "source": "hh-00481",
+      "image_seed": 716428550,
+      "sha256": "dba23df9737590e139102a1b16ab0ec006ae3255dfa7c4d513ba64798f05f5a2"
+    },
+    {
+      "id": "njc-household-02415",
+      "path": "assets/njc-household-02415/mesh_normalized.glb",
+      "split": "val",
+      "object": "step stool",
+      "caption": "A simple wooden step stool with a light finish and two shelves.",
+      "source": "hh-02999",
+      "image_seed": 1058781206,
+      "sha256": "09ad84ef85a081c06abe3ee4bcbfddca82f60be8e6efc6bfa1257cd27791b437"
+    },
+    {
+      "id": "njc-household-00270",
+      "path": "assets/njc-household-00270/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A wooden step stool with a rectangular seat and a lower shelf.",
+      "source": "hh-00321",
+      "image_seed": 295665443,
+      "sha256": "11ff24180315f0382b309415c5e4c0b944a4701c077deae9a1009844a4f4f8e4"
+    },
+    {
+      "id": "njc-household-01847",
+      "path": "assets/njc-household-01847/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A light gray step stool with a textured fabric surface and four short legs.",
+      "source": "hh-02291",
+      "image_seed": 737784866,
+      "sha256": "3ac9967e408b15d30133ef82f431c01b56bf4f7c9058e0c9aa642bc08cc0e225"
+    },
+    {
+      "id": "njc-household-01585",
+      "path": "assets/njc-household-01585/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A white step stool with a square seat and open sides.",
+      "source": "hh-01984",
+      "image_seed": 1284193090,
+      "sha256": "45d3f2d1e3110cc8c403cb679725030c21a2115c0e3015b95414d0e1d5df2f96"
+    },
+    {
+      "id": "njc-household-01304",
+      "path": "assets/njc-household-01304/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A white step stool with a simple design and two steps.",
+      "source": "hh-01610",
+      "image_seed": 420943397,
+      "sha256": "34b52f033adce35bb9655a88f3a6ef24bd3615d496fd3abb64d89702a722a979"
+    },
+    {
+      "id": "njc-household-00610",
+      "path": "assets/njc-household-00610/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A modern step stool with a gray cushioned seat and black metal legs.",
+      "source": "hh-00724",
+      "image_seed": 1311411408,
+      "sha256": "381533c0e63b14a661b3ce42728378854a4e8d01e057c6416047dc3cba015add"
+    },
+    {
+      "id": "njc-household-04106",
+      "path": "assets/njc-household-04106/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A beige fabric-covered step stool with wooden legs and feet.",
+      "source": "hh-05119",
+      "image_seed": 1806930660,
+      "sha256": "91826113b8965b9608bba158b6730e11eb69eeb8319b22969c91bdf0dad82328"
+    },
+    {
+      "id": "njc-household-00726",
+      "path": "assets/njc-household-00726/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A white step stool with a simple, minimalist design.",
+      "source": "hh-00880",
+      "image_seed": 1466474754,
+      "sha256": "11f28042fa2e0878bdfb00d01c0364cf6d4039f26b671354305eaaed4f42a8d1"
+    },
+    {
+      "id": "njc-household-05271",
+      "path": "assets/njc-household-05271/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A white step stool with a simple, functional design.",
+      "source": "hh-06551",
+      "image_seed": 2028258764,
+      "sha256": "789ae561809eeeeb9a54d45fba3b151a7220b6b1a0514eeee1b5c05d328ca10a"
+    },
+    {
+      "id": "njc-household-02007",
+      "path": "assets/njc-household-02007/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A wooden step stool with a square seat and four legs.",
+      "source": "hh-02485",
+      "image_seed": 1116817798,
+      "sha256": "acccbabdcf394e2be081f8509f6ce855c47693466f09b274815190f742c447e8"
+    },
+    {
+      "id": "njc-household-01879",
+      "path": "assets/njc-household-01879/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A light wooden step stool with two levels.",
+      "source": "hh-02327",
+      "image_seed": 1943731140,
+      "sha256": "9f1895f0f311bce2e18f348e1f02bc935a599ccf269578a1ee92ce462b7c7a90"
+    },
+    {
+      "id": "njc-household-04406",
+      "path": "assets/njc-household-04406/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A white step stool with four legs and two holes on its seat.",
+      "source": "hh-05471",
+      "image_seed": 547309720,
+      "sha256": "60d58a79a3ccf1788bd0e8c38b0e102357f97e91f75cc9401fb91e11b09e5d9d"
+    },
+    {
+      "id": "njc-household-04076",
+      "path": "assets/njc-household-04076/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A modern, gray upholstered step stool with four legs.",
+      "source": "hh-05086",
+      "image_seed": 1678109267,
+      "sha256": "17a604b4a99ff65c5e58da2dbfb82d4924ab4328303e7f1eff1ba50be604f44d"
+    },
+    {
+      "id": "njc-household-01307",
+      "path": "assets/njc-household-01307/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A wooden step stool with a simple, clean design.",
+      "source": "hh-01614",
+      "image_seed": 1885921888,
+      "sha256": "ac055b5a449f40c1db4049e2ae7098db8aa0310c2cddf3885836c7fb80d5ae9a"
+    },
+    {
+      "id": "njc-household-02670",
+      "path": "assets/njc-household-02670/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A black step stool with a textured seat and four legs.",
+      "source": "hh-03333",
+      "image_seed": 1229272377,
+      "sha256": "cdcb9d4a384cbf9c3814de22341afeddbbb1a245cba58b1a1ec753bbbf79b099"
+    },
+    {
+      "id": "njc-household-04493",
+      "path": "assets/njc-household-04493/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A light gray cushioned step stool with wooden legs.",
+      "source": "hh-05574",
+      "image_seed": 417477338,
+      "sha256": "cac68ccee39c202190a20e686a1e0281a8ddfda44922bcc00ed4d3382287ebc4"
+    },
+    {
+      "id": "njc-household-05203",
+      "path": "assets/njc-household-05203/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A wooden step stool with a rectangular top and four legs.",
+      "source": "hh-06463",
+      "image_seed": 2019723441,
+      "sha256": "01127f0b0d3f834a04c06a47398a779ab3ac412c8ca2080353ff60b3a6f693b0"
+    },
+    {
+      "id": "njc-household-00046",
+      "path": "assets/njc-household-00046/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A wooden step stool with a square top and two rungs.",
+      "source": "hh-00055",
+      "image_seed": 2023745072,
+      "sha256": "89d537b2fa6d112e0f31e9155a4c193202e64a155ed039dcad5396287a87f7a3"
+    },
+    {
+      "id": "njc-household-00014",
+      "path": "assets/njc-household-00014/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A light wooden step stool with a simple, functional design.",
+      "source": "hh-00015",
+      "image_seed": 1671063018,
+      "sha256": "a7bd79034ded87412da5030d5b929052d9075d9049c412d6647b7fe12662ce59"
+    },
+    {
+      "id": "njc-household-02209",
+      "path": "assets/njc-household-02209/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A simple gray step stool with a flat top and four legs.",
+      "source": "hh-02734",
+      "image_seed": 1231386796,
+      "sha256": "1e9c96d8d055f0622633ef0894e4eebd4ecfddbc236908091598909492dff431"
+    },
+    {
+      "id": "njc-household-03810",
+      "path": "assets/njc-household-03810/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A light wooden step stool with a simple design.",
+      "source": "hh-04744",
+      "image_seed": 547929385,
+      "sha256": "19c8ef0ca3641dd07b1c8c3d531995be93d088a3f7b20a5e194405205ef218b1"
+    },
+    {
+      "id": "njc-household-03037",
+      "path": "assets/njc-household-03037/mesh_normalized.glb",
+      "split": "train",
+      "object": "step stool",
+      "caption": "A simple wooden step stool with a square top and sturdy legs.",
+      "source": "hh-03788",
+      "image_seed": 1808960996,
+      "sha256": "9deaba711b494a44527cdc7981174c8dc4e365870cdb53c0edc51931b67cc6f8"
+    },
+    {
+      "id": "njc-household-01954",
+      "path": "assets/njc-household-01954/mesh_normalized.glb",
+      "split": "test",
+      "object": "folding chair",
+      "caption": "A white folding chair with a simple design against a neutral background.",
+      "source": "hh-02416",
+      "image_seed": 842999492,
+      "sha256": "d12fc35df9667e1551ec9b88a8f9a68b44ec20d337ad9e936baf14acb6d6deaa"
+    },
+    {
+      "id": "njc-household-01966",
+      "path": "assets/njc-household-01966/mesh_normalized.glb",
+      "split": "test",
+      "object": "folding chair",
+      "caption": "A wooden folding chair with a curved backrest and seat.",
+      "source": "hh-02432",
+      "image_seed": 1040046648,
+      "sha256": "b807bc1951bb6c0f7edfba5ed5159134c651ce2938a4db0b0dc7ce07f8e6e4e5"
+    },
+    {
+      "id": "njc-household-04629",
+      "path": "assets/njc-household-04629/mesh_normalized.glb",
+      "split": "test",
+      "object": "folding chair",
+      "caption": "A white folding chair with a simple design against a plain background.",
+      "source": "hh-05742",
+      "image_seed": 974627015,
+      "sha256": "e99e62a3d58b033744a33e40f36d7a54e73842c085babfe0e169ac80fbb9b97a"
+    },
+    {
+      "id": "njc-household-02709",
+      "path": "assets/njc-household-02709/mesh_normalized.glb",
+      "split": "val",
+      "object": "folding chair",
+      "caption": "A white wooden folding chair with a simple design.",
+      "source": "hh-03382",
+      "image_seed": 1054326694,
+      "sha256": "314124ed5c21ff721aa56604b419879579db27664b1a3a0a94672f1f3e72e7b2"
+    },
+    {
+      "id": "njc-household-04277",
+      "path": "assets/njc-household-04277/mesh_normalized.glb",
+      "split": "val",
+      "object": "folding chair",
+      "caption": "A light wooden folding chair with a simple backrest and seat.",
+      "source": "hh-05317",
+      "image_seed": 1641650066,
+      "sha256": "f0ee7d8a365356313acdf09ab19e639ce34ede3ccbae69f9b1c9235fad48c821"
+    },
+    {
+      "id": "njc-household-04066",
+      "path": "assets/njc-household-04066/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A white folding chair with a simple design and a slatted seat.",
+      "source": "hh-05074",
+      "image_seed": 1743370434,
+      "sha256": "20f4d746e2e9de47b5bb7f45973aec2492a24cc360962a9774ccf8905c944c5d"
+    },
+    {
+      "id": "njc-household-00225",
+      "path": "assets/njc-household-00225/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A modern folding chair with wooden arms and legs, upholstered in gray fabric.",
+      "source": "hh-00267",
+      "image_seed": 1575585705,
+      "sha256": "a5911eae8befddaead58d0385221ebd03ae437b5b701a3cc6ede94c2e4a8ccfa"
+    },
+    {
+      "id": "njc-household-03210",
+      "path": "assets/njc-household-03210/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A wooden folding chair with armrests and a slatted seat.",
+      "source": "hh-04001",
+      "image_seed": 584140307,
+      "sha256": "a56ed0f87c1bb02fc28f81d93c2ec6da1cdbf21a3cacac212ac9c8cf516c440f"
+    },
+    {
+      "id": "njc-household-02117",
+      "path": "assets/njc-household-02117/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A sleek white folding chair with a minimalist design.",
+      "source": "hh-02622",
+      "image_seed": 2114865395,
+      "sha256": "dea0cedc5ef1fa2837f59cfe6499cf3c08debc793e716dfef919bd92d0df614c"
+    },
+    {
+      "id": "njc-household-03204",
+      "path": "assets/njc-household-03204/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A light wooden folding chair with a simple design.",
+      "source": "hh-03994",
+      "image_seed": 1329099260,
+      "sha256": "c59468b57fa8d7bfca77eb5f9b6b7ece03ac90ea2e1eb4c718c6a0ba0bd789cd"
+    },
+    {
+      "id": "njc-household-01530",
+      "path": "assets/njc-household-01530/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A light brown wooden folding chair with vertical slats and a cross-braced seat.",
+      "source": "hh-01908",
+      "image_seed": 886698578,
+      "sha256": "85e9a2cce7c29438354b219d6e7bf67304eade74c9df4766be2ceda19603134c"
+    },
+    {
+      "id": "njc-household-03166",
+      "path": "assets/njc-household-03166/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A light-colored fabric folding chair with wooden arms and legs.",
+      "source": "hh-03946",
+      "image_seed": 1005289477,
+      "sha256": "7ba31af867e4c9d1e50b8a9631a57fb8d3b440b89f31de40f85abeeec46b4c46"
+    },
+    {
+      "id": "njc-household-04999",
+      "path": "assets/njc-household-04999/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A modern folding chair with a light gray fabric seat and backrest supported by black metal legs.",
+      "source": "hh-06214",
+      "image_seed": 1028970899,
+      "sha256": "f0ce750556e2d1869dafa99137b973680161183c7a4f3d9de68e7d26b21f6170"
+    },
+    {
+      "id": "njc-household-00636",
+      "path": "assets/njc-household-00636/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A sleek black folding chair with a minimalist design.",
+      "source": "hh-00753",
+      "image_seed": 1601337193,
+      "sha256": "6b1290aff1fc2072f84eb65cda062df41eba232bdf92fd55ec517458f9f8f9e2"
+    },
+    {
+      "id": "njc-household-01423",
+      "path": "assets/njc-household-01423/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A modern gray fabric folding chair with black metal frame.",
+      "source": "hh-01770",
+      "image_seed": 354389112,
+      "sha256": "0a4d6ca3b92a9248cb0f5e12cfc10ea5935a1ce77086e5c8bc1ad9240192524f"
+    },
+    {
+      "id": "njc-household-03700",
+      "path": "assets/njc-household-03700/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A wooden folding chair with a slatted backrest and a cross-braced base.",
+      "source": "hh-04608",
+      "image_seed": 963282853,
+      "sha256": "038099646b83d3cecf0bd5b2587a8673dd70d8680cfd89fba3502084c28efc70"
+    },
+    {
+      "id": "njc-household-04487",
+      "path": "assets/njc-household-04487/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A wooden folding chair with a curved backrest and seat.",
+      "source": "hh-05568",
+      "image_seed": 1264008645,
+      "sha256": "191a9a8dd9a913557a23f588135bb333ba70b098bfb03e46d4553571e20f8c06"
+    },
+    {
+      "id": "njc-household-03980",
+      "path": "assets/njc-household-03980/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A wooden folding chair with a curved backrest and seat.",
+      "source": "hh-04967",
+      "image_seed": 415847531,
+      "sha256": "73037b0d67e16176d1bfe96dc32cbee905a6ad0799d02525386db83b018a7ebe"
+    },
+    {
+      "id": "njc-household-00080",
+      "path": "assets/njc-household-00080/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A black folding chair with a simple design against a white background.",
+      "source": "hh-00095",
+      "image_seed": 1349666704,
+      "sha256": "3fdefaaf79af6fa38e68abb4ad4274033dc859c9de34e523e5225f8f69259786"
+    },
+    {
+      "id": "njc-household-04148",
+      "path": "assets/njc-household-04148/mesh_normalized.glb",
+      "split": "train",
+      "object": "folding chair",
+      "caption": "A white folding chair with a simple design against a neutral background.",
+      "source": "hh-05172",
+      "image_seed": 1405012612,
+      "sha256": "1ee2c2c5d38c9a371a2b21a6c0d49a3518fa38c13c51ba66d2a89eb02ba9a44a"
+    },
+    {
+      "id": "njc-household-05245",
+      "path": "assets/njc-household-05245/mesh_normalized.glb",
+      "split": "test",
+      "object": "entryway bench",
+      "caption": "A light gray upholstered entryway bench with wooden legs.",
+      "source": "hh-06519",
+      "image_seed": 354730269,
+      "sha256": "3eebaf365ef18a6671b3c31ceeb653745a19a446483fb506e3b2f8b7bda31853"
+    },
+    {
+      "id": "njc-household-04584",
+      "path": "assets/njc-household-04584/mesh_normalized.glb",
+      "split": "test",
+      "object": "entryway bench",
+      "caption": "A sleek black entryway bench with a textured cushion and metal frame.",
+      "source": "hh-05687",
+      "image_seed": 33241664,
+      "sha256": "2760e0e1cfc13f28da4bfc02b6f80dd33f7a8134594c71e28f5dae7ad6cd8f69"
+    },
+    {
+      "id": "njc-household-03187",
+      "path": "assets/njc-household-03187/mesh_normalized.glb",
+      "split": "test",
+      "object": "entryway bench",
+      "caption": "A minimalist wooden entryway bench with black legs against a plain background.",
+      "source": "hh-03972",
+      "image_seed": 349598695,
+      "sha256": "fdcbe9da8199048d29c4d44d37ea6b7b325a7b61239f595a5ecfaaeb07338236"
+    },
+    {
+      "id": "njc-household-01600",
+      "path": "assets/njc-household-01600/mesh_normalized.glb",
+      "split": "val",
+      "object": "entryway bench",
+      "caption": "A sleek wooden entryway bench with a minimalist design.",
+      "source": "hh-02004",
+      "image_seed": 822139725,
+      "sha256": "78b542d96037953044a779f51536c5ee3942dcc361bcc7825926d44cc8d5fb05"
+    },
+    {
+      "id": "njc-household-01327",
+      "path": "assets/njc-household-01327/mesh_normalized.glb",
+      "split": "val",
+      "object": "entryway bench",
+      "caption": "A white entryway bench with a brown leather bag placed on its surface.",
+      "source": "hh-01644",
+      "image_seed": 1568459277,
+      "sha256": "bed6c6e967f324628cfe7de56c19b932f019e8a21448273b495255c30ecfa390"
+    },
+    {
+      "id": "njc-household-02374",
+      "path": "assets/njc-household-02374/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A wooden entryway bench with a simple, modern design.",
+      "source": "hh-02944",
+      "image_seed": 1723748803,
+      "sha256": "e9b60e28d1f07cfba1b113d1666f71f249a0f49359a7069a4113f038ba92627f"
+    },
+    {
+      "id": "njc-household-01355",
+      "path": "assets/njc-household-01355/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A sleek white entryway bench with a curved backrest and four legs.",
+      "source": "hh-01682",
+      "image_seed": 1968227047,
+      "sha256": "db1bf68e7103a02e0c9f6d57e140f1cbdcb4b3c10fa19891784f8bb22de20701"
+    },
+    {
+      "id": "njc-household-04679",
+      "path": "assets/njc-household-04679/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A light-colored entryway bench with wooden legs and a fabric seat.",
+      "source": "hh-05810",
+      "image_seed": 781049211,
+      "sha256": "0ac03a8425deb36f300b210619e421d7b3945d14f964a9097e5f7e1af1b0ac68"
+    },
+    {
+      "id": "njc-household-01896",
+      "path": "assets/njc-household-01896/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A wooden entryway bench with a flat top and slatted shelf.",
+      "source": "hh-02347",
+      "image_seed": 1180567604,
+      "sha256": "8f1fe143cf76ced1a9fc15fae026d4fdfc3ee563299469f36ed230a655f12f11"
+    },
+    {
+      "id": "njc-household-00720",
+      "path": "assets/njc-household-00720/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A gray upholstered entryway bench with wooden legs.",
+      "source": "hh-00872",
+      "image_seed": 131396233,
+      "sha256": "63c801252549a318480ea762bd56fbe86f58e55dfcefcde370c45a7b54e8165c"
+    },
+    {
+      "id": "njc-household-05458",
+      "path": "assets/njc-household-05458/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A beige upholstered entryway bench with wooden legs.",
+      "source": "hh-06788",
+      "image_seed": 916813233,
+      "sha256": "2821b384d63ebbe7bf0e5e4e360f584e4280698a11c1808193c36dc884b50d4f"
+    },
+    {
+      "id": "njc-household-04708",
+      "path": "assets/njc-household-04708/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A wooden entryway bench with a flat top and slatted lower shelf.",
+      "source": "hh-05847",
+      "image_seed": 1003048237,
+      "sha256": "37ba855f342898cb5179647905bead3a518d23345a280d865ebfd3873311a6a5"
+    },
+    {
+      "id": "njc-household-02230",
+      "path": "assets/njc-household-02230/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A light wooden entryway bench with a single shelf.",
+      "source": "hh-02762",
+      "image_seed": 2011941541,
+      "sha256": "16fb145ec772b7dadd3abfeb372ad883a5cfec11ccb19276d0b2047387ad969e"
+    },
+    {
+      "id": "njc-household-03362",
+      "path": "assets/njc-household-03362/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A modern entryway bench with a gray fabric seat and wooden legs.",
+      "source": "hh-04186",
+      "image_seed": 1809216402,
+      "sha256": "9dbf1309f6d2914185b7dd4f2dbbe6b80a1af436acdd155e4fad57b1f6cae714"
+    },
+    {
+      "id": "njc-household-01240",
+      "path": "assets/njc-household-01240/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A simple wooden entryway bench with a rectangular top and four legs.",
+      "source": "hh-01534",
+      "image_seed": 1509811990,
+      "sha256": "1782fe528d053c2dab6176bada295845c05cff9b13e35a7c63d97fca69311fd9"
+    },
+    {
+      "id": "njc-household-04314",
+      "path": "assets/njc-household-04314/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A sleek black entryway bench with white cushioning and armrests.",
+      "source": "hh-05363",
+      "image_seed": 378242324,
+      "sha256": "7a0acc7e90d39f85337cd8bfe60de9d20bccfe1ffd7cec47948d7455fbf8b1ea"
+    },
+    {
+      "id": "njc-household-01161",
+      "path": "assets/njc-household-01161/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A modern entryway bench with a wooden top and metal frame.",
+      "source": "hh-01433",
+      "image_seed": 1269377378,
+      "sha256": "e64a468f03aa96d9974258c9975808e677836f42bda0510a28ab289656ba3a9c"
+    },
+    {
+      "id": "njc-household-03157",
+      "path": "assets/njc-household-03157/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A simple wooden entryway bench with a clean, minimalist design.",
+      "source": "hh-03937",
+      "image_seed": 2119459388,
+      "sha256": "f399f109b620066c1f5270f0dbf431d5c639c49e392787622d2829a74af207ac"
+    },
+    {
+      "id": "njc-household-03264",
+      "path": "assets/njc-household-03264/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A minimalist white entryway bench against a plain background.",
+      "source": "hh-04068",
+      "image_seed": 80565986,
+      "sha256": "f1ab1d26a18247d1a7863313a948389bc88260bc85fce7e696606859882fbbbd"
+    },
+    {
+      "id": "njc-household-03690",
+      "path": "assets/njc-household-03690/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A simple wooden entryway bench with a smooth surface and four legs.",
+      "source": "hh-04597",
+      "image_seed": 1666050569,
+      "sha256": "176b90e7d475c28c6732e2e0e0179a8589f82a97805afa83d41e6ad7e7eee5a4"
+    },
+    {
+      "id": "njc-household-04170",
+      "path": "assets/njc-household-04170/mesh_normalized.glb",
+      "split": "train",
+      "object": "entryway bench",
+      "caption": "A sleek black metal entryway bench with slatted seating and armrests.",
+      "source": "hh-05199",
+      "image_seed": 2144662673,
+      "sha256": "ac61f2365f185faeaa5a846135b62513c3c88d85a3c81b5ad5e01005d1d7f66c"
+    },
+    {
+      "id": "njc-household-03138",
+      "path": "assets/njc-household-03138/mesh_normalized.glb",
+      "split": "test",
+      "object": "small bookshelf",
+      "caption": "A small wooden bookshelf with three open shelves.",
+      "source": "hh-03914",
+      "image_seed": 77646540,
+      "sha256": "4229067a4b65b0392a3f7e3cb24bac7dd7f207eddf63620526da7a55d24357d4"
+    },
+    {
+      "id": "njc-household-05387",
+      "path": "assets/njc-household-05387/mesh_normalized.glb",
+      "split": "test",
+      "object": "small bookshelf",
+      "caption": "A modern, minimalist small bookshelf with a textured beige finish.",
+      "source": "hh-06702",
+      "image_seed": 641600292,
+      "sha256": "15a185c7510b558cd50b23d77402e505c3ff6bec541380730000f1bd2580ea86"
+    },
+    {
+      "id": "njc-household-02502",
+      "path": "assets/njc-household-02502/mesh_normalized.glb",
+      "split": "test",
+      "object": "small bookshelf",
+      "caption": "A white small bookshelf with three open shelves.",
+      "source": "hh-03110",
+      "image_seed": 1812920686,
+      "sha256": "40646f97e23acbd88bab4cb127b5e8063e6ae187867f73dab1ca9b52e885b5e4"
+    },
+    {
+      "id": "njc-household-00953",
+      "path": "assets/njc-household-00953/mesh_normalized.glb",
+      "split": "val",
+      "object": "small bookshelf",
+      "caption": "A minimalist white small bookshelf with a cushioned storage compartment.",
+      "source": "hh-01168",
+      "image_seed": 1706937022,
+      "sha256": "a2c7a6bedc5bd131b520a3ac4dbe7a388da4163b3a76f0a96de96282f687b802"
+    },
+    {
+      "id": "njc-household-02570",
+      "path": "assets/njc-household-02570/mesh_normalized.glb",
+      "split": "val",
+      "object": "small bookshelf",
+      "caption": "A minimalist white small bookshelf with wooden legs against a plain background.",
+      "source": "hh-03198",
+      "image_seed": 151783144,
+      "sha256": "b5680285a158bb4784fcebd0f626b8e6fa2682c8261563204e50e6eec2d75a7b"
+    },
+    {
+      "id": "njc-household-01162",
+      "path": "assets/njc-household-01162/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A small bookshelf with a textured fabric front and wooden shelves.",
+      "source": "hh-01434",
+      "image_seed": 1281576436,
+      "sha256": "253ae173f8adba659351d718308b8b07c6363f52f790a266bfe8aefb951463c0"
+    },
+    {
+      "id": "njc-household-02776",
+      "path": "assets/njc-household-02776/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A simple wooden three-tiered bookshelf.",
+      "source": "hh-03463",
+      "image_seed": 1588754037,
+      "sha256": "b030cb2e2b2c0126d5092578074aafffbeae4c93a17d5299cd98fca39865bec7"
+    },
+    {
+      "id": "njc-household-04065",
+      "path": "assets/njc-household-04065/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A simple wooden bookshelf with two open shelves and a drawer.",
+      "source": "hh-05073",
+      "image_seed": 36662360,
+      "sha256": "0bb85dd9ce4bb9c505526055da20e85ee2944c355c05f3bf720138745d5b06d5"
+    },
+    {
+      "id": "njc-household-05394",
+      "path": "assets/njc-household-05394/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A light wooden small bookshelf with three open shelves.",
+      "source": "hh-06710",
+      "image_seed": 962052717,
+      "sha256": "e243a26f321facd8d80ef340c734405960834aa9f405e8745d0193c20e227571"
+    },
+    {
+      "id": "njc-household-01581",
+      "path": "assets/njc-household-01581/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A small, light brown wicker bookshelf with three shelves.",
+      "source": "hh-01980",
+      "image_seed": 539643754,
+      "sha256": "7b9567afc4cff885d89c0ee810a2ce509291d808db62ed2b20263a91a1961fa9"
+    },
+    {
+      "id": "njc-household-05401",
+      "path": "assets/njc-household-05401/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A simple wooden bookshelf with three shelves.",
+      "source": "hh-06717",
+      "image_seed": 2135809669,
+      "sha256": "35f1da6157d2cb0a6b96f5885c07fafb4ec6ce70479dcfd4e29891a0ab7ecb01"
+    },
+    {
+      "id": "njc-household-03902",
+      "path": "assets/njc-household-03902/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A modern small bookshelf with a brown textured frame and wooden shelves.",
+      "source": "hh-04861",
+      "image_seed": 528425887,
+      "sha256": "bbac2c445966141f57f779192ce60165cc89f6e14a7cea9f48d058af4dcb8163"
+    },
+    {
+      "id": "njc-household-05193",
+      "path": "assets/njc-household-05193/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A white small bookshelf with four shelves against a plain background.",
+      "source": "hh-06450",
+      "image_seed": 705226799,
+      "sha256": "756a4a0756fd258b45b63c5ab3c6ac780af03c736e73ad722e0d402f7ea00aee"
+    },
+    {
+      "id": "njc-household-03899",
+      "path": "assets/njc-household-03899/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A light wooden small bookshelf with a simple design and two shelves.",
+      "source": "hh-04856",
+      "image_seed": 1880375752,
+      "sha256": "3c711da5e928794456fcc49fab21ce9027dd7668966a1061b45ea0dfb39bbbeb"
+    },
+    {
+      "id": "njc-household-03430",
+      "path": "assets/njc-household-03430/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A small, light brown wicker bookshelf with two shelves.",
+      "source": "hh-04268",
+      "image_seed": 1394818924,
+      "sha256": "05a9bb2f9944e5af3815426e0f820a11dae98751f37ba71683df7b4b36c0aae7"
+    },
+    {
+      "id": "njc-household-03703",
+      "path": "assets/njc-household-03703/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A sleek black bookshelf with three open shelves.",
+      "source": "hh-04613",
+      "image_seed": 79569342,
+      "sha256": "940906dce645d6f2563057373bbc143bfb8e5d6d035f59a2b04af9ad92e61866"
+    },
+    {
+      "id": "njc-household-00031",
+      "path": "assets/njc-household-00031/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A small, wooden bookshelf with four shelves and angled legs.",
+      "source": "hh-00036",
+      "image_seed": 1454156008,
+      "sha256": "c51c4d7ea1c7bae3ded580fba977d48b49545aa6b586b81206773b15305bfdf8"
+    },
+    {
+      "id": "njc-household-04948",
+      "path": "assets/njc-household-04948/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A white, three-tiered bookshelf stands against a plain background.",
+      "source": "hh-06147",
+      "image_seed": 586879474,
+      "sha256": "7ae3556b5d20ff086d91524e13980798bb2ee28287b0d28a55a8f7d71d31b1e4"
+    },
+    {
+      "id": "njc-household-01542",
+      "path": "assets/njc-household-01542/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A small bookshelf with a light wood finish and fabric-covered sides.",
+      "source": "hh-01929",
+      "image_seed": 879819701,
+      "sha256": "37516df0a2cad013c8cc622960460022fc2b8a52d8371edc8d532b99c4aacc58"
+    },
+    {
+      "id": "njc-household-01891",
+      "path": "assets/njc-household-01891/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A simple wooden bookshelf with two shelves against a plain background.",
+      "source": "hh-02339",
+      "image_seed": 1571420900,
+      "sha256": "2b15e15c60b5754cb90b4c0d39f8c30768beb0c35906003f8f9979d088d44930"
+    },
+    {
+      "id": "njc-household-02939",
+      "path": "assets/njc-household-02939/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A white small bookshelf with three open shelves and two drawers.",
+      "source": "hh-03659",
+      "image_seed": 109781851,
+      "sha256": "8a3e131785de5a41c215966f899643f5cdd6bfee485f722bcd547bbeb28856b7"
+    },
+    {
+      "id": "njc-household-01636",
+      "path": "assets/njc-household-01636/mesh_normalized.glb",
+      "split": "train",
+      "object": "small bookshelf",
+      "caption": "A white small bookshelf with three open shelves.",
+      "source": "hh-02048",
+      "image_seed": 963901881,
+      "sha256": "e0b00e24ef9f9c8dca6e9df6e1dfbd501180d0d6aa2b156a39df075f737646bf"
+    },
+    {
+      "id": "njc-household-01859",
+      "path": "assets/njc-household-01859/mesh_normalized.glb",
+      "split": "test",
+      "object": "round side table",
+      "caption": "A round wooden side table with a polished finish and open shelf.",
+      "source": "hh-02304",
+      "image_seed": 5424200,
+      "sha256": "86941cc766ac739629af30b3c99950cfdb8bd86542a0ff90601d1cbf55f030f8"
+    },
+    {
+      "id": "njc-household-00569",
+      "path": "assets/njc-household-00569/mesh_normalized.glb",
+      "split": "test",
+      "object": "round side table",
+      "caption": "A sleek, modern round side table with a wooden top and black metal legs.",
+      "source": "hh-00678",
+      "image_seed": 1703197738,
+      "sha256": "150460d37783c3f5769fb3ca6c1e8290cf18daa688b1ab0fca5a2904022b1107"
+    },
+    {
+      "id": "njc-household-04881",
+      "path": "assets/njc-household-04881/mesh_normalized.glb",
+      "split": "test",
+      "object": "round side table",
+      "caption": "A minimalist white round side table with three legs.",
+      "source": "hh-06066",
+      "image_seed": 1229866980,
+      "sha256": "508822289eafac2c1f8d65314d3763fc076a0eb5251f710f946b2eaba1b33074"
+    },
+    {
+      "id": "njc-household-04508",
+      "path": "assets/njc-household-04508/mesh_normalized.glb",
+      "split": "val",
+      "object": "round side table",
+      "caption": "A modern round side table with a textured top and black hairpin legs.",
+      "source": "hh-05594",
+      "image_seed": 1015961524,
+      "sha256": "989efd4775647652533d5cc129cf7eb4f9f7fde84aa9b6b34547a7a2e90f0559"
+    },
+    {
+      "id": "njc-household-01288",
+      "path": "assets/njc-household-01288/mesh_normalized.glb",
+      "split": "val",
+      "object": "round side table",
+      "caption": "A sleek black round side table with hairpin legs.",
+      "source": "hh-01591",
+      "image_seed": 565220423,
+      "sha256": "1007daa13b627bb9ba4ed92af75cca8779ca3fff6d6cb686a3e1eda4a174ff50"
+    },
+    {
+      "id": "njc-household-03643",
+      "path": "assets/njc-household-03643/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A light wooden round side table with a simple, modern design.",
+      "source": "hh-04535",
+      "image_seed": 2097516720,
+      "sha256": "cb8daf0bff363c5b182f1685b02ff08b9848db01c76e68cce22a83c7a5ea0c6a"
+    },
+    {
+      "id": "njc-household-02211",
+      "path": "assets/njc-household-02211/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A light wooden round side table with four legs and a simple cross brace.",
+      "source": "hh-02736",
+      "image_seed": 112119315,
+      "sha256": "15a248c206ea950dd767c063a421c784384f3fc587ec0da112956b3740a2baea"
+    },
+    {
+      "id": "njc-household-00768",
+      "path": "assets/njc-household-00768/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A sleek white round side table with black legs.",
+      "source": "hh-00932",
+      "image_seed": 799808691,
+      "sha256": "0c4f5d798ae17cf5194f17973682d619f85175788312c5c6671820f960a057f3"
+    },
+    {
+      "id": "njc-household-03920",
+      "path": "assets/njc-household-03920/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A round side table crafted from light-colored bamboo.",
+      "source": "hh-04886",
+      "image_seed": 618499283,
+      "sha256": "b776e5796b19c9db3faf2e554ef130feb98bf859240db3f7c8ab5027b6c8ca2c"
+    },
+    {
+      "id": "njc-household-04306",
+      "path": "assets/njc-household-04306/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A round side table with a textured beige fabric top and wooden legs.",
+      "source": "hh-05355",
+      "image_seed": 652342756,
+      "sha256": "1b9373584529ac836ae2dd245287df1251ed0d3d411876dfc326650f5af77c06"
+    },
+    {
+      "id": "njc-household-01839",
+      "path": "assets/njc-household-01839/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A white round side table with a distressed finish.",
+      "source": "hh-02282",
+      "image_seed": 1611839672,
+      "sha256": "0e13d64086ee9bbf57587bd6dc36d818a7ed06890c3d264147af88dcea4b6425"
+    },
+    {
+      "id": "njc-household-04912",
+      "path": "assets/njc-household-04912/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A round side table with a peach-colored cushioned top and wooden legs.",
+      "source": "hh-06106",
+      "image_seed": 1126132972,
+      "sha256": "90c7492c45702767ed82224319bf2086fa0f927e165c9a8ac504ad423080219b"
+    },
+    {
+      "id": "njc-household-04436",
+      "path": "assets/njc-household-04436/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A round wooden side table with a single shelf.",
+      "source": "hh-05505",
+      "image_seed": 723368540,
+      "sha256": "65482d4b9fd0e6ada9a65608182b26d17d237d8b90dea96acaf7cedb8a72a172"
+    },
+    {
+      "id": "njc-household-04964",
+      "path": "assets/njc-household-04964/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A minimalist white round side table with a single shelf.",
+      "source": "hh-06169",
+      "image_seed": 118336502,
+      "sha256": "c6b1c5b1116cd7594436557905bb71a3b4413b26c18d187b93222416911fec35"
+    },
+    {
+      "id": "njc-household-04563",
+      "path": "assets/njc-household-04563/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A sleek black round side table with a small potted plant on top.",
+      "source": "hh-05658",
+      "image_seed": 1513675736,
+      "sha256": "1ce096aac354a5b1aca17e95e2f1f06c5e45a7e2a0e8062e724707a8f3ba73e9"
+    },
+    {
+      "id": "njc-household-02721",
+      "path": "assets/njc-household-02721/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A light brown wooden round side table with a single shelf.",
+      "source": "hh-03395",
+      "image_seed": 1278896486,
+      "sha256": "b3f5a8f51c90bf76f8955f10c1e034537031b03ba79d8690bbda8fabdf172372"
+    },
+    {
+      "id": "njc-household-04663",
+      "path": "assets/njc-household-04663/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A sleek, modern round side table with a minimalist design.",
+      "source": "hh-05788",
+      "image_seed": 214866015,
+      "sha256": "9808fbec3f9967991690e2609144ec8b520785e456d55adaae1814d9833cd600"
+    },
+    {
+      "id": "njc-household-01984",
+      "path": "assets/njc-household-01984/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A sleek white round side table with a minimalist design.",
+      "source": "hh-02453",
+      "image_seed": 357649503,
+      "sha256": "ff99f088c89473b406bb4457cb2c29e39d5135122ce4f44038323f60675e7507"
+    },
+    {
+      "id": "njc-household-01817",
+      "path": "assets/njc-household-01817/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A minimalist round side table with a light wood finish.",
+      "source": "hh-02257",
+      "image_seed": 1747303356,
+      "sha256": "9698a665bedca0867e9439703228a377e96da3d27fa302d5f0f35e43b749569c"
+    },
+    {
+      "id": "njc-household-01433",
+      "path": "assets/njc-household-01433/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A simple wooden round side table with four legs and a cross-brace base.",
+      "source": "hh-01786",
+      "image_seed": 1144893106,
+      "sha256": "33f4d6a6fb82fbbefde5f0adac10b1bce03c90e9afb4ca019d7c9eec57546413"
+    },
+    {
+      "id": "njc-household-00484",
+      "path": "assets/njc-household-00484/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A round side table crafted from light brown wicker with a dark glass top.",
+      "source": "hh-00579",
+      "image_seed": 78583530,
+      "sha256": "1983673444e06bf54ca38573567e2061aedcea4c2f8f596fcfc529a95c43e6c0"
+    },
+    {
+      "id": "njc-household-01818",
+      "path": "assets/njc-household-01818/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A sleek white round side table with a minimalist design.",
+      "source": "hh-02258",
+      "image_seed": 385282895,
+      "sha256": "ca1122464204f1e864748265dfc8c8fb9c93cde964969d11a8f6dba22e3312ec"
+    },
+    {
+      "id": "njc-household-02302",
+      "path": "assets/njc-household-02302/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A round side table with a gray textured top and light wooden legs.",
+      "source": "hh-02854",
+      "image_seed": 1322998129,
+      "sha256": "34b77e4fa806cf546cfa22029c7b0e8ad39c33bb67efdceb9c38f3223462d774"
+    },
+    {
+      "id": "njc-household-04523",
+      "path": "assets/njc-household-04523/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A simple wooden round side table with four legs.",
+      "source": "hh-05614",
+      "image_seed": 64757196,
+      "sha256": "ee1ff473357a8adf673c21e4a8a5c5c6436b53d9d2ed2b1025d8e53bc7d16ce9"
+    },
+    {
+      "id": "njc-household-02905",
+      "path": "assets/njc-household-02905/mesh_normalized.glb",
+      "split": "train",
+      "object": "round side table",
+      "caption": "A light wooden round side table with four legs.",
+      "source": "hh-03620",
+      "image_seed": 373835071,
+      "sha256": "dc6d7468bff1b658f8ca2fab5b90cb006593fa9e19815a59ccd095e916918a7a"
+    },
+    {
+      "id": "njc-household-01734",
+      "path": "assets/njc-household-01734/mesh_normalized.glb",
+      "split": "test",
+      "object": "pouf ottoman",
+      "caption": "A sleek, gray pouf ottoman with a smooth, rounded surface.",
+      "source": "hh-02164",
+      "image_seed": 378676303,
+      "sha256": "0f9c025005ef86bf34bdc1b5daaf33585a63c832160bbc561df4fc29cc18e5be"
+    },
+    {
+      "id": "njc-household-04350",
+      "path": "assets/njc-household-04350/mesh_normalized.glb",
+      "split": "test",
+      "object": "pouf ottoman",
+      "caption": "A light wooden pouf ottoman with a geometric pattern.",
+      "source": "hh-05405",
+      "image_seed": 1476510954,
+      "sha256": "82d4eabd2c69b232333e508e14a52d53fb2417aeecd38e7b1a457cb216379cdf"
+    },
+    {
+      "id": "njc-household-04002",
+      "path": "assets/njc-household-04002/mesh_normalized.glb",
+      "split": "test",
+      "object": "pouf ottoman",
+      "caption": "A white pouf ottoman with a smooth, rounded surface.",
+      "source": "hh-04996",
+      "image_seed": 1340312056,
+      "sha256": "a7fd4433cfc2752fbbd580c846b890da603fa80ebc36bec70ba54d7ea4aecaec"
+    },
+    {
+      "id": "njc-household-04287",
+      "path": "assets/njc-household-04287/mesh_normalized.glb",
+      "split": "val",
+      "object": "pouf ottoman",
+      "caption": "A white leather pouf ottoman with a sleek, modern design.",
+      "source": "hh-05328",
+      "image_seed": 362969627,
+      "sha256": "a8b9cefeb8127cd3c22c582cd7e4ea869af3767914ff7118ea3443c648c986bc"
+    },
+    {
+      "id": "njc-household-00997",
+      "path": "assets/njc-household-00997/mesh_normalized.glb",
+      "split": "val",
+      "object": "pouf ottoman",
+      "caption": "A round, taupe-colored pouf ottoman with a textured surface.",
+      "source": "hh-01222",
+      "image_seed": 1935809910,
+      "sha256": "8b628a4e449c25c67fabd4734383e6134dd98c3c0423b46978cfd41ddd6f548a"
+    },
+    {
+      "id": "njc-household-02727",
+      "path": "assets/njc-household-02727/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A teal-colored pouf ottoman with a textured fabric surface.",
+      "source": "hh-03403",
+      "image_seed": 1754459664,
+      "sha256": "d18ac8c7a97c8e32fee6e710e2470c4ebfc0ffc6b4f345bde95a94fdda8ab746"
+    },
+    {
+      "id": "njc-household-00167",
+      "path": "assets/njc-household-00167/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round, woven pouf ottoman with a natural tan color.",
+      "source": "hh-00197",
+      "image_seed": 324775968,
+      "sha256": "97bcca4ce83dd6918484b64d0634757023b56550f3ce642dcd1d9cb46bdee19a"
+    },
+    {
+      "id": "njc-household-02408",
+      "path": "assets/njc-household-02408/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A light gray pouf ottoman with a textured surface and segmented design.",
+      "source": "hh-02987",
+      "image_seed": 848398362,
+      "sha256": "7469f3f1e331870b500677010412dd0e48eca853aae5b54901a5bd5d31a0f282"
+    },
+    {
+      "id": "njc-household-00551",
+      "path": "assets/njc-household-00551/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A tan pouf ottoman with a textured surface and segmented design.",
+      "source": "hh-00657",
+      "image_seed": 631861356,
+      "sha256": "7ca0ed31d7f6fc857a0eb37d2548c509407e768568a724f3580b1d5f456a1040"
+    },
+    {
+      "id": "njc-household-00305",
+      "path": "assets/njc-household-00305/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A beige leather pouf ottoman with a tufted top.",
+      "source": "hh-00362",
+      "image_seed": 1538377999,
+      "sha256": "6025f22e9d9d3441592bac00229e8a0210f0a90aa135dc8c8da5626a6bca69a9"
+    },
+    {
+      "id": "njc-household-02442",
+      "path": "assets/njc-household-02442/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round, brown pouf ottoman with a textured surface.",
+      "source": "hh-03034",
+      "image_seed": 1830183827,
+      "sha256": "c953e2bd6c8bda09c895c69fcc22a52a8e653fcbe4d8e3e3049323dfeb10b793"
+    },
+    {
+      "id": "njc-household-04767",
+      "path": "assets/njc-household-04767/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round wooden pouf ottoman with a smooth surface and natural wood grain.",
+      "source": "hh-05924",
+      "image_seed": 225924305,
+      "sha256": "53229205743fb8ecf2668dbde56508ff5b4f736fd74f4ecade9c147e8f5dd2dc"
+    },
+    {
+      "id": "njc-household-02253",
+      "path": "assets/njc-household-02253/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A white leather pouf ottoman with a smooth surface and rounded edges.",
+      "source": "hh-02791",
+      "image_seed": 17486207,
+      "sha256": "a9afe03da16bbd20d4870127cd8dc3e309cb491852df4783dfa0e357aeca264f"
+    },
+    {
+      "id": "njc-household-00773",
+      "path": "assets/njc-household-00773/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round, cream-colored pouf ottoman with a textured surface.",
+      "source": "hh-00938",
+      "image_seed": 1816947923,
+      "sha256": "ef469c0662837f931ac16ebb257f3e87acb8f83f4c0cecbaf003a15cc8d6a6ad"
+    },
+    {
+      "id": "njc-household-04206",
+      "path": "assets/njc-household-04206/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A white leather pouf ottoman with tufted detailing.",
+      "source": "hh-05240",
+      "image_seed": 680020126,
+      "sha256": "c05abc174f7e5863830cb9053987af523ca1697609672317ee1ba0d6ad466fd9"
+    },
+    {
+      "id": "njc-household-00936",
+      "path": "assets/njc-household-00936/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round wooden pouf ottoman with a smooth top surface.",
+      "source": "hh-01143",
+      "image_seed": 1192098727,
+      "sha256": "f98686147a013b2cdd10e8e0dae77b32b317522bb5661d4da71c148f091fd9b6"
+    },
+    {
+      "id": "njc-household-02599",
+      "path": "assets/njc-household-02599/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round, woven pouf ottoman with a natural tan color.",
+      "source": "hh-03240",
+      "image_seed": 81393171,
+      "sha256": "99e9e118fe78e0cfaccfd67c79ccc1c869e3b0828c39ccd8188cdac0b2883ad1"
+    },
+    {
+      "id": "njc-household-02293",
+      "path": "assets/njc-household-02293/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round wooden pouf ottoman with a smooth surface and natural wood grain.",
+      "source": "hh-02843",
+      "image_seed": 764542767,
+      "sha256": "cbec0fbeb371a1bb0ad4705f97b16921cbef2fadcf6bb9711de689d688da0e67"
+    },
+    {
+      "id": "njc-household-01759",
+      "path": "assets/njc-household-01759/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round, cream-colored pouf ottoman with a textured fabric surface.",
+      "source": "hh-02192",
+      "image_seed": 55682278,
+      "sha256": "3f9fa242443cf86238e15fe793bbe21b4e9799a0ae12802f677c7dd64705e4df"
+    },
+    {
+      "id": "njc-household-03208",
+      "path": "assets/njc-household-03208/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A beige pouf ottoman with vertical stitching sits against a white background.",
+      "source": "hh-03999",
+      "image_seed": 234738656,
+      "sha256": "b8b4636e21af4afea5cce87859d21c9eb99b7137e1c951854f2c5d065bb96597"
+    },
+    {
+      "id": "njc-household-04011",
+      "path": "assets/njc-household-04011/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A white leather pouf ottoman with a tufted design.",
+      "source": "hh-05007",
+      "image_seed": 416760765,
+      "sha256": "80a8b80f84722b2c68f93b75c79219afeac986e26060d8f1405d5e53b2f7b3b2"
+    },
+    {
+      "id": "njc-household-00732",
+      "path": "assets/njc-household-00732/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A white tufted pouf ottoman with a smooth, rounded surface.",
+      "source": "hh-00886",
+      "image_seed": 1955280286,
+      "sha256": "aa8ea76b696837abdae2f854454f182edab3e3269f76c2d785eb9379e617cc6c"
+    },
+    {
+      "id": "njc-household-00200",
+      "path": "assets/njc-household-00200/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round wooden pouf ottoman with a smooth surface and natural wood grain.",
+      "source": "hh-00239",
+      "image_seed": 140867201,
+      "sha256": "2bc2a0b08f2d4c21a3d27ed0edc5ce4b6dd41444912ddaeb6af2499dac5ffd1a"
+    },
+    {
+      "id": "njc-household-00742",
+      "path": "assets/njc-household-00742/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A white, textured pouf ottoman with a unique, segmented design.",
+      "source": "hh-00900",
+      "image_seed": 1426310954,
+      "sha256": "31f7109be5b3e5c3557e0c94fbf2b47c10add337d673d82715e082f40d550ef2"
+    },
+    {
+      "id": "njc-household-05057",
+      "path": "assets/njc-household-05057/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A dark gray circular pouf ottoman with vertical ridges.",
+      "source": "hh-06291",
+      "image_seed": 655887623,
+      "sha256": "6646aa258766a664800ec37d8240b3520fa6732ed198063b76da40976b634a90"
+    },
+    {
+      "id": "njc-household-03348",
+      "path": "assets/njc-household-03348/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round wooden pouf ottoman with a smooth top surface.",
+      "source": "hh-04170",
+      "image_seed": 368275912,
+      "sha256": "d7fda5b6556f8783b0f257455d3a3e97b5504f547ae24392c107005022d45bd3"
+    },
+    {
+      "id": "njc-household-00748",
+      "path": "assets/njc-household-00748/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round wooden pouf ottoman with a smooth top surface.",
+      "source": "hh-00907",
+      "image_seed": 1270135750,
+      "sha256": "78f7046e77dc04c0e6abbdb2eef16d318cc8701f4e9440cafd0900a62b8b261e"
+    },
+    {
+      "id": "njc-household-03126",
+      "path": "assets/njc-household-03126/mesh_normalized.glb",
+      "split": "train",
+      "object": "pouf ottoman",
+      "caption": "A round wooden pouf ottoman with a light finish and vertical grooves.",
+      "source": "hh-03899",
+      "image_seed": 1795205244,
+      "sha256": "4d7240878b357a53f77eba24a8d10c795ce868dbd689a8853d824607f32d25d4"
+    },
+    {
+      "id": "njc-household-04560",
+      "path": "assets/njc-household-04560/mesh_normalized.glb",
+      "split": "test",
+      "object": "end table with shelf",
+      "caption": "A modern gray end table with a single drawer and open shelf.",
+      "source": "hh-05655",
+      "image_seed": 46587477,
+      "sha256": "784475b9b385bee6fdb4b546abe196ccb40abe86c4c4e77e8e66891e8c8fa013"
+    },
+    {
+      "id": "njc-household-03269",
+      "path": "assets/njc-household-03269/mesh_normalized.glb",
+      "split": "test",
+      "object": "end table with shelf",
+      "caption": "A modern end table with a cushioned top and a wooden shelf.",
+      "source": "hh-04075",
+      "image_seed": 1943031744,
+      "sha256": "567bfb80eedd2a064ca61b2cfa81809b14f13e9e6e0782c14cd8d3ed7b29c28f"
+    },
+    {
+      "id": "njc-household-03382",
+      "path": "assets/njc-household-03382/mesh_normalized.glb",
+      "split": "test",
+      "object": "end table with shelf",
+      "caption": "A light wooden end table with a shelf.",
+      "source": "hh-04209",
+      "image_seed": 205324439,
+      "sha256": "7395a60225a67d8ccd7ca3a7a54bd10aecd4aff615b60d98565c7f4e4abe9239"
+    },
+    {
+      "id": "njc-household-02001",
+      "path": "assets/njc-household-02001/mesh_normalized.glb",
+      "split": "val",
+      "object": "end table with shelf",
+      "caption": "A sleek black end table with three shelves.",
+      "source": "hh-02475",
+      "image_seed": 562641769,
+      "sha256": "0224cb02d3234daf5e3ec465409da4c620a9d1131e0d877b089ce63ab3f0940a"
+    },
+    {
+      "id": "njc-household-04186",
+      "path": "assets/njc-household-04186/mesh_normalized.glb",
+      "split": "val",
+      "object": "end table with shelf",
+      "caption": "A light gray fabric-covered end table with a shelf.",
+      "source": "hh-05219",
+      "image_seed": 1121135023,
+      "sha256": "ece3225ef61d793cf8c2f1b2a52659e55d93b5acaab7a592f4e2f724bb122132"
+    },
+    {
+      "id": "njc-household-00016",
+      "path": "assets/njc-household-00016/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A light brown wooden end table with three shelves.",
+      "source": "hh-00017",
+      "image_seed": 121758413,
+      "sha256": "894e26760e26549d78bee94cab4f8e425a98a12b295e95dce13a6fd361abff24"
+    },
+    {
+      "id": "njc-household-03193",
+      "path": "assets/njc-household-03193/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A white end table with a single open shelf.",
+      "source": "hh-03980",
+      "image_seed": 18560260,
+      "sha256": "a063caea0e25fbd9fe86c316d99bbfb8d57dc5346d6e1d7402d93e426fe978ab"
+    },
+    {
+      "id": "njc-household-01225",
+      "path": "assets/njc-household-01225/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A wooden end table with a single shelf.",
+      "source": "hh-01515",
+      "image_seed": 1461571002,
+      "sha256": "f727c7ce5d49c4d1beb3b4e49a2118960543bc272fde9def29be4ff597181581"
+    },
+    {
+      "id": "njc-household-01358",
+      "path": "assets/njc-household-01358/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A black metal end table with a single shelf.",
+      "source": "hh-01686",
+      "image_seed": 206540926,
+      "sha256": "8e16a67698ed7f66d505dc6a6fa8b17019bbeae7cbb730c467577619e0be7032"
+    },
+    {
+      "id": "njc-household-05097",
+      "path": "assets/njc-household-05097/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A light wooden end table with a single shelf.",
+      "source": "hh-06339",
+      "image_seed": 166142064,
+      "sha256": "c34ff95932540916e468d78d3d3e84000939c7f22ea61b3db3fa755738122608"
+    },
+    {
+      "id": "njc-household-04737",
+      "path": "assets/njc-household-04737/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A light wooden end table with a single shelf.",
+      "source": "hh-05883",
+      "image_seed": 1185672441,
+      "sha256": "22189a5d20412da93c17645188ff7675d1cb93743c663d2d17396208d44b3072"
+    },
+    {
+      "id": "njc-household-01140",
+      "path": "assets/njc-household-01140/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A white end table with a single shelf.",
+      "source": "hh-01403",
+      "image_seed": 1531663201,
+      "sha256": "7c1e10ca7220cae874e0c1c9976a94dddf58ed54727cd2262278ea734034fadb"
+    },
+    {
+      "id": "njc-household-02759",
+      "path": "assets/njc-household-02759/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A wooden end table with a single open shelf.",
+      "source": "hh-03442",
+      "image_seed": 1601420216,
+      "sha256": "e38d6bf7d629647223a9ea61191411d741435bc02b1758677f0e8de70c95dc23"
+    },
+    {
+      "id": "njc-household-02401",
+      "path": "assets/njc-household-02401/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A white end table with a single drawer and open shelf.",
+      "source": "hh-02977",
+      "image_seed": 750373397,
+      "sha256": "6c08a015f9e2dc798667a443c807d742bce4cc0919101de19642d63c5a1fd1c9"
+    },
+    {
+      "id": "njc-household-02688",
+      "path": "assets/njc-household-02688/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A black end table with two shelves.",
+      "source": "hh-03357",
+      "image_seed": 1182242855,
+      "sha256": "7f3cf17f97d26bdf00d35828cb33f09e4a3819bb40db815d19e652ea4e03b48f"
+    },
+    {
+      "id": "njc-household-02040",
+      "path": "assets/njc-household-02040/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A light wooden end table with a single open shelf.",
+      "source": "hh-02524",
+      "image_seed": 289523904,
+      "sha256": "f4c093b0b90bb8a719690c0e8c8f5556adfde470f0ebff849b18a29338a0d171"
+    },
+    {
+      "id": "njc-household-03063",
+      "path": "assets/njc-household-03063/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A modern end table with a cushioned top and bottom shelf, featuring wooden legs.",
+      "source": "hh-03822",
+      "image_seed": 648007240,
+      "sha256": "a8ac5487ebb4bcb95daeaf468473b238f7bcde5601ed34d69b827c527f872f75"
+    },
+    {
+      "id": "njc-household-03801",
+      "path": "assets/njc-household-03801/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A simple wooden end table with a single drawer and open shelf.",
+      "source": "hh-04732",
+      "image_seed": 66016305,
+      "sha256": "17011fec64d765c3b881177b205d76566a8df45c70a7e19e71060af2183619cb"
+    },
+    {
+      "id": "njc-household-04837",
+      "path": "assets/njc-household-04837/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A light wooden end table with a single shelf.",
+      "source": "hh-06014",
+      "image_seed": 485014670,
+      "sha256": "dda6ce7494d63ae38e713bec60610e08b15cb2ed39d28f78dadd05e320629d10"
+    },
+    {
+      "id": "njc-household-01479",
+      "path": "assets/njc-household-01479/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A simple wooden end table with a single shelf.",
+      "source": "hh-01850",
+      "image_seed": 183526047,
+      "sha256": "9608c48e7c05de9a9ea0d62a2a690dbc9330ab03ff9e5a6d5f0bd575285ad951"
+    },
+    {
+      "id": "njc-household-05260",
+      "path": "assets/njc-household-05260/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A modern end table with a cushioned top and a black metal frame featuring a lower shelf.",
+      "source": "hh-06538",
+      "image_seed": 1056207222,
+      "sha256": "7df2f44856d5764468058c877878a6e9cce7d18cf637095e7fb873cfd16d930b"
+    },
+    {
+      "id": "njc-household-02099",
+      "path": "assets/njc-household-02099/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A modern end table with three wooden shelves and black metal frame.",
+      "source": "hh-02599",
+      "image_seed": 1227104095,
+      "sha256": "1f4e759a26ff2b8478f48522335c577d24053fbfb33f1cb761bc7bbf6cc80a6f"
+    },
+    {
+      "id": "njc-household-00733",
+      "path": "assets/njc-household-00733/mesh_normalized.glb",
+      "split": "train",
+      "object": "end table with shelf",
+      "caption": "A white end table with a cushioned top and a single drawer.",
+      "source": "hh-00890",
+      "image_seed": 1479260104,
+      "sha256": "cb2ce622a2c0d6f8177e98cb2353e2d0a18c79213bd710d239a45243be699ec1"
+    },
+    {
+      "id": "njc-household-02629",
+      "path": "assets/njc-household-02629/mesh_normalized.glb",
+      "split": "test",
+      "object": "decorative bowl",
+      "caption": "A terracotta-colored decorative bowl sits against a white background.",
+      "source": "hh-03276",
+      "image_seed": 24288554,
+      "sha256": "c7e04c3d52682c2e8748da20bea216e630f16b24bca76cd9db7552ebf31b55d8"
+    },
+    {
+      "id": "njc-household-04347",
+      "path": "assets/njc-household-04347/mesh_normalized.glb",
+      "split": "test",
+      "object": "decorative bowl",
+      "caption": "A ceramic bowl with a two-toned glaze, featuring a light beige interior and a darker brown exterior.",
+      "source": "hh-05402",
+      "image_seed": 1245763814,
+      "sha256": "475636cb24d5e7c07ed6cbb3016864c58eefff61f4906149db9e9b7690a6f218"
+    },
+    {
+      "id": "njc-household-03759",
+      "path": "assets/njc-household-03759/mesh_normalized.glb",
+      "split": "test",
+      "object": "decorative bowl",
+      "caption": "A cream-colored decorative bowl with dotted patterns.",
+      "source": "hh-04685",
+      "image_seed": 873599499,
+      "sha256": "471b22b08e4e55f88b564150dc4745c24682f2eca0ea6e1452986355d5fffd5c"
+    },
+    {
+      "id": "njc-household-00218",
+      "path": "assets/njc-household-00218/mesh_normalized.glb",
+      "split": "val",
+      "object": "decorative bowl",
+      "caption": "A cream-colored decorative bowl with a brown interior and geometric patterns.",
+      "source": "hh-00259",
+      "image_seed": 24838572,
+      "sha256": "4a7ac6cf6eaf136e45ce3e58a91f6fb1847803cc137cb65c03134a52aa1958d3"
+    },
+    {
+      "id": "njc-household-00048",
+      "path": "assets/njc-household-00048/mesh_normalized.glb",
+      "split": "val",
+      "object": "decorative bowl",
+      "caption": "A light wooden decorative bowl with a smooth interior.",
+      "source": "hh-00057",
+      "image_seed": 23475345,
+      "sha256": "1905a1e8785f4ee580d86c60008b08cbdfc329e749cf75f75ecf5da4b1bad513"
+    },
+    {
+      "id": "njc-household-01882",
+      "path": "assets/njc-household-01882/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A wooden decorative bowl with a smooth, natural finish.",
+      "source": "hh-02330",
+      "image_seed": 235620021,
+      "sha256": "60c630d1faeb9a30c33e3761d3f9db3f5e394b0a3976a4968ee0a3630ac5c6b2"
+    },
+    {
+      "id": "njc-household-03877",
+      "path": "assets/njc-household-03877/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A white ceramic bowl with a light brown rim sits against a plain background.",
+      "source": "hh-04826",
+      "image_seed": 1731087077,
+      "sha256": "972df7d6f41756f8ecb484ec2501854e38d42db5eb3750cba0c66e0a1a97f59a"
+    },
+    {
+      "id": "njc-household-02213",
+      "path": "assets/njc-household-02213/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A polished wooden decorative bowl with a scalloped edge.",
+      "source": "hh-02739",
+      "image_seed": 1756228312,
+      "sha256": "a9dc5a1aa091d10fd96c3d481d595a9502a9532aa2eb8a65d410170a25b59793"
+    },
+    {
+      "id": "njc-household-02128",
+      "path": "assets/njc-household-02128/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A white ceramic bowl with an orange rim and base sits against a plain background.",
+      "source": "hh-02637",
+      "image_seed": 586111765,
+      "sha256": "a3fce21c2ba16d32ff508fb70df46946a594b5733f3c4f2745457b5755e919e4"
+    },
+    {
+      "id": "njc-household-03493",
+      "path": "assets/njc-household-03493/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A terracotta-colored decorative bowl with subtle embossed patterns.",
+      "source": "hh-04348",
+      "image_seed": 1683859580,
+      "sha256": "087c339a34c0e901e4ccc04fd00a826a31365d982596ff37e201c74961dc254c"
+    },
+    {
+      "id": "njc-household-02605",
+      "path": "assets/njc-household-02605/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A black marble-patterned decorative bowl sits against a white background.",
+      "source": "hh-03246",
+      "image_seed": 56133026,
+      "sha256": "c5670ade3d3b629bfa77d0b161cf3fa350a6e680d52d9b9c9a7ff944dd2fdc17"
+    },
+    {
+      "id": "njc-household-01945",
+      "path": "assets/njc-household-01945/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A glossy orange decorative bowl with a flower-like rim.",
+      "source": "hh-02405",
+      "image_seed": 1799445746,
+      "sha256": "f030faf4dbd18c224f8ef7822b63563b2f6e7df8171123bb9296df6fd4391c84"
+    },
+    {
+      "id": "njc-household-04527",
+      "path": "assets/njc-household-04527/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A wooden decorative bowl with a scalloped edge.",
+      "source": "hh-05618",
+      "image_seed": 2019553444,
+      "sha256": "04272f638c4ea4419c130fa7bd58f0498830051ece2f4b19715890824ce70b48"
+    },
+    {
+      "id": "njc-household-01766",
+      "path": "assets/njc-household-01766/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A black marble-like decorative bowl with a glossy finish.",
+      "source": "hh-02200",
+      "image_seed": 159287170,
+      "sha256": "ffc3aa242f1340786b97e3e016894e7193a100411430b40e395194d94087b90c"
+    },
+    {
+      "id": "njc-household-02044",
+      "path": "assets/njc-household-02044/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A black marble-patterned decorative bowl with a glossy finish.",
+      "source": "hh-02530",
+      "image_seed": 1407415678,
+      "sha256": "1996568cc504b14aa33eece1cb3778b979b2555a04cd152a7400b4d67812c8ec"
+    },
+    {
+      "id": "njc-household-02497",
+      "path": "assets/njc-household-02497/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A golden decorative bowl with intricate designs and a pedestal base.",
+      "source": "hh-03104",
+      "image_seed": 533140968,
+      "sha256": "92a84560793a8cedf87a3a3395d5bf447b9b2935eb376e41ca866ab51cca8910"
+    },
+    {
+      "id": "njc-household-03615",
+      "path": "assets/njc-household-03615/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A wooden decorative bowl with a natural wood grain pattern.",
+      "source": "hh-04497",
+      "image_seed": 966285471,
+      "sha256": "15e6289ae0c6ed0f945765559796985aabb469266d59ac11520a01fd12713787"
+    },
+    {
+      "id": "njc-household-01336",
+      "path": "assets/njc-household-01336/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A black marble-patterned decorative bowl with a glossy finish.",
+      "source": "hh-01658",
+      "image_seed": 1701690951,
+      "sha256": "8a6d673d7bff17359ed2495f0d5289f8bcd3b445fa4b23556ff541902c08fe9e"
+    },
+    {
+      "id": "njc-household-02843",
+      "path": "assets/njc-household-02843/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A golden decorative bowl with a smooth, reflective surface.",
+      "source": "hh-03542",
+      "image_seed": 343788642,
+      "sha256": "92ccc6162215a17315741eefa0fe0638b2cf00a194aa1c61153b67a62c8918e2"
+    },
+    {
+      "id": "njc-household-03556",
+      "path": "assets/njc-household-03556/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A golden decorative bowl with intricate patterns sits against a white background.",
+      "source": "hh-04428",
+      "image_seed": 1499663991,
+      "sha256": "534c66b1aa0e215786ea710c68d2c5e28f004a37676cccb005ce3dd91e18c3c0"
+    },
+    {
+      "id": "njc-household-05452",
+      "path": "assets/njc-household-05452/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A white decorative bowl with scalloped edges and a gold rim.",
+      "source": "hh-06779",
+      "image_seed": 777000547,
+      "sha256": "203a32dce2f20f80fa57ee31ae5ea0d569b9758093d469a343d754e75fd454a9"
+    },
+    {
+      "id": "njc-household-00490",
+      "path": "assets/njc-household-00490/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A golden decorative bowl with a smooth, reflective surface.",
+      "source": "hh-00589",
+      "image_seed": 337319527,
+      "sha256": "3cb7e20d111b51ebc569942ff84b0b8e892f158022c4386804d3315397a48619"
+    },
+    {
+      "id": "njc-household-02323",
+      "path": "assets/njc-household-02323/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A terracotta-colored decorative bowl sits against a plain white background.",
+      "source": "hh-02877",
+      "image_seed": 1165264109,
+      "sha256": "c880013477b37438a2538d12a1b457af9144aa5502eaf5c38f6871bc3171d0f8"
+    },
+    {
+      "id": "njc-household-02990",
+      "path": "assets/njc-household-02990/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A golden decorative bowl with a smooth, reflective surface.",
+      "source": "hh-03726",
+      "image_seed": 1888965567,
+      "sha256": "6cda6358a3f789efb9fcf5a4a1a4f78c105274fbec83d66e15d69358f9a1ca97"
+    },
+    {
+      "id": "njc-household-05162",
+      "path": "assets/njc-household-05162/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative bowl",
+      "caption": "A black marble-patterned decorative bowl with a glossy finish.",
+      "source": "hh-06415",
+      "image_seed": 1843441975,
+      "sha256": "88b7ba8a3441164b99b61ed146e2cd1c60d46d94e62fad576cab992ef8401c38"
+    },
+    {
+      "id": "njc-household-04641",
+      "path": "assets/njc-household-04641/mesh_normalized.glb",
+      "split": "test",
+      "object": "decorative pitcher",
+      "caption": "A wooden decorative pitcher with a curved handle and spout.",
+      "source": "hh-05758",
+      "image_seed": 1777699738,
+      "sha256": "561f315ebcc96e53b444a14e5179045f0e61adddc8347124ad86d34457a4e379"
+    },
+    {
+      "id": "njc-household-00688",
+      "path": "assets/njc-household-00688/mesh_normalized.glb",
+      "split": "test",
+      "object": "decorative pitcher",
+      "caption": "A terracotta-colored decorative pitcher with a smooth surface and a single handle.",
+      "source": "hh-00826",
+      "image_seed": 275252315,
+      "sha256": "6ae8cf8102cbc49f7fd8d453535e1e13020c05303920a89ba04eb5cb914bcaa2"
+    },
+    {
+      "id": "njc-household-04705",
+      "path": "assets/njc-household-04705/mesh_normalized.glb",
+      "split": "test",
+      "object": "decorative pitcher",
+      "caption": "A black marble-patterned decorative pitcher with a curved handle.",
+      "source": "hh-05842",
+      "image_seed": 1080244359,
+      "sha256": "ba845ef181e8703d8d4cba4fea875b81214602adc81aee73bc532dcfa7066824"
+    },
+    {
+      "id": "njc-household-01539",
+      "path": "assets/njc-household-01539/mesh_normalized.glb",
+      "split": "val",
+      "object": "decorative pitcher",
+      "caption": "A golden decorative pitcher with a curved spout and handle.",
+      "source": "hh-01922",
+      "image_seed": 627213880,
+      "sha256": "7e76dac23445856cc8a74144698c1671b057c7e8fe650f1cf2937b4944046bcc"
+    },
+    {
+      "id": "njc-household-01778",
+      "path": "assets/njc-household-01778/mesh_normalized.glb",
+      "split": "val",
+      "object": "decorative pitcher",
+      "caption": "A dark wooden decorative pitcher with a curved handle and ornate base.",
+      "source": "hh-02214",
+      "image_seed": 316247423,
+      "sha256": "45d9ff51cd0c09aa9703fc6d40bd25c7e092dcb773cf0bbd4596b3664b6b8e37"
+    },
+    {
+      "id": "njc-household-04136",
+      "path": "assets/njc-household-04136/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A terracotta-colored decorative pitcher with a smooth finish and a single handle.",
+      "source": "hh-05154",
+      "image_seed": 1925802875,
+      "sha256": "3f5c0ce0eb9f4fd4dee7d833e84b2702356af9c7dfdd0a80e23ed4b33a9c8eb5"
+    },
+    {
+      "id": "njc-household-04255",
+      "path": "assets/njc-household-04255/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A sleek black decorative pitcher with a glossy finish and subtle white veining.",
+      "source": "hh-05292",
+      "image_seed": 544377491,
+      "sha256": "325e73610f7754667ddaa04f8aee1866d86cd288d1820c58862069fabf40b4f4"
+    },
+    {
+      "id": "njc-household-00446",
+      "path": "assets/njc-household-00446/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A golden decorative pitcher with intricate designs.",
+      "source": "hh-00528",
+      "image_seed": 1450153867,
+      "sha256": "009d418b36978c385ee0da55f7fd44d22663c48aa6f90a25d612dc7e2e61cf16"
+    },
+    {
+      "id": "njc-household-02662",
+      "path": "assets/njc-household-02662/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A wooden decorative pitcher with a curved handle and a flared top.",
+      "source": "hh-03321",
+      "image_seed": 109172326,
+      "sha256": "82c832c88d1ead08235c0a7fc8bcce97193326d48e5b3ff4a87ac87ecfaa3f32"
+    },
+    {
+      "id": "njc-household-01256",
+      "path": "assets/njc-household-01256/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A cream-colored decorative pitcher with a ribbed texture and a curved handle.",
+      "source": "hh-01551",
+      "image_seed": 784235381,
+      "sha256": "93d28514ffd5555eba86eb7c750959a6b21a3cd208b2c0b3b803cc01c4a9b1ab"
+    },
+    {
+      "id": "njc-household-04668",
+      "path": "assets/njc-household-04668/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A light brown wicker pitcher with a curved handle.",
+      "source": "hh-05795",
+      "image_seed": 1337166241,
+      "sha256": "c905b9384989ff095e061f21d655c03053267a2d2d191d2f43591b5713e70095"
+    },
+    {
+      "id": "njc-household-02390",
+      "path": "assets/njc-household-02390/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A golden decorative pitcher with a curved handle and spout.",
+      "source": "hh-02965",
+      "image_seed": 216627904,
+      "sha256": "4994dd3e8e82082e3c57796b5274b18fb7560cc0c97d9906e6305bc196dc7846"
+    },
+    {
+      "id": "njc-household-03051",
+      "path": "assets/njc-household-03051/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A clear glass pitcher with gold accents and a handle.",
+      "source": "hh-03806",
+      "image_seed": 1085474241,
+      "sha256": "c1dc8a1bf8259dc2f4bd792514d337a4104f48e59bb17780aa36dcc77fee46b3"
+    },
+    {
+      "id": "njc-household-02039",
+      "path": "assets/njc-household-02039/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A cream-colored decorative pitcher adorned with green leaves and a pink bud.",
+      "source": "hh-02523",
+      "image_seed": 518909437,
+      "sha256": "73f85376b8f399560a30da45bc9f9b2bc32342b3b97eae0241bc0f1c5b92e8c1"
+    },
+    {
+      "id": "njc-household-03957",
+      "path": "assets/njc-household-03957/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A terracotta-colored decorative pitcher with a smooth handle and spout.",
+      "source": "hh-04940",
+      "image_seed": 363176249,
+      "sha256": "97aecf893ce54647828380037a8d41b26584692ec6a6d8196205a1882c5d6414"
+    },
+    {
+      "id": "njc-household-03728",
+      "path": "assets/njc-household-03728/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A light brown wicker pitcher with a curved handle and spout.",
+      "source": "hh-04648",
+      "image_seed": 1832218962,
+      "sha256": "e36f509d7d5fa40aa9a26b49a6add8eecf8e7055c98848f262b100aae23464d9"
+    },
+    {
+      "id": "njc-household-03438",
+      "path": "assets/njc-household-03438/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A clear glass pitcher with gold accents and a leaf pattern.",
+      "source": "hh-04277",
+      "image_seed": 1007998914,
+      "sha256": "16cf5ae5a9fa8161ba416dbbb1c4ba702c13651e9ae7ab5e6f08c982700e6e3d"
+    },
+    {
+      "id": "njc-household-03697",
+      "path": "assets/njc-household-03697/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A black and white marble-patterned decorative pitcher with a curved handle.",
+      "source": "hh-04605",
+      "image_seed": 1881892403,
+      "sha256": "067a8fbc41342c39172e9cb53f5c647f4682b28f0e8c0b46ef77b6437555ab16"
+    },
+    {
+      "id": "njc-household-02457",
+      "path": "assets/njc-household-02457/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A light brown wicker pitcher with a curved handle.",
+      "source": "hh-03053",
+      "image_seed": 2109272175,
+      "sha256": "872edbaab1440eabd3a253fdaafddeb1779515f123e4c6c156abaa44f66f504a"
+    },
+    {
+      "id": "njc-household-04027",
+      "path": "assets/njc-household-04027/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A wooden decorative pitcher with a swirling handle and spout.",
+      "source": "hh-05029",
+      "image_seed": 938954619,
+      "sha256": "877f73f00294c771b75d7dbcb05e8d371141b773c8b947f1cc718e0f363261d4"
+    },
+    {
+      "id": "njc-household-03680",
+      "path": "assets/njc-household-03680/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A smooth, off-white ceramic pitcher with a curved spout and handle.",
+      "source": "hh-04584",
+      "image_seed": 1526316155,
+      "sha256": "a9625aa6c1a3f13fc693ada8794325fa28e25b0a966480dfaad139b9ca6122f4"
+    },
+    {
+      "id": "njc-household-01892",
+      "path": "assets/njc-household-01892/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A white pitcher with a gradient from orange to brown at its base.",
+      "source": "hh-02340",
+      "image_seed": 3319335,
+      "sha256": "f518c3c60765f6a6e9bea16343f8d668aa58bf7641af05d15b7a89e7c9aa6b0f"
+    },
+    {
+      "id": "njc-household-05181",
+      "path": "assets/njc-household-05181/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A wooden decorative pitcher with a smooth, flowing design.",
+      "source": "hh-06438",
+      "image_seed": 1742497159,
+      "sha256": "3602f15e0cb16e91a59f31cc19ab2311f0b786859f665435988a04cf028266ed"
+    },
+    {
+      "id": "njc-household-05427",
+      "path": "assets/njc-household-05427/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative pitcher",
+      "caption": "A white ceramic pitcher with a brown base and handle.",
+      "source": "hh-06749",
+      "image_seed": 333236087,
+      "sha256": "f2eaa71d9595b34e475c7ec1f43c8696a060383b9a615f94c12307f0b1fb6233"
+    },
+    {
+      "id": "njc-household-01756",
+      "path": "assets/njc-household-01756/mesh_normalized.glb",
+      "split": "test",
+      "object": "decorative urn",
+      "caption": "A cream-colored decorative urn with gold accents and floral designs.",
+      "source": "hh-02189",
+      "image_seed": 1069168103,
+      "sha256": "fe2a1cf2e7073891a81312b3b4abf33f50f3422ee370daacf0a5154405ae417e"
+    },
+    {
+      "id": "njc-household-01028",
+      "path": "assets/njc-household-01028/mesh_normalized.glb",
+      "split": "test",
+      "object": "decorative urn",
+      "caption": "A green ceramic decorative urn with a matching lid.",
+      "source": "hh-01260",
+      "image_seed": 2090128168,
+      "sha256": "a7d57125cd575bd81d1d19dc53a435f8d6eddf8b340727817168b96bb52376d2"
+    },
+    {
+      "id": "njc-household-04936",
+      "path": "assets/njc-household-04936/mesh_normalized.glb",
+      "split": "test",
+      "object": "decorative urn",
+      "caption": "A terracotta decorative urn with two handles and floral embossing.",
+      "source": "hh-06135",
+      "image_seed": 791401678,
+      "sha256": "aa905da1567c7d4b511b315f8b390700e92a286a89c0ce09a4936b407d9dfb3b"
+    },
+    {
+      "id": "njc-household-01687",
+      "path": "assets/njc-household-01687/mesh_normalized.glb",
+      "split": "val",
+      "object": "decorative urn",
+      "caption": "A terracotta decorative urn with embossed patterns sits against a white background.",
+      "source": "hh-02109",
+      "image_seed": 110038434,
+      "sha256": "d593055e29bffce9b2fe7cd89bf428ca78b22da417cf5da2d6109cb7b98dcdef"
+    },
+    {
+      "id": "njc-household-03602",
+      "path": "assets/njc-household-03602/mesh_normalized.glb",
+      "split": "val",
+      "object": "decorative urn",
+      "caption": "A black marble-like decorative urn with two handles.",
+      "source": "hh-04481",
+      "image_seed": 122647415,
+      "sha256": "8e1f62a05e3dc9f76f82da97a2567283c0c1bbe6b063621d06d7d2bca7deeaf6"
+    },
+    {
+      "id": "njc-household-04057",
+      "path": "assets/njc-household-04057/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A golden decorative urn with ornate handles and intricate detailing.",
+      "source": "hh-05065",
+      "image_seed": 28211926,
+      "sha256": "43f289ee3108d90fb57ece6455560a648158754f7d8688bb26e3a6b00150310c"
+    },
+    {
+      "id": "njc-household-01430",
+      "path": "assets/njc-household-01430/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A light brown wicker decorative urn with a simple, rounded shape.",
+      "source": "hh-01781",
+      "image_seed": 180670932,
+      "sha256": "fa10b762fb9fc0f5e8c1c279e89514b70e958e52ad7c46cdf56affb8583d2cdd"
+    },
+    {
+      "id": "njc-household-01483",
+      "path": "assets/njc-household-01483/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A golden decorative urn adorned with floral motifs and scroll handles.",
+      "source": "hh-01855",
+      "image_seed": 606079404,
+      "sha256": "abb9f34b7528cda70b1f02d8c5c909cd97f5f7e7e13aa8e6897d71ee7731c15f"
+    },
+    {
+      "id": "njc-household-01592",
+      "path": "assets/njc-household-01592/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A glossy green decorative urn with a gold rim and lid.",
+      "source": "hh-01992",
+      "image_seed": 1738118690,
+      "sha256": "6b2bdb5be14138bdd0b6a771cce9e4dc882ffd44a062bfcd08eb22d1c3113acc"
+    },
+    {
+      "id": "njc-household-01019",
+      "path": "assets/njc-household-01019/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A polished wooden decorative urn with a fluted base and two handles.",
+      "source": "hh-01250",
+      "image_seed": 333613181,
+      "sha256": "3233824fcf1b5bfd6a4f749c99093418c783f5e6d45a90c31dd8aa51c566267c"
+    },
+    {
+      "id": "njc-household-04672",
+      "path": "assets/njc-household-04672/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A black marble decorative urn with white veining sits against a plain background.",
+      "source": "hh-05801",
+      "image_seed": 1410814483,
+      "sha256": "d8b2310c18cc1b01f30898319a31d3a40093105e78a05c2e2ca7b6d39207bbfb"
+    },
+    {
+      "id": "njc-household-02810",
+      "path": "assets/njc-household-02810/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A light brown wicker decorative urn with a wide base and narrow neck.",
+      "source": "hh-03502",
+      "image_seed": 1484539885,
+      "sha256": "3ee4853fefabcdbfaf7a461dab6db91d20c30a8284b1c20970b46b9beb330776"
+    },
+    {
+      "id": "njc-household-01506",
+      "path": "assets/njc-household-01506/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A polished wooden decorative urn with a lid and pedestal base.",
+      "source": "hh-01883",
+      "image_seed": 920811439,
+      "sha256": "4b9fb4a83602e780c733789462535a0315ba8a0729bc730f295139bea9fb7cbe"
+    },
+    {
+      "id": "njc-household-00891",
+      "path": "assets/njc-household-00891/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A black marble decorative urn with a glossy finish and a square base.",
+      "source": "hh-01085",
+      "image_seed": 1057777518,
+      "sha256": "6e56ed43e9c1aa47bf4ba66e8581fc05af89cb28c8535e181f876f47b50d4f73"
+    },
+    {
+      "id": "njc-household-00863",
+      "path": "assets/njc-household-00863/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A polished wooden decorative urn with a fluted base and lid.",
+      "source": "hh-01054",
+      "image_seed": 1807156139,
+      "sha256": "abc23806f0aa2d0e1dd0e48ba007abca9e8c5c7a7018820eaefe332c5a132572"
+    },
+    {
+      "id": "njc-household-00322",
+      "path": "assets/njc-household-00322/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A black marble urn with white veining and ornate handles sits atop a matching base.",
+      "source": "hh-00386",
+      "image_seed": 192487924,
+      "sha256": "c839b3e4ac20298eb3b5a5a0b9f937b814ff6622f2a40ee88ba730337bc8ac2a"
+    },
+    {
+      "id": "njc-household-01851",
+      "path": "assets/njc-household-01851/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A golden decorative urn with two curved handles sits against a plain background.",
+      "source": "hh-02295",
+      "image_seed": 1698318274,
+      "sha256": "bd721ad3c1664867b1bf1521df61061822045f26dfceaad6cc554620593f77e4"
+    },
+    {
+      "id": "njc-household-03326",
+      "path": "assets/njc-household-03326/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A light green ceramic decorative urn with a yellow rim.",
+      "source": "hh-04140",
+      "image_seed": 1896763892,
+      "sha256": "6ff254daf602e4c829635622b425eb66aa680d6404d12a8132b8adc27bdf386e"
+    },
+    {
+      "id": "njc-household-00443",
+      "path": "assets/njc-household-00443/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A polished wooden decorative urn with a lid and handles.",
+      "source": "hh-00525",
+      "image_seed": 299387078,
+      "sha256": "b8c79c21756e107da7c80052761000b0e001792a72f40ca11be9af52009ac6af"
+    },
+    {
+      "id": "njc-household-05302",
+      "path": "assets/njc-household-05302/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A light brown wicker decorative urn with a wide mouth and narrow base.",
+      "source": "hh-06592",
+      "image_seed": 1406240371,
+      "sha256": "2cf34350a1f596369073faf4eff57d62639ebb44af7afdba6a065009a69dc1cb"
+    },
+    {
+      "id": "njc-household-03078",
+      "path": "assets/njc-household-03078/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A polished wooden decorative urn with a smooth, rounded shape.",
+      "source": "hh-03841",
+      "image_seed": 26793248,
+      "sha256": "bf33f95d9f8c9480a1b64523a6f6bbc559a1c7a5fe2f76d9cb0a36abc714ceb7"
+    },
+    {
+      "id": "njc-household-04816",
+      "path": "assets/njc-household-04816/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A terracotta urn with floral designs and twin handles.",
+      "source": "hh-05985",
+      "image_seed": 1696332038,
+      "sha256": "5e2e698a57f0d631d97a45bcd0e0b05c232b26835d3742478f50b652b105c8fb"
+    },
+    {
+      "id": "njc-household-05107",
+      "path": "assets/njc-household-05107/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A terracotta-colored decorative urn with a wide mouth and a flared base.",
+      "source": "hh-06350",
+      "image_seed": 1903298958,
+      "sha256": "9410913bb16ce41df9f04301405b4e4e9b7e5232ef588bbd6a05000a6327e01e"
+    },
+    {
+      "id": "njc-household-04450",
+      "path": "assets/njc-household-04450/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A light brown, woven decorative urn with a ribbed texture.",
+      "source": "hh-05519",
+      "image_seed": 546439608,
+      "sha256": "400e0fb7934a91037f368139a8750094c171c8fee20ff8a6cb4afce58a509def"
+    },
+    {
+      "id": "njc-household-04030",
+      "path": "assets/njc-household-04030/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A golden decorative urn with two handles and a textured surface.",
+      "source": "hh-05032",
+      "image_seed": 1026823261,
+      "sha256": "be7e6eaa20a1faff8e1cb306f69844cde94f8f8a1213c68d22752cbf7d56f2c1"
+    },
+    {
+      "id": "njc-household-01789",
+      "path": "assets/njc-household-01789/mesh_normalized.glb",
+      "split": "train",
+      "object": "decorative urn",
+      "caption": "A terracotta decorative urn with subtle embossed patterns sits against a plain background.",
+      "source": "hh-02226",
+      "image_seed": 1525968318,
+      "sha256": "3e3cdbb8856c271f50847b87573beb90712180211498f2c1cce6e6ff85652f30"
+    },
+    {
+      "id": "njc-household-02167",
+      "path": "assets/njc-household-02167/mesh_normalized.glb",
+      "split": "test",
+      "object": "table vase",
+      "caption": "A polished wooden table vase with a smooth, rounded shape.",
+      "source": "hh-02685",
+      "image_seed": 1464307200,
+      "sha256": "00150bc433ef06700e4bea695f3e5341896cee5767e4068b1e9884cf3e46104d"
+    },
+    {
+      "id": "njc-household-03273",
+      "path": "assets/njc-household-03273/mesh_normalized.glb",
+      "split": "test",
+      "object": "table vase",
+      "caption": "A sleek, off-white table vase with a narrow neck and rounded body.",
+      "source": "hh-04079",
+      "image_seed": 412139815,
+      "sha256": "a95030eb3235efc76539d57c624f97b9095f42c31d47d40b4e7d115af39e0bf8"
+    },
+    {
+      "id": "njc-household-03939",
+      "path": "assets/njc-household-03939/mesh_normalized.glb",
+      "split": "test",
+      "object": "table vase",
+      "caption": "A terracotta-colored table vase with a smooth, rounded shape.",
+      "source": "hh-04917",
+      "image_seed": 1589158250,
+      "sha256": "6be2ddb36feb8534f81239350028e2d0938c2cc630c8b670a62e965e14ce5167"
+    },
+    {
+      "id": "njc-household-03622",
+      "path": "assets/njc-household-03622/mesh_normalized.glb",
+      "split": "val",
+      "object": "table vase",
+      "caption": "A gold-colored table vase with a slender neck and rounded base.",
+      "source": "hh-04505",
+      "image_seed": 479184807,
+      "sha256": "9eb8f26136a0ba423c935b5851d2285335a67b69c560c355b3c1e43c99106a55"
+    },
+    {
+      "id": "njc-household-03717",
+      "path": "assets/njc-household-03717/mesh_normalized.glb",
+      "split": "val",
+      "object": "table vase",
+      "caption": "A gold-colored table vase with a smooth, reflective surface.",
+      "source": "hh-04632",
+      "image_seed": 1290441726,
+      "sha256": "6084c5503f8d8ed20e5c63a4ce4f55fa340d3d452b6721ef7f028a1f91cf1924"
+    },
+    {
+      "id": "njc-household-01637",
+      "path": "assets/njc-household-01637/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A light brown, woven table vase with a simple, rounded shape.",
+      "source": "hh-02049",
+      "image_seed": 515655830,
+      "sha256": "4aa0371bf43946b3402663a144bc48b5c052934ebfbfc4daf516889c855a7638"
+    },
+    {
+      "id": "njc-household-00449",
+      "path": "assets/njc-household-00449/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A cream-colored table vase with brown stripes stands against a plain background.",
+      "source": "hh-00531",
+      "image_seed": 399381733,
+      "sha256": "2e4645e91c3a61c4292ff8231e423461d78b97af612ce74ccdc16c14ef54959e"
+    },
+    {
+      "id": "njc-household-03310",
+      "path": "assets/njc-household-03310/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A terracotta-colored table vase with a smooth, rounded shape.",
+      "source": "hh-04121",
+      "image_seed": 541988489,
+      "sha256": "7bdeed998715b45007d0cb2510cc2287b18317b53d1177bcd0c98889ee3337a8"
+    },
+    {
+      "id": "njc-household-01165",
+      "path": "assets/njc-household-01165/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A wooden table vase with intricate floral carvings.",
+      "source": "hh-01438",
+      "image_seed": 584017849,
+      "sha256": "7b799a2d9ca67886b26f2e7c23ab93d69bd8adf79ca848cbf6c91b4fceb1fafd"
+    },
+    {
+      "id": "njc-household-00929",
+      "path": "assets/njc-household-00929/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A sleek black marble-patterned table vase with a glossy finish.",
+      "source": "hh-01132",
+      "image_seed": 116070671,
+      "sha256": "8915538020297b9c23fef980ca7d70a792d62bdd98cb99f576042886efbb3870"
+    },
+    {
+      "id": "njc-household-00800",
+      "path": "assets/njc-household-00800/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A gold-colored table vase with ornate handles and vertical ridges.",
+      "source": "hh-00970",
+      "image_seed": 1327428161,
+      "sha256": "57390669b9c6d67f1a2ed9d16bf9ece1cdf334882ea573b0c6c7d720e2bb3366"
+    },
+    {
+      "id": "njc-household-04039",
+      "path": "assets/njc-household-04039/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A dark brown wooden table vase with a unique teardrop shape.",
+      "source": "hh-05042",
+      "image_seed": 2126537220,
+      "sha256": "14fff5cbd55c885f3a11e8a2c332fb73c195621d1b567c3603bb709074e0b78b"
+    },
+    {
+      "id": "njc-household-03171",
+      "path": "assets/njc-household-03171/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A small, golden table vase with a smooth, reflective surface.",
+      "source": "hh-03955",
+      "image_seed": 41811192,
+      "sha256": "83c49ef2fd43fb0863988af53a952c3402257c723478943591e17e933abc6fdf"
+    },
+    {
+      "id": "njc-household-04619",
+      "path": "assets/njc-household-04619/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A light brown ceramic table vase with a narrow neck and rounded base.",
+      "source": "hh-05729",
+      "image_seed": 999085065,
+      "sha256": "8126f4bb539b14eb25f6f0478b00ffb2c3f87d8477f67585060ba92222e3bf1e"
+    },
+    {
+      "id": "njc-household-00101",
+      "path": "assets/njc-household-00101/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A black and white table vase with a cracked marble-like pattern.",
+      "source": "hh-00122",
+      "image_seed": 1523883671,
+      "sha256": "575e5da494ccba7aaa0fb5685fbbf55bfaa4b74a036c11e2e5ae83e32c588c6c"
+    },
+    {
+      "id": "njc-household-02964",
+      "path": "assets/njc-household-02964/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A wooden table vase with a smooth, polished finish.",
+      "source": "hh-03692",
+      "image_seed": 1246585181,
+      "sha256": "35261d73b46d80cfb661479ee80c09287918f4fc7993dc5ae8d3ac338a4369c9"
+    },
+    {
+      "id": "njc-household-03480",
+      "path": "assets/njc-household-03480/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A sleek black marble table vase with a glossy finish and subtle white veining.",
+      "source": "hh-04331",
+      "image_seed": 1287523987,
+      "sha256": "0b1096affc54027fefbefd89c376c4fe6db72ed8b3cc38f9070ae0bf88759ea7"
+    },
+    {
+      "id": "njc-household-01306",
+      "path": "assets/njc-household-01306/mesh_normalized.glb",
+      "split": "train",
+      "object": "table vase",
+      "caption": "A terracotta-colored table vase with a smooth finish and subtle speckles.",
+      "source": "hh-01613",
+      "image_seed": 836890923,
+      "sha256": "c13f1a03b59954663a95e6ccdac2adb9e5352e675e2c3968964dbc9a033137ed"
+    },
+    {
+      "id": "njc-household-03796",
+      "path": "assets/njc-household-03796/mesh_normalized.glb",
+      "split": "test",
+      "object": "table lamp",
+      "caption": "A gold-colored table lamp with a cylindrical base and vertical pole.",
+      "source": "hh-04727",
+      "image_seed": 395579908,
+      "sha256": "9193088de7fad7861937f0771e957f20bf4d0791008d75b120c155c80aa3c86e"
+    },
+    {
+      "id": "njc-household-00602",
+      "path": "assets/njc-household-00602/mesh_normalized.glb",
+      "split": "test",
+      "object": "table lamp",
+      "caption": "A sleek, modern copper-colored table lamp with a curved arm and round base.",
+      "source": "hh-00715",
+      "image_seed": 1022848846,
+      "sha256": "72eccb5a2e1d0256efea485f8ece3dd737cf47c15c22eef8cfba32d5621f63ff"
+    },
+    {
+      "id": "njc-household-03909",
+      "path": "assets/njc-household-03909/mesh_normalized.glb",
+      "split": "test",
+      "object": "table lamp",
+      "caption": "A wooden table lamp with a dark brown shade and a light brown base.",
+      "source": "hh-04871",
+      "image_seed": 1675304909,
+      "sha256": "208f6a183ee63852544b6499e6bf6c052fa2043646cae1ff94b548a5c22e1a06"
+    },
+    {
+      "id": "njc-household-02965",
+      "path": "assets/njc-household-02965/mesh_normalized.glb",
+      "split": "val",
+      "object": "table lamp",
+      "caption": "A sleek, rose gold table lamp with a cylindrical shade.",
+      "source": "hh-03693",
+      "image_seed": 1576791659,
+      "sha256": "0f0c8c11d2bd979e4194267584ec7774f3d5c722d799323f3c4d326a8200d960"
+    },
+    {
+      "id": "njc-household-03328",
+      "path": "assets/njc-household-03328/mesh_normalized.glb",
+      "split": "val",
+      "object": "table lamp",
+      "caption": "A gold-colored table lamp with a curved arm and a round base.",
+      "source": "hh-04142",
+      "image_seed": 1993539597,
+      "sha256": "b1271c25b5d0498719d607cbec1dbce092361d2851cec046c84b1d8de3276d16"
+    },
+    {
+      "id": "njc-household-02223",
+      "path": "assets/njc-household-02223/mesh_normalized.glb",
+      "split": "train",
+      "object": "table lamp",
+      "caption": "A modern black table lamp with a drum shade and a visible light source.",
+      "source": "hh-02752",
+      "image_seed": 315228451,
+      "sha256": "0462f5643b904d85b13750cd939c38d813130f97ebc982c750527ab9f0ff6f55"
+    },
+    {
+      "id": "njc-household-05009",
+      "path": "assets/njc-household-05009/mesh_normalized.glb",
+      "split": "train",
+      "object": "table lamp",
+      "caption": "A sleek, modern copper-colored table lamp with a minimalist design.",
+      "source": "hh-06226",
+      "image_seed": 1111152589,
+      "sha256": "80f01ac3b86e1ade471d0ca6cd27068fc0d657e735b5e0ad1fe096c467862ecc"
+    },
+    {
+      "id": "njc-household-04083",
+      "path": "assets/njc-household-04083/mesh_normalized.glb",
+      "split": "train",
+      "object": "table lamp",
+      "caption": "A sleek, gold-colored table lamp with a minimalist design.",
+      "source": "hh-05093",
+      "image_seed": 2091988723,
+      "sha256": "7933aac756565152b698a3149e2d78a4da63f8192dea8da0c796599244c0e2b8"
+    },
+    {
+      "id": "njc-household-00451",
+      "path": "assets/njc-household-00451/mesh_normalized.glb",
+      "split": "train",
+      "object": "table lamp",
+      "caption": "A gold-colored table lamp with a minimalist design featuring a curved frame and a central pole.",
+      "source": "hh-00533",
+      "image_seed": 875406158,
+      "sha256": "0d2b8a8d1a5975b13692ace0c9bd017e637c30691ac7a75a023d1f4e30adf7e3"
+    },
+    {
+      "id": "njc-household-04838",
+      "path": "assets/njc-household-04838/mesh_normalized.glb",
+      "split": "train",
+      "object": "table lamp",
+      "caption": "A modern wooden table lamp with a black shade and brass accents.",
+      "source": "hh-06015",
+      "image_seed": 1457774896,
+      "sha256": "33b354af2aafd24ba003fd6cbdda4384ea40df760596a434f2f9dcc661ecf774"
+    },
+    {
+      "id": "njc-household-03965",
+      "path": "assets/njc-household-03965/mesh_normalized.glb",
+      "split": "train",
+      "object": "table lamp",
+      "caption": "A modern white table lamp with a round shade and a cylindrical base.",
+      "source": "hh-04948",
+      "image_seed": 1171978094,
+      "sha256": "d400b34db00a664f601f4a7c263ad0a488374a7008dc84bc8835ce5215773ef5"
+    },
+    {
+      "id": "njc-household-03945",
+      "path": "assets/njc-household-03945/mesh_normalized.glb",
+      "split": "test",
+      "object": "candelabra",
+      "caption": "A wooden candelabra with five candle holders and a curved metal arm.",
+      "source": "hh-04927",
+      "image_seed": 1876937476,
+      "sha256": "22018d4ab1880f333014b2753c7678043df6e15a4c3bac81bb5cdba4526a9b87"
+    },
+    {
+      "id": "njc-household-04101",
+      "path": "assets/njc-household-04101/mesh_normalized.glb",
+      "split": "test",
+      "object": "candelabra",
+      "caption": "A white candelabra with five arms and a central column.",
+      "source": "hh-05112",
+      "image_seed": 64010521,
+      "sha256": "e06c1f7fc643fcc25d71fd1c3fb930e6700fd7c9a225c7f01a44a7d4a32e41a0"
+    },
+    {
+      "id": "njc-household-01347",
+      "path": "assets/njc-household-01347/mesh_normalized.glb",
+      "split": "test",
+      "object": "candelabra",
+      "caption": "A wooden candelabra with five lit candles.",
+      "source": "hh-01674",
+      "image_seed": 497314234,
+      "sha256": "5883ad4188d37572ccf63790f1516569fdcd6110a5035a709b5e633fb918ac03"
+    },
+    {
+      "id": "njc-household-04470",
+      "path": "assets/njc-household-04470/mesh_normalized.glb",
+      "split": "val",
+      "object": "candelabra",
+      "caption": "A white three-arm candelabra with a simple, elegant design.",
+      "source": "hh-05548",
+      "image_seed": 1156064901,
+      "sha256": "6e356259ae2367fcafebf1d47851e48fd366703eecfe940108e793ed0462d88f"
+    },
+    {
+      "id": "njc-household-03516",
+      "path": "assets/njc-household-03516/mesh_normalized.glb",
+      "split": "val",
+      "object": "candelabra",
+      "caption": "A polished copper candelabra with two arms and a central column.",
+      "source": "hh-04380",
+      "image_seed": 648130315,
+      "sha256": "1681b102f3a2e87cd892b3a1c92e427e93778058b5c648b5b8eacac2cfa8c5c4"
+    },
+    {
+      "id": "njc-household-00094",
+      "path": "assets/njc-household-00094/mesh_normalized.glb",
+      "split": "train",
+      "object": "candelabra",
+      "caption": "A gold-colored candelabra with three arms and candle holders.",
+      "source": "hh-00111",
+      "image_seed": 1076744558,
+      "sha256": "e5d22b224e702be867202f101463b9f43c05600142ad9187eab396147f8e952d"
+    },
+    {
+      "id": "njc-household-05267",
+      "path": "assets/njc-household-05267/mesh_normalized.glb",
+      "split": "train",
+      "object": "candelabra",
+      "caption": "A rose gold candelabra with five arms and a central column.",
+      "source": "hh-06547",
+      "image_seed": 1692774374,
+      "sha256": "e56527af4fa8dcf83d2f101c119e826d1cb7c2862ba0917ece7735ac537d2031"
+    },
+    {
+      "id": "njc-household-01037",
+      "path": "assets/njc-household-01037/mesh_normalized.glb",
+      "split": "train",
+      "object": "candelabra",
+      "caption": "A white candelabra with four candle holders.",
+      "source": "hh-01271",
+      "image_seed": 1983071738,
+      "sha256": "247d48b55ea491ce1c9df38bbe03b6a4ab7d40fa48f0f8f18958bf141af68c29"
+    },
+    {
+      "id": "njc-household-01785",
+      "path": "assets/njc-household-01785/mesh_normalized.glb",
+      "split": "train",
+      "object": "candelabra",
+      "caption": "A white candelabra with five arms and cup-shaped holders.",
+      "source": "hh-02221",
+      "image_seed": 122279134,
+      "sha256": "93dd3868eaddceedfe3f94077840c7d042684a6e44c409221d40915ad17a9f1a"
+    },
+    {
+      "id": "njc-household-03019",
+      "path": "assets/njc-household-03019/mesh_normalized.glb",
+      "split": "train",
+      "object": "candelabra",
+      "caption": "A gold candelabra with three arms and candle holders.",
+      "source": "hh-03764",
+      "image_seed": 759933919,
+      "sha256": "9c91563dd60e707896816be070534fb027cd38ff9721707d72c48d21d854a99a"
+    },
+    {
+      "id": "njc-household-04048",
+      "path": "assets/njc-household-04048/mesh_normalized.glb",
+      "split": "train",
+      "object": "candelabra",
+      "caption": "A gold-colored candelabra with three arms and a central column.",
+      "source": "hh-05053",
+      "image_seed": 359393676,
+      "sha256": "eebf58b1c8c5480257ff6a337cfaed3db7b8abcfecf29182df079ac6ad378748"
+    },
+    {
+      "id": "njc-household-02191",
+      "path": "assets/njc-household-02191/mesh_normalized.glb",
+      "split": "train",
+      "object": "candelabra",
+      "caption": "A black candelabra with three candle holders against a plain background.",
+      "source": "hh-02716",
+      "image_seed": 1349431716,
+      "sha256": "3ef49d1e350b8f9f5ee019c66c0b66e9361322de1a41db7bde4389b6ec50da86"
+    },
+    {
+      "id": "njc-household-00402",
+      "path": "assets/njc-household-00402/mesh_normalized.glb",
+      "split": "train",
+      "object": "candelabra",
+      "caption": "A wooden candelabra with four candle holders arranged symmetrically.",
+      "source": "hh-00478",
+      "image_seed": 229843699,
+      "sha256": "5578b1cf9f2b041788431c2f6dee40f84a82962dc2aa1c3f54d712b8798a1a66"
+    },
+    {
+      "id": "njc-household-03623",
+      "path": "assets/njc-household-03623/mesh_normalized.glb",
+      "split": "train",
+      "object": "candelabra",
+      "caption": "A polished copper candelabra with three arms and a central column.",
+      "source": "hh-04507",
+      "image_seed": 1722666943,
+      "sha256": "d74a6979c0c92796983fb52ea0c60ee6691e570689bd418ab3ef63301177e30a"
+    },
+    {
+      "id": "njc-household-02154",
+      "path": "assets/njc-household-02154/mesh_normalized.glb",
+      "split": "train",
+      "object": "candelabra",
+      "caption": "A rustic wicker candelabra with three arms and decorative swirls at the base.",
+      "source": "hh-02670",
+      "image_seed": 328475834,
+      "sha256": "2e5c3696a5a4eee7b3f20fb08b0eb91291934650d2328eafba2b1e4f397f9237"
+    },
+    {
+      "id": "njc-household-05432",
+      "path": "assets/njc-household-05432/mesh_normalized.glb",
+      "split": "test",
+      "object": "taper candlestick",
+      "caption": "A golden taper candlestick holding a lit white candle.",
+      "source": "hh-06757",
+      "image_seed": 1194887993,
+      "sha256": "ad37b1126d1180d3be4826a830c83aa554c3cfe7905426bda6a4dc57bebbd212"
+    },
+    {
+      "id": "njc-household-04345",
+      "path": "assets/njc-household-04345/mesh_normalized.glb",
+      "split": "test",
+      "object": "taper candlestick",
+      "caption": "A lit taper candle in a green ceramic holder.",
+      "source": "hh-05400",
+      "image_seed": 2104287966,
+      "sha256": "f319259433a110ea0c390cb6dc16e372805de818da0c23c6d905b2744b7e5f82"
+    },
+    {
+      "id": "njc-household-03014",
+      "path": "assets/njc-household-03014/mesh_normalized.glb",
+      "split": "test",
+      "object": "taper candlestick",
+      "caption": "A black marble taper candlestick with a lit candle.",
+      "source": "hh-03758",
+      "image_seed": 1730418128,
+      "sha256": "c9e3e0a2f3fd92197d36f7f26e8f5e84f79733a5f71d10c5559030088c27d219"
+    },
+    {
+      "id": "njc-household-01447",
+      "path": "assets/njc-household-01447/mesh_normalized.glb",
+      "split": "val",
+      "object": "taper candlestick",
+      "caption": "A lit yellow taper candle in a terracotta candlestick.",
+      "source": "hh-01804",
+      "image_seed": 334609956,
+      "sha256": "fa7a227f1dc9e27c4eb92b1cea4968897ea4bba432ab1aab34304d203e07fdf0"
+    },
+    {
+      "id": "njc-household-03160",
+      "path": "assets/njc-household-03160/mesh_normalized.glb",
+      "split": "val",
+      "object": "taper candlestick",
+      "caption": "A tall, wicker-wrapped taper candlestick with a lit candle.",
+      "source": "hh-03940",
+      "image_seed": 1565873123,
+      "sha256": "4ded754e387dd2a5c74881c1cc19540571ba5c375884504caa8e9dd424a88bad"
+    },
+    {
+      "id": "njc-household-00391",
+      "path": "assets/njc-household-00391/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A tall, woven taper candlestick holding a lit white candle.",
+      "source": "hh-00467",
+      "image_seed": 1989987260,
+      "sha256": "9507b21b7187558b985e5c912f2c3171bb1e125c03594f43fab58d6527f611fb"
+    },
+    {
+      "id": "njc-household-02509",
+      "path": "assets/njc-household-02509/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A gold-colored taper candlestick with a simple, elegant design.",
+      "source": "hh-03121",
+      "image_seed": 1947747136,
+      "sha256": "aca35b2137ef0a44c2ae2d316587e52a14f803675b82450d1d9acbbae0405681"
+    },
+    {
+      "id": "njc-household-01559",
+      "path": "assets/njc-household-01559/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A wooden taper candlestick with a lit candle.",
+      "source": "hh-01953",
+      "image_seed": 2139036514,
+      "sha256": "e169fd398b7d7f4ab55e5a975aa55b47e2bcf4baaad0c1b3b1f3992d3b7cb542"
+    },
+    {
+      "id": "njc-household-02765",
+      "path": "assets/njc-household-02765/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A small, multi-colored taper candlestick with a gradient of beige, light green, brown, and dark brown.",
+      "source": "hh-03450",
+      "image_seed": 1492445099,
+      "sha256": "4a4ab3ffbe687237d4b1f5e8bc00bcc2a18f6285026b3ab2e678898b407f3c35"
+    },
+    {
+      "id": "njc-household-01596",
+      "path": "assets/njc-household-01596/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A lit orange taper candlestick in a terracotta holder.",
+      "source": "hh-01997",
+      "image_seed": 295006156,
+      "sha256": "6e0e434de145780e801222b48931087d2175dea7928be3d28bfa611b1e3c3d88"
+    },
+    {
+      "id": "njc-household-02889",
+      "path": "assets/njc-household-02889/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A lit taper candle in a woven wicker holder.",
+      "source": "hh-03602",
+      "image_seed": 1109179660,
+      "sha256": "099b83eff1b05b1ff4b94c012fd28e3da72ffbbcae3e461738c39798de29509c"
+    },
+    {
+      "id": "njc-household-03406",
+      "path": "assets/njc-household-03406/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A small, brown taper candlestick with a yellow interior.",
+      "source": "hh-04239",
+      "image_seed": 1060705289,
+      "sha256": "0a0c718227c826865336425fc627f179476012c62f5ae7119fc7a3379cfdbe4e"
+    },
+    {
+      "id": "njc-household-03103",
+      "path": "assets/njc-household-03103/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A green ceramic taper candlestick with a lit flame.",
+      "source": "hh-03871",
+      "image_seed": 876150522,
+      "sha256": "86d133d67c715288d0142b9f80eac190f351a595230db932af5da0470bada434"
+    },
+    {
+      "id": "njc-household-00060",
+      "path": "assets/njc-household-00060/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A lit orange taper candlestick with a smooth base and a thin flame.",
+      "source": "hh-00073",
+      "image_seed": 2041891576,
+      "sha256": "2bb8056a8ad4db38a105e391084cbc583b4829b73a6c2de35b120b02662af745"
+    },
+    {
+      "id": "njc-household-00008",
+      "path": "assets/njc-household-00008/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A gold-colored taper candlestick with a simple, elegant design.",
+      "source": "hh-00008",
+      "image_seed": 157906083,
+      "sha256": "1be29de9e490f942d97ffc9843856e3b3b1b099f0cba390893a03564619c950d"
+    },
+    {
+      "id": "njc-household-01916",
+      "path": "assets/njc-household-01916/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A wooden taper candlestick with a lit white candle.",
+      "source": "hh-02371",
+      "image_seed": 1455088778,
+      "sha256": "bab93005ba6e6c6b3d1e2e23cf21a76cf01598bdd99b0f748be8ebf02a0395f2"
+    },
+    {
+      "id": "njc-household-03958",
+      "path": "assets/njc-household-03958/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A white taper candle with a lit flame sits in a beige rope-wrapped holder.",
+      "source": "hh-04941",
+      "image_seed": 49478242,
+      "sha256": "5ac738c53f4cf38adf423df2ba928e24fc95d1c2a56e2b6eef018f68ccddc801"
+    },
+    {
+      "id": "njc-household-04421",
+      "path": "assets/njc-household-04421/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A wooden taper candlestick with a lit candle.",
+      "source": "hh-05487",
+      "image_seed": 75404272,
+      "sha256": "9b5f9970f4d7146bb94d2d51cf1ce2def31cc81725799b173a42a471e6f4f83d"
+    },
+    {
+      "id": "njc-household-00780",
+      "path": "assets/njc-household-00780/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A gold-colored taper candlestick with a slender shaft and a round base.",
+      "source": "hh-00946",
+      "image_seed": 340954398,
+      "sha256": "9b6faeffea53dfba9f3cffae3b29ee3b82fd91225d89da168a181ba90702933d"
+    },
+    {
+      "id": "njc-household-05113",
+      "path": "assets/njc-household-05113/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A lit taper candlestick with a cream-colored wax and a white base.",
+      "source": "hh-06359",
+      "image_seed": 1399884598,
+      "sha256": "82ba6ea2b400cf54a1fbcc4e58da7722e09bb7b8ed24f8eaf2924f9cc3790408"
+    },
+    {
+      "id": "njc-household-01349",
+      "path": "assets/njc-household-01349/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A wooden taper candlestick holding a lit white candle.",
+      "source": "hh-01676",
+      "image_seed": 514532766,
+      "sha256": "7f1e24d2153d895b8dd6a7ccae4a12ef5328f131d86f6b9ddc234cdd0abcca20"
+    },
+    {
+      "id": "njc-household-05169",
+      "path": "assets/njc-household-05169/mesh_normalized.glb",
+      "split": "train",
+      "object": "taper candlestick",
+      "caption": "A black marble-like taper candlestick with a lit candle.",
+      "source": "hh-06424",
+      "image_seed": 646043769,
+      "sha256": "18ae98214b61e2a7b94a07690b713de95237c1d2b489afe1e59c24607c4239b7"
+    },
+    {
+      "id": "njc-household-00641",
+      "path": "assets/njc-household-00641/mesh_normalized.glb",
+      "split": "test",
+      "object": "toy storage bin",
+      "caption": "A silver rectangular toy storage bin with a slightly textured surface.",
+      "source": "hh-00760",
+      "image_seed": 1946429985,
+      "sha256": "09d5ae60f659f483bba1a022865358b61d82d76bf439afc3b675aeb9ad1db6b7"
+    },
+    {
+      "id": "njc-household-01477",
+      "path": "assets/njc-household-01477/mesh_normalized.glb",
+      "split": "test",
+      "object": "toy storage bin",
+      "caption": "A white toy storage bin with a lid.",
+      "source": "hh-01846",
+      "image_seed": 1541612950,
+      "sha256": "3a6b2f0a7ed592516022b853b489db26b525f632c0fd5472b3ac4fe645938c83"
+    },
+    {
+      "id": "njc-household-02671",
+      "path": "assets/njc-household-02671/mesh_normalized.glb",
+      "split": "test",
+      "object": "toy storage bin",
+      "caption": "A light wooden toy storage bin with a simple design.",
+      "source": "hh-03334",
+      "image_seed": 1988939797,
+      "sha256": "7e65b2176e8647acfbaa806ad530c6c1ef42a930b577ce844ecfd23b666a03c5"
+    },
+    {
+      "id": "njc-household-02132",
+      "path": "assets/njc-household-02132/mesh_normalized.glb",
+      "split": "val",
+      "object": "toy storage bin",
+      "caption": "A light orange toy storage bin with a smooth, matte finish.",
+      "source": "hh-02643",
+      "image_seed": 583716520,
+      "sha256": "e814f2ea9b8ae20fa0201480e4e345481e6545e0d9f0e9160aaf9e4007947c4d"
+    },
+    {
+      "id": "njc-household-02403",
+      "path": "assets/njc-household-02403/mesh_normalized.glb",
+      "split": "val",
+      "object": "toy storage bin",
+      "caption": "A gray fabric toy storage bin with a subtle pattern.",
+      "source": "hh-02980",
+      "image_seed": 1568373911,
+      "sha256": "b4a1650c64c0b92eeaa3ba1a5ff05b688f26fa3349188cec57c355e9c5e36dce"
+    },
+    {
+      "id": "njc-household-04022",
+      "path": "assets/njc-household-04022/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A silver toy storage bin with two handles.",
+      "source": "hh-05021",
+      "image_seed": 627602812,
+      "sha256": "dd78108b75aac510c137fac7482361723a6f1d03e9044ba6c730eec507abe5c3"
+    },
+    {
+      "id": "njc-household-03186",
+      "path": "assets/njc-household-03186/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A silver metal toy storage bin with two handles.",
+      "source": "hh-03971",
+      "image_seed": 1733676669,
+      "sha256": "b16af878d4e077cd9aa8f00d225c619f430fea778dfde7f1955507948663208e"
+    },
+    {
+      "id": "njc-household-03826",
+      "path": "assets/njc-household-03826/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A beige rectangular toy storage bin with wooden legs.",
+      "source": "hh-04763",
+      "image_seed": 394288672,
+      "sha256": "ea570f3822ba20c8a47ffd73a18bfb4921f68255a622d1fd4f992ab49c7dfe76"
+    },
+    {
+      "id": "njc-household-04456",
+      "path": "assets/njc-household-04456/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A gray fabric toy storage bin with a smooth texture and stitched edges.",
+      "source": "hh-05526",
+      "image_seed": 1184193697,
+      "sha256": "a1609b14bf8f8345a1baa502dbe058dd0d78cbe6944595848812493fd41035a2"
+    },
+    {
+      "id": "njc-household-04820",
+      "path": "assets/njc-household-04820/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A simple, rectangular cardboard toy storage bin.",
+      "source": "hh-05991",
+      "image_seed": 1775337915,
+      "sha256": "72c73c4703d46c789bfaa83c72ee8ec8a0967a48efe560d11b777c17a7a8763f"
+    },
+    {
+      "id": "njc-household-02448",
+      "path": "assets/njc-household-02448/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A light wooden toy storage bin with a simple design.",
+      "source": "hh-03042",
+      "image_seed": 2104067384,
+      "sha256": "e351d7db852eb25d0b63f613d39cae8cd5723673d63155e9d3fb8481b3b6db91"
+    },
+    {
+      "id": "njc-household-04392",
+      "path": "assets/njc-household-04392/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A beige toy storage bin with a simple, minimalist design.",
+      "source": "hh-05453",
+      "image_seed": 709373213,
+      "sha256": "088341dba3a57a4fa8a49996049bfcc2efb25911259a245cf384111b01c301db"
+    },
+    {
+      "id": "njc-household-05227",
+      "path": "assets/njc-household-05227/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A white plastic toy storage bin with a handle.",
+      "source": "hh-06493",
+      "image_seed": 93178666,
+      "sha256": "6b31988398672a9ce5f3745b5b9e2c3e82099e8db3a5ef8efd26b1ea728be86a"
+    },
+    {
+      "id": "njc-household-00633",
+      "path": "assets/njc-household-00633/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A white plastic toy storage bin with a lid.",
+      "source": "hh-00750",
+      "image_seed": 646959065,
+      "sha256": "355d76c2813b408fbb1e968d360cb71a6837c8bc606d1fdbba8d1775da19d352"
+    },
+    {
+      "id": "njc-household-03971",
+      "path": "assets/njc-household-03971/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A light-colored, woven toy storage bin with a simple, circular shape.",
+      "source": "hh-04956",
+      "image_seed": 270671261,
+      "sha256": "be15bd5634484a093eecba8586983b47e82831b4e6f5f25ee5345869ec0a6216"
+    },
+    {
+      "id": "njc-household-01612",
+      "path": "assets/njc-household-01612/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A light gray rectangular toy storage bin with a smooth interior.",
+      "source": "hh-02018",
+      "image_seed": 1024576955,
+      "sha256": "e5a293ae5a48dd4f712df00a1eeb420d4e4c567a3de1c5bd3ae8ea92a3582e2d"
+    },
+    {
+      "id": "njc-household-03124",
+      "path": "assets/njc-household-03124/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A silver metal toy storage bin with two handles.",
+      "source": "hh-03895",
+      "image_seed": 997735075,
+      "sha256": "3afb6f1bbde705ad3f39fd1d78ec245bd6c8105d3559307cc2c8c0e02743d13d"
+    },
+    {
+      "id": "njc-household-04932",
+      "path": "assets/njc-household-04932/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A simple, brown cardboard toy storage bin.",
+      "source": "hh-06131",
+      "image_seed": 1990370429,
+      "sha256": "17fc53fe11d89a801a4b4275902a79a6bfc6ecd1ec73e944b2e97fa97ef59293"
+    },
+    {
+      "id": "njc-household-00869",
+      "path": "assets/njc-household-00869/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A silver toy storage bin with a smooth, rounded interior.",
+      "source": "hh-01060",
+      "image_seed": 1412380764,
+      "sha256": "bd93cdc768acaefdfc3a6b3d464d9913725456ce53525d3b3efb5f130c00be72"
+    },
+    {
+      "id": "njc-household-05319",
+      "path": "assets/njc-household-05319/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A white toy storage bin with a square opening and four legs.",
+      "source": "hh-06617",
+      "image_seed": 902755210,
+      "sha256": "9e68f684ff1c71b80ac4521a10ef171c5b5f39bc8ed398ce5377f2f08e31b6b3"
+    },
+    {
+      "id": "njc-household-03806",
+      "path": "assets/njc-household-03806/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A light wooden toy storage bin with a simple design.",
+      "source": "hh-04738",
+      "image_seed": 1447112279,
+      "sha256": "5c5f7f0b8dfdc3147acdbb5a047174e23288d108edc08306ee44f452ebaa6747"
+    },
+    {
+      "id": "njc-household-03172",
+      "path": "assets/njc-household-03172/mesh_normalized.glb",
+      "split": "train",
+      "object": "toy storage bin",
+      "caption": "A light gray, square-shaped toy storage bin with a smooth texture.",
+      "source": "hh-03956",
+      "image_seed": 703484257,
+      "sha256": "a7ae47285be959ab331f13ec457c8158573eb096165a39ca29640b412831dfac"
+    },
+    {
+      "id": "njc-household-01942",
+      "path": "assets/njc-household-01942/mesh_normalized.glb",
+      "split": "test",
+      "object": "storage canister",
+      "caption": "A white, cylindrical storage canister with a flip-top lid.",
+      "source": "hh-02400",
+      "image_seed": 329102379,
+      "sha256": "7f17c60627262e5e85898fd97bc6b007563cf5c1621130af4f8f62db6ccb51db"
+    },
+    {
+      "id": "njc-household-03535",
+      "path": "assets/njc-household-03535/mesh_normalized.glb",
+      "split": "test",
+      "object": "storage canister",
+      "caption": "A light gray cylindrical storage canister with a textured surface.",
+      "source": "hh-04404",
+      "image_seed": 1346586211,
+      "sha256": "f24ef8881cf7b34903aabad76d04eabcd8b517286f20df888274bd1656eddbb5"
+    },
+    {
+      "id": "njc-household-04921",
+      "path": "assets/njc-household-04921/mesh_normalized.glb",
+      "split": "test",
+      "object": "storage canister",
+      "caption": "A light wooden storage canister with a lid and a handle.",
+      "source": "hh-06116",
+      "image_seed": 1159220341,
+      "sha256": "0c56c2b3e5c7b1f521e3f1c1fa27ad7947dc4fc7c04e731e9d2669b080231c35"
+    },
+    {
+      "id": "njc-household-00320",
+      "path": "assets/njc-household-00320/mesh_normalized.glb",
+      "split": "val",
+      "object": "storage canister",
+      "caption": "A light wooden storage canister with a single open compartment.",
+      "source": "hh-00383",
+      "image_seed": 939778947,
+      "sha256": "0dfa435517b3a48daeb2b618992a796465147568ccd9848eb6645aa8e7d3274b"
+    },
+    {
+      "id": "njc-household-00261",
+      "path": "assets/njc-household-00261/mesh_normalized.glb",
+      "split": "val",
+      "object": "storage canister",
+      "caption": "A dark gray, cylindrical storage canister with a textured surface.",
+      "source": "hh-00310",
+      "image_seed": 2033962777,
+      "sha256": "5c5692fae4bdb0b6f09e93870227074be8c502fe3275bfc058d113b489e86e26"
+    },
+    {
+      "id": "njc-household-04762",
+      "path": "assets/njc-household-04762/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A silver storage canister labeled 'JAPANDI' sits against a plain background.",
+      "source": "hh-05919",
+      "image_seed": 361846761,
+      "sha256": "17d9331a005025e898ea74f9acd59b4748920d26dbe63279dfb5860f77bf4728"
+    },
+    {
+      "id": "njc-household-01496",
+      "path": "assets/njc-household-01496/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A silver metal storage canister with a hinged lid.",
+      "source": "hh-01869",
+      "image_seed": 1249063319,
+      "sha256": "f8051f791079f0e3704a2883824d1edfb5c91d956a9b9b49d4071aea9321230c"
+    },
+    {
+      "id": "njc-household-00574",
+      "path": "assets/njc-household-00574/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A beige storage canister with a smooth, matte finish.",
+      "source": "hh-00683",
+      "image_seed": 1739517321,
+      "sha256": "574b244ad125ff575dafed92f35907065c52bd646430832346619a3ed60056ed"
+    },
+    {
+      "id": "njc-household-03212",
+      "path": "assets/njc-household-03212/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A light wooden storage canister with its lid open.",
+      "source": "hh-04003",
+      "image_seed": 516013785,
+      "sha256": "5df35ad45105d3a60c18958c0bc0db7bd6402358934bbaea0bb7549fb398438f"
+    },
+    {
+      "id": "njc-household-05167",
+      "path": "assets/njc-household-05167/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A silver metallic storage canister with a diamond plate pattern.",
+      "source": "hh-06422",
+      "image_seed": 1876747990,
+      "sha256": "51b9b290200de9f55833290f187b709a02e2c3269aa5988567e376f6d66680da"
+    },
+    {
+      "id": "njc-household-02980",
+      "path": "assets/njc-household-02980/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A white, cylindrical storage canister with a handle and screw-on lid.",
+      "source": "hh-03713",
+      "image_seed": 1178400179,
+      "sha256": "f2f4687c0fdd4939b3d2023e442e7bb18a3c3922fb5bbec4b4a975fcceea6f71"
+    },
+    {
+      "id": "njc-household-05232",
+      "path": "assets/njc-household-05232/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A silver storage canister with a lid and two handles.",
+      "source": "hh-06501",
+      "image_seed": 893903107,
+      "sha256": "fd127536788fd1732eecfaa19b9066c36d5251d6dbac25cd62198d6923fec6d7"
+    },
+    {
+      "id": "njc-household-02370",
+      "path": "assets/njc-household-02370/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A silver metal storage canister with floral patterns and two handles.",
+      "source": "hh-02938",
+      "image_seed": 705691053,
+      "sha256": "38c017f8bfc1c73ca67bde4de8d20ce470ffcb16c2e091baf1e3847fa1adffd6"
+    },
+    {
+      "id": "njc-household-04809",
+      "path": "assets/njc-household-04809/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A gray, leather-like storage canister with a button closure.",
+      "source": "hh-05976",
+      "image_seed": 1942931673,
+      "sha256": "211059a9240afd06b2befef5965724ada95c7f1bcb94a654d5ba877505b508c7"
+    },
+    {
+      "id": "njc-household-03478",
+      "path": "assets/njc-household-03478/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A white storage canister with a ribbed lid sits against a neutral background.",
+      "source": "hh-04328",
+      "image_seed": 624694599,
+      "sha256": "bef1f38a0c0a0be72a1afa6e0b2cbe7cb5c6ebbfb262d4de95cf8889e507a4e1"
+    },
+    {
+      "id": "njc-household-02094",
+      "path": "assets/njc-household-02094/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A white, cylindrical storage canister with a lid.",
+      "source": "hh-02591",
+      "image_seed": 1126912381,
+      "sha256": "60aa34959c1210f1db9a968d433af4aaffb3d1122843325160be20bd223de8ca"
+    },
+    {
+      "id": "njc-household-02690",
+      "path": "assets/njc-household-02690/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A light gray cylindrical storage canister with a textured surface.",
+      "source": "hh-03359",
+      "image_seed": 161945181,
+      "sha256": "13cea3f08de4da1cb04d65c03159bfb349dad561d90a7a0377a573c8275c6255"
+    },
+    {
+      "id": "njc-household-03880",
+      "path": "assets/njc-household-03880/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A beige cylindrical storage canister with a curved handle and text on its side.",
+      "source": "hh-04829",
+      "image_seed": 2082159385,
+      "sha256": "77229373e2c99a145b7acfebe87c7381434c3e1f6918bac0e19253697b973ee9"
+    },
+    {
+      "id": "njc-household-04775",
+      "path": "assets/njc-household-04775/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A beige cardboard storage canister with a white label.",
+      "source": "hh-05933",
+      "image_seed": 1446866722,
+      "sha256": "b76902769d7a50058b39a02294868a1b8d79945a43e59b72498e61a51d555bc6"
+    },
+    {
+      "id": "njc-household-04459",
+      "path": "assets/njc-household-04459/mesh_normalized.glb",
+      "split": "train",
+      "object": "storage canister",
+      "caption": "A gray, cylindrical storage canister with a textured surface and a light-colored interior.",
+      "source": "hh-05529",
+      "image_seed": 261457760,
+      "sha256": "84716932b561c7d80883685a6b6fc0681f368ef8af97e7622fcbde9843ce2a76"
+    },
+    {
+      "id": "njc-household-03066",
+      "path": "assets/njc-household-03066/mesh_normalized.glb",
+      "split": "test",
+      "object": "file storage box",
+      "caption": "A wooden file storage box with transparent dividers.",
+      "source": "hh-03826",
+      "image_seed": 1179786901,
+      "sha256": "9a1bfa91a28295b2ca3ac32e4c5a21ad6f5cd63c484c8d4e17de32c7287484eb"
+    },
+    {
+      "id": "njc-household-01437",
+      "path": "assets/njc-household-01437/mesh_normalized.glb",
+      "split": "test",
+      "object": "file storage box",
+      "caption": "A light gray rectangular file storage box with a dark interior.",
+      "source": "hh-01791",
+      "image_seed": 1542214560,
+      "sha256": "b4cc3632f00ee227bcadad90059e1a1fe4eefef61d175c10852be6a845ad9ad3"
+    },
+    {
+      "id": "njc-household-01731",
+      "path": "assets/njc-household-01731/mesh_normalized.glb",
+      "split": "test",
+      "object": "file storage box",
+      "caption": "A gray fabric file storage box with a textured surface.",
+      "source": "hh-02161",
+      "image_seed": 31331509,
+      "sha256": "7b1ae029df32f4eb81643ded1ff6ec6b666dd0087510c03dd4858b5754a6b078"
+    },
+    {
+      "id": "njc-household-03427",
+      "path": "assets/njc-household-03427/mesh_normalized.glb",
+      "split": "val",
+      "object": "file storage box",
+      "caption": "A light brown cardboard file storage box with two handles.",
+      "source": "hh-04264",
+      "image_seed": 1146216936,
+      "sha256": "068f8e1dc602c58b51f9611d5006f255ba797939e9789588d2c1b914628d4f1e"
+    },
+    {
+      "id": "njc-household-05446",
+      "path": "assets/njc-household-05446/mesh_normalized.glb",
+      "split": "val",
+      "object": "file storage box",
+      "caption": "A white, minimalist file storage box with a smooth front panel.",
+      "source": "hh-06773",
+      "image_seed": 49915287,
+      "sha256": "3dcb1dfb57cd124fbabeec7482f499524d8fe1910e38f4dd67519e05257df05e"
+    },
+    {
+      "id": "njc-household-02229",
+      "path": "assets/njc-household-02229/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A metallic rectangular file storage box with a smooth, slightly curved front edge.",
+      "source": "hh-02760",
+      "image_seed": 2071551171,
+      "sha256": "dd97eaac1c62adaf071549f21bb12b6fd7f43a8ab61aede65dcbdbd18a2fdeaa"
+    },
+    {
+      "id": "njc-household-00809",
+      "path": "assets/njc-household-00809/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A silver file storage box with a transparent front panel.",
+      "source": "hh-00980",
+      "image_seed": 1526824245,
+      "sha256": "7e33f6ca95f747b9799bcc3e027215ff64bc0e355c4849c2810d0cd01e1db15e"
+    },
+    {
+      "id": "njc-household-04602",
+      "path": "assets/njc-household-04602/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A light wooden rectangular file storage box with a minimalist design.",
+      "source": "hh-05710",
+      "image_seed": 1627329228,
+      "sha256": "510358e86706dbb73e337bc6b998d085d9996fe867011f1ae5177ba164521d54"
+    },
+    {
+      "id": "njc-household-02968",
+      "path": "assets/njc-household-02968/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A beige rectangular file storage box with a minimalist design.",
+      "source": "hh-03696",
+      "image_seed": 2004404012,
+      "sha256": "94f0f21a9163a6c6df07424f62a96b8b45e606d596236b6744056764f8884cbf"
+    },
+    {
+      "id": "njc-household-04125",
+      "path": "assets/njc-household-04125/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A sleek, metallic file storage box with a dark interior.",
+      "source": "hh-05139",
+      "image_seed": 1875066467,
+      "sha256": "1ac3aa8fd7fa99c8c998ee03ffe569b07bf628fe3858aa20fee56048f75cce27"
+    },
+    {
+      "id": "njc-household-01768",
+      "path": "assets/njc-household-01768/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A light gray, square-shaped file storage box with a textured surface.",
+      "source": "hh-02202",
+      "image_seed": 833121500,
+      "sha256": "b7fafe2ebf00586bddf030868a952a86dc09173266488ece7a378fba8e676e6a"
+    },
+    {
+      "id": "njc-household-02586",
+      "path": "assets/njc-household-02586/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A white file storage box with two handles.",
+      "source": "hh-03222",
+      "image_seed": 2037877829,
+      "sha256": "c1af6e732aa0bb0f5f20bde0bb512cab94293ed8f34dfc93cdb4705429ef2802"
+    },
+    {
+      "id": "njc-household-04718",
+      "path": "assets/njc-household-04718/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A light wooden file storage box with a slanted front.",
+      "source": "hh-05859",
+      "image_seed": 938678470,
+      "sha256": "e5635c394ef8b2fb97351b6575589d393eb3e9b5165331f86981114aede8e9bf"
+    },
+    {
+      "id": "njc-household-02829",
+      "path": "assets/njc-household-02829/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A white rectangular file storage box with a handle.",
+      "source": "hh-03525",
+      "image_seed": 1572173077,
+      "sha256": "5b05754a265d7449c1183f7c68d8b919407cbab6fd355d79465049237b0fb0a8"
+    },
+    {
+      "id": "njc-household-01101",
+      "path": "assets/njc-household-01101/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A light brown cardboard file storage box with an open top.",
+      "source": "hh-01354",
+      "image_seed": 1711479631,
+      "sha256": "8127aa48a01eaadc33852807ae555444546749acd69963bf33fba9e7b1320240"
+    },
+    {
+      "id": "njc-household-04351",
+      "path": "assets/njc-household-04351/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A light gray felt file storage box with a textured surface.",
+      "source": "hh-05406",
+      "image_seed": 2091988212,
+      "sha256": "a46b01b7fe9ffa40fae6503aa902a7f2a8dff4afe3057ecf630802c1f969e772"
+    },
+    {
+      "id": "njc-household-02046",
+      "path": "assets/njc-household-02046/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A light wooden file storage box with a drawer.",
+      "source": "hh-02532",
+      "image_seed": 887552802,
+      "sha256": "5c2a8f9e31de6afe698912661db1b2fc6458f5b20032b29ea6c5c5b327b94184"
+    },
+    {
+      "id": "njc-household-05067",
+      "path": "assets/njc-household-05067/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A simple, rectangular metal file storage box with a smooth interior.",
+      "source": "hh-06303",
+      "image_seed": 919813893,
+      "sha256": "22d1023f0ecfa3ae03074cf74887ab94ddbd01480169c6ec98b4511e388beb37"
+    },
+    {
+      "id": "njc-household-00679",
+      "path": "assets/njc-household-00679/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A light wooden file storage box with a recessed front.",
+      "source": "hh-00812",
+      "image_seed": 1986002236,
+      "sha256": "bbc19e23bd625fcb59af4846ed2b3f8809db90af1e12534cf7c7517c75c93142"
+    },
+    {
+      "id": "njc-household-04598",
+      "path": "assets/njc-household-04598/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A square, woven, natural-colored file storage box.",
+      "source": "hh-05706",
+      "image_seed": 1525634232,
+      "sha256": "93175e19d3a5ab6b7e519fc3abd56412222b4862402eeb07229d39c58a15947c"
+    },
+    {
+      "id": "njc-household-02505",
+      "path": "assets/njc-household-02505/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A light brown file storage box with a minimalist design.",
+      "source": "hh-03115",
+      "image_seed": 430464998,
+      "sha256": "029b1e847f8e5d60d850ab0516cc55293e054c931c9805e9c454802345bb5e5e"
+    },
+    {
+      "id": "njc-household-03603",
+      "path": "assets/njc-household-03603/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A white file storage box with multiple slots for organizing documents.",
+      "source": "hh-04482",
+      "image_seed": 1554744483,
+      "sha256": "8d76577b0bb8f138c4497fcc1dce1f014a43d293bb81c28c52c3326e1f42a06c"
+    },
+    {
+      "id": "njc-household-03265",
+      "path": "assets/njc-household-03265/mesh_normalized.glb",
+      "split": "train",
+      "object": "file storage box",
+      "caption": "A gray file storage box with a textured surface and a small handle.",
+      "source": "hh-04069",
+      "image_seed": 776465453,
+      "sha256": "dcff6345bf612629bcde27f782de55c9422e81961c9563ba777317b5b3a54f6a"
+    },
+    {
+      "id": "njc-household-00593",
+      "path": "assets/njc-household-00593/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A sleek wooden console table with a drawer and two doors.",
+      "source": "hh-00705",
+      "image_seed": 1957507351,
+      "sha256": "da3abaf0ddcc1548e4185fad368ee7aa7e3eefbeb777f45ef05e55b57fe9d94c"
+    },
+    {
+      "id": "njc-household-02913",
+      "path": "assets/njc-household-02913/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A sleek black console table with a minimalist design.",
+      "source": "hh-03629",
+      "image_seed": 1854921506,
+      "sha256": "b13863eea2b3c496c9c82a0a8f27879a285dac5274ae16a72f9031076c30d4fc"
+    },
+    {
+      "id": "njc-household-04875",
+      "path": "assets/njc-household-04875/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A light wooden console table with a single drawer and open shelf.",
+      "source": "hh-06059",
+      "image_seed": 150082795,
+      "sha256": "3cee875f2e3e9c27922f08628b96cbdf8688793be7ef1f7def1a3d0f74746c30"
+    },
+    {
+      "id": "njc-household-01672",
+      "path": "assets/njc-household-01672/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A sleek wooden console table with a smooth finish and a central drawer.",
+      "source": "hh-02091",
+      "image_seed": 1159701361,
+      "sha256": "a7d29eefe6d67c95d85960bc5c2f53566106913d98015b890c18f1455360e972"
+    },
+    {
+      "id": "njc-household-00356",
+      "path": "assets/njc-household-00356/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A sleek gray console table with a textured surface and black metal frame.",
+      "source": "hh-00424",
+      "image_seed": 972044217,
+      "sha256": "f8a8bc129b09d9edfefd465aca33b3e68e1a1812b8649a7a9359f2eda089b276"
+    },
+    {
+      "id": "njc-household-02999",
+      "path": "assets/njc-household-02999/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A light wooden console table with two drawers and a central open shelf.",
+      "source": "hh-03740",
+      "image_seed": 1426582890,
+      "sha256": "c4cd1910a47c50ba9f26f7c56afc5cf108f85aa48dec33bfcafd7f17bc512f54"
+    },
+    {
+      "id": "njc-household-03439",
+      "path": "assets/njc-household-03439/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A light wooden console table with three drawers and black handles.",
+      "source": "hh-04278",
+      "image_seed": 1193070193,
+      "sha256": "9b3df52516058dfc662f86973de0e2d1c6d76a33df65ce3b7fe4cd540d188a7e"
+    },
+    {
+      "id": "njc-household-00587",
+      "path": "assets/njc-household-00587/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A sleek, minimalist console table with a smooth surface and open frame design.",
+      "source": "hh-00698",
+      "image_seed": 648632985,
+      "sha256": "8b6f4a64950cedf637c6b24d38a553712179d10503d3c4cdb1e2df479c5c2cd4"
+    },
+    {
+      "id": "njc-household-03724",
+      "path": "assets/njc-household-03724/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A minimalist white console table with two doors and four legs.",
+      "source": "hh-04642",
+      "image_seed": 55558188,
+      "sha256": "11518d0b6be93f46f691c91215ad0266d1760311e4725a68903408318cf4bba6"
+    },
+    {
+      "id": "njc-household-04783",
+      "path": "assets/njc-household-04783/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A modern wooden console table with two drawers and a central open shelf.",
+      "source": "hh-05941",
+      "image_seed": 1766002042,
+      "sha256": "36f66059fcc3b3b0e9eecb5d2ad3ace0b3a68d8cff4fb5717cc2e210825b0730"
+    },
+    {
+      "id": "njc-household-04021",
+      "path": "assets/njc-household-04021/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A wooden console table with a simple design and a single shelf.",
+      "source": "hh-05020",
+      "image_seed": 1337825548,
+      "sha256": "a2816a108108cfca7bf2b505ef1464fbf59785eb7e1d2d58c13bfcf9e2b047b7"
+    },
+    {
+      "id": "njc-household-02909",
+      "path": "assets/njc-household-02909/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A wooden console table with three drawers and black knobs.",
+      "source": "hh-03624",
+      "image_seed": 169185225,
+      "sha256": "f878c0365f7df17d5c5b844b11ad5d23ec5f229becafb8e2bfa3b07770915369"
+    },
+    {
+      "id": "njc-household-05098",
+      "path": "assets/njc-household-05098/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A console table with a patterned top and wooden legs.",
+      "source": "hh-06341",
+      "image_seed": 1148926047,
+      "sha256": "de1082a9408e92c1de2f0cfecd7816f3162b16ed5f4b74164422f843f9836341"
+    },
+    {
+      "id": "njc-household-04104",
+      "path": "assets/njc-household-04104/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A minimalist white console table with a recessed shelf.",
+      "source": "hh-05115",
+      "image_seed": 1804004208,
+      "sha256": "6570d62b13ebb108f4a63f28d3979ee0146aa50422ed3530f35ab220995d1d43"
+    },
+    {
+      "id": "njc-household-05048",
+      "path": "assets/njc-household-05048/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A light wooden console table with a single shelf.",
+      "source": "hh-06280",
+      "image_seed": 1791049584,
+      "sha256": "0737ba87dfe091b8c290b18995487e67017ae0454e0cd96e61ffd121bf0221cf"
+    },
+    {
+      "id": "njc-household-00160",
+      "path": "assets/njc-household-00160/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A sleek, cream-colored console table with a textured surface.",
+      "source": "hh-00188",
+      "image_seed": 1320900717,
+      "sha256": "f10ed5700f9bf12f698c5b641f7b9356205cfb0dd398a54bec786b7d80255f2e"
+    },
+    {
+      "id": "njc-household-01329",
+      "path": "assets/njc-household-01329/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "console table",
+      "caption": "A white console table with a sleek, minimalist design.",
+      "source": "hh-01647",
+      "image_seed": 1151220459,
+      "sha256": "e3d901f12e632a246aca89790856c10b688fea49ea0cd0082a9c3ed03630a4f8"
+    },
+    {
+      "id": "njc-household-05024",
+      "path": "assets/njc-household-05024/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A clear glass lidded ginger jar with a woven wicker lid and base.",
+      "source": "hh-06249",
+      "image_seed": 516927661,
+      "sha256": "e0fa9c026f2294d1d5abdefea45069514b645e083aee4577bd05e98984e01548"
+    },
+    {
+      "id": "njc-household-00897",
+      "path": "assets/njc-household-00897/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A terracotta-colored lidded ginger jar with a smooth, glossy finish.",
+      "source": "hh-01091",
+      "image_seed": 230297312,
+      "sha256": "dfbb568b7a0f71956d9a1a4efb059cb08d5d6f208e6e80b5de858f65ff5fd732"
+    },
+    {
+      "id": "njc-household-04074",
+      "path": "assets/njc-household-04074/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A pristine white lidded ginger jar with a smooth, glossy finish.",
+      "source": "hh-05084",
+      "image_seed": 1259435015,
+      "sha256": "c8b6de2cf63a3e365891161a31d34d8a850ddf4e024277ce9e9e5155e67fe7c6"
+    },
+    {
+      "id": "njc-household-00207",
+      "path": "assets/njc-household-00207/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A lidded ginger jar with intricate wood grain patterns.",
+      "source": "hh-00247",
+      "image_seed": 1974687721,
+      "sha256": "56b017eddddd328cdf045ca8888f78901cc16c0caead7e85bc7ee9b1d18bedaf"
+    },
+    {
+      "id": "njc-household-00078",
+      "path": "assets/njc-household-00078/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A terracotta lidded ginger jar with a smooth finish.",
+      "source": "hh-00093",
+      "image_seed": 620352447,
+      "sha256": "c7f2979191bd5879a2eac3c507edc0056b3ff0f4679ec78454be3e2e416ff73f"
+    },
+    {
+      "id": "njc-household-05226",
+      "path": "assets/njc-household-05226/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A rustic, woven lidded ginger jar with a natural wood finish.",
+      "source": "hh-06492",
+      "image_seed": 1390275709,
+      "sha256": "bde51dc49176c0dc2ab07984999916ea9e38a791e0717e4c0b9f3aeeee5f31e3"
+    },
+    {
+      "id": "njc-household-05062",
+      "path": "assets/njc-household-05062/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A golden lidded ginger jar with a smooth, reflective surface.",
+      "source": "hh-06296",
+      "image_seed": 427420040,
+      "sha256": "b92e070e710eef417b3b4cd507e25872af696790487b9385f7d13ab785ac5c54"
+    },
+    {
+      "id": "njc-household-03342",
+      "path": "assets/njc-household-03342/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A golden lidded ginger jar with intricate designs.",
+      "source": "hh-04159",
+      "image_seed": 221456228,
+      "sha256": "89a1a48aa1f13f8d05c4cb1c895024e52ef46bb64ff384697b70770495dd3231"
+    },
+    {
+      "id": "njc-household-03302",
+      "path": "assets/njc-household-03302/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A shiny gold lidded ginger jar with a smooth, reflective surface.",
+      "source": "hh-04113",
+      "image_seed": 15092638,
+      "sha256": "15d15f50cacc6ad63899da3d945a27afd8316d7e8a1f023f85d843552d936f43"
+    },
+    {
+      "id": "njc-household-03521",
+      "path": "assets/njc-household-03521/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A glossy, amber-colored lidded ginger jar with a smooth finish.",
+      "source": "hh-04385",
+      "image_seed": 400610576,
+      "sha256": "9d039cd4d7fe3b68b7fdd779830dba9be429d7985da496ed1a59da2d7245f67d"
+    },
+    {
+      "id": "njc-household-03711",
+      "path": "assets/njc-household-03711/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A shiny gold lidded ginger jar with a spherical finial.",
+      "source": "hh-04624",
+      "image_seed": 573204123,
+      "sha256": "4073404a102a4aa46daf9c2ffcd1ef74bb58b0a4b6a40a8b52b3d5c36408df2f"
+    },
+    {
+      "id": "njc-household-04053",
+      "path": "assets/njc-household-04053/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A terracotta-colored lidded ginger jar with a smooth finish.",
+      "source": "hh-05060",
+      "image_seed": 1389573859,
+      "sha256": "80ffa8355bf504adb8c029bd58d9fd30419d2f390cff04e6a70eec4dd117a84c"
+    },
+    {
+      "id": "njc-household-03494",
+      "path": "assets/njc-household-03494/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A shiny golden lidded ginger jar with a dome-shaped lid.",
+      "source": "hh-04349",
+      "image_seed": 1745989021,
+      "sha256": "3c7b87aa37690ac4a895c9562c7482d147d8a06c5dba2341d67b397778672a16"
+    },
+    {
+      "id": "njc-household-04677",
+      "path": "assets/njc-household-04677/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A lidded ginger jar with a smooth, glossy finish and a spherical lid.",
+      "source": "hh-05808",
+      "image_seed": 1813537837,
+      "sha256": "698062b00c13a6e5beab36fafea5ec85079418310376aa09806966107e076b69"
+    },
+    {
+      "id": "njc-household-03202",
+      "path": "assets/njc-household-03202/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A terracotta lidded ginger jar with a smooth finish.",
+      "source": "hh-03992",
+      "image_seed": 734029766,
+      "sha256": "88a72f9ee7d17fe9d64aaf8e06b6e6cc47d389eda527fcbd1ecf228814fd8e61"
+    },
+    {
+      "id": "njc-household-03557",
+      "path": "assets/njc-household-03557/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A cream-colored lidded ginger jar with a wooden handle.",
+      "source": "hh-04429",
+      "image_seed": 706849940,
+      "sha256": "d48be4b33742efe2f171f7ab0009f9e24e75cc0b81e978a08be0a67079ac6607"
+    },
+    {
+      "id": "njc-household-05006",
+      "path": "assets/njc-household-05006/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A terracotta lidded ginger jar with embossed triangular patterns.",
+      "source": "hh-06223",
+      "image_seed": 1081226019,
+      "sha256": "aefc87a319f2dbf7cc433466b73f8780fa6259f4dec3df9f8aca410614554b5c"
+    },
+    {
+      "id": "njc-household-00192",
+      "path": "assets/njc-household-00192/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A polished wooden lidded ginger jar with a smooth finish.",
+      "source": "hh-00229",
+      "image_seed": 1514739092,
+      "sha256": "a2145c89def53c276c3f3a74a21166cb2bc6051bed2e32f1d2c3b478b6ec63f9"
+    },
+    {
+      "id": "njc-household-03422",
+      "path": "assets/njc-household-03422/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A black marble lidded ginger jar with white veining.",
+      "source": "hh-04259",
+      "image_seed": 1141918844,
+      "sha256": "dd703c3673f868b4888a795c5505a49e02a2bc989e0ab3fd3b9cef4ac985471b"
+    },
+    {
+      "id": "njc-household-00054",
+      "path": "assets/njc-household-00054/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A black lidded ginger jar with a glossy finish and white veining.",
+      "source": "hh-00065",
+      "image_seed": 1930159104,
+      "sha256": "3f9d5289e07b70e6f9b68e8f187a652f74e6f0b667183371ed1f7f4d26962c8b"
+    },
+    {
+      "id": "njc-household-03767",
+      "path": "assets/njc-household-03767/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A wooden lidded ginger jar with a smooth finish and natural wood grain texture.",
+      "source": "hh-04696",
+      "image_seed": 1494845240,
+      "sha256": "16e7f10e744f43e6afd5d794408dc7fc762afbcd410e028ddb8f248c9300f635"
+    },
+    {
+      "id": "njc-household-04990",
+      "path": "assets/njc-household-04990/mesh_normalized.glb",
+      "split": "unseen",
+      "object": "lidded ginger jar",
+      "caption": "A glossy black lidded ginger jar with white veining.",
+      "source": "hh-06204",
+      "image_seed": 1645759448,
+      "sha256": "3cc4b8012b2e1d94dc76342f188c69be83faf369862735435a223e4ab8ce4967"
+    }
+  ]
+}

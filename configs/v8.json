@@ -1,0 +1,6 @@
+{
+  "memory": {"device":"auto","vram_fraction":0.85,"ram_fraction":0.85,"cpu_fallback":true},
+  "object_budget":2048,"token_budget":8192,"output_tokens":2048,
+  "parameter_budget":1000000000,"checkpoint_interval":120,"region_size":10.0,
+  "max_ticks":3600,"tile_size":64,"render_spp":64
+}

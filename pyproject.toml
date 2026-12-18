@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "genesis-lite-research"
+version = "0.10.1"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4,<3", "numpy>=1.24,<3", "Pillow>=10", "pydantic>=2.6,<3", "psutil>=5.9", "fastapi>=0.110", "uvicorn>=0.27"]
+[project.optional-dependencies]
+deployment = ["onnx==1.17.0"]
+language = ["transformers>=4.51,<5", "accelerate>=1,<2", "peft>=0.15,<1", "lm-format-enforcer>=0.10,<1", "safetensors>=0.4"]
+quant = ["bitsandbytes>=0.45,<1"]
+physics = ["mujoco>=3.2,<4", "scipy>=1.10"]
+render = ["mitsuba>=3.6,<4", "scikit-image>=0.22", "opencv-python-headless>=4.8"]
+geometry = ["libigl==2.6.1", "scipy>=1.10", "scikit-image>=0.22", "trimesh>=4,<5"]
+test = ["pytest>=8", "httpx>=0.27", "scipy>=1.10", "scikit-image>=0.22", "trimesh>=4,<5"]
+[project.scripts]
+genesis-lite = "genesis_lite.cli:main"
+genesis-cinema = "genesis_lite.cinema_cli:main"
+genesis-geometry = "genesis_lite.gre.cli:main"
+[tool.setuptools.package-data]
+"genesis_lite.world" = ["editor.html"]
+[tool.setuptools.packages.find]
+include = ["genesis_lite*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

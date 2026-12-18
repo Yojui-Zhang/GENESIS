@@ -1,0 +1,39 @@
+{
+  "track": "A",
+  "backend": "articulated-v1",
+  "backend_options": {
+    "substeps": 2,
+    "iterations": 4,
+    "curve": "smooth"
+  },
+  "capture_sha256": "db452dd954b33a11fe404ae4c78dda49f3f6942326a1e0fed24588da5469b3c7",
+  "story_sha256": "be877067e514fbe4889d5321cb084e07244d86999d68c1c80f93b3f587722f39",
+  "frames": 24,
+  "fps": 6.0,
+  "shot_count": 3,
+  "origin_tick": 0,
+  "aspect": 1.7777777777777777,
+  "minimum_aabb_corner_visibility": {
+    "establish/table": 1.0,
+    "establish/vase": 1.0,
+    "establish/brass": 1.0,
+    "establish/sculpture": 1.0,
+    "detail/sculpture": 1.0,
+    "reverse/vase": 1.0,
+    "reverse/brass": 1.0,
+    "reverse/sculpture": 1.0
+  },
+  "metrics": {
+    "simulation_ticks": 240,
+    "duration_seconds": 4.0,
+    "identity_unchanged": true,
+    "max_root_speed_m_s": 0.0,
+    "max_velocity_acceleration_m_s2": 4.114257970988322e-17,
+    "max_joint_step_rad": 0.04201233566277632,
+    "max_joint_speed_rad_s": 2.521824325284663,
+    "joint_limit_violations": 0,
+    "max_visual_or_proxy_ground_penetration_m": 0.0,
+    "final_state_hash": "d2bcbf0f9fdbd3efe27f5094a3f85f3e8ef453c8590d2f019a8d803e05f20958"
+  },
+  "note": "AABB corner visibility is not occlusion or semantic understanding; no render quality measured."
+}

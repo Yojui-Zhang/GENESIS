@@ -1,0 +1,65 @@
+{
+  "track": "B",
+  "backend": "reference",
+  "variant": "scalar_rgb",
+  "resolution": [
+    480,
+    270
+  ],
+  "supersample": 1,
+  "tone_map": "filmic",
+  "exposure_ev": 0,
+  "elapsed_seconds": 4.165530668000088,
+  "frames": [
+    {
+      "index": 0,
+      "tick": 0,
+      "shot": "establish",
+      "state_hash": "4a298354a33e01a8761116ff907d50f0e11ed6fb18a137bce3000d42baf8efa9",
+      "identity_hash": "4969645a37f409a2aa2747345dd4e843aaed5f1c0c93aa32c7a38fd54fdcd918",
+      "frame_hash": "7d88a76a38e9deaa8f09eb56492446cad5fce0a6a8ea646f0be0a419bf0afb12",
+      "image": "000000.png",
+      "image_sha256": "6858b6ae3bc21e23938e6a798b20ab5d5efa036cdbbf93ec39315ea9a09b38f8",
+      "world_hash": "dfe9d7b25916a4d22e266030d9b587f65b21f706e95d6e3768d14b0db0197846",
+      "seconds": 1.2693998930000134,
+      "mean_display_rgb": 0.5982551574707031,
+      "clipped_fraction": 0.0,
+      "black_fraction": 0.0
+    },
+    {
+      "index": 8,
+      "tick": 80,
+      "shot": "detail",
+      "state_hash": "aab681a98526053e6ca452bac5a30bfc9bfbd9d8778a367d3b5b599677e59d93",
+      "identity_hash": "4969645a37f409a2aa2747345dd4e843aaed5f1c0c93aa32c7a38fd54fdcd918",
+      "frame_hash": "f1bae749f920f553aa11340fa0789eff4c558710f1f3d5c3eb20c5ea1c231c2c",
+      "image": "000008.png",
+      "image_sha256": "cb9e649bb0a4bc669e90ddb85416438bc563441764c082a55cce0951207af5a8",
+      "world_hash": "76f0e98a3befe8a29a3a1945391eb3340580a5cfe617f697c9cb7951e59298ac",
+      "seconds": 1.3983323200000086,
+      "mean_display_rgb": 0.5319454073905945,
+      "clipped_fraction": 0.0,
+      "black_fraction": 0.0
+    },
+    {
+      "index": 16,
+      "tick": 160,
+      "shot": "reverse",
+      "state_hash": "346b4236f48974587f7b2ff13d9427409d2d12d72490bb5eba2a511c8742b5da",
+      "identity_hash": "4969645a37f409a2aa2747345dd4e843aaed5f1c0c93aa32c7a38fd54fdcd918",
+      "frame_hash": "d03e706b16223794e788325bdea5a7a975dff9ee2d140925c05c6be21ba4d6db",
+      "image": "000016.png",
+      "image_sha256": "710bf42205e519ece323f163b5b7398da41533c0057b02a99a367561f003a80f",
+      "world_hash": "d0e9e4308a713796b65b62f4ad737be49eeb3bf2cf8d032622e273af0a036abe",
+      "seconds": 1.3170491209999682,
+      "mean_display_rgb": 0.5984106659889221,
+      "clipped_fraction": 0.0,
+      "black_fraction": 0.0
+    }
+  ],
+  "capture_sha256": "db452dd954b33a11fe404ae4c78dda49f3f6942326a1e0fed24588da5469b3c7",
+  "every": 8,
+  "source_fps": 6.0,
+  "sampled_fps": 0.75,
+  "note": "Display diagnostics and asset invariance only; reference rendering is not path tracing or proof of realism."
+}

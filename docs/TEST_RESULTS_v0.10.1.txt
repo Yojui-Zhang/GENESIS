@@ -1,0 +1,7 @@
+............................................................sss......... [ 90%]
+........                                                                 [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_v8.py:209: could not import 'mujoco': No module named 'mujoco'
+SKIPPED [1] tests/test_v8.py:214: could not import 'mitsuba': No module named 'mitsuba'
+SKIPPED [1] tests/test_v8.py:219: CUDA unavailable
+77 passed, 3 skipped in 34.75s

@@ -1,0 +1,34 @@
+{
+  "checkpoint_sha256": "11e20a777be399fb78d20e6fd02a645137cb3fe31be08b7385997944c15b6604",
+  "geometry_steps": 32,
+  "seed": 42,
+  "integrator": "euler",
+  "history": [
+    {
+      "iteration": 0,
+      "predicted_iou": 0.17279332876205444,
+      "accepted": true
+    },
+    {
+      "iteration": 1,
+      "predicted_iou": 0.22469258308410645,
+      "accepted": true
+    }
+  ],
+  "mode": "learned-text-refinement",
+  "refiner_sha256": "02c68f17eb5bfd0e5befc0c63587f9fdbc6319fc1de9455fe0f385a2e66d3579",
+  "kind": "gre_599d8e8761839418f7159f8b",
+  "prompt": "round ring with a central hole",
+  "field_sha256": "51527b601b62e59184ada5c4b54490efc168ed5c5ff1fe71177c067099e4f320",
+  "mesh": {
+    "vertices": 776,
+    "faces": 1548,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "area": 4.031993221449897
+  },
+  "rig": "not generated",
+  "collision": "none; static visual asset only",
+  "uv": "not generated"
+}

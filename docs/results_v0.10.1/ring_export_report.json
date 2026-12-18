@@ -1,0 +1,123 @@
+{
+  "checkpoint_sha256": "7d6cb3d9ff0e1c5a920b4b1a93123527ea75a71546a86d3b09b3630bc749b3b9",
+  "geometry_steps": 32,
+  "seed": 42,
+  "integrator": "euler",
+  "history": [
+    {
+      "iteration": 0,
+      "accepted": true,
+      "utility": 0.5873172283172607,
+      "components": [
+        0.30434781312942505,
+        0.8838813304901123,
+        0.6044562458992004,
+        0.9452783465385437
+      ]
+    },
+    {
+      "iteration": 1,
+      "accepted": true,
+      "utility": 0.939033031463623,
+      "components": [
+        0.8919288516044617,
+        0.9748610258102417,
+        0.972798764705658,
+        0.9928691387176514
+      ],
+      "candidates": [
+        {
+          "candidate": 0,
+          "utility": 0.665617823600769,
+          "components": [
+            0.4261603355407715,
+            0.9108659625053406,
+            0.6938474774360657,
+            0.9650875329971313
+          ]
+        },
+        {
+          "candidate": 1,
+          "utility": 0.777141273021698,
+          "components": [
+            0.6126760840415955,
+            0.9375388622283936,
+            0.8146848082542419,
+            0.9797260761260986
+          ]
+        },
+        {
+          "candidate": 2,
+          "utility": 0.939033031463623,
+          "components": [
+            0.8919288516044617,
+            0.9748610258102417,
+            0.972798764705658,
+            0.9928691387176514
+          ]
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "accepted": false,
+      "utility": 0.939033031463623,
+      "components": [
+        0.8919288516044617,
+        0.9748610258102417,
+        0.972798764705658,
+        0.9928691387176514
+      ],
+      "candidates": [
+        {
+          "candidate": 0,
+          "utility": 0.9391580820083618,
+          "components": [
+            0.8919288516044617,
+            0.9750458002090454,
+            0.972798764705658,
+            0.9935650825500488
+          ]
+        },
+        {
+          "candidate": 1,
+          "utility": 0.9409926533699036,
+          "components": [
+            0.8946648240089417,
+            0.9752306342124939,
+            0.976034939289093,
+            0.9941903948783875
+          ]
+        },
+        {
+          "candidate": 2,
+          "utility": 0.9487648010253906,
+          "components": [
+            0.9083447456359863,
+            0.9756002426147461,
+            0.9857437014579773,
+            0.9946805834770203
+          ]
+        }
+      ]
+    }
+  ],
+  "mode": "expected-field-refinement",
+  "refiner_sha256": null,
+  "ranker_sha256": null,
+  "expected_sha256": "3c28abb7ab19a099fbf1b78a205b2a1160f12afcc7f036da0d0bc2fe195e727e",
+  "kind": "gre_bfff37b880ebc1b2d0401c03",
+  "prompt": "round ring with a central hole",
+  "field_sha256": "359c90db907185775b31c91bbc0cc96b4a4fcb4126ec6029da96b3a6f5054230",
+  "mesh": {
+    "vertices": 710,
+    "faces": 1420,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "area": 4.056703172944298
+  },
+  "rig": "not generated",
+  "collision": "none; static visual asset only",
+  "uv": "not generated"
+}

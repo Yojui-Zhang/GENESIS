@@ -1,0 +1,19 @@
+{
+  "train": {
+    "footwear": ["11pro_SL_TRX_FG","Cream_Tieks_Italian_Leather_Ballet_Flats","Reebok_FS_HI_MINI","Timberland_Mens_Earthkeepers_Stormbuck_Lite_Plain_Toe_Oxford","ZX700_mzGbdP3u6JB"],
+    "container": ["5_HTP","CoQ10","Folic_Acid","Marc_Anthony_Skip_Professional_Oil_of_Morocco_Conditioner_with_Argan_Oil","Organic_Whey_Protein_Vanilla"],
+    "bag": ["Big_Dot_Aqua_Pencil_Case","Olive_Kids_Birdie_Sidekick_Backpack","Paul_Frank_Dot_Lunch_Box","Olive_Kids_Game_On_Pack_n_Snack"],
+    "toy": ["BABY_CAR","BUNNY_RACER","DANCING_ALLIGATOR","PUNCH_DROP_TjicLPMqLvz","SHAPE_SORTER","STACKING_BEAR_V04KKgGBn2A"],
+    "household": ["Cole_Hardware_Bowl_Scirocco_YellowBlue","Ecoforms_Plant_Pot_GP9_SAND","Ecoforms_Plate_S20Avocado","OXO_Soft_Works_Can_Opener_SnapLock","Cole_Hardware_Mini_Honey_Dipper","Snack_Catcher_Snack_Dispenser"]
+  },
+  "val": {
+    "mouse": ["Razer_Abyssus_Ambidextrous_Gaming_Mouse","Razer_Naga_MMO_Gaming_Mouse","Razer_Taipan_Black_Ambidextrous_Gaming_Mouse"],
+    "hat": ["DPC_Handmade_Hat_Brown","DPC_tropical_Trends_Hat"],
+    "camera": ["Nikon_1_AW1_w11275mm_Lens_Silver"]
+  },
+  "test": {
+    "animal": ["Schleich_Lion_Action_Figure","Weisshai_Great_White_Shark","Dino_4"],
+    "plush": ["Lovable_Huggable_Cuddly_Boutique_Teddy_Bear_Beige","Sootheze_Cold_Therapy_Elephant","Sootheze_Toasty_Orca"],
+    "headset": ["HyperX_Cloud_II_Headset_Gun_Metal","Razer_Kraken_71_Chroma_headset_Full_size_Black"]
+  }
+}

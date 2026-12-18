@@ -1,0 +1,101 @@
+{
+  "TripoSR": {
+    "repository": "stabilityai/TripoSR",
+    "revision": "5b521936b01fbe1890f6f9baed0254ab6351c04a",
+    "card_license": "mit",
+    "source": "VAST-AI-Research/TripoSR",
+    "source_revision": "107cefdc244c39106fa830359024f6a2f1c78871",
+    "files": {
+      "README.md": {
+        "bytes": 2488,
+        "sha256": null,
+        "git_oid": "e1bcca137e14a0aebb951187ffd3b2e71936aa7b"
+      },
+      "config.yaml": {
+        "bytes": 987,
+        "sha256": null,
+        "git_oid": "fa3e59a701f02679bd1dca02fbaf97306174d291"
+      },
+      "model.ckpt": {
+        "bytes": 1677246742,
+        "sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee",
+        "git_oid": "f78322668f0723c948059fe36edd9d1d815b7071"
+      }
+    },
+    "notices": {
+      "LICENSE": {
+        "bytes": 1080,
+        "git_oid": "6c440ca1ef32cedcc2257b99953add129199ed26"
+      }
+    }
+  },
+  "TripoSG": {
+    "repository": "VAST-AI/TripoSG",
+    "revision": "2c1c516d22d58db486a058d98d31bb6177344e06",
+    "card_license": "mit",
+    "source": "VAST-AI-Research/TripoSG",
+    "source_revision": "fc5c40990181e2a756c4e0b1c2f4d6b5202faf8c",
+    "files": {
+      "README.md": {
+        "bytes": 1465,
+        "sha256": null,
+        "git_oid": "d48215b406cdefabfc7c390b2a9a8d7801fe0394"
+      },
+      "feature_extractor_dinov2/preprocessor_config.json": {
+        "bytes": 436,
+        "sha256": null,
+        "git_oid": "ff5b47c2edcd1d3556d63c01a65d93b58b9efce1"
+      },
+      "image_encoder_dinov2/config.json": {
+        "bytes": 1104,
+        "sha256": null,
+        "git_oid": "c3f240c5cdb94dca9e2a4062ac0270bbe3d3c2e6"
+      },
+      "image_encoder_dinov2/model.safetensors": {
+        "bytes": 1217522888,
+        "sha256": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23",
+        "git_oid": "eab590d1cb1cab75defce430c5baa475c7d203de"
+      },
+      "model_index.json": {
+        "bytes": 525,
+        "sha256": null,
+        "git_oid": "0afa776ede6a8db5688a859f9d2d3e3bf7c0bb6c"
+      },
+      "scheduler/scheduler_config.json": {
+        "bytes": 158,
+        "sha256": null,
+        "git_oid": "da0fa53502688a5768223aa7f446473365ca9b1d"
+      },
+      "transformer/config.json": {
+        "bytes": 191,
+        "sha256": null,
+        "git_oid": "a21d98d45b148c4831a53e002a4be20744e82b37"
+      },
+      "transformer/diffusion_pytorch_model.safetensors": {
+        "bytes": 5758280104,
+        "sha256": "9192b5923f7b605b394192809aa2ceb73bf0f4009674d8e3b999b45bb97d4bf2",
+        "git_oid": "d2f2d7dc500ca70f32d3d31eceda5a2766be379f"
+      },
+      "vae/config.json": {
+        "bytes": 335,
+        "sha256": null,
+        "git_oid": "c5d72c0a6aecccd736df57dcecd42212ed35c449"
+      },
+      "vae/diffusion_pytorch_model.safetensors": {
+        "bytes": 970685468,
+        "sha256": "a2e667c24927a5a35e5f19fcb4c75890e9399aa966b6db8131d7df733a750c8b",
+        "git_oid": "68924328a3b62f48d807c9b89076d1646eda43f1"
+      }
+    },
+    "notices": {
+      "LICENSE": {
+        "bytes": 1125,
+        "git_oid": "439823b403980d50a5fd043e3d6c1804be5f11c9"
+      },
+      "triposg/LICENSE": {
+        "bytes": 15959,
+        "git_oid": "92e39533c48296270257b3270d568520347c6a5a"
+      }
+    }
+  }
+}

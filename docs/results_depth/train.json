@@ -1,0 +1,142 @@
+{
+  "format": "depth-samples-v1",
+  "prior": "5ae6871a9fb41353a6d532ac1d6ebda4611b457cb800fb9f4dc92f4db54af9b4",
+  "source": "63d59ac26239c89cbc400a4a1ed881385d2199529a1436fec08a79e373b25648",
+  "samples": [
+    {
+      "name": "11pro_SL_TRX_FG.npy",
+      "split": "train",
+      "sha256": "75a4ef0773ff4226dfbc11230bffa5a09e4cf1352a6461ecb11525e11b48e546"
+    },
+    {
+      "name": "Reebok_FS_HI_MINI.npy",
+      "split": "train",
+      "sha256": "b444aae5efcf8fe1089ca44dd29d9b5ac032834822590505e9863ff7c3717a93"
+    },
+    {
+      "name": "ZX700_mzGbdP3u6JB.npy",
+      "split": "train",
+      "sha256": "8732fe1b270de8a2d27716d205e332d4f51ebbc86e8058370ad430b63b840c52"
+    },
+    {
+      "name": "5_HTP.npy",
+      "split": "train",
+      "sha256": "698ea8f5bc946dbe07a09fdcfd44a6e87686396db250b6711469ba074a9501eb"
+    },
+    {
+      "name": "CoQ10.npy",
+      "split": "train",
+      "sha256": "0bede53f7d3ff94691e8fb855a1ff435904459502e619c4fc330473ecc845126"
+    },
+    {
+      "name": "Folic_Acid.npy",
+      "split": "train",
+      "sha256": "959a5f69701b8c32435cc25a54cca75c44a6af7d72bc9748cd5390e55b7b221b"
+    },
+    {
+      "name": "Marc_Anthony_Skip_Professional_Oil_of_Morocco_Conditioner_with_Argan_Oil.npy",
+      "split": "train",
+      "sha256": "246ab9b8c404c742db599a5180968f4782d33addcf91d56e0658aaf165c59077"
+    },
+    {
+      "name": "Organic_Whey_Protein_Vanilla.npy",
+      "split": "train",
+      "sha256": "780d30e5c357775ba24b084a3e44feb449e29ef2aff8cb7977e2f3bf1e99188b"
+    },
+    {
+      "name": "Big_Dot_Aqua_Pencil_Case.npy",
+      "split": "train",
+      "sha256": "a79ab47db3377cd115e4d5697ab33211c8557fb483210e208f3150a358d8f9b4"
+    },
+    {
+      "name": "Paul_Frank_Dot_Lunch_Box.npy",
+      "split": "train",
+      "sha256": "168dd586088af5bfad6392ce1e9b394497c1297eb1beb137f7a8a66e41b7ee80"
+    },
+    {
+      "name": "Olive_Kids_Game_On_Pack_n_Snack.npy",
+      "split": "train",
+      "sha256": "11275d052561b6047d321e3ad19ec98c7c0d86856a455991d06300a2fff55e39"
+    },
+    {
+      "name": "BABY_CAR.npy",
+      "split": "train",
+      "sha256": "85f7ece238ef3376351cd9cf07ef64ee9e310303f2c5a4d0ac5fa10dc3557884"
+    },
+    {
+      "name": "BUNNY_RACER.npy",
+      "split": "train",
+      "sha256": "99820e9da8f9bee4722441f256bb8755c0979fae3873b6c5d353c41820c93906"
+    },
+    {
+      "name": "DANCING_ALLIGATOR.npy",
+      "split": "train",
+      "sha256": "5fb17711fc1890e5488abd1b678c44e473d9ae5de0e8a1dd0f972e7ef975163d"
+    },
+    {
+      "name": "PUNCH_DROP_TjicLPMqLvz.npy",
+      "split": "train",
+      "sha256": "c52474f456482c1ebb06fd358c1cacc58a6368f17c5515984a9006b88727d3bf"
+    },
+    {
+      "name": "SHAPE_SORTER.npy",
+      "split": "train",
+      "sha256": "dbc19de0b4021f96b8429c5dc02d1c149cf06abb4bd2e15485af449781985fb5"
+    },
+    {
+      "name": "STACKING_BEAR_V04KKgGBn2A.npy",
+      "split": "train",
+      "sha256": "3b34141a634016c42d358b3b53e380c7d14c735c8653411887eb449f666d90b9"
+    },
+    {
+      "name": "Cole_Hardware_Bowl_Scirocco_YellowBlue.npy",
+      "split": "train",
+      "sha256": "398a8faf4112b30d530bec0eedc47d884a9054d37a37f7b6a7ce6498508571ea"
+    },
+    {
+      "name": "Ecoforms_Plant_Pot_GP9_SAND.npy",
+      "split": "train",
+      "sha256": "5eb08c2e5f0c40685132c92a477fb812d4a072b5a8367a15658af9414b368397"
+    },
+    {
+      "name": "Ecoforms_Plate_S20Avocado.npy",
+      "split": "train",
+      "sha256": "9860df5e35a1a7b0b680b04d8e3db3dc1e55f71b6c5cb26a6bd2f6998f15750c"
+    },
+    {
+      "name": "Cole_Hardware_Mini_Honey_Dipper.npy",
+      "split": "train",
+      "sha256": "b029fb0aea286f280a4cb637b0c579c70e9d6bf37f49aa557ef21f9119b6b306"
+    },
+    {
+      "name": "Snack_Catcher_Snack_Dispenser.npy",
+      "split": "train",
+      "sha256": "82544a486cf7526b0ac9aaf021975e5b048eabe1c2262d3b21537b3b41385923"
+    },
+    {
+      "name": "Razer_Abyssus_Ambidextrous_Gaming_Mouse.npy",
+      "split": "val",
+      "sha256": "911368063167913f1bbdfe99116da50b41b0b5d61d3408836656f1639919539c"
+    },
+    {
+      "name": "Razer_Naga_MMO_Gaming_Mouse.npy",
+      "split": "val",
+      "sha256": "27879bf01bf9346a561b6899b59fb2b7ff42f79c90576c2675014fd7655b6843"
+    },
+    {
+      "name": "Razer_Taipan_Black_Ambidextrous_Gaming_Mouse.npy",
+      "split": "val",
+      "sha256": "32d32dd5ad562a229e7a576c4521ee8c3f2eb3f39c9cdf6d590c42c32defef3a"
+    },
+    {
+      "name": "DPC_tropical_Trends_Hat.npy",
+      "split": "val",
+      "sha256": "52b8d1e69e84b91c3dd72949310cfe3b47f878d649afd5f1da17fb5ffcb6a7f1"
+    },
+    {
+      "name": "Nikon_1_AW1_w11275mm_Lens_Silver.npy",
+      "split": "val",
+      "sha256": "77cce3de6eb3a2fce54dcaa7faf8b6d4bfe5a542e19293e41836be79353e51cf"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+workspace/runtime-check-rSZsvcUq
+{"prompt": "round ring with a central hole", "k": 0, "field_max": 3.8743019104003906e-07, "occupancy_diff": 0, "texture_max": 3.5762786865234375e-07, "poses_max": 8.344650268554688e-07, "python_g2_ms": 139.47662399914407, "native_all_ms": 136.35827, "native_peak_kib": 38920, "same_acceptance": true}
+{"prompt": "round ring with a central hole", "k": 4, "field_max": 5.364418029785156e-07, "occupancy_diff": 0, "texture_max": 2.384185791015625e-07, "poses_max": 8.344650268554688e-07, "python_g2_ms": 326.980937999906, "native_all_ms": 161.893055, "native_peak_kib": 38768, "same_acceptance": true}
+{"prompt": "hollow vase with curved body and open top", "k": 8, "field_max": 5.364418029785156e-07, "occupancy_diff": 0, "texture_max": 2.384185791015625e-07, "poses_max": 8.344650268554688e-07, "python_g2_ms": 702.8195099992445, "native_all_ms": 209.484285, "native_peak_kib": 38732, "same_acceptance": true}
+{"prompt": "四足動物", "k": 2, "field_max": 3.5762786865234375e-07, "occupancy_diff": 0, "texture_max": 2.384185791015625e-07, "poses_max": 8.344650268554688e-07, "python_g2_ms": 215.49337999931595, "native_all_ms": 149.362278, "native_peak_kib": 38920, "same_acceptance": true}
+verification process peak KiB 556160
+"workspace/runtime-check-rSZsvcUq/initial" 169.65061600000001 ms 41636 KiB
+"workspace/runtime-check-rSZsvcUq/locked" 171.64004499999999 ms 38472 KiB
+"workspace/runtime-check-rSZsvcUq/story" 312.30599000000001 ms 39048 KiB
+model digest mismatch
+runtime checks passed

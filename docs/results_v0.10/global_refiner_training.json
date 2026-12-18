@@ -1,0 +1,152 @@
+{
+  "parameters": 24242,
+  "combined_geometry_parameters": 91843,
+  "train_pairs": 240,
+  "val_pairs": 80,
+  "history": [
+    {
+      "epoch": 1,
+      "proposal_train": 0.10848635186751683,
+      "critic_train": 0.10832667325933774,
+      "proposal_val": 0.09644312784075737,
+      "critic_val": 0.10045054741203785
+    },
+    {
+      "epoch": 2,
+      "proposal_train": 0.08769720494747162,
+      "critic_train": 0.08077572459975878,
+      "proposal_val": 0.08288355469703675,
+      "critic_val": 0.07665105238556862
+    },
+    {
+      "epoch": 3,
+      "proposal_train": 0.08066284656524658,
+      "critic_train": 0.0738836582750082,
+      "proposal_val": 0.08381066471338272,
+      "critic_val": 0.07313001826405525
+    },
+    {
+      "epoch": 4,
+      "proposal_train": 0.07879840582609177,
+      "critic_train": 0.06829423618813356,
+      "proposal_val": 0.07749981880187988,
+      "critic_val": 0.07009309083223343
+    },
+    {
+      "epoch": 5,
+      "proposal_train": 0.07758534153302511,
+      "critic_train": 0.06467333833376566,
+      "proposal_val": 0.0760277733206749,
+      "critic_val": 0.06740774102509021
+    },
+    {
+      "epoch": 6,
+      "proposal_train": 0.07538181766867638,
+      "critic_train": 0.06485940515995026,
+      "proposal_val": 0.0759886421263218,
+      "critic_val": 0.07483919151127338
+    },
+    {
+      "epoch": 7,
+      "proposal_train": 0.07437126288811366,
+      "critic_train": 0.0769769529501597,
+      "proposal_val": 0.07410255596041679,
+      "critic_val": 0.07084349803626537
+    },
+    {
+      "epoch": 8,
+      "proposal_train": 0.07554060791929564,
+      "critic_train": 0.06909474941591422,
+      "proposal_val": 0.07408228777348995,
+      "critic_val": 0.06408568490296603
+    },
+    {
+      "epoch": 9,
+      "proposal_train": 0.07329490681489309,
+      "critic_train": 0.06204509548842907,
+      "proposal_val": 0.0736936267465353,
+      "critic_val": 0.06632273513823747
+    },
+    {
+      "epoch": 10,
+      "proposal_train": 0.07177470549941063,
+      "critic_train": 0.06243421683708827,
+      "proposal_val": 0.07138189934194088,
+      "critic_val": 0.0706510666757822
+    },
+    {
+      "epoch": 11,
+      "proposal_train": 0.07086770708362261,
+      "critic_train": 0.07439672946929932,
+      "proposal_val": 0.07060739174485206,
+      "critic_val": 0.08087181858718395
+    },
+    {
+      "epoch": 12,
+      "proposal_train": 0.07019368732968966,
+      "critic_train": 0.06426153033971786,
+      "proposal_val": 0.06930830739438534,
+      "critic_val": 0.06338691804558039
+    },
+    {
+      "epoch": 13,
+      "proposal_train": 0.06926767416298389,
+      "critic_train": 0.05937891093393167,
+      "proposal_val": 0.0688159342855215,
+      "critic_val": 0.06363164689391851
+    },
+    {
+      "epoch": 14,
+      "proposal_train": 0.06900535970926285,
+      "critic_train": 0.06321433503180743,
+      "proposal_val": 0.06987203061580657,
+      "critic_val": 0.06817906703799963
+    },
+    {
+      "epoch": 15,
+      "proposal_train": 0.06752805026868978,
+      "critic_train": 0.05753634509940942,
+      "proposal_val": 0.06730267405509949,
+      "critic_val": 0.06272876095026732
+    },
+    {
+      "epoch": 16,
+      "proposal_train": 0.06772527520855268,
+      "critic_train": 0.06227446595827738,
+      "proposal_val": 0.07137757577002049,
+      "critic_val": 0.06518578790128231
+    },
+    {
+      "epoch": 17,
+      "proposal_train": 0.06604248446722825,
+      "critic_train": 0.055669965657095116,
+      "proposal_val": 0.06438340991735458,
+      "critic_val": 0.06611960865557194
+    },
+    {
+      "epoch": 18,
+      "proposal_train": 0.06431963592767716,
+      "critic_train": 0.0580701199049751,
+      "proposal_val": 0.0635452013462782,
+      "critic_val": 0.07090746704488993
+    },
+    {
+      "epoch": 19,
+      "proposal_train": 0.06303899064660072,
+      "critic_train": 0.05424600833406051,
+      "proposal_val": 0.06199484765529632,
+      "critic_val": 0.05520515032112598
+    },
+    {
+      "epoch": 20,
+      "proposal_train": 0.06140355964501699,
+      "critic_train": 0.060546861651043095,
+      "proposal_val": 0.0609883040189743,
+      "critic_val": 0.06336780395358801
+    }
+  ],
+  "seconds": 74.82990476399937,
+  "seed": 90210,
+  "base_sha256": "11e20a777be399fb78d20e6fd02a645137cb3fe31be08b7385997944c15b6604",
+  "manifest_sha256": "a9db99deaf27e33d6807bcfc020b9279a0bd16706b6aab06e9325abc3dc26639"
+}

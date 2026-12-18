@@ -1,0 +1,8 @@
+{
+  "stride_ticks": 4,
+  "aspect": 1.7777777777777777,
+  "shots": [
+    {"id":"wide","subjects":["table","vase","brass","sculpture"],"duration_ticks":120,"size":"wide","angle":"left","move":"push","note":"Establish the world"},
+    {"id":"close","subjects":["sculpture"],"duration_ticks":120,"size":"close","angle":"right","move":"orbit","track":"sculpture","note":"Observe motion without resetting the world"}
+  ]
+}

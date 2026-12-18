@@ -1,0 +1,17 @@
+{
+  "demo_creature": {
+    "description": "fictional articulated character with a small face, arm and skin mesh",
+    "joints": [{"id":"arm","offset":[0.3,0,0.25],"axis":[0,1,0],"limits":[-1.5,1.5],"stiffness":10,"damping":2}],
+    "parts": [
+      {"id":"body","half":[0.32,0.22,0.45],"material":{"color":[0.24,0.45,0.75],"roughness":0.8}},
+      {"id":"head","offset":[0,0,0.61],"half":[0.27,0.23,0.28],"material":{"color":[0.75,0.52,0.38],"skin_scatter":0.6}},
+      {"id":"eye_l","offset":[-0.1,-0.21,0.67],"half":[0.045,0.035,0.055],"collision":false,"material":{"color":[0.08,0.08,0.08]}},
+      {"id":"eye_r","offset":[0.1,-0.21,0.67],"half":[0.045,0.035,0.055],"collision":false,"material":{"color":[0.08,0.08,0.08]}},
+      {"id":"mouth","primitive":"mesh","half":[1,1,1],"collision":false,"material":{"color":[0.45,0.1,0.1]},"mesh":{"vertices":[[-0.09,-0.22,0.53],[0.09,-0.22,0.53],[0,-0.24,0.50]],"faces":[[0,1,2]],"uv":[[0,0],[1,0],[0.5,1]],"morphs":{"joy":[[0,0,0.035],[0,0,0.035],[0,0,-0.02]]}}},
+      {"id":"arm_proxy","joint":"arm","offset":[0.22,0,0],"half":[0.25,0.08,0.08],"visible":false,"mass":0.3},
+      {"id":"arm_mesh","primitive":"mesh","collision":false,"half":[1,1,1],"material":{"color":[0.75,0.52,0.38],"skin_scatter":0.5},"mesh":{"vertices":[[0.3,0,0.18],[0.75,0,0.19],[0.75,0,0.32],[0.3,0,0.32]],"faces":[[0,1,2],[0,2,3]],"uv":[[0,0],[1,0],[1,1],[0,1]],"skin":[{"__root__":1},{"arm":1},{"arm":1},{"__root__":1}]}}
+    ],
+    "emotion_motors":{"joy":{"arm":0.4}}
+  },
+  "ring": {"description":"torus ring","parts":[{"id":"body","primitive":"sdf_torus","half":[0.5,0.5,0.5],"material":{"color":[0.8,0.62,0.2],"metallic":0.9,"roughness":0.2}}]}
+}

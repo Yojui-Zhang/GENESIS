@@ -1,0 +1,408 @@
+{
+  "mode": "super-resolution from target-derived coarse samples, not text generation; same coarse input for both paths",
+  "dataset_sha256": "dc5f47967cda0a4e263265813c656bcceaefdf4858b22e2c446d100f842ae635",
+  "summary": [
+    {
+      "method": "trilinear",
+      "count": 10,
+      "valid": 10,
+      "mean_iou": 0.9105796438473078,
+      "mean_fscore_all": 0.5960619155492889,
+      "mean_chamfer_valid_only": 0.023686527364878404,
+      "mean_normal_angle_valid_only": 14.912102402137828,
+      "mean_field_mae": 0.004260693571995944
+    },
+    {
+      "method": "continuous",
+      "count": 10,
+      "valid": 10,
+      "mean_iou": 0.9178690114154427,
+      "mean_fscore_all": 0.599283592786225,
+      "mean_chamfer_valid_only": 0.023385525463976695,
+      "mean_normal_angle_valid_only": 14.529575689289661,
+      "mean_field_mae": 0.0041704424656927586
+    }
+  ],
+  "rows": [
+    {
+      "id": "detail_00020",
+      "family": "fluted vase",
+      "method": "trilinear",
+      "field_mae": 0.003836683928966522,
+      "occupancy_iou": 0.7972175379426644,
+      "valid": true,
+      "chamfer_l1": 0.029757045538678355,
+      "surface_fscore": 0.3981478821997549,
+      "normal_angle_deg": 23.94305693817834,
+      "topology": {
+        "vertices": 7600,
+        "faces": 15196,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 5.3924766956939605
+      }
+    },
+    {
+      "id": "detail_00020",
+      "family": "fluted vase",
+      "method": "continuous",
+      "field_mae": 0.0037833000533282757,
+      "occupancy_iou": 0.7901341828361811,
+      "valid": true,
+      "chamfer_l1": 0.028786464136731783,
+      "surface_fscore": 0.42675278443220827,
+      "normal_angle_deg": 23.934688668727592,
+      "topology": {
+        "vertices": 7750,
+        "faces": 15496,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 5.484968675217884
+      }
+    },
+    {
+      "id": "detail_00021",
+      "family": "ribbed ring",
+      "method": "trilinear",
+      "field_mae": 0.005296460352838039,
+      "occupancy_iou": 0.8842010771992819,
+      "valid": true,
+      "chamfer_l1": 0.022137353412175858,
+      "surface_fscore": 0.6437979948805461,
+      "normal_angle_deg": 19.760638634121964,
+      "topology": {
+        "vertices": 4480,
+        "faces": 8960,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.1769387724451663
+      }
+    },
+    {
+      "id": "detail_00021",
+      "family": "ribbed ring",
+      "method": "continuous",
+      "field_mae": 0.005205597262829542,
+      "occupancy_iou": 0.9027401711253114,
+      "valid": true,
+      "chamfer_l1": 0.022265567232726345,
+      "surface_fscore": 0.6367093887797163,
+      "normal_angle_deg": 19.342070991734932,
+      "topology": {
+        "vertices": 4866,
+        "faces": 9732,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.3031957830231096
+      }
+    },
+    {
+      "id": "detail_00022",
+      "family": "ribbed ellipsoid",
+      "method": "trilinear",
+      "field_mae": 0.0018725170521065593,
+      "occupancy_iou": 0.9646766169154228,
+      "valid": true,
+      "chamfer_l1": 0.020729140046692095,
+      "surface_fscore": 0.6984841947745544,
+      "normal_angle_deg": 10.594787410265313,
+      "topology": {
+        "vertices": 4616,
+        "faces": 9228,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.137445617888383
+      }
+    },
+    {
+      "id": "detail_00022",
+      "family": "ribbed ellipsoid",
+      "method": "continuous",
+      "field_mae": 0.0018169833347201347,
+      "occupancy_iou": 0.9695657552888779,
+      "valid": true,
+      "chamfer_l1": 0.020446983951927178,
+      "surface_fscore": 0.703610231609993,
+      "normal_angle_deg": 10.31729682029836,
+      "topology": {
+        "vertices": 4684,
+        "faces": 9364,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.1665075274206576
+      }
+    },
+    {
+      "id": "detail_00023",
+      "family": "grooved double lobe",
+      "method": "trilinear",
+      "field_mae": 0.00886504352092743,
+      "occupancy_iou": 0.9280544912728821,
+      "valid": true,
+      "chamfer_l1": 0.024271432516113668,
+      "surface_fscore": 0.5722152137105375,
+      "normal_angle_deg": 17.26750871045023,
+      "topology": {
+        "vertices": 5296,
+        "faces": 10588,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.630953304382657
+      }
+    },
+    {
+      "id": "detail_00023",
+      "family": "grooved double lobe",
+      "method": "continuous",
+      "field_mae": 0.008852335624396801,
+      "occupancy_iou": 0.9311293308648506,
+      "valid": true,
+      "chamfer_l1": 0.024691484238467547,
+      "surface_fscore": 0.5673790306314543,
+      "normal_angle_deg": 17.079488466324012,
+      "topology": {
+        "vertices": 5356,
+        "faces": 10708,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.6622694688769055
+      }
+    },
+    {
+      "id": "detail_00024",
+      "family": "smooth ellipsoid",
+      "method": "trilinear",
+      "field_mae": 0.0014220539014786482,
+      "occupancy_iou": 0.98301393728223,
+      "valid": true,
+      "chamfer_l1": 0.020816847403947635,
+      "surface_fscore": 0.677734375,
+      "normal_angle_deg": 3.438821558152396,
+      "topology": {
+        "vertices": 5032,
+        "faces": 10060,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.3838446850388024
+      }
+    },
+    {
+      "id": "detail_00024",
+      "family": "smooth ellipsoid",
+      "method": "continuous",
+      "field_mae": 0.001191203249618411,
+      "occupancy_iou": 0.9979872708480662,
+      "valid": true,
+      "chamfer_l1": 0.020531233731414217,
+      "surface_fscore": 0.6766785460633117,
+      "normal_angle_deg": 2.8394886813528197,
+      "topology": {
+        "vertices": 5074,
+        "faces": 10144,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.419499104717758
+      }
+    },
+    {
+      "id": "detail_00045",
+      "family": "fluted vase",
+      "method": "trilinear",
+      "field_mae": 0.0038645807653665543,
+      "occupancy_iou": 0.7938650306748466,
+      "valid": true,
+      "chamfer_l1": 0.030379846689964067,
+      "surface_fscore": 0.3869553430599369,
+      "normal_angle_deg": 23.643760274487203,
+      "topology": {
+        "vertices": 7808,
+        "faces": 15612,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 5.626632660373228
+      }
+    },
+    {
+      "id": "detail_00045",
+      "family": "fluted vase",
+      "method": "continuous",
+      "field_mae": 0.0038142106495797634,
+      "occupancy_iou": 0.7989507213790519,
+      "valid": true,
+      "chamfer_l1": 0.02922236789949408,
+      "surface_fscore": 0.4022844925667476,
+      "normal_angle_deg": 23.068871484852902,
+      "topology": {
+        "vertices": 8294,
+        "faces": 16584,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 5.7173601236186595
+      }
+    },
+    {
+      "id": "detail_00046",
+      "family": "ribbed ring",
+      "method": "trilinear",
+      "field_mae": 0.005306651350110769,
+      "occupancy_iou": 0.8862745098039215,
+      "valid": true,
+      "chamfer_l1": 0.022312246491053442,
+      "surface_fscore": 0.6488196012039127,
+      "normal_angle_deg": 19.023713602295487,
+      "topology": {
+        "vertices": 4400,
+        "faces": 8800,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.0844851746436683
+      }
+    },
+    {
+      "id": "detail_00046",
+      "family": "ribbed ring",
+      "method": "continuous",
+      "field_mae": 0.005211498588323593,
+      "occupancy_iou": 0.8981459472308058,
+      "valid": true,
+      "chamfer_l1": 0.021825871074103102,
+      "surface_fscore": 0.6537994772218073,
+      "normal_angle_deg": 18.975732488997668,
+      "topology": {
+        "vertices": 4510,
+        "faces": 9020,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.2124308464877784
+      }
+    },
+    {
+      "id": "detail_00047",
+      "family": "ribbed ellipsoid",
+      "method": "trilinear",
+      "field_mae": 0.0017938525415956974,
+      "occupancy_iou": 0.972243940578577,
+      "valid": true,
+      "chamfer_l1": 0.022558493606923996,
+      "surface_fscore": 0.6323106449083011,
+      "normal_angle_deg": 9.12645790005904,
+      "topology": {
+        "vertices": 5504,
+        "faces": 11004,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.716565912536006
+      }
+    },
+    {
+      "id": "detail_00047",
+      "family": "ribbed ellipsoid",
+      "method": "continuous",
+      "field_mae": 0.0017167972400784492,
+      "occupancy_iou": 0.9749963586930136,
+      "valid": true,
+      "chamfer_l1": 0.02203362552533969,
+      "surface_fscore": 0.6325569579795446,
+      "normal_angle_deg": 8.746558781370254,
+      "topology": {
+        "vertices": 5544,
+        "faces": 11084,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.750549824991622
+      }
+    },
+    {
+      "id": "detail_00048",
+      "family": "grooved double lobe",
+      "method": "trilinear",
+      "field_mae": 0.008891944773495197,
+      "occupancy_iou": 0.9159713945172825,
+      "valid": true,
+      "chamfer_l1": 0.023495796242553577,
+      "surface_fscore": 0.6039786435175829,
+      "normal_angle_deg": 18.729978257905614,
+      "topology": {
+        "vertices": 4608,
+        "faces": 9212,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.1103459492489107
+      }
+    },
+    {
+      "id": "detail_00048",
+      "family": "grooved double lobe",
+      "method": "continuous",
+      "field_mae": 0.0088811619207263,
+      "occupancy_iou": 0.918620995783088,
+      "valid": true,
+      "chamfer_l1": 0.023447828053915293,
+      "surface_fscore": 0.6104761220511795,
+      "normal_angle_deg": 18.093739279444616,
+      "topology": {
+        "vertices": 4640,
+        "faces": 9276,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.141463649109605
+      }
+    },
+    {
+      "id": "detail_00049",
+      "family": "smooth ellipsoid",
+      "method": "trilinear",
+      "field_mae": 0.0014571475330740213,
+      "occupancy_iou": 0.9802779022859704,
+      "valid": true,
+      "chamfer_l1": 0.020407071700681345,
+      "surface_fscore": 0.6981752622377623,
+      "normal_angle_deg": 3.5923007354626852,
+      "topology": {
+        "vertices": 4992,
+        "faces": 9980,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.3833611125772984
+      }
+    },
+    {
+      "id": "detail_00049",
+      "family": "smooth ellipsoid",
+      "method": "continuous",
+      "field_mae": 0.0012313367333263159,
+      "occupancy_iou": 0.9964193801051807,
+      "valid": true,
+      "chamfer_l1": 0.02060382879564771,
+      "surface_fscore": 0.6825888965262875,
+      "normal_angle_deg": 2.8978212297934522,
+      "topology": {
+        "vertices": 5068,
+        "faces": 10132,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "area": 3.4180571929458132
+      }
+    }
+  ]
+}

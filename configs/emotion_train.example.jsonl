@@ -1,0 +1,4 @@
+{"family":"gift","split":"train","event":"A friend gives the fictional character a thoughtful gift.","previous":{},"target":{"joy":0.8,"trust":0.6,"surprise":0.5}}
+{"family":"danger","split":"train","event":"The character hears a threatening noise nearby.","previous":{},"target":{"fear":0.9,"stress":0.6}}
+{"family":"loss","split":"train","event":"The character loses a treasured object.","previous":{},"target":{"sadness":0.8,"stress":0.4}}
+{"family":"rest","split":"val","event":"The character reaches a quiet safe room after a long walk.","previous":{"stress":0.7},"target":{"joy":0.4,"stress":0.2,"trust":0.3}}

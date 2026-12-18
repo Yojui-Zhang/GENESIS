@@ -1,0 +1,197 @@
+"""Trainable, text-conditioned, continuous coarse geometry. No exemplar retrieval at inference."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import math
+from pathlib import Path
+import json
+import re
+
+import numpy as np
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+from ..data import digest
+from ..model import text_features
+
+FORM='metric-latent-flow-v1'
+CODEC='metric-field-codec-v1'
+SIDE=32
+PITCH=2/(SIDE-1)
+SCALE=PITCH*3.5
+LATENT=12
+TEXT=512
+PROMPTS=Path('configs/household_prompts.json')
+
+
+def rearrange(x: torch.Tensor,inverse: bool=False) -> torch.Tensor:
+    if inverse:
+        return x.reshape(-1,4,4,4,8,8,8).permute(0,4,1,5,2,6,3).reshape(-1,1,SIDE,SIDE,SIDE)
+    return x.reshape(-1,8,4,8,4,8,4).permute(0,2,4,6,1,3,5).reshape(-1,64,8,8,8)
+
+
+class Local(nn.Module):
+    def __init__(self,width: int):
+        super().__init__()
+        self.layers=nn.Sequential(nn.SiLU(),nn.Conv3d(width,width,3,padding=1),
+                                  nn.SiLU(),nn.Conv3d(width,width,1))
+
+    def forward(self,x: torch.Tensor) -> torch.Tensor:
+        return x+self.layers(x)
+
+
+class MetricCodec(nn.Module):
+    def __init__(self,width: int=64):
+        super().__init__()
+        self.encoder=nn.Sequential(nn.Conv3d(64,width,1),Local(width),Local(width),
+                                   nn.Conv3d(width,LATENT-1,1),nn.Tanh())
+        self.decoder=nn.Sequential(nn.Conv3d(LATENT,width,1),Local(width),Local(width),
+                                   nn.Conv3d(width,64,1))
+        self.width=width
+
+    def encode(self,x: torch.Tensor) -> torch.Tensor:
+        patches=rearrange((x/SCALE).clamp(-1,1))
+        # Pass through the low frequency signed distance; learn local detail.
+        mean=patches.mean(dim=1,keepdim=True)
+        return torch.cat((mean,self.encoder(patches)),dim=1)
+
+    def decode(self,z: torch.Tensor) -> torch.Tensor:
+        return SCALE*rearrange(self.decoder(z)+z[:,:1],inverse=True)
+
+    def forward(self,x: torch.Tensor) -> torch.Tensor:
+        latent=self.encode(x)
+        if self.training:
+            latent=latent+.012*torch.randn_like(latent)
+        return self.decode(latent)
+
+
+def reconstruction(pred: torch.Tensor,target: torch.Tensor) -> torch.Tensor:
+    """Loss on metric distances and derivatives; no surface extraction in this objective."""
+    delta=(pred-target.clamp(-SCALE,SCALE))/PITCH
+    weight=.05+(1-target.abs()/SCALE).clamp(0,1).square()
+    terms=(delta.square()+.01**2).sqrt()
+    for d in (2,3,4):
+        terms=terms+.24*(delta-delta.roll(1,d)).abs()
+    return ((terms*weight).flatten(1).sum(1)/weight.flatten(1).sum(1)).mean()
+
+
+class FiLMBlock(nn.Module):
+    def __init__(self,width: int):
+        super().__init__()
+        self.modulate=nn.Linear(128,2*width)
+        self.norm=nn.GroupNorm(8,width,affine=False)
+        self.body=nn.Sequential(nn.SiLU(),nn.Conv3d(width,width,3,padding=1),
+                                nn.GroupNorm(8,width),nn.SiLU(),nn.Conv3d(width,width,3,padding=1))
+
+    def forward(self,x: torch.Tensor,h: torch.Tensor) -> torch.Tensor:
+        gain,bias=self.modulate(h)[:,:,None,None,None].chunk(2,dim=1)
+        return x+self.body((1+gain)*self.norm(x)+bias)
+
+
+class FormFlow(nn.Module):
+    """Global spatial condition at 4³ and local corrections at 8³."""
+    def __init__(self,width: int=32):
+        super().__init__()
+        if width not in (16,24,32,48,64):
+            raise ValueError('unsupported flow width')
+        self.width=width
+        self.register_buffer('freq',math.pi*torch.arange(1,9,dtype=torch.float),persistent=False)
+        axis=torch.linspace(-1,1,8)
+        self.register_buffer('xyz',torch.stack(torch.meshgrid(axis,axis,axis,indexing='ij'))[None],persistent=False)
+        self.text=nn.Sequential(nn.Linear(TEXT,128),nn.SiLU(),nn.Linear(128,128))
+        self.time=nn.Sequential(nn.Linear(17,128),nn.SiLU(),nn.Linear(128,128))
+        self.spatial=nn.Linear(128,16*4**3)
+        self.inlet=nn.Conv3d(LATENT+3,width,3,padding=1)
+        self.high=FiLMBlock(width)
+        self.down=nn.Conv3d(width,2*width-16,2,2)
+        self.center=nn.ModuleList(FiLMBlock(2*width) for _ in range(3))
+        self.up=nn.ConvTranspose3d(2*width,width,2,2)
+        self.low=FiLMBlock(width)
+        self.head=nn.Sequential(nn.GroupNorm(8,width),nn.SiLU(),nn.Conv3d(width,LATENT,3,padding=1))
+        nn.init.zeros_(self.head[-1].weight)
+        nn.init.zeros_(self.head[-1].bias)
+
+    def forward(self,z: torch.Tensor,t: torch.Tensor,c: torch.Tensor) -> torch.Tensor:
+        phase=t[:,None]*self.freq
+        text=self.text(c*8.)
+        h=self.time(torch.cat([t[:,None],phase.sin(),phase.cos()],1))+text
+        bias=self.spatial(text).reshape(-1,16,4,4,4)
+        x=self.inlet(torch.cat((z,self.xyz.expand(len(z),-1,-1,-1,-1)),dim=1))
+        skip=self.high(x,h)
+        x=torch.cat([self.down(skip),bias],dim=1)
+        for op in self.center:
+            x=op(x,h)
+        return self.head(self.low(skip+self.up(x),h))
+
+
+@dataclass
+class FormBatch:
+    field: torch.Tensor
+    words: torch.Tensor
+    objects: list[str]
+
+
+def records(root: Path,split: str) -> list[dict]:
+    if split not in {'train','val','test','unseen'}:
+        raise ValueError('invalid dataset split')
+    m=json.loads((root/'manifest.json').read_text())
+    if m['format']!='household-tsdf-v1' or m['side']!=SIDE or m['axis']!='x,-z,y':
+        raise ValueError('bad field dataset')
+    seen=set()
+    supervised=set()
+    novel=set()
+    examples=[]
+    for row in m['records']:
+        if 'rejected' in row:
+            continue
+        src=row['source']
+        if not re.fullmatch('njc-household-[0-9]{5}',src['id']):
+            raise ValueError('invalid object ID')
+        for k in [src['id'],src['sha256'],row['hashes']['field.npy']]:
+            if k in seen:
+                raise ValueError('repeated shape')
+            seen.add(k)
+        (novel if src['split']=='unseen' else supervised).add(src['object'])
+        if src['split']==split:
+            examples.append(row)
+    if not examples or novel & supervised:
+        raise ValueError('empty or leaking split')
+    return examples
+
+
+def learning_batch(root: Path,split: str,device: torch.device) -> FormBatch:
+    if split not in ('train','val'):
+        raise ValueError('evaluation-only split')
+    terms=json.loads(PROMPTS.read_text())
+    names,fields,prompts=[],[],[]
+    for row in records(root,split):
+        src=row['source']
+        path=root/src['id']/'field.npy'
+        if not path.resolve().is_relative_to(root.resolve()) or digest(path)!=row['hashes']['field.npy']:
+            raise ValueError('untrusted field')
+        v=np.load(path,allow_pickle=False)
+        if v.shape!=(SIDE,)*3 or not np.isfinite(v).all():
+            raise ValueError('invalid geometry')
+        fields.append(v)
+        key=src['object']
+        names.append(key)
+        prompts.extend([key,src['caption'],*terms[key][:2]])
+    features=text_features(prompts,TEXT,device).reshape(-1,4,TEXT)
+    return FormBatch(torch.from_numpy(np.stack(fields)[:,None]).to(device),features,names)
+
+
+def augment(x: torch.Tensor,symmetry: int) -> torch.Tensor:
+    if not 0<=symmetry<8:
+        raise ValueError('invalid symmetry')
+    x=torch.rot90(x,symmetry%4,dims=(2,3))
+    return x.flip(2) if symmetry>=4 else x
+
+
+def load_codec(path: Path) -> MetricCodec:
+    data=torch.load(path,map_location='cpu',weights_only=True)
+    if data['format']!=CODEC:
+        raise ValueError('codec version')
+    net=MetricCodec(data['width'])
+    net.load_state_dict(data['state'])
+    return net.eval()

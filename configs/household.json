@@ -1,0 +1,36 @@
+{
+  "dataset": "leejason2025/njc-household",
+  "revision": "2c716f9086bd0f7b0e3abae68609ded6556a335a",
+  "license": "CC-BY-4.0",
+  "credit": "\"Household Objects: Verified 3D\" by notjustchairs.ai, CC-BY-4.0.",
+  "metadata": {
+    "README.md": "23c05317e9934862d063ec0cc9688fbf1510a95b984838b866e50b993e433e8c",
+    "LICENSE": "ae82b1a57befe256a305f14a71da5183c64c6a5a9fa377d0f8f3738ef0ce9a54",
+    "THIRD-PARTY-LICENSES.md": "f7d21de92ccb71456c84f6fb2ea88dfc28243714d4964271ef9bcea4b5ccd4b9",
+    "metadata.jsonl": "fad3cc95526ca48692b11bdb6a28e48ec4a15abdf56999c2df7afddf96c054bd"
+  },
+  "classes": [
+    "bar stool",
+    "step stool",
+    "folding chair",
+    "entryway bench",
+    "small bookshelf",
+    "round side table",
+    "pouf ottoman",
+    "end table with shelf",
+    "decorative bowl",
+    "decorative pitcher",
+    "decorative urn",
+    "table vase",
+    "table lamp",
+    "candelabra",
+    "taper candlestick",
+    "toy storage bin",
+    "storage canister",
+    "file storage box"
+  ],
+  "unseen": [
+    "console table",
+    "lidded ginger jar"
+  ]
+}
