@@ -1,5 +1,6 @@
 #include "drape.hpp"
 #include "../verified_bytes.hpp"
+#include "../contact_tree.hpp"
 #include <numeric>
 #include <cstring>
 #include <map>
@@ -175,7 +176,10 @@ Mesh refineDrape(Mesh candidate,const Field& prediction,int n,const Drape& cfg,
                  const Collider& body,JsonV& trace){
     using namespace layer;
     check(cfg.refinements>=0 && cfg.refinements<=12,"invalid garment refinement budget");
+    check(cfg.regularize>=0 && cfg.regularize<=.8 && (!cfg.regularize || cfg.local),"invalid regularization");
+    trace["regularize"]=cfg.regularize;
     trace["iterations"]=cfg.refinements;
+    trace["mode"]=cfg.local?"local-gap":"global-step";
     trace["history"]=JsonV(Json::arrayValue);
     if(!cfg.refinements)return candidate;
     const double pitch=1.92/n;
@@ -191,7 +195,13 @@ Mesh refineDrape(Mesh candidate,const Field& prediction,int n,const Drape& cfg,
     double previous=score(candidate);
     trace["initial_mean_score"]=previous;
     const auto size=candidate.points.size();
+    contact::detail::Tree shell;
+    if(cfg.local){
+        shell.mesh=candidate;
+        shell.init();
+    }
     std::vector<Vec> normal(size),shift(size),avg(size);
+    std::vector<double> stability(size);
     std::vector<int> degree(size);
     for(auto f:candidate.faces)for(int i:f)degree[i]+=2;
     auto normalize=[](Vec& v){
@@ -219,6 +229,7 @@ Mesh refineDrape(Mesh candidate,const Field& prediction,int n,const Drape& cfg,
         for(size_t i=0;i<size;++i){
             auto& p=candidate.points[i];auto& v=normal[i];
             double stable=std::clamp((dot(v,v)-.6)*2.5,0.,1.);
+            stability[i]=stable;
             normalize(v);
             double orig=sample(prediction,p);
             // A clipped internal face need not point towards a density peak.
@@ -235,34 +246,88 @@ Mesh refineDrape(Mesh candidate,const Field& prediction,int n,const Drape& cfg,
             for(int d=0;d<3;++d)shift[i][d]=-v[d]*travel;
         }
         mix(shift,.3);mix(shift,.4);
+        if(cfg.regularize>0){
+            // Dampen changes of curvature within coherent patches. On folded
+            // hems smoothing both sheets together would erase the boundary.
+            auto next=candidate.points;
+            for(size_t i=0;i<size;++i)for(int d=0;d<3;++d)next[i][d]+=shift[i][d];
+            mix(next,0.);
+            for(size_t i=0;i<size;++i){
+                Vec diff=minus(minus(next[i],candidate.points[i]),shift[i]);
+                double along=dot(diff,normal[i]);
+                for(int d=0;d<3;++d)
+                    shift[i][d]+=cfg.regularize*stability[i]*(.2*diff[d]+.8*along*normal[i][d]);
+                double scale=std::max(1.,std::sqrt(dot(shift[i],shift[i]))/(.34*pitch));
+                for(double& v:shift[i])v/=scale;
+            }
+        }
         JsonV trial;
+        if(cfg.local){
+            shell.mesh.points=candidate.points;
+            shell.refit();
+            contact::Options opt;
+            contact::detail::Work work{opt};
+            int limited=0;
+            for(size_t i=0;i<size;++i){
+                double move=std::sqrt(dot(shift[i],shift[i]));
+                const auto& p=candidate.points[i];
+                if(move<=1.e-10)continue;
+                double search=.001+move/.38;
+                double gap=std::sqrt(shell.oppositeSquared(p,normal[i],search*search,work));
+                double safe=std::max(0.,.38*(gap-.001));
+                if(fit)safe=std::min(safe,std::max(0.,sample(body.sdf,p)-cfg.gap-.0015));
+                if(safe<move-1.e-10){
+                    for(double& d:shift[i])d*=safe/move;
+                    ++limited;
+                }
+            }
+            trial["limited_vertices"]=limited;
+        }
         trial["accepted"]=false;
         for(double alpha:{1.,.5,.25,.125}){
             Mesh proposed=candidate;
-            double maxMove=0.;
+            std::vector<double> factor(size,alpha);
             for(size_t i=0;i<size;++i){
-                double amount=alpha;
-                if(fit && sample(body.sdf,candidate.points[i])<cfg.gap+.0015)amount=0;
-                for(int d=0;d<3;++d)proposed.points[i][d]+=amount*shift[i][d];
-                maxMove=std::max(maxMove,amount*std::sqrt(dot(shift[i],shift[i])));
+                if(fit && sample(body.sdf,candidate.points[i])<cfg.gap+.0015)factor[i]=0;
             }
-            double next=score(proposed);
-            if(next<=previous+1.e-5 || maxMove<1.e-6)break;
             const auto& a=candidate.points;
-            const auto& b=proposed.points;
+            auto& b=proposed.points;
             bool flip=false;
-            for(auto f:candidate.faces){
-                Vec x=cross(minus(a[f[1]],a[f[0]]),minus(a[f[2]],a[f[0]]));
-                Vec y=cross(minus(b[f[1]],b[f[0]]),minus(b[f[2]],b[f[0]]));
-                if(dot(x,y)<.05*dot(x,x)){flip=true;break;}
+            int throttles=0;
+            double maxMove=0.;
+            for(int attempt=0;attempt<(cfg.local?8:1);++attempt){
+                flip=false;maxMove=0;
+                for(size_t i=0;i<size;++i){
+                    for(int d=0;d<3;++d)b[i][d]=a[i][d]+factor[i]*shift[i][d];
+                    maxMove=std::max(maxMove,factor[i]*std::sqrt(dot(shift[i],shift[i])));
+                }
+                for(auto f:candidate.faces){
+                    Vec x=cross(minus(a[f[1]],a[f[0]]),minus(a[f[2]],a[f[0]]));
+                    Vec y=cross(minus(b[f[1]],b[f[0]]),minus(b[f[2]],b[f[0]]));
+                    if(dot(x,y)<(cfg.local?.25:.05)*dot(x,x)){
+                        flip=true;
+                        if(!cfg.local)break;
+                        ++throttles;
+                        for(int j:f)factor[j]*=.4;
+                    }
+                }
+                if(!flip)break;
             }
             if(flip){trial["rejected"].append("fold");continue;}
+            double next=score(proposed);
+            if(next<=previous+1.e-5 || maxMove<1.e-6)break;
             JsonV verification;
             try{verification=auditDrape(proposed,body);}
             catch(const std::domain_error&){trial["rejected"].append("degenerate");continue;}
             if(!contact::passed(verification)){
+                if(cfg.local)for(const auto& row:verification["self"]){
+                    if(row["status"]!="FAIL" || row["id"]=="collider")continue;
+                    for(auto key:{"face_a","face_b"})
+                        for(int j:candidate.faces.at(row[key].asInt()))shift[j]=Vec{};
+                }
                 trial["rejected"].append(verification["status"]);continue;
             }
+            if(cfg.local)trial["fold_limits"]=throttles;
             trial["accepted"]=true;trial["max_mm"]=maxMove*1000;
             trial["step_scale"]=alpha;trial["mean_score"]=next;
             candidate=std::move(proposed);previous=next;

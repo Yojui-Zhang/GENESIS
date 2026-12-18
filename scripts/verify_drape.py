@@ -104,12 +104,20 @@ def main():
         assert max(t["max_mm"] for t in accepted) <= 4.081
         checks["iterations"] = len(accepted)
         assert digest(root/"refined"/"scores.f32") == digest(root/"panels"/"scores.f32")
+        local = run(deploy, root/"local", *files, *fit, "--gap-mm", "2", "--push-mm", "2",
+                    "--iso", ".6", "--refine", "4", "--local")
+        assert local["refinement"]["mode"] == "local-gap"
+        assert all(r["accepted"] for r in local["refinement"]["history"])
+        assert sum(r["limited_vertices"] for r in local["refinement"]["history"]) > 0
+        assert local["vertices"] == refined["vertices"] and local["faces"] == refined["faces"]
+        assert digest(root/"local"/"mesh.obj") != digest(root/"refined"/"mesh.obj")
+        checks["local_iterations"] = len(local["refinement"]["history"])
         run(deploy, root/"denied", *files, "--collider", args.collider, "--strict", fail=2)
         for i, bad in enumerate((["--front", root/"front.png", "--back", root/"back.png"],
                                  ["--kind", "unknown"], ["--kind", "skirt", "--style", "not_a_tag"],
                                  ["--kind", "dress", "--steps", "0"], ["--kind", "pants", "--fit"],
                                  [*files, "--max-faces", "10"], [*files, "--refine", "13"],
-                                 ["--sheet", root/"front.png"])):
+                                 ["--sheet", root/"front.png"], [*files, "--local"])):
             run(deploy, root/("invalid"+str(i)), *bad, fail=1)
         corrupt = root/"corrupt"
         shutil.copytree(deploy, corrupt)

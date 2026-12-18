@@ -14,6 +14,8 @@ struct Drape {
     double push=.004;
     int smooth=6;
     int refinements=0;
+    bool local=false;
+    double regularize=0;
     int minFaces=40;
     int maxFaces=600000;
 };

@@ -38,6 +38,7 @@ Args arguments(int argc,char** argv){
         if(key=="--save-raw"){a.raw=true;continue;}
         if(key=="--strict"){a.strict=true;continue;}
         if(key=="--fit"){a.fit=true;continue;}
+        if(key=="--local"){a.extraction.local=true;continue;}
         if(key=="--hull"){a.hull=true;continue;}
         if(key=="--no-preview"){a.preview=false;continue;}
         check(++i<argc,"missing option value");string s=argv[i];
@@ -55,6 +56,7 @@ Args arguments(int argc,char** argv){
         else if(key=="--push-mm")a.extraction.push=real(s,0,200)/1000;
         else if(key=="--smooth")a.extraction.smooth=number(s,0,20);
         else if(key=="--refine")a.extraction.refinements=number(s,0,12);
+        else if(key=="--regularize")a.extraction.regularize=real(s,0,.8);
         else if(key=="--min-faces")a.extraction.minFaces=number(s,0,1000000);
         else if(key=="--max-faces")a.extraction.maxFaces=number(s,4,2000000);
         else if(key=="--seed")a.seed=number(s,0,2147483647);
@@ -66,6 +68,8 @@ Args arguments(int argc,char** argv){
     }
     check(int(a.design.present())+int(!a.prompt.empty())+int(!a.kind.empty())==1,"select exactly one design input");
     check(!a.fit || !a.collider.empty(),"--fit requires --collider");
+    check(!a.extraction.local || a.extraction.refinements>0,"--local needs a refinement budget");
+    check(!a.extraction.regularize || a.extraction.local,"--regularize needs --local");
     check(!a.hull || a.design.present(),"--hull is a design-only baseline");
     check(!a.kind.empty()||a.styles.empty(),"--style requires --kind");
     check(a.design.present() || (a.design.side.empty() && a.design.back.empty() && a.design.palette.empty()),

@@ -220,6 +220,25 @@ public:
     std::vector<Vec> rest;
     std::vector<int> roots;
     Tree()=default;
+    // Approximate available thickness near a surface point. Restrict the
+    // search to faces oriented against the local outward normal. This limits
+    // a proposed step, never replaces a subsequent full intersection query.
+    double oppositeSquared(const Vec& p,const Vec& outward,double limit,Work& work,int i=0)const{
+        const auto& node=nodes[i];
+        if(node.box.squared(p)>=limit)return limit;
+        if(node.left>=0){
+            limit=oppositeSquared(p,outward,limit,work,node.left);
+            return oppositeSquared(p,outward,limit,work,node.right);
+        }
+        for(int k=node.first;k<node.last;++k){
+            work.tick();
+            Tri t=tri(indices[k]);
+            Vec n=normal(t);
+            if(dot(n,outward)<-.32*length(n))
+                limit=std::min(limit,distance2(p,t));
+        }
+        return limit;
+    }
     void vertexFans() const {
         // An edge-manifold mesh can still have two disjoint vertex fans
         // sharing a single index. Such a pinched solid has no valid local side.

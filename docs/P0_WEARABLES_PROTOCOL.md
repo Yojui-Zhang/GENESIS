@@ -28,3 +28,17 @@ Tripo 是外部對照。[Auto Rig](https://developers.tripo3d.com/en/docs/animat
 外部正式對照先凍結模型實際版本、日期、授權、題庫與種子表。使用相同提示詞或檔案雜湊、視角與額外條件、輸出解析度與面數、時間長度與幀率、嘗試次數和後製規則。禁止用有深度的輸入對純影像、用已知骨架對自由生成、用本地開源版本代稱線上 Tripo、用自家生成器給自己打終局品質分數。
 
 以同一題目作配對單位，預先註冊盲評與信賴區間，同時報告失敗率、語意、幾何、穿模、細節、可編輯性、多視角與跨幀一致、物理、重打光及人工偏好。未取得競品輸出、沒有盲評或信賴區間跨過持平界線，一律不得宣稱持平或勝出。已知模型分開總參數、實際啟動參數、權重檔、載入用量、峰值 GPU/RAM、冷啟動、延遲、能耗、重試和外部教師成本。未公開欄位用 null，另列等品質、等資源與同輸入服務對照可驗證的範圍。服務費或參數量不替代品質。
+
+## IDEA-W05 服裝表面局部更新及正式開封協議
+
+2026-12-18。G2/R02/W1。全域縮步被薄層限制。以局部反向面距離約束移動量，再於每個三角形檢查有向面積，局部縮步。法線一致的鄰域可用正則化抑制高頻起伏。控制組和測量詳 [Garment Data](GARMENT_DATA.md)。20 件驗證樣本決定主方案為 fair8_65。程式、權重與碰撞場摘要依序為 `2544afba2fdef161b87d2b758592c4ce82e69f7781511bf903235562a1fa9a35`、`16b675b59bdd7cdea6c5ae15262514bfc7ce7c1f7f5cb2d8bab6a466b37befec`、`c6e4e30445750e9c87cb516d0814c8640c01ec204fd0e4a839542289bf33e865`。輸入固定 160，每題一個候選。執行選項如下。
+
+```bash
+.venv/bin/python scripts/wear_samples.py --test-views --out workspace/p3/wear-test
+.venv/bin/python scripts/score_wear.py workspace/p3/v1/deploy workspace/p3/heldout --split test --data workspace/p3/wear-test --variant hull hull_fit front three flat ridge0 ridge4 fair1_65 fair2_65 fair4_65 fair8_65 front_fair8_65 flat_fair8_65 --original-contacts --workers 4
+.venv/bin/python scripts/summarize_wear.py workspace/p3/heldout/scores.json fair8_65 docs/results_wearables/heldout.json
+```
+
+* 固定全部 165 件，依官方切分。上衣 52、裙子 41、洋裝 52、褲子 17、連身褲 3，主結果逐設計等權。投影對照、單張和三張灰模、三張平塗、相同間距設定與不同精修預算分開。原始真值只給離線評估。視覺外殼對照亦列加入相同身體、門檻、擴張及平滑的版本，無神經距離峰值可精修。
+* 主比較 fair8_65 相對 ridge0。測雙向面積均勻各 8,192 點到三角形距離，種子 291，主指標為平均距離及 F@10mm，另列 F@5/20mm、P95、無向法線、連通件數、體積有效性、成功分母、記憶體及耗時。無輸出 F 計零，距離、法線只算共同輸出。各項差為主方案減對照，按設計重抽 10,000 次給 95% 百分位區間，種子 1729。跨次要比較不作多重顯著性聲明。
+* 原生自交、身體穿透、未完成檢查及獨立 CGAL 對未修正體型的表面交集各自呈現。診斷可保留失敗幾何供計分，嚴格輸出不允許失敗。另報未通過兩種檢查或體積無效即計零的 F@10mm。具備相同體型和相機資訊是額外條件，不能視作自由照片或動態穿著。若整體表面距離及 F 無穩定益處則回退，若法線、結構、穿模退步則保留診斷並追查，不能以平均值宣稱完整達標。

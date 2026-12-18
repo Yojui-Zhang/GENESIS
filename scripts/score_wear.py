@@ -25,6 +25,7 @@ BODY = Path("workspace/p3/body-fit2")
 # All variants see the same framing. Unfitted outputs are also diagnosed against the body.
 VARIANTS = {
     "hull": ["--hull"], "front": [], "three": [], "flat": [],
+    "hull_fit": ["--hull", "--fit", "--gap-mm", "2", "--push-mm", "2", "--smooth", "6", "--iso", ".6"],
     "fit": ["--fit"], "fit0": ["--fit", "--push-mm", "0", "--gap-mm", "3", "--smooth", "8"],
     "fit8": ["--fit", "--push-mm", "8", "--gap-mm", "3", "--smooth", "8"],
     "thin": ["--fit", "--push-mm", "4", "--gap-mm", "3", "--smooth", "8", "--iso", ".63"],
@@ -36,6 +37,11 @@ for _n in (0, 1, 2, 4, 8):
                               "--iso", ".6", "--refine", str(_n)]
     for _condition in ("front", "flat"):
         VARIANTS[f"{_condition}_ridge{_n}"] = VARIANTS[f"ridge{_n}"]
+    if _n:
+        for _prefix in ("", "front_", "flat_"):
+            VARIANTS[f"{_prefix}local{_n}"] = [*VARIANTS[f"ridge{_n}"], "--local"]
+            for _r in (20, 40, 65):
+                VARIANTS[f"{_prefix}fair{_n}_{_r}"] = [*VARIANTS[f"ridge{_n}"], "--local", "--regularize", str(_r/100)]
 
 
 def write_case(dest, x):
@@ -125,7 +131,7 @@ def score(row, *, a, n):
             if a.original_contacts:
                 hits = intersect_other(*original, np.asarray(mesh.vertices), np.asarray(mesh.faces), detect_only=True)
                 info["original_surface_pairs"] = len(hits[0])
-            if key == "hull":
+            if key.startswith("hull"):
                 del info["correct"]
             cases[key] = info
             if a.keep:
