@@ -116,17 +116,17 @@ class FlowLayer(nn.Module):
 class ShapeFlow(nn.Module):
     """Rectified flow with an analytic Gaussian skip and a learned non-Gaussian correction."""
 
-    def __init__(self, width: int = 256):
+    def __init__(self, width: int = 256, dim: int = DIM, text: int = TEXT):
         super().__init__()
         if width not in (128, 192, 256, 384, 512):
             raise ValueError("unsupported shape flow width")
         self.width = width
         self.register_buffer("freq", torch.pi * torch.arange(1, 9, dtype=torch.float), persistent=False)
-        self.text = nn.Sequential(nn.Linear(TEXT, width), nn.SiLU(), nn.Linear(width, width))
+        self.text = nn.Sequential(nn.Linear(text, width), nn.SiLU(), nn.Linear(width, width))
         self.time = nn.Sequential(nn.Linear(17, width), nn.SiLU(), nn.Linear(width, width))
-        self.proj = nn.Linear(DIM, width)
+        self.proj = nn.Linear(dim, width)
         self.layers = nn.ModuleList(FlowLayer(width) for _ in range(4))
-        self.final = nn.Sequential(nn.LayerNorm(width), nn.Linear(width, DIM))
+        self.final = nn.Sequential(nn.LayerNorm(width), nn.Linear(width, dim))
         nn.init.zeros_(self.final[-1].weight)
         nn.init.zeros_(self.final[-1].bias)
 
