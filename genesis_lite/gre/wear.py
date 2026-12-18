@@ -70,10 +70,17 @@ def conv(a, b, stride=1, k=3):
 class Block(nn.Module):
     def __init__(self, a, b, stride=1):
         super().__init__()
+        self.recompute = False
         self.proj = conv(a, b, stride)
         self.body = nn.Sequential(conv(b, b), nn.Conv2d(b, b, 3, padding=1, bias=False), nn.BatchNorm2d(b))
 
     def forward(self, x):
+        if self.recompute and self.training and torch.is_grad_enabled():
+            from .budget import recompute
+            return recompute(self, self._body, x)
+        return self._body(x)
+
+    def _body(self, x):
         x = self.proj(x)
         return F.silu(x + self.body(x))
 

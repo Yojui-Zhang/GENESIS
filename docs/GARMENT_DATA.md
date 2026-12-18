@@ -105,6 +105,22 @@ G2、R12–15。資料已按樣本獨立壓縮及雜湊，直接用 `--workers 4
 
 GTX 1080 Ti，seed 17、160²、2615/173 件、`--epochs 72 --batch 8 --stop-after 1`。比較 [原訓練器](https://github.com/Yojui-Zhang/GENESIS/blob/c475bb9/scripts/train_wear.py) 與按批讀取。PyTorch 峰值 allocated 7,356,133,888 → 1,430,633,472 bytes，GNU time 最高 RSS 6,183,476 → 1,455,708 KiB。含啟動首輪 39.94 → 30.19 秒，含舊流程的一次預載成本。兩次以 `torch.equal` 比較所有模型與 AdamW 張量、亂數、順序與驗證值均一致，場誤差 0.2117774784564972。此對照只改讀取方式。
 
+### 續訓、顯存不足與低記憶體選項
+
+`--batch 8` 是一次更新累積的件數。`--micro-batch 4` 每次前向取四件，尾批按實際件數加權。預設每 100 步、每輪與指定暫停點原子保存 `last.pt`。只載入自己產生的檔案。
+
+```bash
+run=workspace/p4/field-new
+.venv/bin/python scripts/train_wear.py "$run" --save-every 100 --stop-after-steps 193
+.venv/bin/python scripts/train_wear.py "$run" --save-every 100 --resume
+```
+
+* 使用同一資料、模型、批次、裝置類型、精度、重算設定與總輪數。保存當輪打散表、進度、損失累計、CPU/CUDA 亂數、縮批紀錄、模型、優化器與 AMP 狀態，依進度重建學習率。若需要，續訓可顯式降低 micro-batch，BatchNorm 和增強樣本會隨之改變。前向或反向 OOM 時丟棄部分梯度、還原亂數和 BatchNorm，再縮批重試同組索引。優化器更新期間失敗或單件也超限則停止，請由乾淨的 `last.pt` 恢復。此能力限此訓練器。
+* 可選 `--checkpoint-blocks`，用 [PyTorch 非重入式重算](https://docs.pytorch.org/docs/2.7/checkpoint.html) 並隔離統計量。預設 FP32。`--precision fp16` 使用 GradScaler，非有限梯度時降 scale 重試。`--precision bf16` 需原生支援，本機明確拒絕。31 件短跑不能判斷混合精度品質。
+* 舊版與串流版三輪完全相同。新增保護後於 193/981 步中斷再續訓，結束的模型、AdamW、亂數及驗證結果仍相同。以 `torch.cuda.set_per_process_memory_fraction` 限單程序配置器 1,060 MiB，31 件、2 輪真實 OOM 將 8 降至 4，結果與固定 4 一致。固定 4 加重算亦一致，峰值 774,860,800 → 495,906,816 bytes。強制中止、磁碟失敗與恢復契約見 [測試](../tests/test_wear_training.py)。
+
+* 三輪取訓練器計時，舊版整批預載 83.83 秒，只有串流 75.55 秒，加入逐步失敗回復、有限值檢查與存檔後 102.72 秒（含一次重啟，分段累計），再加入一批主機預取的連續跑為 94.11 秒。最後一版峰值 1,430,690,304 bytes。四組末輪指標及狀態張量相同。各一趟的時間含 I/O 波動，不把資源改善當成品質增益。
+
 ## W05　官方測試切分
 
 按 [c3f9179 預先登記](https://github.com/Yojui-Zhang/GENESIS/blob/c3f9179/docs/P0_WEARABLES_PROTOCOL.md) 執行。[全 165 件、13 種配置、配對差與逐件結果](results_wearables/heldout.json) 保留 2 件裁切樣本。中斷後採同一凍結執行檔完整重跑，前 97 件的狀態與三位小數 F 日誌相同，未依結果重選。重現時在評測命令使用 `--binary workspace/p3/locked/fair/bin/genesis-drape` 或核對相同摘要的建置。

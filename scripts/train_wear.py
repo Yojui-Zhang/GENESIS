@@ -11,24 +11,32 @@ import time
 import torch
 
 from genesis_lite.gre.data import digest
-from genesis_lite.gre.wear import BAND, FORMAT, CATEGORIES, LABELS, WearField, load_model, records, labels
+from genesis_lite.gre.budget import AdaptiveStep, random_state, restore_random
+from genesis_lite.gre.wear import BAND, FORMAT, CATEGORIES, LABELS, Block, WearField, load_model, records, labels
 from genesis_lite.gre.wear import read_plane, augment, loss
 from genesis_lite.io import atomic_bytes, save_checkpoint
 from wear_samples import CACHE
 
 
 class Maps:
-    """Keep the index on the host. Only expand the current batch's compressed planes."""
+    """Host index and at most one batch of read-ahead. GPU copies follow the sampler order."""
 
     def __init__(self, root: Path, rows: list[dict], n: int, device: torch.device, pool: ThreadPoolExecutor):
         self.root, self.rows, self.side = root, rows, n
         self.device, self.pool = device, pool
         self.tags = torch.tensor([labels(r) for r in rows])
+        self.pending = None
 
     def __len__(self):
         return len(self.rows)
 
-    def __getitem__(self, idx: torch.Tensor):
+    def prefetch(self, idx: torch.Tensor):
+        key = tuple(idx.tolist())
+        if self.pending is not None:
+            if self.pending[0] == key:
+                return
+            # A smaller OOM retry can invalidate the prediction about the next batch.
+            self.pending = None
         n = self.side
         def allocate(channels):
             return torch.empty((len(idx), channels, n, n), dtype=torch.uint8, pin_memory=self.device.type == "cuda")
@@ -41,9 +49,16 @@ class Maps:
                 src = self.root / (row["id"]+"."+ext)
                 buffer[k].numpy()[:] = read_plane(src, row["hashes"][ext], tuple(buffer.shape[1:]))
 
-        list(self.pool.map(load, enumerate(idx.tolist())))
-        return tuple(buf.to(self.device, non_blocking=True)
-                     for buf in (images, targets, self.tags.index_select(0, idx)))
+        tickets = [self.pool.submit(load, pair) for pair in enumerate(key)]
+        self.pending = key, tickets, (images, targets, self.tags.index_select(0, idx))
+
+    def __getitem__(self, idx: torch.Tensor):
+        self.prefetch(idx)
+        _, tickets, planes = self.pending
+        self.pending = None
+        for ticket in tickets:
+            ticket.result()
+        return tuple(buf.to(self.device, non_blocking=True) for buf in planes)
 
 
 @torch.inference_mode()
@@ -97,6 +112,11 @@ def main(argv=None):
     p.add_argument("--epochs", type=int, default=72)
     p.add_argument("--seed", type=int, default=17)
     p.add_argument("--batch", type=int, default=8)
+    p.add_argument("--micro-batch", type=int, help="examples per forward pass, accumulated to --batch")
+    p.add_argument("--checkpoint-blocks", action="store_true", help="recompute residual block activations")
+    p.add_argument("--precision", choices=("fp32", "fp16", "bf16"), default="fp32")
+    p.add_argument("--save-every", type=int, default=100, help="durable snapshot interval in optimizer steps")
+    p.add_argument("--stop-after-steps", type=int, help="stop at this absolute optimizer step")
     p.add_argument("--width", type=int, default=24)
     p.add_argument("--lr", type=float, default=.0018)
     p.add_argument("--limit", type=int)
@@ -105,7 +125,11 @@ def main(argv=None):
     p.add_argument("--resume", action="store_true")
     p.add_argument("--workers", type=int, default=4, choices=range(1, 9))
     a = p.parse_args(argv)
+    if a.micro_batch is None:
+        a.micro_batch = a.batch
     if not (0 < a.epochs <= 10000 and 1 <= a.batch <= 64 and .0 < a.lr <= .1 and
+            1 <= a.micro_batch <= a.batch and a.save_every > 0 and
+            (a.stop_after_steps is None or a.stop_after_steps > 0) and
             (a.limit is None or a.limit > 0) and (a.stop_after is None or 0 < a.stop_after < a.epochs)):
         p.error("training budget")
     with ThreadPoolExecutor(a.workers) as pool:
@@ -128,62 +152,120 @@ def train_field(a, pool):
                epochs=a.epochs, batch=a.batch, limit=a.limit,
                supervision="draped-mesh-udf", units="m", center=[0, 0, .86], extent=[1.92, .96, 1.92])
     model = WearField(n, a.width).to(device)
+    for block in model.modules():
+        if isinstance(block, Block):
+            block.recompute = a.checkpoint_blocks
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=.0002)
+    step = AdaptiveStep(model, opt, a.micro_batch, a.precision)
     start = time.monotonic()
     rng = torch.Generator(device=device).manual_seed(a.seed+1)
-    best, begin, elapsed = math.inf, 0, 0.
-    if a.resume:
-        saved = torch.load(a.out/"last.pt", map_location="cpu", weights_only=True)
-        if saved["config"] != cfg:
-            raise ValueError("resume config mismatch")
-        model.load_state_dict(saved["state"])
-        opt.load_state_dict(saved["optimizer"])
-        best, begin, elapsed = saved["best"], saved["epoch"], saved["seconds"]
-        rng.set_state(saved["order"])
-        torch.random.set_rng_state(saved["cpu"])
-        if device.type == "cuda":
-            torch.cuda.set_rng_state(saved["cuda"])
-    else:
-        a.out.mkdir(parents=True)
-    print(json.dumps(cfg), flush=True)
     training = Maps(a.data, train[:a.limit], n, device, pool)
     validation = Maps(a.data, val[:a.limit], n, device, pool)
     m = len(training)
-    print("indexed seconds", time.monotonic()-start, "parameters", sum(p.numel() for p in model.parameters()), flush=True)
-    for epoch in range(begin, a.epochs):
+    batches = math.ceil(m/a.batch)
+    if a.stop_after_steps and a.stop_after_steps > batches*a.epochs:
+        raise ValueError("stop beyond run")
+    policy = dict(precision=a.precision, checkpoint_blocks=a.checkpoint_blocks, device=device.type)
+    print(json.dumps(dict(**cfg, policy=policy, micro=a.micro_batch)), flush=True)
+
+    def objective(idx):
+        x, y, tags = training[idx]
+        end = offset + len(idx)
+        if len(idx) == a.batch and end < m and updates+1 != a.stop_after_steps:
+            training.prefetch(order[end:end+a.batch])
+        x, y = augment(x.float()/255, y)
+        return loss(*model(x), y, tags)
+
+    best, elapsed, epoch, offset, updates = math.inf, 0., 0, 0, 0
+    order = None
+    sums = torch.zeros(3, device=device)
+    metrics = {}
+
+    def record():
+        return dict(format=FORMAT, config=cfg, policy=policy, state=model.state_dict(),
+                    epoch=epoch, val=metrics, best=best, steps=updates, seconds=elapsed+time.monotonic()-start)
+
+    def snapshot():
+        save_checkpoint(dict(**record(), optimizer=opt.state_dict(), order=rng.get_state(),
+                             permutation=order, offset=offset, sums=sums, budget=step.state_dict(),
+                             **random_state(device)), a.out/"last.pt")
+
+    if a.resume:
+        saved = torch.load(a.out/"last.pt", map_location="cpu", weights_only=True)
+        default = dict(precision="fp32", checkpoint_blocks=False, device="cuda" if saved["cuda"] is not None else "cpu")
+        if saved["format"] != FORMAT or saved["config"] != cfg or saved.get("policy", default) != policy:
+            raise ValueError("resume config mismatch")
+        model.load_state_dict(saved["state"])
+        opt.load_state_dict(saved["optimizer"])
+        best, epoch, elapsed = saved["best"], saved["epoch"], saved["seconds"]
+        metrics = saved.get("val", {})
+        if "budget" in saved:
+            budget = saved["budget"]
+            budget["micro"] = min(a.micro_batch, budget["micro"])
+            step.load_state_dict(budget)
+            order, offset = saved["permutation"], saved["offset"]
+            sums.copy_(saved["sums"])
+        updates = saved.get("steps", epoch*batches)
+        if not (0 <= epoch <= a.epochs and 0 <= offset <= m and
+                updates == epoch*batches+math.ceil(offset/a.batch) and
+                ((offset == 0 and order is None) or
+                 (epoch < a.epochs and offset > 0 and (offset == m or offset % a.batch == 0) and
+                  order is not None and order.dtype == torch.long and torch.equal(order.sort().values, torch.arange(m))))):
+            raise ValueError("invalid training cursor")
+        if (a.stop_after_steps and a.stop_after_steps <= updates) or (a.stop_after and a.stop_after <= epoch):
+            raise ValueError("stopping point already reached")
+        rng.set_state(saved["order"])
+        restore_random(saved, device)
+        del saved
+    else:
+        a.out.mkdir(parents=True)
+        snapshot()
+
+    while epoch < a.epochs:
         model.train()
-        order = torch.randperm(m, generator=rng, device=device).cpu()
-        sums = torch.zeros(3, device=device)
-        for i, idx in enumerate(order.split(a.batch)):
-            frac = (epoch+i*a.batch/m)/a.epochs
-            lr = a.lr*(.04+.96*(.5+.5*math.cos(math.pi*frac)))*min(1., (1+epoch+i*a.batch/m)/3.)
+        if order is None:
+            order = torch.randperm(m, generator=rng, device=device).cpu()
+        while offset < m:
+            idx = order[offset:offset+a.batch]
+            progress = epoch+offset/m
+            lr = a.lr*(.04+.96*(.5+.5*math.cos(math.pi*progress/a.epochs)))*min(1., (1+progress)/3.)
             for group in opt.param_groups:
                 group["lr"] = lr
-            x, y, tags = training[idx]
-            x, y = augment(x.float()/255, y)
-            opt.zero_grad(set_to_none=True)
-            err, geo, sem = loss(*model(x), y, tags)
-            err.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 2.)
-            opt.step()
-            sums += len(idx)*torch.stack([err.detach(), geo, sem])
-        means = (sums/m).tolist()
+            try:
+                sums += step(idx, objective)
+            except torch.OutOfMemoryError as exc:
+                # AdamW may already have modified parameters. Do not publish this state.
+                raise torch.OutOfMemoryError("exhausted memory, use --resume from last.pt") from exc
+            offset += len(idx)
+            updates += 1
+            if updates % a.save_every == 0 or updates == a.stop_after_steps:
+                snapshot()
+            if updates == a.stop_after_steps:
+                return
+
         modes = ["all", "front", "flat"] if epoch == 0 or (epoch+1)%5 == 0 or epoch == a.epochs-1 else ["all"]
-        metrics = evaluate(model, validation, a.batch, modes)
+        while True:
+            try:
+                metrics = evaluate(model, validation, step.micro, modes)
+                break
+            except torch.OutOfMemoryError:
+                pass
+            step.shrink(len(validation), "validation")
+        means = (sums/m).tolist()
         score = metrics["all"]["field_error"]
         if not all(math.isfinite(v) for v in [score, *means]):
             raise FloatingPointError("nonfinite training")
-        seconds = elapsed+time.monotonic()-start
-        rec = dict(format=FORMAT, config=cfg, state=model.state_dict(), epoch=epoch+1,
-                   val=metrics, best=min(best, score), seconds=seconds)
+        epoch += 1
+        offset, order = 0, None
+        sums.zero_()
         if score < best:
             best = score
-            save_checkpoint(rec, a.out/"best.pt")
-        save_checkpoint(dict(**rec, optimizer=opt.state_dict(), order=rng.get_state(), cpu=torch.random.get_rng_state(),
-                  cuda=torch.cuda.get_rng_state() if device.type == "cuda" else None), a.out/"last.pt")
-        print(json.dumps(dict(epoch=epoch+1, train=means, best=best, val=metrics, seconds=seconds,
+            save_checkpoint(record(), a.out/"best.pt")
+        snapshot()
+        print(json.dumps(dict(epoch=epoch, train=means, best=best, val=metrics, seconds=elapsed+time.monotonic()-start,
+                              steps=updates, **step.state_dict(),
                               peak=torch.cuda.max_memory_allocated() if device.type == "cuda" else 0)), flush=True)
-        if a.stop_after == epoch+1:
+        if a.stop_after == epoch:
             return
     export(a.out, cfg)
 
