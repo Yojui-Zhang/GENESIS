@@ -82,3 +82,73 @@ p=workspace/p4/patch17
 ```
 
 本機 bash scripts/build_runtime.sh 成功，bash scripts/test_cuda.sh 通過 134 項，1 項 Starlette 棄用警告。新流模型曾於第 5 輪暫停再以 --resume 恢復。兩例 C++ 對 PyTorch 最大場差 1.38e−7，內外號差異 0。部署包沿用材質及時間軸專家，未證實聯合學習收益。
+
+## G2 第五輪審查與取捨
+
+本輪程式 [b6f3b0b](https://github.com/Yojui-Zhang/GENESIS/commit/b6f3b0b)。維持 MAB-1.1，優先 G2。以下決策只適用目前的 64³ 家用品實驗。
+
+| 提案 | 處理方式與可推翻條件 |
+|---|---|
+| 重疊融合與全域注意力 | [LoG3D](https://arxiv.org/abs/2511.10040) 的分區重組可借鑑。現有 PatchCodec 使用共享卷積、8³ 空間碼及 4³ 子塊重排，區塊間已有資訊交換。先測跨界誤差與真值斜率監督。獨立分塊解碼才比較重疊融合，禁止跨衣層或鎖區平均。另測 4³ 上的四頭全連接注意力，未測高解析稀疏注意力。 |
+| 部件語法、物理樹與 Δ | 採用部件計畫作下一個受控實驗。先給人工正確計畫測生成上限，再換離線教師輸出測規劃誤差。驗證單位、局部框、父節點、軸向、限位、接觸對與可換件 ID。父子關係需無環，接觸與閉鏈可有環。保留整體輪廓與共享座標。Qwen 蒸餾尚無部件規劃驗收。現用詞及三字元雜湊，CLIP 僅作評估。兩個向量各減同一背景均值不改變兩者的差，餘弦可能改變。先測挖空／填平、加／拆配件的成對操作、非目標漂移與鎖區，再決定是否學習 Δ。 |
+| 有向邊 | [AnySurf FDG-D](https://arxiv.org/abs/2605.26149) 與 [TRELLIS.2 O-Voxel](https://microsoft.github.io/TRELLIS.2/) 分開評估。先做無學習往返，固定記憶體比較開口衣片、雙層、孔及小件的方向、漏面、錯接與厚度。保留實體距離場供查詢。不採信固定減錯 80% 或 UDF 必然損失一半解析度。 |
+| 統一主幹與多種子 | 先共用資料座標與評測。不同來源按資產家族隔離，Tripo 僅作比較，測試用鉸鏈不得混訓。單域與混訓等資源逐域對照後決定共享程度，Adapter 比例待測。閉合物件量水密、自交與非流形，開放衣片量合法邊界。每個部件按預期連通數檢查。跨層需有配對幾何與尺度才計侵入深度。 |
+| 生成中防穿模 | 採用晚期候選投影的實驗方向。早期流狀態是雜訊，接觸樹提供查詢，尚無可直接套用的潛空間梯度。先在固定拓撲與可信層別下比較末端修正、最後數步投影、逐步投影，鎖點不動，逐候選重驗精確交面、最小間隙、姿態掃掠與變形代價，不合格回退。無法由離散檢查保證全時段無穿模。 |
+| 接觸 JEPA | 延後至可重播的持久部件與接觸事件穩定，先驗證跨幀身分及動作反事實。不得由結構草圖自動放行 dynamic，亦未驗證原創性、毫秒成本或自主能力。 |
+| 資源 | GTX 1080 Ti 實跑 FP32。未強開 BF16。此批訓練可駐留，擴量前量測磁碟串流與重算對 RAM、吞吐及重啟一致性的代價。 |
+
+### 注意力生成對照
+
+241 件訓練、36 件驗證，固定編碼器，訓練種子 17。流模型從 1,126,492 增至 1,143,260 參數。320 輪末驗證損失 0.45219 → 0.45126，兩者訓練峰值均為 845,566,976 bytes。兩例原生推理對 PyTorch 最大場差 1.35e−7 以內，內外號差異 0。
+
+[配對記錄](results_layers/p5.json) 中每對數字依序為原版與注意力版。相同 C++ 執行檔、16 步、引導 1.5、無精修、固定離線評分器。240 例是已用過的回歸集，20 類各四種中英文措辭，生成種子 42、43、44。拒絕照算失敗。區間按類別重抽 10,000 次，無法反映不同訓練種子的變異。成本只統計有紀錄者，並行負載不同，不能推論加速。
+
+| 配對 | 有效且水密、無檢出非流形頂點與自交 | 單連通體 | CLIP 第一名 | CLIP 前三名 |
+|---|---|---|---|---|
+| 開發集原始場 | 36 → 36 | 16 → 11 | 12 → 13 | 21 → 20 |
+| 開發集斜率修正 | 36 → 36 | 25 → 22 | 13 → 12 | 26 → 22 |
+| 回歸集斜率修正 | 239 → 238 | 100 → 100 | 57 → 57 | 94 → 89 |
+
+單連通體各有 22 例得失，未見兩類 24 例第一名均只有 2 例。中文改寫 60 例第一名 3 → 4。單連通無法證實配件完整，類別命中無法證實編輯正確。獨立網格缺乏層間真值，穿透深度留空。保留注意力開關供消融，不升級部署。
+
+### 重現方式
+
+依前段環境與權重準備，改用空白輸出目錄避免覆寫。原模型的開發集分數見上一輪。
+
+```bash
+p=workspace/p5/attention17
+.venv/bin/python scripts/train_forms.py workspace/p2/form_data "$p" --fine workspace/p2/fields64 --subset clean --codec workspace/p4/patches17/best.pt --batch 16 --epochs 320 --region-attention --seed 17
+.venv/bin/python scripts/pack_forms.py "$p/production.pt" --production workspace/production-wtjButX4/train/production.pt --codec workspace/p4/patches17/best.pt --flow "$p/best.pt" --cell workspace/p2/study/wide17/best.pt --feedback workspace/p2/study/feedback17/best.pt
+.venv/bin/python scripts/export_native.py --production "$p/production.pt" --out "$p/deploy"
+.venv/bin/python scripts/verify_patch_flow.py "$p/production.pt" "$p/deploy"
+trial=(.venv/bin/python scripts/trial_forms.py)
+opts=(--mode coarse --guidance 1.5 --workers 4)
+"${trial[@]}" "$p/deploy" workspace/p5/dev_raw --suite dev "${opts[@]}"
+"${trial[@]}" "$p/deploy" workspace/p5/dev_slope --suite dev "${opts[@]}" --slope-offset
+"${trial[@]}" workspace/p4/patch17/deploy workspace/p5/test_control --suite test "${opts[@]}" --slope-offset --compact
+"${trial[@]}" "$p/deploy" workspace/p5/test --suite test "${opts[@]}" --slope-offset --compact
+.venv/bin/python scripts/score_forms.py workspace/p5/{dev_raw,dev_slope,test_control,test}
+.venv/bin/python scripts/compare_forms.py workspace/p5/test_control workspace/p5/test
+.venv/bin/python scripts/train_forms.py workspace/p2/form_data workspace/p5/seam17 --fine workspace/p2/fields64 --subset clean --epochs 280 --batch 16 --seed 17 --patches --seam-loss
+.venv/bin/python scripts/probe_codec.py workspace/p5/val --base workspace/p4/patches17/best.pt --candidate workspace/p5/seam17/best.pt --workers 5
+.venv/bin/python scripts/probe_seams.py workspace/p5/val base17 candidate17
+```
+
+### 接縫對照
+
+先在上一輪的 36 件驗證樣本上取距真值表面一格以內的位置。沿各軸比較預測減真值的二階差分絕對值，以格距正規化，每件各自平均後等權彙總。索引除以 8 餘 7 或 0 為跨界兩側，另報 4 格子區。原版有 31 件在 8 格邊界的誤差較高。這是離散場的診斷指標，沒有量測肉眼接縫。
+
+`--seam-loss` 只在訓練將跨 8 格邊界的一階差分誤差權重提高至三倍，驗證和選權重沿用相同原始損失。相同 657,995 參數、資料、訓練種子與 280 輪預算。重建時給定完整輸入，無法推論自由生成收益。此資料亦用於提出假設及選擇權重，保留獨立測試集。
+
+| 36 件平均或件數 | 原版 | 跨界加權 |
+|---|---:|---:|
+| 8 格邊界誤差 | 0.16450 | 0.16015 |
+| 8 格內部誤差 | 0.14008 | 0.14185 |
+| F-score @ 最長邊 0.5% | 0.70048 | 0.69155 |
+| 法線誤差（度） | 25.27 | 25.45 |
+| 輪廓 IoU | 0.8063 | 0.7983 |
+| 有效且連通數、Euler 特徵均吻合 | 8 | 7 |
+
+F-score 有 23 件下降、13 件上升，按物件重抽的平均差 95% 區間為 [−0.0182, −0.0010]。邊界指標改善伴隨整體退步，不啟用。直接抽取 64³ 取樣真值也只有 13/36 件符合上述拓撲條件，下一個表示實驗先量化離散化損失，固定抽取條件比對有向多交點與現有符號場。文字方向則優先測人工部件條件與成對編輯。長訓、多域合併及 JEPA 暫緩。
+
+本輪 GTX 1080 Ti、PyTorch 2.7.1+cu126 執行 `bash scripts/test_cuda.sh`，137 項通過，Starlette 棄用警告 1 項。未做 Tripo 同條件比較、跨層動態穿透驗收或多訓練種子確認。

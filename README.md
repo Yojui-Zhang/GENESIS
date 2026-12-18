@@ -30,7 +30,7 @@ build/runtime/bin/genesis-glb "$out/asset" "$out/rig.glb"
 | 訓練幾何、材質、動作與分鏡，混用資料集與離線蒸餾，匯出部署包 | [四域訓練](docs/NATIVE_TRAINING.md) · [CUDA 與教師](TRAINING.md) |
 | 從掃描、深度到可查詢表面，評估多輪精修 | [實物表面](docs/P0_SURFACE.md) · [深度](docs/P0_DEPTH.md) · [分層幾何](docs/P0_LAYERS_PROTOCOL.md) |
 | 訓練服飾、由文字或正交設計圖建模、配件增刪與動作 | [資料與權重](docs/GARMENT_DATA.md) · [原生操作](docs/OUTFIT.md) · [碰撞驗證](docs/CONTACT.md) |
-| 查驗指標、失敗和歷史對照 | [服飾實驗設計](docs/P0_WEARABLES_PROTOCOL.md) · [多輪對照](docs/G2_MULTIPASS.md) · [v0.10.1 基準](docs/G2_QUALITY_v0.10.1.md) |
+| 查驗指標、失敗和歷史對照 | [G2 架構決策](docs/G2_DECISIONS.md) · [服飾實驗設計](docs/P0_WEARABLES_PROTOCOL.md) · [多輪對照](docs/G2_MULTIPASS.md) · [v0.10.1 基準](docs/G2_QUALITY_v0.10.1.md) |
 | 接手研發 | [總綱](AGENTS.md) · [基線審查](BASELINE_AUDIT.md) · [研發計畫](PROJECT_PLAN.md) · [版本管理](CONTRIBUTING.md) |
 
 權重、資料集、建置及個人輸出留在本機。`workspace/` 範例需先按對應手冊產生。各專家可獨立訓練和驗證，封裝不代表已證實共同學習收益。歷代 PowerShell、Python 參考世界、分鏡與編輯指令見 [舊版手冊](https://github.com/Yojui-Zhang/GENESIS/blob/4ac6cbd4b8b8f0a39dea0b79dea35afa9fad69d9/README.md)。
