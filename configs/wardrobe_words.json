@@ -1,0 +1,52 @@
+{
+  "format": "outfit-training-words-v1",
+  "items": {
+    "upper_garment": [["上衣", "襯衫", "上裝", "毛衣", "T恤", "外套", "夾克", "短衫", "衣服", "上衣外套", "連帽衫", "背心"], ["shirt", "blouse", "top", "jacket", "t-shirt", "sweater", "sweatshirt", "tee", "hoodie", "vest", "tunic"]],
+    "skirt": [["裙子", "半身裙", "短裙", "百褶裙", "長裙", "中裙", "裙裝", "裙"], ["skirt", "pleated skirt", "flared skirt", "a-line skirt"]],
+    "dress": [["連身裙", "連衣裙", "洋裝", "禮服", "連身洋裝", "長洋裝", "晚禮服"], ["dress", "gown", "evening gown", "one-piece dress", "sundress"]],
+    "pants": [["褲子", "長褲", "短褲", "褲裝", "牛仔褲", "西裝褲", "運動褲"], ["pants", "trousers", "shorts", "jeans", "slacks"]],
+    "jumpsuit": [["連身褲", "連體褲", "連身工作服", "連身裝"], ["jumpsuit", "overalls", "romper", "coveralls"]],
+    "hat": [["帽子", "帽", "圓帽", "禮帽", "寬邊帽", "遮陽帽", "草帽", "紳士帽", "圓頂帽"], ["hat", "sun hat", "brimmed hat", "bowler hat", "cap", "fedora"]],
+    "glasses": [["眼鏡", "墨鏡", "太陽眼鏡", "圓框眼鏡", "護目鏡", "鏡框"], ["glasses", "eyeglasses", "goggles", "sunglasses", "spectacles", "round frames"]],
+    "belt": [["皮帶", "腰帶", "束腰帶", "腰封", "腰飾"], ["belt", "sash", "waistband", "leather belt", "waist belt"]],
+    "bracelet": [["手環", "手鍊", "手鐲", "護腕", "腕帶", "腕飾"], ["bracelet", "wristband", "wrist cuff", "bangle", "armband"]],
+    "brooch": [["胸針", "胸章", "胸花", "胸飾", "徽章", "別針", "徽記"], ["brooch", "badge", "pin", "lapel pin", "emblem"]],
+    "bag": [["提包", "包包", "手提包", "手袋", "手拿包", "提袋", "皮包"], ["handbag", "purse", "bag", "hand bag", "tote", "leather purse"]],
+    "backpack": [["後背包", "背包", "雙肩包", "登山包", "書包"], ["backpack", "rucksack", "back pack", "schoolbag"]],
+    "necklace": [["項鍊", "項鏈", "墜飾", "吊墜", "頸鍊", "頸飾", "項圈"], ["necklace", "pendant", "choker", "neck chain", "locket"]],
+    "earrings": [["耳環", "耳飾", "耳釘", "耳墜"], ["earrings", "ear studs", "earrings with gems", "drop earrings"]],
+    "scarf": [["圍巾", "領巾", "絲巾", "圍脖", "頸巾"], ["scarf", "neckerchief", "silk scarf", "neck scarf"]],
+    "boots": [["靴子", "短靴", "長靴", "皮靴", "鞋子", "靴"], ["boots", "ankle boots", "leather boots", "shoes"]]
+  },
+  "attributes": {
+    "sleeveless": [["無袖", "沒袖子", "無肩袖", "背心式"], ["sleeveless", "without sleeves", "no sleeves"]],
+    "short_sleeve": [["短袖", "半袖", "短衣袖"], ["short sleeved", "short sleeve", "short-sleeve", "short-sleeved"]],
+    "long_sleeve": [["長袖", "長衣袖", "全長袖"], ["long sleeved", "long sleeve", "long-sleeve", "long-sleeved"]],
+    "hoodie": [["連帽", "附帽", "有帽", "帶兜帽"], ["hooded", "with a hood", "hoodie style"]],
+    "asymmetric_top": [["不對稱", "斜肩", "非對稱"], ["asymmetrical", "asymmetric", "off-shoulder"]],
+    "mini": [["迷你", "超短", "短款", "短版"], ["short", "mini", "cropped"]],
+    "knee_len": [["及膝", "膝上", "到膝蓋"], ["knee-length", "to the knees", "knee length"]],
+    "midi": [["中長", "過膝", "及小腿"], ["midi", "mid-length", "calf length"]],
+    "maxi": [["長版", "長款", "及踝", "落地"], ["long", "full-length", "ankle length", "maxi", "floor-length"]]
+  },
+  "colors": {
+    "#cf3442": [["紅", "紅色", "大紅", "鮮紅", "緋紅"], ["red", "scarlet", "crimson"]],
+    "#a12951": [["酒紅", "酒紅色", "暗紅色"], ["burgundy", "wine red", "maroon"]],
+    "#2e61b4": [["藍", "藍色", "寶藍", "湛藍"], ["blue", "royal blue", "cobalt"]],
+    "#253553": [["深藍", "深藍色", "海軍藍", "藏青色"], ["navy", "navy blue", "dark blue"]],
+    "#7bcbed": [["淺藍", "天藍色", "淺藍色", "水藍"], ["light blue", "sky blue", "pale blue"]],
+    "#248681": [["青", "青色", "湖水綠", "藍綠色"], ["teal", "turquoise", "aqua"]],
+    "#348953": [["綠", "綠色", "翠綠色", "墨綠色"], ["green", "emerald", "forest green"]],
+    "#e6bd38": [["黃", "黃色", "檸檬黃"], ["yellow", "lemon yellow"]],
+    "#dc8140": [["橙", "橘", "橘色", "橙色"], ["orange", "tangerine"]],
+    "#9356ab": [["紫", "紫色", "紫羅蘭", "淡紫色"], ["purple", "violet", "lavender"]],
+    "#e890ad": [["粉", "粉紅", "粉色", "粉紅色"], ["pink", "rose pink", "blush"]],
+    "#222432": [["黑", "黑色", "純黑", "墨黑"], ["black", "jet black"]],
+    "#f0efe9": [["白", "白色", "純白", "雪白"], ["white", "pure white", "snow white"]],
+    "#8c929b": [["灰", "灰色", "深灰色"], ["gray", "grey", "slate gray"]],
+    "#905538": [["棕", "咖啡色", "棕色", "褐色"], ["brown", "chestnut", "tan"]],
+    "#e4d4b2": [["米", "米色", "米白色", "奶油色"], ["beige", "ivory", "cream"]],
+    "#deb34f": [["金", "金色", "黃金", "金屬金"], ["gold", "golden", "gold-colored"]],
+    "#c3cdda": [["銀", "銀色", "銀白", "銀灰色"], ["silver", "silvery", "silver-colored"]]
+  }
+}
