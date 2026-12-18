@@ -15,7 +15,7 @@ from torch.nn import functional as F
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.forms import (CODEC,FORM,PROMPTS,FormFlow,MetricCodec,
                                          augment,learning_batch,load_codec,reconstruction)
-from genesis_lite.gre.layers.global_forms import (GLOBAL_CODEC, GLOBAL_FLOW, ShapeCodec,
+from genesis_lite.gre.layers.global_forms import (GLOBAL_CODEC, GLOBAL_FLOW, REGION_CODEC, ShapeCodec,
     ShapeFlow, field_loss, fine_batch, load_shape_codec)
 from genesis_lite.gre.layers.subsets import selection
 from genesis_lite.io import save_checkpoint
@@ -38,6 +38,7 @@ def main() -> None:
     p.add_argument('out',type=Path)
     p.add_argument('--codec',type=Path,help='Train flow using this frozen codec')
     p.add_argument('--fine',type=Path,help='Use a single global latent and 64³ supervision')
+    p.add_argument('--regions',action='store_true',help='Train a 4³ spatial codec with 3 values per region')
     p.add_argument('--subset',choices=['clean','matched'])
     p.add_argument('--audit',type=Path,default=Path('workspace/p2/reference/results.json'))
     p.add_argument('--device',default='cuda')
@@ -51,6 +52,8 @@ def main() -> None:
     flow=a.codec is not None
     epochs=a.epochs if a.epochs is not None else (320 if flow else 140)
     global_code=a.fine is not None
+    if a.regions and (not global_code or flow):
+        p.error('--regions is for training a fine codec. Flow training reads its format from --codec.')
     width=a.width if a.width is not None else ((256 if flow else 32) if global_code else (32 if flow else 64))
     if (epochs<1 or width<16 or width>(512 if global_code and flow else 128) or not 1<=a.batch<=128 or
             a.stop_after is not None and not 0<a.stop_after<epochs):
@@ -64,6 +67,8 @@ def main() -> None:
     train=learning_batch(a.root,'train',device)
     val=learning_batch(a.root,'val',device)
     format_name=(GLOBAL_FLOW if flow else GLOBAL_CODEC) if global_code else (FORM if flow else CODEC)
+    if a.regions:
+        format_name=REGION_CODEC
     cfg=dict(format=format_name,width=width,epochs=epochs,seed=a.seed,
              batch=a.batch,data=digest(a.root/'manifest.json'),device=a.device)
     if global_code:
@@ -100,7 +105,7 @@ def main() -> None:
         rate=.00045 if global_code else .00065
         del codec
     else:
-        net=(ShapeCodec if global_code else MetricCodec)(width).to(device)
+        net=(ShapeCodec(width, regions=a.regions) if global_code else MetricCodec(width)).to(device)
         average=net
         rate=.00075 if global_code else .002
     opt=torch.optim.AdamW(net.parameters(),lr=rate,weight_decay=.01)

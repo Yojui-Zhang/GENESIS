@@ -13,6 +13,7 @@ from ..data import digest
 from .forms import TEXT, records
 
 GLOBAL_CODEC = "shape-codec-v1"
+REGION_CODEC = "shape-regions-v1"
 GLOBAL_FLOW = "shape-flow-v1"
 SIDE = 64
 DIM = 192
@@ -58,7 +59,7 @@ class Residual(nn.Module):
 class ShapeCodec(nn.Module):
     """A 192-dimensional whole-object code and a 64³ metric surface decoder."""
 
-    def __init__(self, width: int = 32):
+    def __init__(self, width: int = 32, *, regions: bool = False):
         super().__init__()
         if width not in (16, 24, 32, 48, 64):
             raise ValueError("unsupported shape width")
@@ -67,10 +68,16 @@ class ShapeCodec(nn.Module):
             nn.Conv3d(64, w, 1), Residual(w),
             nn.Conv3d(w, 2*w, 2, 2), Residual(2*w),
             nn.Conv3d(2*w, 3*w, 2, 2), Residual(3*w),
-            nn.GroupNorm(8, 3*w), nn.SiLU(), nn.Flatten(),
-            nn.Linear(3*w*4**3, DIM), nn.LayerNorm(DIM, elementwise_affine=False))
+            nn.GroupNorm(8, 3*w), nn.SiLU(),
+            # Compare a shared three-coordinate code at each of 64 anchors to a
+            # whole-object projection. Both expose 192 floats, with identical losses.
+            nn.Conv3d(3*w, 3, 1) if regions else nn.Flatten(),
+            nn.Flatten() if regions else nn.Linear(3*w*4**3, DIM),
+            nn.LayerNorm(DIM, elementwise_affine=False))
         self.decoder = nn.Sequential(
-            nn.Linear(DIM, 4*w*4**3), nn.Unflatten(1, (4*w, 4, 4, 4)), Residual(4*w),
+            nn.Unflatten(1, (3, 4, 4, 4)) if regions else nn.Linear(DIM, 4*w*4**3),
+            nn.Conv3d(3, 4*w, 3, padding=1) if regions else nn.Unflatten(1, (4*w, 4, 4, 4)),
+            Residual(4*w),
             nn.ConvTranspose3d(4*w, 3*w, 2, 2), Residual(3*w), Residual(3*w),
             nn.ConvTranspose3d(3*w, 2*w, 2, 2), Residual(2*w),
             nn.GroupNorm(8, 2*w), nn.SiLU(), nn.Conv3d(2*w, 64, 3, padding=1))
@@ -143,8 +150,8 @@ class ShapeFlow(nn.Module):
 
 def load_shape_codec(path: Path) -> ShapeCodec:
     data = torch.load(path, map_location="cpu", weights_only=True)
-    if data["format"] != GLOBAL_CODEC:
+    if data["format"] not in (GLOBAL_CODEC, REGION_CODEC) or data["config"]["format"] != data["format"]:
         raise ValueError("wrong shape codec")
-    model = ShapeCodec(data["width"])
+    model = ShapeCodec(data["width"], regions=data["format"] == REGION_CODEC)
     model.load_state_dict(data["state"])
     return model.eval()
