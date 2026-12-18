@@ -8,7 +8,7 @@ struct SheetBuilder : PatchBuilder {
     using PatchBuilder::PatchBuilder;
     const LinkEnergy* energy=nullptr;
     LinkContext context;
-    bool fanGuard=false;
+    bool fanGuard=false,rimTips=false;
     int ends=0,chains=0;
     // Opposing parallel sheets may end on the same edge. Do not bridge rims.
     bool blocked(const Event& a,const Event& b) const {
@@ -81,6 +81,50 @@ struct SheetBuilder : PatchBuilder {
             if(i<j) pairs.emplace_back(e[i],e[j]);
         }
         connectFace(pairs);
+    }
+    // A singleton open incidence has no mate on the face. Complete the two
+    // sides of a split one-ring together without joining different hits.
+    void completeRims(const std::vector<uint8_t>& labels,Json::Value& info){
+        struct Rim { Fan fan; int first=-1,second=-1; };
+        std::vector<Rim> rims(normals.size());
+        // linkedFace has already sorted each face into GXL1 rank order.
+        for(size_t i=0;i<perimeter.size();++i){
+            const auto& e=perimeter[i];
+            auto& r=rims[e.index];
+            if(labels[i]!=255) ++r.fan.count[e.face%3];
+            else if((!i || perimeter[i-1].face!=e.face) &&
+                    (i+1==perimeter.size() || perimeter[i+1].face!=e.face)){
+                if(r.first<0) r.first=int(i);
+                else r.second=int(i);
+            }
+        }
+        int completed=0,unresolved=0;
+        for(const auto& r:rims){
+            if(!r.fan.split()) continue;
+            if(r.second<0){++unresolved;continue;}
+            for(int i:{r.first,r.second}){
+                const auto& e=perimeter[i];
+                const int side=int(e.order),q=e.face%3;
+                const int d=(q+(side%2?1:2))%3,s=3-d-q;
+                const auto& normal=normals[e.index];
+                // Project the local tangent onto this face. Clamp to half
+                // the distance to the next edge and 1/8 cell of arc length.
+                const double sign=(side==0 || side==3)?1.:-1.;
+                const double slope=-normal[d]/normal[s];
+                Vec tip=mesh.points[e.index];
+                const double u=tip[s]-point(e.face/3)[s];
+                double step=.125/std::hypot(1.,slope);
+                if(slope!=0.) step=std::min(step,.5*(sign*slope>0?1-u:u)/std::abs(slope));
+                tip[d]+=sign*step;
+                tip[s]+=sign*step*slope;
+                const int id=int(mesh.points.size());
+                mesh.points.push_back(tip);
+                emitArc(e.face,e.enter?e.index:id,e.enter?id:e.index,-1);
+            }
+            ++completed;
+        }
+        info["rim_completed"]=completed;
+        info["rim_unresolved"]=unresolved;
     }
     void examples(const std::vector<uint8_t>& links,const fs::path& file,Json::Value& info,bool structured){
         events();
@@ -190,6 +234,7 @@ struct SheetBuilder : PatchBuilder {
                 linkedFace(perimeter.data()+a,int(b-a),predicted.data()+a);
             }
         }
+        if(rimTips) completeRims(links.empty()?predicted:links,info);
         std::vector<Event>().swap(perimeter);
         std::sort(arcs.begin(),arcs.end(),[](const Arc& a,const Arc& b){
             return a.cell!=b.cell?a.cell<b.cell:a.start<b.start;

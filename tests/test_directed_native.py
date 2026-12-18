@@ -277,3 +277,51 @@ def test_fan_guard_resolves_opposite_incident_arcs(tmp_path):
     run(payload, tmp_path/"replay", "--sheet", "--links", tmp_path/"after/predicted.gxl", mode="decode")
     assert (tmp_path/"after/mesh.obj").read_bytes() == (tmp_path/"replay/mesh.obj").read_bytes()
     run(payload, tmp_path/"bad", "--sheet", "--fan-guard", mode="decode", fails=True)
+
+
+@pytest.mark.parametrize("axis", [0, 1, 2])
+def test_singleton_rim_tips_retain_measured_ribbon(tmp_path, axis):
+    import igl
+    from genesis_lite.gre.layers.face_links import write_links
+
+    # Only one line of grid hits across a narrow open ribbon.
+    v = plane(0)[[0, 1, 2, 5]].copy()
+    v[:, 1] = np.where(v[:, 1] < 0, .04, .09)
+    v[:, 2] = .12*v[:, 1]
+    v = np.roll(v, axis, axis=1)
+    f = np.array([[0, 1, 2], [0, 2, 3]])
+    src = tmp_path/"raw"
+    v[f].tofile(src)
+    run(src, tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    labels = tmp_path/"links"
+    write_links(v, f, payload, labels)
+    flags = ["--sheet", "--links", labels]
+    run(payload, tmp_path/"before", *flags, mode="decode")
+    info = run(payload, tmp_path/"after", *flags, "--rim-tips", mode="decode")
+    assert info["rim_completed"] == 8 and info["rim_unresolved"] == 0
+    before, after = [trimesh.load_mesh(tmp_path/name/"mesh.obj", process=False)
+                     for name in ("before", "after")]
+    assert not igl.is_vertex_manifold(np.asarray(before.faces)).all()
+    assert igl.is_vertex_manifold(np.asarray(after.faces)).all()
+    assert after.is_winding_consistent and not after.is_watertight and after.body_count == 1
+    assert info["unused_hits"] == 0 and info["unpaired_face_hits"] == 22
+    run(payload, tmp_path/"bad", "--sheet", "--rim-tips", mode="decode", fails=True)
+    run(payload, tmp_path/"budget", *flags, "--rim-tips", "--max-faces", "4", mode="decode", fails=True)
+
+
+def test_guarded_rim_comparison_requires_matching_predictions():
+    from scripts.compare_sheet_fans import compare
+
+    row = dict(id="a", source="mesh", payload="hits", reference=dict(intersection_pairs=0),
+               reference_pieces=1, pieces=1, intersection_pairs=0, nonmanifold_vertices=1,
+               predicted="links", wrong_pairs=0)
+    before = dict(model="model", fan_guard=True, n=1, links=False, boundary=False,
+                  format="directed-sheet-val-v2", side=64, offset=12, cases=[row])
+    candidate = dict(row, nonmanifold_vertices=0, rim_completed=1)
+    after = dict(before, rim_tips=True, cases=[candidate])
+    result = compare(before, after)
+    assert result["gains"] == result["completed"] == 1 and result["losses"] == 0
+    candidate["predicted"] = "modified"
+    with pytest.raises(ValueError, match="link IDs"):
+        compare(before, after)

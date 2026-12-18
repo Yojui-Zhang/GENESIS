@@ -102,9 +102,13 @@ struct PatchBuilder {
             mesh.points.push_back(v);
             ++caps;
         }
-        arcs.push_back({key(f),b.index,a.index,bend});
-        --f[q];
-        arcs.push_back({key(f),a.index,b.index,bend});
+        emitArc(a.face,a.index,b.index,bend);
+    }
+    void emitArc(int face,int entry,int exit,int bend){
+        Coord f=point(face/3);
+        arcs.push_back({key(f),exit,entry,bend});
+        --f[face%3];
+        arcs.push_back({key(f),entry,exit,bend});
     }
     using Pairs=std::vector<std::pair<Event,Event>>;
     void connectFace(const Pairs& pairs) {

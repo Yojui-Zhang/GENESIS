@@ -10,21 +10,33 @@ def clean(row: dict) -> bool:
 
 
 def compare(before: dict, after: dict) -> dict:
-    if (before.get("fan_guard") or not after["fan_guard"] or not before["model"]
+    rims = after.get("rim_tips", False)
+    if (before.get("rim_tips") or bool(before.get("fan_guard")) != rims
+            or not after["fan_guard"] or not before["model"]
             or any(before[k] != after[k] for k in ("model", "side", "offset", "n", "format"))
             or any(run["links"] or run["boundary"] for run in (before, after))):
-        raise ValueError("expected matched autonomous baseline and guarded run")
+        raise ValueError("expected matched baseline and guard or guard and rim tips")
     rows = list(zip(before["cases"], after["cases"], strict=True))
     if not rows or len(rows) != before["n"]:
         raise ValueError("incomplete comparison")
     for x, y in rows:
         if any(x[k] != y[k] for k in ("id", "source", "payload", "reference", "reference_pieces")):
             raise ValueError("unmatched input")
+        if rims and "rejected" not in x and "rejected" not in y and x["predicted"] != y["predicted"]:
+            raise ValueError("rim completion changed link IDs")
     clear = [(x, y) for x, y in rows if not x["reference"]["intersection_pairs"]]
     result = dict(n=len(rows), source_clear=len(clear),
                   gains=sum(clean(y) and not clean(x) for x, y in rows),
                   losses=sum(clean(x) and not clean(y) for x, y in rows),
                   rollbacks=sum(y.get("fan_rollback", False) for x, y in rows))
+    if rims:
+        result.update(completed=sum(y.get("rim_completed", 0) for x, y in rows),
+                      new_clear_rejections=sum("rejected" in y and "rejected" not in x for x, y in clear),
+                      new_clear_splits=sum(y["pieces"] != y["reference_pieces"]
+                                           and x["pieces"] == x["reference_pieces"]
+                                           for x, y in clear if "rejected" not in x and "rejected" not in y),
+                      increased_clear_nonmanifold=sum(y["nonmanifold_vertices"] > x["nonmanifold_vertices"]
+                                                      for x, y in clear if "rejected" not in x and "rejected" not in y))
     for i, name in enumerate(("before", "after")):
         valid = [pair[i] for pair in clear if "rejected" not in pair[i]]
         result[name] = dict(clean=sum(clean(pair[i]) for pair in rows),

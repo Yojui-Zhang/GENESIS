@@ -50,7 +50,7 @@ def score_links(payload: Path, payload_sha: str, pred: Path, truth: np.ndarray, 
                   recovered=int(np.sum(returns & (ranks[pairs] == truth[pairs]))))
 
 
-def probe(row, *, out, side, links, boundary, model, sha, fan):
+def probe(row, *, out, side, links, boundary, model, sha, fan, rims):
     name = row["id"]
     path = DATA/(name+".npz")
     if digest(path) != row["source"]:
@@ -88,6 +88,8 @@ def probe(row, *, out, side, links, boundary, model, sha, fan):
         cmd.extend(["--boundary", mask, "--boundary-sha", result["boundary"]])
     if not links and not boundary:
         cmd.append("--trace-links")
+    if rims:
+        cmd.append("--rim-tips")
     if fan:
         cmd.append("--fan-guard")
     if model:
@@ -101,6 +103,8 @@ def probe(row, *, out, side, links, boundary, model, sha, fan):
     if (log.get("link_model_sha256") != sha or log["explicit_links"] != links
             or log["explicit_boundary"] != boundary):
         raise ValueError("wrong decoder")
+    if rims:
+        result.update(rim_completed=log["rim_completed"], rim_unresolved=log["rim_unresolved"])
     if fan:
         result.update({key: log[key] for key in ("fan_added", "fan_removed", "fan_unresolved", "fan_rollback")})
     if boundary:
@@ -145,7 +149,10 @@ def main():
     p.add_argument("--boundary", action="store_true", help="Use only source open ends")
     mode.add_argument("--links", action="store_true", help="Use source slice connectivity for an oracle trial")
     p.add_argument("--fan-guard", action="store_true")
+    p.add_argument("--rim-tips", action="store_true")
     a = p.parse_args()
+    if a.rim_tips and not a.fan_guard:
+        p.error("rim tips require fan guard")
     if a.fan_guard and (a.boundary or not a.link_model):
         p.error("fan guard requires GLE2 without source boundary")
     if a.boundary and a.links:
@@ -176,13 +183,13 @@ def main():
     binary = digest(EXE)
     with ProcessPoolExecutor(4) as pool:
         cases = list(pool.map(partial(probe, out=a.out, side=a.side, links=a.links, boundary=a.boundary,
-                                      model=a.link_model, sha=sha, fan=a.fan_guard), chosen))
+                                      model=a.link_model, sha=sha, fan=a.fan_guard, rims=a.rim_tips), chosen))
     if digest(EXE) != binary:
         raise ValueError("binary changed")
     if a.link_model and digest(a.link_model) != sha:
         raise ValueError("model changed")
     summary = dict(format="directed-sheet-val-v2", offset=a.offset, cohort=cohort, side=a.side, links=a.links, boundary=a.boundary,
-                   binary=binary, model=sha, fan_guard=a.fan_guard, **scores(cases),
+                   binary=binary, model=sha, fan_guard=a.fan_guard, rim_tips=a.rim_tips, **scores(cases),
                    source_clear=scores([r for r in cases if not r["reference"]["intersection_pairs"]]))
     print(summary)
     atomic_bytes(a.out/"scores.json", json.dumps(dict(summary, cases=cases), indent=2, allow_nan=False).encode())

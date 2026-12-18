@@ -18,12 +18,12 @@ int number(const std::string& str,int max){
 int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
-    check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]");
+    check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]");
     std::string mode=argv[1];
     bool examples=mode=="examples" || mode=="structured";
     bool decode=mode=="decode" || examples;
     check(mode=="scan" || mode=="encode" || decode,"invalid mode");
-    bool trace=false,fan=false;
+    bool trace=false,fan=false,rims=false;
     bool preview=true,directed=false,sheet=false;
     fs::path links,model,boundary;
     std::string boundarySha;
@@ -31,6 +31,7 @@ int main(int argc,char** argv) try {
     int n=70,limit=1000000,faces=1000000;
     for(int i=4;i<argc;++i) {
         std::string key=argv[i];
+        if(key=="--rim-tips"){rims=true;continue;}
         if(key=="--fan-guard"){fan=trace=true;continue;}
         if(key=="--trace-links"){trace=true;continue;}
         if(key=="--sheet"){sheet=true;continue;}
@@ -66,6 +67,7 @@ int main(int argc,char** argv) try {
           "invalid boundary flags");
     check(!trace || (sheet && mode=="decode" && links.empty()),"trace requires inferred sheet links");
     check(!fan || (!model.empty() && boundary.empty()),"fan guard requires inferred boundary and model");
+    check(!rims || (mode=="decode" && (fan || !links.empty())),"rim tips require guarded decode or link replay");
     Stage stage(argv[3]);
     Json::Value log;
     log["format"]=directed?"GXD1":"GXR1";
@@ -106,6 +108,7 @@ int main(int argc,char** argv) try {
             labels.assign(raw.begin()+36,raw.end());
         }
         SheetBuilder builder(rays,faces);
+        builder.rimTips=rims;
         if(examples) builder.examples(labels,stage.path/"pairs.f32",log,mode=="structured");
         else {
             std::optional<LinkEnergy> energy;
