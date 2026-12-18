@@ -30,7 +30,7 @@ def main():
     flow = meta["flow"]
     if flow["format"] != PATCH_FLOW:
         raise ValueError("patch flow required")
-    net = FormFlow(flow["width"]).eval()
+    net = FormFlow.from_checkpoint(flow).eval()
     net.load_state_dict(flow["state"])
     codec = PatchCodec(meta["codec"]["width"]).eval()
     codec.load_state_dict(meta["codec"]["state"])

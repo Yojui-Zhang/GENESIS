@@ -130,14 +130,22 @@ class PatchCodec(nn.Module):
         return self.decode(z)
 
 
-def field_loss(pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+def field_loss(pred: torch.Tensor, target: torch.Tensor, *, seam: bool = False) -> torch.Tensor:
     # A balanced band loss and a slope term deter discontinuities at cell boundaries.
     # Positive samples near the surface still count on sub-voxel sheets.
     delta = (pred - target.clamp(-BAND, BAND)) / DX
     w = .08 + (1 - target.abs() / BAND).clamp(0, 1).square()
     loss = (delta.square() + .0004).sqrt()
     for d in (2, 3, 4):
-        loss = loss + .28 * (delta - delta.roll(1, d)).abs()
+        slope_error = (delta - delta.roll(1, d)).abs()
+        if seam:
+            # Match the reference jump at patch interfaces, including sharp edges.
+            shape = [1]*delta.ndim
+            shape[d] = delta.size(d)
+            index = torch.arange(delta.size(d), device=delta.device)
+            boundary = ((index > 0) & (index % 8 == 0)).view(shape)
+            slope_error = slope_error * (1. + 2.*boundary)
+        loss = loss + .28 * slope_error
     return ((loss*w).flatten(1).sum(1) / w.flatten(1).sum(1)).mean()
 
 

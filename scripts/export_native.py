@@ -110,7 +110,7 @@ def export_forms(out: Path,production: Path,bundle: dict,staging: Path) -> None:
         scale,side,latent=gf.BAND,gf.SIDE,gf.DIM
         z=torch.zeros(1,latent)
     else:
-        velocity=FormFlow(flow['width'])
+        velocity=FormFlow.from_checkpoint(flow)
         if flow['format']==gf.PATCH_FLOW:
             codec=gf.load_shape_codec(staging/'codec.pt')
             scale,side,latent=gf.BAND,gf.SIDE,LATENT

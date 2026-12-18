@@ -90,9 +90,28 @@ class FiLMBlock(nn.Module):
         return x+self.body((1+gain)*self.norm(x)+bias)
 
 
+class RegionAttention(nn.Module):
+    """Exchange information among the 64 coarse locations, not all 8³ fine cells."""
+    def __init__(self, channels: int):
+        super().__init__()
+        self.norm = nn.LayerNorm(channels)
+        self.qkv = nn.Linear(channels, 3*channels)
+        self.out = nn.Linear(channels, channels)
+        nn.init.zeros_(self.out.weight)
+        nn.init.zeros_(self.out.bias)
+        self.scale = (channels//4)**-.5
+
+    def forward(self, x):
+        tokens = x.flatten(2).transpose(1, 2)
+        q, k, v = self.qkv(self.norm(tokens)).reshape(x.shape[0], 64, 3, 4, -1).permute(2,0,3,1,4).unbind(0)
+        weights = ((q @ k.transpose(-1, -2))*self.scale).softmax(-1)
+        update = self.out((weights @ v).transpose(1, 2).reshape_as(tokens))
+        return x + update.transpose(1, 2).reshape_as(x)
+
+
 class FormFlow(nn.Module):
     """Global spatial condition at 4³ and local corrections at 8³."""
-    def __init__(self,width: int=32):
+    def __init__(self,width: int=32, *, attention: bool=False):
         super().__init__()
         if width not in (16,24,32,48,64):
             raise ValueError('unsupported flow width')
@@ -112,6 +131,11 @@ class FormFlow(nn.Module):
         self.head=nn.Sequential(nn.GroupNorm(8,width),nn.SiLU(),nn.Conv3d(width,LATENT,3,padding=1))
         nn.init.zeros_(self.head[-1].weight)
         nn.init.zeros_(self.head[-1].bias)
+        self.exchange = RegionAttention(2*width) if attention else nn.Identity()
+
+    @classmethod
+    def from_checkpoint(cls, data):
+        return cls(data["width"], attention=data["config"].get("region_attention", False))
 
     def forward(self,z: torch.Tensor,t: torch.Tensor,c: torch.Tensor) -> torch.Tensor:
         phase=t[:,None]*self.freq
@@ -123,7 +147,7 @@ class FormFlow(nn.Module):
         x=torch.cat([self.down(skip),bias],dim=1)
         for op in self.center:
             x=op(x,h)
-        return self.head(self.low(skip+self.up(x),h))
+        return self.head(self.low(skip+self.up(self.exchange(x)),h))
 
 
 @dataclass

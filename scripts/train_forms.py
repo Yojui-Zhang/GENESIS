@@ -38,6 +38,8 @@ def main() -> None:
     p.add_argument('root',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('--codec',type=Path,help='Train flow using this frozen codec')
+    p.add_argument('--seam-loss',action='store_true',help='Emphasize target slopes across patch boundaries')
+    p.add_argument('--region-attention',action='store_true',help='Exchange features across the 4³ patch-flow region grid')
     p.add_argument('--fine',type=Path,help='Use 64³ supervision')
     layout=p.add_mutually_exclusive_group()
     layout.add_argument('--regions',action='store_true',help='Train a 4³ spatial codec with 3 values per region')
@@ -59,6 +61,10 @@ def main() -> None:
         p.error('Layout flags train a fine codec. Flow training reads its format from --codec.')
     source=torch.load(a.codec,map_location='cpu',weights_only=True)['config'] if flow else {}
     patches=a.patches or source.get('format')==PATCH_CODEC
+    if a.seam_loss and not a.patches:
+        p.error('--seam-loss requires --patches')
+    if a.region_attention and not (flow and patches and fine):
+        p.error('--region-attention requires a patch codec and --fine')
     vector=fine and not patches
     width=a.width if a.width is not None else ((256 if vector else 32) if flow else (32 if fine else 64))
     if (epochs<1 or width<16 or width>(512 if vector and flow else 128) or not 1<=a.batch<=128 or
@@ -90,6 +96,8 @@ def main() -> None:
         train.words=train.words[indices]
         train.objects=[train.objects[i] for i in indices]
         cfg.update(subset=a.subset,indices=indices)
+    if a.seam_loss:
+        cfg['seam_loss']=True
     criterion=field_loss if fine else reconstruction
     net: nn.Module
     extra={}
@@ -108,7 +116,9 @@ def main() -> None:
         # Keep a fixed validation distribution across all training seeds.
         validation_rng=torch.Generator(device='cpu').manual_seed(20261216)
         noises=torch.randn((4,*targets.shape),generator=validation_rng).to(device)
-        net=(ShapeFlow if vector else FormFlow)(width).to(device)
+        if a.region_attention:
+            cfg['region_attention']=True
+        net=(ShapeFlow(width) if vector else FormFlow(width, attention=a.region_attention)).to(device)
         average=copy.deepcopy(net).eval().requires_grad_(False)
         rate=.00045 if vector else .00065
         del codec
@@ -155,7 +165,9 @@ def main() -> None:
                 loss=objective(net,z,c,torch.randn_like(z),torch.rand(size,device=device))
             else:
                 x=augment(train.field[idx],rng.randrange(8))
-                loss=criterion(net(x),x)
+                y=net(x)
+                loss=field_loss(y,x,seam=True) if a.seam_loss else criterion(y,x)
+                del y
             loss.backward()
             nn.utils.clip_grad_norm_(net.parameters(),1.,error_if_nonfinite=True)
             opt.step()
