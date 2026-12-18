@@ -143,7 +143,9 @@ def main():
     p.add_argument("out", type=Path)
     p.add_argument("--side", type=int, default=64, choices=(64, 96, 128))
     p.add_argument("--offset", type=int, default=0, help="Skip this many validation assets per class")
-    p.add_argument("--confirm", action="store_true", help="Frozen WP-C B04 cohort")
+    confirmation = p.add_mutually_exclusive_group()
+    confirmation.add_argument("--rescan-confirm", action="store_true", help="Frozen B05 rescan cohort")
+    confirmation.add_argument("--confirm", action="store_true", help="Frozen WP-C B04 cohort")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--link-model", type=Path)
     p.add_argument("--boundary", action="store_true", help="Use only source open ends")
@@ -158,11 +160,13 @@ def main():
     if a.boundary and a.links:
         p.error("boundary and explicit links are mutually exclusive")
     _, rows = records(CACHE, "val")
-    if a.confirm:
+    if a.confirm or a.rescan_confirm:
         if a.offset or a.side != 64 or a.boundary or a.links:
             p.error("confirmation requires 64 samples per axis and no source labels")
         a.offset = 12
     counts = (6, 6, 6, 1, 1) if a.confirm else (4,)*5
+    if a.rescan_confirm:
+        a.offset, counts = 18, (6, 6, 6, 0, 0)
     chosen = [r for c, n in zip(CATEGORIES, counts, strict=True)
               for r in [x for x in rows if x["category"] == c][a.offset:a.offset+n]]
     if a.offset < 0 or len(chosen) != sum(counts):
@@ -171,6 +175,8 @@ def main():
                                        separators=(",", ":")).encode()).hexdigest()
     if a.confirm and cohort != "3f85804c0a78f2a99f128a25487cb71e0b3d35ed399ba1fea909973d3fcb63cd":
         p.error("changed confirmation cohort")
+    if a.rescan_confirm and cohort != "714d97d3bd1a1d232c1e22aa60f1d8c57370b3108a540d5ed9239716a25445a6":
+        p.error("changed rescan cohort")
     sha = None
     if a.link_model:
         report = json.loads(a.link_model.with_name("report.json").read_text())
