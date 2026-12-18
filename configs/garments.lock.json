@@ -1,0 +1,36 @@
+{
+  "repo": "chibifire/datasource-garmentcodedata-v2-parquet",
+  "revision": "4c24cf90b078d260f41a874e13bf7096477ba2c3",
+  "license": "cc-by-4.0",
+  "doi": "10.3929/ethz-b-000690432",
+  "files": {
+    "default_body/batch-00.parquet": {
+      "bytes": 3123915966,
+      "sha256": "bd533d9c15f8a4afe715572918c800782cff3a1e78d3f3435de0d17f53c9f343"
+    },
+    "upstream/neutral_body/mean_all.yaml": {
+      "bytes": 609,
+      "git_sha1": "3261aa8107de46d7a1dfff867b0f9647c7d8284c"
+    },
+    "upstream/neutral_body/mean_all.obj": {
+      "bytes": 1940521,
+      "git_sha1": "65b2a7a12e9eba83b8155aa2fdf0bfa46d552ad5"
+    },
+    "upstream/GarmentCodeData_v2_official_train_valid_test_data_split.json": {
+      "bytes": 6074953,
+      "git_sha1": "dddd00bb22f8c5589faad8fffcca86df6ae4112b"
+    },
+    "upstream/batch_properties/garments_5000_0/default_body/dataset_properties_default_body.yaml": {
+      "bytes": 1798982,
+      "git_sha1": "de114db7cba65e46db3da1b1fcf91a332f9b6892"
+    },
+    "CITATION.cff": {
+      "bytes": 2137,
+      "git_sha1": "08851f691b3106e77042f23951aa19519f961e38"
+    },
+    "README.md": {
+      "bytes": 3218,
+      "git_sha1": "6e5108e01b1caad9125498eb9da25c6d4723cd13"
+    }
+  }
+}
