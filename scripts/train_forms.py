@@ -18,7 +18,7 @@ from genesis_lite.gre.layers.forms import (CODEC,FORM,PROMPTS,FormFlow,MetricCod
 from genesis_lite.gre.layers.global_forms import (GLOBAL_CODEC, GLOBAL_FLOW, ShapeCodec,
     ShapeFlow, field_loss, fine_batch, load_shape_codec)
 from genesis_lite.gre.layers.subsets import selection
-from train_layers import save
+from genesis_lite.io import save_checkpoint
 
 
 def encoded(codec: MetricCodec | ShapeCodec,x: torch.Tensor) -> torch.Tensor:
@@ -170,10 +170,10 @@ def main() -> None:
         print(json.dumps(summary),flush=True)
         if summary['val']<best:
             best=summary['val']
-            save(dict(format=cfg['format'],epoch=epoch,state=average.state_dict(),
+            save_checkpoint(dict(format=cfg['format'],epoch=epoch,state=average.state_dict(),
                       width=width,config=cfg,score=best,**extra),a.out/'best.pt')
         if epoch%5==0 or epoch in (a.stop_after,epochs):
-            save(dict(config=cfg,epoch=epoch,steps=steps,net=net.state_dict(),best=best,
+            save_checkpoint(dict(config=cfg,epoch=epoch,steps=steps,net=net.state_dict(),best=best,
                       average=average.state_dict() if flow else None,opt=opt.state_dict(),lr=lr.state_dict(),
                       rng=rng.getstate(),cpu_rng=torch.get_rng_state(),
                       gpu_rng=torch.cuda.get_rng_state(device) if device.type=='cuda' else None),

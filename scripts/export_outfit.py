@@ -12,8 +12,7 @@ import torch
 
 from genesis_lite.gre import wear, wear_flow, wear_text
 from genesis_lite.gre.data import digest
-from genesis_lite.io import atomic_bytes
-from train_layers import save
+from genesis_lite.io import atomic_bytes, save_checkpoint
 
 FORMAT = "outfit-experts-v1"
 NATIVE = "outfit-native-v1"
@@ -104,7 +103,7 @@ def main():
         staging = Path(tmp)/"out"
         staging.mkdir()
         checkpoint = staging/"outfit.pt"
-        save(bundle, checkpoint)
+        save_checkpoint(bundle, checkpoint)
         info = export(staging/"deploy", torch.load(checkpoint, map_location="cpu", weights_only=True))
         print(digest(checkpoint), info["models"])
         staging.rename(a.out)

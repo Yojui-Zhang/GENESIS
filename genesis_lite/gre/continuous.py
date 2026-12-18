@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from pathlib import Path
-import io
 import math
 import time
 import numpy as np
@@ -9,7 +8,7 @@ import torch
 from torch import nn, Tensor
 from torch.nn import functional as F
 from ..config import Settings
-from ..io import atomic_bytes
+from ..io import save_checkpoint
 from ..memory import MemoryManager
 from .data import ShapeDataset, ShapeRecord, digest, write_records
 from .field import validate_field, save_field, mesh_from_field, topology
@@ -95,7 +94,8 @@ def train_detail(root:Path,out:Path,settings:Settings,*,coarse:int=24,fine:int=6
         if epoch==0 or (epoch+1)%5==0 or epoch+1==epochs:print(hist[-1],flush=True)
     if state is None:raise RuntimeError('no detail checkpoint')
     report=dict(parameters=count,coarse=coarse,fine=fine,width=width,history=hist,seconds=time.perf_counter()-start,manifest_sha256=digest(root/'manifest.jsonl'),seed=seed)
-    buf=io.BytesIO();torch.save(dict(version=1,state=state,report=report),buf);atomic_bytes(out,buf.getvalue());return report
+    save_checkpoint(dict(version=1,state=state,report=report), out)
+    return report
 
 
 def load_detail(path:Path,settings:Settings)->ContinuousDetail:

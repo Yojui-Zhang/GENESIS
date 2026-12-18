@@ -13,13 +13,7 @@ from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.grid import FORMAT, PATCH, WIDTH, FACTOR, BAND, RES
 from genesis_lite.gre.layers.model import BLOCK, CellNet, load_cell, objectives, symmetries
 from genesis_lite.gre.layers.samples import cell_samples
-from genesis_lite.io import atomic_bytes
-
-
-def save(payload: dict, destination: Path) -> None:
-    temp = destination.with_suffix('.partial')
-    torch.save(payload, temp)
-    temp.replace(destination)
+from genesis_lite.io import atomic_bytes, save_checkpoint
 
 
 @torch.inference_mode()
@@ -126,10 +120,10 @@ def main() -> None:
               torch.cuda.max_memory_allocated(dev) if dev.type=='cuda' else 0,flush=True)
         if score < best:
             best = score
-            save(dict(format=FORMAT,config=settings,state=net.state_dict(),hidden=args.hidden,**rec),
+            save_checkpoint(dict(format=FORMAT,config=settings,state=net.state_dict(),hidden=args.hidden,**rec),
                  args.out/'best.pt')
         if epoch % 5 == 0 or epoch in (args.epochs,args.stop_after):
-            save(dict(config=settings,state=net.state_dict(),optim=optimizer.state_dict(),
+            save_checkpoint(dict(config=settings,state=net.state_dict(),optim=optimizer.state_dict(),
                       lr=schedule.state_dict(),history=history,epoch=epoch,best=best,
                       cpu_rng=torch.get_rng_state(),
                       cuda_rng=torch.cuda.get_rng_state(dev) if dev.type=='cuda' else None),

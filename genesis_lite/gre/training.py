@@ -1,12 +1,12 @@
 from __future__ import annotations
 from pathlib import Path
-import io, time
+import time
 import numpy as np
 import torch
 from torch.utils.data import DataLoader
 from ..config import Settings
 from ..memory import MemoryManager, training_telemetry
-from ..io import atomic_bytes
+from ..io import save_checkpoint
 from .data import ShapeDataset, digest
 from .model import GeometryConfig, GeometryExpert, text_features
 
@@ -46,7 +46,7 @@ def train(root: Path, out: Path, cfg: GeometryConfig, settings: Settings, *, cod
         if best_state is None: raise RuntimeError('no valid checkpoint')
         model.load_state_dict(best_state)
     report={**training_telemetry(device),"parameters":count,'train':len(train_set),'val':len(val_set),'seconds':time.perf_counter()-start,'history':history,'seed':seed,'manifest_sha256':digest(root/'manifest.jsonl'),'config':cfg.model_dump()}
-    buf=io.BytesIO(); torch.save({'version':1,'config':cfg.model_dump(),'state':model.cpu().state_dict(),'report':report},buf); atomic_bytes(out,buf.getvalue())
+    save_checkpoint({'version':1,'config':cfg.model_dump(),'state':model.cpu().state_dict(),'report':report}, out)
     return report
 
 

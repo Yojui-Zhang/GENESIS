@@ -1,6 +1,5 @@
 from __future__ import annotations
 from pathlib import Path
-import io
 import time
 import numpy as np
 import torch
@@ -8,7 +7,7 @@ from torch import nn, Tensor
 from torch.utils.data import DataLoader
 from torch.nn import functional as F
 from ..config import Settings
-from ..io import atomic_bytes
+from ..io import save_checkpoint
 from ..memory import MemoryManager, training_telemetry
 from .data import ShapeDataset,digest
 from .model import GeometryConfig,text_features
@@ -140,7 +139,8 @@ def calibrate_expected(model:ExpectedFieldRefiner,base_path:Path,root:Path,setti
 def train_expected(base_path:Path,root:Path,out:Path,settings:Settings,*,epochs:int=20,batch:int=8,seed:int=90210)->dict:
     if out.exists():raise FileExistsError(out)
     model,report=fit_expected(base_path,root,settings,epochs=epochs,batch=batch,seed=seed);report['validation_calibration']=calibrate_expected(model,base_path,root,settings,seed=seed);report['margin']=model.margin
-    buf=io.BytesIO();torch.save(dict(version=4,config=model.cfg.model_dump(),state=model.state_dict(),report=report),buf);atomic_bytes(out,buf.getvalue());return report
+    save_checkpoint(dict(version=4,config=model.cfg.model_dump(),state=model.state_dict(),report=report), out)
+    return report
 
 
 def load_expected(path:Path,base:Path,settings:Settings)->ExpectedFieldRefiner:

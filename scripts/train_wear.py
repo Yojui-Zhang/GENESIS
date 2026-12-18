@@ -13,8 +13,7 @@ import torch
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.wear import BAND, FORMAT, CATEGORIES, LABELS, WearField, load_model, records, labels
 from genesis_lite.gre.wear import read_plane, augment, loss
-from genesis_lite.io import atomic_bytes
-from train_layers import save
+from genesis_lite.io import atomic_bytes, save_checkpoint
 from wear_samples import CACHE
 
 
@@ -179,8 +178,8 @@ def train_field(a, pool):
                    val=metrics, best=min(best, score), seconds=seconds)
         if score < best:
             best = score
-            save(rec, a.out/"best.pt")
-        save(dict(**rec, optimizer=opt.state_dict(), order=rng.get_state(), cpu=torch.random.get_rng_state(),
+            save_checkpoint(rec, a.out/"best.pt")
+        save_checkpoint(dict(**rec, optimizer=opt.state_dict(), order=rng.get_state(), cpu=torch.random.get_rng_state(),
                   cuda=torch.cuda.get_rng_state() if device.type == "cuda" else None), a.out/"last.pt")
         print(json.dumps(dict(epoch=epoch+1, train=means, best=best, val=metrics, seconds=seconds,
                               peak=torch.cuda.max_memory_allocated() if device.type == "cuda" else 0)), flush=True)

@@ -12,8 +12,7 @@ from torch.nn import functional as F
 
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.wear_text import FORMAT, WORDS, LENGTH, Tagger, load_model, synthesize, vocabulary
-from genesis_lite.io import atomic_bytes
-from train_layers import save
+from genesis_lite.io import atomic_bytes, save_checkpoint
 
 
 def dataset(source, config, count, seed, device):
@@ -121,9 +120,9 @@ def main():
         print(json.dumps({k: v for k, v in data.items() if k != "config"}), flush=True)
         data["state"] = model.state_dict()
         if score < best:
-            save(data, a.out/"best.pt")
+            save_checkpoint(data, a.out/"best.pt")
             best = score
-        save(dict(**data, order=gen.get_state(), optimizer=opt.state_dict()), a.out/"last.pt")
+        save_checkpoint(dict(**data, order=gen.get_state(), optimizer=opt.state_dict()), a.out/"last.pt")
     export(a.out)
 
 

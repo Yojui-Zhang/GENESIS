@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Protocol, Iterable, cast
-import io
 import time
 import numpy as np
 import torch
@@ -10,7 +9,7 @@ from torch import nn, Tensor
 from torch.nn import functional as F
 from torch.utils.data import DataLoader, TensorDataset
 from ..config import Settings
-from ..io import atomic_bytes
+from ..io import save_checkpoint
 from ..memory import MemoryManager
 from .data import ShapeDataset, digest
 from .field import validate_field, mesh_from_field, topology
@@ -155,7 +154,8 @@ def train_ranked(base_path:Path,root:Path,out:Path,settings:Settings,*,epochs:in
         mask=g>threshold;cal.append(dict(margin=threshold,accepted=int(mask.sum()),mean_gain=float(np.where(mask,a,0).mean()),harmful=int((mask&(a<-.005)).sum())))
     choice=max(cal,key=lambda row:(row['mean_gain']-.02*row['harmful']/len(g),-row['margin']));model.margin=choice['margin']
     report=dict(parameters=count,combined_geometry_parameters=total,history=history,validation_calibration=cal,margin=model.margin,base_sha256=digest(base_path),manifest_sha256=digest(root/'manifest.jsonl'),seed=seed,seconds=time.perf_counter()-start,train_pairs=len(train),val_pairs=len(val))
-    buf=io.BytesIO();torch.save(dict(version=2,config=cfg.model_dump(),state=model.cpu().state_dict(),report=report),buf);atomic_bytes(out,buf.getvalue());return report
+    save_checkpoint(dict(version=2,config=cfg.model_dump(),state=model.cpu().state_dict(),report=report), out)
+    return report
 
 
 def load_ranked(path:Path,base:Path,settings:Settings)->RankedRefiner:

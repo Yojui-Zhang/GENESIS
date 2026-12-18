@@ -1,6 +1,6 @@
 from __future__ import annotations
 from pathlib import Path
-import io, time
+import time
 import numpy as np
 import torch
 from torch import nn, Tensor
@@ -8,7 +8,7 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader, TensorDataset
 from ..config import Settings
 from ..memory import MemoryManager
-from ..io import atomic_bytes
+from ..io import save_checkpoint
 from .data import ShapeDataset,digest
 from .field import validate_field,mesh_from_field,topology
 from .model import GeometryConfig,GeometryExpert,text_features
@@ -82,7 +82,8 @@ def train_refiner(base_path: Path, root: Path, out: Path, settings: Settings, *,
         if ep==0 or (ep+1)%5==0 or ep+1==epochs:print(row,flush=True)
     report={'parameters':count,'combined_geometry_parameters':total,'train_pairs':len(training),'val_pairs':len(validation),'history':history,'seconds':time.perf_counter()-start,'seed':seed,'base_sha256':digest(base_path),'manifest_sha256':digest(root/'manifest.jsonl')}
     if best_state is None:raise RuntimeError('no refiner checkpoint')
-    buf=io.BytesIO();torch.save({'version':1,'config':cfg.model_dump(),'state':best_state,'report':report},buf);atomic_bytes(out,buf.getvalue());return report
+    save_checkpoint({'version':1,'config':cfg.model_dump(),'state':best_state,'report':report}, out)
+    return report
 
 
 def load_refiner(path: Path, base_path: Path, settings: Settings)->ResidualExpert:

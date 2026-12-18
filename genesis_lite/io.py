@@ -1,14 +1,37 @@
+from contextlib import contextmanager
+import os
 from pathlib import Path
-import os, tempfile
+import tempfile
+from typing import BinaryIO, Iterator
 
-def atomic_bytes(path: Path, data: bytes) -> None:
+
+@contextmanager
+def _writer(path: Path) -> Iterator[BinaryIO]:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, name = tempfile.mkstemp(dir=path.parent, suffix='.tmp')
     try:
         with os.fdopen(fd, 'wb') as f:
-            f.write(data)
+            yield f
             f.flush()
             os.fsync(f.fileno())
         os.replace(name, path)
     finally:
-        if os.path.exists(name): os.unlink(name)
+        Path(name).unlink(missing_ok=True)
+
+
+def atomic_bytes(path: Path, data: bytes) -> None:
+    with _writer(path) as stream:
+        stream.write(data)
+
+
+def save_checkpoint(payload: dict, path: Path) -> None:
+    """Stream large tensor storages directly to the same filesystem as the destination."""
+    import torch
+    with _writer(path) as stream:
+        torch.save(payload, stream)
+    if hasattr(os, "O_DIRECTORY"):
+        directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)

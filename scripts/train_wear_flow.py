@@ -14,8 +14,7 @@ import torch
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.wear import LABELS, read_plane, labels, records
 from genesis_lite.gre.wear_flow import FORMAT, OutlineFlow, encode_outline, load, match
-from genesis_lite.io import atomic_bytes
-from train_layers import save
+from genesis_lite.io import atomic_bytes, save_checkpoint
 from wear_samples import CACHE
 
 
@@ -123,10 +122,10 @@ def main():
         ckpt = dict(format=FORMAT, config=cfg, state=model.state_dict(), epoch=epoch+1, best=min(score, best),
                     mean=mean, basis=basis, seconds=seconds)
         if score < best:
-            save(ckpt, a.out/"best.pt")
+            save_checkpoint(ckpt, a.out/"best.pt")
             best = score
         if (epoch+1) % 10 == 0 or epoch == 0 or epoch+1 in (a.epochs, a.stop_after):
-            save(dict(**ckpt, order=gen.get_state(), optimizer=opt.state_dict()), a.out/"last.pt")
+            save_checkpoint(dict(**ckpt, order=gen.get_state(), optimizer=opt.state_dict()), a.out/"last.pt")
             print(json.dumps(dict(epoch=epoch+1, train=float(values/len(z)), val=score,
                                   best=best, seconds=seconds)), flush=True)
         if epoch+1 == a.stop_after:

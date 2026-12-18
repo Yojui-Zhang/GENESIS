@@ -17,8 +17,7 @@ from genesis_lite.gre.layers.feedback import (
     messages, rotations,
 )
 from genesis_lite.gre.layers.model import BLOCK, CellNet, load_cell
-from genesis_lite.io import atomic_bytes
-from train_layers import save
+from genesis_lite.io import atomic_bytes, save_checkpoint
 
 
 def export(root: Path, base: Path, cfg: dict) -> None:
@@ -134,10 +133,10 @@ def main() -> None:
         print(json.dumps(current),flush=True)
         if score<best:
             best=score
-            save(dict(format=FEEDBACK,hidden=net.hidden,state=net.state_dict(),config=cfg,
+            save_checkpoint(dict(format=FEEDBACK,hidden=net.hidden,state=net.state_dict(),config=cfg,
                       score=score,epoch=epoch),args.out/'best.pt')
         if epoch%5==0 or epoch in (args.epochs,args.stop_after):
-            save(dict(config=cfg,epoch=epoch,state=net.state_dict(),opt=opt.state_dict(),
+            save_checkpoint(dict(config=cfg,epoch=epoch,state=net.state_dict(),opt=opt.state_dict(),
                       lr=schedule.state_dict(),rng=rng.getstate(),best=best),args.out/'last.pt')
     if not args.stop_after:
         export(args.out,args.base,cfg)

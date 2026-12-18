@@ -12,8 +12,7 @@ from torch.nn import functional as F
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.grid import DX, RES
 from genesis_lite.gre.layers.restore import RESTORE, Restorer, distance_loss, load_restorer, pairs
-from genesis_lite.io import atomic_bytes
-from train_layers import save
+from genesis_lite.io import atomic_bytes, save_checkpoint
 
 
 def distort(x: torch.Tensor, rng: random.Random) -> torch.Tensor:
@@ -104,10 +103,10 @@ def main() -> None:
               torch.cuda.max_memory_allocated(dev) if dev.type=='cuda' else 0,flush=True)
         if score<best:
             best=score
-            save(dict(format=RESTORE,config=cfg,state=model.state_dict(),width=model.width,
+            save_checkpoint(dict(format=RESTORE,config=cfg,state=model.state_dict(),width=model.width,
                       epoch=epoch,score=score),a.out/'best.pt')
         if epoch%5==0 or epoch in (a.stop_after,a.epochs):
-            save(dict(config=cfg,state=model.state_dict(),epoch=epoch,best=best,
+            save_checkpoint(dict(config=cfg,state=model.state_dict(),epoch=epoch,best=best,
                       opt=opt.state_dict(),schedule=schedule.state_dict(),rng=rng.getstate(),
                       cpu_rng=torch.get_rng_state(),
                       gpu_rng=torch.cuda.get_rng_state(dev) if dev.type=='cuda' else None),
