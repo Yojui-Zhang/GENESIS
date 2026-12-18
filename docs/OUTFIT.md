@@ -25,3 +25,23 @@ build/runtime/bin/genesis-outfit render workspace/wardrobe/pose workspace/wardro
 ```
 
 同一版資產可切換正交相機 yaw、pitch、中心高度及視野高（公尺），調光源的 yaw、pitch（角度）、曝光倍數、`--gray` 灰模、`--dark` 深色背景、`--alpha` 透明或 `--aa 1|2|3` 超採樣。上限 3072 像素且內部邊長不得超過 4096。C++ CPU 預覽以實際三角形光柵化、頂點法線、陰影貼圖、螢幕空間遮蔽與簡化著色輸出。背景接地陰影為工作室示意，沒有物理驗證。以保留資產雜湊、換光不動輪廓及換鏡頭改變投影為工程驗收。正式 M1 仍需量測材質、重打光、跨視角持久性與感知品質。
+
+## W2　建立初始版本
+
+模型依 [訓練與匯出](GARMENT_DATA.md) 準備。下例在專案根目錄執行，指定的新目錄不可已存在。推理、幾何處理、檢查、繪圖和匯出皆由 C++ 完成。
+
+```bash
+mkdir -p workspace/wardrobe
+W=workspace/wardrobe/Aster
+M=workspace/p3/v1/deploy
+build/runtime/bin/genesis-outfit create "$M" "$W" --owner aster --prompt '穿藍色短袖洋裝、戴金色眼鏡與黑色帽子，加一條紅色腰帶與銀色手鐲。'
+build/runtime/bin/genesis-outfit render "$W/r000000" "$W/front.png" --yaw 16 --pitch 3
+build/runtime/bin/genesis-glb "$W/r000000" "$W/initial.glb"
+.venv/bin/python scripts/verify_outfit.py "$M"
+```
+
+* `--prompt` 為中英文小型標記模型，條件輪廓流及距離場重建衣服。`state.json` 保留排除、不確定片段、款式、模型反推類別與請求是否一致。模型可能漏件、錯色或錯判。不保證自由提示詞完整理解。改用 `--spec plan.json` 可直接給 `{"format":"outfit-plan-v1","items":[{"kind":"dress","id":"outer","styles":["short_sleeve","midi"],"color":"#2f648e","pattern":"stripe","trim":"#ead4a3"},{"kind":"hat"}]}`。圖案可為 solid、stripe、check。未指 ID 預設使用種類，重複 ID 拒絕。可用 `--rig` 指定外部骨架、`--seed`、`--steps` 輪廓流步數和 `--refine` 0–12 輪精修，預設 17、20、8。參數依實驗預算選擇。
+* 單張 `--front`、分開三張 `--front --side --back` 或 `--sheet` 三面圖遵守 [正交取景與對齊](GARMENT_DATA.md)。每張設計目前支援一件主要衣物，額外配件可以附 `--palette` 色票，程式保留可見像素統計與視角框。未看到的指定顏色或歧義色票會拒絕。依正面寬度保守調整部分配件尺寸，胸針另用投影定位。此為受控條件，未驗證任意照片的多物件分割。
+* 學習造型目前限定 upper_garment、dress、skirt、pants、jumpsuit。靴子、下身衣物先於上身建立，將單件實際三角面產生的有號距離場作為下一件的擬合條件。對組合後整個人偶作 W1 審核。這個人偶和學習資料中的固定參照體型不同。不能以其通過率取代原體型測試。
+* hat、glasses、bracelet、belt、brooch、bag、backpack、necklace、earrings、scarf、boots 屬可替換程序模板。顏色、位置、大小、骨架節點獨立。腰帶在註冊位置周圍 11 cm 以下至 3 cm 以上尋找窄處，記錄移動量。局部碰撞與物件漂浮是兩個檢查面向，通過前者不能證明後者。衣物表面顏色、滾邊與花紋同樣為程序性外觀。
+* [原生測試紀錄](results_wearables/native-items.json) 含 11 種單件及上述中文組合，皆通過剛體網格檢查及獨立 CGAL 面交集檢查。另有 9 個應拒絕案例。原型開發時帽飾、背包、腰帶扣發生自交，胸針嵌入軀幹，寬袖誤導腰帶位置。依見證修正接縫、三角形支撐範圍及腰部選位後重測。這些已知案例用來回歸，未作外部泛化評分。

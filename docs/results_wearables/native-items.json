@@ -1,0 +1,252 @@
+{
+  "format": "native-outfit-probe-v1",
+  "cases": {
+    "hat": {
+      "links": 15,
+      "faces": 27520,
+      "pieces": 16,
+      "pairs": 105,
+      "cgal_pairs": 0,
+      "items": {
+        "hat": {
+          "color": "#a34441",
+          "id": "hat",
+          "kind": "hat",
+          "styles": []
+        }
+      },
+      "sha256": "53e11802a3f0c5dcb815f32841362ced2e633f916dcfed64e7a7bdb665814edc",
+      "kib": 26104,
+      "ms": 129.989468
+    },
+    "glasses": {
+      "links": 15,
+      "faces": 25432,
+      "pieces": 21,
+      "pairs": 105,
+      "cgal_pairs": 0,
+      "items": {
+        "glasses": {
+          "color": "#d9ad59",
+          "id": "glasses",
+          "kind": "glasses",
+          "styles": []
+        }
+      },
+      "sha256": "65b1c0a2cd9717c3db72a07e0d514b6fd363fa9ba0a11447d4234cfd33da3a6e",
+      "kib": 25576,
+      "ms": 110.850772
+    },
+    "bracelet": {
+      "links": 15,
+      "faces": 23856,
+      "pieces": 15,
+      "pairs": 105,
+      "cgal_pairs": 0,
+      "items": {
+        "bracelet": {
+          "color": "#e2b455",
+          "id": "bracelet",
+          "kind": "bracelet",
+          "styles": []
+        }
+      },
+      "sha256": "134f6ee1f50277135087cdf28e81d66c581401dc3bd3a3ea0e0cf853c6f9e326",
+      "kib": 25360,
+      "ms": 112.270708
+    },
+    "belt": {
+      "links": 15,
+      "faces": 24944,
+      "pieces": 17,
+      "pairs": 105,
+      "cgal_pairs": 0,
+      "items": {
+        "belt": {
+          "color": "#563426",
+          "id": "belt",
+          "kind": "belt",
+          "styles": []
+        }
+      },
+      "sha256": "383e49b3dafd605ad2006b2a8af1dda761427ab4e3a5eee9d040dee3c130c946",
+      "kib": 25436,
+      "ms": 96.92378
+    },
+    "brooch": {
+      "links": 15,
+      "faces": 25640,
+      "pieces": 24,
+      "pairs": 105,
+      "cgal_pairs": 0,
+      "items": {
+        "brooch": {
+          "color": "#d9ad59",
+          "id": "brooch",
+          "kind": "brooch",
+          "styles": []
+        }
+      },
+      "sha256": "65deab186029f34a31c051a379915dc41f1b39cb962e12b74b778c03e2b2ba1b",
+      "kib": 25652,
+      "ms": 112.201378
+    },
+    "bag": {
+      "links": 15,
+      "faces": 24384,
+      "pieces": 18,
+      "pairs": 105,
+      "cgal_pairs": 0,
+      "items": {
+        "bag": {
+          "color": "#96422f",
+          "id": "bag",
+          "kind": "bag",
+          "styles": []
+        }
+      },
+      "sha256": "5e124cef125e4ca8f04f1fd99aee02977df62422fd6a9b2478433bded3f69e70",
+      "kib": 25300,
+      "ms": 128.038609
+    },
+    "backpack": {
+      "links": 15,
+      "faces": 24336,
+      "pieces": 19,
+      "pairs": 105,
+      "cgal_pairs": 0,
+      "items": {
+        "backpack": {
+          "color": "#425073",
+          "id": "backpack",
+          "kind": "backpack",
+          "styles": []
+        }
+      },
+      "sha256": "eb7afd0b825986c61ca5de158ff86d360ba2aae218296d6b135fc7fd4eca519f",
+      "kib": 25228,
+      "ms": 111.438169
+    },
+    "necklace": {
+      "links": 15,
+      "faces": 24744,
+      "pieces": 17,
+      "pairs": 105,
+      "cgal_pairs": 0,
+      "items": {
+        "necklace": {
+          "color": "#d9ad59",
+          "id": "necklace",
+          "kind": "necklace",
+          "styles": []
+        }
+      },
+      "sha256": "3b5dc9959f50e34bedb683c360c92a1a0f5e5ed5b864350d831ac5d2b5acae2a",
+      "kib": 25764,
+      "ms": 107.688177
+    },
+    "earrings": {
+      "links": 15,
+      "faces": 25936,
+      "pieces": 20,
+      "pairs": 105,
+      "cgal_pairs": 0,
+      "items": {
+        "earrings": {
+          "color": "#e1ad43",
+          "id": "earrings",
+          "kind": "earrings",
+          "styles": []
+        }
+      },
+      "sha256": "dd70284b8d78662dcbc2056451fa3dd8d733024283acae9dd1df824f6caa1d5a",
+      "kib": 25652,
+      "ms": 120.886632
+    },
+    "scarf": {
+      "links": 15,
+      "faces": 24560,
+      "pieces": 16,
+      "pairs": 105,
+      "cgal_pairs": 0,
+      "items": {
+        "scarf": {
+          "color": "#a73c54",
+          "id": "scarf",
+          "kind": "scarf",
+          "styles": []
+        }
+      },
+      "sha256": "ef98e438d8e5003e5f95aa1d48133ca8967b309abb7fda8a7fa924aca86ce1aa",
+      "kib": 25756,
+      "ms": 114.445722
+    },
+    "boots": {
+      "links": 16,
+      "faces": 29744,
+      "pieces": 16,
+      "pairs": 120,
+      "cgal_pairs": 0,
+      "items": {
+        "boots": {
+          "color": "#753e31",
+          "id": "boots",
+          "kind": "boots",
+          "styles": []
+        }
+      },
+      "sha256": "b3247e2c1f56bf980ff4924185d76ca446ab6bc85dea8b2367e87ea678d05999",
+      "kib": 26380,
+      "ms": 133.928375
+    },
+    "text": {
+      "links": 19,
+      "faces": 81536,
+      "pieces": 28,
+      "pairs": 171,
+      "cgal_pairs": 0,
+      "items": {
+        "belt": {
+          "color": "#cf3442",
+          "id": "belt",
+          "kind": "belt",
+          "styles": []
+        },
+        "bracelet": {
+          "color": "#c3cdda",
+          "id": "bracelet",
+          "kind": "bracelet",
+          "styles": []
+        },
+        "dress": {
+          "color": "#2e61b4",
+          "id": "dress",
+          "kind": "dress",
+          "styles": [
+            "short_sleeve"
+          ]
+        },
+        "glasses": {
+          "color": "#deb34f",
+          "id": "glasses",
+          "kind": "glasses",
+          "styles": []
+        },
+        "hat": {
+          "color": "#222432",
+          "id": "hat",
+          "kind": "hat",
+          "styles": []
+        }
+      },
+      "sha256": "1279c62431c2ed60ffa5dca5c8b8946d4bd13526673be6d83f7bcb104cf59150",
+      "kib": 160492,
+      "ms": 5031.653169,
+      "prompt": "穿藍色短袖洋裝、戴金色眼鏡與黑色帽子，加一條紅色腰帶與銀色手鐲。"
+    }
+  },
+  "weights": "16b675b59bdd7cdea6c5ae15262514bfc7ce7c1f7f5cb2d8bab6a466b37befec",
+  "binary": "f0325332596c772cabd6541e1b716f6ae5b20e7938c82be5ccb50f21166c1813",
+  "rig": "c271b040a8e9e0fc65c5cda736401182ac78c0cba88f501c41d3ebe1ca59c03b",
+  "rejected": 9
+}
