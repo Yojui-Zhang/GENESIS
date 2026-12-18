@@ -78,3 +78,16 @@ def test_directed_solid_and_guards(tmp_path):
         with pytest.raises(ValueError):
             DirectedEdges.read(src)
         assert "invalid" in run(src, tmp_path/f"corrupt{i}", mode="decode", fails=True)
+
+
+def test_preserve_two_hits_in_one_fraction_bin_with_bounded_shift(tmp_path):
+    src = tmp_path/"hits"
+    # At side 16 the shifted z coordinate is 7.5 - .00004377.
+    z = .00004377/7.5
+    np.concatenate([plane(z+1.e-7), plane(z+5.e-7)]).tofile(src)
+    info = run(src, tmp_path/"out", mode="scan")
+    labels = DirectedEdges.read(tmp_path/"out/crossings.bin")
+    assert info["shifted_bins"] == 100
+    assert np.all(np.diff(labels.fraction.reshape(-1, 2), axis=1) == 1/65536)
+    np.concatenate([plane(z+i*3.e-7) for i in (1, 2, 3)]).tofile(src)
+    assert "unresolved" in run(src, tmp_path/"bad", mode="scan", fails=True)

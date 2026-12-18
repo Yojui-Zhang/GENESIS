@@ -1,0 +1,331 @@
+{
+  "train": {
+    "manifest": "abc73040f2a7f44449dce58056d16b773c9b678f9ba3dca41951d388bce64ba1",
+    "n": 241,
+    "events": 2306206,
+    "multiple": 129222,
+    "edges": 2176225,
+    "shifted_bins": 1
+  },
+  "sheets": {
+    "format": "directed-sheet-val-v1",
+    "side": 64,
+    "binary": "45abe5f3a1bb119d831d29c5b8923249d37d5856f1fe33ca7df148ff757488a1",
+    "n": 20,
+    "f5": 0.0,
+    "rejected": 20,
+    "clean": 0,
+    "sha256": "115a3a572158d959664b9f5f1a8a12bc57668fcdb6051d2e9737656bd6669f9e",
+    "valid_outputs": 0,
+    "nonmanifold_cases": 0,
+    "extra_pieces_cases": 0,
+    "source_intersection_cases": 7
+  },
+  "chains": {
+    "format": "directed-sheet-val-v1",
+    "side": 64,
+    "binary": "0cc540bf44d52b1a0b2ce5ce1345582a75982b9d4563b49e32a99f91053ef601",
+    "n": 20,
+    "f5": 0.9336481000255669,
+    "rejected": 1,
+    "clean": 3,
+    "sha256": "afa5396d625a633bdda90c550276454d5488ec1ae13fc1d0ae90e5cf19fefa10",
+    "valid_outputs": 19,
+    "nonmanifold_vertices_mean_returned": 12.157894736842104,
+    "intersection_pairs_mean_returned": 0,
+    "pieces_mean_returned": 4.7368421052631575,
+    "reversed_mean_returned": 0.004612972861842105,
+    "p95_mm_mean_returned": 2.6077028206738913,
+    "bytes_mean_returned": 75178.1052631579,
+    "nonmanifold_cases": 16,
+    "extra_pieces_cases": 14,
+    "source_intersection_cases": 7
+  },
+  "turn": {
+    "format": "directed-sheet-val-v1",
+    "side": 64,
+    "binary": "6b64fbfaf0d8c6e6641175769f0a889decd67d09c54943300c2eec2562adb313",
+    "n": 20,
+    "f5": 0.8860406762706747,
+    "rejected": 2,
+    "clean": 6,
+    "sha256": "cdba3cd53c5c40d402148ee5bc98d9ce7a54cfa954f716306bdd7346821116bd",
+    "valid_outputs": 18,
+    "nonmanifold_vertices_mean_returned": 1.6111111111111112,
+    "intersection_pairs_mean_returned": 0,
+    "pieces_mean_returned": 2.2222222222222223,
+    "reversed_mean_returned": 0.004926893446180556,
+    "p95_mm_mean_returned": 2.6381523452798117,
+    "bytes_mean_returned": 74319.33333333333,
+    "nonmanifold_cases": 7,
+    "extra_pieces_cases": 9,
+    "source_intersection_cases": 7
+  },
+  "complex": {
+    "format": "directed-sheet-val-v1",
+    "side": 64,
+    "binary": "57548950e825f2d7687c47489605a9b5cabcfd2b03aca9dcc02983c1a0888651",
+    "n": 20,
+    "f5": 0.9355061435637374,
+    "rejected": 1,
+    "clean": 6,
+    "sha256": "6b8248adc5f0480c705e5cdb0218744dc01c157106a896f7597c1d9e70c6e38a",
+    "valid_outputs": 19,
+    "nonmanifold_vertices_mean_returned": 0.5789473684210527,
+    "intersection_pairs_mean_returned": 0,
+    "pieces_mean_returned": 2.9473684210526314,
+    "reversed_mean_returned": 0.005030581825657895,
+    "p95_mm_mean_returned": 2.6515615140415627,
+    "bytes_mean_returned": 75178.1052631579,
+    "nonmanifold_cases": 6,
+    "extra_pieces_cases": 11,
+    "source_intersection_cases": 7
+  },
+  "cloth64": {
+    "format": "directed-sheet-val-v1",
+    "side": 64,
+    "binary": "1804b98eea3b565c159bae1368ab59310960feb2ed5d83da9505a35c9c7ab11f",
+    "n": 20,
+    "f5": 0.9852702616099931,
+    "rejected": 0,
+    "clean": 4,
+    "sha256": "c68de67b34e9ebfa5a8c57d2e47b142462b5420f0b22303ccf2dc8a598b25cfb",
+    "valid_outputs": 20,
+    "nonmanifold_vertices_mean_returned": 0.65,
+    "intersection_pairs_mean_returned": 0,
+    "pieces_mean_returned": 5.05,
+    "reversed_mean_returned": 0.00509033203125,
+    "p95_mm_mean_returned": 2.5600276039772023,
+    "bytes_mean_returned": 78738.6,
+    "nonmanifold_cases": 7,
+    "extra_pieces_cases": 15,
+    "source_intersection_cases": 7
+  },
+  "cloth96": {
+    "format": "directed-sheet-val-v1",
+    "side": 96,
+    "binary": "1804b98eea3b565c159bae1368ab59310960feb2ed5d83da9505a35c9c7ab11f",
+    "n": 20,
+    "f5": 0.9470101270998971,
+    "rejected": 1,
+    "clean": 5,
+    "sha256": "248f4e6cea02615c8b653e4480a358c9d49e34f85ae3907a92b4f710fb6bb201",
+    "valid_outputs": 19,
+    "nonmanifold_vertices_mean_returned": 0.42105263157894735,
+    "intersection_pairs_mean_returned": 0,
+    "pieces_mean_returned": 4.157894736842105,
+    "reversed_mean_returned": 0.0020237972861842104,
+    "p95_mm_mean_returned": 1.3282570471932322,
+    "bytes_mean_returned": 178915.57894736843,
+    "nonmanifold_cases": 4,
+    "extra_pieces_cases": 14,
+    "source_intersection_cases": 7
+  },
+  "solid64": {
+    "hashes": {
+      "build/runtime/bin/genesis-crossings": "1804b98eea3b565c159bae1368ab59310960feb2ed5d83da9505a35c9c7ab11f",
+      "build/runtime/bin/genesis-inspect": "dea74f0c5ca889c3b18f9aedd6acc62b6d8aaa2732570c388fa137a12768294a",
+      "workspace/p2/fields64/manifest.json": "51b6125bbf555af704679193cad252de820a5e84473f9a3837865c1d1dd16a3b",
+      "workspace/p2/form_data/manifest.json": "1418217fcaab38ab644dd0bb2c9df1f72879b5b990b62d62c18122a8cfb886ff"
+    },
+    "source": "50e6c7f5d1c60cbe3d62880e2b69b91a1a579abce977c328053eb28ee957c409",
+    "n": 36,
+    "sdf": {
+      "rejected": {},
+      "means": {
+        "valid": 1.0,
+        "match": 0.3611111111111111,
+        "f025": 0.7611966542397923,
+        "f05": 0.8721664479955433,
+        "degrees": 15.73515119716429,
+        "silhouette": 0.8969097923565208,
+        "bytes": 1048576.0,
+        "faces": 16141.444444444445,
+        "peak_kib": 15419.666666666666,
+        "intersection_pairs": 0.0,
+        "thin": 0.6941314282477511,
+        "gap": 0.35084494503171243,
+        "sub_thin": 0.06809787558228846,
+        "sub_gap": 0.023243321718931474
+      }
+    },
+    "GXR1": {
+      "rejected": {},
+      "means": {
+        "valid": 1.0,
+        "match": 0.4722222222222222,
+        "f025": 0.9275633211791737,
+        "f05": 0.9784417748615442,
+        "degrees": 7.315653404883313,
+        "silhouette": 0.9710616129085322,
+        "bytes": 227722.88888888888,
+        "faces": 34132.88888888889,
+        "peak_kib": 13868.111111111111,
+        "intersection_pairs": 0.0,
+        "thin": 0.8974590225373922,
+        "gap": 0.596054238207629,
+        "sub_thin": 0.5807211570400013,
+        "sub_gap": 0.17747813320222733
+      },
+      "paired_sdf": {
+        "match": {
+          "n": 36,
+          "base": 0.3611111111111111,
+          "new": 0.4722222222222222,
+          "delta": 0.1111111111111111,
+          "ci95": [
+            -0.05555555555555555,
+            0.2777777777777778
+          ],
+          "lower": 3,
+          "equal": 26,
+          "higher": 7
+        },
+        "f025": {
+          "n": 36,
+          "base": 0.7611966542397923,
+          "new": 0.9275633211791737,
+          "delta": 0.16636666693938162,
+          "ci95": [
+            0.11718907020703594,
+            0.22178940013267182
+          ],
+          "lower": 0,
+          "equal": 0,
+          "higher": 36
+        },
+        "f05": {
+          "n": 36,
+          "base": 0.8721664479955433,
+          "new": 0.9784417748615442,
+          "delta": 0.10627532686600093,
+          "ci95": [
+            0.06858996988316103,
+            0.15397199395573577
+          ],
+          "lower": 0,
+          "equal": 0,
+          "higher": 36
+        },
+        "degrees": {
+          "n": 36,
+          "base": 15.73515119716429,
+          "new": 7.315653404883313,
+          "delta": -8.419497792280978,
+          "ci95": [
+            -12.555272724087459,
+            -5.144654821147119
+          ],
+          "lower": 36,
+          "equal": 0,
+          "higher": 0
+        },
+        "silhouette": {
+          "n": 36,
+          "base": 0.8969097923565208,
+          "new": 0.9710616129085322,
+          "delta": 0.07415182055201135,
+          "ci95": [
+            0.03793979005090946,
+            0.12296798714789224
+          ],
+          "lower": 0,
+          "equal": 0,
+          "higher": 36
+        }
+      }
+    },
+    "GXD1": {
+      "rejected": {},
+      "means": {
+        "valid": 1.0,
+        "match": 0.4722222222222222,
+        "f025": 0.9275599545977659,
+        "f05": 0.9784417748615442,
+        "degrees": 7.318566528979336,
+        "silhouette": 0.9710616129085322,
+        "bytes": 107147.33333333333,
+        "faces": 34132.88888888889,
+        "peak_kib": 13845.555555555555,
+        "intersection_pairs": 0.0,
+        "thin": 0.8974590225373922,
+        "gap": 0.596054238207629,
+        "sub_thin": 0.5807211570400013,
+        "sub_gap": 0.17747813320222733
+      },
+      "paired_sdf": {
+        "match": {
+          "n": 36,
+          "base": 0.3611111111111111,
+          "new": 0.4722222222222222,
+          "delta": 0.1111111111111111,
+          "ci95": [
+            -0.05555555555555555,
+            0.2777777777777778
+          ],
+          "lower": 3,
+          "equal": 26,
+          "higher": 7
+        },
+        "f025": {
+          "n": 36,
+          "base": 0.7611966542397923,
+          "new": 0.9275599545977659,
+          "delta": 0.16636330035797364,
+          "ci95": [
+            0.11718411080870828,
+            0.22178770921717725
+          ],
+          "lower": 0,
+          "equal": 0,
+          "higher": 36
+        },
+        "f05": {
+          "n": 36,
+          "base": 0.8721664479955433,
+          "new": 0.9784417748615442,
+          "delta": 0.10627532686600093,
+          "ci95": [
+            0.06858996988316103,
+            0.15397199395573577
+          ],
+          "lower": 0,
+          "equal": 0,
+          "higher": 36
+        },
+        "degrees": {
+          "n": 36,
+          "base": 15.73515119716429,
+          "new": 7.318566528979336,
+          "delta": -8.416584668184957,
+          "ci95": [
+            -12.553423032174738,
+            -5.1415672684256135
+          ],
+          "lower": 36,
+          "equal": 0,
+          "higher": 0
+        },
+        "silhouette": {
+          "n": 36,
+          "base": 0.8969097923565208,
+          "new": 0.9710616129085322,
+          "delta": 0.07415182055201135,
+          "ci95": [
+            0.03793979005090946,
+            0.12296798714789224
+          ],
+          "lower": 0,
+          "equal": 0,
+          "higher": 36
+        }
+      }
+    },
+    "eligible": {
+      "thin": 36,
+      "gap": 26,
+      "sub_thin": 20,
+      "sub_gap": 20
+    }
+  }
+}

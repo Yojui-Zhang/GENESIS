@@ -152,3 +152,62 @@ opts=(--mode coarse --guidance 1.5 --workers 4)
 F-score 有 23 件下降、13 件上升，按物件重抽的平均差 95% 區間為 [−0.0182, −0.0010]。邊界指標改善伴隨整體退步，不啟用。直接抽取 64³ 取樣真值也只有 13/36 件符合上述拓撲條件，下一個表示實驗先量化離散化損失，固定抽取條件比對有向多交點與現有符號場。文字方向則優先測人工部件條件與成對編輯。長訓、多域合併及 JEPA 暫緩。
 
 本輪 GTX 1080 Ti、PyTorch 2.7.1+cu126 執行 `bash scripts/test_cuda.sh`，137 項通過，Starlette 棄用警告 1 項。未做 Tripo 同條件比較、跨層動態穿透驗收或多訓練種子確認。
+
+## P6 有向稀疏交點
+
+P0 先讓原始三維資產往返，分離表示損失與模型損失。[本機評測摘要](results_layers/p6.json) 僅使用已開發過的驗證集。尚無文字或影像預測交點的模型，原部署與 SDF 碰撞路徑不變。
+
+### 格式與邊界
+
+- [C++ GXD1](../native/runtime/directed_rays.hpp) 沿用三軸取樣與微小格點平移。輸入為正規化到 (−1,1) 的逐三角形小端 float32 xyz。小端平台檔頭為 GXD1、uint32 邊長 n、uint32 事件數。每交點 12 bytes，依格邊和位置嚴格遞增。uint32 邊號為 ((axis×n+i)×n+j)×n+t，i、j 為軸後兩維循環座標，t 是軸向整數起點。uint16 位置以 (bin+0.5)/65536 解碼。法線為三個 int16 除以 32767，軸向正負表示穿越方向。座標轉回世界採 (格座標+shift)×2/(n−1)−1，shift 見 crossing_rays.hpp。原尺度和置中需另外保存。
+- 同格邊最多 96 個交點。量化碰撞允許在本邊內調整一個 bin，報告 shifted_bins。原始近重合、超限及方向不一致的實體拒絕。網格抽取另有避免退化三角形的 adjusted_events，與量化位移分開計。檔案只存活躍交點，C++ 工作區仍有 3n² 個射線容器。路徑與內容雜湊由資料清單維護。
+- [Python CSR 讀取器](../genesis_lite/gre/layers/directed.py) 保存變長交點序列。241 件 clean 訓練資料共 2,306,206 個交點，129,222 條邊有多交點。原先 njc-household-04057 的兩點量化衝突，修正後只移動一點一個 bin。241 件均可讀取，未逐件認證重建或碰撞。
+- GXR1 預設與實體規則保留。GXD1 實體沿用封閉迴圈重建，法線不依奇偶重寫。實驗性 [sheet](../native/runtime/directed_sheet.hpp) 允許開放鏈，在格面上用不交叉配對，反向近平行片不在同邊自動封口。邊界驗證只檢查三角面及共享邊，缺少面積資訊的孤立交點計入 unused_hits。sheet_candidate_only 輸出需另驗頂點流形、自交、缺件和穿模，禁止當成已通過動態驗收的資產。
+
+### 封閉家用品 36 件
+
+同來源、64 格、完整真值，不用教師。SDF 以原有距離場及抽取器為對照。方向格式使用不同抽取器與更多三角面，無法將差異單獨歸因於方向。GXR1 與 GXD1 使用相同抽取演算法。
+
+| 每件平均或件數 | SDF | GXR1 | GXD1 |
+|---|---:|---:|---:|
+| F-score @ 最長邊 0.5% | .87217 | .97844 | .97844 |
+| 法線誤差（度） | 15.74 | 7.32 | 7.32 |
+| 輪廓 IoU | .89691 | .97106 | .97106 |
+| 有效且連通數、Euler 特徵吻合 | 13 | 17 | 17 |
+| 極薄實體命中率 | .0681 | .5807 | .5807 |
+| 極窄空隙命中率 | .0232 | .1775 | .1775 |
+| 表示檔 bytes | 1,048,576 | 227,723 | 107,147 |
+| 三角面 | 16,141 | 34,133 | 34,133 |
+| 行程峰值 KiB | 15,420 | 13,868 | 13,846 |
+
+另用 139 格重掃，極薄和極窄各有 20 件具合格射線，寬度小於 2/138，沿射線區間 IoU 至少 0.5 才命中，先在每件內平均。三組各 36 件均有效，無檢出自交。GXD1 相對 SDF 的 F-score 每件提升，平均差的物件重抽 95% 區間 [0.0686, 0.1540]。拓撲有 7 得 3 失，區間含零。檔案大小不含來源網格與預覽。SDF 程式會繪製預覽，多交點程式關閉預覽，峰值僅供診斷。
+
+### 開放服裝 20 件
+
+GarmentCodeData 驗證集每類依原順序取前四件。每件按最長軸縮放至 1.8，還原公尺後雙向各取 8192 點，拒絕計零。7 件來源本身有自交，全部保留。通過欄只要求連通件數與來源一致、未檢出自交和非流形頂點。
+
+| 版本 | 5 mm F-score | 拒絕 | 通過 |
+|---|---:|---:|---:|
+| 初始對偶四邊形 sheets | 0 | 20 | 0 |
+| 開放鏈 chains | .9336 | 1 | 3 |
+| 折返代價加 2 turn | .8860 | 2 | 6 |
+| 僅擁擠格面加 .8 complex | .9355 | 1 | 6 |
+| 現行開放鏈 cloth64 | .9853 | 0 | 4 |
+| 現行開放鏈 cloth96 | .9470 | 1 | 5 |
+
+早期試作只保留結果摘要。選用 64 格開放鏈作研究對照，仍有 15 件多出連通件、7 件有非流形頂點，兩者可重疊。未檢出自交不代表衣物與身體間無穿透。下一輪優先從來源網格提取實際開口、折返和跨面連接標籤，與僅憑法線配對比較。保留小件，不以只取最大連通體提高分數。先固定連接真值驗證解碼上限，再學習活躍邊、交點重數、方向與位置，最後測無真值條件生成。
+
+### 重現
+
+使用新輸出目錄。需先備妥 P5 的資料與 P3 服裝來源。執行 bash scripts/build_runtime.sh 後再啟動評測，以免重建期間雜湊改變。完整 bash scripts/test_cuda.sh 通過 142 項，另有 Starlette 棄用警告一項。
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+.venv/bin/python scripts/prepare_directed.py workspace/p6/train64
+.venv/bin/python scripts/probe_directed.py workspace/p6/solid64 --workers 5
+.venv/bin/python scripts/probe_sheets.py workspace/p6/cloth64
+.venv/bin/python scripts/probe_sheets.py workspace/p6/cloth96 --side 96
+build/runtime/bin/genesis-crossings decode workspace/p6/train64/njc-household-04057.gxd workspace/p6/replay --directed --no-preview
+```
+
+開放衣片的 encode 和 decode 都需加 --directed --sheet。掃描、重建與品質檢查是獨立步驟。上例為量化衝突案例，能否封閉重建以原生檢查為準。

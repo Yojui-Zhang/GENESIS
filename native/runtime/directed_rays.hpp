@@ -11,18 +11,32 @@ struct DirectedHit {
 };
 static_assert(sizeof(DirectedHit)==12);
 
-inline void writeDirected(const Rays& rays,const fs::path& file){
+inline int writeDirected(const Rays& rays,const fs::path& file){
+    int adjusted=0;
     std::ofstream out(file,std::ios::binary);
     uint32_t header[]={uint32_t(rays.n),uint32_t(rays.events)};
     out.write("GXD1",4);
     out.write(reinterpret_cast<const char*>(header),sizeof(header));
     for(size_t col=0;col<rays.columns.size();++col){
-        int64_t last=-1;
-        for(const auto& h:rays.columns[col]){
-            const int64_t bin=int64_t(h.t*65536.);
-            check(bin>last,"unresolved directed layers");
+        const auto& hits=rays.columns[col];
+        int last=-1;
+        size_t end=0;
+        for(size_t i=0;i<hits.size();++i){
+            const auto& h=hits[i];
+            const int interval=int(h.t);
+            if(i==end){
+                while(end<hits.size() && int(hits[end].t)==interval) ++end;
+                check(end-i<=96,"edge event budget exceeded");
+                last=-1;
+            }
+            // Reserve one bin per remaining event on this edge. Reject larger
+            // displacements rather than merging hits or crossing an endpoint.
+            const int raw=int((h.t-interval)*65536.);
+            const int bin=std::clamp(raw,last+1,65536-int(end-i));
+            check(std::abs(raw-bin)<=1,"unresolved directed layers");
+            adjusted+=bin!=raw;
             last=bin;
-            DirectedHit hit{uint32_t(col*rays.n+(bin>>16)),uint16_t(bin),{}};
+            DirectedHit hit{uint32_t(col*rays.n+interval),uint16_t(bin),{}};
             for(int d=0;d<3;++d){
                 int q=int(std::round(h.normal[d]*32767));
                 if(!q && d==int(col)/(rays.n*rays.n)) q=h.normal[d]<0?-1:1;
@@ -33,6 +47,7 @@ inline void writeDirected(const Rays& rays,const fs::path& file){
     }
     out.close();
     check(bool(out),"cannot write GXD1");
+    return adjusted;
 }
 
 inline Rays loadDirected(const fs::path& file,size_t limit){

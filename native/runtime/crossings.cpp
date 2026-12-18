@@ -43,7 +43,7 @@ int main(int argc,char** argv) try {
         if(mode=="decode") return directed?loadDirected(argv[2],limit):load(argv[2],limit);
         auto raw=scan(argv[2],n,limit,directed);
         if(directed){
-            writeDirected(raw,file);
+            log["shifted_bins"]=writeDirected(raw,file);
             if(mode=="encode") return loadDirected(file,limit);
         } else raw.write(file);
         return raw;
