@@ -15,7 +15,7 @@ pytestmark = pytest.mark.skipif(not BIN.is_file(), reason="build native runtime 
 
 def run(src, dest, *args, mode="encode", fails=False):
     cmd = [BIN, mode, src, dest, "--directed", "--no-preview", *args]
-    if mode != "decode":
+    if mode not in ("decode", "examples"):
         cmd.extend(["--side", "16"])
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
     if fails:
@@ -114,3 +114,64 @@ def test_indexed_slice_links_replay_and_reject_wrong_source(tmp_path):
     for bad in [raw[:-1], raw[:4]+bytes(32)+raw[36:], raw[:36]+bytes(800)]:
         labels.write_bytes(bad)
         run(payload, tmp_path/"refused", *args, mode="decode", fails=True)
+
+
+def test_training_links_and_verified_energy(tmp_path):
+    from hashlib import sha256
+    from genesis_lite.gre.layers.face_links import read_topology, write_links
+
+    src = tmp_path/"raw"
+    v = np.vstack([plane(0)[[0, 1, 2, 5]], plane(.002)[[0, 1, 2, 5]]])
+    f = np.array([[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]])
+    v[f].tofile(src)
+    run(src, tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    labels = tmp_path/"labels"
+    write_links(v, f, payload, labels)
+    args = ["--sheet", "--links", labels]
+    info = run(payload, tmp_path/"train", *args, mode="examples")
+    pairs = np.fromfile(tmp_path/"train/pairs.f32", "<f4").reshape(-1, 17)
+    assert len(pairs) == info["pairs"] == 360 and np.all(pairs[:, 16] == 1)
+    assert info["open_ends"] == 80 and info["conflicting_faces"] == 0
+    payload_sha = sha256(payload.read_bytes()).hexdigest()
+
+    def read(sha=payload_sha):
+        return read_topology(payload, labels, payload_sha=sha,
+                             links_sha=sha256(labels.read_bytes()).hexdigest())
+
+    topology = read()
+    assert np.count_nonzero(topology.mate == -1) == info["open_ends"]
+    z = topology.positions([0, 0, 1], 2)[:, 2].reshape(-1, 2)
+    assert np.max(np.abs(z-[1, 1.004])) <= 2*2/15*1.51/65536
+    with pytest.raises(ValueError, match="digest"):
+        read("0"*64)
+    with pytest.raises(ValueError, match="frame"):
+        topology.positions([0, 0, 1], 0)
+    raw = bytearray(labels.read_bytes())
+    # The first boundary face holds two unmatched hits on one edge.
+    assert raw[36:38] == b"\xff\xff"
+    raw[36:38] = bytes([1, 0])
+    labels.write_bytes(raw)
+    audit = run(payload, tmp_path/"conflict", *args, mode="examples")
+    assert audit["blocked_faces"] == audit["conflicting_faces"] == 1
+    raw[37] = 255
+    labels.write_bytes(raw)
+    with pytest.raises(ValueError, match="reciprocal"):
+        read()
+    assert "invalid training" in run(payload, tmp_path/"bad", *args, mode="examples", fails=True)
+
+    model = tmp_path/"model"
+    weights = np.zeros(577, "<f4")
+    weights[-1] = 1
+    model.write_bytes(b"GLE1"+weights.tobytes())
+    flags = ["--sheet", "--link-model", model, "--link-sha"]
+    sha = sha256(model.read_bytes()).hexdigest()
+    result = run(payload, tmp_path/"out", *flags, sha, mode="decode")
+    assert result["link_model_sha256"] == sha and not result["explicit_links"]
+    assert result["unpaired_face_hits"] == 80
+    for bad in [flags[:-1], flags+["0"*64], flags+[sha, "--links", labels]]:
+        run(payload, tmp_path/"refused", *bad, mode="decode", fails=True)
+    weights[0] = np.nan
+    model.write_bytes(b"GLE1"+weights.tobytes())
+    run(payload, tmp_path/"nan", *flags, sha256(model.read_bytes()).hexdigest(),
+        mode="decode", fails=True)

@@ -213,3 +213,5 @@ build/runtime/bin/genesis-crossings decode workspace/p6/train64/njc-household-04
 ```
 
 開放衣片的 encode 和 decode 都需加 --directed --sheet。掃描、重建與品質檢查是獨立步驟。上例為量化衝突案例，能否封閉重建以原生檢查為準。
+
+本輪有向稀疏格面驗證見 [G2 連接審計](G2_LINK_AUDIT.md)。GLE1 未達 WP-C，保留啟發式預設。

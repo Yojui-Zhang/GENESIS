@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 import struct
+import hashlib
 
 import numpy as np
 
@@ -19,7 +20,7 @@ class DirectedEdges:
     normal: np.ndarray
 
     @classmethod
-    def read(cls, path: Path, max_events: int = 1_000_000) -> "DirectedEdges":
+    def read(cls, path: Path, max_events: int = 1_000_000, *, sha256: str | None = None) -> "DirectedEdges":
         with path.open("rb") as f:
             head = f.read(12)
             if len(head) != 12 or head[:4] != b"GXD1":
@@ -30,6 +31,11 @@ class DirectedEdges:
             data = np.fromfile(f, dtype=HIT, count=count)
             if len(data) != count or f.read(1):
                 raise ValueError("invalid GXD1 length")
+        if sha256 is not None:
+            digest = hashlib.sha256(head)
+            digest.update(data)
+            if digest.hexdigest() != sha256:
+                raise ValueError("GXD1 digest mismatch")
         edge = data["edge"]
         key = (edge.astype(np.int64) << 16) + data["bin"]
         if edge.max() >= 3*side**3 or np.any(np.diff(key) <= 0):

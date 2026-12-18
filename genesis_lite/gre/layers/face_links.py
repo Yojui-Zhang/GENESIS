@@ -1,5 +1,6 @@
 """Trace source triangle slices into training labels for directed grid-face arcs."""
 from pathlib import Path
+from typing import NamedTuple
 import hashlib
 
 import numpy as np
@@ -95,7 +96,7 @@ def trace_plane(v, f, q, n, hits):
     return face, ids, mate
 
 
-def trace_links(vertices, faces, data):
+def trace_links(vertices, faces, data, *, return_ids=False):
     n = data.side
     v = (np.asarray(vertices, np.float32).astype(float)+1)*((n-1)*.5)-SHIFT
     if not ((v > 0) & (v < n-1)).all():
@@ -112,6 +113,8 @@ def trace_links(vertices, faces, data):
     sizes = np.diff(np.r_[starts, len(ids)])
     if sizes.max() > 96:
         raise ValueError("face budget")
+    if return_ids:
+        return face, ids, mate
     keys = face*len(hits)+ids
     paired = mate >= 0
     partner = np.searchsorted(keys, face[paired]*len(hits)+mate[paired])
@@ -124,3 +127,62 @@ def write_links(vertices, faces, payload: Path, dest: Path):
     data = DirectedEdges.read(payload)
     labels = trace_links(vertices, faces, data)
     atomic_bytes(dest, b"GXL1"+hashlib.sha256(payload.read_bytes()).digest()+labels.tobytes())
+
+
+def incidences(data: DirectedEdges):
+    """Return sparse (grid face ID, hit ID) in GXL1 wire order."""
+    n = data.side
+    x, y, z, axis = np.repeat(data.edges, np.diff(data.offsets), axis=0).T
+    cell = (x*n+y)*n+z
+    faces = []
+    for q in ((axis+1)%3, (axis+2)%3):
+        stride = np.array([n*n, n, 1], np.int32)[3-axis-q]
+        faces.extend((3*cell+q, 3*(cell-stride)+q))
+    face = np.concatenate(faces)
+    hit = np.tile(np.arange(len(axis), dtype=np.int32), 4)
+    order = np.lexsort((hit, face))
+    return face[order], hit[order]
+
+
+class SurfaceTopology(NamedTuple):
+    edges: DirectedEdges
+    face: np.ndarray
+    hit: np.ndarray
+    mate: np.ndarray  # Global hit ID or -1 for an open end, scoped by face.
+
+    def positions(self, center, scale: float):
+        """Undo scan normalization in source units, before native mesh clamping."""
+        center = np.asarray(center, dtype=float)
+        if center.shape != (3,) or not np.isfinite(center).all() or not 0 < scale < np.inf:
+            raise ValueError("invalid source frame")
+        d = self.edges
+        hits = np.repeat(d.edges, np.diff(d.offsets), axis=0)
+        xyz = hits[:, :3].astype(float)
+        xyz[np.arange(len(hits)), hits[:, 3]] += d.fraction
+        return ((xyz+SHIFT)*(2/(d.side-1))-1)*scale+center
+
+
+def read_topology(payload: Path, links: Path, *, payload_sha: str, links_sha: str) -> SurfaceTopology:
+    """Bind source labels to exact directed hits. No physics or mesh approval."""
+    data = DirectedEdges.read(payload, sha256=payload_sha)
+    count = 4*len(data.fraction)
+    with links.open("rb") as stream:
+        raw = stream.read(37+count)
+    if (len(raw) != 36+count or raw[:36] != b"GXL1"+bytes.fromhex(payload_sha)
+            or hashlib.sha256(raw).hexdigest() != links_sha):
+        raise ValueError("invalid GXL1 binding")
+    face, hit = incidences(data)
+    starts = np.r_[0, np.flatnonzero(np.diff(face))+1]
+    sizes = np.diff(np.r_[starts, count])
+    if sizes.max() > 96:
+        raise ValueError("face budget")
+    ranks = np.frombuffer(raw, np.uint8, offset=36)
+    paired = np.flatnonzero(ranks != 255)
+    base = np.repeat(starts, sizes)[paired]
+    other = base+ranks[paired]
+    if (np.any(other >= count) or np.any(other == paired)
+            or np.any(face[other] != face[paired]) or np.any(ranks[other] != paired-base)):
+        raise ValueError("invalid reciprocal link")
+    mate = np.full(count, -1, dtype=np.int32)
+    mate[paired] = hit[other]
+    return SurfaceTopology(data, face, hit, mate)

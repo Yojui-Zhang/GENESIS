@@ -1,12 +1,17 @@
 #pragma once
-#include "crossing_mesh.hpp"
+#include "link_energy.hpp"
 
 namespace crossings {
 // An open surface can terminate inside a face. Find disjoint non-crossing
 // arcs in perimeter order, allowing a hit to remain unmatched on that face.
 struct SheetBuilder : PatchBuilder {
     using PatchBuilder::PatchBuilder;
+    const LinkEnergy* energy=nullptr;
     int ends=0,chains=0;
+    // Opposing parallel sheets may end on the same edge. Do not bridge rims.
+    bool blocked(const Event& a,const Event& b) const {
+        return int(a.order)==int(b.order) && dot(normals[a.index],normals[b.index])<-.9;
+    }
     void pairSheet(const Event* e,int m){
         check(m<=96,"sheet face event budget");
         auto id=[m](int a,int b){return a*(m+1)+b;};
@@ -14,14 +19,12 @@ struct SheetBuilder : PatchBuilder {
         std::vector<int> partner(best.size(),-1);
         for(int span=1;span<=m;++span) for(int i=0;i+span<=m;++i){
             int end=i+span,idx=id(i,end);
-            best[idx]=2.+best[id(i+1,end)];
+            best[idx]=(energy?0.:2.)+best[id(i+1,end)];
             for(int j=i+1;j<end;++j){
                 if(e[i].enter==e[j].enter) continue;
-                // Two opposing parallel sheets can end on the same edge.
-                // With no evidence of a turn, never bridge their open rims.
-                if(int(e[i].order)==int(e[j].order) &&
-                   dot(normals[e[i].index],normals[e[j].index])<-.9) continue;
-                double score=best[id(i+1,j)]+best[id(j+1,end)]+cost(e[i],e[j]);
+                if(blocked(e[i],e[j])) continue;
+                double local=energy?(*energy)(linkInput(*this,e[i],e[j],m)):cost(e[i],e[j]);
+                double score=best[id(i+1,j)]+best[id(j+1,end)]+local;
                 if(score<best[idx]){best[idx]=score;partner[idx]=j;}
             }
         }
@@ -50,6 +53,59 @@ struct SheetBuilder : PatchBuilder {
             if(i<j) pairs.emplace_back(e[i],e[j]);
         }
         connectFace(pairs);
+    }
+    void examples(const std::vector<uint8_t>& links,const fs::path& file,Json::Value& info){
+        events();
+        check(links.size()==perimeter.size(),"missing face labels");
+        std::ofstream out(file,std::ios::binary);
+        size_t rows=0,conflicts=0;
+        int count=0,open=0,orientation=0,rims=0,crossing=0;
+        for(size_t a=0,b;a<perimeter.size();a=b){
+            b=a+1;
+            while(b<perimeter.size() && perimeter[b].face==perimeter[a].face) ++b;
+            check(b-a<=96,"sheet face event budget");
+            std::sort(perimeter.begin()+a,perimeter.begin()+b,
+                      [](const Event& x,const Event& y){return x.index<y.index;});
+            ++count;
+            bool reversed=false,blockedPair=false,interleaved=false;
+            // Label ranks follow hit IDs. Crossing tests use perimeter order.
+            for(size_t i=a;i<b;++i){
+                if(links[i]==255){++open;continue;}
+                size_t j=a+links[i];
+                check(j<b && j!=i && links[j]==i-a,"invalid training link");
+                if(i>j) continue;
+                const auto& u=perimeter[i];
+                const auto& v=perimeter[j];
+                reversed |= u.enter==v.enter;
+                blockedPair |= blocked(u,v);
+                auto inside=[&](double t){return (u.order<t)!=(v.order<t);};
+                for(size_t k=a;k<i;++k){
+                    if(links[k]==255 || a+links[k]<k) continue;
+                    interleaved |= inside(perimeter[k].order)!=inside(perimeter[a+links[k]].order);
+                }
+            }
+            orientation+=reversed;
+            rims+=blockedPair;
+            crossing+=interleaved;
+            if(reversed || blockedPair || interleaved){++conflicts;continue;}
+            for(size_t i=a;i<b;++i) for(size_t j=i+1;j<b;++j){
+                if(perimeter[i].enter==perimeter[j].enter || blocked(perimeter[i],perimeter[j])) continue;
+                check(++rows<=5000000,"training pair budget");
+                auto x=linkInput(*this,perimeter[i],perimeter[j],int(b-a));
+                float y=links[i]==j-a;
+                out.write(reinterpret_cast<const char*>(x.data()),sizeof(x));
+                out.write(reinterpret_cast<const char*>(&y),sizeof(y));
+            }
+        }
+        out.close();
+        check(bool(out) && rows,"empty or unwritable training pairs");
+        info["grid_faces"]=count;
+        info["open_ends"]=open;
+        info["orientation_faces"]=orientation;
+        info["blocked_faces"]=rims;
+        info["crossing_faces"]=crossing;
+        info["pairs"]=Json::UInt64(rows);
+        info["conflicting_faces"]=Json::UInt64(conflicts);
     }
     void strip(const std::vector<int>& path,const Coord& cell){
         // Leave the final segment open. The same measured face arc is used
