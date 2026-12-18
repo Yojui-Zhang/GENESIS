@@ -1,0 +1,44 @@
+"""Paired guard ablation on the same weights, payloads and source assets."""
+import argparse
+import json
+from pathlib import Path
+
+
+def clean(row: dict) -> bool:
+    return ("rejected" not in row and not row["intersection_pairs"]
+            and not row["nonmanifold_vertices"] and row["pieces"] == row["reference_pieces"])
+
+
+def compare(before: dict, after: dict) -> dict:
+    if (before.get("fan_guard") or not after["fan_guard"] or not before["model"]
+            or any(before[k] != after[k] for k in ("model", "side", "offset", "n", "format"))
+            or any(run["links"] or run["boundary"] for run in (before, after))):
+        raise ValueError("expected matched autonomous baseline and guarded run")
+    rows = list(zip(before["cases"], after["cases"], strict=True))
+    if not rows or len(rows) != before["n"]:
+        raise ValueError("incomplete comparison")
+    for x, y in rows:
+        if any(x[k] != y[k] for k in ("id", "source", "payload", "reference", "reference_pieces")):
+            raise ValueError("unmatched input")
+    clear = [(x, y) for x, y in rows if not x["reference"]["intersection_pairs"]]
+    result = dict(n=len(rows), source_clear=len(clear),
+                  gains=sum(clean(y) and not clean(x) for x, y in rows),
+                  losses=sum(clean(x) and not clean(y) for x, y in rows),
+                  rollbacks=sum(y.get("fan_rollback", False) for x, y in rows))
+    for i, name in enumerate(("before", "after")):
+        valid = [pair[i] for pair in clear if "rejected" not in pair[i]]
+        result[name] = dict(clean=sum(clean(pair[i]) for pair in rows),
+                            rejected=sum("rejected" in pair[i] for pair in rows),
+                            clear_rejected=len(clear)-len(valid),
+                            clear_nonmanifold=sum(r["nonmanifold_vertices"] for r in valid),
+                            clear_components_wrong=sum(r["pieces"] != r["reference_pieces"] for r in valid),
+                            clear_wrong_pairs=sum(r["wrong_pairs"] for r in valid))
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("before", type=Path)
+    parser.add_argument("after", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(compare(json.loads(args.before.read_text()), json.loads(args.after.read_text()))))

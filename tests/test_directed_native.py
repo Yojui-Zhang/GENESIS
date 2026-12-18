@@ -244,3 +244,36 @@ def test_structured_energy_never_connects_opposite_parallel_rims(tmp_path):
     model.write_bytes(b"GLE1"+weights.tobytes())
     run(payload, tmp_path/"wrong", *args[:-1], sha256(model.read_bytes()).hexdigest(),
         mode="decode", fails=True)
+
+
+def test_fan_guard_resolves_opposite_incident_arcs(tmp_path):
+    from hashlib import sha256
+
+    src = tmp_path/"raw"
+    points = plane(0)
+    points[:, 2] += .005*points[:, 0]
+    points.tofile(src)
+    run(src, tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    # Suppress arcs on X-normal faces. Completing a fan costs less than
+    # removing the other arcs. Both axes still have valid measured hits.
+    weights = np.zeros(833, "<f4")
+    weights[8], weights[800], weights[-1] = 1, -1, .009
+    model = tmp_path/"model"
+    model.write_bytes(b"GLE2"+weights.tobytes())
+    flags = ["--sheet", "--link-model", model, "--link-sha", sha256(model.read_bytes()).hexdigest()]
+    # Separate strips cannot be merged or split to remove singularities.
+    denied = run(payload, tmp_path/"denied", *flags, "--fan-guard", mode="decode")
+    assert denied["fan_rollback"] and denied["fan_added"] == denied["fan_removed"] == 0
+    # Now let the first column support a path between all rows.
+    raw = bytearray(payload.read_bytes())
+    for hit in range(10):
+        raw[18+12*hit:24+12*hit] = np.array([0, 0, 32767], "<i2").tobytes()
+    payload.write_bytes(raw)
+    before = run(payload, tmp_path/"before", *flags, mode="decode")
+    after = run(payload, tmp_path/"after", *flags, "--fan-guard", mode="decode")
+    assert after["fan_added"] > 0 and not after["fan_removed"] and not after["fan_unresolved"]
+    assert before["unpaired_face_hits"]-after["unpaired_face_hits"] == 2*after["fan_added"]
+    run(payload, tmp_path/"replay", "--sheet", "--links", tmp_path/"after/predicted.gxl", mode="decode")
+    assert (tmp_path/"after/mesh.obj").read_bytes() == (tmp_path/"replay/mesh.obj").read_bytes()
+    run(payload, tmp_path/"bad", "--sheet", "--fan-guard", mode="decode", fails=True)

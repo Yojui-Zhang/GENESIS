@@ -1,5 +1,5 @@
 #pragma once
-#include "link_energy.hpp"
+#include "link_fans.hpp"
 
 namespace crossings {
 // An open surface can terminate inside a face. Find disjoint non-crossing
@@ -8,6 +8,7 @@ struct SheetBuilder : PatchBuilder {
     using PatchBuilder::PatchBuilder;
     const LinkEnergy* energy=nullptr;
     LinkContext context;
+    bool fanGuard=false;
     int ends=0,chains=0;
     // Opposing parallel sheets may end on the same edge. Do not bridge rims.
     bool blocked(const Event& a,const Event& b) const {
@@ -65,7 +66,7 @@ struct SheetBuilder : PatchBuilder {
             output[rank(u)]=uint8_t(rank(v));
             output[rank(v)]=uint8_t(rank(u));
         }
-        connectFace(pairs);
+        if(!fanGuard) connectFace(pairs);
     }
     // Labels are local ranks in ascending GXD1 hit order, or 255 for an
     // open end. No source vertices or triangle indices reach the decoder.
@@ -179,6 +180,15 @@ struct SheetBuilder : PatchBuilder {
             if(!predicted.empty()) boundaryFace(perimeter.data()+a,int(b-a),a,boundary,predicted.data()+a);
             else if(links.empty()) connectFace(pairSheet(perimeter.data()+a,int(b-a)));
             else linkedFace(perimeter.data()+a,int(b-a),links.data()+a);
+        }
+        if(fanGuard){
+            constrainFans(*this,context,*energy,predicted,info);
+            ends=0;
+            for(size_t a=0,b;a<perimeter.size();a=b){
+                b=a+1;
+                while(b<perimeter.size() && perimeter[b].face==perimeter[a].face) ++b;
+                linkedFace(perimeter.data()+a,int(b-a),predicted.data()+a);
+            }
         }
         std::vector<Event>().swap(perimeter);
         std::sort(arcs.begin(),arcs.end(),[](const Arc& a,const Arc& b){

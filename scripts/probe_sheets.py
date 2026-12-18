@@ -49,7 +49,7 @@ def score_links(payload: Path, payload_sha: str, pred: Path, truth: np.ndarray, 
                   recovered=int(np.sum(returns & (ranks[pairs] == truth[pairs]))))
 
 
-def probe(row, *, out, side, links, boundary, model, sha):
+def probe(row, *, out, side, links, boundary, model, sha, fan):
     name = row["id"]
     path = DATA/(name+".npz")
     if digest(path) != row["source"]:
@@ -87,6 +87,8 @@ def probe(row, *, out, side, links, boundary, model, sha):
         cmd.extend(["--boundary", mask, "--boundary-sha", result["boundary"]])
     if not links and not boundary:
         cmd.append("--trace-links")
+    if fan:
+        cmd.append("--fan-guard")
     if model:
         cmd.extend(["--link-model", model, "--link-sha", sha])
     run = subprocess.run(cmd, text=True, capture_output=True, timeout=120)
@@ -98,6 +100,8 @@ def probe(row, *, out, side, links, boundary, model, sha):
     if (log.get("link_model_sha256") != sha or log["explicit_links"] != links
             or log["explicit_boundary"] != boundary):
         raise ValueError("wrong decoder")
+    if fan:
+        result.update({key: log[key] for key in ("fan_added", "fan_removed", "fan_unresolved", "fan_rollback")})
     if boundary:
         if log["boundary_sha256"] != result["boundary"]:
             raise ValueError("wrong boundary")
@@ -138,7 +142,10 @@ def main():
     mode.add_argument("--link-model", type=Path)
     p.add_argument("--boundary", action="store_true", help="Use only source open ends")
     mode.add_argument("--links", action="store_true", help="Use source slice connectivity for an oracle trial")
+    p.add_argument("--fan-guard", action="store_true")
     a = p.parse_args()
+    if a.fan_guard and (a.boundary or not a.link_model):
+        p.error("fan guard requires GLE2 without source boundary")
     if a.boundary and a.links:
         p.error("boundary and explicit links are mutually exclusive")
     _, rows = records(CACHE, "val")
@@ -149,19 +156,21 @@ def main():
     if a.link_model:
         report = json.loads(a.link_model.with_name("report.json").read_text())
         sha = report["native"]
+        if a.fan_guard and report["format"] != "GLE2":
+            p.error("fan guard requires GLE2")
         if report["format"] not in ("GLE1", "GLE2") or digest(a.link_model) != sha:
             p.error("invalid link model export")
     a.out.mkdir(parents=True)
     binary = digest(EXE)
     with ProcessPoolExecutor(4) as pool:
         cases = list(pool.map(partial(probe, out=a.out, side=a.side, links=a.links, boundary=a.boundary,
-                                      model=a.link_model, sha=sha), chosen))
+                                      model=a.link_model, sha=sha, fan=a.fan_guard), chosen))
     if digest(EXE) != binary:
         raise ValueError("binary changed")
     if a.link_model and digest(a.link_model) != sha:
         raise ValueError("model changed")
     summary = dict(format="directed-sheet-val-v2", offset=a.offset, side=a.side, links=a.links, boundary=a.boundary,
-                   binary=binary, model=sha, **scores(cases),
+                   binary=binary, model=sha, fan_guard=a.fan_guard, **scores(cases),
                    source_clear=scores([r for r in cases if not r["reference"]["intersection_pairs"]]))
     print(summary)
     atomic_bytes(a.out/"scores.json", json.dumps(dict(summary, cases=cases), indent=2, allow_nan=False).encode())
