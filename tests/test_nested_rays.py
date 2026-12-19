@@ -185,3 +185,21 @@ def test_tangent_extent_keeps_holes_and_collapsed_projections():
     tri = np.array([[[-1., -1., 2.], [1., -1., 0.], [0., 1., 0.]]])
     assert extent(tri, origin, up, 1) == dict(hull=0., union=0., collapsed=0)
     assert extent(tri, origin, np.array([1., 0., 1.]), 1)["union"] == 0.
+
+
+def test_independent_sample_cannot_prove_identity():
+    from scripts.audit_layer_matches import propose
+    up = np.array([0., 0., 1.])
+
+    def check(*points):
+        return propose(np.zeros(3), 2, up, np.array(points, dtype=float),
+                       np.tile(up, (len(points), 1)), triangle=True)
+
+    a = [.2, 0, 0]
+    b = [0, .4, 0]
+    assert check(a)["reason"] == "missing_second"
+    assert check(a, [.4, 0, 0])["reason"] == "geometry"
+    assert check(a, b, [0, -.4, 0])["reason"] == "tie"
+    assert check(a, [0, .4, .01])["reason"] == "missing_second"
+    # The third point could be an unrelated coplanar accessory.
+    assert check(a, b, [0, .5, 0]) == dict(first=0, second=2, reason="triangle")

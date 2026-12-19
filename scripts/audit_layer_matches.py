@@ -26,7 +26,26 @@ def choose(scores):
     return int(order[0])
 
 
-def propose(point, axis, normal, extra, directions):
+def second_sample(delta, n, mask, first):
+    """B31 observability only. Even a coplanar triple may span unrelated objects."""
+    if first is None:
+        return None, "missing_first"
+    other = mask.copy()
+    other[first] = False
+    if not other.any():
+        return None, "missing_second"
+    lengths = np.linalg.norm(delta, axis=1)
+    cross = np.cross(delta[first], delta)
+    twice = np.linalg.norm(cross, axis=1)
+    other &= (lengths >= .05) & (lengths[first] >= .05)
+    other &= (twice >= .25*lengths[first]*lengths) & (abs(cross@n) >= .99*twice)
+    if not other.any():
+        return None, "geometry"
+    index = choose(np.where(other, -.5*twice, np.inf))
+    return index, "tie" if index is None else "triangle"
+
+
+def propose(point, axis, normal, extra, directions, *, triangle=False):
     """No link, identity or edit permission follows from a point match."""
     if len(extra) > 4096:
         raise ValueError("supplement budget")
@@ -45,18 +64,22 @@ def propose(point, axis, normal, extra, directions):
     plane &= height <= 1.5/65536+1e-7
     residual = np.maximum(height, abs(delta@n))
     tangent = (m@n >= .8) & (residual <= .2*dist)
+    first = choose(np.where(near & plane, dist, np.inf))
+    if triangle:
+        second, reason = second_sample(delta, n, near & plane, first)
+        return dict(first=first, second=second, reason=reason)
     return dict(A=choose(np.where(near, dist, np.inf)),
-                B=choose(np.where(near & plane, dist, np.inf)),
+                B=first,
                 C=choose(np.where(near & tangent, residual+.1*dist, np.inf)))
 
 
-def inspect(root, nested, row, case):
+def inspect(root, nested, row, case, triangle=False):
     name, seed = row["id"], row["seed"]
     folder = nested/f"{seed}-{name}"/"local"
     top, labels, sizes, points, axes, extra, directions, new_axes = observations(
         root/f"{seed}-64"/name, folder, row, case)
     small = np.flatnonzero((sizes[labels] > 1) & (labels != sizes.argmax()))
-    choices = {i: propose(points[i], axes[i], top.edges.normal[i], extra, directions) for i in small}
+    choices = {i: propose(points[i], axes[i], top.edges.normal[i], extra, directions, triangle=triangle) for i in small}
     vertices, faces, _ = source_geometry(root, row)
     tri = vertices[faces]
     results = []
@@ -79,6 +102,11 @@ def inspect(root, nested, row, case):
                 if ref[j] == parent:
                     return "face"
                 return "patch" if groups[subset[parent]] == groups[subset[ref[j]]] else "other"
+            if triangle:
+                proposal = choices[i]
+                results.append(dict(hit=int(i), label=int(label), **proposal,
+                                    first_score=score(proposal["first"]), second_score=score(proposal["second"])))
+                continue
             near = np.flatnonzero((abs(extra-points[i]) <= 1.25).all(1))
             available = Counter(score(j) for j in near)
             results.append(dict(hit=int(i), label=int(label), available=available, selection=choices[i],
@@ -88,8 +116,10 @@ def inspect(root, nested, row, case):
     return dict(id=name, seed=seed, clear=not row["reference"]["intersection_pairs"], hits=results)
 
 
-def controls(base, nested):
+def controls(base, nested, *, pinned=False):
     hashes = [digest(base), digest(nested)]
+    if pinned and hashes[1] != "1cc6cd8a3647993063879b46a5b12769f64600238679dc53a74414821cca853f":
+        raise ValueError("changed B23")
     doc = json.loads(nested.read_text())
     if hashes[0] != doc["audit"] or hashes[0] != "5fe83df1d7bcee328f8c1c73f533438c75e16eb42a1613abee1f4344d23bbb93":
         raise ValueError("changed B20")
@@ -102,15 +132,16 @@ def main():
     parser = argparse.ArgumentParser()
     for key in ("base", "nested", "out"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--triangle", action="store_true", help="B31 independent coplanar support")
     args = parser.parse_args()
     if args.out.exists():
         parser.error("new report required")
     start = monotonic()
-    hashes, doc, rows = controls(args.base, args.nested)
+    hashes, doc, rows = controls(args.base, args.nested, pinned=args.triangle)
     results = []
     for case in doc["cases"]:
         row = rows.pop((case["seed"], case["id"]))
-        results.append(inspect(args.base.parent, args.nested.parent, row, case))
+        results.append(inspect(args.base.parent, args.nested.parent, row, case, args.triangle))
     if rows or hashes != [digest(args.base), digest(args.nested)]:
         raise ValueError("changed or incomplete cases")
     atomic_bytes(args.out, json.dumps(dict(inputs=hashes, seconds=monotonic()-start, cases=results),

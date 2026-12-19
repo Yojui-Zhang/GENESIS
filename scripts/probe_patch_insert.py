@@ -244,9 +244,7 @@ def main():
     if args.out.exists():
         parser.error("new report required")
     start = monotonic()
-    hashes, doc, rows = controls(args.base, args.nested)
-    if args.mode in ("coverage", "extent") and hashes[1] != "1cc6cd8a3647993063879b46a5b12769f64600238679dc53a74414821cca853f":
-        raise ValueError("changed B23")
+    hashes, doc, rows = controls(args.base, args.nested, pinned=args.mode in ("coverage", "extent"))
     cases = []
     for case in doc["cases"]:
         row = rows.pop((case["seed"], case["id"]))
