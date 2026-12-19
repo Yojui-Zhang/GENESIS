@@ -44,7 +44,7 @@ struct Sweep {
     Sheet& b;
     Work& work;
     JsonV& pair;
-    double gap,unit;
+    double gap,unit,tolerance;
     int certified=0;
     bool probe(double t,double half,int level){
         if(++work.probes>work.opt.max_probes)throw std::length_error("motion probe budget exhausted");
@@ -55,15 +55,15 @@ struct Sweep {
             if(length(normal(x))<1.e-12 || length(normal(y))<1.e-12)
                 throw std::length_error("degenerate intermediate face");
             double d=witness(x,y);
-            if(!(d+eps<gap))return false;
+            if(!(d+tolerance<gap))return false;
             auto& hit=pair["witness"];
             hit["face_a"]=i;hit["face_b"]=j;hit["t"]=t;
-            hit["distance_upper_bound"]=(d+eps)*unit;
+            hit["distance_upper_bound"]=(d+tolerance)*unit;
             return true;
         };
         if(a.tree.pairs(b.tree,gap,violation,work))return false;
         // Any barycentric point moves at most max vertex speed times half-width.
-        const double bound=gap+eps+(a.speed+b.speed)*half;
+        const double bound=gap+tolerance+(a.speed+b.speed)*half;
         auto possible=[&](int i,int j){return overlap(a.tree.tri(i),b.tree.tri(j),bound);};
         if(!a.tree.pairs(b.tree,bound,possible,work)){++certified;return true;}
         if(half==0 || level>=work.opt.subdivisions){
@@ -89,7 +89,23 @@ Json::Value sheetAudit(const Mesh& start,const Mesh& end,const JsonV& asset,cons
     Box bounds;
     for(auto p:start.points)bounds.extend(p);
     for(auto p:end.points)bounds.extend(p);
-    double unit=length(minus(bounds.hi,bounds.lo));
+    // Mesh degeneracy depends on shape, never on the length of another
+    // layer's trajectory. Keep the full excursion for numerical tolerance.
+    const double span=length(minus(bounds.hi,bounds.lo));
+    double unit=0;
+    int offset=0;
+    for(const auto& rec:links){
+        check(rec["vertices"].isInt(),"missing sheet size");
+        const int n=rec["vertices"].asInt();
+        check(n>0 && n<=int(end.points.size())-offset,"invalid sheet size");
+        Box first,last;
+        for(int i=offset;i<offset+n;++i){
+            first.extend(start.points[i]);
+            last.extend(end.points[i]);
+        }
+        unit=std::max({unit,length(minus(first.hi,first.lo)),length(minus(last.hi,last.lo))});
+        offset+=n;
+    }
     check(unit>1.e-8 && std::isfinite(opt.clearance/unit),"invalid sweep scale");
     std::vector<Sheet> layers(links.size());
     std::set<std::string> ids;
@@ -122,7 +138,7 @@ Json::Value sheetAudit(const Mesh& start,const Mesh& end,const JsonV& asset,cons
     out["motion"]="linear-vertices";
     out["scope"]="inter-layer-only";
     out["clearance"]=opt.clearance;
-    out["tolerance"]=unit*eps;
+    out["tolerance"]=span*eps;
     out["pairs"]=JsonV(Json::arrayValue);
     Work work{opt};
     bool failed=false,unknown=false;
@@ -131,7 +147,7 @@ Json::Value sheetAudit(const Mesh& start,const Mesh& end,const JsonV& asset,cons
             auto& row=out["pairs"].append(JsonV(Json::objectValue));
             row["a"]=links[i]["id"];row["b"]=links[j]["id"];
             row["status"]="UNVERIFIED";
-            Sweep sweep{layers[i],layers[j],work,row,opt.clearance/unit,unit};
+            Sweep sweep{layers[i],layers[j],work,row,opt.clearance/unit,unit,span*eps/unit};
             bool ok=sweep.probe(0,0,0);
             if(ok && layers[i].speed+layers[j].speed>0)
                 ok=sweep.probe(1,0,0) && sweep.probe(.5,.5,0);

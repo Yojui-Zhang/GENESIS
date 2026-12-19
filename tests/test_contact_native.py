@@ -259,3 +259,12 @@ def test_sheet_rejects_topology_drift_and_degeneracy(tmp_path):
                             [[0, 1, 2], [0, 3, 4]], process=False)
     parts = [pinch, sheet(1)]
     check(tmp_path, "invalid", *interval(tmp_path, parts, parts))
+
+
+@pytest.mark.parametrize("travel", [1., 16.])
+def test_sheet_shape_validation_independent_of_probe_travel(tmp_path, travel):
+    small = trimesh.Trimesh([[0., 0., 0.], [5e-6, 0., 0.], [0., 5e-6, 0.]],
+                            [[0, 1, 2]], process=False)
+    args = interval(tmp_path, [small, sheet(-.25*travel)], [small, sheet(.75*travel)])
+    hit = check(tmp_path, "FAIL", *args)
+    assert hit["pairs"][0]["witness"]["t"] == .25

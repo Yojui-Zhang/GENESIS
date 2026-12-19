@@ -375,3 +375,26 @@ bash scripts/test.sh tests/test_contact_native.py -k qef
 `workspace/p24/b38.json`，105.05 秒。安全組 60/60、稀疏時刻 180/180 符合預期。穿越組 51 次於 t=.25 攔截，9 次輸入拒絕，無錯放。三件衣物各三種子發生相同問題。以整個掃掠包圍盒對角線當幾何單位，讓平面行程改變衣物三角形的退化判斷。種子 17 三件最小二倍面積縮放後為 7.54、7.32、8.08 × 10⁻¹³，均低於 10⁻¹²。
 
 **B38 重驗條件**　修正量綱，幾何尺度使用各層兩端各自包圍盒對角線的最大值，保留原輸入及正規化退化檢查，距離容差仍按整段跨度。補同一小片在不同路徑長度的回歸測試，原 300 次同門檻重跑，不替換失敗樣本。
+
+重現 B38 須保留原 B20 量測及 B33 報告、提案與網格，使用新檔名。程式逐件重驗靜態保護，五次原生檢查分別保存狀態和見證。若任一項不符合預期，保留診斷報告並以非零狀態結束。
+
+```bash
+bash scripts/build_runtime.sh
+bash scripts/test.sh tests/test_contact_native.py
+unset PYTHONPATH
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+d=$(mktemp -d workspace/p24/replay-XXXXXX)
+.venv/bin/python scripts/audit_sheet_sweeps.py workspace/p20/audit.json workspace/p22/b33/audit.json "$d/b38.json"
+```
+
+### B38 重驗 · 24d0e99 加量綱修正 · E2 TEMP
+
+`workspace/p24/b38-recheck.json`，105.02 秒。原生 SHA-256 77cd003a739299f50d485dbe2967383e43c53378325e2d99bc67b5153eff1437。20 件服裝各 3 種子，修正前後逐件 ID 與種子一致。長短行程合成回歸修正前 1/2，修正後 2/2。接觸測試 26 項、完整 CUDA 回歸 240 項通過。
+
+|檢查|結果|原生內部時間中位數|
+|---|---|---|
+|2 mm 安全組全程，要求 1 mm|60/60 PASS|41.06 ms|
+|穿越組 t=0、.5、1 分開檢查|180/180 PASS，未看到中途違規|39.97、40.34、40.36 ms|
+|穿越組全程|60/60 FAIL，均於 t=.25 取得見證|39.93 ms|
+
+300 次皆符合預期，無拒絕或未知。原生計時不含程序啟動及 OBJ 載入。另依原面 ID 和 QEF 位移獨立重算 t=.25 三頂點 x 投影，60 次見證面投影範圍至平面距離皆小於 1 mm。此分項只驗指定層之間的距離，尚未驗自由穿搭、真實動作、衣料連續自交及混合實體。下一步以兩個獨立變形層與非二分時刻的已知解驗證窄時間窗碰撞及保守拒絕成本。
