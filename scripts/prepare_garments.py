@@ -11,11 +11,13 @@ import re
 from tempfile import TemporaryDirectory
 
 import numpy as np
+import pyarrow as pa
+import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import trimesh
 import yaml
 
-from fetch_garments import ROOT, LOCK, verify
+from fetch_garments import ROOT, LOCK, batch_paths, pinned, verify
 from genesis_lite.gre.data import digest
 from genesis_lite.io import atomic_bytes
 
@@ -42,9 +44,9 @@ def canonical(mesh, factor: float):
     return np.ascontiguousarray(v), f, len(mesh.vertices)-len(v)
 
 
-def split_index(path):
+def split_index(path, batch_id=0):
     index = {}
-    prefix = "garments_5000_0/default_body/"
+    prefix = f"garments_5000_{batch_id}/default_body/"
     for key, entries in json.loads(path.read_text()).items():
         for name in entries:
             if name.startswith(prefix):
@@ -61,32 +63,40 @@ def write(path, v, f):
     return digest(path)
 
 
-def build(dest: Path, source=ROOT):
-    cfg = json.loads(LOCK.read_text())
+def build(dest: Path, source=ROOT, *, batch_id=0, validation_only=False):
+    cfg = pinned(batch_id)
     for name, item in cfg["files"].items():
         verify(source / name, item)
     upstream = source / "upstream"
-    meta = yaml.load((upstream / "batch_properties/garments_5000_0/default_body/"
-                      "dataset_properties_default_body.yaml").read_text(), Loader=SAFE)
+    parquet, metadata = batch_paths(batch_id)
+    meta = yaml.load((source / metadata).read_text(), Loader=SAFE)
     stats = meta["sim"]["stats"]
     styles = meta["generator"]["stats"]["garment_types"]
     failures = {k: set(v) for k, v in stats["fails"].items()}
-    splits = split_index(upstream / "GarmentCodeData_v2_official_train_valid_test_data_split.json")
+    splits = split_index(upstream / "GarmentCodeData_v2_official_train_valid_test_data_split.json", batch_id)
+    if validation_only:
+        splits = {k: v for k, v in splits.items() if v == "val"}
+    if not splits:
+        raise ValueError("empty garment selection")
+    selected_ids = pa.array(list(splits))
     body = trimesh.load(upstream / "neutral_body/mean_all.obj", process=False, skip_materials=True)
     v, f, _ = canonical(body, 1.)
     solid = trimesh.Trimesh(v, f, process=False)
     if not solid.is_volume or solid.body_count != 1:
         raise ValueError("reference body is not a single orientable solid")
     body_sha = write(dest / "body.npz", v, f)
-    archive = pq.ParquetFile(source / "default_body/batch-00.parquet")
+    archive = pq.ParquetFile(source / parquet)
     seen, hashes, geometry = set(), set(), {}
     rows, skipped = [], []
     for batch in archive.iter_batches(batch_size=48, use_threads=False):
+        if validation_only:
+            # Filter before materializing any PLY or labels in Python.
+            batch = batch.filter(pc.is_in(batch.column("element"), value_set=selected_ids))
         for item in batch.to_pylist():
             if item["kind"] != "sim_mesh":
                 continue
             ident = item["element"]
-            if (item["batch"] != 0 or item["body"] != "default" or ident in seen or
+            if (item["batch"] != batch_id or item["body"] != "default" or ident in seen or
                     not re.fullmatch("rand_[0-9A-Z]{10}", ident) or
                     hashlib.sha256(item["data"]).hexdigest() != item["sha256"]):
                 raise ValueError("garment source verification failed")
@@ -123,6 +133,12 @@ def build(dest: Path, source=ROOT):
     summary = dict(format="draped-garments-v1", units="m", source=digest(LOCK), license=cfg["license"],
                    body=body_sha, raw=len(seen), split=len(splits), missing=missing,
                    counts=counts, skipped=len(skipped), selected=len(rows))
+    if batch_id or validation_only:
+        summary.update(batch=batch_id, validation_only=validation_only,
+                       archive_sha256=cfg["files"][parquet]["sha256"],
+                       metadata_sha256=digest(source/metadata))
+    if validation_only and (missing or skipped or len(rows) != len(splits)):
+        raise ValueError("incomplete official validation split")
     print(json.dumps(summary, ensure_ascii=False)[:800])
     rows.sort(key=lambda r: r["id"])
     atomic_bytes(dest/"index.json", json.dumps(dict(**summary, cases=rows, rejected=skipped),
@@ -131,15 +147,20 @@ def build(dest: Path, source=ROOT):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--out", type=Path, default=DATA)
+    p.add_argument("--out", type=Path)
+    p.add_argument("--batch", type=int, default=0)
+    p.add_argument("--validation-only", action="store_true")
     a = p.parse_args()
+    if not a.out:
+        suffix = "-val" if a.validation_only else ""
+        a.out = DATA.with_name(f"drapes-b{a.batch:02d}{suffix}") if a.batch or suffix else DATA
     if a.out.exists():
         raise FileExistsError(a.out)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=a.out.parent) as temp:
         dest = Path(temp)/"data"
         dest.mkdir()
-        build(dest)
+        build(dest, batch_id=a.batch, validation_only=a.validation_only)
         dest.rename(a.out)
 
 

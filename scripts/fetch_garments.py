@@ -1,6 +1,7 @@
 """Fetch and verify a pinned GarmentCodeData v2 subset, without loading remote code."""
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -9,7 +10,32 @@ import subprocess
 
 ROOT = Path("workspace/p3/garments")
 LOCK = Path("configs/garments.lock.json")
+EXTRA = Path("configs/garments.extra.lock.json")
 REPO = "chibifire/datasource-garmentcodedata-v2-parquet"
+
+
+def batch_paths(batch: int) -> tuple[str, str]:
+    return (f"default_body/batch-{batch:02d}.parquet",
+            f"upstream/batch_properties/garments_5000_{batch}/default_body/dataset_properties_default_body.yaml")
+
+
+def pinned(batch: int) -> dict:
+    """Additional archives inherit the same verified source, license, split and neutral body."""
+    raw = LOCK.read_bytes()
+    config = json.loads(raw)
+    if (config["repo"] != REPO or config["license"] != "cc-by-4.0" or
+            not re.fullmatch("[a-f0-9]{40}", config["revision"])):
+        raise ValueError("garment source mismatch")
+    if batch:
+        extra = json.loads(EXTRA.read_text())
+        files = extra["batches"].get(str(batch), {})
+        if (extra["base_sha256"] != hashlib.sha256(raw).hexdigest()
+                or batch < 0 or set(files) != set(batch_paths(batch))):
+            raise ValueError("unverified garment batch")
+        for path in batch_paths(0):
+            del config["files"][path]
+        config["files"].update(files)
+    return config
 
 
 def verify(path: Path, item: dict) -> str:
@@ -30,11 +56,10 @@ def verify(path: Path, item: dict) -> str:
 
 
 def main() -> None:
-    config = json.loads(LOCK.read_text())
+    p = argparse.ArgumentParser()
+    p.add_argument("--batch", type=int, default=0)
+    config = pinned(p.parse_args().batch)
     revision = config["revision"]
-    if (config["repo"] != REPO or config["license"] != "cc-by-4.0" or
-            not re.fullmatch("[a-f0-9]{40}", revision)):
-        raise ValueError("garment source mismatch")
     ROOT.mkdir(parents=True, exist_ok=True)
     for name, item in config["files"].items():
         target = ROOT / name

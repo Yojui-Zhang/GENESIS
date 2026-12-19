@@ -40,6 +40,19 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
 
 3,450 件模擬網格中 497 件不在官方分割，記入 rejected，2,953 件完成轉換，分割內無缺失或重複頂點集合。以來源、面數、方向、尺度、有限值和雜湊檢查。實測索引 SHA-256 為 `a954dbb1a6215982c1787f8d38df8ff0ef47769cc818df60a4e5bbf6ba11d311`。三項資料測試通過。模擬器原始碰撞紀錄和 GENESIS 幾何檢驗的定義不同，不能據此認定任何服裝都安全。這批資料不涵蓋所有體型、姿勢與材料，沒有真實穿搭語言、飾品或動作的獨立標註。
 
+## 第二批獨立幾何驗證
+
+2026-12-19 ｜ M1/M2 G2 R02/R07/R13/R14。批次 00 的官方驗證切分已用於 B01–B10。為後續預登記實驗保留同版本 [批次 01](https://huggingface.co/datasets/chibifire/datasource-garmentcodedata-v2-parquet/blob/4c24cf90b078d260f41a874e13bf7096477ba2c3/default_body/batch-01.parquet) 的完整官方驗證切分。它不替換 B10 的確認組，亦不證明跨資料集泛化。[擴充版本鎖](../configs/garments.extra.lock.json) 綁定原版設定檔摘要，沿用上方作者、CC BY 4.0、官方切分與座標轉換。原版下載命令不會額外下載新批次。
+
+```bash
+unset PYTHONPATH
+.venv/bin/python scripts/fetch_garments.py --batch 1
+.venv/bin/python scripts/prepare_garments.py --batch 1 --validation-only
+bash scripts/test.sh tests/test_garment_input.py
+```
+
+驗證過整份 Parquet（3,083,941,044 bytes）及批次附檔，依官方 ID 在匯入 PLY 前過濾。只建立 173 件驗證網格及標準體型，分別有上衣 56、裙 48、洋裝 46、褲裝 16、連身褲 7。缺失或略過任何驗證樣本即中止，保留既有目錄。輸出 `workspace/p3/drapes-b01-val/index.json` 的 SHA-256 為 `6dd113560dd41a9e91a3a1bb584cddb1b92ec299cfeabf3db3c5b57677410ed8`。與批次 00 的 2,788 件 train / val 逐檔核對，ID、PLY 摘要、NPZ 摘要與排序後的精確公尺頂點集合均無重複。未確認版型家族獨立。兩批官方 test 均未用於此次評估。
+
 ## 文字、輪廓與參照體型
 
 ```bash

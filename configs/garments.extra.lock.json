@@ -1,0 +1,15 @@
+{
+  "base_sha256": "dd4fe5239763f642a8602a1a0db3ce2623da366387d01601db22ea470f3d9028",
+  "batches": {
+    "1": {
+      "default_body/batch-01.parquet": {
+        "bytes": 3083941044,
+        "sha256": "763a91f0ac5e4d93ea3eb55a8ed578b3bfbe54cae3c3bc3b1acf0a56cc73c13c"
+      },
+      "upstream/batch_properties/garments_5000_1/default_body/dataset_properties_default_body.yaml": {
+        "bytes": 1796040,
+        "git_sha1": "b5ee96d6ea66995d34899a50e3fb044589657208"
+      }
+    }
+  }
+}

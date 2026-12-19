@@ -9,7 +9,7 @@ import trimesh
 pytest.importorskip("pyarrow")
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from prepare_garments import canonical, split_index  # noqa: E402
-from fetch_garments import verify  # noqa: E402
+from fetch_garments import batch_paths, pinned, verify  # noqa: E402
 
 
 def test_seam_merge_keeps_winding_and_scale():
@@ -33,6 +33,29 @@ def test_split_overlap_rejected(tmp_path):
     src.write_text(json.dumps({"training": [key], "test": [key]}))
     with pytest.raises(ValueError):
         split_index(src)
+
+
+def test_pinned_batch_selects_its_own_archive_metadata_and_split(tmp_path, monkeypatch):
+    import fetch_garments
+
+    base = pinned(0)
+    extra = pinned(1)
+    assert base == json.loads(fetch_garments.LOCK.read_text())
+    assert extra["revision"] == base["revision"] and extra["license"] == "cc-by-4.0"
+    assert set(extra["files"])-set(base["files"]) == set(batch_paths(1))
+    assert set(base["files"])-set(extra["files"]) == set(batch_paths(0))
+    src = tmp_path/"split.json"
+    src.write_text(json.dumps({"training": ["garments_5000_0/default_body/rand_ABCDEFGHI1"],
+                               "validation": ["garments_5000_1/default_body/rand_ABCDEFGHI2"],
+                               "test": ["garments_5000_1/random_body/rand_ABCDEFGHI3"]}))
+    assert split_index(src, 1) == {"rand_ABCDEFGHI2": "val"}
+    with pytest.raises(ValueError, match="unverified"):
+        pinned(999)
+    lock = tmp_path/"lock.json"
+    lock.write_text(json.dumps(base))
+    monkeypatch.setattr(fetch_garments, "LOCK", lock)
+    with pytest.raises(ValueError, match="unverified"):
+        pinned(1)
 
 
 def test_hash_and_size_are_independent(tmp_path):
