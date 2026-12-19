@@ -4,7 +4,7 @@
 
 ## 當前工作 · G2 WP-C
 
-[B11 精度](docs/G2_SHEET_DETAIL.md) 已通過分項確認。[B12 合法集](docs/G2_LINK_TRAINING.md) 已補齊，整件無增益，權重不升級。[B13–B17](docs/G2_LINK_AUDIT.md) 固定觀測換弧未過門檻。[B18–B22](docs/G2_DENSITY.md) 單件條件重掃跨批改善連通，但未通過原分量保留。維持預設，下一步先驗保留原射線的受約束局部細化、層身份與接縫，再驗逐片 QEF 及外部隔離對照。
+[B11 精度](docs/G2_SHEET_DETAIL.md) 已通過分項確認。[B12 合法集](docs/G2_LINK_TRAINING.md) 已補齊，整件無增益，權重不升級。[B13–B17](docs/G2_LINK_AUDIT.md) 固定觀測換弧未過門檻。[B18–B22](docs/G2_DENSITY.md) 單件條件重掃跨批改善連通，但未通過原分量保留。[B23–B25](docs/G2_DENSITY.md) 局部補充射線保留原量測。幾何鄰接會錯接獨立薄片，來源索引僅供離線診斷。維持預設，下一步驗補充點的表層對應與接縫，再驗逐片 QEF 及外部隔離對照。
 
 | 目標 | 交付 | 驗收 |
 |---|---|---|

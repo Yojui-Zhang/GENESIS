@@ -76,3 +76,24 @@ def test_paths_are_not_layer_authority():
     assert not check()["complete"]
     assert "unknown" in path_counts(old, np.vstack((up, up)), np.array([0, 1]), 0,
                                     np.repeat(new, 1000, axis=0), np.repeat(up, 1000, axis=0))
+
+
+def test_indexed_paths_require_local_shared_edges():
+    from scripts.audit_indexed_seams import local_labels, hit_face
+    v = np.array([[0., 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]])
+    def connected(vertices, faces, high=2.):
+        labels = local_labels(vertices, np.array(faces), np.full(3, -.1), np.full(3, high))
+        return labels[0] == labels[1]
+
+    pair = [[0, 1, 2], [2, 1, 3]]
+    assert connected(v, pair)
+    assert not connected(v, pair, .4)
+    assert not connected(v, pair + [[1, 2, 0]])
+    for dz in [0, .05]:
+        vertices = np.vstack((v, v+[0, 0, dz]))
+        assert not connected(vertices, [[0, 1, 2], [6, 5, 7]])
+        assert not connected(vertices, [[0, 1, 2], [2, 5, 7]])
+    p, up = np.array([.25, .25, .5/65536]), np.array([0., 0, 1])
+    assert hit_face(v[pair], p, 2, up) == 0
+    assert hit_face(v[pair], p, 2, -up) is None
+    assert hit_face(v[pair+pair], p, 2, up) is None
