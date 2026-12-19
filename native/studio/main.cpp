@@ -59,10 +59,10 @@ class Study : public QWidget {
                            r["variant"]!=variant || r["template"].toInt(-1)!=index%count ||
                            (arm==arms.last() && methods[arms.first()].toObject()["prompt"]!=r["prompt"]))
                             throw std::runtime_error("Invalid paired prediction");
-                        if(arm=="axis" || (arm=="delta" && arms.last()=="axis")){
+                        if(arms.last()=="axis" || arms.last()=="local"){
                             auto region=run["regions"].toObject()[variant.section('-',0,0)].toObject();
                             if(region["wall_total"].toInt()<=0 || region["blocked"].toArray().size()!=24)
-                                throw std::runtime_error("Invalid E2i regions");
+                                throw std::runtime_error("Invalid paired regions");
                             if(variant.endsWith("-bored"))r["region"]=region;
                         }
                         methods[arm]=r;
@@ -213,7 +213,10 @@ public:
         auto format=report["format"].toString();
         conditions=format=="condition-probe-v1";
         QString title,selector;
-        if(format=="paired-axis-v1"){
+        if(format=="paired-local-v1"){
+            arms=QStringList{"delta","local"};
+            title="E2j  凍結實心場與局部編輯";selector="生成方式";
+        }else if(format=="paired-axis-v1"){
             arms=QStringList{"delta","axis"};
             title="E2i  最弱截面監督";selector="損失對照";
         }else if(format=="paired-fourier-v1"){
@@ -257,7 +260,7 @@ public:
         if(!refinement){
             cases=report["cases"].toArray();
             if(report["format"]!="studio-ed-v1" || report["split"]!="val" || cases.size()!=36)
-                throw std::runtime_error("Expected E1, E2b, E2c, E2d, E2e, E2f, E2g or E2i scores.json");
+                throw std::runtime_error("Expected E1, E2b, E2c, E2d, E2e, E2f, E2g, E2i or E2j scores.json");
             for(auto value:cases){
                 auto row=value.toObject();
                 objects->addItem(row["id"].toString()+"   /   "+row["label"].toString());
@@ -265,8 +268,13 @@ public:
         }
         for(auto box:{objects,side})
             connect(box,qOverload<int>(&QComboBox::currentIndexChanged),this,[this]{refresh();});
-        if(prior && arms.first()!="single")objects->setCurrentIndex(arms.last()=="axis"?4:6);
-        view->mode=1;view->camera(22,15);refresh();
+        if(prior && arms.first()!="single"){
+            objects->setCurrentIndex(arms.last()=="axis" || arms.last()=="local"?4:6);
+            auto top=new QPushButton("頂面");
+            bar->addWidget(top);
+            connect(top,&QPushButton::clicked,this,[this]{view->camera(0,90);});
+        }
+        view->mode=1;view->camera(22,format=="paired-local-v1"?76:15);refresh();
     }
 };
 

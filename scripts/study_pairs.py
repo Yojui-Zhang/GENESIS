@@ -142,13 +142,19 @@ def fit(folder, ds, seed, val, arm=None):
 
 
 def evaluate(folder, model, cfg, val, encode, split, prefix):
+    def predict(variant,prompt):
+        x = encode([prompt],cfg.text_dim,torch.device("cpu"))
+        return model(x)[0,0].numpy()
+    return evaluate_fields(folder,predict,val,split,prefix)
+
+
+def evaluate_fields(folder, predict, val, split, prefix):
     rows = []
     with torch.no_grad():
         for variant in VARIANTS:
             for j,prompt in enumerate(prompts(split,variant)):
                 target_prompt = prompts("val",variant)[0]
-                x = encode([prompt],cfg.text_dim,torch.device("cpu"))
-                field = model(x)[0,0].numpy()
+                field = predict(variant,prompt)
                 if not np.isfinite(field).all():
                     raise ValueError("nonfinite field")
                 measured = inspect(folder/f"{prefix}{variant}-{j}",field,variant)
