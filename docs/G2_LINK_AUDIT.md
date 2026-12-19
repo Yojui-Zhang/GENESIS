@@ -275,3 +275,46 @@ bash scripts/test_cuda.sh
 ## G2-B07 預先登記
 
 B06 組轉為開發。沿用 GLE3 權重。只允許兩端另有保守路徑的新增折返，移除所有高歧義邊後判定。重測上述分離雙片及 116 件既有資料。新確認組取相同 val 三類各第 31 至 36 件，來源與既有實驗互斥，摘要 40704d203d8c596d6692cdef4b8ca8829bc8387fbb40779bde8087d7602831d4。沿用 B06 升級與退出條件。
+
+### B07 結果，未達升級門檻
+
+2026-12-19 ｜ a68d0ba ｜ M1/M2 G2 R02/R13/R14 ｜ TEMP，沿用 GLE2 基準
+
+C++ 解碼 GLE3 時強制 fan guard。完成格面配對及分量保護後，先從暫存圖同時移除所有同邊法線內積小於 −.9 的配對，再計算連通分量。僅當兩端在保守圖中仍相連才保留該折返。這避免相鄰錯接互相證明，代價是原本只有折返相連的真實細節也可能消失。保守圖中若另有錯誤橋接，仍可能誤判。保留每次 fold_proposed、fold_unsupported 和剩餘非流形統計。此次實驗不重掃，不新增交點觀測。
+
+沿用 B06 權重，三種子依序 17、29、43，完全相同的 64 格點交點摘要。開發組含 B06 已揭露的確認樣本。下表的錯配與原受阻配對只統計無來源自交、兩方法都成功返回的案例，這些子集皆零拒絕。全組合格數包含拒絕計零。
+
+| 量測 | GLE2 | GLE3 加保護 |
+|---|---|---|
+| 開發合格 /116 | 86、85、86 | 94、89、94 |
+| 開發拒絕 /116 | 2、3、2 | 1、2、2 |
+| 開發無來源自交合格 /72 | 67、67、67 | 69、69、69 |
+| 開發錯配 | 1134、1224、1228 | 605、618、676 |
+| 開發原受阻配對命中 /515 | 0、0、0 | 476、472、473 |
+| 確認合格 /18 | 12、13、12 | 13、11、13 |
+| 確認無來源自交合格 /11 | 11、11、11 | 11、11、11 |
+| 確認錯配 | 147、157、157 | 79、61、71 |
+| 確認原受阻配對命中 /69 | 0、0、0 | 58、60、59 |
+
+開發無來源自交的非流形頂點各種子 3 → 1，分量數錯誤 3 → 2。確認組兩方法均無拒絕，GLE3 無來源自交 F@5mm 約 .9912，全組只計拓撲合格的 F@5mm 為 .7141、.6058、.7142。七個斜率的分離雙片負例兩方法全部保留兩件。確認批次 C++ 成功解碼中位時間 GLE2 141.16 ms、GLE3 140.86 ms，最高峰值記憶體 16480、16568 KiB。平行負載，不能視為加速證據。
+
+開發有 6 次原合格退步，確認有 2 次，全部出現在來源含自交的樣本。確認組種子 29 合格數下降，未通過預登記硬條件。GLE3 僅保留為研究對照，未更換預設推論。下一輪先分解自交、錯接和拒絕，研究不讀真值的候選檢查與回退。不可用同組調參再聲稱獨立驗證，亦不可將固定幾何的配對能力當成文字生成、鎖區或動態防穿模成果。
+
+### 重現
+
+使用上文環境與 GLE2 權重。開發組將 --support-confirm 分別替換為 --offset 0、4、8、--confirm、--rescan-confirm、--fold-confirm，並使用不同輸出目錄。
+
+```bash
+bash scripts/build_runtime.sh
+for seed in 17 29 43; do
+  "$p" scripts/train_links.py "$d/train" "$d/fold$seed" --folds --seed "$seed"
+  for family in structured fold; do
+    "$p" scripts/probe_sheets.py "$d/b07-$family-$seed" --support-confirm --fan-guard --rim-tips --link-model "$d/$family$seed/links.bin"
+  done
+  "$p" scripts/compare_sheet_models.py "$d/b07-structured-$seed/scores.json" "$d/b07-fold-$seed/scores.json"
+  "$p" scripts/check_sheet_rims.py "$d/structured$seed/links.bin" "$d/fold$seed/links.bin"
+done
+bash scripts/test_cuda.sh
+```
+
+本輪 GTX 1080 Ti 環境全套測試 160 passed，1 項既有 Starlette 棄用警告。

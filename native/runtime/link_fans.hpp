@@ -34,6 +34,38 @@ inline std::vector<int> components(const std::vector<Event>& e,const std::vector
     return parent;
 }
 
+// GLE3 may propose near-opposing returns. Remove all of them together
+// before checking connectivity, so adjacent false bridges cannot certify
+// one another. Input faces have already been sorted by hit ID.
+inline void requireFoldSupport(const PatchBuilder& g,std::vector<uint8_t>& links,Json::Value& info){
+    const auto& e=g.perimeter;
+    auto conservative=links;
+    auto visit=[&](auto&& fn){
+        size_t base=0;
+        for(size_t i=0;i<e.size();++i){
+            if(e[i].face!=e[base].face) base=i;
+            if(links[i]==255 || base+links[i]<i) continue;
+            size_t j=base+links[i];
+            if(blockedPair(g,e[i],e[j])) fn(i,j);
+        }
+    };
+    int proposed=0,removed=0;
+    visit([&](size_t i,size_t j){
+        conservative[i]=conservative[j]=255;
+        ++proposed;
+    });
+    if(proposed){
+        auto parts=components(e,conservative,g.normals.size());
+        visit([&](size_t i,size_t j){
+            if(parts[e[i].index]==parts[e[j].index]) return;
+            links[i]=links[j]=255;
+            ++removed;
+        });
+    }
+    info["fold_proposed"]=proposed;
+    info["fold_unsupported"]=removed;
+}
+
 inline void constrainFans(PatchBuilder& g,const LinkContext& context,const LinkEnergy& model,
                           std::vector<uint8_t>& links,Json::Value& info){
     auto& e=g.perimeter;
@@ -110,5 +142,14 @@ inline void constrainFans(PatchBuilder& g,const LinkContext& context,const LinkE
     info["fan_added"]=added;
     info["fan_removed"]=removed;
     info["fan_unresolved"]=rollback?initial:splits();
+    if(context.folds){
+        requireFoldSupport(g,links,info);
+        if(info["fold_unsupported"].asInt()){
+            std::fill(fans.begin(),fans.end(),Fan{});
+            for(size_t i=0;i<e.size();++i)
+                if(links[i]!=255) ++fans[e[i].index].count[e[i].face%3];
+            info["fan_unresolved"]=splits();
+        }
+    }
 }
 } // namespace crossings

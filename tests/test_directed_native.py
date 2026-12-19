@@ -234,6 +234,8 @@ def test_structured_energy_never_connects_opposite_parallel_rims(tmp_path, forma
     weights[-1] = 1  # Favor every eligible connection.
     model.write_bytes(format_+weights.tobytes())
     args = ["--sheet", "--link-model", model, "--link-sha", sha256(model.read_bytes()).hexdigest()]
+    if format_ == b"GLE3":
+        args.insert(0, "--fan-guard")
     truth = labels.read_bytes()
     labels.unlink()
     src.unlink()
@@ -401,3 +403,26 @@ def test_fold_candidates_require_nonparallel_normals(tmp_path):
     pairs = np.fromfile(tmp_path/"new/pairs.f32", "<f4").reshape(-1, 33)
     turns = pairs[(pairs[:, 10] == 1) & (pairs[:, 28] == 1)]
     assert len(turns) == 10 and np.all(turns[:, 27] > .05)
+
+
+def test_fold_bridges_cannot_certify_each_other(tmp_path):
+    from hashlib import sha256
+
+    low, high = plane(0), plane(.005)[::-1].copy()
+    high[:, 2] += .06*(.7-high[:, 0])
+    src = tmp_path/"raw"
+    np.concatenate([low, high]).tofile(src)
+    run(src, tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    # Prefer straight continuation inside each sheet. Give any remaining
+    # pair a positive logit to force several false bridges along the rim.
+    weights = np.zeros(961, "<f4")
+    weights[11], weights[928], weights[-1] = 1, 4, 1
+    model = tmp_path/"model"
+    model.write_bytes(b"GLE3"+weights.tobytes())
+    args = ["--sheet", "--link-model", model, "--link-sha", sha256(model.read_bytes()).hexdigest()]
+    run(payload, tmp_path/"unguarded", *args, mode="decode", fails=True)
+    info = run(payload, tmp_path/"guarded", *args, "--fan-guard", mode="decode")
+    assert info["fold_proposed"] == info["fold_unsupported"] > 1
+    mesh = trimesh.load_mesh(tmp_path/"guarded/mesh.obj", process=False)
+    assert mesh.body_count == 2 and mesh.is_winding_consistent

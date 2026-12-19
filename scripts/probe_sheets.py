@@ -117,6 +117,8 @@ def probe(row, *, out, side, links, boundary, model, sha, fan, rims, rescan):
                       rescan_reason=log.get("rescan_reason"))
     if rims:
         result.update(rim_completed=log["rim_completed"], rim_unresolved=log["rim_unresolved"])
+    if "fold_proposed" in log:
+        result.update(fold_proposed=log["fold_proposed"], fold_unsupported=log["fold_unsupported"])
     if fan:
         result.update({key: log[key] for key in ("fan_added", "fan_removed", "fan_unresolved", "fan_rollback")})
     if boundary:
@@ -156,6 +158,7 @@ def main():
     p.add_argument("--side", type=int, default=64, choices=(64, 96, 128))
     p.add_argument("--offset", type=int, default=0, help="Skip this many validation assets per class")
     confirmation = p.add_mutually_exclusive_group()
+    confirmation.add_argument("--support-confirm", action="store_true", help="Frozen B07 fixed-input cohort")
     confirmation.add_argument("--fold-confirm", action="store_true", help="Frozen B06 fixed-input cohort")
     confirmation.add_argument("--rescan-confirm", action="store_true", help="Frozen B05 rescan cohort")
     confirmation.add_argument("--confirm", action="store_true", help="Frozen WP-C B04 cohort")
@@ -176,15 +179,15 @@ def main():
     if a.boundary and a.links:
         p.error("boundary and explicit links are mutually exclusive")
     _, rows = records(CACHE, "val")
-    if a.fold_confirm and a.rescan:
+    if (a.fold_confirm or a.support_confirm) and a.rescan:
         p.error("fixed-input cohort forbids rescan")
-    if a.confirm or a.rescan_confirm or a.fold_confirm:
+    if a.confirm or a.rescan_confirm or a.fold_confirm or a.support_confirm:
         if a.offset or a.side != 64 or a.boundary or a.links:
             p.error("confirmation requires 64 samples per axis and no source labels")
         a.offset = 12
     counts = (6, 6, 6, 1, 1) if a.confirm else (4,)*5
-    if a.rescan_confirm or a.fold_confirm:
-        a.offset = 24 if a.fold_confirm else 18
+    if a.rescan_confirm or a.fold_confirm or a.support_confirm:
+        a.offset = 30 if a.support_confirm else 24 if a.fold_confirm else 18
         counts = (6, 6, 6, 0, 0)
     chosen = [r for c, n in zip(CATEGORIES, counts, strict=True)
               for r in [x for x in rows if x["category"] == c][a.offset:a.offset+n]]
@@ -198,10 +201,14 @@ def main():
         p.error("changed rescan cohort")
     if a.fold_confirm and cohort != "d40d77750530891eb72c78df6b2b2c3961acc2190da7991ff13eef9fa40c6413":
         p.error("changed fold cohort")
+    if a.support_confirm and cohort != "40704d203d8c596d6692cdef4b8ca8829bc8387fbb40779bde8087d7602831d4":
+        p.error("changed support cohort")
     sha = None
     if a.link_model:
         report = json.loads(a.link_model.with_name("report.json").read_text())
         sha = report["native"]
+        if report["format"] == "GLE3" and not a.fan_guard:
+            p.error("GLE3 needs --fan-guard")
         if a.fan_guard and report["format"] not in ("GLE2", "GLE3"):
             p.error("fan guard requires structured energy")
         if report["format"] not in ("GLE1", "GLE2", "GLE3") or digest(a.link_model) != sha:

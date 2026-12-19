@@ -120,6 +120,7 @@ int main(int argc,char** argv) try {
             if(!model.empty()){
                 energy.emplace(model,sha);
                 check(!fan || energy->width>=24,"fan guard needs structured energy");
+                check(energy->width!=28 || fan,"GLE3 requires fan guard");
                 builder.fanGuard=fan;
                 builder.energy=&*energy;
                 log["link_model_sha256"]=sha;

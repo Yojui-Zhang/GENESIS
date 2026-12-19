@@ -3,7 +3,10 @@ import argparse
 import json
 from pathlib import Path
 
-from compare_sheet_fans import clean
+if __package__:
+    from .compare_sheet_fans import clean
+else:
+    from compare_sheet_fans import clean
 
 
 def compare(before: dict, after: dict) -> dict:
