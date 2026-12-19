@@ -97,3 +97,19 @@ def test_indexed_paths_require_local_shared_edges():
     assert hit_face(v[pair], p, 2, up) == 0
     assert hit_face(v[pair], p, 2, -up) is None
     assert hit_face(v[pair+pair], p, 2, up) is None
+
+
+def test_layer_proposals_abstain_and_do_not_bind_identity():
+    from scripts.audit_layer_matches import propose
+    p = np.zeros(3)
+    up = np.array([0., 0., 1.])
+    points = np.array([[.1, 0., .01], [.4, 0., 0.]])
+    normals = np.tile(up, (2, 1))
+    assert propose(p, 2, up, points, normals) == dict(A=0, B=1, C=0)
+    normals[0] *= -1
+    assert propose(p, 2, up, points, normals) == dict(A=0, B=1, C=1)
+    points[0] = [-.4, 0., 0.]
+    normals[0] = up
+    assert all(x is None for x in propose(p, 2, up, points, normals).values())
+    # Coplanar accessories can match perfectly. Output indices carry no authority.
+    assert propose(p, 2, up, points[:1], normals[:1]) == dict(A=0, B=0, C=0)

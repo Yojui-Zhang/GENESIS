@@ -56,7 +56,7 @@ def path_counts(points, normals, labels, main, extra, directions):
     return dict(paths=paths, candidates=len(i), edges=len(a), complete=bool(paths) and all(paths.values()))
 
 
-def inspect(base, folder, row, case):
+def observations(base, folder, row, case):
     parent = base/"scan/crossings.bin"
     top = read_topology(parent, base/"output/predicted.gxl",
                         payload_sha=row["payload"], links_sha=row["predicted"])
@@ -69,10 +69,17 @@ def inspect(base, folder, row, case):
     extra = coordinates(records, top.edges.side)
     directions = np.frombuffer(b"".join(records.values()), HIT)["normal"]
     labels, sizes = graph(top.hit, top.mate, len(top.edges.fraction))
-    used = sizes[labels] > 1
     edge = np.repeat(top.edges.edges, np.diff(top.edges.offsets), axis=0)
     points = edge[:, :3].astype(float)
     points[np.arange(len(edge)), edge[:, 3]] += top.edges.fraction
+    axes = np.repeat(np.asarray(list(records), dtype=int)//(2*top.edges.side-1)**2,
+                     [len(raw)//HIT.itemsize for raw in records.values()])
+    return top, labels, sizes, points, edge[:, 3], extra, directions, axes
+
+
+def inspect(base, folder, row, case):
+    top, labels, sizes, points, _, extra, directions, _ = observations(base, folder, row, case)
+    used = sizes[labels] > 1
     return path_counts(points[used], top.edges.normal[used], labels[used], sizes.argmax(), extra, directions)
 
 

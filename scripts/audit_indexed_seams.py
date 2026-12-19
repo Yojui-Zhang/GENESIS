@@ -37,7 +37,7 @@ def local_labels(vertices, faces, low, high):
     return connected_components(adj, directed=False)[1]
 
 
-def hit_face(tri, point, axis, normal):
+def hit_face(tri, point, axis, normal, *, exact=False):
     """Replay projected intersection and the one-bin displacement allowance."""
     p = tri[:, 0]
     e, f = tri[:, 1]-p, tri[:, 2]-p
@@ -49,9 +49,10 @@ def hit_face(tri, point, axis, normal):
     u = (x*f[:, b]-y*f[:, a])/divisor
     v = (y*e[:, a]-x*e[:, b])/divisor
     t = p[:, axis]+u*e[:, axis]+v*f[:, axis]
+    tolerance = 1e-10 if exact else 1.5/65536
     ids = np.flatnonzero(valid & (u >= 0) & (v >= 0) & (u+v <= 1)
                          & (np.floor(t) == np.floor(point[axis]))
-                         & (abs(t-point[axis]) <= 1.5/65536))
+                         & (abs(t-point[axis]) <= tolerance))
     if len(ids) != 1:
         return None
     i = ids[0]
@@ -59,14 +60,15 @@ def hit_face(tri, point, axis, normal):
     if np.linalg.norm(n) <= 1e-15:
         return None
     n = (n/np.linalg.norm(n)).astype(np.float32).astype(float)*32767
+    if exact:
+        return i if np.array_equal((n/32767).astype(np.float32), normal) else None
     quant = np.sign(n)*np.floor(abs(n)+.5)
     if quant[axis] == 0:
         quant[axis] = np.sign(n[axis])
     return i if np.array_equal(quant, np.rint(normal.astype(float)*32767)) else None
 
 
-def inspect(root, row, paths):
-    from audit_sheet_errors import graph
+def source_geometry(root, row):
     from probe_rim_clearance import VALIDATION
 
     folder = root/f"{row['seed']}-64"/row["id"]
@@ -81,6 +83,12 @@ def inspect(root, row, paths):
     top = read_topology(folder/"scan/crossings.bin", folder/"output/predicted.gxl",
                         payload_sha=row["payload"], links_sha=row["predicted"])
     vertices = (vertices.astype(float)+1)*((top.edges.side-1)*.5)-SHIFT
+    return vertices, faces, top
+
+
+def inspect(root, row, paths):
+    from audit_sheet_errors import graph
+    vertices, faces, top = source_geometry(root, row)
     tri = vertices[faces]
     labels, sizes = graph(top.hit, top.mate, len(top.edges.fraction))
     main = sizes.argmax()
