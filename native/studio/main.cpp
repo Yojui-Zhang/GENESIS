@@ -37,24 +37,28 @@ class Study : public QWidget {
     QLabel *stats=label(""),*message=label("");
     QJsonArray cases;
     QString root;
-    bool refinement=false,conditions=false,paired=false,prior=false;
+    bool refinement=false,conditions=false,paired=false,prior=false,attributes=false;
     void loadPairs(const QJsonObject& report){
         QStringList variants={"tall-solid","flat-solid","tall-bored","flat-bored"};
         if(prior){
             auto runs=report["runs"].toObject();
-            for(QString arm:{"single","multi"})side->addItem(arm);
+            QStringList arms=attributes ? QStringList{"text","attributes"} : QStringList{"single","multi"};
+            side->addItems(arms);
             for(QString seed:{"17","29","43"}){
-                for(int i=0;i<8;++i){
-                    QString variant=variants[i/2],id=seed+"/"+variant+"-"+QString::number(i%2);
+                for(int i=0;i<(attributes?20:8);++i){
+                    bool seen=i>=8;
+                    int count=seen?3:2, index=seen?i-8:i;
+                    QString variant=variants[index/count];
+                    QString id=seed+"/"+(seen?"seen-":"")+variant+"-"+QString::number(index%count);
                     QJsonObject methods;
-                    for(QString arm:{"single","multi"}){
+                    for(const QString& arm:arms){
                         auto run=runs[seed].toObject()[arm].toObject();
-                        auto rows=run["rows"].toArray();
-                        auto r=rows.at(i).toObject();
-                        if(rows.size()!=8 || run["seed"].toInt()!=seed.toInt() ||
-                           r["variant"]!=variant || r["template"].toInt(-1)!=i%2 ||
-                           (arm=="multi" && methods["single"].toObject()["prompt"]!=r["prompt"]))
-                            throw std::runtime_error("Invalid E2d validation pair");
+                        auto rows=(seen?run["seen"].toObject():run)["rows"].toArray();
+                        auto r=rows.at(index).toObject();
+                        if(rows.size()!=4*count || run["seed"].toInt()!=seed.toInt() ||
+                           r["variant"]!=variant || r["template"].toInt(-1)!=index%count ||
+                           (arm==arms.last() && methods[arms.first()].toObject()["prompt"]!=r["prompt"]))
+                            throw std::runtime_error("Invalid paired prediction");
                         methods[arm]=r;
                     }
                     cases.append(QJsonObject{{"id",id},{"methods",methods}});
@@ -193,10 +197,11 @@ public:
         root=QFileInfo(path).canonicalPath();
         auto report=readJson(path);
         conditions=report["format"]=="condition-probe-v1";
-        prior=report["format"]=="paired-prior-v1";
+        attributes=report["format"]=="paired-attributes-v1";
+        prior=attributes || report["format"]=="paired-prior-v1";
         paired=prior || report["format"]=="paired-solids-v1";
         refinement=paired || conditions || report["format"]=="refine-probe-v1";
-        auto title=prior?"E2d  條件場短訓驗證":paired?"E2d  合成訓練與驗證資料":conditions?"E2c  文字條件對照":refinement?"E2b  文字生成精修":"E1  已知網格重建";
+        auto title=attributes?"E2e  文字與顯式屬性":prior?"E2d  條件場短訓驗證":paired?"E2d  合成訓練與驗證資料":conditions?"E2c  文字條件對照":refinement?"E2b  文字生成精修":"E1  已知網格重建";
         setWindowTitle(QString("GENESIS Studio   /   ")+title);
         resize(1060,780);
         setStyleSheet("QWidget {background:#10161f;color:#dae7ec;font:16px 'Noto Sans CJK TC';}"
@@ -208,7 +213,7 @@ public:
         if(paired)loadPairs(report);
         else if(refinement)loadRefinement(report);
         else {side->addItems({"32","64","128"});side->setCurrentIndex(1);}
-        bar->addWidget(label(prior?"訓練措辭":paired?"目標形狀":conditions?"用詞與輪數上限":refinement?"策略與輪數上限":"每軸格數"));bar->addWidget(side);
+        bar->addWidget(label(attributes?"條件來源":prior?"訓練措辭":paired?"目標形狀":conditions?"用詞與輪數上限":refinement?"策略與輪數上限":"每軸格數"));bar->addWidget(side);
         auto wire=new QCheckBox("線框");bar->addWidget(wire);
         auto reset=new QPushButton("重置視角");bar->addWidget(reset);
         connect(reset,&QPushButton::clicked,this,[this]{view->camera(22,15);});
@@ -218,7 +223,7 @@ public:
         if(!refinement){
             cases=report["cases"].toArray();
             if(report["format"]!="studio-ed-v1" || report["split"]!="val" || cases.size()!=36)
-                throw std::runtime_error("Expected E1, E2b, E2c or E2d scores.json");
+                throw std::runtime_error("Expected E1, E2b, E2c, E2d or E2e scores.json");
             for(auto value:cases){
                 auto row=value.toObject();
                 objects->addItem(row["id"].toString()+"   /   "+row["label"].toString());
@@ -226,6 +231,7 @@ public:
         }
         for(auto box:{objects,side})
             connect(box,qOverload<int>(&QComboBox::currentIndexChanged),this,[this]{refresh();});
+        if(attributes)objects->setCurrentIndex(6); // flat-bored, first unseen template
         view->mode=1;view->camera(22,15);refresh();
     }
 };

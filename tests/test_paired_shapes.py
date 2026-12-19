@@ -50,3 +50,20 @@ def test_compare_rejects_regression_and_changed_budget(pairs):
     b["rows"][0].update(hit=True)
     b["hit"]=3
     assert compare(a,b)["improved"]
+
+
+def test_explicit_condition_is_unit_and_template_invariant(pairs):
+    from study_pairs import attribute_features
+    import torch
+    for split in ("train","val"):
+        for i in range(len(pairs.TEMPLATES[split])):
+            x = attribute_features([pairs.prompts(split,v)[i] for v in pairs.VARIANTS],128,"cpu")
+            assert x.shape==(4,128)
+            assert torch.equal(x @ x.T,torch.tensor([[1.,0,0,-1],[0,1,-1,0],
+                                                      [0,-1,1,0],[-1,0,0,1]]))
+            if split=="train" and i==0:
+                reference = x
+            assert torch.equal(x,reference)
+    for c in ("unknown",pairs.prompts("test","flat-bored")[0]):
+        with pytest.raises(ValueError):
+            attribute_features([c],128,"cpu")
