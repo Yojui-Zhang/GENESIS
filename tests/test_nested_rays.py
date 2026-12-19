@@ -165,3 +165,23 @@ def test_fragment_winding_and_projected_support():
     mesh.faces[1] = [2, 1, 3]
     mesh.vertices[3] = [.2, .2, .2]
     assert winding(mesh, ids)["fold"] == 1 and not winding(mesh, ids)["conflict"]
+
+
+def test_tangent_extent_keeps_holes_and_collapsed_projections():
+    from scripts.fragment_extent import extent
+    up = np.array([0., 0., 1.])
+    origin = np.zeros(3)
+    square = np.array([[-1., -1., 0.], [1., -1., 0.], [1., 1., 0.], [-1., 1., 0.]])
+    ring = np.vstack((square, square*.5))
+    faces = []
+    for i in range(4):
+        j = (i+1)%4
+        faces.extend([[i, j, j+4], [i, j+4, i+4]])
+    assert extent(ring[faces], origin, up, .5) == dict(hull=0., union=1., collapsed=0)
+    line = np.array([[[1., -1., 1.], [1., 1., 3.], [1., 0., 2.]]])
+    assert extent(line, origin, up, 1) == dict(hull=1., union=1., collapsed=1)
+    line[:, :, 1] = 0
+    assert extent(line, origin, up, 1) == dict(hull=1., union=1., collapsed=1)
+    tri = np.array([[[-1., -1., 2.], [1., -1., 0.], [0., 1., 0.]]])
+    assert extent(tri, origin, up, 1) == dict(hull=0., union=0., collapsed=0)
+    assert extent(tri, origin, np.array([1., 0., 1.]), 1)["union"] == 0.

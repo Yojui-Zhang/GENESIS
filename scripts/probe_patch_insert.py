@@ -15,8 +15,10 @@ from genesis_lite.gre.layers.face_links import SHIFT
 from genesis_lite.gre.layers.metrics import audit
 from genesis_lite.io import atomic_bytes
 if __package__:
+    from .fragment_extent import extent
     from .audit_layer_matches import choose, controls, observations, propose
 else:
+    from fragment_extent import extent
     from audit_layer_matches import choose, controls, observations, propose
 
 
@@ -139,7 +141,7 @@ def support(mesh, ids, point, direction, pitch):
                 opposite=bool((dots <= -.8).any()))
 
 
-def inspect(root, nested, row, case, diagnose=False, coverage=False):
+def inspect(root, nested, row, case, mode="insert"):
     from probe_rim_clearance import measured_positions, VALIDATION
     name, seed = row["id"], row["seed"]
     base = root/f"{seed}-64"/name
@@ -149,7 +151,8 @@ def inspect(root, nested, row, case, diagnose=False, coverage=False):
     if digest(path) != row["mesh"]:
         raise ValueError("changed mesh")
     mesh = trimesh.load_mesh(path, process=False)
-    diagnose = diagnose or coverage
+    coverage = mode in ("coverage", "extent")
+    diagnose = mode != "insert"
     if diagnose and len(mesh.faces) > 120000:
         return dict(id=name, seed=seed, status="unknown")
     dist, vertices = cKDTree(mesh.vertices).query(measured_positions(top))
@@ -190,6 +193,8 @@ def inspect(root, nested, row, case, diagnose=False, coverage=False):
         point = (extra[j]+SHIFT)*pitch-1
         if coverage:
             hit.update(proposal=j, projection=support(mesh, ids, point, dirs[j], pitch))
+            if mode == "extent":
+                hit["extent"] = extent(mesh.triangles[ids], point, dirs[j], pitch)
             continue
         face, reason = select(mesh, vertex, point, dirs[j], pitch, diagnose)
         if diagnose:
@@ -207,7 +212,7 @@ def inspect(root, nested, row, case, diagnose=False, coverage=False):
         stats[reason] += 1
     if coverage:
         return dict(id=name, seed=seed, clear=not row["reference"]["intersection_pairs"],
-                    fragments=fragments, status="coverage")
+                    fragments=fragments, status=mode)
     if diagnose:
         return dict(id=name, seed=seed, clear=not row["reference"]["intersection_pairs"],
                     observations=diagnostics, status="diagnostic")
@@ -231,19 +236,21 @@ def main():
     for key in ("base", "nested", "out"):
         parser.add_argument(key, type=Path)
     modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--coverage", action="store_true", help="B29 full-fragment support")
-    modes.add_argument("--diagnose", action="store_true", help="B28 component-local distances")
+    parser.set_defaults(mode="insert")
+    modes.add_argument("--extent", dest="mode", action="store_const", const="extent", help="B30 tangent bounds")
+    modes.add_argument("--coverage", dest="mode", action="store_const", const="coverage", help="B29 full-fragment support")
+    modes.add_argument("--diagnose", dest="mode", action="store_const", const="diagnose", help="B28 component-local distances")
     args = parser.parse_args()
     if args.out.exists():
         parser.error("new report required")
     start = monotonic()
     hashes, doc, rows = controls(args.base, args.nested)
-    if args.coverage and hashes[1] != "1cc6cd8a3647993063879b46a5b12769f64600238679dc53a74414821cca853f":
+    if args.mode in ("coverage", "extent") and hashes[1] != "1cc6cd8a3647993063879b46a5b12769f64600238679dc53a74414821cca853f":
         raise ValueError("changed B23")
     cases = []
     for case in doc["cases"]:
         row = rows.pop((case["seed"], case["id"]))
-        cases.append(inspect(args.base.parent, args.nested.parent, row, case, args.diagnose, args.coverage))
+        cases.append(inspect(args.base.parent, args.nested.parent, row, case, args.mode))
     if rows or hashes != [digest(args.base), digest(args.nested)]:
         raise ValueError("incomplete or changed inputs")
     atomic_bytes(args.out, json.dumps(dict(inputs=hashes, seconds=monotonic()-start, cases=cases),
