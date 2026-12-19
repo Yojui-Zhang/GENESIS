@@ -9,7 +9,7 @@ struct SheetBuilder : PatchBuilder {
     const LinkEnergy* energy=nullptr;
     const RimRelations* relations=nullptr;
     LinkContext context;
-    bool fanGuard=false,rimTips=false,trackParts=false;
+    bool fanGuard=false,rimTips=false,trackParts=false,clearance=false;
     std::vector<int> hitParts;
     int ends=0,chains=0;
     // Opposing parallel sheets may end on the same edge. Do not bridge rims.
@@ -84,27 +84,69 @@ struct SheetBuilder : PatchBuilder {
         }
         connectFace(pairs);
     }
-    // A singleton open incidence has no mate on the face. Complete the two
-    // sides of a split one-ring together without joining different hits.
+    struct Opening { int index=-1,firstArc=0; };
+    // Bound an open tip by the distance to every other hit and to the
+    // actual chord or bent cap in this face. Two simultaneous tips consume
+    // at most half of their initial separation, irrespective of tangent.
+    double tipRadius(Opening opening,const std::vector<uint8_t>& labels) const {
+        const auto& e=perimeter[opening.index];
+        const auto& p=mesh.points[e.index];
+        double squared=.25;
+        auto segment=[&](int u,int v){
+            auto d=minus(mesh.points[v],mesh.points[u]),r=minus(p,mesh.points[u]);
+            double length=dot(d,d);
+            if(length>0){
+                double t=std::clamp(dot(r,d)/length,0.,1.);
+                for(int k=0;k<3;++k) r[k]-=d[k]*t;
+            }
+            squared=std::min(squared,dot(r,r));
+        };
+        int start=opening.index;
+        while(start && perimeter[start-1].face==e.face) --start;
+        int arc=opening.firstArc;
+        for(int i=start;i<int(perimeter.size()) && perimeter[i].face==e.face;++i){
+            const int hit=perimeter[i].index;
+            if(hit==e.index) continue;
+            if(labels[i]==255) segment(hit,hit);
+            else if(i<start+labels[i]){
+                // linkedFace emitted one pair of opposite cell arcs for
+                // each matched pair, in ascending first-hit order.
+                const auto& a=arcs.at(arc);
+                arc+=2;
+                if(a.bend<0) segment(a.start,a.end);
+                else {segment(a.start,a.bend); segment(a.bend,a.end);}
+            }
+        }
+        return .25*std::sqrt(squared);
+    }
+    // Complete both sides of a split one-ring without joining different hits.
     void completeRims(const std::vector<uint8_t>& labels,Json::Value& info){
-        struct Rim { Fan fan; int first=-1,second=-1; };
+        struct Rim { Fan fan; Opening first,second; };
         std::vector<Rim> rims(normals.size());
         // linkedFace has already sorted each face into GXL1 rank order.
+        int arc=0,firstArc=0;
         for(size_t i=0;i<perimeter.size();++i){
             const auto& e=perimeter[i];
             auto& r=rims[e.index];
-            if(labels[i]!=255) ++r.fan.count[e.face%3];
-            else if((!i || perimeter[i-1].face!=e.face) &&
-                    (i+1==perimeter.size() || perimeter[i+1].face!=e.face)){
-                if(r.first<0) r.first=int(i);
-                else r.second=int(i);
+            bool first=!i || perimeter[i-1].face!=e.face;
+            if(first) firstArc=arc;
+            if(labels[i]!=255){
+                ++arc;
+                ++r.fan.count[e.face%3];
+            } else if(clearance || (first && (i+1==perimeter.size() || perimeter[i+1].face!=e.face))){
+                auto& slot=r.first.index<0?r.first:r.second;
+                slot={int(i),firstArc};
             }
         }
+        check(size_t(arc)==arcs.size(),"rim arc count");
         int completed=0,unresolved=0;
         for(const auto& r:rims){
             if(!r.fan.split()) continue;
-            if(r.second<0){++unresolved;continue;}
-            for(int i:{r.first,r.second}){
+            if(r.second.index<0){++unresolved;continue;}
+            const double ra=clearance?tipRadius(r.first,labels):.125;
+            const double rb=clearance?tipRadius(r.second,labels):.125;
+            if(std::min(ra,rb)<1.e-6){++unresolved;continue;}
+            for(int i:{r.first.index,r.second.index}){
                 const auto& e=perimeter[i];
                 const int side=int(e.order),q=e.face%3;
                 const int d=(q+(side%2?1:2))%3,s=3-d-q;
@@ -115,7 +157,7 @@ struct SheetBuilder : PatchBuilder {
                 const double slope=-normal[d]/normal[s];
                 Vec tip=mesh.points[e.index];
                 const double u=tip[s]-point(e.face/3)[s];
-                double step=.125/std::hypot(1.,slope);
+                double step=(i==r.first.index?ra:rb)/std::hypot(1.,slope);
                 if(slope!=0.) step=std::min(step,.5*(sign*slope>0?1-u:u)/std::abs(slope));
                 tip[d]+=sign*step;
                 tip[s]+=sign*step*slope;
@@ -127,6 +169,41 @@ struct SheetBuilder : PatchBuilder {
         }
         info["rim_completed"]=completed;
         info["rim_unresolved"]=unresolved;
+    }
+    // The conservative mesh is already valid under the normal decode checks.
+    // Replay its exact GXL1 ranks. Neither learned costs nor reference slices
+    // participate in this second extraction.
+    void tryClearance(const std::vector<uint8_t>& labels,Mesh& current,Json::Value& info){
+        const int before=info["rim_unresolved"].asInt();
+        info["rim_clearance_before"]=before;
+        info["rim_clearance"]="not_needed";
+        if(!before) return;
+        // Release the old extraction workspace before allocating another one.
+        std::vector<Arc>().swap(arcs);
+        std::vector<Vec>().swap(mesh.points);
+        std::vector<Vec>().swap(normals);
+        context=LinkContext{};
+        Json::Value candidate=info;
+        SheetBuilder retry(rays,faceLimit);
+        retry.relations=relations;
+        retry.rimTips=retry.clearance=true;
+        std::vector<uint8_t> unused;
+        auto fallback=[&](const char* reason){
+            info["rim_clearance"]="fallback";
+            info["rim_clearance_reason"]=reason;
+        };
+        Mesh result;
+        try {
+            result=retry.sheet(candidate,labels,{},unused);
+        } catch(const std::domain_error& e){return fallback(e.what());}
+          catch(const std::runtime_error& e){return fallback(e.what());}
+        check(candidate["unused_hits"]==info["unused_hits"] &&
+              candidate["unpaired_face_hits"]==info["unpaired_face_hits"],"changed rim incidence");
+        if(candidate["rim_unresolved"].asInt()>=before) return fallback("no clear tip pair");
+        candidate["explicit_links"]=info["explicit_links"];
+        candidate["rim_clearance"]="selected";
+        info.swap(candidate);
+        current=std::move(result);
     }
     void examples(const std::vector<uint8_t>& links,const fs::path& file,Json::Value& info,bool structured){
         events();

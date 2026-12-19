@@ -17,13 +17,13 @@ int number(const std::string& str,int max){
 int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
-    check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured|folds INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips] [--rescan] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]"
+    check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured|folds INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips [--rim-clearance]] [--rescan] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]"
                   " [--rim-features] [--rim-spec FILE (--rim-sha HEX | --trusted-rim-sha HEX) | --rim-model FILE --rim-model-sha HEX]");
     std::string mode=argv[1];
     bool examples=mode=="examples" || mode=="structured" || mode=="folds";
     bool decode=mode=="decode" || examples;
     check(mode=="scan" || mode=="encode" || decode,"invalid mode");
-    bool trace=false,fan=false,rims=false,rescan=false;
+    bool trace=false,fan=false,rims=false,rescan=false,clearance=false;
     bool preview=true,directed=false,sheet=false;
     bool rimFeatures=false,trusted=false;
     fs::path rimSpec,rimModel;
@@ -37,6 +37,7 @@ int main(int argc,char** argv) try {
         if(key=="--rim-features"){rimFeatures=true;continue;}
         if(key=="--rescan"){rescan=true;continue;}
         if(key=="--rim-tips"){rims=true;continue;}
+        if(key=="--rim-clearance"){clearance=true;continue;}
         if(key=="--fan-guard"){fan=trace=true;continue;}
         if(key=="--trace-links"){trace=true;continue;}
         if(key=="--sheet"){sheet=true;continue;}
@@ -85,6 +86,7 @@ int main(int argc,char** argv) try {
           (rimSpec.empty() || rimModel.empty()) && (!useRims || (fan && mode=="decode")),
           "invalid rim flags");
     check(!rims || ((mode=="decode" || rescan) && (fan || !links.empty())),"rim tips require guarded decode or link replay");
+    check(!clearance || (mode=="decode" && rims),"rim clearance requires decode with rim tips");
     Stage stage(argv[3]);
     Json::Value log;
     log["format"]=directed?"GXD1":"GXR1";
@@ -154,6 +156,7 @@ int main(int argc,char** argv) try {
                 builder.relations=&relations;
             }
             auto mesh=sheet?builder.sheet(log,labels,bits,predicted):builder.build(log);
+            if(clearance) builder.tryClearance(labels.empty()?predicted:labels,mesh,log);
             if(rescan){
                 rescanSheet(argv[2],stage.path,builder,limit,mesh,predicted,log);
                 auto payload=read<uint8_t>(file,12+sizeof(DirectedHit)*(predicted.size()/4));

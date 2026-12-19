@@ -149,6 +149,8 @@ struct RimRelations {
     void bind(const std::vector<int>& remap,Json::Value& info) const {
         std::unordered_map<int,std::string> bindings;
         for(auto& site:info["rim_sites"]){
+            // Mesh vertices are renumbered on each extraction of the same links.
+            site["vertices"]=Json::arrayValue;
             for(int k=0;k<2;++k){
                 int hit=site["hits"][k].asInt();
                 int vertex=remap[hit];

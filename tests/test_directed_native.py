@@ -313,6 +313,87 @@ def test_singleton_rim_tips_retain_measured_ribbon(tmp_path, axis):
     run(payload, tmp_path/"budget", *flags, "--rim-tips", "--max-faces", "4", mode="decode", fails=True)
 
 
+@pytest.mark.parametrize("axis", [0, 1, 2])
+def test_clearance_keeps_two_close_open_ribbons_separate(tmp_path, axis):
+    from hashlib import sha256
+    from genesis_lite.gre.layers.metrics import audit
+
+    def ribbon(z):
+        v = plane(z)
+        v[:, 1] = np.where(v[:, 1] < 0, .04, .09)
+        return np.roll(v, axis, axis=1)
+
+    raw = tmp_path/"raw"
+    np.concatenate([ribbon(0), ribbon(.002)[::-1]]).tofile(raw)
+    run(raw, tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    weights = np.zeros(833, "<f4")
+    weights[-1] = 1
+    model = tmp_path/"model"
+    model.write_bytes(b"GLE2"+weights.tobytes())
+    args = ["--sheet", "--link-model", model, "--link-sha", sha256(model.read_bytes()).hexdigest(),
+            "--fan-guard", "--rim-tips", "--rim-features"]
+    before = run(payload, tmp_path/"before", *args, mode="decode")
+    after = run(payload, tmp_path/"after", *args, "--rim-clearance", mode="decode")
+    assert before["rim_unresolved"] == after["rim_clearance_before"] == 16
+    assert after["rim_clearance"] == "selected" and after["rim_unresolved"] == 0
+    assert after["sheet_candidate_only"] and not after["explicit_links"] and not after["unused_hits"]
+    assert after["unpaired_face_hits"] == before["unpaired_face_hits"]
+    labels = tmp_path/"after/predicted.gxl"
+    assert labels.read_bytes() == (tmp_path/"before/predicted.gxl").read_bytes()
+    mesh = trimesh.load_mesh(tmp_path/"after/mesh.obj", process=False)
+    assert audit(mesh) == dict(nonmanifold_vertices=0, intersection_pairs=0)
+    assert mesh.body_count == 2 and mesh.is_winding_consistent and not mesh.is_watertight
+    assert after["rim_sites"] and len(after["rim_sites"]) == len(before["rim_sites"])
+    for site in after["rim_sites"]:
+        assert not site["connected"] and len(site["vertices"]) == 2
+        assert np.allclose(mesh.vertices[site["vertices"], (axis+2) % 3], [0, .002], atol=3.e-6)
+    # The two tips on each ribbon stay within quarter-gap on either side.
+    assert np.ptp(mesh.vertices[:, (axis+1) % 3]) == pytest.approx(.001, abs=3e-6)
+    replay = ["--sheet", "--links", labels, "--rim-tips", "--rim-clearance"]
+    run(payload, tmp_path/"replay", *replay, mode="decode")
+    assert (tmp_path/"after/mesh.obj").read_bytes() == (tmp_path/"replay/mesh.obj").read_bytes()
+    limited = run(payload, tmp_path/"limited", *replay, "--max-faces", str(before["faces"]), mode="decode")
+    assert limited["rim_clearance"] == "fallback" and "budget" in limited["rim_clearance_reason"]
+    assert (tmp_path/"limited/mesh.obj").read_bytes() == (tmp_path/"before/mesh.obj").read_bytes()
+    run(payload, tmp_path/"invalid", "--sheet", "--links", labels, "--rim-clearance",
+        mode="decode", fails=True)
+    run(payload, tmp_path/"failed", *replay, "--max-faces", "1", mode="decode", fails=True)
+
+
+def test_clearance_measures_bent_cap_instead_of_its_endpoint_or_chord(tmp_path):
+    import hashlib
+    import struct
+    from genesis_lite.gre.layers.face_links import SHIFT, incidences
+    from genesis_lite.gre.layers.metrics import audit
+
+    # Three longitudinal strips. The two outer ones turn back on +Y,
+    # leaving a third, unconnected strip within the bend of that cap.
+    payload, labels = tmp_path/"scan", tmp_path/"links"
+    hits = b"".join(struct.pack("<IHhhh", ((2*16+x)*16+8)*16+7, t, 0, 0, sign*32767)
+                    for x in range(3, 13) for t, sign in [(16384, 1), (32768, 1), (49152, -1)])
+    payload.write_bytes(struct.pack("<4sII", b"GXD1", 16, 30)+hits)
+    face, hit = incidences(DirectedEdges.read(payload))
+    ranks = np.full(len(hit), 255, np.uint8)
+    for key in np.unique(face):
+        group = np.flatnonzero(face == key)
+        if key % 3 == 1 and len(group) == 6:
+            ranks[group] = [3, 4, 5, 0, 1, 2]
+        if key % 3 == 0 and (key//48) % 16 == 8:
+            ranks[group] = [2, 255, 0]
+    labels.write_bytes(b"GXL1"+hashlib.sha256(payload.read_bytes()).digest()+ranks.tobytes())
+    info = run(payload, tmp_path/"out", "--sheet", "--links", labels, "--rim-tips", "--rim-clearance",
+               mode="decode")
+    mesh = trimesh.load_mesh(tmp_path/"out/mesh.obj", process=False)
+    assert info["rim_clearance"] == "selected" and info["rim_completed"] == 8
+    assert mesh.body_count == 2 and audit(mesh) == dict(nonmanifold_vertices=0, intersection_pairs=0)
+    grid = (mesh.vertices+1)*7.5-SHIFT
+    offsets = np.sort(grid[np.isclose(grid[:, 0], 4), 1]-8)
+    # Distance to the nearest sloping leg of this cap, in grid units.
+    distance = .25*.12/np.hypot(.25, .12)
+    np.testing.assert_allclose(offsets, [-.25/4, 0, 0, 0, distance/4, .12], atol=1e-9)
+
+
 def test_guarded_rim_comparison_requires_matching_predictions():
     from scripts.compare_sheet_fans import compare
 
