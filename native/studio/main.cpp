@@ -59,7 +59,7 @@ class Study : public QWidget {
                            r["variant"]!=variant || r["template"].toInt(-1)!=index%count ||
                            (arm==arms.last() && methods[arms.first()].toObject()["prompt"]!=r["prompt"]))
                             throw std::runtime_error("Invalid paired prediction");
-                        if(arms.last()=="axis" || arms.last()=="local"){
+                        if(arms.last()=="axis" || arms.last()=="local" || arms.last()=="calibrated"){
                             auto region=run["regions"].toObject()[variant.section('-',0,0)].toObject();
                             if(region["wall_total"].toInt()<=0 || region["blocked"].toArray().size()!=24)
                                 throw std::runtime_error("Invalid paired regions");
@@ -213,7 +213,10 @@ public:
         auto format=report["format"].toString();
         conditions=format=="condition-probe-v1";
         QString title,selector;
-        if(format=="paired-local-v1"){
+        if(format=="paired-height-v1"){
+            arms=QStringList{"local","calibrated"};
+            title="E2k  扁平件高度校正";selector="實心場";
+        }else if(format=="paired-local-v1"){
             arms=QStringList{"delta","local"};
             title="E2j  凍結實心場與局部編輯";selector="生成方式";
         }else if(format=="paired-axis-v1"){
@@ -260,7 +263,7 @@ public:
         if(!refinement){
             cases=report["cases"].toArray();
             if(report["format"]!="studio-ed-v1" || report["split"]!="val" || cases.size()!=36)
-                throw std::runtime_error("Expected E1, E2b, E2c, E2d, E2e, E2f, E2g, E2i or E2j scores.json");
+                throw std::runtime_error("Expected E1, E2b, E2c, E2d, E2e, E2f, E2g, E2i, E2j or E2k scores.json");
             for(auto value:cases){
                 auto row=value.toObject();
                 objects->addItem(row["id"].toString()+"   /   "+row["label"].toString());
