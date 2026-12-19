@@ -28,3 +28,20 @@ def test_resolution_tradeoff(monkeypatch):
     assert not high["reference"]
     assert summary(cases[:1])["128"]["reference"]
     assert not summary(cases[:2])["128"]["reference"]
+
+
+def test_shape_conditions_are_independent(monkeypatch):
+    import trimesh
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from study_shape import evaluate
+
+    column = trimesh.creation.cylinder(radius=1, height=3)
+    assert evaluate("column", column)["hit"]
+    assert evaluate("sphere", column)["failures"] == ["proportions"]
+    assert evaluate("ring", column)["failures"] == ["euler"]
+    disk = trimesh.creation.cylinder(radius=1, height=1)
+    assert evaluate("disk", disk)["hit"]
+    assert evaluate("ring", trimesh.creation.torus(1, .2))["hit"]
+    assert evaluate("sphere", trimesh.creation.icosphere())["hit"]
+    split = trimesh.util.concatenate([column, disk.apply_translation([4, 0, 0])])
+    assert "solid" in evaluate("column", split)["failures"]

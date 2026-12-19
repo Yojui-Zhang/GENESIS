@@ -32,3 +32,20 @@ E0 以 configs/studio_e0.sha256 核對 50 份基準檔，隔離 Xvfb 重播 chec
 ## E2a 事前固定 · 生成造型與精修分離
 
 固定 E0 物件模型、20 步 Heun、CPU 兩執行緒、512 三視圖、strict。文字依序為 `round ring with a central hole`、`solid sphere`、`tall vertical cylinder`、`flat horizontal disk`，種子 17/29/43，每個條件配對零次與最多八次精修。24 次，每次限 30 秒，總計 5 分鐘、256 MiB，禁重試挑樣。僅量測最低形狀必要條件。必須靜態通過、單一封閉正向分量，環 Euler 0，其他 Euler 2。球最長軸 / 最短軸 ≤1.2，柱高 / 最大水平跨度 ≥1.5，盤高 / 最大水平跨度 ≤0.5。拒絕及未知計零。若八次相對零次命中數沒有提高或有原命中流失，不宣稱精修改善全域造型。記錄同種子不同提示的網格摘要、實際接受輪數、失敗及成本。禁止把必要條件當作完整語意命中或 G2 驗收。
+
+## E2a 結果與決策
+
+`timeout 300 .venv/bin/python scripts/study_shape.py workspace/ed/shape-repeat` 可用新目錄重測。交付結果 workspace/ed/e2a/scores.json 的 SHA-256 為 `c5e16c57c0daeee312a527cef6a84bace1584bd3300a60e993002a809386bd2d`。已逐一核對 24 筆 report.json 與 mesh.obj 摘要。每件保留三視圖，例如 workspace/ed/e2a/sphere-17-8/view_0000.png。相同文字、種子與精修預算可由 Studio 獨立物件模式重現。
+
+| 文字 | 零次命中 | 最多八次命中 | 各種子實際接受次數 | 精修後觀察 |
+|---|---:|---:|---|---|
+| round ring with a central hole | 0/3 | 3/3 | 3、3、3 | 單分量，Euler 0，種子 17 與 Studio 原網格一致 |
+| solid sphere | 0/3 | 0/3 | 3、3、3 | 軸比約 1.63，三份網格摘要相同 |
+| tall vertical cylinder | 0/3 | 0/3 | 3、3、3 | Z 高與水平跨度比約 1.206，三份網格摘要相同 |
+| flat horizontal disk | 0/3 | 0/3 | 3、4、6 | 高寬比 0.796–0.816 |
+
+24 次皆通過原生靜態檢查，拒絕、未知皆 0。平均執行時間從 219.1 增至 257.3 ms。12 組中 3 組改善、0 組流失，僅能支持環形任務的必要條件改善。零次時每個提示均有三個不同網格摘要。精修後球與柱各自變成一個摘要，不能單憑摘要判斷其他物件的視覺多樣性。
+
+下一個受控問題為 E2b。native/runtime/inference.cpp 的 conditions.onnx 從文字產生 coarse、fine、critic，第一輪往 coarse 移動，往後在窄帶靠近 fine。先固定相同輸入，分離第一輪、窄帶更新與候選選擇，定位比例偏差及種子差異消失的時點。此為待驗假設。禁止依四題名稱新增手工生成模板。未更換預設、未投入長訓或宣告正式升級。
+
+回歸執行 `bash scripts/test.sh tests/test_study_ed.py tests/test_directed_native.py tests/test_outfit_rig.py tests/test_contact_native.py`，68 passed。Studio 首件高腳椅三檔畫面保留於 workspace/ed/screens/，破壞副本網格摘要時視窗拒絕顯示，未產生截圖。E0 沙箱首次 X11 連線失敗，隔離 Xvfb 重試成功。
