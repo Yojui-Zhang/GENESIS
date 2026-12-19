@@ -6,6 +6,7 @@ from functools import partial
 import json
 from pathlib import Path
 import subprocess
+from time import monotonic
 
 import igl
 import numpy as np
@@ -69,8 +70,10 @@ def probe(row, *, out, side, links, boundary, model, sha, fan, rims, rescan, rim
                   reference_pieces=int(ref.body_count), scale=scale, center=center.tolist(), f5=0.)
     dest = folder/"output"
     scan = folder/"scan"
+    start = monotonic()
     scan_run = subprocess.run([EXE, "scan", folder/"triangles", scan, "--side", str(side), "--directed"],
                               text=True, capture_output=True, timeout=120)
+    result["scan_wall_ms"] = (monotonic()-start)*1000
     if scan_run.returncode:
         # Preserve pre-decode geometry refusals in the denominator. An execution
         # error or partial publication must still abort the experiment.
@@ -109,7 +112,9 @@ def probe(row, *, out, side, links, boundary, model, sha, fan, rims, rescan, rim
         cmd.extend(["--link-model", model, "--link-sha", sha])
     if rim_condition:
         cmd.extend(rim_condition(payload, folder, ref, center, scale))
+    start = monotonic()
     run = subprocess.run(cmd, text=True, capture_output=True, timeout=120)
+    result["decode_wall_ms"] = (monotonic()-start)*1000
     if run.returncode:
         if run.returncode != 1 or not run.stderr.strip():
             raise RuntimeError(run)
