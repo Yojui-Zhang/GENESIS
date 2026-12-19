@@ -1,5 +1,5 @@
 #pragma once
-#include "link_fans.hpp"
+#include "rim_relations.hpp"
 
 namespace crossings {
 // An open surface can terminate inside a face. Find disjoint non-crossing
@@ -7,6 +7,7 @@ namespace crossings {
 struct SheetBuilder : PatchBuilder {
     using PatchBuilder::PatchBuilder;
     const LinkEnergy* energy=nullptr;
+    const RimRelations* relations=nullptr;
     LinkContext context;
     bool fanGuard=false,rimTips=false,trackParts=false;
     std::vector<int> hitParts;
@@ -231,6 +232,7 @@ struct SheetBuilder : PatchBuilder {
         }
         if(fanGuard){
             constrainFans(*this,context,*energy,predicted,info);
+            if(relations) relations->apply(*this,context,predicted,info);
             if(trackParts) hitParts=components(perimeter,predicted,normals.size());
             ends=0;
             for(size_t a=0,b;a<perimeter.size();a=b){
@@ -290,6 +292,7 @@ struct SheetBuilder : PatchBuilder {
             i=remap[i];
         }
         info["sheet_candidate_only"]=true;
+        if(relations) relations->bind(remap,info);
         info["unused_hits"]=int(std::count(remap.begin(),remap.begin()+rays.events,-1));
         info["unpaired_face_hits"]=ends;
         info["open_chains"]=chains;

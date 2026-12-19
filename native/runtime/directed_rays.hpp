@@ -1,5 +1,7 @@
 #pragma once
 #include "crossing_rays.hpp"
+#include <memory>
+#include <openssl/evp.h>
 
 namespace crossings {
 // GXD1 stores only active edge events. Edge = column*n + interval.
@@ -50,7 +52,7 @@ inline int writeDirected(const Rays& rays,const fs::path& file){
     return adjusted;
 }
 
-inline Rays loadDirected(const fs::path& file,size_t limit){
+inline Rays loadDirected(const fs::path& file,size_t limit,unsigned char* digest=nullptr){
     std::ifstream in(file,std::ios::binary);
     char magic[4];
     uint32_t head[2];
@@ -58,12 +60,19 @@ inline Rays loadDirected(const fs::path& file,size_t limit){
           bool(in.read(reinterpret_cast<char*>(head),sizeof(head))),"invalid GXD1 header");
     check(head[0]>=4 && head[0]<=513 && head[1]>0 && head[1]<=limit &&
           fs::file_size(file)==12+sizeof(DirectedHit)*head[1],"invalid GXD1 size");
+    // Bind constraints to exactly the bytes decoded, even if the path changes.
+    std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx(
+        digest?EVP_MD_CTX_new():nullptr,EVP_MD_CTX_free);
+    if(digest) check(ctx && EVP_DigestInit_ex(ctx.get(),EVP_sha256(),nullptr)==1 &&
+                     EVP_DigestUpdate(ctx.get(),magic,sizeof(magic))==1 &&
+                     EVP_DigestUpdate(ctx.get(),head,sizeof(head))==1,"GXD1 digest initialization");
     int n=int(head[0]);
     Rays rays(n);
     int64_t last=-1;
     for(unsigned i=0;i<head[1];++i){
         DirectedHit h;
         check(bool(in.read(reinterpret_cast<char*>(&h),sizeof(h))),"short GXD1");
+        if(digest && EVP_DigestUpdate(ctx.get(),&h,sizeof(h))!=1) throw std::runtime_error("GXD1 digest update");
         int64_t key=(int64_t(h.edge)<<16)+h.fraction;
         check(key>last && h.edge<uint32_t(3*n*n*n) && h.edge%n!=unsigned(n-1),"invalid directed edge");
         last=key;
@@ -75,6 +84,8 @@ inline Rays loadDirected(const fs::path& file,size_t limit){
         rays.columns[col].push_back({h.edge%n+(h.fraction+.5)/65536.,normal});
         ++rays.events;
     }
+    check(in.peek()==EOF,"trailing GXD1 data");
+    if(digest) check(EVP_DigestFinal_ex(ctx.get(),digest,nullptr)==1,"GXD1 digest finalization");
     return rays;
 }
 

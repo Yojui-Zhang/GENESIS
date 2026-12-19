@@ -426,3 +426,88 @@ def test_fold_bridges_cannot_certify_each_other(tmp_path):
     assert info["fold_proposed"] == info["fold_unsupported"] > 1
     mesh = trimesh.load_mesh(tmp_path/"guarded/mesh.obj", process=False)
     assert mesh.body_count == 2 and mesh.is_winding_consistent
+
+
+def test_rim_band_resolves_identical_observations_and_preserves_surface_ids(tmp_path):
+    from hashlib import sha256
+
+    raw = tmp_path/"raw"
+    np.concatenate([plane(0), plane(.002)[::-1]]).tofile(raw)
+    run(raw, tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    model = tmp_path/"links"
+    w = np.zeros(833, "<f4")
+    w[-1] = 1
+    model.write_bytes(b"GLE2"+w.tobytes())
+    args = ["--sheet", "--link-model", model, "--link-sha", sha256(model.read_bytes()).hexdigest(),
+            "--fan-guard", "--rim-tips"]
+    base = run(payload, tmp_path/"base", *args, "--rim-features", mode="decode")
+    # A single directive along the right rim. Face id = 3*cell+axis.
+    faces = [v["face"] for v in base["rim_sites"] if v["face"]%3 == 1 and v["face"]//(3*16*16) == 12]
+    assert len(faces) == 10 and base["rim_eligible"] == 40
+    band = dict(first="front", second="lining", faces=faces, relation="must_connect", confidence=1.)
+    doc = dict(format="genesis.rim.v1", mode="F", source="user", meters_per_unit=None,
+               payload_sha256=sha256(payload.read_bytes()).hexdigest(), bands=[band], regions={
+                   "front": dict(part_id="cuff", layer="outer", material_ref="cotton"),
+                   "lining": dict(part_id="cuff", layer="inner", material_ref=None)})
+    path = tmp_path/"spec.json"
+
+    def decode(name, *, hard=True, bad=False, wrong_hash=False):
+        path.write_text(json.dumps(doc))
+        sha = sha256(path.read_bytes()).hexdigest()
+        return run(payload, tmp_path/name, *args, "--rim-spec", path,
+                   "--trusted-rim-sha" if hard else "--rim-sha", "0"*64 if wrong_hash else sha,
+                   mode="decode", fails=bad)
+
+    info = decode("fold")
+    assert info["sheet_candidate_only"] and info["rim_added"] == 10 and info["rim_spec"] == doc
+    mesh = trimesh.load_mesh(tmp_path/"fold/mesh.obj", process=False)
+    assert mesh.body_count == 1 and mesh.is_winding_consistent
+    for site in info["rim_sites"]:
+        assert site["connected"] and not site["supported"] and site["band"] == 0
+        assert np.allclose(mesh.vertices[site["vertices"], 2], [0., .002], atol=3e-6)
+    run(payload, tmp_path/"replay", "--sheet", "--links", tmp_path/"fold/predicted.gxl",
+        "--rim-tips", mode="decode")
+    assert (tmp_path/"fold/mesh.obj").read_bytes() == (tmp_path/"replay/mesh.obj").read_bytes()
+    decode("no-authority", hard=False, bad=True)
+    decode("bad-sha", wrong_hash=True, bad=True)
+    doc["source"] = "predicted"
+    decode("escalate", bad=True)
+    soft = decode("wrong-intent", hard=False)
+    assert soft["rim_denied"] == 10 and soft["rim_added"] == 0
+    doc["source"] = "user"
+    band["relation"] = "must_separate"
+    decode("separate")
+    band.update(relation="unknown", confidence=0.)
+    decode("unknown")
+    for name in ("wrong-intent", "unknown", "separate"):
+        for file in ("mesh.obj", "predicted.gxl"):
+            assert (tmp_path/name/file).read_bytes() == (tmp_path/"base"/file).read_bytes()
+    band["faces"] = [faces[0]]*2
+    decode("duplicate", bad=True)
+    band["faces"] = [0]
+    decode("missing", bad=True)
+    band["faces"] = faces
+    doc["meters_per_unit"] = 0
+    decode("zero-scale", bad=True)
+    doc["meters_per_unit"] = None
+    doc["regions"]["lining"]["dynamic"] = True
+    decode("extra-capability", bad=True)
+    del doc["regions"]["lining"]["dynamic"]
+    band["relation"] = "must_connect"
+    decode("untrusted-confidence", bad=True)
+    band["confidence"] = 1.
+    doc["payload_sha256"] = "1"*64
+    decode("stale", bad=True)
+    rim = tmp_path/"rim"
+    weights = np.zeros(961, "<f4")
+    weights[-1] = 8
+    rim.write_bytes(b"GRM1"+weights.tobytes())
+    flags = ["--rim-model", rim, "--rim-model-sha", sha256(rim.read_bytes()).hexdigest()]
+    info = run(payload, tmp_path/"learned", *args, *flags, mode="decode")
+    assert info["rim_denied"] == 40 and info["rim_added"] == 0
+    run(payload, tmp_path/"bad-rim", *args, *flags[:-1], "0"*64, mode="decode", fails=True)
+    run(payload, tmp_path/"no-guard", *args[:-2], *flags, mode="decode", fails=True)
+    rim.write_bytes(b"GLE3"+weights.tobytes())
+    run(payload, tmp_path/"wrong-model", *args, *flags[:-1], sha256(rim.read_bytes()).hexdigest(),
+        mode="decode", fails=True)

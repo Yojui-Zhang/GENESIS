@@ -75,7 +75,8 @@ struct LinkContext {
             }
         }
     }
-    std::array<float,28> input(const PatchBuilder& g,const Event& a,const Event& b,int count) const {
+    std::array<float,28> input(const PatchBuilder& g,const Event& a,const Event& b,int count,
+                               bool includeTurn=false) const {
         std::array<float,28> out{};
         auto local=linkInput(g,a,b,count);
         std::copy(local.begin(),local.end(),out.begin());
@@ -88,7 +89,7 @@ struct LinkContext {
                 out[k++]=std::max(x.*attr,y.*attr);
             }
         }
-        if(folds){
+        if(folds || includeTurn){
             const int q=a.face%3;
             auto support=[&](const Event& e){
                 const auto& h=hits[e.index];
@@ -120,10 +121,11 @@ struct LinkEnergy {
     // Linear(width,32), ReLU, Linear(32,1). Weight order follows PyTorch.
     int width;
     std::vector<float> weights;
-    LinkEnergy(const fs::path& file,const std::string& sha){
+    LinkEnergy(const fs::path& file,const std::string& sha,bool rim=false){
         auto raw=verifiedBytes(file,sha,4+961*sizeof(float));
         check(raw.size()>=4,"invalid link model");
-        width=!std::memcmp(raw.data(),"GLE1",4)?16:!std::memcmp(raw.data(),"GLE2",4)?24:!std::memcmp(raw.data(),"GLE3",4)?28:0;
+        if(rim) width=!std::memcmp(raw.data(),"GRM1",4)?28:0;
+        else width=!std::memcmp(raw.data(),"GLE1",4)?16:!std::memcmp(raw.data(),"GLE2",4)?24:!std::memcmp(raw.data(),"GLE3",4)?28:0;
         check(width && raw.size()==4+(width*32+65)*sizeof(float),"invalid link model");
         weights.resize(width*32+65);
         std::memcpy(weights.data(),raw.data()+4,weights.size()*sizeof(float));

@@ -17,19 +17,24 @@ int number(const std::string& str,int max){
 int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
-    check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured|folds INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips] [--rescan] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]");
+    check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured|folds INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips] [--rescan] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]"
+                  " [--rim-features] [--rim-spec FILE (--rim-sha HEX | --trusted-rim-sha HEX) | --rim-model FILE --rim-model-sha HEX]");
     std::string mode=argv[1];
     bool examples=mode=="examples" || mode=="structured" || mode=="folds";
     bool decode=mode=="decode" || examples;
     check(mode=="scan" || mode=="encode" || decode,"invalid mode");
     bool trace=false,fan=false,rims=false,rescan=false;
     bool preview=true,directed=false,sheet=false;
+    bool rimFeatures=false,trusted=false;
+    fs::path rimSpec,rimModel;
+    std::string rimSha,rimModelSha;
     fs::path links,model,boundary;
     std::string boundarySha;
     std::string sha;
     int n=70,limit=1000000,faces=1000000;
     for(int i=4;i<argc;++i) {
         std::string key=argv[i];
+        if(key=="--rim-features"){rimFeatures=true;continue;}
         if(key=="--rescan"){rescan=true;continue;}
         if(key=="--rim-tips"){rims=true;continue;}
         if(key=="--fan-guard"){fan=trace=true;continue;}
@@ -38,7 +43,14 @@ int main(int argc,char** argv) try {
         if(key=="--directed"){directed=true;continue;}
         if(key=="--no-preview"){preview=false;continue;}
         check(++i<argc,"missing value");
-        if(key=="--links" && links.empty()){
+        if(key=="--rim-spec" && rimSpec.empty() && *argv[i]) rimSpec=argv[i];
+        else if((key=="--rim-sha" || key=="--trusted-rim-sha") && rimSha.empty() && *argv[i]){
+            rimSha=argv[i];
+            trusted=key=="--trusted-rim-sha";
+        }
+        else if(key=="--rim-model" && rimModel.empty() && *argv[i]) rimModel=argv[i];
+        else if(key=="--rim-model-sha" && rimModelSha.empty() && *argv[i]) rimModelSha=argv[i];
+        else if(key=="--links" && links.empty()){
             links=argv[i];
             check(!links.empty(),"empty links path");
         }
@@ -68,14 +80,20 @@ int main(int argc,char** argv) try {
     check(!rescan || (mode=="encode" && fan && rims),"rescan requires guarded encode with rim tips");
     check(!trace || (sheet && (mode=="decode" || rescan) && links.empty()),"trace requires inferred sheet links");
     check(!fan || (!model.empty() && boundary.empty()),"fan guard requires inferred boundary and model");
+    const bool useRims=rimFeatures || !rimModel.empty() || !rimSpec.empty();
+    check(rimSpec.empty()==rimSha.empty() && rimModel.empty()==rimModelSha.empty() &&
+          (rimSpec.empty() || rimModel.empty()) && (!useRims || (fan && mode=="decode")),
+          "invalid rim flags");
     check(!rims || ((mode=="decode" || rescan) && (fan || !links.empty())),"rim tips require guarded decode or link replay");
     Stage stage(argv[3]);
     Json::Value log;
     log["format"]=directed?"GXD1":"GXR1";
     log["mode"]=mode;
     const auto file=stage.path/"crossings.bin";
+    unsigned char hash[SHA256_DIGEST_LENGTH];
+    const bool bind=trace || !links.empty() || !boundary.empty();
     auto rays=[&](){
-        if(decode) return directed?loadDirected(argv[2],limit):load(argv[2],limit);
+        if(decode) return directed?loadDirected(argv[2],limit,bind?hash:nullptr):load(argv[2],limit);
         auto raw=scan(argv[2],n,limit,directed);
         if(directed){
             log["shifted_bins"]=writeDirected(raw,file);
@@ -88,12 +106,7 @@ int main(int argc,char** argv) try {
     if(mode!="scan"){
         if(directed && !sheet) requireSolid(rays);
         std::vector<uint8_t> labels,bits,predicted;
-        unsigned char hash[SHA256_DIGEST_LENGTH];
         if(trace) predicted.assign(4*rays.events,255);
-        if((trace && !rescan) || !links.empty() || !boundary.empty()){
-            auto payload=read<uint8_t>(argv[2],12+sizeof(DirectedHit)*rays.events);
-            SHA256(payload.data(),payload.size(),hash);
-        }
         if(!boundary.empty()){
             const size_t size=36+(4*rays.events+7)/8;
             auto raw=verifiedBytes(boundary,boundarySha,size);
@@ -116,7 +129,8 @@ int main(int argc,char** argv) try {
             builder.examples(labels,stage.path/"pairs.f32",log,mode!="examples");
         }
         else {
-            std::optional<LinkEnergy> energy;
+            std::optional<LinkEnergy> energy,rimEnergy;
+            RimRelations relations;
             if(!model.empty()){
                 energy.emplace(model,sha);
                 check(!fan || energy->width>=24,"fan guard needs structured energy");
@@ -124,6 +138,20 @@ int main(int argc,char** argv) try {
                 builder.fanGuard=fan;
                 builder.energy=&*energy;
                 log["link_model_sha256"]=sha;
+            }
+            if(useRims){
+                check(energy->width==24,"rim relations require GLE2");
+                relations.features=rimFeatures;
+                if(!rimSpec.empty()){
+                    relations.load(rimSpec,rimSha,trusted,hash);
+                    log["rim_spec_sha256"]=rimSha;
+                }
+                if(!rimModel.empty()){
+                    rimEnergy.emplace(rimModel,rimModelSha,true);
+                    relations.predictor=&*rimEnergy;
+                    log["rim_model_sha256"]=rimModelSha;
+                }
+                builder.relations=&relations;
             }
             auto mesh=sheet?builder.sheet(log,labels,bits,predicted):builder.build(log);
             if(rescan){
