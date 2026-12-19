@@ -11,6 +11,7 @@ struct SheetBuilder : PatchBuilder {
     const RimRelations* relations=nullptr;
     LinkContext context;
     const std::vector<Coord>* qefLocks=nullptr; // null disables the probe
+    PatchQef::Budget qefBudget;
     bool fanGuard=false,rimTips=false,trackParts=false,clearance=false,contour=false;
     int firstContour=-1,contourEdges=0;
     std::vector<int> hitParts;
@@ -354,7 +355,7 @@ struct SheetBuilder : PatchBuilder {
             }
         }
         if(rimTips) completeRims(links.empty()?predicted:links,info);
-        PatchQef qef;
+        PatchQef qef(qefBudget);
         std::vector<Event>().swap(perimeter);
         std::sort(arcs.begin(),arcs.end(),[](const Arc& a,const Arc& b){
             return a.cell!=b.cell?a.cell<b.cell:a.start<b.start;
@@ -393,6 +394,7 @@ struct SheetBuilder : PatchBuilder {
             else if(qefLocks && pieces.size()==1 && !std::binary_search(qefLocks->begin(),qefLocks->end(),base))
                 qef.consider(*this,pieces.front(),base);
         }
+        qef.allocate(*this,info);
         // Isolated hits do not specify a surface extent. Count them explicitly.
         std::vector<int> remap(mesh.points.size(),-1);
         Mesh out;

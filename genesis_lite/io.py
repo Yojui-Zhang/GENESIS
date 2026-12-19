@@ -1,3 +1,4 @@
+import hashlib
 from contextlib import contextmanager
 import os
 from pathlib import Path
@@ -35,3 +36,10 @@ def save_checkpoint(payload: dict, path: Path) -> None:
             os.fsync(directory)
         finally:
             os.close(directory)
+
+
+def digest(path: Path) -> str:
+    with path.open('rb') as f:
+        h = hashlib.sha256()
+        for chunk in iter(lambda: f.read(1024*1024), b''): h.update(chunk)
+    return h.hexdigest()

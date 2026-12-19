@@ -8,9 +8,8 @@ import igl
 import numpy as np
 import trimesh
 
-from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.face_links import read_topology
-from genesis_lite.io import atomic_bytes
+from genesis_lite.io import atomic_bytes, digest
 from probe_patch_qef import apply, measured_positions, VALIDATION
 
 B33 = "a4b480a3f7e6ec10120e27f307a2c023f766c5df6f2a9ae7001d9d27253bf283"

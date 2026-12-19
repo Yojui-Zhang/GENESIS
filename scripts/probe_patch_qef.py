@@ -10,14 +10,10 @@ import numpy as np
 from scipy.spatial import cKDTree
 import trimesh
 
-from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.face_links import SHIFT, read_topology
 from genesis_lite.gre.layers.metrics import audit
-from genesis_lite.io import atomic_bytes
-from audit_layer_matches import controls
-from probe_patch_insert import boundary
-from probe_rim_clearance import VALIDATION, measured_positions
-from probe_sheets import EXE, sample
+from genesis_lite.io import atomic_bytes, digest
+from sheet_metrics import EXE, VALIDATION, boundary, measured_positions, sample
 
 
 def apply(mesh, moves, measured, pitch):
@@ -118,6 +114,7 @@ def confirmation(runs, diagnostic, count=20):
 
 
 def main():
+    from audit_layer_matches import controls
     parser = argparse.ArgumentParser()
     for key in ("base", "nested", "out"):
         parser.add_argument(key, type=Path)

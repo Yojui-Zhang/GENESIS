@@ -39,7 +39,7 @@ int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
     check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured|folds INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips [--rim-clearance]] [--rescan] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]"
-                  " [--rim-contour] [--probe-qef [--qef-lock FILE --qef-lock-sha HEX]] [--rim-features] [--rim-spec FILE (--rim-sha HEX | --trusted-rim-sha HEX) | --rim-model FILE --rim-model-sha HEX]");
+                  " [--rim-contour] [--probe-qef [--qef-lock FILE --qef-lock-sha HEX] [--qef-budget N --qef-rank uniform|residual]] [--rim-features] [--rim-spec FILE (--rim-sha HEX | --trusted-rim-sha HEX) | --rim-model FILE --rim-model-sha HEX]");
     std::string mode=argv[1];
     bool examples=mode=="examples" || mode=="structured" || mode=="folds";
     bool decode=mode=="decode" || examples;
@@ -48,7 +48,8 @@ int main(int argc,char** argv) try {
     bool preview=true,directed=false,sheet=false;
     bool rimFeatures=false,trusted=false,contour=false;
     fs::path rimSpec,rimModel,qefLock;
-    std::string qefLockSha;
+    std::string qefLockSha,qefRank;
+    int qefBudget=0;
     std::string rimSha,rimModelSha;
     fs::path links,model,boundary;
     std::string boundarySha;
@@ -68,7 +69,9 @@ int main(int argc,char** argv) try {
         if(key=="--directed"){directed=true;continue;}
         if(key=="--no-preview"){preview=false;continue;}
         check(++i<argc,"missing value");
-        if(key=="--qef-lock" && qefLock.empty() && *argv[i]) qefLock=argv[i];
+        if(key=="--qef-budget" && !qefBudget) qefBudget=number(argv[i],120000);
+        else if(key=="--qef-rank" && qefRank.empty() && *argv[i]) qefRank=argv[i];
+        else if(key=="--qef-lock" && qefLock.empty() && *argv[i]) qefLock=argv[i];
         else if(key=="--qef-lock-sha" && qefLockSha.empty() && *argv[i]) qefLockSha=argv[i];
         else if(key=="--rim-spec" && rimSpec.empty() && *argv[i]) rimSpec=argv[i];
         else if((key=="--rim-sha" || key=="--trusted-rim-sha") && rimSha.empty() && *argv[i]){
@@ -114,6 +117,8 @@ int main(int argc,char** argv) try {
     check(!rims || ((mode=="decode" || rescan) && (fan || !links.empty())),"rim tips require guarded decode or link replay");
     check(!clearance || (mode=="decode" && rims),"rim clearance requires decode with rim tips");
     check(!probeQef || (mode=="decode" && !links.empty()),"QEF probe requires sheet link replay");
+    check((!qefBudget && qefRank.empty()) || (probeQef && qefBudget &&
+          (qefRank=="uniform" || qefRank=="residual")),"invalid QEF allocation options");
     check(qefLock.empty()==qefLockSha.empty() && (qefLock.empty() || probeQef),"invalid QEF lock flags");
     if(probeQef) faces=std::min(faces,120000);
     Stage stage(argv[3]);
@@ -159,7 +164,11 @@ int main(int argc,char** argv) try {
             labels.assign(raw.begin()+36,raw.end());
         }
         SheetBuilder builder(rays,faces);
-        if(probeQef) builder.qefLocks=&locked;
+        const bool deferQef=qefBudget && clearance;
+        if(probeQef && !deferQef){
+            builder.qefLocks=&locked;
+            builder.qefBudget={qefBudget,qefRank=="residual"};
+        }
         builder.rimTips=rims;
         builder.trackParts=rescan;
         if(examples){
@@ -194,6 +203,21 @@ int main(int argc,char** argv) try {
             auto mesh=sheet?builder.sheet(log,labels,bits,predicted):builder.build(log);
             if(clearance) builder.retryRims(labels.empty()?predicted:labels,mesh,log,false);
             if(contour) builder.retryRims(labels.empty()?predicted:labels,mesh,log,true);
+            if(deferQef){
+                // Failed or superseded rim attempts must never consume another solve budget.
+                SheetBuilder final(rays,faces);
+                final.qefLocks=&locked;
+                final.qefBudget={qefBudget,qefRank=="residual"};
+                final.rimTips=rims;
+                final.contour=log["rim_contour"]=="selected";
+                final.clearance=final.contour || log["rim_clearance"]=="selected";
+                Json::Value details;
+                std::vector<uint8_t> unused;
+                auto replay=final.sheet(details,labels,{},unused);
+                check(mesh.points==replay.points && mesh.faces==replay.faces,"changed final QEF surface");
+                for(const auto& key:details.getMemberNames())
+                    if(key.rfind("qef_",0)==0) log[key]=std::move(details[key]);
+            }
             if(rescan){
                 rescanSheet(argv[2],stage.path,builder,limit,mesh,predicted,log);
                 auto payload=read<uint8_t>(file,12+sizeof(DirectedHit)*(predicted.size()/4));

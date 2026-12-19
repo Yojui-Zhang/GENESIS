@@ -15,9 +15,11 @@ from genesis_lite.gre.layers.face_links import SHIFT
 from genesis_lite.gre.layers.metrics import audit
 from genesis_lite.io import atomic_bytes
 if __package__:
+    from .sheet_metrics import boundary
     from .fragment_extent import extent
     from .audit_layer_matches import choose, controls, observations, propose
 else:
+    from sheet_metrics import boundary
     from fragment_extent import extent
     from audit_layer_matches import choose, controls, observations, propose
 
@@ -58,10 +60,6 @@ def subdivide(mesh, edits):
     children = np.column_stack((old.ravel(), np.roll(old, -1, axis=1).ravel(), new.repeat(3)))
     return trimesh.Trimesh(np.vstack((mesh.vertices, list(edits.values()))),
                            np.vstack((np.delete(mesh.faces, ids, axis=0), children)), process=False)
-
-
-def boundary(mesh):
-    return mesh.edges_unique[np.bincount(mesh.edges_unique_inverse) == 1]
 
 
 def eligible(mesh, candidate):

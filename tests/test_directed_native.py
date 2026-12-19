@@ -1,4 +1,5 @@
 """Exercise native directed storage, winding, layer multiplicity and rejection."""
+import os
 import json
 from pathlib import Path
 import subprocess
@@ -9,7 +10,7 @@ import trimesh
 
 from genesis_lite.gre.layers.directed import DirectedEdges
 
-BIN = Path("build/runtime/bin/genesis-crossings")
+BIN = Path(os.environ.get("GENESIS_TEST_CROSSINGS", "build/runtime/bin/genesis-crossings"))
 pytestmark = pytest.mark.skipif(not BIN.is_file(), reason="build native runtime first")
 
 

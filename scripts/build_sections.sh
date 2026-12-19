@@ -7,4 +7,4 @@ if [[ ! -f "$ort/lib/libonnxruntime.so.1.20.1" ]]; then
     exit 1
 fi
 cmake -S native -B build/ed -DGENESIS_RUNTIME=ON -DORT_ROOT="$ort" -DCMAKE_BUILD_TYPE=Release
-cmake --build build/ed --target genesis-sections -j3
+cmake --build build/ed --target genesis-sections genesis-crossings -j3

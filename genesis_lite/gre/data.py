@@ -5,7 +5,7 @@ from typing import Iterator
 import numpy as np
 from torch.utils.data import Dataset
 from ..schema import Strict
-from ..io import atomic_bytes
+from ..io import atomic_bytes, digest
 from .field import load_field, save_field, signed_distance, validate_field
 from pydantic import Field
 
@@ -19,13 +19,6 @@ class ShapeRecord(Strict):
     license: str = Field(min_length=1)
     revision: str = Field(min_length=1)
     family: str = Field(min_length=1)
-
-
-def digest(path: Path) -> str:
-    with path.open('rb') as f:
-        h = hashlib.sha256()
-        for chunk in iter(lambda: f.read(1024*1024), b''): h.update(chunk)
-    return h.hexdigest()
 
 
 def write_records(root: Path, records: list[ShapeRecord]) -> None:

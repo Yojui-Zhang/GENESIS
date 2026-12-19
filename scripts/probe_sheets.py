@@ -8,11 +8,10 @@ from pathlib import Path
 import subprocess
 from time import monotonic
 
-import igl
 import numpy as np
 import trimesh
 
-from form_quality import BIN
+from sheet_metrics import EXE, sample
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.metrics import audit, open_boundary_metrics
 from genesis_lite.gre.layers.face_links import read_topology, trace_links, write_boundary, write_links
@@ -20,16 +19,8 @@ from genesis_lite.gre.wear import CATEGORIES, records
 from genesis_lite.io import atomic_bytes
 from wear_samples import CACHE, DATA
 
-EXE = BIN/"genesis-crossings"
 SCAN_REJECTIONS = {"ambiguous coincident directed events", "unresolved directed layers",
                    "edge event budget exceeded", "ray event budget exceeded", "no surface intersections"}
-
-
-def sample(a, b):
-    pts, idx = trimesh.sample.sample_surface(a, 8192, seed=291)
-    d, face, _ = igl.point_mesh_squared_distance(pts, np.asarray(b.vertices), np.asarray(b.faces))
-    cos = (a.face_normals[idx]*b.face_normals[face]).sum(-1)
-    return np.sqrt(d)*1000, cos
 
 
 def score_links(payload: Path, payload_sha: str, pred: Path, truth: np.ndarray, fixed: bool) -> dict:

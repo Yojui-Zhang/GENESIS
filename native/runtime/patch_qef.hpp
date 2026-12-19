@@ -1,9 +1,16 @@
 #pragma once
 #include "crossing_mesh.hpp"
+#include <chrono>
 
 namespace crossings {
 // Offline proposals only. The original mesh and its retry decisions stay intact.
 struct PatchQef {
+    struct Budget { int limit=0; bool adaptive=false; };
+    struct Candidate { Patch patch; Coord cell; double score; };
+    std::vector<Candidate> candidates;
+    Budget budget;
+    explicit PatchQef(Budget options):budget(options) {}
+
     struct Move { int center; Coord cell; Vec target; double gain; };
     std::vector<Move> moves;
     int eligible=0;
@@ -12,7 +19,6 @@ struct PatchQef {
         const auto& mesh=builder.mesh;
         const int id=patch.center;
         if(id<0 || patch.last-patch.first<4) return;
-        const auto& x=mesh.points[id];
         // Require a closed fan with an entirely measured ring.
         for(size_t i=patch.first;i<patch.last;++i){
             const auto& face=mesh.faces[i];
@@ -20,6 +26,42 @@ struct PatchQef {
             if(face[0]!=id || face[2]!=next[1] || size_t(face[1])>=builder.normals.size()) return;
         }
         ++eligible;
+        if(!budget.limit) return solve(builder,patch,cell);
+        // Score before the solve, without the reference surface or fitted displacement.
+        double score=0;
+        if(budget.adaptive) for(size_t i=patch.first;i<patch.last;++i){
+            int v=mesh.faces[i][1];
+            const auto& n=builder.normals[v];
+            double offset=dot(n,minus(mesh.points[v],mesh.points[id]));
+            score+=offset*offset/std::max(1.e-12,dot(n,n));
+        }
+        candidates.push_back({patch,cell,score/(patch.last-patch.first)});
+    }
+
+    void allocate(const PatchBuilder& builder,Json::Value& info) {
+        if(!budget.limit) return;
+        using Clock=std::chrono::steady_clock;
+        auto start=Clock::now();
+        const size_t count=std::min(size_t(budget.limit),candidates.size());
+        if(budget.adaptive) std::partial_sort(candidates.begin(),candidates.begin()+count,candidates.end(),
+            [](const Candidate& a,const Candidate& b){
+                return a.score==b.score ? a.cell<b.cell : a.score>b.score;
+            });
+        info["qef_sort_ms"]=std::chrono::duration<double,std::milli>(Clock::now()-start).count();
+        for(size_t i=0;i<count;++i){
+            auto& c=candidates[budget.adaptive?i:(2*i+1)*candidates.size()/(2*count)];
+            solve(builder,c.patch,c.cell);
+        }
+        info["qef_budget"]=budget.limit;
+        info["qef_solved"]=Json::UInt64(count);
+        info["qef_rank"]=budget.adaptive?"residual":"uniform";
+    }
+
+private:
+    void solve(const PatchBuilder& builder,const Patch& patch,const Coord& cell) {
+        const auto& mesh=builder.mesh;
+        const int id=patch.center;
+        const auto& x=mesh.points[id];
         const double weight=1./(patch.last-patch.first);
         double a[3][4]{};
         for(int d=0;d<3;++d) a[d][d]=.01;
@@ -67,6 +109,7 @@ struct PatchQef {
         moves.push_back({id,cell,target,gain});
     }
 
+public:
     void record(const Rays& rays,const std::vector<int>& remap,Json::Value& info) const {
         info["qef_eligible"]=eligible;
         Json::Value rows(Json::arrayValue);

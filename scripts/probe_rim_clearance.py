@@ -15,8 +15,9 @@ from scipy.spatial import cKDTree
 
 from compare_sheet_fans import clean
 from compare_sheet_models import compare
+from sheet_metrics import measured_positions, VALIDATION
 from genesis_lite.gre.data import digest
-from genesis_lite.gre.layers.face_links import SHIFT, read_topology
+from genesis_lite.gre.layers.face_links import read_topology
 from genesis_lite.gre.wear import CATEGORIES, records
 from genesis_lite.io import atomic_bytes
 from probe_sheets import CACHE, EXE, probe, scores
@@ -26,7 +27,6 @@ GROUPS = {
     "confirm": ("val", slice(42, None), 21, "8375e474a563d6529c483babf40de5f18708f2661e9f8b86d717be61062cbc86"),
     "stress": ("train", slice(100, 140), 200, "56ac29659d54c12df56d3c89e2ab9199187e4f3c2e932382ee2d9c1deded519a"),
 }
-VALIDATION = Path("workspace/p3/drapes-b01-val")
 VALIDATION_SHA = "6dd113560dd41a9e91a3a1bb584cddb1b92ec299cfeabf3db3c5b57677410ed8"
 
 
@@ -50,24 +50,6 @@ def cohort(group, training):
             or {r["source"] for r in training}.intersection(y for _, y in ids)):
         raise ValueError("changed or overlapping B10 cohort")
     return chosen, sha
-
-
-def measured_positions(top):
-    """Replay native order-preserving sub-grid clamping before matching each used hit."""
-    data = top.edges
-    fraction = data.fraction.astype(float)
-    eps = max(.0003, data.side*2e-6)
-    freq = np.diff(data.offsets)
-    for i in np.flatnonzero(freq > 1):
-        start, end = data.offsets[i:i+2]
-        previous = 0.
-        for k in range(start, end):
-            previous = fraction[k] = min(max(fraction[k], previous+eps), 1-(end-k)*eps)
-    hits = np.repeat(data.edges, freq, axis=0)
-    xyz = hits[:, :3].astype(float)
-    xyz[np.arange(len(hits)), hits[:, 3]] += fraction.clip(eps, 1-eps)
-    used = np.unique(top.hit[top.mate >= 0])
-    return (xyz[used]+SHIFT)*2/(data.side-1)-1
 
 
 def positions(folder, points):
