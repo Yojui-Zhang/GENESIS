@@ -11,10 +11,11 @@ struct Options {
     int max_samples = 128;
     double clearance = 0;   // required gap in native mesh units, inclusive contact allowed at zero
     bool sweep = false;
+    bool sheetSelf = false;
     Json::Value start{Json::objectValue};
 };
 Json::Value audit(const Mesh&,const Json::Value& asset,const Options& = {});
-// Two-sided inter-layer gap only. Never certifies a solid or self-collision.
+// Two-sided gap. Optional self checks exclude faces sharing any vertex.
 Json::Value sheetAudit(const Mesh& start,const Mesh& end,const Json::Value& asset,const Options&);
 bool passed(const Json::Value&);
 } // namespace contact

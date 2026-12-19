@@ -268,3 +268,48 @@ def test_sheet_shape_validation_independent_of_probe_travel(tmp_path, travel):
     args = interval(tmp_path, [small, sheet(-.25*travel)], [small, sheet(.75*travel)])
     hit = check(tmp_path, "FAIL", *args)
     assert hit["pairs"][0]["witness"]["t"] == .25
+
+
+@pytest.mark.parametrize("same", [False, True])
+def test_sheet_short_window_and_common_motion(tmp_path, same):
+    def layers(z):
+        parts = [sheet(z), sheet(z+.000002)]
+        return [trimesh.util.concatenate(parts)] if same else parts
+
+    start, end = layers(0.), layers(2.)
+    args = interval(tmp_path, start, end, .000001)
+    if same:
+        args += ("--sheet-self",)
+    assert check(tmp_path, "PASS", *args)["probes"] == 3
+    start[-1].vertices[-4:, 2] = -1/3
+    end[-1].vertices[-4:, 2] = 2+2/3
+    args = interval(tmp_path, start, end, .000001)
+    if same:
+        args += ("--sheet-self",)
+    report = check(tmp_path, "FAIL", *args)
+    witness = report["self" if same else "pairs"][0]["witness"]
+    assert abs(witness["t"]-1/3) < 1e-6
+    assert witness["distance_upper_bound"] < 1e-6
+    check(tmp_path, "UNVERIFIED", *args, "--max-probes", "3")
+
+
+def test_nonincident_fold_and_adjacent_exclusion(tmp_path):
+    strip = trimesh.Trimesh([[-1, -1, 0], [1, -1, 0], [0, 1, 0], [2, 1, 1],
+                             [2, -1, 1], [0, 0, .5]],
+                            [[0, 1, 2], [2, 1, 3], [2, 3, 4], [4, 3, 5]], process=False)
+    args = interval(tmp_path, [strip], [strip])
+    check(tmp_path, "invalid", *args)
+    check(tmp_path, "invalid", "--sheet-self")
+    check(tmp_path, "PASS", *args, "--sheet-self")
+    folded = strip.copy()
+    folded.vertices[-1, 2] = -.5
+    args = interval(tmp_path, [strip], [folded])
+    result = check(tmp_path, "FAIL", *args, "--sheet-self")
+    assert result["scope"] == "inter-layer-and-nonincident-self" and not result["pairs"]
+    hit = result["self"][0]["witness"]
+    assert {hit["face_a"], hit["face_b"]} == {0, 3}
+    parts = [sheet(0.), sheet(.001)]
+    args = interval(tmp_path, parts, parts)
+    result = check(tmp_path, "FAIL", *args, "--sheet-self")
+    assert [s["status"] for s in result["self"]] == ["PASS", "PASS"]
+    assert result["pairs"][0]["status"] == "FAIL"

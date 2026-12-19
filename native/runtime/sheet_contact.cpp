@@ -11,6 +11,14 @@ struct Sheet {
     Tree tree;
     std::vector<Vec> delta;
     double speed=0;
+    Tri at(int face,double t)const{
+        Tri result;
+        for(int k=0;k<3;++k){
+            int v=tree.mesh.faces[face][k];
+            result[k]=plus(tree.rest[v],scaled(delta[v],t));
+        }
+        return result;
+    }
     void move(double t){
         for(size_t i=0;i<delta.size();++i)
             tree.mesh.points[i]=plus(tree.rest[i],scaled(delta[i],t));
@@ -39,6 +47,23 @@ double witness(const Tri& a,const Tri& b){
     return std::sqrt(best);
 }
 
+// For a fixed axis every projected vertex-pair difference is affine in
+// time. All nine must keep the same strict sign and margin at both ends.
+bool separated(const Tri& a0,const Tri& b0,const Tri& a1,const Tri& b1,
+               const Vec& axis,double margin){
+    const double norm=length(axis);
+    if(norm<1.e-12)return false;
+    const double limit=margin*norm;
+    bool positive=true,negative=true;
+    for(int i=0;i<3;++i)for(int j=0;j<3;++j){
+        double x=dot(minus(a0[i],b0[j]),axis),y=dot(minus(a1[i],b1[j]),axis);
+        positive &= x>limit && y>limit;
+        negative &= x< -limit && y< -limit;
+        if(!positive && !negative)return false;
+    }
+    return true;
+}
+
 struct Sweep {
     Sheet& a;
     Sheet& b;
@@ -46,26 +71,69 @@ struct Sweep {
     JsonV& pair;
     double gap,unit,tolerance;
     int certified=0;
+    bool adjacent(int i,int j)const{
+        if(&a!=&b)return false;
+        for(int u:a.tree.mesh.faces[i])for(int v:b.tree.mesh.faces[j])if(u==v)return true;
+        return false;
+    }
+    void charge(){
+        if(work.probes>=work.opt.max_probes)throw std::length_error("motion probe budget exhausted");
+        ++work.probes;
+    }
+    bool violation(int i,int j,double t,const Tri& x,const Tri& y){
+        if(!overlap(x,y,gap))return false;
+        if(length(normal(x))<1.e-12 || length(normal(y))<1.e-12)
+            throw std::length_error("degenerate intermediate face");
+        double d=witness(x,y);
+        if(!(d+tolerance<gap))return false;
+        auto& hit=pair["witness"];
+        hit["face_a"]=i;hit["face_b"]=j;hit["t"]=t;
+        hit["distance_upper_bound"]=(d+tolerance)*unit;
+        return true;
+    }
+    // A projected zero is only a candidate. Retest the full triangles at
+    // that time. Failure to obtain a witness never certifies an interval.
+    bool candidate(int i,int j,double t,double half,const Vec& axis){
+        if(length(axis)<1.e-12)return false;
+        for(int u:a.tree.mesh.faces[i])for(int v:b.tree.mesh.faces[j]){
+            double slope=dot(minus(a.delta[u],b.delta[v]),axis);
+            if(slope==0)continue;
+            double time=-dot(minus(a.tree.rest[u],b.tree.rest[v]),axis)/slope;
+            if(!(time>t-half && time<t+half))continue;
+            charge();
+            work.tick();
+            if(violation(i,j,time,a.at(i,time),b.at(j,time)))return true;
+        }
+        return false;
+    }
     bool probe(double t,double half,int level){
-        if(++work.probes>work.opt.max_probes)throw std::length_error("motion probe budget exhausted");
-        a.move(t);b.move(t);
-        auto violation=[&](int i,int j){
-            auto x=a.tree.tri(i),y=b.tree.tri(j);
-            if(!overlap(x,y,gap))return false;
-            if(length(normal(x))<1.e-12 || length(normal(y))<1.e-12)
-                throw std::length_error("degenerate intermediate face");
-            double d=witness(x,y);
-            if(!(d+tolerance<gap))return false;
-            auto& hit=pair["witness"];
-            hit["face_a"]=i;hit["face_b"]=j;hit["t"]=t;
-            hit["distance_upper_bound"]=(d+tolerance)*unit;
-            return true;
+        charge();
+        a.move(t);
+        if(&a!=&b)b.move(t);
+        auto visit=[&](int i,int j){
+            return !adjacent(i,j) && violation(i,j,t,a.tree.tri(i),b.tree.tri(j));
         };
-        if(a.tree.pairs(b.tree,gap,violation,work))return false;
-        // Any barycentric point moves at most max vertex speed times half-width.
+        if(a.tree.pairs(b.tree,gap,visit,work))return false;
         const double bound=gap+tolerance+(a.speed+b.speed)*half;
-        auto possible=[&](int i,int j){return overlap(a.tree.tri(i),b.tree.tri(j),bound);};
-        if(!a.tree.pairs(b.tree,bound,possible,work)){++certified;return true;}
+        const bool terminal=half>0 && level>0 && level>=work.opt.subdivisions;
+        bool uncertain=false,found=false;
+        auto possible=[&](int i,int j){
+            if(adjacent(i,j))return false;
+            const auto x=a.tree.tri(i),y=b.tree.tri(j);
+            if(!overlap(x,y,bound))return false;
+            if(half>0){
+                auto x0=a.at(i,t-half),y0=b.at(j,t-half),x1=a.at(i,t+half),y1=b.at(j,t+half);
+                if(separated(x0,y0,x1,y1,normal(x),gap+tolerance) ||
+                   separated(x0,y0,x1,y1,normal(y),gap+tolerance))return false;
+            }
+            uncertain=true;
+            if(!terminal)return true;
+            found=candidate(i,j,t,half,normal(x)) || candidate(i,j,t,half,normal(y));
+            return found;
+        };
+        a.tree.pairs(b.tree,bound,possible,work);
+        if(found)return false;
+        if(!uncertain){++certified;return true;}
         if(half==0 || level>=work.opt.subdivisions){
             if(!pair.isMember("unresolved_interval")){
                 pair["unresolved_interval"].append(t-half);
@@ -84,7 +152,7 @@ Json::Value sheetAudit(const Mesh& start,const Mesh& end,const JsonV& asset,cons
           opt.max_probes>0 && opt.max_tests>0,"positive sheet clearance and budgets required");
     check(start.points.size()==end.points.size() && start.faces==end.faces,"changed sheet topology");
     const auto& links=asset["links"];
-    check(links.isArray() && links.size()>=2 && links.size()<=512 && asset["pose"].empty(),
+    check(links.isArray() && links.size()>=(opt.sheetSelf?1u:2u) && links.size()<=512 && asset["pose"].empty(),
           "expected independent sheet layers");
     Box bounds;
     for(auto p:start.points)bounds.extend(p);
@@ -136,15 +204,16 @@ Json::Value sheetAudit(const Mesh& start,const Mesh& end,const JsonV& asset,cons
     JsonV out;
     out["format"]="sheet-clearance-v1";
     out["motion"]="linear-vertices";
-    out["scope"]="inter-layer-only";
+    out["scope"]=opt.sheetSelf?"inter-layer-and-nonincident-self":"inter-layer-only";
+    if(opt.sheetSelf)out["self"]=JsonV(Json::arrayValue);
     out["clearance"]=opt.clearance;
     out["tolerance"]=span*eps;
     out["pairs"]=JsonV(Json::arrayValue);
     Work work{opt};
     bool failed=false,unknown=false;
     try{
-        for(unsigned i=0;i<links.size();++i)for(unsigned j=i+1;j<links.size();++j){
-            auto& row=out["pairs"].append(JsonV(Json::objectValue));
+        for(unsigned i=0;i<links.size();++i)for(unsigned j=opt.sheetSelf?i:i+1;j<links.size();++j){
+            auto& row=out[i==j?"self":"pairs"].append(JsonV(Json::objectValue));
             row["a"]=links[i]["id"];row["b"]=links[j]["id"];
             row["status"]="UNVERIFIED";
             Sweep sweep{layers[i],layers[j],work,row,opt.clearance/unit,unit,span*eps/unit};

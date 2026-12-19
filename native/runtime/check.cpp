@@ -15,12 +15,13 @@ int number(const std::string& value,int limit) {
 
 int main(int argc,char** argv)try{
     using namespace layer;
-    check(argc>=2,"genesis-check ASSET_DIR [--sweep|--from START.json|--sheet-from START.obj] [--max-depth N] [--max-probes N] [--max-tests N] [--clearance DISTANCE] [--max-contact-samples N]");
+    check(argc>=2,"genesis-check ASSET_DIR [--sweep|--from START.json|--sheet-from START.obj [--sheet-self]] [--max-depth N] [--max-probes N] [--max-tests N] [--clearance DISTANCE] [--max-contact-samples N]");
     const fs::path dir=argv[1];
     contact::Options opt;
     fs::path startSheet;
     for(int i=2;i<argc;++i){
         std::string key=argv[i];
+        if(key=="--sheet-self"){opt.sheetSelf=true;continue;}
         if(key=="--sweep"){opt.sweep=true;continue;}
         check(++i<argc,"missing option value");
         std::string value=argv[i];
@@ -37,6 +38,7 @@ int main(int argc,char** argv)try{
     }
     auto meta=loadJson(dir/"report.json");
     check(!meta.isMember("rejected") && !fs::exists(dir/"REJECTED.json"),"rejected asset");
+    check(!opt.sheetSelf || !startSheet.empty(),"--sheet-self requires --sheet-from");
     check(startSheet.empty() || !opt.sweep,"conflicting motion modes");
     auto result=startSheet.empty()?contact::audit(loadMesh(dir/"mesh.obj"),meta,opt):
         contact::sheetAudit(loadMesh(startSheet,true),loadMesh(dir/"mesh.obj",true),meta,opt);
