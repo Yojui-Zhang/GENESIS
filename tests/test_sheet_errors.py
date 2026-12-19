@@ -1,0 +1,50 @@
+"""Offline GXL1 attribution with known ground truth, independent of native weights."""
+import numpy as np
+
+from genesis_lite.gre.layers.directed import DirectedEdges
+from genesis_lite.gre.layers.face_links import SHIFT, SurfaceTopology
+from scripts.audit_sheet_errors import arc_flags, compare_arcs, face_exposure
+
+
+def four_hits(mate):
+    # Same edge, four ordered events. Normals alternate at hits 0 and 1.
+    data = DirectedEdges(8, np.array([[2, 2, 2, 0]]), np.array([0, 4]),
+                         np.array([.1, .3, .5, .8]), np.array([[1., 0, 0], [-1., 0, 0],
+                                                              [.6, .8, 0], [-.6, .8, 0]]))
+    face = 3*((2*8+2)*8+2)+2
+    return SurfaceTopology(data, np.full(4, face), np.arange(4), np.array(mate))
+
+
+def test_false_closure_is_not_a_missing_link():
+    top = four_hits([-1, -1, 3, 2])
+    counts = compare_arcs(top, np.array([1, 0, 3, 2]), np.array([True]))
+    assert counts["fn"] == 0 and counts["fp"] == counts["fp_multi"] == counts["fp_exposed"] == 1
+    assert counts["truth_unused"] == 2 and counts["truth_pieces"] == 1
+    assert counts["pieces"] == 2 and counts["fp_between_truth"] == 1
+
+
+def test_omission_of_isolated_hit_does_not_count_as_visible_cut():
+    top = four_hits([1, 0, 3, 2])
+    counts = compare_arcs(top, np.array([-1, -1, 3, 2]), np.array([False]))
+    assert counts["fn"] == counts["fn_isolated"] == counts["fn_blocked"] == counts["fn_strict"] == 1
+    assert counts["cut"] == counts["fp"] == counts["fn_exposed"] == 0
+
+
+def test_pair_swap_counts_both_sides_and_classifies_crossing():
+    top = four_hits([2, 3, 0, 1])
+    counts = compare_arcs(top, np.array([1, 0, 3, 2]), np.array([False]))
+    assert counts["cut"] == counts["fn"] == counts["fp"] == 2
+    assert counts["cut_orientation"] == counts["cut_crossing"] == 2
+    assert counts["cut_legal"] == 0
+    _, nested = arc_flags(four_hits([3, 2, 1, 0]))
+    assert nested["legal"].all() and not nested["crossing"].any()
+
+
+def test_exposure_is_local_to_overlapping_face_boxes():
+    v = np.array([[2.1, 2.1, 1.7], [2.2, 2.9, 2.3], [2.7, 2.1, 2.2],
+                  [2.2, 2.1, 1.9], [2.7, 2.6, 2.1], [2.1, 2.9, 2.3]])
+    f = np.arange(6).reshape(2, 3)
+    grid = (v+SHIFT)/3.5-1
+    faces = four_hits([-1]*4).face[0]+np.array([0, 3, 24, 192])
+    assert face_exposure(faces, 8, grid, f, np.array([[0, 1]])).tolist() == [True, False, False, False]
+    assert not face_exposure(faces, 8, grid, f, []).any()
