@@ -15,7 +15,7 @@ pytestmark = pytest.mark.skipif(not BIN.is_file(), reason="build native runtime 
 
 def run(src, dest, *args, mode="encode", fails=False):
     cmd = [BIN, mode, src, dest, "--directed", "--no-preview", *args]
-    if mode not in ("decode", "examples", "structured"):
+    if mode not in ("decode", "examples", "structured", "folds"):
         cmd.extend(["--side", "16"])
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
     if fails:
@@ -211,7 +211,8 @@ def test_boundary_distinguishes_identical_hits_and_rejects_invalid_masks(tmp_pat
         run(payload, bad, *args, sha256(corrupt).hexdigest(), mode="decode", fails=True)
 
 
-def test_structured_energy_never_connects_opposite_parallel_rims(tmp_path):
+@pytest.mark.parametrize("format_, mode, width", [(b"GLE2", "structured", 24), (b"GLE3", "folds", 28)])
+def test_structured_energy_never_connects_opposite_parallel_rims(tmp_path, format_, mode, width):
     from hashlib import sha256
     from genesis_lite.gre.layers.face_links import write_links
 
@@ -223,15 +224,15 @@ def test_structured_energy_never_connects_opposite_parallel_rims(tmp_path):
     payload = tmp_path/"scan/crossings.bin"
     labels = tmp_path/"labels"
     write_links(v, f, payload, labels)
-    run(payload, tmp_path/"features", "--sheet", "--links", labels, mode="structured")
-    rows = np.fromfile(tmp_path/"features/pairs.f32", "<f4").reshape(-1, 29)
-    assert len(rows) == 360 and np.all(rows[:, 24] == 1)
-    assert np.all(rows[:, 27] < rows[:, 28]) and np.isfinite(rows).all()
+    run(payload, tmp_path/"features", "--sheet", "--links", labels, mode=mode)
+    rows = np.fromfile(tmp_path/"features/pairs.f32", "<f4").reshape(-1, width+5)
+    assert len(rows) == 360 and np.all(rows[:, width] == 1)
+    assert np.all(rows[:, -2] < rows[:, -1]) and np.isfinite(rows).all()
     assert rows[:, 17].max() > 0
     model = tmp_path/"energy"
-    weights = np.zeros(833, "<f4")
+    weights = np.zeros(width*32+65, "<f4")
     weights[-1] = 1  # Favor every eligible connection.
-    model.write_bytes(b"GLE2"+weights.tobytes())
+    model.write_bytes(format_+weights.tobytes())
     args = ["--sheet", "--link-model", model, "--link-sha", sha256(model.read_bytes()).hexdigest()]
     truth = labels.read_bytes()
     labels.unlink()
@@ -378,3 +379,25 @@ def test_rescan_comparison_binds_coarse_payload():
     fine["coarse_payload"] = "mismatch"
     with pytest.raises(ValueError, match="unmatched"):
         compare(before, after)
+
+
+def test_fold_candidates_require_nonparallel_normals(tmp_path):
+    from genesis_lite.gre.layers.face_links import write_links
+
+    # Two sloping surfaces close at x=.7, beyond the last x=.6 hits.
+    v = np.vstack([plane(0)[[0, 1, 2, 5]], plane(.005)[[0, 1, 2, 5]]])
+    v[4:, 2] += .06*(.7-v[4:, 0])
+    f = np.array([[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6], [2, 1, 5], [2, 5, 6]])
+    src = tmp_path/"raw"
+    v[f].tofile(src)
+    run(src, tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    labels = tmp_path/"labels"
+    write_links(v, f, payload, labels)
+    args = ["--sheet", "--links", labels]
+    old = run(payload, tmp_path/"old", *args, mode="structured")
+    new = run(payload, tmp_path/"new", *args, mode="folds")
+    assert old["blocked_faces"] > 0 and new["blocked_faces"] == 0
+    pairs = np.fromfile(tmp_path/"new/pairs.f32", "<f4").reshape(-1, 33)
+    turns = pairs[(pairs[:, 10] == 1) & (pairs[:, 28] == 1)]
+    assert len(turns) == 10 and np.all(turns[:, 27] > .05)

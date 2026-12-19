@@ -18,17 +18,17 @@ from genesis_lite.io import atomic_bytes, save_checkpoint
 from prepare_links import CACHE, EXE
 
 
-def examples(row, *, root, structured):
+def examples(row, *, root, structured, folds=False):
     folder = root/row["id"]
     payload, links = folder/"scan/crossings.bin", folder/"links.bin"
     if digest(payload) != row["payload"] or digest(links) != row["links"]:
         raise ValueError("changed labels")
     with TemporaryDirectory() as tmp:
         out = Path(tmp)/"sample"
-        subprocess.run([EXE, "structured" if structured else "examples", payload, out, "--directed", "--sheet", "--links", links],
+        subprocess.run([EXE, "folds" if folds else "structured" if structured else "examples", payload, out, "--directed", "--sheet", "--links", links],
                        timeout=120, check=True)
         report = json.loads((out/"report.json").read_text())
-        data = np.fromfile(out/"pairs.f32", "<f4").reshape(report["pairs"], 29 if structured else 17)
+        data = np.fromfile(out/"pairs.f32", "<f4").reshape(report["pairs"], 33 if folds else 29 if structured else 17)
         return data, {key: report[key] for key in (
             "grid_faces", "open_ends", "orientation_faces", "blocked_faces",
             "crossing_faces", "conflicting_faces")}
@@ -42,7 +42,9 @@ def main():
     p.add_argument("--seed", type=int, default=17)
     p.add_argument("--epochs", type=int, default=24)
     p.add_argument("--structured", action="store_true")
+    p.add_argument("--folds", action="store_true", help="Train GLE3 with fold features and structured matching")
     args = p.parse_args()
+    args.structured |= args.folds
     path = args.root/"manifest.json"
     manifest_sha = digest(path)
     manifest = json.loads(path.read_text())
@@ -56,10 +58,10 @@ def main():
     args.out.mkdir(parents=True)
     binary = digest(EXE)
     with ThreadPoolExecutor(4) as pool:
-        pairs, conflicts = zip(*pool.map(partial(examples, root=args.root, structured=args.structured), rows))
+        pairs, conflicts = zip(*pool.map(partial(examples, root=args.root, structured=args.structured, folds=args.folds), rows))
     if digest(EXE) != binary or digest(path) != manifest_sha:
         raise ValueError("extractor changed")
-    width = 24 if args.structured else 16
+    width = 28 if args.folds else 24 if args.structured else 16
     groups = []
     skipped = 0
     if args.structured:
@@ -110,7 +112,7 @@ def main():
             raise ValueError("nonfinite link training")
         print(epoch+1, float(total/units), flush=True)
     audit = {key: sum(c[key] for c in conflicts) for key in conflicts[0]}
-    config = dict(format="GLE2" if args.structured else "GLE1", seed=args.seed, epochs=args.epochs, manifest=manifest_sha, binary=binary,
+    config = dict(format="GLE3" if args.folds else "GLE2" if args.structured else "GLE1", seed=args.seed, epochs=args.epochs, manifest=manifest_sha, binary=binary,
                   examples=examples_used, positives=positives, assets=len(rows),
                   audit=audit, excluded_faces=audit["conflicting_faces"]+skipped, over_budget_faces=skipped)
     config["train_face_nll" if args.structured else "train_bce"] = float(total/units)

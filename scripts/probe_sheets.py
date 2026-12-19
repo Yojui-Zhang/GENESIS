@@ -172,7 +172,7 @@ def main():
     if a.rim_tips and not a.fan_guard:
         p.error("rim tips require fan guard")
     if a.fan_guard and (a.boundary or not a.link_model):
-        p.error("fan guard requires GLE2 without source boundary")
+        p.error("fan guard requires structured energy without source boundary")
     if a.boundary and a.links:
         p.error("boundary and explicit links are mutually exclusive")
     _, rows = records(CACHE, "val")
@@ -202,9 +202,9 @@ def main():
     if a.link_model:
         report = json.loads(a.link_model.with_name("report.json").read_text())
         sha = report["native"]
-        if a.fan_guard and report["format"] != "GLE2":
-            p.error("fan guard requires GLE2")
-        if report["format"] not in ("GLE1", "GLE2") or digest(a.link_model) != sha:
+        if a.fan_guard and report["format"] not in ("GLE2", "GLE3"):
+            p.error("fan guard requires structured energy")
+        if report["format"] not in ("GLE1", "GLE2", "GLE3") or digest(a.link_model) != sha:
             p.error("invalid link model export")
     a.out.mkdir(parents=True)
     binary = digest(EXE)

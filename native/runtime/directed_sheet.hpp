@@ -13,7 +13,7 @@ struct SheetBuilder : PatchBuilder {
     int ends=0,chains=0;
     // Opposing parallel sheets may end on the same edge. Do not bridge rims.
     bool blocked(const Event& a,const Event& b) const {
-        return blockedPair(*this,a,b);
+        return blockedPair(*this,a,b,context.folds);
     }
     Pairs pairSheet(const Event* e,int m,bool complete=false){
         check(m<=96,"sheet face event budget");
@@ -174,7 +174,7 @@ struct SheetBuilder : PatchBuilder {
                 if(structured && rank[i-a]>rank[j-a]) std::swap(u,v);
                 auto x=context.input(*this,perimeter[u],perimeter[v],int(b-a));
                 float y=links[i]==j-a;
-                out.write(reinterpret_cast<const char*>(x.data()),(structured?24:16)*sizeof(float));
+                out.write(reinterpret_cast<const char*>(x.data()),(context.folds?28:structured?24:16)*sizeof(float));
                 out.write(reinterpret_cast<const char*>(&y),sizeof(y));
                 if(structured){
                     float meta[]={float(count),float(b-a),float(rank[u-a]),float(rank[v-a])};
@@ -211,7 +211,10 @@ struct SheetBuilder : PatchBuilder {
                const std::vector<uint8_t>& boundary,std::vector<uint8_t>& predicted){
         events();
         check(links.empty() || links.size()==perimeter.size(),"wrong face link count");
-        if(energy && energy->width==24) context.prepare(*this);
+        if(energy && energy->width>=24){
+            context.folds=energy->width==28;
+            context.prepare(*this);
+        }
         info["explicit_boundary"]=!boundary.empty();
         if(!boundary.empty()){
             check(links.empty() && boundary.size()==(perimeter.size()+7)/8,"wrong boundary length");

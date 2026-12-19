@@ -32,13 +32,16 @@ def face_batch(rows: np.ndarray, size: int) -> np.ndarray:
         raise ValueError("invalid matching ranks")
     face = np.r_[0, np.cumsum(np.diff(rows[:, -4]) != 0)]
     idx = i*(2*size-i-1)//2+j-i-1
-    batch = np.zeros((face[-1]+1, size*(size-1)//2, 26), np.float32)
-    batch[face, idx, :25] = rows[:, :25]
-    batch[face, idx, 25] = 1
+    width = rows.shape[1]-5
+    if width not in (24, 28):
+        raise ValueError("invalid matching feature width")
+    batch = np.zeros((face[-1]+1, size*(size-1)//2, width+2), np.float32)
+    batch[face, idx, :-1] = rows[:, :-4]
+    batch[face, idx, -1] = 1
     return batch
 
 
 def matching_nll(logits: torch.Tensor, batch: torch.Tensor, matrix: torch.Tensor) -> torch.Tensor:
     # Impossible pairs include padding and blocked arcs. All-open has score 0.
-    scores = logits.masked_fill(batch[..., 25] == 0, -1.e6) @ matrix
-    return torch.logsumexp(scores, 1) - (logits*batch[..., 24]).sum(1)
+    scores = logits.masked_fill(batch[..., -1] == 0, -1.e6) @ matrix
+    return torch.logsumexp(scores, 1) - (logits*batch[..., -2]).sum(1)

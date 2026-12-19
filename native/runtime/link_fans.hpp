@@ -64,7 +64,7 @@ inline void constrainFans(PatchBuilder& g,const LinkContext& context,const LinkE
             for(size_t j=a;j<b;++j){
                 if(add ? links[j]!=255 : j-a!=links[i]) continue;
                 if(parts[e[i].index]!=parts[e[j].index]) continue;
-                if(e[i].enter==e[j].enter || blockedPair(g,e[i],e[j])) continue;
+                if(e[i].enter==e[j].enter || blockedPair(g,e[i],e[j],context.folds)) continue;
                 size_t u=i,v=j;
                 if(e[u].order>e[v].order) std::swap(u,v);
                 double cost=model(context.input(g,e[u],e[v],int(b-a)));

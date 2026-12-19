@@ -17,9 +17,9 @@ int number(const std::string& str,int max){
 int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
-    check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips] [--rescan] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]");
+    check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured|folds INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips] [--rescan] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]");
     std::string mode=argv[1];
-    bool examples=mode=="examples" || mode=="structured";
+    bool examples=mode=="examples" || mode=="structured" || mode=="folds";
     bool decode=mode=="decode" || examples;
     check(mode=="scan" || mode=="encode" || decode,"invalid mode");
     bool trace=false,fan=false,rims=false,rescan=false;
@@ -111,12 +111,15 @@ int main(int argc,char** argv) try {
         SheetBuilder builder(rays,faces);
         builder.rimTips=rims;
         builder.trackParts=rescan;
-        if(examples) builder.examples(labels,stage.path/"pairs.f32",log,mode=="structured");
+        if(examples){
+            builder.context.folds=mode=="folds";
+            builder.examples(labels,stage.path/"pairs.f32",log,mode!="examples");
+        }
         else {
             std::optional<LinkEnergy> energy;
             if(!model.empty()){
                 energy.emplace(model,sha);
-                check(!fan || energy->width==24,"fan guard needs GLE2");
+                check(!fan || energy->width>=24,"fan guard needs structured energy");
                 builder.fanGuard=fan;
                 builder.energy=&*energy;
                 log["link_model_sha256"]=sha;
