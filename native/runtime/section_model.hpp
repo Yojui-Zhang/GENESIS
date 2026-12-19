@@ -27,7 +27,7 @@ struct Spec {
     explicit Spec(const Json::Value& req) {
         for(const auto& k:req.getMemberNames())
             check(k=="format" || k=="seed" || k=="height" || k=="profile" || k=="axes" ||
-                  k=="center" || k=="max_tests" || k=="detail","unknown section attribute");
+                  k=="center" || k=="max_tests" || k=="detail" || k=="pin","unknown section attribute");
         check(req["format"]=="section-request-v1","unsupported section request");
         check(req["seed"].isInt(),"expected seed");
         seed=req["seed"].asInt();

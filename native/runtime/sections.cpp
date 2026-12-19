@@ -1,6 +1,6 @@
 // Isolated G2 Studio diagnostics. No world writer, no implicit fallback.
 #include "section_detail.hpp"
-#include "contact.hpp"
+#include "section_gauge.hpp"
 #include <chrono>
 #include <iostream>
 
@@ -62,7 +62,7 @@ bool validate(const Mesh& mesh,const Spec& spec,contact::Options& opt,JsonV& res
     result["status"]="PASS";
     return true;
 }
-void evaluate(Models& model,const Spec& spec,const fs::path& dir,JsonV& result) {
+void evaluate(Models& model,const Spec& spec,const Gauge& gauge,const fs::path& dir,JsonV& result) {
     auto solid=model.solid(spec);
     auto field=model.edit(spec,solid);
     saveField(dir,field,result);
@@ -87,6 +87,23 @@ void evaluate(Models& model,const Spec& spec,const fs::path& dir,JsonV& result) 
     }catch(const std::domain_error& e){
         result["status"]="FAIL";result["reason"]=e.what();return;
     }
+    if(gauge.enabled){
+        if(opt.max_tests<=0){
+            result["status"]="UNVERIFIED";result["reason"]="contact budget exhausted";return;
+        }
+        auto pin=gauge.envelope(spec.center);
+        auto& checkPin=result["pin_check"]=testGauge(mesh,pin,opt);
+        if(!contact::passed(checkPin)){
+            result["status"]=checkPin["status"];
+            result["reason"]=checkPin.get("incomplete","pin clearance conflict");
+            return;
+        }
+        auto folder=dir/"gauge";
+        check(fs::create_directory(folder),"cannot create gauge folder");
+        JsonV meta;
+        layer::writeMesh(folder,pin,meta,false,17);
+        result["gauge_sha256"]=hashMesh(folder/"mesh.obj");
+    }
     layer::writeMesh(dir,mesh,result,false,17);
     result["mesh_sha256"]=hashMesh(dir/"mesh.obj");
 }
@@ -99,17 +116,19 @@ int main(int argc,char** argv) try {
     auto meta=manifest(argv[1],argv[2]);
     const auto req=layer::loadJson(argv[3]);
     Spec spec(req);
+    JsonV result;
+    Gauge gauge(spec,req,result);
+    if(spec.profile!="solid") for(double a:spec.axes) result["effective_axes"].append(a);
     check(!fs::is_symlink(argv[4]),"invalid output path");
     layer::Stage stage(argv[4]);
     Ort::Env env(ORT_LOGGING_LEVEL_ERROR,"genesis-sections");
     Models model(env,argv[1],meta,spec);
-    JsonV result;
     result["format"]="section-diagnostic-v1";result["request"]=req;
     result["manifest_sha256"]=argv[2];
     result["backend"]="onnxruntime-cpu-f32";result["threads"]=2;
     result["scope"]="isolated static geometry";result["world_commit"]=false;
     result["meters_per_unit"]=JsonV();result["grid_pitch"]=Pitch;
-    evaluate(model,spec,stage.path,result);
+    evaluate(model,spec,gauge,stage.path,result);
     result["elapsed_ms"]=std::chrono::duration<double,std::milli>(Clock::now()-start).count();
     layer::report(stage.path,result);
     stage.commit();

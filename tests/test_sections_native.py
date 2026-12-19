@@ -98,3 +98,36 @@ def test_detail_cannot_override_coarse_or_reset_contact_limit(native, tmp_path):
     r = native.run(tmp_path/"limited", limited)
     assert r["status"] == "UNVERIFIED" and r["coarse_check"]["status"] == "PASS"
     assert raw(native, tmp_path, native.request(17, "tall", detail="adaptive")).returncode == 1
+
+
+def test_pin_pair_is_verified_and_locked_radius_never_relaxes(native, tmp_path):
+    import numpy as np
+    import trimesh
+    from study_gauge import check_receipt
+    pin = dict(radius=1.67, gap=.06, growth=.35, guide=True)
+    params = native.request(17, "flat", (1.6, 1.6), (0, 0), detail="adaptive")
+    def probe(name, **overrides):
+        req = params | {"pin": pin | overrides}
+        receipt = native.run(tmp_path/name, req)
+        check_receipt(receipt, req)
+        return receipt
+    no = probe("none", guide=False)
+    a = probe("guided")
+    locked = probe("locked", growth=0)
+    far = probe("large", radius=2.2)
+    assert no["status"] == locked["status"] == far["status"] == "FAIL"
+    assert no["field_sha256"] == locked["field_sha256"]
+    assert no["pin_check"]["pairs"][0]["witness"]["classification"] == "penetration"
+    assert a["status"] == "PASS" and a["effective_axes"][0] <= 1.95
+    path = tmp_path/"guided/candidate/gauge/mesh.obj"
+    gauge = trimesh.load_mesh(path, process=False)
+    assert gauge.is_volume and gauge.bounds[0, 2] < -1 and gauge.bounds[1, 2] > 1
+    loop = gauge.vertices[:48, :2]
+    apothem = np.linalg.norm((loop+np.roll(loop, -1, axis=0))*.5, axis=-1)/a["grid_pitch"]
+    np.testing.assert_allclose(apothem, pin["radius"]+pin["gap"], atol=1e-9)
+    # Only the gauge check exhausts this limit. The earlier static checks cannot grant clearance.
+    limit = a["coarse_check"]["static"]["triangle_tests"] + a["static"]["triangle_tests"] + 1
+    u = native.run(tmp_path/"limited", params | dict(pin=pin, max_tests=limit))
+    assert u["pin_check"]["max_tests"] == 1 and u["status"] == "UNVERIFIED"
+    for bad in (dict(growth=1), dict(guide="true"), dict(gap=-.01), dict(radius=0.), dict(loose=True)):
+        assert raw(native, tmp_path, params | {"pin": pin | bad}).returncode == 1

@@ -52,7 +52,9 @@ def run(folder, req):
     checked(dest/"coarse.f32", r["field_sha256"])
     if proc.returncode == 0:
         checked(dest/"mesh.obj", r["mesh_sha256"])
-    elif (dest/"mesh.obj").exists() or "mesh_sha256" in r:
+        if "pin" in req:
+            checked(dest/"gauge/mesh.obj", r["gauge_sha256"])
+    elif any(dest.rglob("*.obj")) or "mesh_sha256" in r:
         raise ValueError("failed mesh escaped isolation")
     return r
 
