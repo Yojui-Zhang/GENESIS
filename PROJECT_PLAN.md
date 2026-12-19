@@ -4,7 +4,7 @@
 
 ## 當前工作 · G2 WP-C
 
-[B11 精度](docs/G2_SHEET_DETAIL.md) 已通過分項確認。[B12 合法集](docs/G2_LINK_TRAINING.md) 已補齊，整件無增益，權重不升級。[B13](docs/G2_LINK_AUDIT.md) 排除單純補弧。依序驗跨格面多層重配、逐片 QEF，再做外部隔離對照。
+[B11 精度](docs/G2_SHEET_DETAIL.md) 已通過分項確認。[B12 合法集](docs/G2_LINK_TRAINING.md) 已補齊，整件無增益，權重不升級。[B13–B17](docs/G2_LINK_AUDIT.md) 固定觀測換弧未過門檻。額外 128 格點在一件開發反例恢復連通，下一步先驗跨件收益與自適應取樣成本，再驗逐片 QEF 及外部隔離對照。
 
 | 目標 | 交付 | 驗收 |
 |---|---|---|
