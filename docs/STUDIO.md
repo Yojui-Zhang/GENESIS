@@ -1,5 +1,7 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+> E2d 離線唯讀對照。以 `bash scripts/studio.sh --study workspace/ed/e2d/scores.json` 檢視 train 和 val 的四種程序式目標。以 `bash scripts/studio.sh --study workspace/ed/e2d-prior/scores.json` 查看短訓預測，選 17/flat-bored-0 並切換 single 和 multi，可見靜態通過但通孔與高度都失敗的案例。test 不顯示。資料製作與重跑見 [E2d 結果](G2_ED.md)。
+
 > 文字條件對照執行 `bash scripts/studio.sh --study workspace/ed/e2c/scores.json`。固定物件與種子，切換 original、rewrite、short 及 0、8 輪上限。上方顯示實際輸入與必要條件結果。
 
 > 發起人已核准 [E＋D](G2_ED.md)。Studio 的「研發對照」可讀取本機 workspace/ed/e1/scores.json，切換 36 件離線重建和三種解析度。也可用 `bash scripts/studio.sh --study workspace/ed/e2b/scores.json` 選擇四種提示、三個種子與八種精修條件。baseline 為原策略，skip 略過首輪，half 將窄帶更新減半，first 選首個達標候選。數字代表輪數上限。畫面只讀，不提交世界。
