@@ -1,5 +1,7 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+> E2k 執行 `bash scripts/studio.sh --study workspace/ed/e2k/scores.json`。預設 17/flat-bored-0，切換 local 與 calibrated 比較高度，用「頂面」核對孔洞。高柱是未改動的對照。校正係數由固定扁平訓練類估計，偏心結果在各組 shifted。見 [E2k](G2_ED.md)。
+
 > E2j 執行 `bash scripts/studio.sh --study workspace/ed/e2j/scores.json`。選 17/tall-bored-0，切換 delta 與 local，點「頂面」檢視中央孔。17/flat-bored-0 可見比例退步。local 使用已知軸心與訓練所得單一直孔截面，僅供離線診斷。平移附加案例保存在 scores.json 的 shifted 及 local-種子/shift-高度 目錄，未列在選單。見 [E2j](G2_ED.md)。
 
 > E2i 執行 `bash scripts/studio.sh --study workspace/ed/e2i/scores.json`。切換 delta 與 axis，觀察 29/tall-bored-0 的兩個分量及中央堵塞，或 43/flat-solid-0 的比例退步。通孔件下方列出中央四格全堵層數、三底形孔壁漏填總數、相對實心預測的孔外翻轉格數。詳見 [E2i](G2_ED.md)。
