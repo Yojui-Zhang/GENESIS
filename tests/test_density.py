@@ -70,3 +70,16 @@ def test_frozen_geometry_allows_only_cost_drift():
     assert evidence_digest(doc) == original
     doc["cases"][0]["pieces"] = 1
     assert evidence_digest(doc) != original
+
+
+def test_support_checks_distance_to_triangle_and_orientation():
+    import numpy as np
+    import trimesh
+    from scripts.audit_density_retention import support
+
+    v = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]])
+    mesh = trimesh.Trimesh(np.vstack((v, v+[0, 0, .004])), [[0, 2, 1], [3, 4, 5]], process=False)
+    points = np.array([[.2, .2, 0.], [.9, .9, 0.]])
+    normals = np.tile([0., 0., 1.], (2, 1))
+    assert support(points, normals, mesh, 1).tolist() == [True, False]
+    assert not support(points, normals, mesh, 2).any()
