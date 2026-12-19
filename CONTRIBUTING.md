@@ -1,28 +1,29 @@
-# GENESIS 開發與版本管理
+# GENESIS 驗證與交付
 
-研發總綱見 [AGENTS.md](AGENTS.md)。自 2026-12-18 起，經專案持有人指定，這個工作目錄對應 [Yojui-Zhang/GENESIS](https://github.com/Yojui-Zhang/GENESIS)。在本專案已授權的開發工作中，每完成一個能單獨檢查的變更，就保留一筆 Git 提交並推送至對應遠端。沿用 main 的歷史，避免改寫已發布的提交。
+[工作指引](AGENTS.md) 定義預設執行方式。[架構鎖定規格](docs/ARCHITECTURE_LOCK.md) 定義產品與實驗門檻。
 
-1. 開始前核對根目錄、分支、工作樹、遠端與最新提交。保留持有人未提交或正在編輯的內容。若遠端已有新提交，先確認差異並整合。不以強制推送消除衝突。
-2. 依可獨立驗證的功能、修正、實驗或文件分段。提交說明要讓讀者辨認做了什麼，實驗記錄要有命令、設定、樣本、結果及限制。失敗的實驗也保留摘要。執行相應測試，檢視待提交內容及大小。只加入該段的明確路徑。
-3. 模型、資料、個人檔案、密鑰、虛擬環境、建置目錄及大量訓練輸出留在本機。Git 追蹤程式、版本鎖、可重現設定、可公開的小型測試與結果摘要。不要把私人輸入、含權杖的下載連結或第三方限制散布的檔案寫進日誌。新增相依套件時同步更新重建方式。
-4. 推送後比對本機提交與遠端分支，報告提交與未通過項目。若權限、連線或分支保護阻擋，保存本機提交並記錄尚未同步的範圍。服務設定、存取權、公開範圍、授權條款與發版標籤另依專案持有人指示處理。
+## 任務提示詞
 
-## 移除與還原
+可直接描述要達成的結果、需要留下的產物與成功條件。已有協議就引用。時間、成本、不可修改範圍只在有額外限制時指定。
 
-刪除前核對檔案已在遠端提交、工作樹無未提交修改、引用與測試均已檢查。舊版實作從歷史讀取，保留仍有用途的對照、失敗摘要及重現方式。可用 `git log --all -- 路徑` 找歷史，`git show 提交:路徑` 唯讀查看，完整舊環境可用 `git worktree add --detach ../genesis-history 提交` 分開檢出。
+- **修正**　讓缺少或錯配權重的解碼請求安全失敗。交付修正與回歸測試。錯誤輸入不留下輸出目錄，原合法案例的連接與網格逐位元一致。
+- **研究**　判斷局部接縫預測能否改善未見服裝。交付可重現的對照和升級決定。沿用 [B08 協議](docs/G2_LINK_AUDIT.md)，分開報告來源標註和自主預測，保留每次退步。
+- **唯讀評審**　只讀指定提交，提供影響、可定位的證據及最小修正建議。不得寫入或執行實驗，完成報告即停止。
 
-[4ac6cbd](https://github.com/Yojui-Zhang/GENESIS/tree/4ac6cbd4b8b8f0a39dea0b79dea35afa9fad69d9) 保存 v0.4–0.9 歷史手冊與完整舊 README。G2 實驗 `scripts/train_repair.py` 和 `genesis_lite/gre/layers/repair.py` 也歸檔於此。seed 17 的 64³ 修正器跑 80 epochs，按重建誤差加原形漂移選第 14 輪。驗證集四步後近面誤差 0.49025 → 0.48007 格，同時原形漂移 0 → 0.06030 格，未勝過不修改的對照。若要再試，須獨立驗證修正收益與鎖定保護。
+## 選擇驗證
 
-## 本機驗證
+| 變更 | 可執行檢查 | 完成判準 |
+|---|---|---|
+| 文件與流程 | `git diff --check`，核對引用、執行改過的命令 | 入口有效，舊指令不再引導當前工作，保留硬門檻 |
+| Python 或跨域回歸 | `bash scripts/test.sh`，可附 pytest 路徑或篩選條件 | 重現原缺陷、驗證修正及受影響功能，逐項核對跳過原因 |
+| C++ 幾何 | `bash scripts/build_runtime.sh` 後執行 `bash scripts/test.sh tests/test_directed_native.py` | 實際執行更新後的二進位，檢查拓撲、鎖定、拒絕和重播。其他原生功能選對應測試 |
+| CUDA 與部署 | `bash scripts/test_cuda.sh`，部署包另用 `bash scripts/test_runtime.sh <run-dir>` | 必要的 GPU、權重和後端實際參與，檢查實際輸出及跨端差異 |
+| 訓練與品質 | 執行相關預登記協議，查驗產物及分組報告 | 保存資料與模型摘要、環境、命令、種子、成本、拒絕與退步，依各項門檻決定保留或回退 |
 
-```bash
-git status --short --branch
-git diff --cached --stat
-git diff --cached --check
-bash scripts/build_runtime.sh
-bash scripts/test_cuda.sh
-git rev-parse HEAD
-git ls-remote origin refs/heads/main
-```
+驗證失敗先區分程式、環境和假設。修正可排除的原因，重跑能判斷成敗的檢查。不可用刪測試、跳過必要後端、改答案或更換確認集掩蓋失敗。研究負結果可結案，說明限制及回退依據。
 
-最初匯入的原生程式及 CUDA 基線見 [5f8ef7f](https://github.com/Yojui-Zhang/GENESIS/commit/5f8ef7fa2587bb49e8bc3aa6b3c719adf2e26d33)。本機 GTX 1080 Ti、PyTorch 2.7.1+cu126，初次全套測試通過 96 項，另有 FastAPI 測試客戶端的相依套件棄用警告。此項只證明已測的行為。
+## 版本與資料
+
+- 開始時核對工作樹、分支及遠端。保留他人修改與既有成果。新增相依套件時同步更新重建方式。移除舊檔先確認遠端已有備份、該檔無未提交工作、引用已處理及測試通過。可用 `git show 提交:路徑` 查歷史。
+- 依持有人授權，已完成的獨立變更分段同步至 [Yojui-Zhang/GENESIS](https://github.com/Yojui-Zhang/GENESIS) 的 main。只暫存明確路徑，檢查 `git diff --cached --stat`、`git diff --cached --check` 及實際內容。模型、資料、私人輸入、憑證、含權杖連結、受限資產、建置和大型輸出留在本機。
+- 比對 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main`。有差異先查明並安全整合，不強制推送或改寫已發布歷史。受阻時保存本機提交，註明未同步範圍。服務權限、公開範圍、授權與發版標籤另依持有人指示。

@@ -1,6 +1,6 @@
 # v0.10.0 工程交接
 
-- 日期：2026-12-15（Asia/Taipei）。父程式 v0.9.0，父規格 MAB-1.1。核准範圍：G2 幾何生成／多次精修；所有 HARD 與 PRINCIPLE 保留。`AGENTS.md` 是規格，不用實驗數據重寫；`BASELINE_AUDIT.md` 原樣保存，描述父基線。
+- 日期：2026-12-15（Asia/Taipei）。父程式 v0.9.0，父規格 MAB-1.1。核准範圍：G2 幾何生成／多次精修；所有 HARD 與 PRINCIPLE 保留。當時的 `AGENTS.md` 規格現存於 [MAB-1.1](REQUIREMENTS.md)，不用實驗數據重寫；`BASELINE_AUDIT.md` 原樣保存，描述父基線。
 - M/G/R：M1、M2 終局保留；此次直接對應 G2、R02、R03、R04、R05、R09、R11–R15。世界規則與生成幾何不固化物種拓撲，但目前僅靜態 visual 定義。G1/G3/G4/G5 沿用接口，未宣稱完成。
 - 改動：新增 `genesis_lite/gre/{field,data,model,training,observe,learned,evaluation,importer,integration,cli}.py`、`tests/test_gre.py`、`scripts/geometry_*`；主 CLI lazy dispatch、package version、geometry extras；README、品質與教師紀錄。既有世界 schema/physics/render/cinema/material 代碼不改寫。原 v0.9 AGENTS/README 保存於 docs/history。
 - ADR-GEO-010：dense SDF + 3D codec + latent flow + spatial_anchor 作可替換 METHOD；在高解析度/薄結構瓶頸時轉 sparse/adaptive 3D 表示或自研。三維 geometry steps 和 refinement iterations 獨立。ADR-GEO-011：參考深度與 learned critic 分開實驗；depth hull 強對照；不將已知深度重建當成開放造物。ADR-GEO-012：新模型輸出只提交靜態 visual mesh，不捏造 rig 或 collision；整合需 G4 檢查。ADR-GEO-013：保留外部教師 OBJ 蒸餾與合法 provenance；無模型權重內附。各 ADR 均為 METHOD，非 HARD。

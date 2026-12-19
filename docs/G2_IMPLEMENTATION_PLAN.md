@@ -186,6 +186,6 @@ done
 | protocol.json、manifest.json | 版本、假設、資料來源與切分、主比較、δ 與護欄、樣本與排除規則、程式與環境 hash |
 | trace.jsonl、scores.jsonl | 推理與離線真值分開，透過 run、case、seed、round、parent、candidate hash 關聯 |
 | costs.json、failures.jsonl | device、dtype、參數、各段耗時、峰值、重試、失敗、取消、skip 與未測項 |
-| report.md、handoff.md | 分組結果、全數樣本索引、負例、盲測、風險與下一步。依 [AGENTS §18](../AGENTS.md) 填版本、日期、父基線、核准範圍、需求、檔案、ADR、命令、結果、品質成本、TEMP、缺口及回退 |
+| report.md、handoff.md | 分組結果、全數樣本索引、負例、盲測、風險與下一步。依 [驗證與交付](../CONTRIBUTING.md) 記錄可重現證據 |
 
 **第一批結案問題**是「在完全相同的候選集合中，第二輪是否存在安全且有意義的改善，而現有推理漏掉了它？」若沒有逐候選證據就保留未知。若答案依家族或表示而異，分組選擇下一項實驗，不把所有問題合成一次大型重訓。

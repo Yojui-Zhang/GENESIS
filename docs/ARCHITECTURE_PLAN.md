@@ -2,7 +2,7 @@
 
 > 唯一現行架構與路線見 [AL-1.1](ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
 
-[回總計畫](../PROJECT_PLAN.md) · [G2 實施手冊](G2_IMPLEMENTATION_PLAN.md) · [總綱](../AGENTS.md)
+[回總計畫](../PROJECT_PLAN.md) · [G2 實施手冊](G2_IMPLEMENTATION_PLAN.md) · [需求總綱](REQUIREMENTS.md)
 
 2026-12-15｜依 v0.10.1 原始碼盤點｜以下 ADR 均為提案，尚未實作或核准為新契約。
 
