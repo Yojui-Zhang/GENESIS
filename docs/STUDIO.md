@@ -1,5 +1,7 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+> 文字條件對照執行 `bash scripts/studio.sh --study workspace/ed/e2c/scores.json`。固定物件與種子，切換 original、rewrite、short 及 0、8 輪上限。上方顯示實際輸入與必要條件結果。
+
 > 發起人已核准 [E＋D](G2_ED.md)。Studio 的「研發對照」可讀取本機 workspace/ed/e1/scores.json，切換 36 件離線重建和三種解析度。也可用 `bash scripts/studio.sh --study workspace/ed/e2b/scores.json` 選擇四種提示、三個種子與八種精修條件。baseline 為原策略，skip 略過首輪，half 將窄帶更新減半，first 選首個達標候選。數字代表輪數上限。畫面只讀，不提交世界。
 
 2026-12-19，E1 操作整合。兩個既有部署包在同一個 C++ 視窗執行。只有服裝路徑能提交到自己的版本目錄。這次沒有改動 [AL-1.1](ARCHITECTURE_LOCK.md) 或 [MAB-1.1](REQUIREMENTS.md)，沒有訓練或合併權重。

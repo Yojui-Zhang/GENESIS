@@ -102,3 +102,36 @@ timeout 300 .venv/bin/python scripts/study_refinement.py workspace/ed/repeat-e2b
 | disk | flat horizontal disk | thin flat circular disc | flat cylinder |
 
 共 72 次，每次 2 執行緒 30 秒，全輪 5 分鐘、256 MiB。原句 24 個 OBJ 必須重現 E2a。先報文字特徵、coarse/fine/critic 抽面，再報 0/8 輪各組必要條件命中，失敗未知計零。直接抽面只測分量、Euler 與比例，沒有靜態放行權。改寫穩定要求同類三種說法皆達標；方向比較要求同種子 tall 高寬比嚴格大於 flat，另報兩者同時達標。種子不當作獨立文字樣本。若資料內缺同類比例反差且上游目標未達標，先補配對資料與獨立驗證，禁止直接長訓、按名稱套模板或升級現有部署。
+
+## E2c 結果 · 2026-12-20
+
+```bash
+bash scripts/studio.sh --study workspace/ed/e2c/scores.json
+# 重測使用新目錄，先依 E2b 建好隔離探針，保留 E2a scores.json
+timeout 300 .venv/bin/python scripts/study_conditions.py workspace/ed/repeat-e2c
+```
+
+本機報告 workspace/ed/e2c/scores.json SHA-256 為 `b58b1b28d5b94e10d8095f3d2c6b802e5f74e191f2ec9d314da31d7487c6637d`。E0 清單、部署與訓練檔摘要、內嵌權重、base/expected 兩份訓練報告、production 資料索引均追溯到 geometry/manifest.jsonl 摘要 `a9db99deaf27e33d6807bcfc020b9279a0bd16706b6aab06e9325abc3dc26639`。100 筆合成網格場切分為 60/20/20，只分析 60 個訓練場。每類 12 件，共五句。同類尺寸變化沒有對應的文字變化。
+
+| 類別 | 唯一訓練句 | 負值格高寬比範圍 |
+|---|---|---:|
+| ellipsoid | smooth tall ellipsoid | 1.167–1.600 |
+| torus | round ring with a central hole | .250–.286 |
+| vase | hollow vase with curved body and open top | 1.333–1.600 |
+| creature | four legged creature with head and tail | .824–.875 |
+| double_lobe | two joined rounded lobes | .625–.750 |
+
+此處採含兩端的負值格數，不能直接當作連續網格跨度。依 [production.py](../genesis_lite/production.py) 和 [export_native.py](../scripts/export_native.py)，mixed.jsonl 為另一個語意 adapter 的輸入。這條 v1 幾何路徑直接使用 [inference.cpp](../native/runtime/inference.cpp) 的詞及字元三連組雜湊特徵，未走該 adapter。這次結果只適用於上述 Studio 部署包。
+
+| 固定種子 17 的環形物件 | 同一相機、最多八輪 |
+|---|---|
+| 原句 | 改寫 |
+| ![原句](studio/e2c-original.png) | ![同義改寫](studio/e2c-rewrite.png) |
+
+零輪 0/36，最多八輪 3/36。原句 3/12，改寫 0/12，短句 0/12。全部命中來自唯一逐字見過的環形原句。三種用詞均達標的類別與種子組合 0/12。原句 24 件全部重現 E2a，各次靜態檢查 72/72，零拒絕、零未知，逐件重驗 OBJ 與報告。零輪及最多八輪的探針平均耗時分別為 224.0 和 278.2 ms，含插樁與渲染。
+
+- 12 個提示的 coarse 直接抽面必要條件 0/12，fine 與 critic 各 1/12，僅環形原句達標。環形同義句與原句餘弦 .507，最相近訓練句仍是原句，但三個目標的 Euler 均為 2。短句 torus 最接近橢球提示，餘弦 .160。特徵距離無法單獨解釋生成結果。
+- tall cylinder 對 flat cylinder 的特徵餘弦 .600。兩種預算的方向均對 3/3，兩端同時達標均為 0/3。八輪上限時高柱 1.088–1.116、扁柱 .841–.863，fine 目標已分別只有 1.107 及 .841。此對照只測相對方向與必要比例。
+- 72 項回歸通過，E0 check-PEvJnNNR 重播通過。Studio E1、E2b、E2c 固定相機輸出分別 3、8、6 張，留在 workspace/ed/e2c-*-screens。未更動模型和世界。
+
+**決策**　現有幾何語料無法監督同類高矮控制，改寫失敗已可在上游目標觀察。資料、特徵與學習器的因果占比尚未隔離。E2d 先建立同一底形、不同高寬比與多種措辭的配對開發集，按底形與語句模板分組隔離，核對量化後的實際比例及拓撲，去重跨切分。再固定模型容量與樣本成本，比較單句與多句監督。保留 E2c 作開發回歸，另凍結新題驗證泛化。暫不長訓或換編碼器。
