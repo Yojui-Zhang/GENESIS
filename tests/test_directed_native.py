@@ -42,6 +42,38 @@ def test_directed_open_sheet(tmp_path, reverse):
     assert not m.is_watertight and m.body_count == 1
 
 
+def test_scan_rejection_counts_zero_and_remains_auditable(tmp_path, monkeypatch):
+    from hashlib import sha256
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    import probe_sheets
+    import wear_samples
+    from scripts.audit_sheet_errors import audit_case
+    from scripts.compare_sheet_models import compare
+
+    monkeypatch.setattr(probe_sheets, "DATA", tmp_path)
+    monkeypatch.setattr(wear_samples, "DATA", tmp_path)
+    # Two independent copies of the same plane produce coincident scan hits.
+    v = np.tile(plane(0)[[0, 1, 2, 5]], (2, 1))
+    f = np.array([[0, 1, 2], [0, 2, 3], [4, 5, 6], [4, 6, 7]])
+    src = tmp_path/"fixture.npz"
+    np.savez(src, v=v, f=f)
+    row = dict(id="fixture", category="test", source=sha256(src.read_bytes()).hexdigest())
+    case = probe_sheets.probe(row, out=tmp_path, side=16, links=False, boundary=False,
+                              model=None, sha=None, fan=False, rims=False, rescan=False)
+    assert case["stage"] == "scan" and case["payload"] is None
+    assert case["rejected"] == "ambiguous coincident directed events"
+    assert probe_sheets.scores([case]) == dict(n=1, rejected=1, clean=0, f5=0., legal_f5=0.)
+    assert audit_case([(tmp_path, case)])[0]["rejected"] == case["rejected"]
+    doc = dict(format="test", model="x", side=16, offset=0, n=1, fan_guard=False, rim_tips=False,
+               links=False, boundary=False, cases=[case])
+    assert compare(doc, doc)["before"]["rejected"] == 1
+    with pytest.raises(ValueError, match="unmatched"):
+        compare(doc, dict(doc, cases=[dict(case, triangles="changed")]))
+    (tmp_path/"fixture/output").mkdir()
+    with pytest.raises(ValueError, match="invalid scan rejection"):
+        audit_case([(tmp_path, case)])
+
+
 def test_subvoxel_pair_and_replay(tmp_path):
     src = tmp_path/"pair"
     np.concatenate([plane(0), plane(.002)[::-1]]).tofile(src)

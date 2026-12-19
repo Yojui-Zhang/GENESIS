@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+import hashlib
 import json
 from pathlib import Path
 
@@ -128,13 +129,24 @@ def audit_case(inputs):
     path = DATA/(name+".npz")
     if digest(path) != row["source"]:
         raise ValueError("changed source")
-    data = DirectedEdges.read(folder/"scan/crossings.bin", sha256=row["payload"])
     with np.load(path, allow_pickle=False) as src:
         v, f = src["v"].astype(float), src["f"].astype(np.int64)
     pairs = remesh_self_intersections(v, f, detect_only=True)[2]
     if len(pairs) != row["reference"]["intersection_pairs"]:
         raise ValueError("source intersections changed")
     v = (v-row["center"])/row["scale"]
+    if row["payload"] is None:
+        triangles = hashlib.sha256(v[f].astype("<f4")).hexdigest()
+        keys = ("id", "source", "reference", "reference_pieces", "triangles", "stage", "rejected", "payload")
+        if row.get("stage") != "scan" or not row.get("rejected") or row["triangles"] != triangles:
+            raise ValueError("invalid scan rejection")
+        for root, case in inputs:
+            if (any(case[k] != row[k] for k in keys) or digest(root/name/"triangles") != triangles
+                    or (root/name/"scan").exists() or (root/name/"output").exists()):
+                raise ValueError("invalid scan rejection")
+        return [dict(id=name, source_pairs=len(pairs), reference_pieces=row["reference_pieces"],
+                     stage="scan", rejected=row["rejected"]) for _ in inputs]
+    data = DirectedEdges.read(folder/"scan/crossings.bin", sha256=row["payload"])
     truth = SurfaceTopology(data, *trace_links(v, f, data, return_ids=True))
     exposed = face_exposure(np.unique(truth.face), data.side, v, f, pairs)
     results = []

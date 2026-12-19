@@ -88,7 +88,7 @@ def paired(row, *, out, model, sha):
                   fan=True, rims=True, rescan=False)
     before = run(out=out/"base")
     after = run(out=out/"tips", rim_condition=lambda *_: ["--rim-clearance"])
-    if before["payload"] != after["payload"] or before.get("rejected") != after.get("rejected"):
+    if any(before.get(k) != after.get(k) for k in ("payload", "triangles", "stage", "rejected")):
         raise ValueError("changed observation or rejection")
     name = row["id"]
     folder = out/"tips"/name

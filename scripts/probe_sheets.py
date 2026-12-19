@@ -20,6 +20,8 @@ from genesis_lite.io import atomic_bytes
 from wear_samples import CACHE, DATA
 
 EXE = BIN/"genesis-crossings"
+SCAN_REJECTIONS = {"ambiguous coincident directed events", "unresolved directed layers",
+                   "edge event budget exceeded", "ray event budget exceeded", "no surface intersections"}
 
 
 def sample(a, b):
@@ -66,8 +68,15 @@ def probe(row, *, out, side, links, boundary, model, sha, fan, rims, rescan, rim
                   reference_pieces=int(ref.body_count), scale=scale, center=center.tolist(), f5=0.)
     dest = folder/"output"
     scan = folder/"scan"
-    subprocess.run([EXE, "scan", folder/"triangles", scan, "--side", str(side), "--directed"],
-                   check=True, timeout=120)
+    scan_run = subprocess.run([EXE, "scan", folder/"triangles", scan, "--side", str(side), "--directed"],
+                              text=True, capture_output=True, timeout=120)
+    if scan_run.returncode:
+        # Preserve pre-decode geometry refusals in the denominator. An execution
+        # error or partial publication must still abort the experiment.
+        reason = scan_run.stderr.strip()
+        if scan_run.returncode != 1 or reason not in SCAN_REJECTIONS or scan.exists() or dest.exists():
+            raise RuntimeError(scan_run)
+        return dict(result, rejected=reason, stage="scan", payload=None, triangles=digest(folder/"triangles"))
     payload = scan/"crossings.bin"
     result.update(payload=digest(payload), bytes=payload.stat().st_size)
     cmd = [EXE, "decode", payload, dest, "--directed", "--sheet", "--no-preview"]

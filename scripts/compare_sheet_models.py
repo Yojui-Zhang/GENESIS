@@ -17,7 +17,10 @@ def compare(before: dict, after: dict) -> dict:
     if not rows or len(rows) != before["n"]:
         raise ValueError("incomplete comparison")
     for x, y in rows:
-        if any(x[k] != y[k] for k in ("id", "source", "payload", "reference", "reference_pieces")):
+        if (any(x[k] != y[k] for k in ("id", "source", "payload", "reference", "reference_pieces"))
+                or (x["payload"] is None and
+                    (not x.get("triangles") or x.get("stage") != "scan" or not x.get("rejected")
+                     or any(x[k] != y.get(k) for k in ("triangles", "stage", "rejected"))))):
             raise ValueError("unmatched input")
     clear = [(x, y) for x, y in rows if not x["reference"]["intersection_pairs"]]
     common = [(x, y) for x, y in clear if "rejected" not in x and "rejected" not in y]
