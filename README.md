@@ -4,6 +4,8 @@
 
 從語意或設計圖建立可修改的三維資產，讓相機觀測持續運行的世界。核准主線由功能結構引導有向稀疏幾何，再依物質構成生成分層材質並以物理光照觀測。現階段優先驗證 **G2 幾何、局部精修與穿模**。Python / PyTorch 用於資料、訓練與評測，已部署的模型由 C++17 / ONNX Runtime CPU 執行。超擬真影片、自主演化與商用模型同條件對照仍待驗證。
 
+**[GENESIS Studio PoC v0.1](docs/STUDIO.md)**　已備妥部署包及 Runtime 的 Linux 桌面執行 `bash scripts/studio.sh`，可生成服裝、檢視環形物件及重播局部操作。
+
 ## 開始使用
 
 Linux x86-64，已測 Python 3.12、PyTorch 2.7.1+cu126、GTX 1080 Ti。訓練腳本直接使用 `.venv/bin/python`。已設定環境可略過安裝。編譯需 CMake、C++17、VTK、libpng、OpenSSL、ICU、libsodium 與 jsoncpp 開發檔，腳本會檢查 ONNX Runtime 1.20.1 下載摘要。完整環境與版本見 [訓練手冊](TRAINING.md)。

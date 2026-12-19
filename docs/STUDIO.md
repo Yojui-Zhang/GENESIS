@@ -1,0 +1,74 @@
+# GENESIS Studio PoC v0.1 · P0-PoC
+
+2026-12-19，E1 操作整合。兩個既有部署包在同一個 C++ 視窗執行。只有服裝路徑能提交到自己的版本目錄。這次沒有改動 [AL-1.1](ARCHITECTURE_LOCK.md) 或 [MAB-1.1](REQUIREMENTS.md)，沒有訓練或合併權重。
+
+## 啟動
+
+在專案根目錄、有圖形桌面的 Linux x86-64 終端機執行。這台主機已建置完成。
+
+```bash
+bash scripts/studio.sh
+# 直接驗證並載入本機交付的第三個版本
+bash scripts/studio.sh --open workspace/studio/20261219-233212-b2e5523759/world
+```
+
+重建環境先按 [README](../README.md) 備妥 Runtime 相依與部署包，執行 `bash scripts/build_runtime.sh`。Studio 另需 g++、pkg-config、Qt5Widgets、Qt5OpenGL、jsoncpp、桌面 OpenGL 2.1 相容模式，建議 Noto Sans CJK。Ubuntu 套件包括 qtbase5-dev、libqt5opengl5-dev、libgl1-mesa-dev、libjsoncpp-dev。腳本依時間戳編譯視窗。實測 Qt 5.12.8、ORT CPU 1.20.1，無須進入 Python 或 CUDA 環境。無 GPU 可在圖形桌面用 `LIBGL_ALWAYS_SOFTWARE=1 bash scripts/studio.sh`。僅 clone 公開倉儲不含本機模型、作品或二進位。
+
+| 本機部署目錄 | manifest.json SHA-256 | 可替換同契約部署目錄的環境變數 |
+|---|---|---|
+| workspace/p3/v1/deploy | `16b675b59bdd7cdea6c5ae15262514bfc7ce7c1f7f5cb2d8bab6a466b37befec` | GENESIS_STUDIO_OUTFIT |
+| workspace/production-wtjButX4/deploy | `a623d06fb12e26ad87fdebc2c22b75cc89e706145399d23f940028ff08abebff` | GENESIS_STUDIO_OBJECT |
+
+對應訓練檔保留於 `workspace/p3/v1/outfit.pt` 和 `workspace/production-wtjButX4/train/production.pt`。比較新舊模型時各建新作品，固定提示、步數與種子，對照結果和失敗率，勿用新權重續改舊世界。
+
+## 操作與實拍
+
+1. 選「服裝世界 / 文字」，保留預設提示「穿藍色短袖洋裝、戴金色眼鏡與黑色帽子，加一條紅色腰帶與銀色手鐲。」種子 17、20 步、精修預算 8。按「生成新作品」。左鍵拖曳旋轉、右鍵平移、滾輪縮放。切換視角或預覽、灰模、部件色與線框。右欄選部件高亮並讀取父節點、面數與粗糙度。
+
+![初始世界](studio/create.png)
+
+2. 選 dress 換色，再按轉頭。右上版本選單比較 r000000 至 r000002，舊版本禁止編輯。回最新版本，左欄向下捲動測試左臂。畫面保留最後合法版本，底部列出碰撞對。角度為目標弧度。右側「限額複檢」只給一次測試預算，示範證據不足，無權更改既有判決。
+
+![碰撞拒絕及保留的合法版本](studio/reject.png)
+
+3. 切換「獨立物件 / 文字」，用預設 `round ring with a central hole`、同樣預算生成，切線框觀察內孔。開啟產物可看原生材質與 3 張視圖。回服裝可按「重開服裝世界」選擇 Studio 請求下的 world 目錄，先驗歷史再載入。獨立物件保留在磁碟，視窗未提供重新匯入該類物件。
+
+![環形物件線框](studio/wire.png)
+
+## 請求與證據
+
+`native/studio/main.cpp` 用 QProcess 直接傳參，每次產生新目錄，單一視窗同時只跑一個請求。每次 2 推理執行緒，上限 120 秒。服裝由 [genesis-outfit](OUTFIT.md) create/apply 執行，編輯帶 actor、event_id、expected_revision。沿用 world.cpp 上鎖、候選檢查及原子提交。view.hpp 讀取網格與顏色，僅持有相機及顯示資料。genesis-run 用 strict 模式獨立輸出。genesis-check 只讀。遇程序異常或超時先 verify 再重開，畫面失敗不能推論交易一定回滾。
+
+所有下列路徑相對於 `workspace/studio/`。每個請求有 request.json、result.json，包含 argv、執行檔及部署清單摘要、程序輸出、退出碼與耗時。編輯另存 intent.json。圖片輸入保留原路徑與摘要，需自行保留來源。不得公開私人輸入。服裝每版保存 state.json、rest.f64、mesh.obj、color.f32、report.json、revision.sha256。只有這份原生歷史可寫。
+
+| 操作 | 請求目錄 | 程序 ms | 實際結果 |
+|---|---|---:|---|
+| 服裝 | 20261219-233212-b2e5523759 | 3317 | world/r000000，40,794 點、81,536 面、19 部件、171 對，靜態 PASS |
+| dress 青綠格紋 | 20261219-233216-a1c9cb1b35 | 516 | r000001，網格逐位元相同，只有 dress 顏色摘要改變 |
+| head 0.55 | 20261219-233218-60e647c004 | 499 | r000002，區間 PASS。世界座標只有頭、眼鏡、帽子改變 |
+| left_arm 0.65 | 20261219-233219-c2da17f8d1 | 407 | FAIL，退出 2。軀幹與左臂、左臂與洋裝、左前臂與洋裝及腰帶共 4 對，無第四版 |
+| 環形物件 | 20261219-233220-7a2eac3598 | 276 | object/mesh.obj，716 點、2,148 邊、1,432 面，每邊兩面，Euler 0，靜態 PASS，尺度未知 |
+| 重開 | 20261219-233221-801d107155 | 68 | 驗證 3 版，讀回同一 r000002 |
+| 靜態限額 | 20261219-233222-8743e2157d | 258 | UNVERIFIED，退出 3，collision test budget exhausted，無寫入世界 |
+
+單次子程序耗時取 result.json，不含視窗載入。初次服裝和環形物件子程序峰值 RSS 分別 162884、38628 KiB。介面與直接 CLI 的初始 OBJ SHA-256 均一致，服裝 `1279c62431c2ed60ffa5dca5c8b8946d4bd13526673be6d83f7bcb104cf59150`，環形 `fc15a3509e47a6a8b3067f3046f09796e745db067ae3dbd0518739fe18e3f03d`。不同事件使用新 ID，歷史摘要可不同。
+
+```bash
+bash scripts/test_studio.sh
+bash scripts/test.sh tests/test_outfit_rig.py tests/test_contact_native.py
+```
+
+第一項另需 Xvfb、xauth、Mesa、Python 3 標準庫。以虛擬桌面操作真實視窗並離線核對，寫入新 check-* 目錄。交付的 `check-bxJ6rYRh/` 包含 actions.log、history.log、screens/ 八張實拍及 edited.glb（19 節點）。第二項 33 passed。本輪共 17 次生成或編輯，含兩次 CLI、三輪各五次視窗請求，工作目錄約 65 MiB。最初沙箱無法連線顯示，改用獲准的隔離 Xvfb。第一次姿勢斷言誤讀靜止摘要，已改驗靜止摘要不變且實際 OBJ 指定部件移動，舊案例與完整重跑通過。未在使用者桌面手動測滑鼠或 GPU 驅動。
+
+## 能力界線與復原
+
+| 能力 | 本次證據與瓶頸 |
+|---|---|
+| G1 | 服裝受限詞彙、物件文字條件。三面圖 PNG 已接命令，本輪未測。無開放功能圖推理、新物種或未見 Registry 驗證 |
+| G2 | 兩條神經條件生成。160 格服裝輪廓與距離場，24³ 物件流及解碼。環孔可見但有切面，裙襬不對稱。沒有測無條件自主生成、已知幾何重建、稀疏 QEF 或 B41 品質 |
+| 組裝與載入 | Aster 14 件程序人偶，帽、眼鏡、腰帶、手鐲為程序配件，洋裝是生成件。重開只載入既有版本。胸針、卸件按鈕已接意圖，本輪未驗。無外部預製模型代生成 |
+| G3 | sRGB 頂點色、OpenGL 簡易光照。物件視窗用固定黏土色。未驗神經分層材質及重打光 |
+| G4 | 已驗剛體關節、碰撞拒絕與附著跟隨。人偶分段有間隙，未驗蒙皮、承重、布料動力學或全姿勢安全 |
+| G5 | 已驗事件順序、版本回讀及失敗保護。無連續世界時鐘、自主策略或多物件模擬 |
+
+可重用的是原生事件、身份、驗證與觀測介面。主要可見限制是粗幾何與程序人偶，兩個提示無法判定整體泛化或證明統一學習收益。沒有證據要求改動架構。若需撤回，可在獨立分支依序 revert 本文件提交、`bc3375d`、`7bba978`，保留 `b76ac37` 和全部本機資料。等待發起人操作後才決定恢復 [B41](G2_DENSITY.md) 原版近接與預算未知歸因，未啟動後續研究。
