@@ -45,3 +45,37 @@ def test_shape_conditions_are_independent(monkeypatch):
     assert evaluate("sphere", trimesh.creation.icosphere())["hit"]
     split = trimesh.util.concatenate([column, disk.apply_translation([4, 0, 0])])
     assert "solid" in evaluate("column", split)["failures"]
+
+
+def test_probe_failures_and_incomplete_pairs(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from study_refinement import SEEDS, summarize
+
+    rows = [dict(kind="sphere", seed=s, status="static_pass", hit=True, total_ms=1,
+                 xyz=[i, 1, 1], mesh=str(i)) for i, s in enumerate(SEEDS)]
+    controls = {("sphere", s, 8):dict(hit=s==17) for s in SEEDS}
+    result = summarize(rows, controls)
+    assert result["improved"] and result["prompts"]["sphere"]["spread"] == pytest.approx(4/3)
+    rows[0].update(hit=False, status="unknown")
+    unknown = summarize(rows, controls)
+    assert unknown["prompts"]["sphere"]["spread"] is None
+    assert not unknown["improved"] and unknown["losses"] == [["sphere", 17]]
+    rows[0]["status"] = "static_pass"
+    assert not summarize(rows, controls)["improved"]
+
+
+def test_isolated_probe_requires_strict(tmp_path):
+    import subprocess
+
+    folder = Path("build/ed/runtime")
+    if not all((folder / name).is_file() for name in ("genesis-run", "genesis-refine-probe")):
+        pytest.skip("requires isolated E2b build")
+    dest = tmp_path / "output"
+    for exe, options, error in [
+        ("genesis-run", ["--probe", "half"], "unknown argument"),
+        ("genesis-refine-probe", ["--probe", "half"], "requires --strict"),
+        ("genesis-refine-probe", ["--strict", "--probe", "other"], "unknown probe"),
+    ]:
+        p = subprocess.run([folder/exe, "missing", "prompt", dest, *options],
+                           capture_output=True, text=True, timeout=10)
+        assert p.returncode == 1 and error in p.stderr and not dest.exists()

@@ -44,6 +44,13 @@ int main(int argc,char** argv){
             if(++i>=argc)throw std::invalid_argument("missing value");
             std::string val=argv[i];
             if(key=="--steps")req.steps=number(val,1,512);
+#ifdef GENESIS_REFINE_PROBE
+            else if(key=="--probe"){
+                if(val!="baseline" && val!="skip" && val!="half" && val!="first")
+                    throw std::invalid_argument("unknown probe");
+                req.probe=val;
+            }
+#endif
             else if(key=="--iterations"){req.iterations=number(val,0,128);iterations=true;}
             else if(key=="--cell-iterations"){cells.iterations=number(val,0,32);cellFlag=cellIterations=true;}
             else if(key=="--max-cells"){cells.maxCells=number(val,1,100000);cellFlag=cellLimit=true;}
@@ -77,6 +84,10 @@ int main(int argc,char** argv){
         if(req.action.empty() && req.frames>1)throw std::invalid_argument("frames require --action");
         if(fs::exists(req.out))throw std::invalid_argument("output already exists");
         Json::Value report;
+#ifdef GENESIS_REFINE_PROBE
+        if(!strict)throw std::invalid_argument("probe requires --strict");
+        report["probe"]=req.probe;
+#endif
         report["prompt"]=req.prompt;report["seed"]=req.seed;report["steps"]=req.steps;
         report["iterations"]=req.iterations;report["integrator"]=req.heun?"heun":"euler";
         report["material_prompt"]=req.material;report["action"]=req.action;
@@ -115,6 +126,9 @@ int main(int argc,char** argv){
             std::cerr<<report["collision"]<<'\n';
             return report["collision"]["status"]=="FAIL"?2:3;
         }
+#ifdef GENESIS_REFINE_PROBE
+        report["diagnostic_only"]=true;
+#endif
         const auto finalPath=req.out;
         req.out=stage.path;
         auto scene=plan(mesh,req,report);

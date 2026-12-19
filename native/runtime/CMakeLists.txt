@@ -81,3 +81,10 @@ add_executable(genesis-ray-detail ray_detail.cpp)
 target_compile_features(genesis-ray-detail PRIVATE cxx_std_17)
 target_link_libraries(genesis-ray-detail PRIVATE jsoncpp OpenSSL::Crypto)
 install(TARGETS genesis-ray-detail DESTINATION bin)
+
+# Offline diagnostic executable. Never installed or linked into Studio.
+add_executable(genesis-refine-probe EXCLUDE_FROM_ALL main.cpp inference.cpp surface.cpp cell_runtime.cpp contact.cpp)
+target_compile_definitions(genesis-refine-probe PRIVATE GENESIS_REFINE_PROBE)
+target_compile_features(genesis-refine-probe PRIVATE cxx_std_17)
+target_include_directories(genesis-refine-probe PRIVATE "${ORT_ROOT}/include" "${VTK_HEADERS}")
+target_link_libraries(genesis-refine-probe PRIVATE ${runtime_libs})

@@ -76,6 +76,24 @@ float quality(const Field& x,const Field& y,int n,float t,Json::Value& parts){
     return .45*iou+.30*fit+.15*sil+.10*normal;
 }
 
+#ifdef GENESIS_REFINE_PROBE
+// Extract observations only. Candidate selection never reads these measurements.
+Json::Value observeField(const Field& field,int n){
+    Json::Value result;
+    try{
+        auto mesh=extract(field,n);
+        Vec lo=mesh.points.front(),hi=lo;
+        for(auto& point:mesh.points)for(int i=0;i<3;++i){
+            lo[i]=std::min(lo[i],point[i]);
+            hi[i]=std::max(hi[i],point[i]);
+        }
+        for(int i=0;i<3;++i)result["xyz"].append(hi[i]-lo[i]);
+        for(int e:topology(mesh))result["euler"].append(e);
+    }catch(const std::domain_error& e){result["rejected"]=e.what();}
+    return result;
+}
+#endif
+
 Field refine(Field best,const Field& coarse,const Field& fine,const Field& critic,
              const Request& req,int n,float t,float margin,Json::Value& trace){
     std::vector<unsigned char> locked(best.size());
@@ -95,6 +113,9 @@ Field refine(Field best,const Field& coarse,const Field& fine,const Field& criti
     state["utility"]=score; state["iteration"]=0; trace.append(state);
     const float dx=2.f/(n-1);
     for(int k=0;k<req.iterations;k++){
+#ifdef GENESIS_REFINE_PROBE
+        if(k==0 && req.probe=="skip")continue;
+#endif
         Field delta(best.size());
         for(int i:editable){
             if(k==0){delta[i]=std::clamp(coarse[i]-best[i],-2*dx,2*dx);continue;}
@@ -112,9 +133,15 @@ Field refine(Field best,const Field& coarse,const Field& fine,const Field& criti
             for(int i:editable){
                 float factor=k==0 ? (j==0?.25f:j==1?.5f:1.f)
                                   : (j==0?.5f:j==1?1.f:float(std::abs(fine[i]-best[i])>dx/2));
+#ifdef GENESIS_REFINE_PROBE
+                if(k>0 && req.probe=="half")factor*=.5f;
+#endif
                 v[i]+=delta[i]*factor;
             }
             Json::Value stats;
+#ifdef GENESIS_REFINE_PROBE
+            stats["surface"]=observeField(v,n);
+#endif
             if(v==best) stats["status"]="unchanged";
             else {
                 float q=quality(v,critic,n,t,stats["components"]);
@@ -127,6 +154,9 @@ Field refine(Field best,const Field& coarse,const Field& fine,const Field& criti
                 }
             }
             row["candidates"].append(stats);
+#ifdef GENESIS_REFINE_PROBE
+            if(req.probe=="first" && !winner.empty())break;
+#endif
         }
         row["utility"]=high;row["accepted"]=!winner.empty();trace.append(row);
         if(winner.empty()) break;
@@ -232,6 +262,11 @@ Field infer(const Request& req,Json::Value& report,Mesh& mesh){
         mesh=extractDepth(adjusted,n);
         return field;
     }
+#ifdef GENESIS_REFINE_PROBE
+    report["targets"]["coarse"]=observeField(coarse,n);
+    report["targets"]["fine"]=observeField(fine,n);
+    report["targets"]["critic"]=observeField(critic,n);
+#endif
     Field result=refine(std::move(field),coarse,fine,critic,req,n,t,margin,report["history"]);
     mesh=extract(result,n);
     report["field_resolution"]=n;

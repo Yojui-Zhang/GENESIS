@@ -13,6 +13,9 @@ struct Mesh {
     std::vector<std::array<int,3>> faces;
 };
 struct Request {
+#ifdef GENESIS_REFINE_PROBE
+    std::string probe="baseline";
+#endif
     fs::path model, out, lock, storyboard;
     std::string prompt, material="matte ceramic", action;
     int frames=1;

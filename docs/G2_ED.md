@@ -49,3 +49,9 @@ E0 以 configs/studio_e0.sha256 核對 50 份基準檔，隔離 Xvfb 重播 chec
 下一個受控問題為 E2b。native/runtime/inference.cpp 的 conditions.onnx 從文字產生 coarse、fine、critic，第一輪往 coarse 移動，往後在窄帶靠近 fine。先固定相同輸入，分離第一輪、窄帶更新與候選選擇，定位比例偏差及種子差異消失的時點。此為待驗假設。禁止依四題名稱新增手工生成模板。未更換預設、未投入長訓或宣告正式升級。
 
 回歸執行 `bash scripts/test.sh tests/test_study_ed.py tests/test_directed_native.py tests/test_outfit_rig.py tests/test_contact_native.py`，68 passed。Studio 首件高腳椅三檔畫面保留於 workspace/ed/screens/，破壞副本網格摘要時視窗拒絕顯示，未產生截圖。E0 沙箱首次 X11 連線失敗，隔離 Xvfb 重試成功。
+
+## E2b 事前固定 · 定位種子收斂與比例誤差
+
+沿 E2a 四提示、種子 17/29/43、同部署與 strict，僅開發診斷。獨立編譯原生探針，不替換 Studio 使用的二進位。每組重跑原演算法 0、1、2、3、8 輪上限，比較首輪、窄帶、終點。0、8 輪 OBJ 必須與 E2a 全部逐位元一致才解讀。比較每提示三個網格摘要數及三對包圍盒跨度向量平均歐氏距離，另報 Euler、單分量及原比例條件。摘要不同不等於視覺差異。保留 coarse/fine/critic 直接抽面跨度與每個候選的控制器分數、跨度及拓撲摘要。中間抽面不具提交資格。
+
+三個隔離對照各 12 組，沿用最多八次更新預算。A 略過首輪 coarse，只做七次窄帶；B 保留首輪，窄帶更新量乘 0.5；C 沿用候選順序，改取第一個滿足原增益與抽面條件的候選。只修改單一因素。合計 96 次，每次兩執行緒、30 秒，全輪推理 5 分鐘、256 MiB。失敗與未知計零，成本與有效數分列。相對原 8 輪若有原命中流失、新拒絕或未知、或總命中未提高，均不得作為造型改善方案。多樣性單獨報告。三組無收益即停止此方向加碼。無訓練、無預設更動。

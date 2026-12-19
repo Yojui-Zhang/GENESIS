@@ -32,11 +32,13 @@ def evaluate(kind, mesh):
                 euler=int(mesh.euler_number), pieces=int(mesh.body_count))
 
 
-def run(out, kind, seed, budget):
+def run(out, kind, seed, budget, *, binary=BIN, probe=None):
     path = out / f"{kind}-{seed}-{budget}"
-    cmd = list(map(str, [BIN, MODEL, PROMPTS[kind], path, "--heun", "--views", 3,
+    cmd = list(map(str, [binary, MODEL, PROMPTS[kind], path, "--heun", "--views", 3,
                          "--size", 512, "--strict", "--iterations", budget,
                          "--seed", seed, "--threads", 2, "--steps", 20]))
+    if probe is not None:
+        cmd.extend(["--probe", probe])
     row = dict(kind=kind, seed=seed, budget=budget, argv=cmd, hit=False, status="unknown")
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
@@ -47,7 +49,9 @@ def run(out, kind, seed, budget):
             row["status"] = "reject"
         return dict(row, code=proc.returncode, reason=proc.stderr)
     report = json.loads((path/"report.json").read_text())
-    if report["collision"]["status"] != "PASS" or report["diagnostic_only"]:
+    if report.get("probe") != probe or report["diagnostic_only"] != (probe is not None):
+        return dict(row, reason="unexpected probe or publication mode")
+    if report["collision"]["status"] != "PASS":
         return dict(row, reason="unverified output")
     mesh = path/"mesh.obj"
     return dict(row, **evaluate(kind, trimesh.load_mesh(mesh, process=False)), status="static_pass",
