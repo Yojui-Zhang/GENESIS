@@ -55,3 +55,24 @@ def test_refuse_invalid_request(tmp_path, source, error):
                           keys, "0"*64 if error == "mask" else digest(keys), dest,
                           "1" if error == "budget" else "100000"], capture_output=True)
     assert run.returncode == 1 and not dest.exists() and not list(tmp_path.glob("out.stage-*"))
+
+
+def test_paths_are_not_layer_authority():
+    from scripts.audit_nested_paths import path_counts
+    old = np.array([[0., 0, 0], [1., 0, 0]])
+    new = np.array([[.5, 0, 0]])
+    up = np.array([[0., 0, 1]])
+    def check():
+        return path_counts(old, np.vstack((up, up)), np.array([0, 1]), 0, new, up)
+
+    # A real opening and a missing observation on a flat sheet can have
+    # identical point samples. This counterexample rules out auto-joining.
+    assert check()["paths"] == {"1": 1}
+    assert "authorized" not in check()
+    old[1, 2] = .05
+    assert check()["complete"]  # Independent parallel sheet, false positive.
+    assert not path_counts(old, np.vstack((up, -up)), np.array([0, 1]), 0, new, up)["complete"]
+    old[1, 2] = .5
+    assert not check()["complete"]
+    assert "unknown" in path_counts(old, np.vstack((up, up)), np.array([0, 1]), 0,
+                                    np.repeat(new, 1000, axis=0), np.repeat(up, 1000, axis=0))
