@@ -1,0 +1,68 @@
+"""CPU integration checks with the locally exported frozen research bundle."""
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+import pytest
+
+
+@pytest.fixture
+def native(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1]/"scripts"))
+    import check_sections as api
+    if not api.BIN.exists() or not api.BUNDLE.exists():
+        pytest.skip("run build_sections.sh and export_sections.py with the E2k–m checkpoints")
+    api.bundle()
+    return api
+
+
+def raw(api, work, req, *, model=None, sha=None):
+    path = work/"input.json"
+    path.write_text(req if isinstance(req, str) else json.dumps(req))
+    return subprocess.run([api.BIN, model or api.BUNDLE, sha or api.bundle(), path, work/"out"],
+                          timeout=20, text=True, capture_output=True)
+
+
+def test_live_seeded_static_replay_and_protection(native, tmp_path):
+    req = native.request(17, 9, (2, 1.1))
+    a = native.run(tmp_path/"first", req)
+    b = native.run(tmp_path/"again", req)
+    assert a["mesh_sha256"] == b["mesh_sha256"] and a["field_sha256"] == b["field_sha256"]
+    assert a["components"] == [0] and abs(a["span"][2]-9) < .5
+    assert a["static"]["status"] == "PASS" and a["world_commit"] is False
+    assert raw(native, tmp_path, req).returncode == 0
+    receipt = (tmp_path/"out/report.json").read_bytes()
+    assert raw(native, tmp_path, native.request(43, "flat")).returncode == 1
+    assert (tmp_path/"out/report.json").read_bytes() == receipt
+    assert not list(tmp_path.glob("*.stage-*"))
+
+
+def test_topology_reject_and_budget_unknown(native, tmp_path):
+    r = native.run(tmp_path/"leak", native.request(17, "tall", (2.9, 1.2), (1, 0)))
+    assert r["status"] == "FAIL" and not r["topology"] and r["static"]["status"] == "PASS"
+    u = native.run(tmp_path/"limit", native.request(17, "tall", (2, 1.1), max_tests=1))
+    assert u["status"] == "UNVERIFIED" and u["static"]["unverified"]
+    assert not list(tmp_path.rglob("*.obj"))
+
+
+def test_manifest_before_use(native, tmp_path):
+    req = native.request(29, "flat", (1.1, 2))
+    assert raw(native, tmp_path, req, sha="0"*64).returncode == 1
+    model = tmp_path/"broken"
+    shutil.copytree(native.BUNDLE, model)
+    bad = model/"scaled-29.onnx"
+    bad.write_bytes((model/"scaled-17.onnx").read_bytes())
+    result = raw(native, tmp_path, req, model=model)
+    assert result.returncode == 1 and "digest mismatch" in result.stderr
+    assert not (tmp_path/"out").exists() and not list(tmp_path.glob("*.stage-*"))
+
+
+def test_invalid_or_ambiguous_requests(native, tmp_path):
+    req = native.request(17, "flat", (1.6, 1.6))
+    for bad in (dict(seed=1), dict(height=19), dict(axes=[0, 2]), dict(center=[2, 1]),
+                dict(format="next"), dict(profile="fixed"), dict(height=True), dict(max_tests=0),
+                dict(command="ignored"), dict(axes=[2, "1"]), dict(height=float("nan"))):
+        assert raw(native, tmp_path, req | bad).returncode == 1
+    assert raw(native, tmp_path, '{"seed": 17,'+json.dumps(req)[1:]).returncode == 1
+    assert not (tmp_path/"out").exists()

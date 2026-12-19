@@ -88,3 +88,9 @@ target_compile_definitions(genesis-refine-probe PRIVATE GENESIS_REFINE_PROBE)
 target_compile_features(genesis-refine-probe PRIVATE cxx_std_17)
 target_include_directories(genesis-refine-probe PRIVATE "${ORT_ROOT}/include" "${VTK_HEADERS}")
 target_link_libraries(genesis-refine-probe PRIVATE ${runtime_libs})
+
+# Research-only G2 request endpoint, separate from E0 production binaries.
+add_executable(genesis-sections EXCLUDE_FROM_ALL sections.cpp surface.cpp)
+target_compile_features(genesis-sections PRIVATE cxx_std_17)
+target_include_directories(genesis-sections PRIVATE "${ORT_ROOT}/include" "${VTK_HEADERS}")
+target_link_libraries(genesis-sections PRIVATE ${runtime_libs} genesis-contact)

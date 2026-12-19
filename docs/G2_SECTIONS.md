@@ -46,3 +46,24 @@ Q 以實際 OBJ 高度與請求相差 ≤.5 格、單一正向封閉體及正確
 ## E2n 事前固定 · 原生化與逐件對拍
 
 保留三組 prior、fixed、scaled 權重，離線匯出獨立 ONNX，清單及模型摘要配對。原生 C++17 / ORT CPU 重做 E2l 的 216 次、E2m 請求組 60 次及原實心 6 次，對拍 282 件。限 10 分鐘、512 MiB、每件 20 秒、兩執行緒。全部 24³ 場最大絕對差 ≤1e−5、零面符號一致，拓撲與原生靜態結果相符。既知三件不合拓撲必須拒絕，耗盡檢查回未知，錯配權重、非法數值、錯誤版本與覆寫需安全失敗。靜態通過僅允許觀察，指定尺寸精度分列，不寫世界。未達標留離線證據，定位跨端差異。
+
+### E2n 實測
+
+```bash
+bash scripts/build_sections.sh
+# 本機已匯出。另驗請用新目錄，確認 manifest 摘要後才能接到入口。
+.venv/bin/python scripts/export_sections.py workspace/ed workspace/ed/section-model-new
+sha256sum -c configs/studio_sections.sha256
+timeout 600 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 VTK_SMP_MAX_THREADS=2 .venv/bin/python scripts/check_sections.py workspace/ed workspace/ed/e2n-new
+bash scripts/test.sh tests/test_sections.py tests/test_sections_native.py
+```
+
+獨立建置 build/ed，模型留在 workspace/ed/section-model，合計 860 KiB。ONNX 只支援固定批次（prior 1×128，編輯器 576×2），匯出時 len(tensor) 追蹤警告適用，沒有宣稱動態批次。原生程式讀受信摘要、嚴格檢查請求、產生場、抽面及呼叫接觸檢查，通過才寫 mesh.obj。拒絕及未知僅保存診斷與場。無世界提交。
+
+`workspace/ed/e2n/scores.json` 摘要 `3a95fa0988b144ea96d6f8f8b858e0c8cdfef30bfa6bd09b5aafabb1aa2fd0a7`。282/282 一致，最大場差 3.2783e−7、符號差 0，279 通過靜態及拓撲，三筆側壁錯誤拒絕。原生單次含載入平均 39.54 ms，最高 31560 KiB。整輪 31.30 秒、42 MiB 輸出。九項相關測試含錯綁、限額未知和拒絕不發布。後續改動同一入口須重跑矩陣。
+
+## E3a 事前固定 · 有向薄片的等額 QEF 分配
+
+固定 [B33](G2_DENSITY.md) 的 20 件 × 17/29/43、GXD1、GXL1、格距、原網格、保護與量測。這是已知開發集，沒有新增服裝訓練。每件僅求解 floor(原合格單片中心數 / 4) 個 QEF，兩組完全相同。均勻組取有序格列表等距中點。自適應組只讀已知交點、法線及當前中心，按中心對相鄰切平面的平均平方殘差遞減分配，平手依格序。選擇必須在求解前完成，不得讀來源真值、B33 位移或事後 gain。鎖格和多層片不得參加。報排序及解碼總成本，不主張等牆鐘時間。
+
+Q 保持原拓撲、量測點與邊界。D 以 B33 雙向平均距離、B34 固定點 F@5mm、另報逐件退步、越界及重採樣。S 沿用 CGAL 檢查，失敗回原網格，計零收益。每種子自適應相對均勻兩個方向平均距離均降、平均固定點 F5 不降、無新增保護失敗、拒絕或未知才保留為候選。每件求解次數須匹配，原網格與每筆採用提案均需和凍結全額解一致。CPU 120 次、每次解碼限 120 秒、總計 20 分鐘、1 GiB、每程序峰值 512 MiB。已知表面重建與新造物分開驗證。E3b 另測生成時神經查詢分配。
