@@ -79,3 +79,40 @@ def test_isolated_probe_requires_strict(tmp_path):
         p = subprocess.run([folder/exe, "missing", "prompt", dest, *options],
                            capture_output=True, text=True, timeout=10)
         assert p.returncode == 1 and error in p.stderr and not dest.exists()
+
+
+def test_condition_checks_and_split_integrity(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from study_conditions import target_checks, verify
+    from genesis_lite.gre.data import digest
+
+    source = tmp_path/"manifest"
+    source.write_text("original")
+    pin = {str(source):digest(source)}
+    verify(pin)
+    source.write_text("changed")
+    with pytest.raises(ValueError, match="input changed"):
+        verify(pin)
+    targets = dict(coarse=dict(rejected="no surface"),
+                   fine=dict(euler=[0], xyz=[1,1,.3]),
+                   critic=dict(euler=[0,0], xyz=[1,1,.3]))
+    checks = target_checks("ring", targets)
+    assert not checks["coarse"]["hit"] and checks["fine"]["hit"]
+    assert not checks["critic"]["hit"]
+
+
+def test_condition_direction_does_not_imply_hits(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from study_conditions import summarize, VARIANTS, SEEDS
+
+    rows = [dict(variant=v, kind=k, seed=s, budget=b, hit=k=="ring" and v=="original",
+                 status="static_pass", ratio=1.1 if k=="column" else .9)
+            for v, group in VARIANTS.items() for b in (0,8) for k in group for s in SEEDS]
+    summary = summarize(rows)
+    assert summary[8]["directional"] == 3 and summary[8]["both"] == 0
+    assert summary[8]["stable"] == 0 and summary[8]["hits"]["original"]["ring"] == 3
+    rows[-1].update(status="unknown")
+    del rows[-1]["ratio"]
+    assert summarize(rows)[8]["directional"] == 2
+    with pytest.raises(ValueError, match="duplicate"):
+        summarize(rows[:-1]+rows[:1])

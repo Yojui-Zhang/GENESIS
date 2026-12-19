@@ -15,26 +15,30 @@ BIN = Path("build/runtime/bin/genesis-run")
 MODEL = Path("workspace/production-wtjButX4/deploy")
 
 
-def evaluate(kind, mesh):
-    x, y, z = map(float, mesh.extents)
+def shape_checks(kind, xyz, solid, euler):
+    x, y, z = map(float, xyz)
     if min(x, y, z) <= 0:
         raise ValueError("degenerate mesh")
     ratio = z / max(x, y)
     failures = []
-    if not mesh.is_volume or mesh.body_count != 1:
+    if not solid:
         failures.append("solid")
-    if mesh.euler_number != (0 if kind == "ring" else 2):
+    if euler != (0 if kind == "ring" else 2):
         failures.append("euler")
     if ((kind == "sphere" and max(x, y, z) / min(x, y, z) > 1.2)
             or (kind == "column" and ratio < 1.5) or (kind == "disk" and ratio > .5)):
         failures.append("proportions")
-    return dict(hit=not failures, failures=failures, xyz=[x, y, z], ratio=ratio,
-                euler=int(mesh.euler_number), pieces=int(mesh.body_count))
+    return dict(hit=not failures, failures=failures, xyz=[x, y, z], ratio=ratio, euler=int(euler))
 
 
-def run(out, kind, seed, budget, *, binary=BIN, probe=None):
+def evaluate(kind, mesh):
+    solid = mesh.is_volume and mesh.body_count == 1
+    return dict(shape_checks(kind, mesh.extents, solid, mesh.euler_number), pieces=int(mesh.body_count))
+
+
+def run(out, kind, seed, budget, *, binary=BIN, probe=None, prompt=None):
     path = out / f"{kind}-{seed}-{budget}"
-    cmd = list(map(str, [binary, MODEL, PROMPTS[kind], path, "--heun", "--views", 3,
+    cmd = list(map(str, [binary, MODEL, PROMPTS[kind] if prompt is None else prompt, path, "--heun", "--views", 3,
                          "--size", 512, "--strict", "--iterations", budget,
                          "--seed", seed, "--threads", 2, "--steps", 20]))
     if probe is not None:

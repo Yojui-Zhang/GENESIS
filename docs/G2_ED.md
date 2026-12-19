@@ -87,3 +87,18 @@ timeout 300 .venv/bin/python scripts/study_refinement.py workspace/ed/repeat-e2b
 沿 baseline-8 實際路徑逐一讀取候選（含未選及未改變，非獨立樣本）。球 36 個候選最小軸比 1.634，柱 36 個最高比 1.206，盤 48 個最低比 .588。沒有可透過原路徑重排而直接選出的比例合格候選。其他搜尋路徑仍未知。三組變體均未增加命中，依 §8 停止改精修步幅和取勝順序。保留原預設及 E0，下一個問題 E2c 為上游條件與資料覆蓋。先核對固定權重的訓練來源及比例分布、測提示改寫和方向對比，再決定是否值得重新訓練。禁止使用四個提示作特例補丁。
 
 原生探針與正常入口分開編譯，70 項相關測試通過，E0 重播 check-fg4cno8P 通過。E1 三張、E2b 八張固定視角截圖留在 workspace/ed/e2b-e1-screens 與 workspace/ed/e2b-e2b-screens。Studio 預設顯示第一個環形案例，亦可選另外十一組。所有結果限 E2a 開發診斷，不涉及未見測試集、正式升級或新權重。
+
+## E2c 事前固定 · 提示改寫與比例控制
+
+核對 E0 部署、production.pt 內嵌 base/expected、兩份訓練報告及 geometry/manifest.jsonl。只讀 train 的 24³ 場，列出每類不同文字數、負值格外框高寬比範圍，另計切分筆數。以既有 text_features 計算 128 維詞與字元三連組雜湊特徵的餘弦，報最近訓練提示、原句與改寫相似度，只分析關聯。禁讀 val/test 幾何，無訓練。
+
+沿 E2b baseline 探針、strict、E2a 四項必要條件與種子 17/29/43、Heun 20 步、零輪和最多八輪。每列依序為原句、改寫、簡述。末兩列簡述只改一詞，專測高矮控制。
+
+| 類別 | original | rewrite | short |
+|---|---|---|---|
+| ring | round ring with a central hole | circular hoop with a hole in the middle | torus |
+| sphere | solid sphere | perfectly round solid ball | sphere |
+| column | tall vertical cylinder | upright elongated cylinder | tall cylinder |
+| disk | flat horizontal disk | thin flat circular disc | flat cylinder |
+
+共 72 次，每次 2 執行緒 30 秒，全輪 5 分鐘、256 MiB。原句 24 個 OBJ 必須重現 E2a。先報文字特徵、coarse/fine/critic 抽面，再報 0/8 輪各組必要條件命中，失敗未知計零。直接抽面只測分量、Euler 與比例，沒有靜態放行權。改寫穩定要求同類三種說法皆達標；方向比較要求同種子 tall 高寬比嚴格大於 flat，另報兩者同時達標。種子不當作獨立文字樣本。若資料內缺同類比例反差且上游目標未達標，先補配對資料與獨立驗證，禁止直接長訓、按名稱套模板或升級現有部署。
