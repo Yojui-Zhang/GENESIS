@@ -67,3 +67,66 @@ def test_explicit_condition_is_unit_and_template_invariant(pairs):
     for c in ("unknown",pairs.prompts("test","flat-bored")[0]):
         with pytest.raises(ValueError):
             attribute_features([c],128,"cpu")
+
+
+def test_differences_are_paired_and_train_only(pairs):
+    from types import SimpleNamespace
+    from study_pairs import difference_masks, difference_loss
+    import torch
+
+    rows = [SimpleNamespace(id=f"base-00-{v}-0",split="train") for v in pairs.VARIANTS]
+    mask,_ = next(pairs.footprints())
+    fields = torch.tensor(np.stack([pairs.make_field(mask,v) for v in pairs.VARIANTS]))
+    delta = difference_masks(rows,fields)
+    assert torch.equal(delta[:2],delta[2:])
+    assert delta[0].sum()==5*delta[1].sum()
+    pred = torch.zeros_like(fields,requires_grad=True)
+    loss = difference_loss(pred,fields,delta)
+    assert loss.item()==pytest.approx(.05)
+    loss.backward()
+    assert (pred.grad[~delta]==0).all()
+    assert (pred.grad[:2][delta[:2]]>0).all()
+    assert (pred.grad[2:][delta[2:]]<0).all()
+    assert torch.allclose(pred.grad.abs().flatten(1).sum(1),torch.full((4,),.25))
+    with pytest.raises(ValueError):
+        difference_masks(rows,torch.zeros_like(fields))
+    rows[0].split="val"
+    with pytest.raises(ValueError):
+        difference_masks(rows,fields)
+
+
+def test_bore_success_requires_clearance_and_no_regression(pairs):
+    from copy import deepcopy
+    from study_pairs import compare_bores
+    old = dict(seed=17,init="a",order="b",steps=144,parameters=25361,hit=1,
+               rows=[dict(variant=v,prompt=v,status="static_pass",height=True,
+                          topology=v.endswith("solid"),hit=v.endswith("solid"))
+                     for v in ("flat-solid","flat-bored")],seen={"rows":[]})
+    new = deepcopy(old)
+    new["rows"][1].update(topology=True,hit=True,clear=False)
+    new["hit"]=2
+    assert not compare_bores(old,new)["improved"]
+    new["rows"][1]["clear"]=True
+    assert compare_bores(old,new)["improved"]
+    new["rows"][0]["height"]=False
+    assert not compare_bores(old,new)["improved"]
+    new["rows"][0]["height"]=True
+    new["seen"]["rows"].append(dict(status="unknown"))
+    assert not compare_bores(old,new)["improved"]
+
+
+def test_center_requires_all_four_columns_strictly_positive(pairs,tmp_path):
+    from study_pairs import bore_checks
+    run = {"rows":[],"seen":{"rows":[]}}
+    for variant in pairs.VARIANTS:
+        field = np.ones((24,24,24),dtype="<f4")
+        if variant=="flat-bored":
+            field[11,12,23]=0
+        for group,prefix in ((run,""),(run["seen"],"seen-")):
+            field.tofile(tmp_path/f"{prefix}{variant}-0.f32")
+            group["rows"].append(dict(variant=variant,template=0,status="static_pass",hit=True))
+    bore_checks(tmp_path,run)
+    for group in (run,run["seen"]):
+        assert group["hit"]==3
+        assert group["rows"][2]["clear"]
+        assert not group["rows"][3]["clear"]
