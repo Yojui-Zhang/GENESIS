@@ -130,3 +130,35 @@ def test_center_requires_all_four_columns_strictly_positive(pairs,tmp_path):
         assert group["hit"]==3
         assert group["rows"][2]["clear"]
         assert not group["rows"][3]["clear"]
+
+
+def test_fourier_table_is_fixed_width_and_scale_matched(pairs):
+    from study_pairs import GeometryConfig, SpatialPrior, fourier_coords
+    import torch
+    cfg = GeometryConfig(channels=8,conditioning="spatial_anchor")
+    model = SpatialPrior(cfg)
+    x = model.coords
+    y = fourier_coords(x)
+    dims = (-3,-2,-1)
+    assert y.shape==x.shape and not y.requires_grad and not torch.allclose(x,y)
+    assert y.mean(dims).abs().max()<1e-6
+    torch.testing.assert_close(y.square().mean(dims),x.square().mean(dims))
+    torch.testing.assert_close(y[:,0].transpose(1,2),y[:,1])
+    model.register_buffer("coords",y,persistent=True)
+    with pytest.raises(RuntimeError,match="coords"):
+        SpatialPrior(cfg).load_state_dict(model.state_dict())
+
+
+def test_frequency_gate_protects_both_baselines(pairs):
+    from copy import deepcopy
+    from study_pairs import compare_coordinates
+    base = dict(seed=17,init="a",order="b",steps=144,parameters=25361,hit=0,
+                field_iou=.6,rows=[dict(variant="flat-bored",prompt="a",status="static_pass",
+                                        height=True,topology=False,hit=False)],seen={"rows":[]})
+    candidate = deepcopy(base)
+    candidate["rows"][0].update(topology=True,clear=True,hit=True)
+    candidate["hit"]=1
+    assert compare_coordinates(base,base,candidate)["improved"]
+    stronger = dict(base,field_iou=.61)
+    assert not compare_coordinates(stronger,base,candidate)["improved"]
+    assert not compare_coordinates(base,stronger,candidate)["improved"]

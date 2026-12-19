@@ -37,16 +37,15 @@ class Study : public QWidget {
     QLabel *stats=label(""),*message=label("");
     QJsonArray cases;
     QString root;
-    bool refinement=false,conditions=false,paired=false,prior=false,attributes=false,difference=false;
+    bool refinement=false,conditions=false,paired=false,prior=false;
+    QStringList arms;
     void loadPairs(const QJsonObject& report){
         QStringList variants={"tall-solid","flat-solid","tall-bored","flat-bored"};
         if(prior){
             auto runs=report["runs"].toObject();
-            QStringList arms=difference ? QStringList{"attributes","delta"} :
-                             attributes ? QStringList{"text","attributes"} : QStringList{"single","multi"};
             side->addItems(arms);
             for(QString seed:{"17","29","43"}){
-                for(int i=0;i<(attributes?20:8);++i){
+                for(int i=0;i<(arms.first()=="single"?8:20);++i){
                     bool seen=i>=8;
                     int count=seen?3:2, index=seen?i-8:i;
                     QString variant=variants[index/count];
@@ -161,7 +160,7 @@ class Study : public QWidget {
                         .arg(prompt.left(80)).arg(score["ratio"].toDouble(),0,'f',3)
                         .arg(score["topology"].toBool()?"符合":"未符合")
                         .arg(score["height"].toBool()?"符合":"未符合"));
-                    if(difference && score.contains("clear"))
+                    if(score.contains("clear"))
                         message->setText(message->text()+(score["clear"].toBool()?"   /   中央暢通":"   /   中央堵塞"));
                 }
                 auto xyz=score["xyz"].toArray();
@@ -199,13 +198,29 @@ public:
     explicit Study(QString path){
         root=QFileInfo(path).canonicalPath();
         auto report=readJson(path);
-        conditions=report["format"]=="condition-probe-v1";
-        difference=report["format"]=="paired-difference-v1";
-        attributes=difference || report["format"]=="paired-attributes-v1";
-        prior=attributes || report["format"]=="paired-prior-v1";
-        paired=prior || report["format"]=="paired-solids-v1";
-        refinement=paired || conditions || report["format"]=="refine-probe-v1";
-        auto title=difference?"E2f  配對差異區監督":attributes?"E2e  文字與顯式屬性":prior?"E2d  條件場短訓驗證":paired?"E2d  合成訓練與驗證資料":conditions?"E2c  文字條件對照":refinement?"E2b  文字生成精修":"E1  已知網格重建";
+        auto format=report["format"].toString();
+        conditions=format=="condition-probe-v1";
+        QString title,selector;
+        if(format=="paired-fourier-v1"){
+            arms=QStringList{"delta","fourier"};
+            title="E2g  等寬多頻座標";selector="座標對照";
+        }else if(format=="paired-difference-v1"){
+            arms=QStringList{"attributes","delta"};
+            title="E2f  配對差異區監督";selector="損失對照";
+        }else if(format=="paired-attributes-v1"){
+            arms=QStringList{"text","attributes"};
+            title="E2e  文字與顯式屬性";selector="條件來源";
+        }else if(format=="paired-prior-v1"){
+            arms=QStringList{"single","multi"};
+            title="E2d  條件場短訓驗證";selector="訓練措辭";
+        }
+        prior=!arms.isEmpty();
+        paired=prior || format=="paired-solids-v1";
+        refinement=paired || conditions || format=="refine-probe-v1";
+        if(!prior){
+            title=paired?"E2d  合成訓練與驗證資料":conditions?"E2c  文字條件對照":refinement?"E2b  文字生成精修":"E1  已知網格重建";
+            selector=paired?"目標形狀":conditions?"用詞與輪數上限":refinement?"策略與輪數上限":"每軸格數";
+        }
         setWindowTitle(QString("GENESIS Studio   /   ")+title);
         resize(1060,780);
         setStyleSheet("QWidget {background:#10161f;color:#dae7ec;font:16px 'Noto Sans CJK TC';}"
@@ -217,7 +232,7 @@ public:
         if(paired)loadPairs(report);
         else if(refinement)loadRefinement(report);
         else {side->addItems({"32","64","128"});side->setCurrentIndex(1);}
-        bar->addWidget(label(difference?"損失對照":attributes?"條件來源":prior?"訓練措辭":paired?"目標形狀":conditions?"用詞與輪數上限":refinement?"策略與輪數上限":"每軸格數"));bar->addWidget(side);
+        bar->addWidget(label(selector));bar->addWidget(side);
         auto wire=new QCheckBox("線框");bar->addWidget(wire);
         auto reset=new QPushButton("重置視角");bar->addWidget(reset);
         connect(reset,&QPushButton::clicked,this,[this]{view->camera(22,15);});
@@ -227,7 +242,7 @@ public:
         if(!refinement){
             cases=report["cases"].toArray();
             if(report["format"]!="studio-ed-v1" || report["split"]!="val" || cases.size()!=36)
-                throw std::runtime_error("Expected E1, E2b, E2c, E2d, E2e or E2f scores.json");
+                throw std::runtime_error("Expected E1, E2b, E2c, E2d, E2e, E2f or E2g scores.json");
             for(auto value:cases){
                 auto row=value.toObject();
                 objects->addItem(row["id"].toString()+"   /   "+row["label"].toString());
@@ -235,7 +250,7 @@ public:
         }
         for(auto box:{objects,side})
             connect(box,qOverload<int>(&QComboBox::currentIndexChanged),this,[this]{refresh();});
-        if(attributes)objects->setCurrentIndex(6); // flat-bored, first unseen template
+        if(prior && arms.first()!="single")objects->setCurrentIndex(6); // flat-bored, first unseen template
         view->mode=1;view->camera(22,15);refresh();
     }
 };

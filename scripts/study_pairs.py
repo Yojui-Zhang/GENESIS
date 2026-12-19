@@ -79,17 +79,27 @@ def difference_loss(pred, target, mask):
     return (penalty.flatten(1).sum(1)/mask.flatten(1).sum(1)).mean()
 
 
+def fourier_coords(x):
+    dims = (-3,-2,-1)
+    y = x + .25*torch.cos(torch.pi*x) + .125*torch.cos(2*torch.pi*x)
+    y = y - y.mean(dims,keepdim=True)
+    return y * (x.square().mean(dims,keepdim=True)/y.square().mean(dims,keepdim=True)).sqrt()
+
+
 def fit(folder, ds, seed, val, arm=None):
-    encode = attribute_features if arm in ("attributes","delta") else text_features
+    encode = attribute_features if arm in ("attributes","delta","fourier") else text_features
     folder.mkdir()
     cfg = GeometryConfig(channels=8,conditioning="spatial_anchor")
     torch.manual_seed(seed)
     model = SpatialPrior(cfg)
+    if arm=="fourier":
+        # Persist this diagnostic buffer so plain SpatialPrior strict loading fails closed.
+        model.register_buffer("coords",fourier_coords(model.coords),persistent=True)
     init = hashlib.sha256(b"".join(p.detach().numpy().tobytes() for p in model.parameters())).hexdigest()
     opt = torch.optim.AdamW(model.parameters(),lr=.002)
     features = encode([r.prompt for r in ds.rows],cfg.text_dim,torch.device("cpu"))
     fields = torch.from_numpy(np.stack([ds[i][1] for i in range(len(ds))]))[:,None]
-    masks = difference_masks(ds.rows,fields) if arm=="delta" else None
+    masks = difference_masks(ds.rows,fields) if arm in ("delta","fourier") else None
     rng = torch.Generator().manual_seed(seed)
     order = hashlib.sha256()
     steps = 0
@@ -111,7 +121,8 @@ def fit(folder, ds, seed, val, arm=None):
     checkpoint = folder/"prior.pt"
     save_checkpoint(dict(config=cfg.model_dump(),state=model.state_dict(),seed=seed,
                          encoding="attributes" if encode is attribute_features else "text",
-                         difference=masks is not None,source=digest(ds.root/"manifest.jsonl"),steps=steps),checkpoint)
+                         difference=masks is not None,coordinates="fourier-v1" if arm=="fourier" else "xyz",
+                         source=digest(ds.root/"manifest.jsonl"),steps=steps),checkpoint)
     model.eval()
     scores = evaluate(folder,model,cfg,val,encode,"val","")
     if arm:
@@ -188,11 +199,22 @@ def compare_bores(a,b):
     return result
 
 
+def compare_coordinates(original,delta,candidate):
+    checks = {}
+    for name,base in (("attributes",original),("delta",delta)):
+        check = compare_bores(base,candidate)
+        check["iou_change"] = candidate["field_iou"]-base["field_iou"]
+        check["improved"] = check["improved"] and check["iou_change"]>=0
+        checks[name] = check
+    return dict(checks=checks,improved=all(c["improved"] for c in checks.values()))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("data",type=Path)
     p.add_argument("out",type=Path)
     modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--fourier",type=Path,metavar="E2F_SCORES")
     modes.add_argument("--difference",type=Path,metavar="E2E_SCORES")
     modes.add_argument("--attributes",type=Path,metavar="E2D_SCORES")
     a=p.parse_args()
@@ -201,17 +223,24 @@ def main():
     source = a.data/"scores.json"
     results = dict(format="paired-prior-v1",source=digest(source),runs={})
     arms = ARMS
-    reference = a.difference or a.attributes
+    reference = a.fourier or a.difference or a.attributes
     if reference:
         if results["source"]!="a3dd91c47fd3627bf215ae6d2b04f1858e9497b20f69974a61526f556c868cb7":
             raise ValueError("E2d dataset changed")
-        baseline = json.loads(reference.read_text())
-        expected = "paired-attributes-v1" if a.difference else "paired-prior-v1"
-        if baseline["source"]!=results["source"] or baseline["format"]!=expected:
-            raise ValueError("wrong E2d baseline")
-        arms = ("attributes","delta") if a.difference else ("text","attributes")
-        results.update(format="paired-difference-v1" if a.difference else "paired-attributes-v1",
-                       baseline=digest(reference))
+        raw = reference.read_bytes()
+        ref_hash = hashlib.sha256(raw).hexdigest()
+        if a.fourier:
+            if ref_hash!="d50aa0a61fd2f1fd1f70654b0ee276b6e46cb2a5bbddb239b6603affc4bc82e9":
+                raise ValueError("E2f baseline changed")
+            expected,study,arms = "difference","fourier",("delta","fourier")
+        elif a.difference:
+            expected,study,arms = "attributes","difference",("attributes","delta")
+        else:
+            expected,study,arms = "prior","attributes",("text","attributes")
+        baseline = json.loads(raw)
+        if baseline["source"]!=results["source"] or baseline["format"]!=f"paired-{expected}-v1":
+            raise ValueError("wrong paired baseline")
+        results.update(format=f"paired-{study}-v1",baseline=ref_hash)
     groups = datasets(a.data,json.loads(source.read_text()))
     a.out.mkdir(parents=True)
     for seed in SEEDS:
@@ -221,10 +250,12 @@ def main():
             data = "multi" if reference else arm
             runs[arm] = fit(folder,groups[data,"train"],seed,groups[data,"val"],
                             arm if reference else None)
+            if a.fourier:
+                bore_checks(folder,runs[arm])
             if reference and arm==arms[0]:
-                ref = baseline["runs"][str(seed)]["attributes" if a.difference else "multi"]
+                ref = baseline["runs"][str(seed)]["multi" if a.attributes else arm]
                 compare(ref,runs[arm])
-                if ref["rows"]!=runs[arm]["rows"] or (a.difference and ref["seen"]!=runs[arm]["seen"]):
+                if ref["rows"]!=runs[arm]["rows"] or (not a.attributes and ref["seen"]!=runs[arm]["seen"]):
                     raise ValueError("baseline replay mismatch")
             if a.difference:
                 bore_checks(folder,runs[arm])
@@ -232,8 +263,12 @@ def main():
             print(seed,arm,{k:v for k,v in runs[arm].items() if k not in ("rows","seen","init","order","checkpoint")},flush=True)
             if sum(f.stat().st_size for f in a.out.rglob("*") if f.is_file())>256*2**20:
                 raise RuntimeError("disk limit")
-        judge = compare_bores if a.difference else compare
-        runs["comparison"] = judge(runs[arms[0]],runs[arms[1]])
+        if a.fourier:
+            runs["comparison"] = compare_coordinates(baseline["runs"][str(seed)]["attributes"],
+                                                     runs["delta"],runs["fourier"])
+        else:
+            judge = compare_bores if a.difference else compare
+            runs["comparison"] = judge(runs[arms[0]],runs[arms[1]])
         results["runs"][seed]=runs
     results["advance"]=all(r["comparison"]["improved"] for r in results["runs"].values())
     if digest(source)!=results["source"]:
