@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ ${1:-} == --help ]]; then echo "bash scripts/studio.sh [--open WORK/world | --check NEW_DIRECTORY]"; exit 0; fi
+if [[ ${1:-} == --help ]]; then echo "bash scripts/studio.sh [--open WORK/world | --study scores.json [--capture NEW_DIR] | --check NEW_DIRECTORY]"; exit 0; fi
 for tool in genesis-run genesis-outfit genesis-check; do
     if [[ ! -x "build/runtime/bin/$tool" ]]; then
         echo 'Run bash scripts/build_runtime.sh first.' >&2

@@ -30,6 +30,95 @@ QLabel* label(QString text,QString style={}){
     auto l=new QLabel(text);l->setTextFormat(Qt::PlainText);l->setWordWrap(true);l->setStyleSheet(style);return l;
 }
 
+// A read-only comparison of OFFLINE observations. No intents or asset commits.
+class Study : public QWidget {
+    View* view=new View;
+    QComboBox *objects=new QComboBox,*side=new QComboBox;
+    QLabel *stats=label(""),*message=label("");
+    QJsonArray cases;
+    QString root;
+    void refresh(){
+        view->hide();
+        stats->clear();
+        auto row=cases.at(objects->currentIndex()).toObject();
+        QString id=row["id"].toString(),n=side->currentText();
+        auto score=row["methods"].toObject()[n].toObject();
+        auto status=score["status"].toString();
+        if(status!="valid" && status!="invalid"){
+            message->setText(status+"   "+score["reason"].toString());
+            return;
+        }
+        try{
+            auto dir=root+"/"+id+"/"+n;
+            auto path=dir+"/mesh.obj";
+            if(!QRegularExpression("^njc-household-[0-9]{5}$").match(id).hasMatch() ||
+               QFileInfo(dir).canonicalFilePath()!=dir || QFileInfo(path).isSymLink() ||
+               !QFileInfo(path).isFile() || QFileInfo(path).size()>512LL*1024*1024 ||
+               hashFile(path)!=score["mesh"].toString() || score["mesh"].toString().size()!=64)
+                throw std::runtime_error("Invalid study path or mesh digest");
+            auto mesh=layer::loadMesh(path.toStdString());
+            if(int(mesh.faces.size())!=score["faces"].toInt())
+                throw std::runtime_error("Wrong face count");
+            view->load(std::move(mesh),{},dir,true);
+            view->show();
+            auto match=score["match"].toBool();
+            message->setStyleSheet(match?"color:#69dfbf":"color:#ffb278");
+            message->setText(QString("靜態 %1   ·   分量 %2 → %3    Euler %4 → %5    /    %6")
+                .arg(status).arg(row["pieces"].toInt()).arg(score["pieces"].toInt())
+                .arg(row["euler"].toInt()).arg(score["euler"].toInt())
+                .arg(match?"兩項相符":"未保留或無效"));
+            stats->setText(QString("%1 面    /    輪廓 IoU %2    /    F@0.25% %3    /    法線 %4°    /    GXD1 %5 KiB")
+                .arg(score["faces"].toInt()).arg(score["silhouette"].toDouble(),0,'f',4)
+                .arg(score["f025"].toDouble(),0,'f',4).arg(score["degrees"].toDouble(),0,'f',2)
+                .arg(score["bytes"].toDouble()/1024,0,'f',1));
+        }catch(const std::exception& e){message->setText(e.what());}
+    }
+public:
+    void capture(const QString& dest,int index=0){
+        if(index==0 && !QDir().mkdir(dest))throw std::runtime_error("new screenshot directory required");
+        side->setCurrentIndex(index);
+        QTimer::singleShot(450,this,[this,dest,index]{
+            auto file=dest+"/"+side->currentText()+".png";
+            if(!view->isVisible() || !view->isValid() || !windowHandle()->screen()->grabWindow(winId()).save(file)){
+                std::cerr<<message->text().toStdString()<<std::endl;
+                qApp->exit(2);return;
+            }
+            if(index+1==side->count())qApp->quit();
+            else capture(dest,index+1);
+        });
+    }
+    explicit Study(QString path){
+        setWindowTitle("GENESIS Studio   /   E1");
+        resize(1060,780);
+        setStyleSheet("QWidget {background:#10161f;color:#dae7ec;font:16px 'Noto Sans CJK TC';}"
+                      "QComboBox,QPushButton{background:#25364a;padding:7px;}");
+        auto layout=new QVBoxLayout(this);
+        layout->addWidget(label("GENESIS   /   E1      已知網格重建    ·    OFFLINE    ·    唯讀，無世界提交","color:#68e5c6"));
+        auto bar=new QHBoxLayout;layout->addLayout(bar);
+        bar->addWidget(objects,1);
+        side->addItems({"32","64","128"});side->setCurrentIndex(1);
+        bar->addWidget(label("每軸格數"));bar->addWidget(side);
+        auto wire=new QCheckBox("線框");bar->addWidget(wire);
+        auto reset=new QPushButton("重置視角");bar->addWidget(reset);
+        connect(reset,&QPushButton::clicked,this,[this]{view->camera(22,15);});
+        connect(wire,&QCheckBox::toggled,this,[this](bool on){view->mode=on?2:1;view->update();});
+        layout->addWidget(message);layout->addWidget(view,1);layout->addWidget(stats);
+        layout->addWidget(label("左鍵旋轉    /    右鍵平移    /    滾輪縮放    ·    切換解析度時保留相機"));
+        root=QFileInfo(path).canonicalPath();
+        auto report=readJson(path);
+        cases=report["cases"].toArray();
+        if(report["format"]!="studio-ed-v1" || report["split"]!="val" || cases.size()!=36)
+            throw std::runtime_error("Expected E1 validation scores.json");
+        for(auto value:cases){
+            auto row=value.toObject();
+            objects->addItem(row["id"].toString()+"   /   "+row["label"].toString());
+        }
+        for(auto box:{objects,side})
+            connect(box,qOverload<int>(&QComboBox::currentIndexChanged),this,[this]{refresh();});
+        view->mode=1;view->camera(22,15);refresh();
+    }
+};
+
 class Studio : public QWidget {
     QProcess process;
     QElapsedTimer clock;
@@ -266,6 +355,14 @@ public:
         top->addWidget(label("GENESIS   /   STUDIO","font-size:22px;font-weight:bold;color:#68e5c6"));
         top->addWidget(label("    PoC    0.1     ·     本機研究環境","color:#95aabe"));
         top->addStretch();top->addWidget(status);
+        button(top,"E1 重建對照",[this]{
+            auto path=QFileDialog::getOpenFileName(this,"E1 scores.json","workspace/ed","scores.json");
+            if(path.isEmpty())return;
+            try{
+                auto study=new Study(path);
+                study->setAttribute(Qt::WA_DeleteOnClose);study->show();
+            }catch(const std::exception& e){log(e.what());}
+        });
         button(top,"截圖",[&]{QString p="workspace/studio/"+token()+".png";log(screenShot(p)?p:"截圖失敗");});
         button(top,"開啟產物",[&]{QDesktopServices::openUrl(QUrl::fromLocalFile(QDir(folder.isEmpty()?"workspace/studio":folder).absolutePath()));});
         auto body=new QHBoxLayout;root->addLayout(body,1);body->setSpacing(18);
@@ -355,6 +452,13 @@ int main(int argc,char** argv){
     QSurfaceFormat format;format.setDepthBufferSize(24);format.setSamples(4);
     format.setVersion(2,1);QSurfaceFormat::setDefaultFormat(format);
     QApplication app(argc,argv);
+    if((argc==3 || (argc==5 && QString(argv[3])=="--capture")) && QString(argv[1])=="--study"){
+        try{
+            Study study(argv[2]);study.show();
+            if(argc==5)study.capture(argv[4]);
+            return app.exec();
+        }catch(const std::exception& e){std::cerr<<e.what()<<std::endl;return 1;}
+    }
     Studio window;window.show();
     if(argc==3 && QString(argv[1])=="--check")window.demo(argv[2]);
     else if(argc==3 && QString(argv[1])=="--open")window.reopen(argv[2]);

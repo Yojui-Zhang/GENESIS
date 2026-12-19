@@ -17,7 +17,7 @@ public:
     void camera(float angle,float elevation){
         yaw=angle;pitch=elevation;zoom=1;pan={};update();
     }
-    void load(Mesh next,const QJsonArray& links,const QString& folder){
+    void load(Mesh next,const QJsonArray& links,const QString& folder,bool fixedFrame=false){
         std::vector<QVector3D> paint(next.points.size(),QVector3D(.46,.78,.82));
         if(!links.empty()){
             auto rgb=layer::read<float>((folder+"/color.f32").toStdString(),3*paint.size());
@@ -46,10 +46,14 @@ public:
             if(a>=0 && n>0 && a<=int(parts.size())-n)
                 std::fill_n(parts.begin()+a,n,QVector3D(c.redF(),c.greenF(),c.blueF()));
         }
+        first=count=0;
+        if(fixedFrame){
+            // Household coordinates share a normalized origin and a 1.6 longest axis.
+            center={};radius=1;update();return;
+        }
         center=(lo+hi)*.5;
         auto span=hi-lo;
         radius=.61f*std::max({span.x(),span.y(),span.z()});
-        first=count=0;
         camera(links.empty()?25:15,links.empty()?35:7);
     }
 protected:

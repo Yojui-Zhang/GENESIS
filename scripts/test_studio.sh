@@ -2,6 +2,9 @@
 # Real Qt interaction in an isolated display. Only the evidence audit uses Python.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+if [[ ${1:-} == --e0 ]]; then
+    sha256sum --quiet -c configs/studio_e0.sha256
+fi
 mkdir -p workspace/studio
 root=$(mktemp -d workspace/studio/check-XXXXXXXX)
 echo "$root"
@@ -10,7 +13,7 @@ timeout 180 xvfb-run -a -s '-screen 0 1500x960x24' env LIBGL_ALWAYS_SOFTWARE=1 \
 world=$(awk '$1=="create"{print $2"/world"}' "$root/actions.log")
 build/runtime/bin/genesis-outfit verify "$world" | tee "$root/history.log"
 build/runtime/bin/genesis-glb "$world/r000002" "$root/edited.glb"
-python3 - "$root" <<'PY'
+python3 - "$root" "${1:-}" <<'PY'
 from pathlib import Path
 from collections import Counter
 import json, hashlib, sys
@@ -52,6 +55,25 @@ for k, row in after.items():
     if v1[i:j] != v2[i:j]:
         moved.add(k)
 assert moved == {"head", "glasses", "hat"}, moved
+if sys.argv[2] == "--e0":
+    frozen = Path("workspace/studio/check-bxJ6rYRh/actions.log")
+    for line in frozen.read_text().splitlines():
+        action, run, asset = line.split()
+        old = json.loads((Path(run)/"result.json").read_text())
+        new = cases[action][1]
+        for key in ("action", "binary_sha256", "manifest_sha256", "exit", "observed", "mesh_sha256"):
+            assert old.get(key) == new.get(key), (action, key)
+        if action in ("create", "object"):
+            assert old["argv"][:2] + old["argv"][3:] == new["argv"][:2] + new["argv"][3:]
+        if action in ("color", "pose", "reject"):
+            def intent(record):
+                event = json.loads(Path(record["argv"][-1]).read_text())
+                del event["event_id"]
+                return event
+            assert intent(old) == intent(new)
+        if action in ("create", "color", "pose"):
+            assert (Path(asset)/"color.f32").read_bytes() == (cases[action][0]/"color.f32").read_bytes()
+    print("E0 PASS · frozen requests, geometry, colors, exit states")
 edges = Counter()
 points = faces = 0
 for line in (cases["object"][0]/"mesh.obj").read_text().splitlines():
