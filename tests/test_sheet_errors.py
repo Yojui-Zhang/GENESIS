@@ -97,3 +97,19 @@ def test_bridge_upper_bound_includes_isolated_intermediate_hits():
     row = compare_arcs(chain, np.array([1, 0, 3, 2, -1, -1, -1, -1]), np.zeros(3, bool))
     assert row["pieces"] == 2 and row["visible_floor"] == 1
     assert row["bridge_accepted"] == 2
+
+
+def test_rewire_locks_and_no_false_component_gain():
+    from scripts.audit_sheet_errors import graph
+    from scripts.audit_sheet_rewire import candidates, outcome, proposals
+    truth = four_hits([3, 2, 1, 0])
+    labels, sizes = graph(truth.hit, np.array([1, 0, 3, 2]), 4)
+    key = int(truth.face[0])
+    assert candidates(truth, labels) == [key]
+    assert candidates(truth, labels, locked=[key]) == []
+    assert outcome(truth, truth.mate, labels, sizes) == dict(split=2, lost=0, pieces=2)
+    assert outcome(truth, np.array([3, -1, -1, 0]), labels, sizes) == dict(split=2, lost=2, pieces=1)
+    assert candidates(truth, *graph(truth.hit, truth.mate, 4)[:1]) == []
+    assert candidates(four_hits([2, 3, 0, 1]), labels) == []
+    assert list(proposals([1, 2])) == [(1,), (2,), (1, 2)]
+    assert len(list(proposals([1, 2, 3]))) == 7
