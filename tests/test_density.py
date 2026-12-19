@@ -41,3 +41,32 @@ def test_keep_clean_output_and_ignore_reference_quality():
     assert r["C"]["attempts"] == 3 and not r["C"]["passes"]
     with pytest.raises(ValueError):
         compare(low, high[::-1])
+
+
+def test_retention_protects_small_component_and_orientation():
+    import numpy as np
+    import trimesh
+    from scripts.audit_density_retention import retention
+
+    mesh = trimesh.Trimesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], process=False)
+    points = np.array([[.1, .1, 0], [.2, .1, 0], [.1, .3, .004], [.1, .4, .004]])
+    normals = np.tile([0., 0., 1.], (4, 1))
+    groups = np.array([1, 1, 2, 2])
+    assert retention(points, normals, groups, mesh, 1)["keep"]
+    lost = retention(points, normals, groups, mesh, 2)
+    assert not lost["keep"] and lost["parts"][1]["distant"] == 2
+    normals[2:] *= -1
+    flipped = retention(points, normals, groups, mesh, 1)
+    assert not flipped["keep"] and flipped["parts"][1]["reversed"] == 2
+    with pytest.raises(ValueError):
+        retention(points, normals, groups, mesh, float("nan"))
+
+
+def test_frozen_geometry_allows_only_cost_drift():
+    from scripts.compare_density import evidence_digest
+    doc = dict(binary="exe", cases=[sample()])
+    original = evidence_digest(doc)
+    doc["cases"][0].update(scan_wall_ms=8, peak_kib=100)
+    assert evidence_digest(doc) == original
+    doc["cases"][0]["pieces"] = 1
+    assert evidence_digest(doc) != original

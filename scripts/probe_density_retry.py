@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from time import monotonic
 
-from compare_density import accept, change, retry, summary
+from compare_density import accept, change, evidence_digest, retry, summary
 from genesis_lite.gre.data import digest
 from genesis_lite.io import atomic_bytes
 from probe_density_cohort import measure
@@ -53,15 +53,16 @@ def main():
     for key in ("train", "weights", "b11", "development", "out"):
         p.add_argument(key, type=Path)
     args = p.parse_args()
+    development_sha = digest(args.development)
+    dev = json.loads(args.development.read_text())
     if (digest(args.train) != "925fee1d08b08bbb07a1a575830a9a1d58837b2f7e82cc2e2ca3bbf388c9e1a4"
-            or digest(args.development) != "f540fc3ab1e2a73c91eb53db4d4dddb6d22db5824ad7349fcaa5f1b92c82528d"):
+            or evidence_digest(dev) != "28a95c2b1b2b05495d03149184094ecff6f13ba01400410166aea961796a1038"):
         p.error("expected original training and B18 manifests")
     start = monotonic()
-    dev = json.loads(args.development.read_text())
     data, index = cohort("batch01", json.loads(args.train.read_text())["cases"])
     if any({r[k] for r in data} & {r[k] for r in dev["cases"]} for k in ("id", "source")):
         p.error("development overlap")
-    inputs = {EXE: dev["binary"], args.train: digest(args.train), args.development: digest(args.development)}
+    inputs = {EXE: dev["binary"], args.train: digest(args.train), args.development: development_sha}
     jobs = []
     for seed in (17, 29, 43):
         path = args.b11/f"batch{seed}/tips/scores.json"

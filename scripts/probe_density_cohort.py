@@ -9,6 +9,7 @@ from time import monotonic
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.directed import DirectedEdges
 from genesis_lite.io import atomic_bytes
+from compare_density import evidence_digest
 from probe_sheets import CACHE, CATEGORIES, EXE, probe, records
 
 
@@ -40,9 +41,10 @@ def main():
     p.add_argument("out", type=Path)
     args = p.parse_args()
     start = monotonic()
-    if digest(args.control) != "d7ea56d2c79e7819b4352fbdf58a1bdd4df5b24203be24d58b68bbf3528fbae7":
-        p.error("expected frozen B17 audit")
+    original = digest(args.control)
     control = json.loads(args.control.read_text())
+    if evidence_digest(control) != "615da57f19c1529b9e71bac9f6377b22d759e89d7d37ab99935e156b45cdc488":
+        p.error("expected frozen B17 audit")
     if digest(EXE) != control["binary"]:
         p.error("decoder changed")
     _, val = records(CACHE, "val")
@@ -77,9 +79,9 @@ def main():
                 cases.append(case)
                 if len(cases) % 12 == 0:
                     print(len(cases), round(monotonic()-start, 2), flush=True)
-    if digest(EXE) != control["binary"] or any(digest(m) != hashes[s] for s, m in weights.items()):
+    if original != digest(args.control) or digest(EXE) != control["binary"] or any(digest(m) != hashes[s] for s, m in weights.items()):
         raise ValueError("changed executable or weights")
-    report = dict(control=digest(args.control), cohort=cohort, binary=control["binary"],
+    report = dict(control=original, cohort=cohort, binary=control["binary"],
                   seconds=monotonic()-start, cases=cases)
     atomic_bytes(args.out/"audit.json", json.dumps(report, indent=2, allow_nan=False).encode())
 

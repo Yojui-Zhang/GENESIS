@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+import hashlib
 from pathlib import Path
 from statistics import mean
 
@@ -13,6 +14,14 @@ else:
     from compare_sheet_fans import clean
 
 PILOT = "rand_1LEED0NHXS"
+
+
+def evidence_digest(doc):
+    """Freeze geometry, labels, versions and scores independently of host timings."""
+    cost = {"scan_wall_ms", "decode_wall_ms", "ms", "peak_kib"}
+    rows = [{k: v for k, v in r.items() if k not in cost} for r in doc["cases"]]
+    raw = json.dumps([doc["binary"], doc.get("cohort"), rows], sort_keys=True, allow_nan=False)
+    return hashlib.sha256(raw.encode()).hexdigest()
 
 
 def retry(low, *, single=None, rescan=False, unlocked=False):
