@@ -666,3 +666,66 @@ def test_rim_band_resolves_identical_observations_and_preserves_surface_ids(tmp_
     rim.write_bytes(b"GLE3"+weights.tobytes())
     run(payload, tmp_path/"wrong-model", *args, *flags[:-1], sha256(rim.read_bytes()).hexdigest(),
         mode="decode", fails=True)
+
+
+@pytest.mark.parametrize("curved", [False, True])
+def test_qef_probe_keeps_original_and_only_reports_interior_centers(tmp_path, curved):
+    from genesis_lite.gre.layers.face_links import write_links, SHIFT
+    mesh = trimesh.creation.icosphere(subdivisions=2, radius=.73) if curved else trimesh.Trimesh(
+        plane(0)[[0, 1, 2, 5]], [[0, 1, 2], [0, 2, 3]], process=False)
+    raw = tmp_path/"raw"
+    mesh.triangles.astype("<f4").tofile(raw)
+    run(raw, tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    links = tmp_path/"links"
+    write_links(mesh.vertices, mesh.faces, payload, links)
+    args = ["--sheet", "--links", links, "--rim-tips", "--rim-contour"]
+    run(payload, tmp_path/"bad", "--sheet", "--probe-qef", mode="decode", fails=True)
+    base = run(payload, tmp_path/"base", *args, mode="decode")
+    info = run(payload, tmp_path/"probe", *args, "--probe-qef", mode="decode")
+    assert "qef_proposals" not in base and info["qef_eligible"] > 0
+    assert (tmp_path/"base/mesh.obj").read_bytes() == (tmp_path/"probe/mesh.obj").read_bytes()
+    assert bool(info["qef_proposals"]) == curved
+    from scipy.spatial import cKDTree
+    original = trimesh.load_mesh(tmp_path/"base/mesh.obj", process=False)
+    data = DirectedEdges.read(payload)
+    edges = np.repeat(data.edges, np.diff(data.offsets), axis=0)
+    xyz = edges[:, :3].astype(float)
+    xyz[np.arange(len(edges)), edges[:, 3]] += data.fraction.clip(.0003, .9997)
+    tree = cKDTree((xyz+SHIFT)/7.5-1)
+    for move in info["qef_proposals"]:
+        v = move["vertex"]
+        target = np.array(move["target"])
+        local = (target+1)*7.5-SHIFT-move["cell"]
+        assert (local > 0).all() and (local < 1).all() and move["gain"] > 0
+        assert 1e-6 < np.linalg.norm(target-original.vertices[v])*7.5 <= .25
+        fan = original.faces[(original.faces == v).any(1)]
+        assert len(fan) >= 4 and (fan[:, 0] == v).all()
+        assert np.array_equal(fan[:, 2], np.roll(fan[:, 1], -1))
+        ring = original.vertices[fan[:, 1]]
+        dist, idx = tree.query(ring)
+        assert dist.max() < 1e-9
+        normals = data.normal[idx].astype(float)
+        normals /= np.linalg.norm(normals, axis=1, keepdims=True)
+        old = original.vertices[v]
+        residual = np.sum(normals*(ring-old), axis=1)
+        rhs = normals.T @ residual
+        step = np.linalg.solve(normals.T @ normals + .01*len(ring)*np.eye(3), rhs)
+        np.testing.assert_allclose(target, old+step, atol=1e-8, rtol=0)
+        assert move["gain"] == pytest.approx(step @ rhs*7.5**2/len(ring), rel=1e-5, abs=1e-11)
+
+
+def test_qef_protects_observations_and_falls_back_on_sheet_contact(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    from probe_patch_qef import apply
+    points = [[.5, .5, .4], [.1, .1, .4], [.9, .1, .4], [.9, .9, .4], [.1, .9, .4],
+              [.1, .1, .45], [.9, .1, .45], [.9, .9, .45], [.1, .9, .45]]
+    mesh = trimesh.Trimesh(np.array(points)-1, [[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
+                                                 [5, 6, 7], [5, 7, 8]], process=False)
+    move = dict(vertex=0, cell=[0, 0, 0], target=[-.5, -.5, -.5])
+    with pytest.raises(ValueError, match="protected"):
+        apply(mesh, [move], mesh.vertices, 1.)
+    with pytest.raises(ValueError, match="protected"):
+        apply(mesh, [dict(move, vertex=1)], mesh.vertices[2:], 1.)
+    candidate, status = apply(mesh, [move], mesh.vertices[1:], 1.)
+    assert candidate is mesh and status == "audit"

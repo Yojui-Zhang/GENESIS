@@ -18,12 +18,12 @@ int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
     check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured|folds INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips [--rim-clearance]] [--rescan] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]"
-                  " [--rim-contour] [--rim-features] [--rim-spec FILE (--rim-sha HEX | --trusted-rim-sha HEX) | --rim-model FILE --rim-model-sha HEX]");
+                  " [--rim-contour] [--probe-qef] [--rim-features] [--rim-spec FILE (--rim-sha HEX | --trusted-rim-sha HEX) | --rim-model FILE --rim-model-sha HEX]");
     std::string mode=argv[1];
     bool examples=mode=="examples" || mode=="structured" || mode=="folds";
     bool decode=mode=="decode" || examples;
     check(mode=="scan" || mode=="encode" || decode,"invalid mode");
-    bool trace=false,fan=false,rims=false,rescan=false,clearance=false;
+    bool probeQef=false,trace=false,fan=false,rims=false,rescan=false,clearance=false;
     bool preview=true,directed=false,sheet=false;
     bool rimFeatures=false,trusted=false,contour=false;
     fs::path rimSpec,rimModel;
@@ -37,6 +37,7 @@ int main(int argc,char** argv) try {
         if(key=="--rim-features"){rimFeatures=true;continue;}
         if(key=="--rescan"){rescan=true;continue;}
         if(key=="--rim-tips"){rims=true;continue;}
+        if(key=="--probe-qef"){probeQef=true;continue;}
         if(key=="--rim-clearance"){clearance=true;continue;}
         if(key=="--rim-contour"){contour=clearance=true;continue;}
         if(key=="--fan-guard"){fan=trace=true;continue;}
@@ -88,6 +89,8 @@ int main(int argc,char** argv) try {
           "invalid rim flags");
     check(!rims || ((mode=="decode" || rescan) && (fan || !links.empty())),"rim tips require guarded decode or link replay");
     check(!clearance || (mode=="decode" && rims),"rim clearance requires decode with rim tips");
+    check(!probeQef || (mode=="decode" && !links.empty()),"QEF probe requires sheet link replay");
+    if(probeQef) faces=std::min(faces,120000);
     Stage stage(argv[3]);
     Json::Value log;
     log["format"]=directed?"GXD1":"GXR1";
@@ -125,6 +128,7 @@ int main(int argc,char** argv) try {
             labels.assign(raw.begin()+36,raw.end());
         }
         SheetBuilder builder(rays,faces);
+        builder.probeQef=probeQef;
         builder.rimTips=rims;
         builder.trackParts=rescan;
         if(examples){
