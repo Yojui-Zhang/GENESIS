@@ -156,6 +156,7 @@ def main():
     p.add_argument("--side", type=int, default=64, choices=(64, 96, 128))
     p.add_argument("--offset", type=int, default=0, help="Skip this many validation assets per class")
     confirmation = p.add_mutually_exclusive_group()
+    confirmation.add_argument("--fold-confirm", action="store_true", help="Frozen B06 fixed-input cohort")
     confirmation.add_argument("--rescan-confirm", action="store_true", help="Frozen B05 rescan cohort")
     confirmation.add_argument("--confirm", action="store_true", help="Frozen WP-C B04 cohort")
     mode = p.add_mutually_exclusive_group()
@@ -175,13 +176,16 @@ def main():
     if a.boundary and a.links:
         p.error("boundary and explicit links are mutually exclusive")
     _, rows = records(CACHE, "val")
-    if a.confirm or a.rescan_confirm:
+    if a.fold_confirm and a.rescan:
+        p.error("fixed-input cohort forbids rescan")
+    if a.confirm or a.rescan_confirm or a.fold_confirm:
         if a.offset or a.side != 64 or a.boundary or a.links:
             p.error("confirmation requires 64 samples per axis and no source labels")
         a.offset = 12
     counts = (6, 6, 6, 1, 1) if a.confirm else (4,)*5
-    if a.rescan_confirm:
-        a.offset, counts = 18, (6, 6, 6, 0, 0)
+    if a.rescan_confirm or a.fold_confirm:
+        a.offset = 24 if a.fold_confirm else 18
+        counts = (6, 6, 6, 0, 0)
     chosen = [r for c, n in zip(CATEGORIES, counts, strict=True)
               for r in [x for x in rows if x["category"] == c][a.offset:a.offset+n]]
     if a.offset < 0 or len(chosen) != sum(counts):
@@ -192,6 +196,8 @@ def main():
         p.error("changed confirmation cohort")
     if a.rescan_confirm and cohort != "714d97d3bd1a1d232c1e22aa60f1d8c57370b3108a540d5ed9239716a25445a6":
         p.error("changed rescan cohort")
+    if a.fold_confirm and cohort != "d40d77750530891eb72c78df6b2b2c3961acc2190da7991ff13eef9fa40c6413":
+        p.error("changed fold cohort")
     sha = None
     if a.link_model:
         report = json.loads(a.link_model.with_name("report.json").read_text())
