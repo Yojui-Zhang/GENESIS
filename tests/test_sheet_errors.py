@@ -48,3 +48,21 @@ def test_exposure_is_local_to_overlapping_face_boxes():
     faces = four_hits([-1]*4).face[0]+np.array([0, 3, 24, 192])
     assert face_exposure(faces, 8, grid, f, np.array([[0, 1]])).tolist() == [True, False, False, False]
     assert not face_exposure(faces, 8, grid, f, []).any()
+
+
+def test_open_boundary_scores_segments_in_meters_and_handles_empty_loops():
+    import trimesh
+    from genesis_lite.gre.layers.metrics import open_boundary_metrics
+
+    v = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0]], float)
+    original = trimesh.Trimesh(v, [[0, 1, 2]], process=False)
+    refined = trimesh.Trimesh(np.vstack([v, [.5, 0, 0]]), [[0, 3, 2], [3, 1, 2]], process=False)
+    dist = np.array([.5, 1., 3., 6.])
+    exact = open_boundary_metrics(original, refined, dist, dist)
+    assert exact["boundary_f5"] == 1 and exact["precision5"] == exact["recall5"] == .75
+    assert exact["f1"] == .5
+    refined.apply_translation([0, 0, .0051])
+    assert open_boundary_metrics(original, refined, dist, dist)["boundary_f5"] == 0
+    solid = trimesh.creation.box()
+    assert open_boundary_metrics(original, solid, dist, dist)["boundary_f5"] == 0
+    assert open_boundary_metrics(solid, solid, dist, dist)["boundary_f5"] is None

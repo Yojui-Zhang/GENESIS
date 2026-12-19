@@ -119,6 +119,50 @@ def audit(mesh: trimesh.Trimesh) -> dict:
     return dict(nonmanifold_vertices=nonmanifold,intersection_pairs=len(pairs))
 
 
+def _boundary(mesh: trimesh.Trimesh):
+    """Return the actual single-incident edges, component count and abnormal vertex count."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
+    edges = mesh.edges_unique[np.bincount(mesh.edges_unique_inverse) == 1]
+    if not len(edges):
+        return edges, 0, 0
+    ids, rank, degree = np.unique(edges, return_inverse=True, return_counts=True)
+    graph = coo_matrix((np.ones(len(edges), bool), rank.reshape(-1, 2).T), shape=(len(ids), len(ids)))
+    count = connected_components(graph, directed=False, return_labels=False)
+    return edges, int(count), int(np.count_nonzero(degree != 2))
+
+
+def _boundary_recall(src, edges, dst, target):
+    segments = src.vertices[edges]
+    length = np.linalg.norm(segments[:, 1]-segments[:, 0], axis=1)
+    if not (length > 0).all():
+        raise ValueError("invalid boundary segment")
+    cumulative = length.cumsum()
+    steps = (np.arange(4096)+.5)*(cumulative[-1]/4096)
+    at = np.searchsorted(cumulative, steps)
+    t = 1-(cumulative[at]-steps)/length[at]
+    points = segments[at, 0]*(1-t[:, None])+segments[at, 1]*t[:, None]
+    squared = igl.point_mesh_squared_distance(points, np.asarray(dst.vertices), target)[0]
+    return float(np.mean(squared <= .005**2))
+
+
+def open_boundary_metrics(ref, mesh, d1_mm, d2_mm):
+    """B11. Inputs in meters, surface distances in mm. Empty boundaries have no matched samples."""
+    a, ref_count, ref_bad = _boundary(ref)
+    b, count, bad = _boundary(mesh)
+    if len(a) and len(b):
+        r, p = _boundary_recall(ref, a, mesh, b), _boundary_recall(mesh, b, ref, a)
+        boundary = 2*r*p/max(r+p, 1.e-15)
+    else:
+        boundary = 0. if len(a) or len(b) else None
+    r1, p1 = float(np.mean(d1_mm <= 1)), float(np.mean(d2_mm <= 1))
+    return dict(reference_boundaries=ref_count, reference_irregular=ref_bad,
+                boundaries=count, irregular=bad, boundary_f5=boundary,
+                recall5=float(np.mean(d1_mm <= 5)), precision5=float(np.mean(d2_mm <= 5)),
+                f1=2*r1*p1/max(r1+p1, 1.e-15))
+
+
 def mesh_metrics(ref: trimesh.Trimesh,pred: trimesh.Trimesh,*,check_geometry: bool=False) -> dict:
     length=float(ref.extents.max())
     if not np.isfinite(length) or length<=0:

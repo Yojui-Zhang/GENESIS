@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 import hashlib
 import json
 from pathlib import Path
@@ -117,7 +118,7 @@ def compare_arcs(top, predicted, exposure):
     return {k: int(v) for k, v in counts.items()}
 
 
-def audit_case(inputs):
+def audit_case(inputs, *, data_dir=None):
     from igl.copyleft.cgal import remesh_self_intersections
     from wear_samples import DATA
 
@@ -126,7 +127,7 @@ def audit_case(inputs):
     if not name.isascii() or not name.replace("_", "").isalnum():
         raise ValueError("invalid case ID")
     folder = folder/name
-    path = DATA/(name+".npz")
+    path = (data_dir or DATA)/(name+".npz")
     if digest(path) != row["source"]:
         raise ValueError("changed source")
     with np.load(path, allow_pickle=False) as src:
@@ -179,6 +180,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
     p.add_argument("scores", type=Path, nargs="+", help="paired scores.json files in the same order of IDs")
+    p.add_argument("--data-dir", type=Path, help="alternate verified garment archive directory")
     args = p.parse_args()
     manifests = [digest(path) for path in args.scores]
     docs = [json.loads(path.read_text()) for path in args.scores]
@@ -190,7 +192,7 @@ def main():
     jobs = zip(*[[(path.parent, r) for r in doc["cases"]]
                  for path, doc in zip(args.scores, docs)], strict=True)
     with ProcessPoolExecutor(4) as pool:
-        cases = list(pool.map(audit_case, jobs))
+        cases = list(pool.map(partial(audit_case, data_dir=args.data_dir), jobs))
     common = [all("arcs" in r for r in group) for group in cases]
     runs = []
     for doc, sha, rows in zip(docs, manifests, zip(*cases), strict=True):

@@ -18,14 +18,14 @@ int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
     check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured|folds INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips [--rim-clearance]] [--rescan] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]"
-                  " [--rim-features] [--rim-spec FILE (--rim-sha HEX | --trusted-rim-sha HEX) | --rim-model FILE --rim-model-sha HEX]");
+                  " [--rim-contour] [--rim-features] [--rim-spec FILE (--rim-sha HEX | --trusted-rim-sha HEX) | --rim-model FILE --rim-model-sha HEX]");
     std::string mode=argv[1];
     bool examples=mode=="examples" || mode=="structured" || mode=="folds";
     bool decode=mode=="decode" || examples;
     check(mode=="scan" || mode=="encode" || decode,"invalid mode");
     bool trace=false,fan=false,rims=false,rescan=false,clearance=false;
     bool preview=true,directed=false,sheet=false;
-    bool rimFeatures=false,trusted=false;
+    bool rimFeatures=false,trusted=false,contour=false;
     fs::path rimSpec,rimModel;
     std::string rimSha,rimModelSha;
     fs::path links,model,boundary;
@@ -38,6 +38,7 @@ int main(int argc,char** argv) try {
         if(key=="--rescan"){rescan=true;continue;}
         if(key=="--rim-tips"){rims=true;continue;}
         if(key=="--rim-clearance"){clearance=true;continue;}
+        if(key=="--rim-contour"){contour=clearance=true;continue;}
         if(key=="--fan-guard"){fan=trace=true;continue;}
         if(key=="--trace-links"){trace=true;continue;}
         if(key=="--sheet"){sheet=true;continue;}
@@ -156,7 +157,8 @@ int main(int argc,char** argv) try {
                 builder.relations=&relations;
             }
             auto mesh=sheet?builder.sheet(log,labels,bits,predicted):builder.build(log);
-            if(clearance) builder.tryClearance(labels.empty()?predicted:labels,mesh,log);
+            if(clearance) builder.retryRims(labels.empty()?predicted:labels,mesh,log,false);
+            if(contour) builder.retryRims(labels.empty()?predicted:labels,mesh,log,true);
             if(rescan){
                 rescanSheet(argv[2],stage.path,builder,limit,mesh,predicted,log);
                 auto payload=read<uint8_t>(file,12+sizeof(DirectedHit)*(predicted.size()/4));

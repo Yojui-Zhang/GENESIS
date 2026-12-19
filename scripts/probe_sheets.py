@@ -13,7 +13,7 @@ import trimesh
 
 from form_quality import BIN
 from genesis_lite.gre.data import digest
-from genesis_lite.gre.layers.metrics import audit
+from genesis_lite.gre.layers.metrics import audit, open_boundary_metrics
 from genesis_lite.gre.layers.face_links import read_topology, trace_links, write_boundary, write_links
 from genesis_lite.gre.wear import CATEGORIES, records
 from genesis_lite.io import atomic_bytes
@@ -52,9 +52,10 @@ def score_links(payload: Path, payload_sha: str, pred: Path, truth: np.ndarray, 
                   recovered=int(np.sum(returns & (ranks[pairs] == truth[pairs]))))
 
 
-def probe(row, *, out, side, links, boundary, model, sha, fan, rims, rescan, rim_condition=None):
+def probe(row, *, out, side, links, boundary, model, sha, fan, rims, rescan, rim_condition=None,
+          data_dir=None, measure_boundary=False):
     name = row["id"]
-    path = DATA/(name+".npz")
+    path = (data_dir or DATA)/(name+".npz")
     if digest(path) != row["source"]:
         raise ValueError("changed garment")
     with np.load(path, allow_pickle=False) as src:
@@ -150,6 +151,8 @@ def probe(row, *, out, side, links, boundary, model, sha, fan, rims, rescan, rim
     d1, c1 = sample(ref, mesh)
     d2, c2 = sample(mesh, ref)
     r, p = (d1 <= 5).mean(), (d2 <= 5).mean()
+    if measure_boundary:
+        result.update(open_boundary_metrics(ref, mesh, d1, d2))
     result.update(audit(mesh), pieces=int(mesh.body_count), boundary_edges=log["boundary_edges"],
                   unused_hits=log["unused_hits"], unpaired=log["unpaired_face_hits"],
                   reversed=float((np.r_[c1,c2]<0).mean()), p95_mm=float(np.percentile(np.r_[d1,d2],95)),

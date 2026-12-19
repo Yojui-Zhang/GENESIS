@@ -426,6 +426,48 @@ def test_clearance_measures_bent_cap_instead_of_its_endpoint_or_chord(tmp_path):
     np.testing.assert_allclose(offsets, [-.25/4, 0, 0, 0, distance/4, .12], atol=1e-9)
 
 
+@pytest.mark.parametrize("axis", [0, 1, 2])
+def test_contour_grows_one_open_sheet_with_budget_fallback(tmp_path, axis):
+    from genesis_lite.gre.layers.face_links import write_links
+    from genesis_lite.gre.layers.metrics import audit, open_boundary_metrics
+
+    v = np.roll(plane(0)[[0, 1, 2, 5]], axis, axis=1)
+    f = np.array([[0, 1, 2], [0, 2, 3]])
+    v[f].tofile(tmp_path/"raw")
+    run(tmp_path/"raw", tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    labels = tmp_path/"links"
+    write_links(v, f, payload, labels)
+    args = ["--sheet", "--links", labels, "--rim-tips"]
+    before = run(payload, tmp_path/"base", *args, "--rim-clearance", mode="decode")
+    after = run(payload, tmp_path/"detail", *args, "--rim-contour", mode="decode")
+    assert after["rim_contour"] == "selected" and after["rim_contour_edges"] == after["rim_contour_tips"] == 40
+    assert before["unpaired_face_hits"] == after["unpaired_face_hits"]
+    mesh = trimesh.load_mesh(tmp_path/"detail/mesh.obj", process=False)
+    assert mesh.is_winding_consistent and not mesh.is_watertight and mesh.body_count == 1
+    assert audit(mesh) == dict(nonmanifold_vertices=0, intersection_pairs=0)
+    metrics = open_boundary_metrics(trimesh.Trimesh(v, f, process=False), mesh, np.zeros(1), np.zeros(1))
+    assert metrics["boundaries"] == metrics["reference_boundaries"] == 1 and metrics["irregular"] == 0
+    np.testing.assert_allclose(mesh.extents, np.roll([19/15, 19/15, 0], axis), atol=1e-8)
+    fallback = run(payload, tmp_path/"capped", *args, "--rim-contour",
+                   "--max-faces", str(before["faces"]), mode="decode")
+    assert fallback["rim_contour"] == "fallback" and "budget" in fallback["rim_contour_reason"]
+    assert (tmp_path/"base/mesh.obj").read_bytes() == (tmp_path/"capped/mesh.obj").read_bytes()
+
+
+def test_contour_preserves_ambiguous_paired_rims(tmp_path):
+    raw = tmp_path/"raw"
+    np.concatenate([plane(0), plane(.002)[::-1]]).tofile(raw)
+    run(raw, tmp_path/"scan", mode="scan")
+    payload = tmp_path/"scan/crossings.bin"
+    run(payload, tmp_path/"base", "--sheet", "--trace-links", mode="decode")
+    args = ["--sheet", "--links", tmp_path/"base/predicted.gxl"]
+    info = run(payload, tmp_path/"out", *args, "--rim-tips", "--rim-contour", mode="decode")
+    assert info["rim_contour"] == "not_needed"
+    assert (tmp_path/"base/mesh.obj").read_bytes() == (tmp_path/"out/mesh.obj").read_bytes()
+    run(payload, tmp_path/"bad", *args, "--rim-contour", mode="decode", fails=True)
+
+
 def test_guarded_rim_comparison_requires_matching_predictions():
     from scripts.compare_sheet_fans import compare
 

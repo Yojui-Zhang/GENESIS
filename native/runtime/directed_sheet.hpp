@@ -9,7 +9,8 @@ struct SheetBuilder : PatchBuilder {
     const LinkEnergy* energy=nullptr;
     const RimRelations* relations=nullptr;
     LinkContext context;
-    bool fanGuard=false,rimTips=false,trackParts=false,clearance=false;
+    bool fanGuard=false,rimTips=false,trackParts=false,clearance=false,contour=false;
+    int firstContour=-1,contourEdges=0;
     std::vector<int> hitParts;
     int ends=0,chains=0;
     // Opposing parallel sheets may end on the same edge. Do not bridge rims.
@@ -119,6 +120,24 @@ struct SheetBuilder : PatchBuilder {
         }
         return .25*std::sqrt(squared);
     }
+    void addTip(const Event& e,double radius){
+        const int side=int(e.order),q=e.face%3;
+        const int d=(q+(side%2?1:2))%3,s=3-d-q;
+        const auto& normal=normals[e.index];
+        // Project the measured tangent onto the face, stopping at most
+        // halfway to the next edge. The ray-axis normal is nonzero.
+        const double sign=(side==0 || side==3)?1.:-1.;
+        const double slope=-normal[d]/normal[s];
+        Vec tip=mesh.points[e.index];
+        const double u=tip[s]-point(e.face/3)[s];
+        double step=radius/std::hypot(1.,slope);
+        if(slope!=0.) step=std::min(step,.5*(sign*slope>0?1-u:u)/std::abs(slope));
+        tip[d]+=sign*step;
+        tip[s]+=sign*step*slope;
+        const int id=int(mesh.points.size());
+        mesh.points.push_back(tip);
+        emitArc(e.face,e.enter?e.index:id,e.enter?id:e.index,-1);
+    }
     // Complete both sides of a split one-ring without joining different hits.
     void completeRims(const std::vector<uint8_t>& labels,Json::Value& info){
         struct Rim { Fan fan; Opening first,second; };
@@ -146,38 +165,35 @@ struct SheetBuilder : PatchBuilder {
             const double ra=clearance?tipRadius(r.first,labels):.125;
             const double rb=clearance?tipRadius(r.second,labels):.125;
             if(std::min(ra,rb)<1.e-6){++unresolved;continue;}
-            for(int i:{r.first.index,r.second.index}){
-                const auto& e=perimeter[i];
-                const int side=int(e.order),q=e.face%3;
-                const int d=(q+(side%2?1:2))%3,s=3-d-q;
-                const auto& normal=normals[e.index];
-                // Project the local tangent onto this face. Clamp to half
-                // the distance to the next edge and 1/8 cell of arc length.
-                const double sign=(side==0 || side==3)?1.:-1.;
-                const double slope=-normal[d]/normal[s];
-                Vec tip=mesh.points[e.index];
-                const double u=tip[s]-point(e.face/3)[s];
-                double step=(i==r.first.index?ra:rb)/std::hypot(1.,slope);
-                if(slope!=0.) step=std::min(step,.5*(sign*slope>0?1-u:u)/std::abs(slope));
-                tip[d]+=sign*step;
-                tip[s]+=sign*step*slope;
-                const int id=int(mesh.points.size());
-                mesh.points.push_back(tip);
-                emitArc(e.face,e.enter?e.index:id,e.enter?id:e.index,-1);
-            }
+            addTip(perimeter[r.first.index],ra);
+            addTip(perimeter[r.second.index],rb);
             ++completed;
         }
         info["rim_completed"]=completed;
         info["rim_unresolved"]=unresolved;
+        if(contour){
+            firstContour=int(mesh.points.size());
+            for(size_t i=0;i<perimeter.size();++i){
+                const auto& e=perimeter[i];
+                const Fan fan=rims[e.index].fan;
+                if(labels[i]!=255 || fan.degree()<2 || fan.split()) continue;
+                if((i && perimeter[i-1].face==e.face) ||
+                   (i+1<perimeter.size() && perimeter[i+1].face==e.face)) continue;
+                addTip(e,.25);
+            }
+            info["rim_contour_tips"]=int(mesh.points.size())-firstContour;
+        }
     }
     // The conservative mesh is already valid under the normal decode checks.
     // Replay its exact GXL1 ranks. Neither learned costs nor reference slices
     // participate in this second extraction.
-    void tryClearance(const std::vector<uint8_t>& labels,Mesh& current,Json::Value& info){
+    void retryRims(const std::vector<uint8_t>& labels,Mesh& current,Json::Value& info,bool detail){
         const int before=info["rim_unresolved"].asInt();
-        info["rim_clearance_before"]=before;
-        info["rim_clearance"]="not_needed";
-        if(!before) return;
+        const std::string key=detail?"rim_contour":"rim_clearance";
+        info[key]="not_needed";
+        if(!detail) info["rim_clearance_before"]=before;
+        if(detail && before){info[key]="unresolved";return;}
+        if(!detail && !before) return;
         // Release the old extraction workspace before allocating another one.
         std::vector<Arc>().swap(arcs);
         std::vector<Vec>().swap(mesh.points);
@@ -187,10 +203,11 @@ struct SheetBuilder : PatchBuilder {
         SheetBuilder retry(rays,faceLimit);
         retry.relations=relations;
         retry.rimTips=retry.clearance=true;
+        retry.contour=detail;
         std::vector<uint8_t> unused;
         auto fallback=[&](const char* reason){
-            info["rim_clearance"]="fallback";
-            info["rim_clearance_reason"]=reason;
+            info[key]="fallback";
+            info[key+"_reason"]=reason;
         };
         Mesh result;
         try {
@@ -199,9 +216,12 @@ struct SheetBuilder : PatchBuilder {
           catch(const std::runtime_error& e){return fallback(e.what());}
         check(candidate["unused_hits"]==info["unused_hits"] &&
               candidate["unpaired_face_hits"]==info["unpaired_face_hits"],"changed rim incidence");
-        if(candidate["rim_unresolved"].asInt()>=before) return fallback("no clear tip pair");
+        if(detail){
+            if(!candidate["rim_contour_tips"].asInt()) return;
+            check(!candidate["rim_unresolved"].asInt(),"contour split");
+        } else if(candidate["rim_unresolved"].asInt()>=before) return fallback("no clear tip pair");
         candidate["explicit_links"]=info["explicit_links"];
-        candidate["rim_clearance"]="selected";
+        candidate[key]="selected";
         info.swap(candidate);
         current=std::move(result);
     }
@@ -271,6 +291,18 @@ struct SheetBuilder : PatchBuilder {
         info["conflicting_faces"]=Json::UInt64(conflicts);
     }
     void strip(const std::vector<int>& path,const Coord& cell){
+        // Two inferred endpoints of one short chain can share a boundary
+        // segment in this cell. It has one incident triangle and remains open.
+        if(contour && path.size()>=3 && path.size()<=5 &&
+           path.front()>=firstContour && path.back()>=firstContour){
+            auto delta=minus(mesh.points[path.front()],mesh.points[path.back()]);
+            if(dot(delta,delta)<=2.25){
+                patch(path,cell);
+                ++contourEdges;
+                ++chains;
+                return;
+            }
+        }
         // Leave the final segment open. The same measured face arc is used
         // by both incident cells, with opposite winding.
         check(mesh.faces.size()+path.size()-1<=faceLimit,"sheet face budget exceeded");
@@ -373,6 +405,7 @@ struct SheetBuilder : PatchBuilder {
         info["unused_hits"]=int(std::count(remap.begin(),remap.begin()+rays.events,-1));
         info["unpaired_face_hits"]=ends;
         info["open_chains"]=chains;
+        if(contour) info["rim_contour_edges"]=contourEdges;
         info["adjusted_events"]=adjusted;
         info["separated_patches"]=separated;
         info["boundary_edges"]=Json::UInt64(validate(out,true));
