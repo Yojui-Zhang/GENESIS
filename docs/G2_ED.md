@@ -55,3 +55,35 @@ E0 以 configs/studio_e0.sha256 核對 50 份基準檔，隔離 Xvfb 重播 chec
 沿 E2a 四提示、種子 17/29/43、同部署與 strict，僅開發診斷。獨立編譯原生探針，不替換 Studio 使用的二進位。每組重跑原演算法 0、1、2、3、8 輪上限，比較首輪、窄帶、終點。0、8 輪 OBJ 必須與 E2a 全部逐位元一致才解讀。比較每提示三個網格摘要數及三對包圍盒跨度向量平均歐氏距離，另報 Euler、單分量及原比例條件。摘要不同不等於視覺差異。保留 coarse/fine/critic 直接抽面跨度與每個候選的控制器分數、跨度及拓撲摘要。中間抽面不具提交資格。
 
 三個隔離對照各 12 組，沿用最多八次更新預算。A 略過首輪 coarse，只做七次窄帶；B 保留首輪，窄帶更新量乘 0.5；C 沿用候選順序，改取第一個滿足原增益與抽面條件的候選。只修改單一因素。合計 96 次，每次兩執行緒、30 秒，全輪推理 5 分鐘、256 MiB。失敗與未知計零，成本與有效數分列。相對原 8 輪若有原命中流失、新拒絕或未知、或總命中未提高，均不得作為造型改善方案。多樣性單獨報告。三組無收益即停止此方向加碼。無訓練、無預設更動。
+
+## E2b 結果 · 2026-12-20
+
+```bash
+# 直接查看交付結果
+bash scripts/studio.sh --study workspace/ed/e2b/scores.json
+# 核對網格、場、報告摘要和候選比例
+.venv/bin/python scripts/audit_refinement.py workspace/ed/e2b
+# 另建重測目錄，保留原本 build/runtime
+cmake -S native -B build/ed -DGENESIS_RUNTIME=ON -DORT_ROOT="$PWD/workspace/onnxruntime-linux-x64-1.20.1" -DCMAKE_BUILD_TYPE=Release
+cmake --build build/ed --target genesis-refine-probe genesis-run -j3
+timeout 300 .venv/bin/python scripts/study_refinement.py workspace/ed/repeat-e2b
+```
+
+本機 scores.json SHA-256 為 `a1579eadf61fd7cb4b0d1cfa8f0e4ab0c670b3baae710db430b147c59199508e`。96 個輸出全數通過靜態檢查，拒絕與未知各零。E2a 兩端共 24 個 OBJ 逐位元重現。每一組採相同的 12 組文字與種子，數字為輪數上限。平均時間含探針額外抽面與渲染，僅供控制成本。所有探針產物強制 strict 並標記 diagnostic_only，不安裝、不提交世界。
+
+| 策略 | 命中 / 12 | 球 / 柱不同 OBJ 數 | 球 / 柱平均跨度差 | 平均 ms |
+|---|---:|---|---|---:|
+| baseline-0 | 0 | 3 / 3 | .3210 / .3189 | 234 |
+| baseline-1 | 2 | 3 / 3 | 0 / 0 | 261 |
+| baseline-2 | 3 | 3 / 2 | 0 / 0 | 268 |
+| baseline-3 | 3 | 1 / 1 | 0 / 0 | 272 |
+| baseline-8 | 3 | 1 / 1 | 0 / 0 | 286 |
+| skip-8 | 3 | 3 / 3 | .0167 / .0156 | 289 |
+| half-8 | 3 | 3 / 3 | .0081 / <.0001 | 278 |
+| first-8 | 3 | 3 / 3 | .0715 / .0318 | 275 |
+
+命中全來自環形。球及柱的六次基準皆選索引 [2,1,1]，即首輪取完整的限幅 coarse 更新，接著兩次取完整窄帶更新。首輪外框尺寸一致，第三輪網格一致，但各自的 field.f32 摘要仍有三種。球與柱的目標 fine 表面比例約 1.634、1.206，盤約 .816，三者皆已偏離必要條件。coarse 與 critic 的直接抽面也偏離。這些觀測不足以區分語意編碼、資料分布或條件模型的因果貢獻。
+
+沿 baseline-8 實際路徑逐一讀取候選（含未選及未改變，非獨立樣本）。球 36 個候選最小軸比 1.634，柱 36 個最高比 1.206，盤 48 個最低比 .588。沒有可透過原路徑重排而直接選出的比例合格候選。其他搜尋路徑仍未知。三組變體均未增加命中，依 §8 停止改精修步幅和取勝順序。保留原預設及 E0，下一個問題 E2c 為上游條件與資料覆蓋。先核對固定權重的訓練來源及比例分布、測提示改寫和方向對比，再決定是否值得重新訓練。禁止使用四個提示作特例補丁。
+
+原生探針與正常入口分開編譯，70 項相關測試通過，E0 重播 check-fg4cno8P 通過。E1 三張、E2b 八張固定視角截圖留在 workspace/ed/e2b-e1-screens 與 workspace/ed/e2b-e2b-screens。Studio 預設顯示第一個環形案例，亦可選另外十一組。所有結果限 E2a 開發診斷，不涉及未見測試集、正式升級或新權重。
