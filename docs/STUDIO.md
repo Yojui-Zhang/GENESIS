@@ -1,5 +1,7 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+> E2i 執行 `bash scripts/studio.sh --study workspace/ed/e2i/scores.json`。切換 delta 與 axis，觀察 29/tall-bored-0 的兩個分量及中央堵塞，或 43/flat-solid-0 的比例退步。通孔件下方列出中央四格全堵層數、三底形孔壁漏填總數、相對實心預測的孔外翻轉格數。詳見 [E2i](G2_ED.md)。
+
 > E2g 執行 `bash scripts/studio.sh --study workspace/ed/e2g/scores.json`。delta 和 fourier 使用相同差異區損失，僅切換解碼座標。比較 17/flat-bored-0 的局部改善與 43/flat-bored-0 的退步。29/tall-bored-0 切至 fourier 會顯示原生拒絕原因。詳見 [E2g](G2_ED.md)。
 
 > E2f 執行 `bash scripts/studio.sh --study workspace/ed/e2f/scores.json`。切換原損失 attributes 與差異區監督 delta，兩組皆使用相同顯式屬性。選 flat-bored-0，比較種子 17 中央堵塞、29 比例退步及 43 合格。可旋轉至俯視檢查，中央狀態取自離線場評測。詳見 [E2f](G2_ED.md)。
