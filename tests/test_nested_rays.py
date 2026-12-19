@@ -1,0 +1,57 @@
+from pathlib import Path
+import subprocess
+
+import numpy as np
+import pytest
+
+from genesis_lite.gre.data import digest
+from scripts.probe_nested_rays import EXE, HIT, mask, sample
+
+SCAN = Path("build/runtime/bin/genesis-crossings")
+pytestmark = pytest.mark.skipif(not (EXE.exists() and SCAN.exists()), reason="build native runtime first")
+
+
+@pytest.fixture
+def source(tmp_path):
+    v = np.array([[-.7, -.7, 0], [.7, -.7, 0], [.7, .7, 0], [-.7, .7, 0]], dtype="<f4")
+    f = [[0, 1, 2], [0, 2, 3]]
+    raw = tmp_path/"raw"
+    np.concatenate((v[f], v[f][:, ::-1]+np.float32(.01))).tofile(raw)
+    dest = tmp_path/"base"
+    subprocess.run([SCAN, "scan", raw, dest, "--directed", "--side", "16"], check=True)
+    return raw, dest/"crossings.bin"
+
+
+def test_nested_mask_and_layers(tmp_path, source):
+    n = 16
+    ids = mask(n)
+    assert len(ids) == 3*(29**2-14**2)
+    sub = mask(n, np.array([[7.5, 7.5, 7.5]]))
+    assert set(sub) < set(ids)
+    _, full = sample(tmp_path/"all", *source, n, ids)
+    report, local = sample(tmp_path/"local", *source, n, sub)
+    assert len(local) == len(sub) > report["occupied"] > 0
+    for k, raw in local.items():
+        assert raw == full[k]
+        if raw:
+            hits = np.frombuffer(raw, HIT)
+            assert hits["normal"][:, 2].tolist() == [1, -1]
+            np.testing.assert_allclose(hits["t"], np.array([7.5, 7.575])-.00004377, atol=1e-8, rtol=0)
+    assert all(not (k//31 % 31 % 2 == k % 31 % 2 == 0) for k in ids)
+
+
+@pytest.mark.parametrize("error", ["duplicate", "inherited", "parent", "changed", "budget", "mask", "outer"])
+def test_refuse_invalid_request(tmp_path, source, error):
+    raw, parent = source
+    ids = {"duplicate": [32, 32], "inherited": [64], "outer": [31]}.get(error, [32])
+    keys = tmp_path/"keys"
+    np.array(ids, "<u4").tofile(keys)
+    if error == "changed":
+        triangles = np.fromfile(raw, "<f4").reshape(-1, 3)
+        triangles[:, 2] += .1
+        triangles.tofile(raw)
+    dest = tmp_path/"out"
+    run = subprocess.run([EXE, raw, digest(raw), parent, "0"*64 if error == "parent" else digest(parent),
+                          keys, "0"*64 if error == "mask" else digest(keys), dest,
+                          "1" if error == "budget" else "100000"], capture_output=True)
+    assert run.returncode == 1 and not dest.exists() and not list(tmp_path.glob("out.stage-*"))

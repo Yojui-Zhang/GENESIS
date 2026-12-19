@@ -76,3 +76,8 @@ add_executable(genesis-outfit outfit/cli.cpp)
 target_link_libraries(genesis-outfit PRIVATE genesis-wardrobe)
 set_target_properties(genesis-outfit PROPERTIES INSTALL_RPATH "$ORIGIN/../lib")
 install(TARGETS genesis-outfit DESTINATION bin)
+
+add_executable(genesis-ray-detail ray_detail.cpp)
+target_compile_features(genesis-ray-detail PRIVATE cxx_std_17)
+target_link_libraries(genesis-ray-detail PRIVATE jsoncpp OpenSSL::Crypto)
+install(TARGETS genesis-ray-detail DESTINATION bin)

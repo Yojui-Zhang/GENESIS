@@ -134,6 +134,42 @@ inline Rays load(const fs::path& path,size_t limit){
     return result;
 }
 
+// Sample in the parent lattice. Half-step rays keep the same physical
+// translation as the original rays, even on odd rows and columns.
+template<int Step, class Include>
+inline void project(const float (&raw)[3][3], int n, Rays& result, size_t& events,
+                    size_t limit, Include include){
+    static_assert(Step==1 || Step==2);
+    Vec p[3];
+    for(int v=0;v<3;++v) for(int d=0;d<3;++d){
+        p[v][d]=(double(raw[v][d])+1)*(n-1)*.5-shift[d];
+        check(p[v][d]>0 && p[v][d]<n-1,"triangle outside sample domain");
+    }
+    Vec e=minus(p[1],p[0]),f=minus(p[2],p[0]),normal=cross(e,f);
+    double length=std::sqrt(dot(normal,normal));
+    if(length<=1e-15) return;
+    for(auto& x:normal) x=double(float(x/length));
+    for(int d=0;d<3;++d){
+        int a=(d+1)%3,b=(d+2)%3;
+        double det=e[a]*f[b]-f[a]*e[b];
+        if(std::abs(det)<1e-15) continue;
+        int minA=int(std::ceil(Step*std::min({p[0][a],p[1][a],p[2][a]})));
+        int maxA=int(Step*std::max({p[0][a],p[1][a],p[2][a]}));
+        int minB=int(std::ceil(Step*std::min({p[0][b],p[1][b],p[2][b]})));
+        int maxB=int(Step*std::max({p[0][b],p[1][b],p[2][b]}));
+        for(int j=minA;j<=maxA;++j) for(int k=minB;k<=maxB;++k){
+            if(!include(result.index(d,j,k))) continue;
+            double x=double(j)/Step-p[0][a],y=double(k)/Step-p[0][b];
+            double u=(x*f[b]-y*f[a])/det;
+            double v=(y*e[a]-x*e[b])/det;
+            if(u<0 || v<0 || u+v>1) continue;
+            check(++events<=limit,"ray event budget exceeded");
+            double t=p[0][d]+u*e[d]+v*f[d];
+            result.columns[result.index(d,j,k)].push_back({t,normal});
+        }
+    }
+}
+
 // Offline only. Project the mesh, retaining every ordered crossing, not just extrema.
 inline Rays scan(const fs::path& path,int n,size_t limit,bool directed=false){
     const auto bytes=fs::file_size(path);
@@ -144,33 +180,7 @@ inline Rays scan(const fs::path& path,int n,size_t limit,bool directed=false){
     for(size_t i=0;i<bytes/36;++i){
         float raw[3][3];
         check(bool(in.read(reinterpret_cast<char*>(raw),sizeof(raw))),"short triangle input");
-        Vec p[3];
-        for(int v=0;v<3;++v) for(int d=0;d<3;++d){
-            p[v][d]=(double(raw[v][d])+1)*(n-1)*.5-shift[d];
-            check(p[v][d]>0 && p[v][d]<n-1,"triangle outside sample domain");
-        }
-        Vec e=minus(p[1],p[0]),f=minus(p[2],p[0]),normal=cross(e,f);
-        double length=std::sqrt(dot(normal,normal));
-        if(length<=1e-15) continue;
-        for(auto& x:normal) x=double(float(x/length));
-        for(int d=0;d<3;++d){
-            int a=(d+1)%3,b=(d+2)%3;
-            double det=e[a]*f[b]-f[a]*e[b];
-            if(std::abs(det)<1e-15) continue;
-            int minA=int(std::ceil(std::min({p[0][a],p[1][a],p[2][a]})));
-            int maxA=int(std::max({p[0][a],p[1][a],p[2][a]}));
-            int minB=int(std::ceil(std::min({p[0][b],p[1][b],p[2][b]})));
-            int maxB=int(std::max({p[0][b],p[1][b],p[2][b]}));
-            for(int j=minA;j<=maxA;++j) for(int k=minB;k<=maxB;++k){
-                double x=j-p[0][a],y=k-p[0][b];
-                double u=(x*f[b]-y*f[a])/det;
-                double v=(y*e[a]-x*e[b])/det;
-                if(u<0 || v<0 || u+v>1) continue;
-                check(++events<=limit,"ray event budget exceeded");
-                double t=p[0][d]+u*e[d]+v*f[d];
-                result.columns[result.index(d,j,k)].push_back({t,normal});
-            }
-        }
+        project<1>(raw,n,result,events,limit,[](int){return true;});
     }
     result.finish(directed);
     return result;
