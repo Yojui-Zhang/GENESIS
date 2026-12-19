@@ -1,5 +1,7 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+> E2e 執行 `bash scripts/studio.sh --study workspace/ed/e2e/scores.json`。預設 17/flat-bored-0，切換 text 與 attributes 可見扁平比例改善、中央仍堵塞。attributes 直接使用兩個已知請求標記，未做自然語言解析。seen- 代表訓練用句型，其餘為驗證句型。重跑方式見 [E2e](G2_ED.md)。
+
 > E2d 離線唯讀對照。以 `bash scripts/studio.sh --study workspace/ed/e2d/scores.json` 檢視 train 和 val 的四種程序式目標。以 `bash scripts/studio.sh --study workspace/ed/e2d-prior/scores.json` 查看短訓預測，選 17/flat-bored-0 並切換 single 和 multi，可見靜態通過但通孔與高度都失敗的案例。test 不顯示。資料製作與重跑見 [E2d 結果](G2_ED.md)。
 
 > 文字條件對照執行 `bash scripts/studio.sh --study workspace/ed/e2c/scores.json`。固定物件與種子，切換 original、rewrite、short 及 0、8 輪上限。上方顯示實際輸入與必要條件結果。
