@@ -66,3 +66,34 @@ def test_open_boundary_scores_segments_in_meters_and_handles_empty_loops():
     solid = trimesh.creation.box()
     assert open_boundary_metrics(original, solid, dist, dist)["boundary_f5"] == 0
     assert open_boundary_metrics(solid, solid, dist, dist)["boundary_f5"] is None
+
+
+def test_bridge_bound_preserves_independent_sheets_and_checks_occupied_ends():
+    def bound(mate, prediction):
+        return compare_arcs(four_hits(mate), np.array(prediction), np.array([False]))
+
+    separate = bound([3, 2, 1, 0], [3, 2, 1, 0])
+    assert separate["visible_floor"] == 2 and separate["bridge_candidates"] == 0
+    assert bound([3, 2, 1, 0], [1, 0, 3, 2])["bridge_occupied"] == 2
+    top = four_hits([2, -1, 0, -1])
+    top.edges.normal[2, 0] *= -1
+    row = compare_arcs(top, np.array([-1, 3, -1, 1]), np.array([False]))
+    assert row["bridge_crossing"] == 1 and row["bridge_accepted"] == 0
+
+
+def test_bridge_upper_bound_includes_isolated_intermediate_hits():
+    top = four_hits([3, -1, -1, 0])
+    # Two visible edges 0-1 and 2-3, joined via isolated hit 4 on two faces.
+    data = DirectedEdges(8, top.edges.edges, np.array([0, 5]),
+                         np.array([.1, .3, .5, .8, .9]),
+                         np.vstack([top.edges.normal, [-.6, -.8, 0]]))
+    face = top.face[0]
+    chain = SurfaceTopology(data, np.array([face]*4 + [face+3]*2 + [face+6]*2),
+                            np.array([0, 1, 2, 3, 0, 4, 2, 4]),
+                            np.array([1, 0, 3, 2, 4, 0, 4, 2]))
+    row = compare_arcs(chain, np.array([1, 0, 3, 2, -1, -1, -1, -1]), np.zeros(3, bool))
+    assert row["bridge_blocked"] == 1 and row["visible_floor"] == 2
+    data.normal[4] = [-.6, .8, 0]
+    row = compare_arcs(chain, np.array([1, 0, 3, 2, -1, -1, -1, -1]), np.zeros(3, bool))
+    assert row["pieces"] == 2 and row["visible_floor"] == 1
+    assert row["bridge_accepted"] == 2

@@ -91,6 +91,36 @@ def arc_flags(top):
                        legal=~(block | reversed_arc | crossing))
 
 
+def bridge_bound(top, predicted, labels, size, first, flags):
+    """Optimistic offline connectivity after adding individually admissible truth arcs."""
+    data, face, hit, truth = top
+    edge = np.repeat(np.arange(len(data.edges)), np.diff(data.offsets))
+    order, _ = perimeter(top, edge, data.normal)
+    candidate = labels[hit[first]] != labels[truth[first]]
+    feasible = candidate & ~flags["orientation"] & ~flags["blocked"]
+    added = predicted.copy()
+    occupied = crossing = accepted = 0
+    for a in first[feasible]:
+        lo, hi = np.searchsorted(face, [face[a], face[a]+1])
+        b = lo + np.searchsorted(hit[lo:hi], truth[a])
+        if predicted[a] >= 0 or predicted[b] >= 0:
+            occupied += 1
+            continue
+        left, right = sorted((order[a], order[b]))
+        inside = (left < order[lo:hi]) & (order[lo:hi] < right)
+        # A chord crosses this candidate iff its mate lies outside.
+        peers = predicted[lo:hi][inside]
+        if not inside[np.searchsorted(hit[lo:hi], peers[peers >= 0])].all():
+            crossing += 1
+            continue
+        accepted += 1
+        added[a], added[b] = hit[b], hit[a]
+    merged, _ = graph(hit, added, len(labels))
+    return dict(bridge_candidates=candidate.sum(), bridge_blocked=(candidate & ~feasible).sum(),
+                bridge_occupied=occupied, bridge_crossing=crossing, bridge_accepted=accepted,
+                visible_floor=len(np.unique(merged[size[labels] > 1])))
+
+
 def compare_arcs(top, predicted, exposure):
     """Truth and prediction are reciprocal global mate IDs, aligned by (face, hit)."""
     data, face, hit, truth = top
@@ -115,6 +145,7 @@ def compare_arcs(top, predicted, exposure):
                   fp=len(fp), fp_multi=multi[fp].sum(), fp_exposed=local[fp].sum(),
                   fp_between_truth=(ref[hit[fp]] != ref[predicted[fp]]).sum(),
                   fn_isolated=isolated.sum())
+    counts.update(bridge_bound(top, predicted, labels, size, first, flags))
     for name, mask in (("fn", fn), ("cut", cross)):
         counts[name] = mask.sum()
         counts[name+"_multi"] = (mask & multi[first]).sum()
