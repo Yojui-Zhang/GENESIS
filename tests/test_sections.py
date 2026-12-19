@@ -53,3 +53,18 @@ def test_unknown_cannot_be_removed_from_denominator(sections):
     assert result["measured"] == 1 and result["n"] == 2
     assert result["lost"] == result["unsafe"] == ["b"]
     assert result["scaled"]["status"]["unknown"] == 1
+
+
+def test_explicit_span_preserves_core_and_is_bounded(sections):
+    import study_span
+    tall = np.broadcast_to(np.abs(np.arange(24)-11.5)-9, (24, 24, 24)).astype(np.float32)
+    for h in study_span.REQUESTS:
+        field = study_span.resize(tall, h)
+        assert field[:, :, 11:13].tobytes() == tall[:, :, 11:13].tobytes()
+        assert study_span.span(field) == pytest.approx(h)
+    for bad in (5, 19, np.nan):
+        with pytest.raises(ValueError):
+            study_span.resize(tall, bad)
+    # Compression of a 20-pitch slab clips the outer interpolation stencil at the domain boundary.
+    clipped = study_span.span(study_span.resize(tall-1, 6))
+    assert clipped == pytest.approx(6 + 2/17)
