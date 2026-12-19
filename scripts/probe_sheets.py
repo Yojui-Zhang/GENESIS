@@ -50,7 +50,7 @@ def score_links(payload: Path, payload_sha: str, pred: Path, truth: np.ndarray, 
                   recovered=int(np.sum(returns & (ranks[pairs] == truth[pairs]))))
 
 
-def probe(row, *, out, side, links, boundary, model, sha, fan, rims, rescan):
+def probe(row, *, out, side, links, boundary, model, sha, fan, rims, rescan, rim_condition=None):
     name = row["id"]
     path = DATA/(name+".npz")
     if digest(path) != row["source"]:
@@ -97,12 +97,18 @@ def probe(row, *, out, side, links, boundary, model, sha, fan, rims, rescan):
         cmd.append("--fan-guard")
     if model:
         cmd.extend(["--link-model", model, "--link-sha", sha])
+    if rim_condition:
+        cmd.extend(rim_condition(payload, folder, ref, center, scale))
     run = subprocess.run(cmd, text=True, capture_output=True, timeout=120)
     if run.returncode:
         if run.returncode != 1 or not run.stderr.strip():
             raise RuntimeError(run)
         return dict(result, rejected=run.stderr.strip())
     log = json.loads((dest/"report.json").read_text())
+    result.update(ms=log["ms"], peak_kib=log["peak_kib"])
+    for key in ("rim_spec_sha256", "rim_model_sha256", "rim_eligible", "rim_added", "rim_denied"):
+        if key in log:
+            result[key] = log[key]
     if (log.get("link_model_sha256") != sha or log["explicit_links"] != links
             or log["explicit_boundary"] != boundary):
         raise ValueError("wrong decoder")

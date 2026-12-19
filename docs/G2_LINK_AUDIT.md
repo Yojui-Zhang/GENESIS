@@ -1,8 +1,10 @@
 # G2 有向格面連接審計
 
-2026-12-19 ｜ [AL-1.0](ARCHITECTURE_LOCK.md) WP-A 部分、WP-C FAILED ｜ R02、R13、R14
+2026-12-19 ｜ [AL-1.1](ARCHITECTURE_LOCK.md) WP-A 部分、WP-C 未通過 ｜ R02、R13、R14
 
-## 決策
+最新為 [B08 功能條件結果](#b08-results)。以下依時間保留決策，前輪的下一步只反映當時進度。
+
+## 初始決策
 
 保留啟發式預設。GLE1 僅作 TEMP 對照。相同交點換用來源連接能大幅改善結果，下一步先處理折返候選與頂點流形，再評估格面結構化損失。暫停局部二分類加時訓練。
 
@@ -328,3 +330,59 @@ B01 顯示相同交點可以對應不同結構，B07 的全域替換讓原合格
 A 為 GLE2、B 為 B07 GLE3，均啟用 fan guard 及 rim tips。C 為 A 加來源格面真值的硬條件，只估此子集合的可修正量。D 為 A 加只讀交點的局部軟關係預測，另用 100 件訓練切片學習。E 為 A 加反轉 C 的錯誤軟條件。只有 C/E 的診斷生成器能讀真值。D/E 禁止橋接原本不同的保守分量。各組不重掃、不提供 GXB1/GXL1 答案檔。比較固定幾何重建，不能外推至從文字生成。
 
 沿用 64 格點，種子 17、29、43。開發取既有首 20 件，確認取 wear160 val 上衣、裙、洋裝各第 37–42 件，18 件 ID 與來源摘要序列 SHA-256 為 ba31b0ac3c9b5e57823e986b7876879a7f87e622fedd8192929daf9dc6cc2357。依來源區隔，未證明版型獨立。報告合格、拒絕計零、F@5mm、分量、自交、非流形、錯配與原受阻配對命中、時間及記憶體。另測同一 GXD1 指定連接或分離、錯誤意圖、未知、陳舊摘要與重播。D 升級須開發及確認均有合格收益、每種子不減、原合格零退步、分離雙片零誤合併、無來源自交組無新增拒絕或缺陷。WP-C 原門檻獨立。失敗維持 A 作比較基準，C 若無收益查適用範圍與抽面，C 有益而 D 無益則查預測及候選選擇。禁止重開確認組調參。
+
+<a id="b08-results"></a>
+
+### B08 結果 ── 指定局部接縫可重播，預測器未達升級門檻
+
+2026-12-19 ｜ 預登記 ffa68a4 ｜ 原生提交 bd1c139 ｜ 對應 AL-1.1 §3、§6、R02/R03/R07/R13/R14 ｜ TEMP
+
+**原生契約**　`genesis-crossings decode` 的 GLE2、`--directed --sheet --fan-guard` 路徑可附加下列條件。保留既有預設。只允許 B08 定義的局部格面，目標為一段接縫的連接或分離，無法指定整件物體分量。GXD1 讀取時計算 SHA-256，條件檔及模型另驗摘要。限制每份條件 2 MiB 和 16384 個格面。未通過不留輸出目錄。
+
+| 選項 | 語意 |
+|---|---|
+| `--rim-features` | report.json 的 rim_sites 列出合格格面與幾何特徵。單獨使用不改連接 |
+| `--rim-spec FILE --trusted-rim-sha HEX` | 呼叫者明確授權該摘要的 user 或 reference 指令。真值僅供診斷，禁止讓模型自行指定信任 |
+| `--rim-spec FILE --rim-sha HEX` | 只收 predicted 軟條件。confidence 給予正負 4 倍的能量偏置 |
+| `--rim-model FILE --rim-model-sha HEX` | 用 GRM1 預測局部關係，與條件檔互斥。原生端不需要 Python 或來源網格 |
+
+`genesis.rim.v1` 的完整建構、拒絕與重播範例見 [測試](../tests/test_directed_native.py)。mode 為 R、F 或 RF，meters_per_unit 未知用 null。每個 band 指向兩個 region 與格面 ID 集合。first/second 依該面兩個 GXD1 hit ID 遞增排列，region 有 part_id、layer、material_ref。允許未知層及材質。指定 must_connect 或 must_separate 的硬條件 confidence=1，unknown 為 0。拒絕重複、不可達、衝突及遺失的錨點。報告保存條件與零起算的 hit → 靜止 mesh.obj 頂點索引。僅為局部對應，未完成全表面材質、關節或動態驗證。GXL1 重播幾何時需另存報告以保留語意。
+
+**訓練與推理**　100 件訓練資料沿用前述 manifest。固定 GLE2 seed 17 擷取幾何特徵，rand_2TK7168Z18 因表面片相交拒絕，保留其原因。取得 967 個局部樣本，780 個正例。GRM1 為 28→32→1、961 參數，GTX 1080 Ti、PyTorch 2.7.1+cu126、FP32、AdamW、學習率 .01，全批 BCE 200 輪。軟條件偏置高於原幾何成本才提案，兩端還須在修改前的 GLE2 圖已相連。新增弧不能相互證明。這是固定交點的關係預測，沒有文字或影像規劃器。C/E 由來源切片編譯而來，隔離於 A/B/D。三種子依序為 17、29、43，拒絕計零。
+
+| 組別 | 開發合格 /20 | 確認合格 /18 | 確認拒絕 | 確認無來源自交組漏掉或錯配的真值弧 | 確認局部多接 /66 |
+|---|---|---|---|---|---|
+| A 原 GLE2 | 14、14、14 | 13、13、13 | 1、0、0 | 193、229、205 | 0、0、0 |
+| B GLE3 加保護 | 16、16、16 | 13、13、14 | 0、0、0 | 122、108、120 | 57、34、55 |
+| C 正確條件 | 15、15、15 | 13、13、13 | 1、0、0 | 120、156、132 | 0、0、0 |
+| D 局部預測 | 15、14、14 | 13、13、13 | 1、0、0 | 133、175、154 | 2、1、2 |
+| E 反轉軟條件 | 14、14、14 | 13、13、13 | 1、0、0 | 193、229、205 | 66、66、66 |
+
+原 wrong_pairs 指標只從真值弧出發，在無來源自交且兩方法均返回者計數。開封後補列 rim_counts，依 C 的格面集合比對實際 GXL1，統計**各組成功返回**的局部真陽性、漏接、多接與真陰性。兩欄範圍不同。確認組各種子有 66 個應分離位置，D 正確連接 97/125、107/152、102/152，B 為 145/152、141/152、144/152。D 的分母差異來自一件拒絕。E 在開發每種子均使 rand_373313JRSO 從合格變非流形，另修復一件，總數掩蓋了退步。相同分量保護仍允許錯誤的局部封口。
+
+D 在開發無來源自交 13 件合格 12、11、11，零拒絕，全部 13 件平均 F@5mm 為 .98977–.98982，僅合格貢獻並除以 13 為 .83979–.91505。確認無來源自交 12 件五組均全過。D 確認子集 F@5mm 為 .99172–.99185，整批僅合格貢獻除以 18 為 .71328–.71339。A、D 確認成功解碼中位時間 87.84、78.97 ms，峰值 RSS 最大 17468、17432 KiB。並行負載且包含診斷，不推論加速。D 兩批 1224 個局部 logit 的 PyTorch CPU 與 C++ 最大絕對差小於 2.27e−6。分離雙片 7 斜率 × 3 種子均保留兩件。全套 161 passed，1 項既有棄用警告。最終建置改為同次讀取驗摘要後重播 570 次，558 次網格和 GXL1 逐位元一致，12 次拒絕原因相同。
+
+**決定**　D 未讓確認組合格數增加，維持啟發式預設與 GLE2 實驗基準。連 C 也未改善該組整件合格數。確認五件未過 A/D 的來源均有自交，不能據此推論自交是唯一原因。後續先對照多交點格面、分量斷裂與來源自交，分別檢驗漏接和多接。改用未開封資料確認，避免加時重訓同一局部分類器。未通過整體 WP-C、W1–W3 或 G2。
+
+### B08 重現
+
+沿用前文的環境、資料及 GLE2 / GLE3 建置步驟，`d` 下已有 train、structured17 等目錄。僅新建輸出，不覆寫舊報告。比較檔 comparison.json 內含各組及配對結果。
+
+```bash
+set -e
+unset PYTHONPATH
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
+bash scripts/build_runtime.sh
+p=.venv/bin/python
+d=workspace/link-replay
+"$p" scripts/train_rim_relations.py "$d/train" "$d/structured17/links.bin" "$d/b08-train" --device cuda
+for seed in 17 29 43; do
+  base="$d/structured$seed/links.bin"
+  fold="$d/fold$seed/links.bin"
+  rim="$d/b08-train/$seed/rims.bin"
+  "$p" scripts/check_sheet_rims.py "$base" --rim-model "$rim"
+  "$p" scripts/probe_rim_relations.py "$d/b08-dev$seed" "$base" "$fold" "$rim" --seed "$seed"
+  "$p" scripts/probe_rim_relations.py "$d/b08-confirm$seed" "$base" "$fold" "$rim" --seed "$seed" --confirm
+done
+bash scripts/test_cuda.sh
+```
