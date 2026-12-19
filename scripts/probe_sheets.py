@@ -170,6 +170,10 @@ def scores(rows):
                 legal_f5=sum(r["f5"] for r in valid)/len(rows))
 
 
+def clearance_flags(*_):
+    return ["--rim-clearance"]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
@@ -185,9 +189,12 @@ def main():
     p.add_argument("--boundary", action="store_true", help="Use only source open ends")
     mode.add_argument("--links", action="store_true", help="Use source slice connectivity for an oracle trial")
     p.add_argument("--fan-guard", action="store_true")
+    p.add_argument("--rim-clearance", action="store_true")
     p.add_argument("--rim-tips", action="store_true")
     p.add_argument("--rescan", action="store_true", help="Retry two-hit fragments from raw geometry")
     a = p.parse_args()
+    if a.rim_clearance and (not a.rim_tips or a.rescan):
+        p.error("clearance requires fixed inputs and rim tips")
     if a.rescan and not a.rim_tips:
         p.error("rescan requires rim tips")
     if a.rim_tips and not a.fan_guard:
@@ -235,7 +242,8 @@ def main():
     binary = digest(EXE)
     with ProcessPoolExecutor(4) as pool:
         cases = list(pool.map(partial(probe, out=a.out, side=a.side, links=a.links, boundary=a.boundary,
-                                      model=a.link_model, sha=sha, fan=a.fan_guard, rims=a.rim_tips, rescan=a.rescan), chosen))
+                                      model=a.link_model, sha=sha, fan=a.fan_guard, rims=a.rim_tips, rescan=a.rescan,
+                                      rim_condition=clearance_flags if a.rim_clearance else None), chosen))
     if digest(EXE) != binary:
         raise ValueError("binary changed")
     if a.link_model and digest(a.link_model) != sha:
@@ -243,6 +251,7 @@ def main():
     summary = dict(format="directed-sheet-val-v2", offset=a.offset, cohort=cohort, side=a.side, links=a.links, boundary=a.boundary,
                    binary=binary, model=sha, fan_guard=a.fan_guard, rim_tips=a.rim_tips, rescan=a.rescan, **scores(cases),
                    source_clear=scores([r for r in cases if not r["reference"]["intersection_pairs"]]))
+    summary["rim_clearance"] = a.rim_clearance
     print(summary)
     atomic_bytes(a.out/"scores.json", json.dumps(dict(summary, cases=cases), indent=2, allow_nan=False).encode())
 

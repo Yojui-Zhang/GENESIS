@@ -15,3 +15,39 @@
 - 新選項使同一百件的 GLE2/GLE3 合法有候選面因大小被排除的數量為零。先做實機單輪和跨端檢查，通過後才跑 GLE2 三種子 17、29、43 各 24 epochs。相同 manifest、學習率、更新次數與既有開發 20 件，使用相同 GXD1、fan guard、rim tips 及 B10 淨空。GPU 記憶體不足、非有限損失或跨端誤差超出 1e−5 先停止排錯。記錄實測時間與資源，不跑無門檻長訓。
 
 **品質決策**　同報原合格退步、拒絕、非流形、自交、FN、FP、分量與 F@5mm。新權重只有開發三種子原合格零退步、整件不減且有淨收益、無來源自交門檻通過，才可另凍結未見資料確認。無此證據時維持既有基準，只依工程門檻判斷是否保留可選訓練能力。不以損失下降、覆蓋率或測試通過宣稱生成能力已提高。
+
+## B12 實測 · 6daba68 預登記 · E2 TEMP
+
+100 件重切與 GXL1 一致，1,196,972 格面。獨立重建周界次序、候選及標籤與 C++ 逐列比較通過。GLE2／GLE3 合法候選弧 1,338,663／1,359,961，衝突聯集 2,145／916，無候選合法格面 28,932／28,749，訓練格面 1,165,895／1,167,307，未分類 0。大格面補回 63／65，大小排除皆 0。保留小面枚舉，大面依實際大小分組，計算 log 配分與反向邊際，併入打亂後首個最大批次，每輪仍 143 步。
+
+1080 Ti 單輪 GLE2／3 的 1,543／1,695 條大面候選，PyTorch CPU FP32 對原生分數最大絕對誤差 1.73e−6／1.23e−6 以內。訓練 CUDA 配置峰值（torch allocated）314,171,904／344,667,136 bytes，非整卡用量。三種子 GLE2 各 24 輪含取樣約 18.76–19.29 秒，行程 RSS 最高 1,306,896 KiB，原生分數最大誤差 2.57e−6 以內。未測其他小格面權重跨端全量誤差。
+
+同版 C++、64 格點、fan guard、rim tips、B10，開發 20 件，拒絕計零，弧數只計雙方有輸出者。FN 是漏接，FP 是 FN 加上真值與預測開口數差的一半。
+
+|種子|整件|拒絕|FN|FP|無來源自交 F5|
+|---|---|---|---|---|---|
+|17|15→15|0→0|866→878|716→727|.989887→.989832|
+|29|15→15|1→1|846→849|718→722|.989891→.989891|
+|43|15→15|1→1|861→857|734→727|.989900→.989937|
+
+各組原合格零退步、零新增合格，返回者自交及非流形皆零，分量錯誤各 5/4/4 件不變。無來源自交各 12/13，零拒絕。保留 --interval 選項，維持原權重，不開封未見組或延長訓練。報告在 workspace/p18，重現時使用新目錄及既有 GLE2 基準。
+
+```bash
+set -e
+unset PYTHONPATH
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+p=.venv/bin/python
+d=$(mktemp -d workspace/b12-XXXXXX)
+g++ -O2 -std=c++17 -I native/runtime -I/usr/include/jsoncpp tests/link_energy_probe.cpp -lcrypto -o "$d/check"
+"$p" scripts/audit_links.py workspace/p7/train/manifest.json "$d/audit" --structured
+"$p" scripts/train_links.py workspace/p7/train "$d/smoke2" --interval --epochs 1
+"$p" scripts/train_links.py workspace/p7/train "$d/smoke3" --interval --folds --epochs 1
+"$p" scripts/check_link_export.py workspace/p7/train "$d/check" "$d/smoke2" "$d/smoke3"
+for s in 17 29 43; do
+  "$p" scripts/train_links.py workspace/p7/train "$d/full$s" --interval --seed "$s"
+  "$p" scripts/check_link_export.py workspace/p7/train "$d/check" "$d/full$s"
+  "$p" scripts/probe_sheets.py "$d/base$s" --link-model "workspace/p10/energy$s/links.bin" --fan-guard --rim-tips --rim-clearance
+  "$p" scripts/probe_sheets.py "$d/dev$s" --link-model "$d/full$s/links.bin" --fan-guard --rim-tips --rim-clearance
+  "$p" scripts/compare_sheet_models.py "$d/base$s/scores.json" "$d/dev$s/scores.json"
+done
+```

@@ -11,6 +11,7 @@ else:
 
 def compare(before: dict, after: dict) -> dict:
     if (any(r["links"] or r["boundary"] or r.get("rescan") or not r["model"] for r in (before, after))
+            or bool(before.get("rim_clearance")) != bool(after.get("rim_clearance"))
             or any(before[k] != after[k] for k in ("side", "offset", "n", "format", "fan_guard", "rim_tips"))):
         raise ValueError("expected fixed-input model comparison")
     rows = list(zip(before["cases"], after["cases"], strict=True))

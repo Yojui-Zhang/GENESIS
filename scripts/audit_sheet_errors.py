@@ -46,6 +46,19 @@ def graph(hit, mate, n):
     return labels, size
 
 
+def perimeter(top, edge, normal):
+    data, face, hit, _ = top
+    # Each edge appears on two faces of each orthogonal axis.
+    x, y, z, d = data.edges[edge[hit]].T
+    high = (x*data.side+y)*data.side+z != face//3
+    horizontal = d == (face % 3+1) % 3
+    forward = horizontal != high
+    side = np.where(horizontal, high*2, 3-2*high)
+    order = side+np.where(forward, data.fraction[hit], 1-data.fraction[hit])
+    enter = forward == (normal[hit, d] < 0)
+    return order, enter
+
+
 def arc_flags(top):
     """Per-arc eligibility in native perimeter order. Clamping preserves order and winding."""
     data, face, hit, mate = top
@@ -60,14 +73,7 @@ def arc_flags(top):
     dot = (normal[a]*normal[b]).sum(axis=1)
     block = same & (dot < -.9)
     strict = same & (((normal[a]+normal[b])**2).sum(axis=1) < .05**2)
-    # Each edge appears on two faces of each orthogonal axis.
-    x, y, z, d = data.edges[edge[hit]].T
-    high = (x*data.side+y)*data.side+z != face//3
-    horizontal = d == (face % 3+1) % 3
-    forward = horizontal != high
-    side = np.where(horizontal, high*2, 3-2*high)
-    order = side+np.where(forward, data.fraction[hit], 1-data.fraction[hit])
-    enter = forward == (normal[hit, d] < 0)
+    order, enter = perimeter(top, edge, normal)
     reversed_arc = enter[first] == enter[second]
     lo = np.minimum(order[first], order[second])
     hi = np.maximum(order[first], order[second])

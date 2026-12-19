@@ -13,7 +13,7 @@ from torch import nn
 
 from genesis_lite.gre.data import digest
 from genesis_lite.gre.wear import records
-from genesis_lite.gre.layers.matching import face_batch, matchings, matching_nll
+from genesis_lite.gre.layers.matching import face_batch, interval_nll, matchings, matching_nll
 from genesis_lite.io import atomic_bytes, save_checkpoint
 from prepare_links import CACHE, EXE
 
@@ -43,8 +43,9 @@ def main():
     p.add_argument("--epochs", type=int, default=24)
     p.add_argument("--structured", action="store_true")
     p.add_argument("--folds", action="store_true", help="Train GLE3 with fold features and structured matching")
+    p.add_argument("--interval", action="store_true", help="Include structured faces up to 96 hits")
     args = p.parse_args()
-    args.structured |= args.folds
+    args.structured |= args.folds or args.interval
     path = args.root/"manifest.json"
     manifest_sha = digest(path)
     manifest = json.loads(path.read_text())
@@ -63,6 +64,7 @@ def main():
         raise ValueError("extractor changed")
     width = 28 if args.folds else 24 if args.structured else 16
     groups = []
+    rare = []
     skipped = 0
     if args.structured:
         # Face IDs restart in each asset. Pack before concatenating.
@@ -75,13 +77,20 @@ def main():
             if parts:
                 groups.append((torch.from_numpy(np.concatenate(parts)).to(args.device),
                                matchings(size).to(args.device)))
-        skipped = sum(len(np.unique(x[x[:, -3] > 8, -4])) for x in pairs)
+        large = [x[x[:, -3] > 8] for x in pairs]
+        skipped = sum(len(np.unique(x[:, -4])) for x in large)
+        if args.interval:
+            for size in sorted(set(np.concatenate([x[:, -3] for x in large]))):
+                parts = [face_batch(x[x[:, -3] == size], int(size)) for x in large if np.any(x[:, -3] == size)]
+                rare.append((torch.from_numpy(np.concatenate(parts)).to(args.device), int(size)))
+            skipped = 0
     else:
         groups.append((torch.from_numpy(np.concatenate(pairs)).to(args.device), None))
-    units = sum(len(x) for x, _ in groups)
+    rare_count = sum(len(x) for x, _ in rare)
+    units = sum(len(x) for x, _ in groups) + rare_count
     if not units:
         p.error("no eligible examples")
-    used = [x[x[:, -3] <= 8] for x in pairs] if args.structured else pairs
+    used = [x[x[:, -3] <= 8] for x in pairs] if args.structured and not args.interval else pairs
     examples_used = sum(map(len, used))
     positives = sum(int(x[:, width].sum()) for x in used)
     del pairs, used
@@ -95,6 +104,11 @@ def main():
         batches = [(data, idx, matrix) for data, matrix in groups
                    for idx in torch.randperm(len(data), device=args.device).split(8192)]
         order = torch.randperm(len(batches)).tolist() if args.structured else range(len(batches))
+        # Fold rare examples into an existing full update, preserving the
+        # baseline shuffle, scheduler and Adam step count.
+        target = max(order, key=lambda k: len(batches[k][1])) if batches else None
+        if target is None:
+            raise ValueError("need a baseline batch for interval augmentation")
         for k in order:
             data, indices, matrix = batches[k]
             batch = data[indices]
@@ -103,10 +117,18 @@ def main():
                 loss = nn.functional.binary_cross_entropy_with_logits(logits, batch[:, width])
             else:
                 loss = matching_nll(logits, batch, matrix).mean()
+            count = len(indices)
+            if rare and k == target:
+                loss = loss * count
+                for extra, size in rare:
+                    scores = model(extra[..., :width]).squeeze(-1)
+                    loss = loss + interval_nll(scores, extra, size).sum()
+                    count += len(extra)
+                loss = loss / count
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
-            total += loss.detach()*len(indices)
+            total += loss.detach()*count
         schedule.step()
         if not torch.isfinite(total):
             raise ValueError("nonfinite link training")
@@ -115,6 +137,12 @@ def main():
     config = dict(format="GLE3" if args.folds else "GLE2" if args.structured else "GLE1", seed=args.seed, epochs=args.epochs, manifest=manifest_sha, binary=binary,
                   examples=examples_used, positives=positives, assets=len(rows),
                   audit=audit, excluded_faces=audit["conflicting_faces"]+skipped, over_budget_faces=skipped)
+    if args.structured:
+        config.update(interval=args.interval, interval_faces=rare_count, trained_faces=units,
+                      no_candidates=audit["grid_faces"]-units-config["excluded_faces"],
+                      updates_per_epoch=len(batches))
+    if args.device == "cuda":
+        config["peak_allocated_bytes"] = torch.cuda.max_memory_allocated()
     config["train_face_nll" if args.structured else "train_bce"] = float(total/units)
     save_checkpoint(dict(config=config, state=model.cpu().state_dict()), args.out/"links.pt")
     raw = config["format"].encode()+b"".join(w.detach().numpy().astype("<f4").tobytes() for w in model.parameters())
