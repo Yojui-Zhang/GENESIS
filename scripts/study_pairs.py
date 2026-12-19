@@ -13,6 +13,7 @@ import torch
 from genesis_lite.gre.model import GeometryConfig, text_features
 from genesis_lite.gre.ranking import SpatialPrior, field_loss
 from genesis_lite.io import atomic_bytes, save_checkpoint
+from bore_metrics import measure
 from prepare_pairs import BIN, VARIANTS, ShapeDataset, check_groups, digest, inspect, prompts
 
 SEEDS = (17,29,43)
@@ -73,10 +74,18 @@ def difference_masks(records, fields):
     return mask
 
 
-def difference_loss(pred, target, mask):
+def difference_loss(pred, target, mask, *, axial=False):
     signed = torch.where(target < 0, -pred, pred)
     penalty = torch.relu(.05-signed)*mask
-    return (penalty.flatten(1).sum(1)/mask.flatten(1).sum(1)).mean()
+    average = penalty.flatten(1).sum(1)/mask.flatten(1).sum(1)
+    if axial:
+        # [batch, channel, X, Y, Z]. Empty slices cannot participate in ties.
+        counts = mask.sum((1,2,3))
+        slices = penalty.sum((1,2,3))/counts.clamp_min(1)
+        worst = slices.masked_fill(counts==0,-torch.inf).amax(1)
+        bored = (mask & (target>=0)).flatten(1).any(1)
+        average = torch.where(bored, .5*(average+worst), average)
+    return average.mean()
 
 
 def fourier_coords(x):
@@ -87,7 +96,7 @@ def fourier_coords(x):
 
 
 def fit(folder, ds, seed, val, arm=None):
-    encode = attribute_features if arm in ("attributes","delta","fourier") else text_features
+    encode = attribute_features if arm in ("attributes","delta","fourier","axis") else text_features
     folder.mkdir()
     cfg = GeometryConfig(channels=8,conditioning="spatial_anchor")
     torch.manual_seed(seed)
@@ -99,7 +108,7 @@ def fit(folder, ds, seed, val, arm=None):
     opt = torch.optim.AdamW(model.parameters(),lr=.002)
     features = encode([r.prompt for r in ds.rows],cfg.text_dim,torch.device("cpu"))
     fields = torch.from_numpy(np.stack([ds[i][1] for i in range(len(ds))]))[:,None]
-    masks = difference_masks(ds.rows,fields) if arm in ("delta","fourier") else None
+    masks = difference_masks(ds.rows,fields) if arm in ("delta","fourier","axis") else None
     rng = torch.Generator().manual_seed(seed)
     order = hashlib.sha256()
     steps = 0
@@ -111,7 +120,7 @@ def fit(folder, ds, seed, val, arm=None):
             pred = model(features[ids])
             loss = field_loss(pred,fields[ids],cfg.truncation)
             if masks is not None:
-                loss = loss + .5*difference_loss(pred,fields[ids],masks[ids])
+                loss = loss + .5*difference_loss(pred,fields[ids],masks[ids],axial=arm=="axis")
             if not torch.isfinite(loss):
                 raise ValueError("nonfinite training loss")
             loss.backward()
@@ -121,7 +130,7 @@ def fit(folder, ds, seed, val, arm=None):
     checkpoint = folder/"prior.pt"
     save_checkpoint(dict(config=cfg.model_dump(),state=model.state_dict(),seed=seed,
                          encoding="attributes" if encode is attribute_features else "text",
-                         difference=masks is not None,coordinates="fourier-v1" if arm=="fourier" else "xyz",
+                         difference=masks is not None,axial=arm=="axis",coordinates="fourier-v1" if arm=="fourier" else "xyz",
                          source=digest(ds.root/"manifest.jsonl"),steps=steps),checkpoint)
     model.eval()
     scores = evaluate(folder,model,cfg,val,encode,"val","")
@@ -209,11 +218,45 @@ def compare_coordinates(original,delta,candidate):
     return dict(checks=checks,improved=all(c["improved"] for c in checks.values()))
 
 
+def axial_metrics(folder, val):
+    targets = {}
+    for i,row in enumerate(val.rows):
+        base, height, kind, template = row.id.rsplit("-",3)
+        if template=="0":
+            targets.setdefault(base,{})[height+"-"+kind] = val[i][1]<0
+    if len(targets)!=3:
+        raise ValueError("expected three validation bases")
+    metrics = {}
+    for height in ("tall","flat"):
+        s,b = height+"-solid",height+"-bored"
+        fields = [np.fromfile(folder/f"{v}-0.f32",dtype="<f4").reshape(24,24,24) for v in (s,b)]
+        trials = [measure(t[s],t[b],*fields) for t in targets.values()]
+        ref = trials[0]
+        if any(r["spill"]!=ref["spill"] or r["blocked"]!=ref["blocked"] for r in trials):
+            raise ValueError("inconsistent target bore")
+        metrics[height] = dict(spill=ref["spill"],blocked=ref["blocked"],opened=ref["opened"],
+                               fully_blocked=ref["fully_blocked"],
+                               wall_missing=sum(r["bored"]["wall"]["missing"] for r in trials),
+                               wall_total=sum(r["bored"]["wall"]["size"] for r in trials))
+    return metrics
+
+
+def compare_axis(base,candidate):
+    result = compare_bores(base,candidate)
+    lost = [f"{h}/{metric}" for h in ("tall","flat") for metric in ("spill","wall_missing")
+            if candidate["regions"][h][metric]>base["regions"][h][metric]]
+    change = candidate["field_iou"]-base["field_iou"]
+    passed = result["improved"] and "tall-bored" in result["gained"] and not lost and change>=0
+    result.update(region_regressions=lost,iou_change=change,improved=passed)
+    return result
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("data",type=Path)
     p.add_argument("out",type=Path)
     modes = p.add_mutually_exclusive_group()
+    modes.add_argument("--axis",type=Path,metavar="E2F_SCORES")
     modes.add_argument("--fourier",type=Path,metavar="E2F_SCORES")
     modes.add_argument("--difference",type=Path,metavar="E2E_SCORES")
     modes.add_argument("--attributes",type=Path,metavar="E2D_SCORES")
@@ -223,16 +266,17 @@ def main():
     source = a.data/"scores.json"
     results = dict(format="paired-prior-v1",source=digest(source),runs={})
     arms = ARMS
-    reference = a.fourier or a.difference or a.attributes
+    reference = a.axis or a.fourier or a.difference or a.attributes
     if reference:
         if results["source"]!="a3dd91c47fd3627bf215ae6d2b04f1858e9497b20f69974a61526f556c868cb7":
             raise ValueError("E2d dataset changed")
         raw = reference.read_bytes()
         ref_hash = hashlib.sha256(raw).hexdigest()
-        if a.fourier:
+        if a.fourier or a.axis:
             if ref_hash!="d50aa0a61fd2f1fd1f70654b0ee276b6e46cb2a5bbddb239b6603affc4bc82e9":
                 raise ValueError("E2f baseline changed")
-            expected,study,arms = "difference","fourier",("delta","fourier")
+            study = "axis" if a.axis else "fourier"
+            expected,arms = "difference",("delta",study)
         elif a.difference:
             expected,study,arms = "attributes","difference",("attributes","delta")
         else:
@@ -250,7 +294,7 @@ def main():
             data = "multi" if reference else arm
             runs[arm] = fit(folder,groups[data,"train"],seed,groups[data,"val"],
                             arm if reference else None)
-            if a.fourier:
+            if a.fourier or a.axis:
                 bore_checks(folder,runs[arm])
             if reference and arm==arms[0]:
                 ref = baseline["runs"][str(seed)]["multi" if a.attributes else arm]
@@ -259,11 +303,15 @@ def main():
                     raise ValueError("baseline replay mismatch")
             if a.difference:
                 bore_checks(folder,runs[arm])
+            if a.axis:
+                runs[arm]["regions"] = axial_metrics(folder,groups[data,"val"])
             atomic_bytes(folder/"run.json",json.dumps(runs[arm],allow_nan=False,indent=2).encode())
-            print(seed,arm,{k:v for k,v in runs[arm].items() if k not in ("rows","seen","init","order","checkpoint")},flush=True)
+            print(seed,arm,{k:v for k,v in runs[arm].items() if k not in ("rows","seen","regions","init","order","checkpoint")},flush=True)
             if sum(f.stat().st_size for f in a.out.rglob("*") if f.is_file())>256*2**20:
                 raise RuntimeError("disk limit")
-        if a.fourier:
+        if a.axis:
+            runs["comparison"] = compare_axis(runs["delta"],runs["axis"])
+        elif a.fourier:
             runs["comparison"] = compare_coordinates(baseline["runs"][str(seed)]["attributes"],
                                                      runs["delta"],runs["fourier"])
         else:

@@ -162,3 +162,54 @@ def test_frequency_gate_protects_both_baselines(pairs):
     stronger = dict(base,field_iou=.61)
     assert not compare_coordinates(stronger,base,candidate)["improved"]
     assert not compare_coordinates(base,stronger,candidate)["improved"]
+
+
+def test_axis_loss_targets_worst_slice_only_for_bores(pairs):
+    from study_pairs import difference_loss
+    import torch
+    pred = torch.tensor([[0.,-.1,.05,-1.],[0.,.1,-.05,1.]],requires_grad=True)
+    target = torch.tensor([[1.]*4,[-1.]*4])
+    mask = torch.tensor([[True,True,True,False]]*2)
+    def loss(axial):
+        return difference_loss(pred[:,None,None,None],target[:,None,None,None],
+                               mask[:,None,None,None],axial=axial)
+    original = loss(False)
+    original.backward()
+    old = pred.grad.clone()
+    pred.grad = None
+    axis = loss(True)
+    axis.backward()
+    assert axis.item()==pytest.approx((.2/3)*.75+.15*.25)
+    torch.testing.assert_close(pred.grad[1],old[1])
+    assert pred.grad[0,1]<old[0,1]<pred.grad[0,0]<0
+    assert not pred.grad[:,3].any()
+
+
+def test_axis_loss_averages_each_slice_and_splits_ties(pairs):
+    from study_pairs import difference_loss
+    import torch
+    x = torch.zeros((1,1,2,1,3),requires_grad=True)
+    mask = torch.tensor([[True,True,False],[False,True,False]]).reshape_as(x)
+    loss = difference_loss(x,torch.ones_like(x),mask,axial=True)
+    loss.backward()
+    assert loss.item()==pytest.approx(.05)
+    torch.testing.assert_close(x.grad[mask],torch.tensor([-5/12,-7/24,-7/24]))
+
+
+def test_axis_gate_protects_wall_spill_and_global_shape(pairs):
+    from study_pairs import compare_axis
+    from copy import deepcopy
+    base = dict(seed=17,init="a",order="b",steps=144,parameters=25361,hit=0,
+                field_iou=.6,rows=[dict(variant="tall-bored",prompt="a",status="static_pass",
+                                        height=True,topology=False,hit=False)],seen={"rows":[]},
+                regions={h:dict(spill=1,wall_missing=0) for h in ("tall","flat")})
+    candidate = deepcopy(base)
+    candidate["rows"][0].update(topology=True,clear=True,hit=True)
+    candidate["hit"]=1
+    assert compare_axis(base,candidate)["improved"]
+    for h in ("tall","flat"):
+        for key in ("spill","wall_missing"):
+            worse = deepcopy(candidate)
+            worse["regions"][h][key]+=1
+            assert not compare_axis(base,worse)["improved"]
+    assert not compare_axis(base,dict(candidate,field_iou=.59))["improved"]

@@ -59,6 +59,12 @@ class Study : public QWidget {
                            r["variant"]!=variant || r["template"].toInt(-1)!=index%count ||
                            (arm==arms.last() && methods[arms.first()].toObject()["prompt"]!=r["prompt"]))
                             throw std::runtime_error("Invalid paired prediction");
+                        if(arm=="axis" || (arm=="delta" && arms.last()=="axis")){
+                            auto region=run["regions"].toObject()[variant.section('-',0,0)].toObject();
+                            if(region["wall_total"].toInt()<=0 || region["blocked"].toArray().size()!=24)
+                                throw std::runtime_error("Invalid E2i regions");
+                            if(variant.endsWith("-bored"))r["region"]=region;
+                        }
                         methods[arm]=r;
                     }
                     cases.append(QJsonObject{{"id",id},{"methods",methods}});
@@ -167,6 +173,12 @@ class Study : public QWidget {
                 stats->setText(QString("跨度 XYZ   %1 × %2 × %3    /    分量 %4    Euler %5")
                     .arg(xyz.at(0).toDouble(),0,'f',4).arg(xyz.at(1).toDouble(),0,'f',4)
                     .arg(xyz.at(2).toDouble(),0,'f',4).arg(score["pieces"].toInt()).arg(score["euler"].toInt()));
+                if(score.contains("region")){
+                    auto region=score["region"].toObject();
+                    stats->setText(stats->text()+QString("    /    中央全堵 %1 層    孔壁漏填 %2/%3    孔外翻轉 %4")
+                        .arg(region["fully_blocked"].toInt()).arg(region["wall_missing"].toInt())
+                        .arg(region["wall_total"].toInt()).arg(region["spill"].toInt()));
+                }
                 return;
             }
             auto match=score["match"].toBool();
@@ -201,7 +213,10 @@ public:
         auto format=report["format"].toString();
         conditions=format=="condition-probe-v1";
         QString title,selector;
-        if(format=="paired-fourier-v1"){
+        if(format=="paired-axis-v1"){
+            arms=QStringList{"delta","axis"};
+            title="E2i  最弱截面監督";selector="損失對照";
+        }else if(format=="paired-fourier-v1"){
             arms=QStringList{"delta","fourier"};
             title="E2g  等寬多頻座標";selector="座標對照";
         }else if(format=="paired-difference-v1"){
@@ -242,7 +257,7 @@ public:
         if(!refinement){
             cases=report["cases"].toArray();
             if(report["format"]!="studio-ed-v1" || report["split"]!="val" || cases.size()!=36)
-                throw std::runtime_error("Expected E1, E2b, E2c, E2d, E2e, E2f or E2g scores.json");
+                throw std::runtime_error("Expected E1, E2b, E2c, E2d, E2e, E2f, E2g or E2i scores.json");
             for(auto value:cases){
                 auto row=value.toObject();
                 objects->addItem(row["id"].toString()+"   /   "+row["label"].toString());
@@ -250,7 +265,7 @@ public:
         }
         for(auto box:{objects,side})
             connect(box,qOverload<int>(&QComboBox::currentIndexChanged),this,[this]{refresh();});
-        if(prior && arms.first()!="single")objects->setCurrentIndex(6); // flat-bored, first unseen template
+        if(prior && arms.first()!="single")objects->setCurrentIndex(arms.last()=="axis"?4:6);
         view->mode=1;view->camera(22,15);refresh();
     }
 };
