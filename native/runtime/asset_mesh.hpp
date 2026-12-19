@@ -4,7 +4,7 @@
 #include <locale>
 
 namespace layer {
-inline Mesh loadMesh(const fs::path& path) {
+inline Mesh loadMesh(const fs::path& path,bool sheet=false) {
     check(fs::is_regular_file(path) && !fs::is_symlink(path) && fs::file_size(path)<=512*1024*1024,"mesh budget");
     std::ifstream file(path);
     file.imbue(std::locale::classic());
@@ -33,7 +33,7 @@ inline Mesh loadMesh(const fs::path& path) {
         check(!(s>>extra),"extra OBJ columns");
     }
     check(file.eof(),"OBJ read failure");
-    validate(mesh);
+    validate(mesh,sheet);
     return mesh;
 }
 

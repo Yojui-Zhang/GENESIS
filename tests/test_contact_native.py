@@ -190,3 +190,72 @@ def test_qef_native_locks_and_hinge_sweep(tmp_path, monkeypatch):
         moving.update_faces(np.arange(len(moving.faces)-1))
         asset(tmp_path, [obstacle, moving], np.pi)
         check(tmp_path, "invalid", "--sweep")
+
+
+def sheet(z, reverse=False):
+    mesh = trimesh.Trimesh([[-1, -1, z], [1, -1, z], [1, 1, z], [-1, 1, z]],
+                           [[0, 1, 2], [0, 2, 3]], process=False)
+    if reverse:
+        mesh.invert()
+    return mesh
+
+
+def interval(folder, start, end, gap=.01):
+    asset(folder, start)
+    path = folder/"start.obj"
+    (folder/"mesh.obj").rename(path)
+    asset(folder, end)
+    return "--sheet-from", path, "--clearance", str(gap)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("z,status", [(0., "FAIL"), (.005, "FAIL"), (.01, "UNVERIFIED"), (.02, "PASS")])
+def test_two_sided_sheet_gap(tmp_path, reverse, z, status):
+    parts = [sheet(0.), sheet(z, reverse)]
+    args = interval(tmp_path, parts, parts)
+    check(tmp_path, "invalid")  # solids still require watertight input
+    result = check(tmp_path, status, *args)
+    assert result["scope"] == "inter-layer-only"
+    if status == "FAIL":
+        assert result["pairs"][0]["witness"]["distance_upper_bound"] < .01
+
+
+def test_sheet_motion_between_sparse_samples(tmp_path):
+    args = interval(tmp_path, [sheet(0), sheet(-1)], [sheet(0), sheet(3)])
+    report = check(tmp_path, "FAIL", *args)
+    assert report["pairs"][0]["witness"]["t"] == .25
+    for flag, limit in [("--max-depth", "0"), ("--max-tests", "1"), ("--max-probes", "2")]:
+        check(tmp_path, "UNVERIFIED", *args, flag, limit)
+    check(tmp_path, "invalid", *args, "--sweep")
+    check(tmp_path, "invalid", *args[:2])
+    for z in [-1, 1, 3]:
+        parts = [sheet(0), sheet(z)]
+        check(tmp_path, "PASS", *interval(tmp_path, parts, parts))
+
+
+def test_sheet_edges_crossing_and_deformation(tmp_path):
+    # Closest points are interior to two skew edges, far from every vertex.
+    a = trimesh.Trimesh([[-1, 0, 0], [1, 0, 0], [0, 0, -1]], [[0, 1, 2]], process=False)
+    b = trimesh.Trimesh([[0, -1, .003], [0, 1, .003], [0, 0, 1]], [[0, 1, 2]], process=False)
+    report = check(tmp_path, "FAIL", *interval(tmp_path, [a, b], [a, b]))
+    assert report["pairs"][0]["witness"]["distance_upper_bound"] == pytest.approx(.003)
+    b.apply_translation([0., 0., -.4])
+    check(tmp_path, "FAIL", *interval(tmp_path, [a, b], [a, b]))
+    before = [sheet(0.), sheet(.1), sheet(.2)]
+    after = [x.copy() for x in before]
+    after[1].vertices[2, 2] = .17
+    assert len(check(tmp_path, "PASS", *interval(tmp_path, before, after))["pairs"]) == 3
+    after[1].vertices[2, 2] = .22
+    check(tmp_path, "FAIL", *interval(tmp_path, before, after))
+
+
+def test_sheet_rejects_topology_drift_and_degeneracy(tmp_path):
+    start = [sheet(0), sheet(1)]
+    check(tmp_path, "invalid", *interval(tmp_path, start, [sheet(0), sheet(1, True)]))
+    bad = sheet(0)
+    bad.vertices[1] = bad.vertices[2]
+    check(tmp_path, "invalid", *interval(tmp_path, start, [bad, sheet(1)]))
+    pinch = trimesh.Trimesh([[0, 0, 0], [1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0]],
+                            [[0, 1, 2], [0, 3, 4]], process=False)
+    parts = [pinch, sheet(1)]
+    check(tmp_path, "invalid", *interval(tmp_path, parts, parts))

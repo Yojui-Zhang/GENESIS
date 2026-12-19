@@ -239,7 +239,7 @@ public:
         }
         return limit;
     }
-    void vertexFans() const {
+    void vertexFans(bool sheet) const {
         // An edge-manifold mesh can still have two disjoint vertex fans
         // sharing a single index. Such a pinched solid has no valid local side.
         std::vector<int> first(mesh.points.size(),-1),degree(mesh.points.size());
@@ -251,6 +251,16 @@ public:
             ++degree[a];first[a]=b;
             next.emplace(key(a,b),f[(j+2)%3]);
         }
+        // For a boundary vertex start at the unique outgoing unpaired edge.
+        // Walking the entire chain also rules out a second fan sharing the vertex.
+        std::vector<bool> open(first.size());
+        if(sheet)for(auto f:mesh.faces)for(int j=0;j<3;++j){
+            int a=f[j],b=f[(j+1)%3];
+            if(!next.count(key(b,a))){
+                check(!open[a],"multiple open fans");
+                first[a]=b;open[a]=true;
+            }
+        }
         for(int i=0;i<int(first.size());++i){
             int n=0,k=first[i];
             check(k>=0,"orphan vertex");
@@ -258,13 +268,14 @@ public:
                 k=next.at(key(i,k));
                 ++n;
             }while(k!=first[i] && n<degree[i]);
-            check(n==degree[i]&&k==first[i],"non-manifold vertex");
+            check(n==degree[i] && (open[i]?!next.count(key(i,k)):k==first[i]),"non-manifold vertex");
         }
     }
-    void init(){
+    void init(bool sheet=false){
         check(!mesh.points.empty()&&!mesh.faces.empty(),"empty collision link");
-        validate(mesh);
-        vertexFans();
+        auto boundary=validate(mesh,sheet);
+        check(!sheet || boundary>0,"expected open sheet link");
+        vertexFans(sheet);
         std::vector<int> parents(mesh.points.size());
         std::iota(parents.begin(),parents.end(),0);
         auto root=[&](int i){

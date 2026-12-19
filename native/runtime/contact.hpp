@@ -14,5 +14,7 @@ struct Options {
     Json::Value start{Json::objectValue};
 };
 Json::Value audit(const Mesh&,const Json::Value& asset,const Options& = {});
+// Two-sided inter-layer gap only. Never certifies a solid or self-collision.
+Json::Value sheetAudit(const Mesh& start,const Mesh& end,const Json::Value& asset,const Options&);
 bool passed(const Json::Value&);
 } // namespace contact
