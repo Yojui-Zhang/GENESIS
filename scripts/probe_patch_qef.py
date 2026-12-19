@@ -64,10 +64,14 @@ def inspect(root, row, out):
     payload, labels = base/"scan/crossings.bin", base/"output/predicted.gxl"
     top = read_topology(payload, labels, payload_sha=row["payload"], links_sha=row["predicted"])
     dest = out/f"{seed}-{name}"
-    result = dict(seed=seed, id=name, clear=not row["reference"]["intersection_pairs"])
+    result = dict(seed=seed, id=name, source=row["source"], clear=not row["reference"]["intersection_pairs"])
     try:
         subprocess.run([EXE, "decode", payload, dest, "--directed", "--sheet", "--links", labels,
-                        "--rim-tips", "--rim-contour", "--probe-qef", "--no-preview"], check=True, timeout=120)
+                        "--rim-tips", "--rim-contour", "--probe-qef", "--no-preview"], check=True, timeout=120, stderr=subprocess.PIPE, text=True)
+    except subprocess.CalledProcessError as error:
+        if "face budget exceeded" in error.stderr:
+            return dict(result, status="unknown", reason="face budget")
+        raise RuntimeError(error.stderr) from error
     except subprocess.TimeoutExpired:
         return dict(result, status="unknown")
     if digest(dest/"mesh.obj") != row["mesh"]:
@@ -90,22 +94,53 @@ def inspect(root, row, out):
                 report=digest(dest/"report.json"))
 
 
+def confirmation(runs, diagnostic, count=20):
+    excluded = {r["id"] for r in diagnostic}
+    used = {r["source"] for r in diagnostic}
+    groups = {}
+    for run in runs:
+        for row, _ in run["pairs"]:
+            if ("mesh" not in row or row["id"] in excluded or row["source"] in used
+                    or row["grid"] != 64 or row["pieces"] != row["reference_pieces"]
+                    or any(r[k] for r in (row, row["reference"])
+                           for k in ("nonmanifold_vertices", "intersection_pairs"))):
+                continue
+            groups.setdefault((row["source"], row["id"]), {})[row["seed"]] = row
+    chosen = []
+    for (source, _), by_seed in sorted(groups.items()):
+        if source in used or set(by_seed) != {17, 29, 43}:
+            continue
+        used.add(source)
+        chosen.extend(by_seed[s] for s in sorted(by_seed))
+        if len(chosen) == count*3:
+            return chosen
+    raise ValueError("insufficient disjoint garments")
+
+
 def main():
     parser = argparse.ArgumentParser()
     for key in ("base", "nested", "out"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--confirm", action="store_true", help="B33 disjoint B20 controls")
     args = parser.parse_args()
     hashes, doc, rows = controls(args.base, args.nested, pinned=True)
     binary = digest(EXE)
+    if args.confirm:
+        if binary != "e96fdbca47f235af17f3a54375c3866d60f89d59e7ba27c1bdd4f18ff18aab30":
+            raise ValueError("B33 requires frozen B32 binary")
+        selected = confirmation(json.loads(args.base.read_text())["runs"], rows.values())
+    else:
+        selected = [rows.pop((c["seed"], c["id"])) for c in doc["cases"]]
+        if rows:
+            raise ValueError("incomplete diagnostic cohort")
     args.out.mkdir()
     start = monotonic()
     cases = []
-    for case in doc["cases"]:
-        row = rows.pop((case["seed"], case["id"]))
+    for row in selected:
         cases.append(inspect(args.base.parent, row, args.out))
-    if rows or hashes != [digest(args.base), digest(args.nested)] or digest(EXE) != binary:
+    if hashes != [digest(args.base), digest(args.nested)] or digest(EXE) != binary:
         raise ValueError("changed inputs")
-    report = dict(inputs=hashes, binary=binary, cases=cases, seconds=monotonic()-start)
+    report = dict(stage="B33" if args.confirm else "B32", inputs=hashes, binary=binary, cases=cases, seconds=monotonic()-start)
     atomic_bytes(args.out/"audit.json", json.dumps(report, indent=2, allow_nan=False).encode())
 
 

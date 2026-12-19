@@ -729,3 +729,27 @@ def test_qef_protects_observations_and_falls_back_on_sheet_contact(monkeypatch):
         apply(mesh, [dict(move, vertex=1)], mesh.vertices[2:], 1.)
     candidate, status = apply(mesh, [move], mesh.vertices[1:], 1.)
     assert candidate is mesh and status == "audit"
+
+
+def test_qef_confirmation_disjoint_sources_and_complete_seeds(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    from probe_patch_qef import confirmation
+    clean = dict(nonmanifold_vertices=0, intersection_pairs=0)
+    runs = []
+    for seed in (17, 29, 43):
+        pairs = []
+        for name, source in [("old", "a"), ("alias", "b"), ("partial", "c"),
+                             ("invalid", "d"), ("keep", "e"), ("copy", "e")]:
+            if name == "partial" and seed == 43:
+                continue
+            row = dict(id=name, source=source, seed=seed, grid=64, mesh="x", reference=clean,
+                       pieces=1, reference_pieces=1, **clean)
+            if name == "invalid" and seed == 29:
+                row["intersection_pairs"] = 1
+            pairs.append((row, None))
+        runs.append(dict(pairs=pairs))
+    previous = [dict(id="old", source="b")]
+    chosen = confirmation(runs, previous, count=1)
+    assert [(r["id"], r["seed"]) for r in chosen] == [("copy", s) for s in (17, 29, 43)]
+    with pytest.raises(ValueError, match="insufficient"):
+        confirmation(runs, previous, count=2)
