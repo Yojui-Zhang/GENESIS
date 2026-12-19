@@ -88,6 +88,16 @@ def inspect(root, nested, row, case):
     return dict(id=name, seed=seed, clear=not row["reference"]["intersection_pairs"], hits=results)
 
 
+def controls(base, nested):
+    hashes = [digest(base), digest(nested)]
+    doc = json.loads(nested.read_text())
+    if hashes[0] != doc["audit"] or hashes[0] != "5fe83df1d7bcee328f8c1c73f533438c75e16eb42a1613abee1f4344d23bbb93":
+        raise ValueError("changed B20")
+    rows = {(a["seed"], a["id"]): a for run in json.loads(base.read_text())["runs"]
+            for a, _ in run["pairs"] if a["id"] in run["gains"]}
+    return hashes, doc, rows
+
+
 def main():
     parser = argparse.ArgumentParser()
     for key in ("base", "nested", "out"):
@@ -96,12 +106,7 @@ def main():
     if args.out.exists():
         parser.error("new report required")
     start = monotonic()
-    hashes = [digest(args.base), digest(args.nested)]
-    doc = json.loads(args.nested.read_text())
-    if hashes[0] != doc["audit"] or hashes[0] != "5fe83df1d7bcee328f8c1c73f533438c75e16eb42a1613abee1f4344d23bbb93":
-        raise ValueError("changed B20")
-    rows = {(a["seed"], a["id"]): a for run in json.loads(args.base.read_text())["runs"]
-            for a, _ in run["pairs"] if a["id"] in run["gains"]}
+    hashes, doc, rows = controls(args.base, args.nested)
     results = []
     for case in doc["cases"]:
         row = rows.pop((case["seed"], case["id"]))

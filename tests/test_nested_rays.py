@@ -113,3 +113,18 @@ def test_layer_proposals_abstain_and_do_not_bind_identity():
     assert all(x is None for x in propose(p, 2, up, points, normals).values())
     # Coplanar accessories can match perfectly. Output indices carry no authority.
     assert propose(p, 2, up, points[:1], normals[:1]) == dict(A=0, B=0, C=0)
+
+
+def test_interior_split_and_collision_fallback():
+    import trimesh
+    from scripts.probe_patch_insert import select, subdivide, eligible
+    tri = np.array([[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]])
+    mesh = trimesh.Trimesh(tri, [[0, 1, 2]], process=False)
+    point = np.array([.3, .3, .08])
+    up = np.array([0., 0., 1.])
+    assert select(mesh, 0, point, up, 1) == (0, "accepted")
+    assert select(mesh, 0, point, -up, 1)[0] is None
+    assert select(mesh, 0, np.array([.5, .5, .02]), up, 1)[0] is None
+    assert eligible(mesh, subdivide(mesh, {0: point}))
+    sheets = trimesh.Trimesh(np.vstack((tri, tri+[0, 0, .04])), [[0, 1, 2], [3, 4, 5]], process=False)
+    assert not eligible(sheets, subdivide(sheets, {0: point}))
