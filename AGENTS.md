@@ -1,6 +1,6 @@
 # Project GENESIS — Master Architecture Baseline
 
-> 唯一現行架構與路線見 [AL-1.0](docs/ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
+> 唯一現行架構與路線見 [AL-1.1](docs/ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
 
 > 基線版本：MAB-1.1（規格版本，非程式 v1.0.0）｜2026-12-15（Asia/Taipei）
 > 程式基線：GENESIS Lite v0.9.0；下一個已核准研發焦點：v0.10.x 自主幾何生成與迭代精修。

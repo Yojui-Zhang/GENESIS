@@ -1,6 +1,6 @@
 # GENESIS 品質優先研發計畫
 
-> 唯一現行架構與路線見 [AL-1.0](ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
+> 唯一現行架構與路線見 [AL-1.1](ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
 
 最新 P0 執行紀錄見 [第二階段深度重建](P0_DEPTH.md)。第一階段見 [真實掃描、局部精修與拓撲驗證](P0_SURFACE.md)。
 

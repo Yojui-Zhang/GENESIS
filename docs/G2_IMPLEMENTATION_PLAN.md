@@ -1,6 +1,6 @@
 # G2 自主生成與迭代精修實施手冊
 
-> 唯一現行架構與路線見 [AL-1.0](ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
+> 唯一現行架構與路線見 [AL-1.1](ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
 
 最新格式 4 的重訓數據與限制見 [多輪精修對照](G2_MULTIPASS.md)。
 

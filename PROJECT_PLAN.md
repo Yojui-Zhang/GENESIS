@@ -1,10 +1,12 @@
 # GENESIS 研發總計畫
 
-> 唯一現行架構與路線見 [AL-1.0](docs/ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
+> 唯一現行架構與路線見 [AL-1.1](docs/ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
 
 ## 現行順序
 
-方案 3 已核准。WP-A 共同契約 → WP-B 最小垂直切片 → WP-C 有向拓撲，並行必要 WP-D 資源接口。G2 稀疏編解碼、條件生成、局部精修與穿模各自驗收後，先完成 G2 統一主幹，再依 AL-1.0 §6 推進。
+依 AL-1.1 §§2–4、6，功能結構 → 有向稀疏幾何 → 分層神經材質場 → 物理光照觀測是唯一造物方向。WP-C 先驗功能關係能否解開折返與異層歧義，同期保留表面與材質對應。指定還原與功能創造分軌驗收。
+
+方案 3 已核准。WP-A 共同契約 → WP-B 最小垂直切片 → WP-C 有向拓撲，並行必要 WP-D 資源接口。G2 稀疏編解碼、條件生成、局部精修與穿模各自驗收後，先完成 G2 統一主幹，再依 AL-1.1 §6 推進。
 
 - [本輪架構決策與分組實驗](docs/G2_DECISIONS.md) 說明 v2 建議的取捨、可證偽假設與退出條件。
 - [表面](docs/P0_SURFACE.md)、[深度](docs/P0_DEPTH.md)、[分層幾何與文字](docs/P0_LAYERS_PROTOCOL.md)、[服裝測量](docs/GARMENT_DATA.md)、[穿模](docs/CONTACT.md)、[可編輯配件](docs/OUTFIT.md) 各自追蹤。測試或訓練產物不能當作整個 G2 達標。
