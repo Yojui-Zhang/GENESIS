@@ -131,3 +131,23 @@ def test_pin_pair_is_verified_and_locked_radius_never_relaxes(native, tmp_path):
     assert u["pin_check"]["max_tests"] == 1 and u["status"] == "UNVERIFIED"
     for bad in (dict(growth=1), dict(guide="true"), dict(gap=-.01), dict(radius=0.), dict(loose=True)):
         assert raw(native, tmp_path, params | {"pin": pin | bad}).returncode == 1
+
+
+@pytest.mark.parametrize(("seed", "height"), [(17, "tall"), (29, "flat"), (43, "tall")])
+def test_wall_support_requires_outside_permission(native, tmp_path, seed, height):
+    from study_wall import check_region, read_field
+    pin = dict(radius=.7, gap=.06, growth=0, guide=False)
+    spec = native.request(seed, height, (2.9, 1.2), (1, 0), detail="adaptive", pin=pin)
+    def check(name, limit, guide):
+        return native.run(tmp_path/name, spec | dict(wall=dict(guide=guide, minimum=.75, allowance=limit)))
+    original, locked, new = check("verify", 1, False), check("locked", 0, True), check("support", 1, True)
+    assert original["status"] == locked["status"] == "FAIL"
+    assert original["field_sha256"] == locked["field_sha256"] != new["field_sha256"]
+    assert new["status"] == new["section"]["status"] == new["pin_check"]["status"] == "PASS"
+    assert new["effective_axes"] == spec["axes"] and new["request"]["center"] == spec["center"]
+    assert new["section"]["min_wall"] >= .75 and 0 < new["support"]["max_shift"] <= 1
+    before, after = [read_field(tmp_path/k) for k in ("verify", "support")]
+    assert check_region(before, after, spec["axes"], spec["center"]) > 0
+    for bad in (dict(minimum=0), dict(allowance=1.1), dict(guide=2), dict(overwrite=True)):
+        wall = dict(minimum=.75, allowance=1, guide=True) | bad
+        assert raw(native, tmp_path, spec | {"wall": wall}).returncode == 1

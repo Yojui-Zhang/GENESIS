@@ -24,10 +24,12 @@ struct Spec {
     double height=0;
     bool flat=false;
     Pair axes{}, center{};
+    Json::Value wall;
     explicit Spec(const Json::Value& req) {
         for(const auto& k:req.getMemberNames())
             check(k=="format" || k=="seed" || k=="height" || k=="profile" || k=="axes" ||
-                  k=="center" || k=="max_tests" || k=="detail" || k=="pin","unknown section attribute");
+                  k=="center" || k=="max_tests" || k=="detail" || k=="pin" || k=="wall",
+                  "unknown section attribute");
         check(req["format"]=="section-request-v1","unsupported section request");
         check(req["seed"].isInt(),"expected seed");
         seed=req["seed"].asInt();
@@ -59,6 +61,11 @@ struct Spec {
         }
         check(detail=="coarse" || (profile=="scaled" && (detail=="uniform" || detail=="adaptive")),
               "invalid detail policy for profile");
+        if(req.isMember("wall")){
+            wall=req["wall"];
+            check(profile=="scaled" && wall.isObject() && wall.size()==3 && wall["guide"].isBool(),
+                  "expected wall minimum, allowance and guide on a scaled section");
+        }
     }
 };
 

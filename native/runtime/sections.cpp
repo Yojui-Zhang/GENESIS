@@ -1,6 +1,6 @@
 // Isolated G2 Studio diagnostics. No world writer, no implicit fallback.
 #include "section_detail.hpp"
-#include "section_gauge.hpp"
+#include "section_wall.hpp"
 #include <chrono>
 #include <iostream>
 
@@ -64,6 +64,7 @@ bool validate(const Mesh& mesh,const Spec& spec,contact::Options& opt,JsonV& res
 }
 void evaluate(Models& model,const Spec& spec,const Gauge& gauge,const fs::path& dir,JsonV& result) {
     auto solid=model.solid(spec);
+    const double minimum=support(solid,spec,result);
     auto field=model.edit(spec,solid);
     saveField(dir,field,result);
     result["coarse_queries"]=spec.profile=="solid"?0:XY;
@@ -87,6 +88,7 @@ void evaluate(Models& model,const Spec& spec,const Gauge& gauge,const fs::path& 
     }catch(const std::domain_error& e){
         result["status"]="FAIL";result["reason"]=e.what();return;
     }
+    if(!measureSection(mesh,spec,minimum,result)) return;
     if(gauge.enabled){
         if(opt.max_tests<=0){
             result["status"]="UNVERIFIED";result["reason"]="contact budget exhausted";return;
