@@ -104,7 +104,42 @@ def nearest(mesh, face_ids, point, direction, pitch):
                 dot=float(mesh.face_normals[face_ids[index[0]]]@direction))
 
 
-def inspect(root, nested, row, case, diagnose=False):
+def winding(mesh, ids):
+    """Separate directed edge conflicts from geometrically sharp turns."""
+    edges = {}
+    for face in ids:
+        a, b, c = mesh.faces[face]
+        for i, j in ((a, b), (b, c), (c, a)):
+            edges.setdefault((min(i, j), max(i, j)), []).append((i < j, face))
+    counts = dict(rim=0, nonmanifold=0, conflict=0, fold=0)
+    normals = mesh.face_normals
+    for pair in edges.values():
+        if len(pair) == 1:
+            counts["rim"] += 1
+        elif len(pair) > 2:
+            counts["nonmanifold"] += 1
+        elif pair[0][0] == pair[1][0]:
+            counts["conflict"] += 1
+        elif normals[pair[0][1]] @ normals[pair[1][1]] <= 0:
+            counts["fold"] += 1
+    return counts
+
+
+def support(mesh, ids, point, direction, pitch):
+    normals = mesh.face_normals[ids]
+    triangles = mesh.triangles[ids]
+    height = ((point-triangles[:, 0])*normals).sum(1)
+    foot = point-height[:, None]*normals
+    weights = trimesh.triangles.points_to_barycentric(triangles, foot)
+    if not np.isfinite(weights).all():
+        raise ValueError("degenerate face")
+    mask = (abs(height) <= .25*pitch) & (weights >= .05).all(1)
+    dots = normals[mask] @ direction
+    return dict(covered=bool(len(dots)), aligned=bool((dots >= .8).any()),
+                opposite=bool((dots <= -.8).any()))
+
+
+def inspect(root, nested, row, case, diagnose=False, coverage=False):
     from probe_rim_clearance import measured_positions, VALIDATION
     name, seed = row["id"], row["seed"]
     base = root/f"{seed}-64"/name
@@ -114,6 +149,7 @@ def inspect(root, nested, row, case, diagnose=False):
     if digest(path) != row["mesh"]:
         raise ValueError("changed mesh")
     mesh = trimesh.load_mesh(path, process=False)
+    diagnose = diagnose or coverage
     if diagnose and len(mesh.faces) > 120000:
         return dict(id=name, seed=seed, status="unknown")
     dist, vertices = cKDTree(mesh.vertices).query(measured_positions(top))
@@ -134,13 +170,27 @@ def inspect(root, nested, row, case, diagnose=False):
         if any(len(v) != 1 for v in assignment.values()) or len(np.unique(list(assignment.values()))) != len(assignment):
             raise ValueError("mesh component mismatch")
         parts = {k: np.flatnonzero(component[mesh.faces[:, 0]] == v[0]) for k, v in assignment.items()}
+    if coverage:
+        fragments = {}
+        for k in np.unique(labels[small]):
+            ids = parts[k]
+            fragments[int(k)] = dict(faces=len(ids), hits=[], **winding(mesh, ids))
     for i in small:
+        vertex = vertices[np.searchsorted(used, i)]
+        if coverage:
+            ids = parts[labels[i]]
+            fan = ids[(mesh.faces[ids] == vertex).any(1)]
+            n = top.edges.normal[i].astype(float)
+            hit = dict(hit=int(i), aligned=bool((mesh.face_normals[fan] @ (n/np.linalg.norm(n)) >= .8).any()))
+            fragments[int(labels[i])]["hits"].append(hit)
         j = propose(points[i], axes[i], top.edges.normal[i], extra, dirs)["B"]
         if j is None:
             stats["abstain"] += 1
             continue
-        vertex = vertices[np.searchsorted(used, i)]
         point = (extra[j]+SHIFT)*pitch-1
+        if coverage:
+            hit.update(proposal=j, projection=support(mesh, ids, point, dirs[j], pitch))
+            continue
         face, reason = select(mesh, vertex, point, dirs[j], pitch, diagnose)
         if diagnose:
             diagnostics.append(dict(hit=int(i), proposal=j, reason=reason,
@@ -155,6 +205,9 @@ def inspect(root, nested, row, case, diagnose=False):
                 seen.add(j)
                 mapping.append([int(i), j, face])
         stats[reason] += 1
+    if coverage:
+        return dict(id=name, seed=seed, clear=not row["reference"]["intersection_pairs"],
+                    fragments=fragments, status="coverage")
     if diagnose:
         return dict(id=name, seed=seed, clear=not row["reference"]["intersection_pairs"],
                     observations=diagnostics, status="diagnostic")
@@ -177,16 +230,20 @@ def main():
     parser = argparse.ArgumentParser()
     for key in ("base", "nested", "out"):
         parser.add_argument(key, type=Path)
-    parser.add_argument("--diagnose", action="store_true", help="B28 component-local distances")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--coverage", action="store_true", help="B29 full-fragment support")
+    modes.add_argument("--diagnose", action="store_true", help="B28 component-local distances")
     args = parser.parse_args()
     if args.out.exists():
         parser.error("new report required")
     start = monotonic()
     hashes, doc, rows = controls(args.base, args.nested)
+    if args.coverage and hashes[1] != "1cc6cd8a3647993063879b46a5b12769f64600238679dc53a74414821cca853f":
+        raise ValueError("changed B23")
     cases = []
     for case in doc["cases"]:
         row = rows.pop((case["seed"], case["id"]))
-        cases.append(inspect(args.base.parent, args.nested.parent, row, case, args.diagnose))
+        cases.append(inspect(args.base.parent, args.nested.parent, row, case, args.diagnose, args.coverage))
     if rows or hashes != [digest(args.base), digest(args.nested)]:
         raise ValueError("incomplete or changed inputs")
     atomic_bytes(args.out, json.dumps(dict(inputs=hashes, seconds=monotonic()-start, cases=cases),

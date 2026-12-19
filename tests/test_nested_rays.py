@@ -145,3 +145,23 @@ def test_projection_distinguishes_open_rim_and_independent_overlapping_sheet():
     lid = nearest(mesh, np.arange(8, 10), query, up, 1)
     assert ring["rim"] and ring["dot"] > 0 and ring["distance"] > .4
     assert not lid["rim"] and lid["dot"] < 0 and lid["distance"] < .02
+
+
+def test_fragment_winding_and_projected_support():
+    import trimesh
+    from scripts.probe_patch_insert import support, winding
+    points = [[0., 0., 0.], [1., 0., 0.], [0., 1., 0.], [1., 1., 0.]]
+    ids = np.arange(2)
+    mesh = trimesh.Trimesh(points, [[0, 1, 2], [2, 1, 3]], process=False)
+    up = np.array([0., 0., 1.])
+    q = np.array([.8, .8, 0.])
+    assert winding(mesh, ids) == dict(rim=4, conflict=0, nonmanifold=0, fold=0)
+    assert not support(mesh, ids[:1], q, up, 1)["covered"]
+    assert support(mesh, ids, q, up, 1) == dict(covered=True, aligned=True, opposite=False)
+    assert not support(mesh, ids, q+.3*up, up, 1)["covered"]
+    mesh.faces[1] = [1, 2, 3]
+    assert winding(mesh, ids)["conflict"] == 1 and not winding(mesh, ids)["fold"]
+    assert support(mesh, ids, q, up, 1)["opposite"]
+    mesh.faces[1] = [2, 1, 3]
+    mesh.vertices[3] = [.2, .2, .2]
+    assert winding(mesh, ids)["fold"] == 1 and not winding(mesh, ids)["conflict"]
