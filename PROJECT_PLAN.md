@@ -1,8 +1,10 @@
 # GENESIS 研發計畫
 
-[AL-1.1](docs/ARCHITECTURE_LOCK.md) 為唯一架構。功能結構引導有向稀疏幾何，物質構成決定分層材質，攝影機透過物理光照觀測同一世界。先完成 G2，依 §6 驗收後再推進其餘能力。需求與終局情境見 [MAB-1.1](docs/REQUIREMENTS.md)。
+[AL-1.1](docs/ARCHITECTURE_LOCK.md) 為唯一架構，執行順序依 §7 核准裁決。功能結構引導有向稀疏幾何，物質構成決定分層材質，攝影機透過物理光照觀測同一世界。先完成 G2，依 §6 驗收後再推進其餘能力。需求與終局情境見 [MAB-1.1](docs/REQUIREMENTS.md)。
 
 ## 當前工作 · G2 WP-C
+
+[B11 精度](docs/G2_SHEET_DETAIL.md) 已通過分項確認。依序驗 [B12 合法集](docs/G2_LINK_TRAINING.md)、跨格面多層連接、逐片 QEF，再做外部隔離對照。
 
 | 目標 | 交付 | 驗收 |
 |---|---|---|
