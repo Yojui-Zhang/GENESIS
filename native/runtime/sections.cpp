@@ -1,5 +1,5 @@
 // Isolated G2 Studio diagnostics. No world writer, no implicit fallback.
-#include "section_model.hpp"
+#include "section_detail.hpp"
 #include "contact.hpp"
 #include <chrono>
 #include <iostream>
@@ -40,36 +40,55 @@ void measure(const Mesh& mesh,JsonV& result) {
     }
     for(int d=0;d<3;++d) result["span"].append((hi[d]-lo[d])/Pitch);
 }
-void evaluate(Models& model,const Spec& spec,const fs::path& dir,JsonV& result) {
-    auto solid=model.solid(spec);
-    auto field=model.edit(spec,solid);
-    saveField(dir,field,result);
-    Mesh mesh;
-    try{
-        mesh=extractCoarse(field);
-        layer::validate(mesh);
-    }catch(const std::domain_error& e){
-        result["status"]="FAIL";result["reason"]=e.what();return;
-    }
+bool validate(const Mesh& mesh,const Spec& spec,contact::Options& opt,JsonV& result) {
     measure(mesh,result);
     auto counts=topology(mesh);
     const bool shape=counts==std::vector<int>{spec.profile=="solid"?2:0};
     for(int n:counts) result["components"].append(n);
     result["topology"]=shape;
-    contact::Options opt;
-    opt.max_tests=spec.tests;
+    if(opt.max_tests<=0){
+        result["status"]="UNVERIFIED";result["reason"]="contact budget exhausted";return false;
+    }
     auto& audit=result["static"]=contact::audit(mesh,JsonV(Json::objectValue),opt);
+    opt.max_tests-=audit["triangle_tests"].asInt64();
     if(!shape){
-        result["status"]="FAIL";result["reason"]="unexpected topology";return;
+        result["status"]="FAIL";result["reason"]="unexpected topology";return false;
     }
     if(!contact::passed(audit)){
         result["status"]=audit["status"];
         result["reason"]=audit.get("incomplete","self intersection");
-        return;
+        return false;
+    }
+    result["status"]="PASS";
+    return true;
+}
+void evaluate(Models& model,const Spec& spec,const fs::path& dir,JsonV& result) {
+    auto solid=model.solid(spec);
+    auto field=model.edit(spec,solid);
+    saveField(dir,field,result);
+    result["coarse_queries"]=spec.profile=="solid"?0:XY;
+    result["detail_queries"]=0;
+    result["samples_per_axis"]=N;
+    contact::Options opt;
+    opt.max_tests=spec.tests;
+    Mesh mesh;
+    try{
+        mesh=extractCoarse(field);
+        layer::validate(mesh);
+        JsonV coarse;
+        if(!validate(mesh,spec,opt,coarse) || spec.detail=="coarse"){
+            for(const auto& k:coarse.getMemberNames()) result[k]=std::move(coarse[k]);
+            if(result["status"]!="PASS") return;
+        }else{
+            result["coarse_check"]=std::move(coarse);
+            mesh=detail(model,spec,solid,field,result);
+            if(!validate(mesh,spec,opt,result)) return;
+        }
+    }catch(const std::domain_error& e){
+        result["status"]="FAIL";result["reason"]=e.what();return;
     }
     layer::writeMesh(dir,mesh,result,false,17);
     result["mesh_sha256"]=hashMesh(dir/"mesh.obj");
-    result["status"]="PASS";
 }
 } // namespace sections
 

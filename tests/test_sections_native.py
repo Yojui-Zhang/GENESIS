@@ -66,3 +66,35 @@ def test_invalid_or_ambiguous_requests(native, tmp_path):
         assert raw(native, tmp_path, req | bad).returncode == 1
     assert raw(native, tmp_path, '{"seed": 17,'+json.dumps(req)[1:]).returncode == 1
     assert not (tmp_path/"out").exists()
+
+
+def test_detail_has_fixed_queries_shared_field_and_shared_edges(native, tmp_path):
+    from study_sections import section_radii
+    import numpy as np
+    import trimesh
+    paths = ("coarse", "uniform", "adaptive")
+    logs = [native.run(tmp_path/k, native.request(17, "flat", (2.3, 2.3), detail=k)) for k in paths]
+    assert len({r["field_sha256"] for r in logs}) == 1
+    assert len({r["mesh_sha256"] for r in logs}) == 3
+    assert [r["detail_queries"] for r in logs] == [0, 576, 576]
+    assert logs[1]["blocks"] == logs[2]["blocks"]
+    for k, log in zip(paths, logs):
+        assert log["static"]["status"] == "PASS" and log["components"] == [0]
+        mesh = trimesh.load_mesh(tmp_path/k/"candidate/mesh.obj", process=False)
+        rays = section_radii(mesh, (0, 0), 64)
+        assert rays.shape == (64, 2) and np.all(rays[:, 1] > rays[:, 0])
+        if k == "adaptive":
+            assert rays[56, 0] == pytest.approx(2.292902, abs=1e-5)
+            # Cyclic re-indexing of each triangle cannot create a hole in the section.
+            mesh.faces = np.roll(mesh.faces, 1, 1)
+            np.testing.assert_array_equal(section_radii(mesh, (0, 0), 64), rays)
+
+
+def test_detail_cannot_override_coarse_or_reset_contact_limit(native, tmp_path):
+    r = native.run(tmp_path/"wall", native.request(17, "tall", (2.9, 1.2), (1, 0), detail="adaptive"))
+    assert r["detail_queries"] == 0 and r["status"] == "FAIL"
+    before = native.run(tmp_path/"old", native.request(17, "tall", (2, 1.1)))
+    limited = native.request(17, "tall", (2, 1.1), detail="adaptive", max_tests=before["static"]["triangle_tests"])
+    r = native.run(tmp_path/"limited", limited)
+    assert r["status"] == "UNVERIFIED" and r["coarse_check"]["status"] == "PASS"
+    assert raw(native, tmp_path, native.request(17, "tall", detail="adaptive")).returncode == 1

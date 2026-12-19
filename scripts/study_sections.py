@@ -16,7 +16,7 @@ from audit_bores import checked
 from genesis_lite.io import atomic_bytes, save_checkpoint
 from prepare_pairs import BIN, digest, fingerprint, inspect
 from study_height import HEIGHTS, predict_solids, resample
-from study_local import DX, WIDTH, grid, network
+from study_local import DX, grid, network
 from study_pairs import SEEDS
 
 BASE = "627ca01172865a1233c4ba3b1d921da96b46284d911fc3bc064c6a8d8994e695"
@@ -119,7 +119,19 @@ def edit(model, solid, size, center, fixed=False):
 
 def section_radii(mesh, center, count=4):
     """Measure the first wall and its thickness from actual triangles at Z=0, in pitches."""
-    segments = trimesh.intersections.mesh_plane(mesh, [0, 0, 1], [0, 0, 0])[:, :, :2]/DX-center
+    # Always interpolate from nonpositive Z to positive Z on a shared edge. Opposite
+    # triangle winding must give bit-identical endpoints even when a ray hits a vertex.
+    positive = mesh.vertices[:, 2] > 0
+    signs = positive[mesh.faces]
+    faces = mesh.faces[signs.any(1) & ~signs.all(1)]
+    if not len(faces):
+        return None
+    signs = positive[faces]
+    i, j = np.nonzero(signs != np.roll(signs, 1, axis=1))
+    lo = mesh.vertices[faces[i, np.where(signs[i, j], j-1, j)]]
+    hi = mesh.vertices[faces[i, np.where(signs[i, j], j, j-1)]]
+    points = (lo[:, :2]*hi[:, 2:]-hi[:, :2]*lo[:, 2:])/(hi[:, 2:]-lo[:, 2:])
+    segments = points.reshape(-1, 2, 2)/DX-center
     angles = np.arange(count)*2*np.pi/count
     rays = np.stack((np.cos(angles), np.sin(angles)))
     along = segments @ rays

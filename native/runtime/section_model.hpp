@@ -20,14 +20,14 @@ inline Pair pair(const Json::Value& v,double lo,double hi) {
 }
 struct Spec {
     int seed, tests=80000000;
-    std::string profile;
+    std::string profile, detail="coarse";
     double height=0;
     bool flat=false;
     Pair axes{}, center{};
     explicit Spec(const Json::Value& req) {
         for(const auto& k:req.getMemberNames())
             check(k=="format" || k=="seed" || k=="height" || k=="profile" || k=="axes" ||
-                  k=="center" || k=="max_tests","unknown section attribute");
+                  k=="center" || k=="max_tests" || k=="detail","unknown section attribute");
         check(req["format"]=="section-request-v1","unsupported section request");
         check(req["seed"].isInt(),"expected seed");
         seed=req["seed"].asInt();
@@ -53,6 +53,12 @@ struct Spec {
                 axes={1.6,1.6};
             }else axes=pair(req["axes"],1.,3.);
         }
+        if(req.isMember("detail")){
+            check(req["detail"].isString(),"expected detail policy");
+            detail=req["detail"].asString();
+        }
+        check(detail=="coarse" || (profile=="scaled" && (detail=="uniform" || detail=="adaptive")),
+              "invalid detail policy for profile");
     }
 };
 
