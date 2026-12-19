@@ -12,11 +12,11 @@ from genesis_lite.io import atomic_bytes
 from probe_sheets import CACHE, CATEGORIES, EXE, probe, records
 
 
-def measure(job):
+def measure(job, data_dir=None):
     row, seed, side, root, model, sha = job
     folder = root/f"{seed}-{side}"
     case = probe(row, out=folder, side=side, links=False, boundary=False, model=model,
-                 sha=sha, fan=True, rims=True, rescan=False, rim_condition=lambda *_: ["--rim-contour"])
+                 sha=sha, data_dir=data_dir, fan=True, rims=True, rescan=False, rim_condition=lambda *_: ["--rim-contour"])
     obj = folder/row["id"]
     if case["payload"]:
         case["hits"] = len(DirectedEdges.read(obj/"scan/crossings.bin", sha256=case["payload"]).fraction)
