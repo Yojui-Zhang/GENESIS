@@ -37,7 +37,50 @@ class Study : public QWidget {
     QLabel *stats=label(""),*message=label("");
     QJsonArray cases;
     QString root;
-    bool refinement=false,conditions=false;
+    bool refinement=false,conditions=false,paired=false,prior=false;
+    void loadPairs(const QJsonObject& report){
+        QStringList variants={"tall-solid","flat-solid","tall-bored","flat-bored"};
+        if(prior){
+            auto runs=report["runs"].toObject();
+            for(QString arm:{"single","multi"})side->addItem(arm);
+            for(QString seed:{"17","29","43"}){
+                for(int i=0;i<8;++i){
+                    QString variant=variants[i/2],id=seed+"/"+variant+"-"+QString::number(i%2);
+                    QJsonObject methods;
+                    for(QString arm:{"single","multi"}){
+                        auto run=runs[seed].toObject()[arm].toObject();
+                        auto rows=run["rows"].toArray();
+                        auto r=rows.at(i).toObject();
+                        if(rows.size()!=8 || run["seed"].toInt()!=seed.toInt() ||
+                           r["variant"]!=variant || r["template"].toInt(-1)!=i%2 ||
+                           (arm=="multi" && methods["single"].toObject()["prompt"]!=r["prompt"]))
+                            throw std::runtime_error("Invalid E2d validation pair");
+                        methods[arm]=r;
+                    }
+                    cases.append(QJsonObject{{"id",id},{"methods",methods}});
+                    objects->addItem(id);
+                }
+            }
+        }else{
+            side->addItems(variants);
+            auto rows=report["rows"].toArray();
+            if(rows.size()!=60)throw std::runtime_error("Incomplete E2d dataset");
+            for(int i=0;i<15;++i){
+                QString id=QString("base-%1").arg(i,2,10,QChar('0'));
+                QString split=i<9?"train":i<12?"val":"test";
+                QJsonObject methods;
+                for(int j=0;j<4;++j){
+                    auto r=rows.at(4*i+j).toObject();
+                    if(r["base"]!=id || r["variant"]!=variants[j] || r["split"]!=split)
+                        throw std::runtime_error("Invalid E2d source pair");
+                    methods[variants[j]]=r;
+                }
+                if(split=="test")continue;
+                cases.append(QJsonObject{{"id",id},{"methods",methods}});
+                objects->addItem(id+"   /   "+split);
+            }
+        }
+    }
     void loadRefinement(QJsonObject report){
         auto results=report["results"].toObject();
         if(conditions){
@@ -81,11 +124,13 @@ class Study : public QWidget {
         auto score=row["methods"].toObject()[n].toObject();
         auto status=score["status"].toString();
         if(refinement ? status!="static_pass" : (status!="valid" && status!="invalid")){
-            message->setText(status+"   "+score["reason"].toString());
+            message->setStyleSheet("color:#ffb278");
+            message->setText(status+"   "+score["reason"].toString().left(160));
             return;
         }
         try{
             auto dir=refinement ? root+"/"+n+"/"+id+"-"+n.right(1) : root+"/"+id+"/"+n;
+            if(paired)dir=prior ? root+"/"+n+"-"+id : root+"/"+id+"/"+n;
             auto path=dir+"/mesh.obj";
             if((!refinement && !QRegularExpression("^njc-household-[0-9]{5}$").match(id).hasMatch()) ||
                QFileInfo(dir).canonicalFilePath()!=dir || QFileInfo(path).isSymLink() ||
@@ -105,6 +150,13 @@ class Study : public QWidget {
                 message->setText(QString("靜態通過    /    形狀必要條件 %1    /    接受 %2 輪")
                     .arg(hit?"達標":"未達標  "+failures.join(", ")).arg(score["accepted"].toInt()));
                 if(conditions)message->setText(score["prompt"].toString().left(80)+"   ·   "+message->text());
+                if(paired){
+                    auto prompt=prior?score["prompt"].toString():score["prompts"].toArray().at(0).toString();
+                    message->setText(QString("%1   /   高寬比 %2   /   拓撲 %3   /   比例 %4")
+                        .arg(prompt.left(80)).arg(score["ratio"].toDouble(),0,'f',3)
+                        .arg(score["topology"].toBool()?"符合":"未符合")
+                        .arg(score["height"].toBool()?"符合":"未符合"));
+                }
                 auto xyz=score["xyz"].toArray();
                 stats->setText(QString("跨度 XYZ   %1 × %2 × %3    /    分量 %4    Euler %5")
                     .arg(xyz.at(0).toDouble(),0,'f',4).arg(xyz.at(1).toDouble(),0,'f',4)
@@ -141,8 +193,10 @@ public:
         root=QFileInfo(path).canonicalPath();
         auto report=readJson(path);
         conditions=report["format"]=="condition-probe-v1";
-        refinement=conditions || report["format"]=="refine-probe-v1";
-        auto title=conditions?"E2c  文字條件對照":refinement?"E2b  文字生成精修":"E1  已知網格重建";
+        prior=report["format"]=="paired-prior-v1";
+        paired=prior || report["format"]=="paired-solids-v1";
+        refinement=paired || conditions || report["format"]=="refine-probe-v1";
+        auto title=prior?"E2d  條件場短訓驗證":paired?"E2d  合成訓練與驗證資料":conditions?"E2c  文字條件對照":refinement?"E2b  文字生成精修":"E1  已知網格重建";
         setWindowTitle(QString("GENESIS Studio   /   ")+title);
         resize(1060,780);
         setStyleSheet("QWidget {background:#10161f;color:#dae7ec;font:16px 'Noto Sans CJK TC';}"
@@ -151,9 +205,10 @@ public:
         layout->addWidget(label(QString("GENESIS   /   ")+title+"    ·    OFFLINE    ·    唯讀，無世界提交","color:#68e5c6"));
         auto bar=new QHBoxLayout;layout->addLayout(bar);
         bar->addWidget(objects,1);
-        if(refinement)loadRefinement(report);
+        if(paired)loadPairs(report);
+        else if(refinement)loadRefinement(report);
         else {side->addItems({"32","64","128"});side->setCurrentIndex(1);}
-        bar->addWidget(label(conditions?"用詞與輪數上限":refinement?"策略與輪數上限":"每軸格數"));bar->addWidget(side);
+        bar->addWidget(label(prior?"訓練措辭":paired?"目標形狀":conditions?"用詞與輪數上限":refinement?"策略與輪數上限":"每軸格數"));bar->addWidget(side);
         auto wire=new QCheckBox("線框");bar->addWidget(wire);
         auto reset=new QPushButton("重置視角");bar->addWidget(reset);
         connect(reset,&QPushButton::clicked,this,[this]{view->camera(22,15);});
@@ -163,7 +218,7 @@ public:
         if(!refinement){
             cases=report["cases"].toArray();
             if(report["format"]!="studio-ed-v1" || report["split"]!="val" || cases.size()!=36)
-                throw std::runtime_error("Expected E1, E2b or E2c scores.json");
+                throw std::runtime_error("Expected E1, E2b, E2c or E2d scores.json");
             for(auto value:cases){
                 auto row=value.toObject();
                 objects->addItem(row["id"].toString()+"   /   "+row["label"].toString());
@@ -412,7 +467,7 @@ public:
         top->addWidget(label("    PoC    0.1     ·     本機研究環境","color:#95aabe"));
         top->addStretch();top->addWidget(status);
         button(top,"研發對照",[this]{
-            auto path=QFileDialog::getOpenFileName(this,"E1 / E2b / E2c scores.json","workspace/ed","scores.json");
+            auto path=QFileDialog::getOpenFileName(this,"E1 / E2b / E2c / E2d scores.json","workspace/ed","scores.json");
             if(path.isEmpty())return;
             try{
                 auto study=new Study(path);
