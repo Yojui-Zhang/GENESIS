@@ -7,6 +7,27 @@
 
 namespace {
 using namespace crossings;
+// GQL1 binds a canonical sparse list of lattice cells to this exact GXL1 replay.
+std::vector<Coord> readQefLock(const fs::path& path,const std::string& sha,
+                               const std::vector<uint8_t>& links,int side){
+    auto raw=verifiedBytes(path,sha,36+6*120000);
+    unsigned char hash[SHA256_DIGEST_LENGTH];
+    SHA256(links.data(),links.size(),hash);
+    check(raw.size()>=36 && (raw.size()-36)%6==0 && !std::memcmp(raw.data(),"GQL1",4)
+          && std::equal(hash,hash+sizeof(hash),raw.begin()+4),"invalid GQL1 binding");
+    std::vector<Coord> cells;
+    for(size_t i=36;i<raw.size();i+=6){
+        Coord cell;
+        for(int d=0;d<3;++d){
+            cell[d]=raw[i+2*d]+256*raw[i+2*d+1];
+            check(cell[d]<side-1,"invalid GQL1 coordinate");
+        }
+        check(cells.empty() || cells.back()<cell,"unordered or duplicate GQL1 cell");
+        cells.push_back(cell);
+    }
+    return cells;
+}
+
 int number(const std::string& str,int max){
     int k=0;
     auto [p,err]=std::from_chars(str.data(),str.data()+str.size(),k);
@@ -18,7 +39,7 @@ int main(int argc,char** argv) try {
     using Clock=std::chrono::steady_clock;
     auto start=Clock::now();
     check(argc>=4,"genesis-crossings scan|encode|decode|examples|structured|folds INPUT NEW_DIR [--side N] [--max-events N] [--max-faces N] [--no-preview] [--directed [--sheet [--trace-links] [--fan-guard] [--rim-tips [--rim-clearance]] [--rescan] [--boundary FILE --boundary-sha HEX] [--links FILE | --link-model FILE --link-sha HEX]]]"
-                  " [--rim-contour] [--probe-qef] [--rim-features] [--rim-spec FILE (--rim-sha HEX | --trusted-rim-sha HEX) | --rim-model FILE --rim-model-sha HEX]");
+                  " [--rim-contour] [--probe-qef [--qef-lock FILE --qef-lock-sha HEX]] [--rim-features] [--rim-spec FILE (--rim-sha HEX | --trusted-rim-sha HEX) | --rim-model FILE --rim-model-sha HEX]");
     std::string mode=argv[1];
     bool examples=mode=="examples" || mode=="structured" || mode=="folds";
     bool decode=mode=="decode" || examples;
@@ -26,7 +47,8 @@ int main(int argc,char** argv) try {
     bool probeQef=false,trace=false,fan=false,rims=false,rescan=false,clearance=false;
     bool preview=true,directed=false,sheet=false;
     bool rimFeatures=false,trusted=false,contour=false;
-    fs::path rimSpec,rimModel;
+    fs::path rimSpec,rimModel,qefLock;
+    std::string qefLockSha;
     std::string rimSha,rimModelSha;
     fs::path links,model,boundary;
     std::string boundarySha;
@@ -46,7 +68,9 @@ int main(int argc,char** argv) try {
         if(key=="--directed"){directed=true;continue;}
         if(key=="--no-preview"){preview=false;continue;}
         check(++i<argc,"missing value");
-        if(key=="--rim-spec" && rimSpec.empty() && *argv[i]) rimSpec=argv[i];
+        if(key=="--qef-lock" && qefLock.empty() && *argv[i]) qefLock=argv[i];
+        else if(key=="--qef-lock-sha" && qefLockSha.empty() && *argv[i]) qefLockSha=argv[i];
+        else if(key=="--rim-spec" && rimSpec.empty() && *argv[i]) rimSpec=argv[i];
         else if((key=="--rim-sha" || key=="--trusted-rim-sha") && rimSha.empty() && *argv[i]){
             rimSha=argv[i];
             trusted=key=="--trusted-rim-sha";
@@ -90,6 +114,7 @@ int main(int argc,char** argv) try {
     check(!rims || ((mode=="decode" || rescan) && (fan || !links.empty())),"rim tips require guarded decode or link replay");
     check(!clearance || (mode=="decode" && rims),"rim clearance requires decode with rim tips");
     check(!probeQef || (mode=="decode" && !links.empty()),"QEF probe requires sheet link replay");
+    check(qefLock.empty()==qefLockSha.empty() && (qefLock.empty() || probeQef),"invalid QEF lock flags");
     if(probeQef) faces=std::min(faces,120000);
     Stage stage(argv[3]);
     Json::Value log;
@@ -121,14 +146,20 @@ int main(int argc,char** argv) try {
             bits.assign(raw.begin()+36,raw.end());
             log["boundary_sha256"]=boundarySha;
         }
+        std::vector<Coord> locked;
         if(!links.empty()){
             auto raw=read<uint8_t>(links,36+4*rays.events);
             check(std::string(raw.begin(),raw.begin()+4)=="GXL1" &&
                   std::equal(hash,hash+sizeof(hash),raw.begin()+4),"face link digest mismatch");
+            if(!qefLock.empty()){
+                locked=readQefLock(qefLock,qefLockSha,raw,rays.n);
+                log["qef_lock_sha256"]=qefLockSha;
+                log["qef_locked_cells"]=Json::UInt64(locked.size());
+            }
             labels.assign(raw.begin()+36,raw.end());
         }
         SheetBuilder builder(rays,faces);
-        builder.probeQef=probeQef;
+        if(probeQef) builder.qefLocks=&locked;
         builder.rimTips=rims;
         builder.trackParts=rescan;
         if(examples){

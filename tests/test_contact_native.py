@@ -122,3 +122,71 @@ def test_pinched_vertex_and_contact_budget(tmp_path):
     asset(tmp_path, [box([0]*3), box([1, 0, 0])])
     check(tmp_path, "UNVERIFIED", "--max-contact-samples", "1")
     check(tmp_path, "PASS", "--max-contact-samples", "500")
+
+
+def test_qef_native_locks_and_hinge_sweep(tmp_path, monkeypatch):
+    """B35/B36: native centers before and after a committed-frame hinge rotation."""
+    import hashlib
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    from audit_qef_locks import encode
+    from genesis_lite.gre.data import digest
+    from genesis_lite.gre.layers.face_links import read_topology, write_links
+    from probe_patch_qef import EXE, apply, measured_positions
+    sphere = trimesh.creation.icosphere(subdivisions=2, radius=.73)
+    raw, links = tmp_path/"raw", tmp_path/"links"
+    sphere.triangles.astype("<f4").tofile(raw)
+    subprocess.run([EXE, "scan", raw, tmp_path/"scan", "--directed", "--side", "16"],
+                   check=True, timeout=20)
+    payload = tmp_path/"scan/crossings.bin"
+    write_links(sphere.vertices, sphere.faces, payload, links)
+    top = read_topology(payload, links, payload_sha=digest(payload), links_sha=digest(links))
+    mask = tmp_path/"lock.gql"
+
+    def decode(name, data=None, bad=False, sha=None, omit=False):
+        dest = tmp_path/name
+        args = [EXE, "decode", payload, dest, "--directed", "--sheet", "--links", links,
+                "--rim-tips", "--rim-contour", "--probe-qef", "--no-preview"]
+        if data is not None:
+            mask.write_bytes(data)
+            args.extend(["--qef-lock", mask])
+            if not omit:
+                args.extend(["--qef-lock-sha", sha or digest(mask)])
+        process = subprocess.run(args, capture_output=True, timeout=20)
+        if bad:
+            assert process.returncode == 1 and not dest.exists()
+            return
+        assert process.returncode == 0, process.stderr
+        assert digest(dest/"mesh.obj") == digest(tmp_path/"plain/mesh.obj")
+        return json.loads((dest/"report.json").read_text())["qef_proposals"]
+
+    moves = decode("plain")
+    assert moves
+    cells = [m["cell"] for m in moves]
+    empty = encode(digest(links), [])
+    assert decode("empty", empty) == moves
+    assert decode("full", encode(digest(links), cells)) == []
+    decode("wrong", encode(hashlib.sha256(b"foreign").hexdigest(), []), bad=True)
+    decode("stale", empty, bad=True, sha="0"*64)
+    decode("missing", empty, bad=True, omit=True)
+    decode("short", empty+b"x", bad=True)
+    decode("format", b"oops"+empty[4:], bad=True)
+    decode("range", encode(digest(links), [(0, 0, 15)]), bad=True)
+    decode("duplicate", encode(digest(links), [cells[0]]*2), bad=True)
+
+    original = trimesh.load_mesh(tmp_path/"plain/mesh.obj", process=False)
+    refined, status = apply(original, moves, measured_positions(top), 2/15)
+    assert status == "measured" and not np.array_equal(original.vertices, refined.vertices)
+    for mesh in (original, refined):
+        # Center of the moving sphere sweeps from (2,0,0) through (0,2,0) to (-2,0,0).
+        moving = mesh.copy().apply_translation([-2., 0., 0.])
+        obstacle = box([0., 2., 0.], .1)
+        asset(tmp_path, [obstacle, moving], np.pi)
+        check(tmp_path, "PASS")
+        collision = check(tmp_path, "FAIL", "--sweep")
+        assert collision["pairs"][0]["witness"]["t"] == pytest.approx(.5)
+        check(tmp_path, "UNVERIFIED", "--sweep", "--max-tests", "1")
+        asset(tmp_path, [box([0., 2., 2.], .1), moving], np.pi)
+        check(tmp_path, "PASS", "--sweep")
+        moving.update_faces(np.arange(len(moving.faces)-1))
+        asset(tmp_path, [obstacle, moving], np.pi)
+        check(tmp_path, "invalid", "--sweep")

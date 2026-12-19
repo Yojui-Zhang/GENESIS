@@ -298,8 +298,9 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 b=workspace/p20/audit.json
 n=workspace/p21/b23/audit.json
 d=$(mktemp -d workspace/p22/replay-XXXXXX)
-.venv/bin/python scripts/probe_patch_qef.py "$b" "$n" "$d/b32"
-.venv/bin/python scripts/probe_patch_qef.py "$b" "$n" "$d/b33" --confirm
+exe=workspace/p23/genesis-crossings-b33
+.venv/bin/python scripts/probe_patch_qef.py "$b" "$n" "$d/b32" --frozen-binary "$exe"
+.venv/bin/python scripts/probe_patch_qef.py "$b" "$n" "$d/b33" --confirm --frozen-binary "$exe"
 ```
 
 ### B33 結果 · bab81fb 加本節切分 · E2 TEMP
@@ -333,3 +334,28 @@ d=$(mktemp -d workspace/p22/replay-XXXXXX)
 |43|30.882|42.620|51.624|0 / 0 / 3|
 
 原六次退步固定對應後五次持平，一次改善 58.793 × 10⁻⁶；加權後三次持平，其餘改善。負差僅見於重採樣。全組來源→網格仍有 3 個點由合格變越界、21 個恢復，反向 4 個越界、19 個恢復。維持 B33 原判分與局部損失紀錄，無法排除未取樣位置退步。
+
+### B35 結果 · 原生格鎖 · E2 TEMP
+
+`workspace/p23/b35/audit.json`，27.60 秒。執行檔 SHA-256 f072f726cb4a955de47da832c842ddc65fc1d6feee2b9777c90127659a618873。新增 `--probe-qef --qef-lock FILE --qef-lock-sha HEX`。GQL1 格式依序為四位元組魔數、GXL1 全檔 SHA-256 的 32 位元組、至多 120000 筆嚴格遞增的 (x,y,z) 三個小端 uint16。每軸 0 至 side−2。GXL1 已綁定 GXD1。空表等同不鎖。這是 QEF 提案的稀疏格鎖，與舊體素遮罩分開，不能用來鎖定任意世界座標下的表面。
+
+60 次原網格摘要全相同。種子 17/29/43 各鎖 41778/41779/41779 個中心，鎖內提案及漂移皆零，鎖外各 40771 筆與 B33 完全相同。鎖外子集全部通過靜態審計，無回退。另驗空鎖、全鎖、錯綁、錯摘要、缺摘要、短檔、錯魔數、越界及重複座標。鎖清單只涵蓋指定半區中 B33 曾提案的格。
+
+### B36 結果 · 合成閉合剛體 · E2 TEMP
+
+同一合成閉合球在原版與實際 QEF 套用後分別測試。兩版終點靜態 PASS，中途碰撞均在 t=.5 得 FAIL，移開障礙均 PASS，限制一項測試均 UNVERIFIED，移除一面後均拒絕。只有合成閉合剛體通過，未驗真實鉸鏈或變形衣物。開放薄片應另驗雙側表面距離與運動區間，禁止補洞冒充實體。維持僅輸出提案。
+
+重現 B34–B36 需原 B33 報告與逐件檔案（報告含時序，重跑產生的摘要不同），B20 量測、來源及本版原生建置。測試命令如下。
+
+```bash
+unset PYTHONPATH
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+b=workspace/p20/audit.json
+c=workspace/p22/b33/audit.json
+d=$(mktemp -d workspace/p23/replay-XXXXXX)
+.venv/bin/python scripts/audit_qef_samples.py "$b" "$c" "$d/b34.json"
+.venv/bin/python scripts/audit_qef_locks.py "$b" "$c" "$d/b35"
+bash scripts/test.sh tests/test_contact_native.py -k qef
+```
+
+本機保留 B32 原生檔於 `workspace/p23/genesis-crossings-b33`。B33 以該檔再跑 60 次，逐件判定、提案數、網格摘要與品質指標相同。替換為 B35 執行檔時原 B33 確認模式拒絕且未建立輸出。完整 CUDA 回歸 227 項通過。

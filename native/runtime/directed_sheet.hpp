@@ -10,7 +10,7 @@ struct SheetBuilder : PatchBuilder {
     const LinkEnergy* energy=nullptr;
     const RimRelations* relations=nullptr;
     LinkContext context;
-    bool probeQef=false;
+    const std::vector<Coord>* qefLocks=nullptr; // null disables the probe
     bool fanGuard=false,rimTips=false,trackParts=false,clearance=false,contour=false;
     int firstContour=-1,contourEdges=0;
     std::vector<int> hitParts;
@@ -203,7 +203,7 @@ struct SheetBuilder : PatchBuilder {
         context=LinkContext{};
         Json::Value candidate=info;
         SheetBuilder retry(rays,faceLimit);
-        retry.probeQef=probeQef;
+        retry.qefLocks=qefLocks;
         retry.relations=relations;
         retry.rimTips=retry.clearance=true;
         retry.contour=detail;
@@ -390,7 +390,8 @@ struct SheetBuilder : PatchBuilder {
                 pieces.push_back({first,mesh.faces.size(),int(mesh.points.size())>center?center:-1});
             }
             if(pieces.size()>1) separated+=separatePatches(mesh,pieces,base);
-            else if(probeQef && pieces.size()==1) qef.consider(*this,pieces.front(),base);
+            else if(qefLocks && pieces.size()==1 && !std::binary_search(qefLocks->begin(),qefLocks->end(),base))
+                qef.consider(*this,pieces.front(),base);
         }
         // Isolated hits do not specify a surface extent. Count them explicitly.
         std::vector<int> remap(mesh.points.size(),-1);
@@ -405,7 +406,7 @@ struct SheetBuilder : PatchBuilder {
             }
             i=remap[i];
         }
-        if(probeQef) qef.record(rays,remap,info);
+        if(qefLocks) qef.record(rays,remap,info);
         info["sheet_candidate_only"]=true;
         if(relations) relations->bind(remap,info);
         info["unused_hits"]=int(std::count(remap.begin(),remap.begin()+rays.events,-1));
