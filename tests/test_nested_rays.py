@@ -128,3 +128,20 @@ def test_interior_split_and_collision_fallback():
     assert eligible(mesh, subdivide(mesh, {0: point}))
     sheets = trimesh.Trimesh(np.vstack((tri, tri+[0, 0, .04])), [[0, 1, 2], [3, 4, 5]], process=False)
     assert not eligible(sheets, subdivide(sheets, {0: point}))
+
+
+def test_projection_distinguishes_open_rim_and_independent_overlapping_sheet():
+    import trimesh
+    from scripts.probe_patch_insert import nearest
+    square = np.array([[-1., -1., 0.], [1., -1., 0.], [1., 1., 0.], [-1., 1., 0.]])
+    vertices = np.vstack([square, square*.5, square+[0, 0, .05]])
+    faces = []
+    for i in range(4):
+        j = (i+1)%4
+        faces.extend([[i, j, j+4], [i, j+4, i+4]])
+    mesh = trimesh.Trimesh(vertices, faces+[[8, 10, 9], [8, 11, 10]], process=False)
+    query, up = np.array([.1, 0., .04]), np.array([0., 0., 1.])
+    ring = nearest(mesh, np.arange(8), query, up, 1)
+    lid = nearest(mesh, np.arange(8, 10), query, up, 1)
+    assert ring["rim"] and ring["dot"] > 0 and ring["distance"] > .4
+    assert not lid["rim"] and lid["dot"] < 0 and lid["distance"] < .02

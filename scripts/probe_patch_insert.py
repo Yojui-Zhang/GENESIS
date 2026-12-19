@@ -20,19 +20,25 @@ else:
     from audit_layer_matches import choose, controls, observations, propose
 
 
-def select(mesh, vertex, point, direction, pitch):
+def select(mesh, vertex, point, direction, pitch, detail=False):
     ids = np.flatnonzero((mesh.faces == vertex).any(1))
     normals = mesh.face_normals[ids]
     height = ((point-mesh.triangles[ids, 0])*normals).sum(1)
     distance = abs(height)/pitch
     valid = (normals@direction >= .8) & (distance > 1e-6) & (distance <= .25)
     if not valid.any():
+        if detail:
+            oriented = distance[normals@direction >= .8]
+            return None, ("normal" if not len(oriented) else "coplanar" if oriented.min() <= 1e-6 else "far")
         return None, "plane"
     ids, normals, height = ids[valid], normals[valid], height[valid]
     foot = point-height[:, None]*normals
     weights = trimesh.triangles.points_to_barycentric(mesh.triangles[ids], foot)
     pick = choose(np.where((weights >= .05).all(1), abs(height)/pitch, np.inf))
     if pick is None:
+        if detail:
+            best = weights.min(1).max()
+            return None, "outside" if best < 0 else "edge" if best < .05 else "tie"
         return None, "outside_or_tied"
     face = int(ids[pick])
     tri = mesh.triangles[face]
@@ -78,7 +84,27 @@ def metrics(old, new, ids, ref, pitch, scale):
     return dict(reference_points=len(pts), before=one(old, ids), after=one(new, slice(-3*len(ids), None)))
 
 
-def inspect(root, nested, row, case):
+def nearest(mesh, face_ids, point, direction, pitch):
+    faces = mesh.faces[face_ids]
+    if not len(faces):
+        raise ValueError("missing component")
+    sq, index, hit = igl.point_mesh_squared_distance(point[None, :], np.asarray(mesh.vertices), faces)
+    if index[0] < 0 or not np.isfinite(sq[0]) or sq[0] < 0:
+        raise ValueError("invalid projection")
+    edges = mesh.edges_unique_inverse.reshape(-1, 3)[face_ids].ravel()
+    freq = np.bincount(edges, minlength=len(mesh.edges_unique))
+    a, b = mesh.vertices[mesh.edges_unique[freq == 1]].transpose(1, 0, 2)
+    v = b-a
+    if len(a):
+        u = np.clip(((hit-a)*v).sum(1)/(v*v).sum(1), 0, 1)
+        rim = np.linalg.norm(a+u[:, None]*v-hit, axis=1).min() <= 1e-7*pitch
+    else:
+        rim = False
+    return dict(distance=float(np.sqrt(sq[0])/pitch), rim=bool(rim),
+                dot=float(mesh.face_normals[face_ids[index[0]]]@direction))
+
+
+def inspect(root, nested, row, case, diagnose=False):
     from probe_rim_clearance import measured_positions, VALIDATION
     name, seed = row["id"], row["seed"]
     base = root/f"{seed}-64"/name
@@ -88,6 +114,8 @@ def inspect(root, nested, row, case):
     if digest(path) != row["mesh"]:
         raise ValueError("changed mesh")
     mesh = trimesh.load_mesh(path, process=False)
+    if diagnose and len(mesh.faces) > 120000:
+        return dict(id=name, seed=seed, status="unknown")
     dist, vertices = cKDTree(mesh.vertices).query(measured_positions(top))
     if dist.max() > 1e-10 or len(np.unique(vertices)) != len(vertices):
         raise ValueError("unbound measured point")
@@ -95,6 +123,17 @@ def inspect(root, nested, row, case):
     small = used[labels[used] != sizes.argmax()]
     pitch = 2/(top.edges.side-1)
     edits, seen, stats, mapping = {}, set(), Counter(), []
+    diagnostics = []
+    if diagnose:
+        from scipy.sparse.csgraph import connected_components
+        from scipy.sparse import coo_matrix
+        edges = mesh.edges_unique
+        adj = coo_matrix((np.ones(len(edges)), edges.T), shape=(len(mesh.vertices),)*2)
+        _, component = connected_components(adj, directed=False)
+        assignment = {k: np.unique(component[vertices[labels[used] == k]]) for k in np.unique(labels[used])}
+        if any(len(v) != 1 for v in assignment.values()) or len(np.unique(list(assignment.values()))) != len(assignment):
+            raise ValueError("mesh component mismatch")
+        parts = {k: np.flatnonzero(component[mesh.faces[:, 0]] == v[0]) for k, v in assignment.items()}
     for i in small:
         j = propose(points[i], axes[i], top.edges.normal[i], extra, dirs)["B"]
         if j is None:
@@ -102,7 +141,12 @@ def inspect(root, nested, row, case):
             continue
         vertex = vertices[np.searchsorted(used, i)]
         point = (extra[j]+SHIFT)*pitch-1
-        face, reason = select(mesh, vertex, point, dirs[j], pitch)
+        face, reason = select(mesh, vertex, point, dirs[j], pitch, diagnose)
+        if diagnose:
+            diagnostics.append(dict(hit=int(i), proposal=j, reason=reason,
+                small=nearest(mesh, parts[labels[i]], point, dirs[j], pitch),
+                main=nearest(mesh, parts[sizes.argmax()], point, dirs[j], pitch)))
+            continue
         if face is not None:
             if face in edits or j in seen:
                 reason = "duplicate"
@@ -111,6 +155,9 @@ def inspect(root, nested, row, case):
                 seen.add(j)
                 mapping.append([int(i), j, face])
         stats[reason] += 1
+    if diagnose:
+        return dict(id=name, seed=seed, clear=not row["reference"]["intersection_pairs"],
+                    observations=diagnostics, status="diagnostic")
     record = dict(id=name, seed=seed, decisions=stats, mapping=mapping)
     if not edits:
         return dict(record, status="unchanged")
@@ -130,6 +177,7 @@ def main():
     parser = argparse.ArgumentParser()
     for key in ("base", "nested", "out"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--diagnose", action="store_true", help="B28 component-local distances")
     args = parser.parse_args()
     if args.out.exists():
         parser.error("new report required")
@@ -138,7 +186,7 @@ def main():
     cases = []
     for case in doc["cases"]:
         row = rows.pop((case["seed"], case["id"]))
-        cases.append(inspect(args.base.parent, args.nested.parent, row, case))
+        cases.append(inspect(args.base.parent, args.nested.parent, row, case, args.diagnose))
     if rows or hashes != [digest(args.base), digest(args.nested)]:
         raise ValueError("incomplete or changed inputs")
     atomic_bytes(args.out, json.dumps(dict(inputs=hashes, seconds=monotonic()-start, cases=cases),
