@@ -1,5 +1,7 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+> E2g 執行 `bash scripts/studio.sh --study workspace/ed/e2g/scores.json`。delta 和 fourier 使用相同差異區損失，僅切換解碼座標。比較 17/flat-bored-0 的局部改善與 43/flat-bored-0 的退步。29/tall-bored-0 切至 fourier 會顯示原生拒絕原因。詳見 [E2g](G2_ED.md)。
+
 > E2f 執行 `bash scripts/studio.sh --study workspace/ed/e2f/scores.json`。切換原損失 attributes 與差異區監督 delta，兩組皆使用相同顯式屬性。選 flat-bored-0，比較種子 17 中央堵塞、29 比例退步及 43 合格。可旋轉至俯視檢查，中央狀態取自離線場評測。詳見 [E2f](G2_ED.md)。
 
 > E2e 執行 `bash scripts/studio.sh --study workspace/ed/e2e/scores.json`。預設 17/flat-bored-0，切換 text 與 attributes 可見扁平比例改善、中央仍堵塞。attributes 直接使用兩個已知請求標記，未做自然語言解析。seen- 代表訓練用句型，其餘為驗證句型。重跑方式見 [E2e](G2_ED.md)。

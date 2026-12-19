@@ -222,3 +222,26 @@ bash scripts/studio.sh --study workspace/ed/e2f/scores.json
 固定 E2f 資料、delta 損失、屬性、模型與種子 17/29/43，逐種子重播 delta 並對照 fourier。僅改解碼器既有三通道座標表，各軸 x∈[−1,1] 加 0.25 cos(πx)+0.125 cos(2πx)，逐軸去均值、恢復原 RMS。低頻保留全域位置，偶函數提供對稱特徵。所有物件共用，不輸入類別專用孔位或半徑。只測這組壓縮基底，不推論所有 Fourier 編碼。每組 25,361 參數、144 步，CPU 兩執行緒，合計 300 秒、256 MiB，固定末步。test 不推理。
 
 凍結 E2f scores.json SHA-256 d50aa0a61fd2f1fd1f70654b0ee276b6e46cb2a5bbddb239b6603affc4bc82e9，delta 須重現所有句型記錄。沿用 E2f 中央、比例、拓撲與靜態門檻。每種子相對 delta 及原 attributes 各至少新增一種完整通孔，原命中、比例、實心拓撲皆不得流失，全部靜態通過且該種子平均 val IoU 不低於兩基準才進下一輪。拒絕未知計零。兩組各四種條件，重複措辭僅核對一致性。失敗保留原部署、不掃頻率。
+
+### E2g 結果 · 命中未增且新增拒絕，停止等寬頻率調整
+
+c44d901，沿用 E2f 虛擬環境、原生工具與本機凍結報告。實跑 workspace/ed/e2g/scores.json SHA-256 為 `ad24eeade4383c0601532882758a69a30a97dc57f409da19ffd3c5739c1da981`。六次訓練迴圈合計約 76 秒，產物約 22 MiB。重跑用新目錄，需保留 E2f 原報告，含耗時的重跑報告摘要不同。
+
+```bash
+timeout 300 .venv/bin/python scripts/study_pairs.py workspace/ed/e2d workspace/ed/e2g-replay --fourier workspace/ed/e2f/scores.json
+bash scripts/studio.sh --study workspace/ed/e2g/scores.json
+```
+
+表內順序為 attributes → delta → fourier。每種子各四種屬性。IoU 對完整預測場計算，含遭拒場，拒絕計零命中。
+
+|種子|合格組合 /4|val IoU|fourier 扁平通孔|fourier 高柱通孔|
+|---|---|---|---|---|
+|17|1→1→2|.5956→.5678→.5113|中央非正格 2→0，比例 .4062，達標|Euler 2，堵塞|
+|29|2→1→1|.6216→.5196→.5136|暢通但比例 .7713|原生拒絕 open or nonmanifold edge|
+|43|2→3→2|.5734→.5255→.5597|中央非正格 0→9，Euler 2，失去命中|Euler 2，堵塞|
+
+delta 12/12、fourier 11/12 靜態通過，總命中皆 5/12。fourier 只在 17 達到扁平通孔要求，畫面仍可見輪廓不平。29 高柱的五次拒絕是同一個屬性條件。事後逐一檢查兩組 24 份獨立條件場的六面邊界，僅該場在零起算 [14,9,23] 有一個非正格點。這是邊界接觸線索，尚未證實拒絕的唯一成因。沒有裁切或補洞重評。
+
+重載六份 checkpoint，120 份原始場逐值重現，115 份靜態通過 OBJ 摘要一致，5 次拒絕，未知 0。81 項相關測試、Studio E0 回歸、E1 與 E2b–g 視窗擷取通過。test 未推理，部署摘要不變。
+
+**決策**　結束本輪全域座標調整。結果只涵蓋上述壓縮編碼。下一步 E2h 先用已保存的場做離線誤差分解，量測目標通孔區、孔壁及遠側輪廓的誤差與軸向堵塞分布，排查細節與外形互相干擾。先定位再決定是否引入局部殘差分支，不增加短訓輪數。
