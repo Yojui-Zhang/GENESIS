@@ -109,7 +109,23 @@ def test_rewire_locks_and_no_false_component_gain():
     assert candidates(truth, labels, locked=[key]) == []
     assert outcome(truth, truth.mate, labels, sizes) == dict(split=2, lost=0, pieces=2)
     assert outcome(truth, np.array([3, -1, -1, 0]), labels, sizes) == dict(split=2, lost=2, pieces=1)
-    assert candidates(truth, *graph(truth.hit, truth.mate, 4)[:1]) == []
+    assert candidates(truth, graph(truth.hit, truth.mate, 4)[0]) == []
     assert candidates(four_hits([2, 3, 0, 1]), labels) == []
     assert list(proposals([1, 2])) == [(1,), (2,), (1, 2)]
     assert len(list(proposals([1, 2, 3]))) == 7
+
+
+def test_atomic_swap_removes_crossings_and_preserves_nested_links():
+    from scripts.audit_sheet_rewire import swap, swap_options
+    top = four_hits([3, 2, 1, 0])
+    order = top.edges.fraction
+    assert swap_options(top, np.arange(4), locked=top.face) == []
+    assert swap_options(top, np.arange(4)) == [0, 1]
+    original = np.array([1, 0, 3, 2])
+    assert swap(top, original, order, [0]).tolist() == [3, -1, -1, 0]
+    assert swap(top, original, order, [0, 1]).tolist() == [3, 2, 1, 0]
+    assert swap(top, np.array([-1, 2, 1, -1]), order, [0]).tolist() == [3, 2, 1, 0]
+    crossing = four_hits([2, 3, 0, 1])
+    assert swap(crossing, original, order, [0, 1]) is None
+    assert swap(crossing, np.array([-1, 3, -1, 1]), order, [0]).tolist() == [2, -1, 0, -1]
+    assert original.tolist() == [1, 0, 3, 2]

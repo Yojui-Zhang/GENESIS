@@ -1,7 +1,8 @@
-"""B14. Offline oracle only. Never pass source labels to a learned selector."""
+"""B14/B15. Offline oracle only. Never pass source labels to a learned selector."""
 import argparse
 from collections import Counter
 from itertools import combinations, islice
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -14,9 +15,9 @@ from genesis_lite.gre.data import digest
 from genesis_lite.gre.layers.face_links import read_topology, write_links
 from genesis_lite.io import atomic_bytes
 if __package__:
-    from .audit_sheet_errors import arc_flags, graph
+    from .audit_sheet_errors import arc_flags, graph, perimeter
 else:
-    from audit_sheet_errors import arc_flags, graph
+    from audit_sheet_errors import arc_flags, graph, perimeter
 
 
 def candidates(top, labels, locked=()):
@@ -70,7 +71,36 @@ def replay(folder, payload, links, ref, row, top):
                 ms=log["ms"], peak_kib=log["peak_kib"], **audit(mesh))
 
 
-def inspect(root, row, out):
+def swap_options(top, labels, locked=()):
+    first, flags = arc_flags(top)
+    use = (labels[top.hit[first]] != labels[top.mate[first]]) & ~flags["orientation"] & ~flags["blocked"]
+    return [int(a) for a in first[use] if top.face[a] not in locked]
+
+
+def swap(top, predicted, order, selected):
+    """Selected keys are incidence rows of distinct legal source arcs."""
+    result = predicted.copy()
+    protected = set()
+    for a in selected:
+        lo, hi = np.searchsorted(top.face, [top.face[a], top.face[a]+1])
+        local = top.hit[lo:hi]
+        b = lo + np.searchsorted(local, top.mate[a])
+        left, right = sorted((order[a], order[b]))
+        for i in range(lo, hi):
+            if result[i] <= top.hit[i]:
+                continue
+            j = lo + np.searchsorted(local, result[i])
+            crosses = (left < order[i] < right) != (left < order[j] < right)
+            if crosses or i in (a, b) or j in (a, b):
+                if i in protected or j in protected:
+                    return None
+                result[i] = result[j] = -1
+        result[a], result[b] = top.hit[b], top.hit[a]
+        protected.update((a, b))
+    return result
+
+
+def inspect(root, row, out, partial):
     from wear_samples import DATA
 
     name = row["id"]
@@ -94,35 +124,48 @@ def inspect(root, row, out):
     labels, sizes = graph(top.hit, original.mate, len(top.edges.fraction))
     if np.sum(sizes > 1) != row["pieces"]:
         raise ValueError("baseline connectivity mismatch")
-    ids = candidates(top, labels)
+    ids = swap_options(top, labels) if partial else candidates(top, labels)
+    edge = np.repeat(np.arange(len(top.edges.edges)), np.diff(top.edges.offsets))
+    order, _ = perimeter(top, edge, top.edges.normal)
     raw = predicted.read_bytes()
     oracle = np.frombuffer(target.read_bytes(), np.uint8, offset=36)
-    trials = []
-    replays = 0
-    for faces in islice(proposals(ids), 513):
-        if len(trials) == 512:
+    trials, ready = [], []
+    for selection in islice(proposals(ids), 512):
+        if partial and len(selection) > 2:
             break
-        change = np.isin(top.face, faces)
-        mate = np.where(change, top.mate, original.mate)
-        trial = dict(faces=faces, **outcome(top, mate, labels, sizes))
+        if partial:
+            mate = swap(top, original.mate, order, selection)
+            if mate is None:
+                trials.append(dict(selection=selection, conflict=True))
+                continue
+        else:
+            mate = np.where(np.isin(top.face, selection), top.mate, original.mate)
+        trial = dict(selection=selection, **outcome(top, mate, labels, sizes))
         trials.append(trial)
-        if trial["split"] or trial["lost"] or trial["pieces"] != 1 or replays >= 8:
-            continue
-        replays += 1
+        if not trial["split"] and not trial["lost"] and trial["pieces"] < (row["pieces"] if partial else 2):
+            ready.append(trial)
+    for replays, trial in enumerate(sorted(ready, key=lambda t: t["pieces"] != 1)[:8], 1):
+        selection = trial["selection"]
+        mate = (swap(top, original.mate, order, selection) if partial else
+                np.where(np.isin(top.face, selection), top.mate, original.mate))
+        change = mate != original.mate
         dest = out/str(replays)
         dest.mkdir()
         links = dest/"trial.gxl"
         ranks = np.frombuffer(raw, np.uint8, offset=36).copy()
-        ranks[change] = oracle[change]
+        ranks[change] = np.where(mate[change] < 0, 255, oracle[change])
         atomic_bytes(links, raw[:36]+ranks.tobytes())
         test = read_topology(payload, links, payload_sha=row["payload"], links_sha=digest(links))
         if not np.array_equal(test.mate, mate):
             raise ValueError("replay mismatch")
-        trial["native"] = replay(dest, payload, links, ref, row, test)
+        native = replay(dest, payload, links, ref, row, test)
+        if "rejected" not in native and native["pieces"] != trial["pieces"]:
+            raise ValueError("graph and mesh disagree")
+        trial["native"] = native
     n = len(ids)
     return dict(id=name, clear=not row["reference"]["intersection_pairs"], pieces=row["pieces"],
                 f5=row["f5"], candidates=ids, trials=trials,
-                truncated=n*(n+1)//2 + int(n > 2) > len(trials))
+                truncated=n*(n+1)//2 + int(not partial and n > 2) > len(trials))
 
 
 def main():
@@ -131,17 +174,25 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
     p.add_argument("scores", type=Path, nargs=3)
+    p.add_argument("--partial", action="store_true", help="B15 atomic swaps")
     args = p.parse_args()
     start = monotonic()
     binary = digest(EXE)
     manifests = [digest(path) for path in args.scores]
     args.out.mkdir(parents=True)
     reports = []
-    models = {17: '2bbca6574a453edef6a5f7a69ab689a58e398d40a96b8cac084204bc1e3c7c7e', 29: 'c246593a43f8a61fe13a6e98c00d7b1ee94b85d69be9d6bd0b4d4e3e0482690f', 43: '61cb7484af47c435327fb08c85cc700b48cc80b1aeccb349d0d62d81e3408e32'}
+    models = {
+        17: '2bbca6574a453edef6a5f7a69ab689a58e398d40a96b8cac084204bc1e3c7c7e',
+        29: 'c246593a43f8a61fe13a6e98c00d7b1ee94b85d69be9d6bd0b4d4e3e0482690f',
+        43: '61cb7484af47c435327fb08c85cc700b48cc80b1aeccb349d0d62d81e3408e32'}
     cohort = None
     for seed, path in zip((17, 29, 43), args.scores):
         doc = json.loads(path.read_text())
         keys = [(r["id"], r["source"], r["payload"]) for r in doc["cases"]]
+        fingerprint = hashlib.sha256(json.dumps([(k, src) for k, src, _ in keys],
+                                                separators=(",", ":")).encode()).hexdigest()
+        if fingerprint != doc["cohort"]:
+            p.error("changed validation cohort")
         if cohort is None:
             cohort = keys
         if (doc["model"] != models[seed] or doc["cohort"] != "09bd764b4cad926fcb1778fadc7223db9fd22ba7d0cdfb4ae920c6644f502985"
@@ -157,7 +208,7 @@ def main():
             elif row["reference_pieces"] != 1 or row["pieces"] <= 1:
                 counts["untouched"] += 1
             else:
-                result = inspect(path.parent, row, args.out/f'{seed}-{row["id"]}')
+                result = inspect(path.parent, row, args.out/f'{seed}-{row["id"]}', args.partial)
                 results.append(result)
                 native = [t["native"] for t in result["trials"] if "native" in t]
                 result["reachable"] = any(clean(r) and r["f5"] >= .98 for r in native)
@@ -167,7 +218,7 @@ def main():
         print(seed, counts, flush=True)
     if digest(EXE) != binary or manifests != [digest(path) for path in args.scores]:
         raise ValueError("inputs changed")
-    atomic_bytes(args.out/"audit.json", json.dumps(dict(binary=binary, scores=manifests, runs=reports,
+    atomic_bytes(args.out/"audit.json", json.dumps(dict(partial=args.partial, binary=binary, scores=manifests, runs=reports,
                  seconds=monotonic()-start), allow_nan=False, indent=2).encode())
 
 
