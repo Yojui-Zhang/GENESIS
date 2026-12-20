@@ -94,3 +94,9 @@ add_executable(genesis-sections EXCLUDE_FROM_ALL sections.cpp surface.cpp)
 target_compile_features(genesis-sections PRIVATE cxx_std_17)
 target_include_directories(genesis-sections PRIVATE "${ORT_ROOT}/include" "${VTK_HEADERS}")
 target_link_libraries(genesis-sections PRIVATE ${runtime_libs} genesis-contact)
+
+# Offline, fixed-fixture C1 parity probe. Deliberately excluded from deployment.
+add_executable(genesis-recall-probe EXCLUDE_FROM_ALL recall_probe.cpp)
+target_compile_features(genesis-recall-probe PRIVATE cxx_std_17)
+target_include_directories(genesis-recall-probe PRIVATE "${ORT_ROOT}/include")
+target_link_libraries(genesis-recall-probe PRIVATE ${ORT})
