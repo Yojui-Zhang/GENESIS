@@ -15,3 +15,17 @@
 ## R0 第一輪預登記
 
 基準 67ac3ab。使用 configs/studio_sections.sha256 凍結的 CPU ONNX 模型。僅限 G2 截面原件優先的請求內重用。種子 17/29/43、1.15 格銷，另測 17 的一次限額及過大銷拒絕。以既有執行檔、共用 ORT 池禁用結果重用、共池啟用結果重用比較，每格三次，記錄總時間、先驗次數、檔案與收據。至少一件重算由兩次降為一次，所有非資源非計時欄位與產物逐位元相同。線程及共享額度畸形須拒絕，低額度須重算，不能改判。單執行緒另核對。編譯及回歸各 300 s、RSS 4 GiB、產物 128 MiB。失敗保留舊版，不宣稱端到端提速。未測跨請求、GPU、跨專家及多機。
+
+## R0 第一輪結果 · 限定通過
+
+預登記 8575568，實作 44b2a00。工作區凍結基準 67ac3ab 的執行檔備份 workspace/reuse/r0-0wiXQ8OQ/baseline（SHA-256 f8473f4238dca0cee1aa4131f9aee2e6bc2516fe43af913a45ca25812f751767）。執行 `bash scripts/build_sections.sh` 後以 `.venv/bin/python -E scripts/test_section_reuse.py` 比對共池重算與重用，另可在末尾加上可信的本機舊版執行檔路徑重現第三組。需本機 Studio E5 研究資產。建置 4.72 s、303612 KiB，三組回歸 6.28 s、35064 KiB。workspace/reuse/sections-yl3anhwx/index.json SHA-256 481930bf80137750d477fcbc47d5421aae8014ef4a47bdf16d60626878f416d0。
+
+| 路徑 | 15 次請求先驗前向數 | 回執時間合計 ms | 中位 ms | 最高 RSS KiB |
+|---|---:|---:|---:|---:|
+| 修改前 | 未計數 | 1438.26 | 85.85 | 34660 |
+| 共池、禁重用 | 21 | 1483.12 | 88.24 | 34804 |
+| 共池、可重用 | 15 | 1497.95 | 90.07 | 34280 |
+
+- 五案例三組各三次，另有五次單執行緒和五次不足額度，共 55 次，狀態、非資源非計時欄位及幾何檔案一致。四個非法設定拒絕且無提交。另跑 `bash scripts/test.sh tests/test_sections_native.py tests/test_sections.py` 17 passed。少 6 次先驗前向，沒有實證端到端加速或穩定記憶體節省。
+- 僅 genesis-sections 進程共用 ORT 工作池。GENESIS_ORT_THREADS 預設 2，範圍 1–128。GENESIS_SHARED_BYTES 預設 65536，範圍 0–1073741824。原件優先且可能重試才預留 55296 bytes FP32 原場。低於此額度時重算，設 0 可停用。複製後再補強外壁，每次重驗接觸，共用既有三角形測試額度。report.json 的 execution 列出使用量。額度只含保留的結果資料，不含副本、ORT、VTK 或整體 RSS。共享限單請求，未做跨進程、GPU、G1–G5 全域排程。
+- R1 優先補同題對照。本機 models/TripoSR/native.json 記錄 stabilityai/TripoSR revision 5b521936b01fbe1890f6f9baed0254ab6351c04a。MIT 檔案存在，model.safetensors 實算 SHA-256 f72bb520b8b1a5639600ac818496f22d6ccb3b42d3942412bd1e2375ef780a2b 與本機清單一致，已有 native/teachers/sr.cpp。仍須核對上游來源、輸入及教師輸出用途，密度場不得當公尺 SDF。models/TripoSG/vae 僅有 config.json，未確認完整可執行。未匯入任何新權重。G1 的本機 Qwen3 資料夾不證明具備 Embedding 版；G3 本機 deploy 有 conditions、appearance、velocity、decode、timeline ONNX，檔案存在不代表已共享。G4/G5 未驗權重升級。R1 應先分開單圖重建、幾何 codec 及條件生成，不能把不同輸入的分數混排。
