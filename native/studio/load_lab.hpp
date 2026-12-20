@@ -1,6 +1,5 @@
 #pragma once
-#include "../world/axial.hpp"
-#include "../world/axial_inverse.hpp"
+#include "redesign.hpp"
 #include <QtWidgets>
 #include <random>
 
@@ -8,6 +7,7 @@ namespace sandbox {
 class LoadLab final:public QDialog {
     QComboBox *policy=new QComboBox, *noise=new QComboBox;
     QLabel *history=new QLabel, *bounds=new QLabel, *summary=new QLabel;
+    QPushButton *designButton=new QPushButton("重新設計");
     QPushButton *next=new QPushButton, *reveal=new QPushButton("揭示留出結果");
     QTableWidget *table=new QTableWidget(5,4);
     const std::vector<double> pool{200,225,240,250,260,275,290,305,317};
@@ -30,6 +30,7 @@ class LoadLab final:public QDialog {
         bounds->setText(QString("屈服強度 Y   %1 MPa     ·     硬化模數 H   %2 GPa")
             .arg(range(model.yieldMPa()),range(model.hardeningGPa())));
         history->setText(trace.isEmpty()?"尚未量測。每次使用全新測件，卸載後讀取殘餘伸長。":trace.join("     "));
+        designButton->setEnabled(count==3);
         next->setEnabled(count<3);
         next->setText(count<3?QString("第 %1 次量測").arg(count+1):"量測完成");
         reveal->setEnabled(count==3 && !show);
@@ -100,7 +101,7 @@ public:
         noise->addItem("±10 μm",10);
         noise->addItem("±50 μm",50);
         auto reset=new QPushButton("重來");
-        for(auto w:std::array<QWidget*,5>{policy,noise,next,reveal,reset})controls->addWidget(w);
+        for(auto w:std::array<QWidget*,6>{policy,noise,next,reveal,designButton,reset})controls->addWidget(w);
         layout->addLayout(controls);
         layout->addWidget(history);
         layout->addWidget(bounds);
@@ -116,6 +117,10 @@ public:
         layout->addWidget(new QLabel("僅供合成診斷    ·    種子 1201 / 1202    ·    切換設定會重置量測    ·    不寫入世界"));
         connect(next,&QPushButton::clicked,this,[this]{measure();});
         connect(reveal,&QPushButton::clicked,this,[this]{updatePanel(true);});
+        connect(designButton,&QPushButton::clicked,this,[this]{
+            RedesignDialog dialog(this,model);
+            dialog.exec();
+        });
         connect(reset,&QPushButton::clicked,this,[this]{restart();});
         for(auto box:{policy,noise})
             connect(box,qOverload<int>(&QComboBox::currentIndexChanged),this,[this]{restart();});
@@ -125,7 +130,7 @@ public:
         for(int e:{1,0})for(int k:{2,1,0}){
             policy->setCurrentIndex(k);
             noise->setCurrentIndex(e);
-            require(!reveal->isEnabled() && count==0,"lab reset");
+            require(!reveal->isEnabled() && !designButton->isEnabled() && count==0,"lab reset");
             for(int i=0;i<3;++i){
                 next->click();
                 require(table->item(0,2)->text()=="—","early reveal");
@@ -134,6 +139,10 @@ public:
             require(summary->text().contains("5 / 5"),"uncovered load");
         }
         require(grab().save(folder+"/loads.png"),"cannot capture load lab");
+        require(designButton->isEnabled(),"design disabled");
+        RedesignDialog dialog(this,model);
+        dialog.show();
+        dialog.check(folder);
     }
 };
 }
