@@ -7,28 +7,7 @@ const QString object=qEnvironmentVariable("GENESIS_STUDIO_OBJECT","workspace/pro
 const QString aster="穿藍色短袖洋裝、戴金色眼鏡與黑色帽子，加一條紅色腰帶與銀色手鐲。";
 const QString ring="round ring with a central hole";
 QString revision(int n){return QString("r%1").arg(n,6,10,QChar('0'));}
-QString token(){return QUuid::createUuid().toString(QUuid::Id128);}
-QString hashFile(QString path){
-    QFile file(path);
-    QCryptographicHash hash(QCryptographicHash::Sha256);
-    if(!file.open(QFile::ReadOnly) || !hash.addData(&file))return {};
-    return hash.result().toHex();
-}
-QJsonObject readJson(QString path){
-    QFile f(path);
-    if(!f.open(QFile::ReadOnly) || f.size()>16000000)throw std::runtime_error("Cannot read report");
-    auto d=QJsonDocument::fromJson(f.readAll());
-    if(!d.isObject())throw std::runtime_error("Invalid report");
-    return d.object();
-}
-bool save(QString path,QJsonObject data){
-    QFile f(path);
-    auto bytes=QJsonDocument(data).toJson();
-    return f.open(QFile::WriteOnly|QFile::NewOnly) && f.write(bytes)==bytes.size() && f.flush();
-}
-QLabel* label(QString text,QString style={}){
-    auto l=new QLabel(text);l->setTextFormat(Qt::PlainText);l->setWordWrap(true);l->setStyleSheet(style);return l;
-}
+#include "studio_io.hpp"
 
 // A read-only comparison of OFFLINE observations. No intents or asset commits.
 class Study : public QWidget {

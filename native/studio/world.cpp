@@ -192,55 +192,60 @@ public:
             catch(const std::exception& e){trace->setText("REJECT   "+QString::fromUtf8(e.what()));}
         });
         pause();
-        if(capture){
-            auto ready=new QTimer(this);
-            connect(ready,&QTimer::timeout,this,[this,path,ready,id=row["id"].toString()]{
-                if(running || worker.joinable() || !fork->isEnabled())return;
-                ready->stop();
-                try{
-                    require(!running && seek->maximum()==180,"clock stalled");
-                    auto old=live;
-                    auto before=world.read(old).digest;
-                    for(int i=0;i<1000;++i){
-                        (i%2?a:b)->camera(i%360,i%161-80,.75f+i%10*.05f);
-                        if(i%50==0){a->repaint();b->repaint();}
-                    }
-                    require(world.head()==old && world.read(old).digest==before,"camera wrote history");
-                    a->camera(25,18,.72);b->camera(0,90,1.55);
-                    seek->setValue(60);fork->click();
-                    require(live!=old && world.observe(live,60).g==-.25,"fork");
-                    branches->setCurrentIndex(1);seek->setValue(90);
-                    require(selected==old && world.observe(selected,90).g==-1,"playback");
-                    require(grab().save(path+".png"),"capture");
-                    world.submit(key(),live,live,180);
-                    pause();
-                    compare->click();
-                    seek->setValue(90);
-                    require(difference->text().contains("0.09375 m") &&
-                            difference->text().contains("0.37500 m/s") &&
-                            world.read(old).digest==before && world.head()==live,"comparison");
-                    require(grab().save(path+".compare.png"),"comparison capture");
-                    auto stamp=world.read(live).digest;
-                    SweepDialog dialog(this,bore,id);
-                    dialog.show();
-                    dialog.check(path);
-                    require(world.head()==live && world.read(live).digest==stamp &&
-                            world.read(old).digest==before,"sweep changed history");
-                    qApp->quit();
-                }catch(const std::exception& e){
-                    std::cerr<<e.what()<<std::endl;
-                    qApp->exit(1);
+        if(capture)startCapture(path,row["id"].toString());
+    }
+    const Bore& fixture() const{return bore;}
+    void startCapture(QString path,QString id){
+        auto ready=new QTimer(this);
+        connect(ready,&QTimer::timeout,this,[this,path,ready,id]{
+            if(running || worker.joinable() || !fork->isEnabled())return;
+            ready->stop();
+            try{
+                require(!running && seek->maximum()==180,"clock stalled");
+                auto old=live;
+                auto before=world.read(old).digest;
+                for(int i=0;i<1000;++i){
+                    (i%2?a:b)->camera(i%360,i%161-80,.75f+i%10*.05f);
+                    if(i%50==0){a->repaint();b->repaint();}
                 }
-            });
-            QTimer::singleShot(200,this,[this,ready]{play->click();ready->start(50);});
-            QTimer::singleShot(60000,this,[]{
-                std::cerr<<"capture timeout"<<std::endl;
+                require(world.head()==old && world.read(old).digest==before,"camera wrote history");
+                a->camera(25,18,.72);b->camera(0,90,1.55);
+                seek->setValue(60);fork->click();
+                require(live!=old && world.observe(live,60).g==-.25,"fork");
+                branches->setCurrentIndex(1);seek->setValue(90);
+                require(selected==old && world.observe(selected,90).g==-1,"playback");
+                require(grab().save(path+".png"),"capture");
+                world.submit(key(),live,live,180);
+                pause();
+                compare->click();
+                seek->setValue(90);
+                require(difference->text().contains("0.09375 m") &&
+                        difference->text().contains("0.37500 m/s") &&
+                        world.read(old).digest==before && world.head()==live,"comparison");
+                require(grab().save(path+".compare.png"),"comparison capture");
+                auto stamp=world.read(live).digest;
+                SweepDialog dialog(this,bore,id);
+                dialog.show();
+                dialog.check(path);
+                require(world.head()==live && world.read(live).digest==stamp &&
+                        world.read(old).digest==before,"sweep changed history");
+                qApp->quit();
+            }catch(const std::exception& e){
+                std::cerr<<e.what()<<std::endl;
                 qApp->exit(1);
-            });
-        }
+            }
+        });
+        QTimer::singleShot(200,this,[this,ready]{play->click();ready->start(50);});
+        QTimer::singleShot(60000,this,[]{
+            std::cerr<<"capture timeout"<<std::endl;
+            qApp->exit(1);
+        });
     }
     ~Window(){running=false;if(worker.joinable())worker.join();}
 };
+#include "studio_io.hpp"
+#include "review.hpp"
+#include "phase3.hpp"
 }
 
 int main(int argc,char** argv)try{
@@ -255,6 +260,14 @@ int main(int argc,char** argv)try{
         throw std::runtime_error("unsupported pull case");
     }
     require(args.size()>=3 && args.size()<=4,"CASE DATABASE [--capture]");
+    if(args[1]=="--phase3"){
+        require(args.size()==3 || args[3]=="--capture","--phase3 DIR [--capture]");
+        for(auto row:samples())if(row.toObject()["id"]=="29-flat-0"){
+            Phase3 window(row.toObject(),args[2],args.size()==4);
+            window.show();return app.exec();
+        }
+        throw std::runtime_error("missing Phase 3 fixture");
+    }
     if(args[1]=="--section"){
         SectionWindow window(args[2],args.size()==4 && args[3]=="--capture");
         window.show();return app.exec();

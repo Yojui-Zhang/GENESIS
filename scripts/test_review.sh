@@ -8,7 +8,7 @@ out=$(mktemp -d workspace/studio/e5-XXXXXXXX)
 echo "$out"
 timeout 300 xvfb-run -a -s '-screen 0 1500x960x24' env LIBGL_ALWAYS_SOFTWARE=1 VTK_SMP_MAX_THREADS=2 \
     bash scripts/studio.sh --check-review "$out/screens" | tee "$out/actions.log"
-python3 - "$out" <<'PY'
+python3 -E - "$out" <<'PY'
 import hashlib, json, sys
 from pathlib import Path
 
@@ -16,12 +16,12 @@ out = Path(sys.argv[1])
 paths = dict(line.split() for line in (out/"actions.log").read_text().splitlines())
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
-assert set(paths) == {f"pair-{i}" for i in range(11)} | {"wire", "section"}
+assert set(paths) == {f"pair-{i}" for i in range(17)} | {"wire", "section"}
 screens = [out/"screens"/(key+".png") for key in paths]
 assert all(p.stat().st_size > 10000 for p in screens)
 assert len({sha(p) for p in screens}) >= 11
 results = []
-for i, expected in enumerate(["PP", "PP", "PP", "FP", "FP", "FF", "FF", "OO", "UU", "PP", "PP"]):
+for i, expected in enumerate(["PP", "PP", "PP", "FP", "FP", "FF", "FF", "OO", "UU", "PP", "PP", "FP", "FF", "FF", "PP", "PP", "UU"]):
     folder = Path(paths[f"pair-{i}"])
     if i == 7:
         assert folder.parent == Path("workspace/ed/e3a")
@@ -36,6 +36,11 @@ for i, expected in enumerate(["PP", "PP", "PP", "FP", "FP", "FF", "FF", "OO", "U
         r = json.loads((d/"report.json").read_bytes())
         assert r["manifest_sha256"] == data["manifest"]
         assert r["request"] == json.loads((folder/f"{j}.json").read_bytes())
+        if i >= 14 and j == 1:
+            assert r["request"]["original_first"] is True
+            if i in (14, 15):
+                assert r["gauge_sides"] == (96 if i == 14 else 48)
+                assert ("original_attempt" in r) == (i == 15)
         if i == 10:
             req = r["request"]
             assert req["height"] == 11.5 and req["seed"] == 43
@@ -50,7 +55,7 @@ for i, expected in enumerate(["PP", "PP", "PP", "FP", "FP", "FF", "FF", "OO", "U
             assert not list(d.rglob("*.obj"))
         pair.append(r.get("mesh_sha256"))
     results.append(pair)
-assert results[0] == results[-2] and results[0][0] != results[0][1]
-assert results[-1] != results[2]
-print("E5 OK: 10 native pairs, one offline pair, 13 captures")
+assert results[0] == results[8] and results[0][0] != results[0][1]
+assert results[9] != results[2]
+print("E5 OK: 16 native pairs, one offline pair, 19 captures")
 PY

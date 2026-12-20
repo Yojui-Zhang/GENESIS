@@ -75,12 +75,17 @@ int main(int argc,char** argv){
     require(reopened.observe(106,601).g==-2 && reopened.observe(104,601).g==0,"history");
     reject([&]{History wrong(path,"other");});
     // Reopen a real Studio capture without committing changes.
-    if(argc==2){
+    if(argc==2 || argc==3){
         auto original=readOnlyDigest(argv[1]);
         QTemporaryDir copy;
         auto target=copy.filePath("copy.db");
         require(QFile::copy(argv[1],target),"copy");
-        Bore fixture(samples()[0].toObject(),1,1000);
+        auto row=samples()[0].toObject();
+        if(argc==3){
+            for(auto item:samples())if(item.toObject()["id"].toString()==argv[2])row=item.toObject();
+            require(row["id"].toString()==argv[2],"unknown replay fixture");
+        }
+        Bore fixture(row,1,1000);
         History replay(target,fixture.binding,{0,1.15,0,-1});
         require((replay.head()==182 || replay.head()==183) && replay.observe(182,60).g==-.25,"reopen fork");
         require(std::abs(replay.observe(181,90).z-.025)<1e-10,"original");

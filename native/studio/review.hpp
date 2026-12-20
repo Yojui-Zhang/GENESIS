@@ -99,6 +99,7 @@ class Review final : public QWidget {
     }
     void run(){
         if(busy)return;
+        if(onResult)onResult({}, {}, {});
         busy=true;controls->setEnabled(false);go->setEnabled(false);
         const int k=kind();
         a->begin(originalFirst()?"直接引導":QStringList{"固定截面","最近高度","均勻取樣","只驗證","外壁鎖定","均勻分配","固定半軸"}[k]);
@@ -142,6 +143,7 @@ class Review final : public QWidget {
             ensure(save(folder+"/comparison.json",summary),"無法保存回執");
             done("A   "+receipts[0]["status"].toString()+"     /     B   "+r["status"].toString()+
                  "     ·     模型 "+sha.left(10));
+            if(onResult)onResult(folder,receipts[0],r);
         }catch(const std::exception& e){fail(e.what());}
     }
     void fail(QString why){
@@ -184,7 +186,9 @@ class Review final : public QWidget {
     }
     void closeEvent(QCloseEvent* e)override{if(busy)e->ignore();}
 public:
-    explicit Review(QString captureDir={}):evidence(captureDir){
+    bool pending() const{return busy;}
+    std::function<void(QString,Object,Object)> onResult;
+    explicit Review(QString captureDir={},bool startOriginal=false):evidence(captureDir){
         setWindowTitle("GENESIS Studio   /   E5 造物驗收");
         resize(1410,850);
         setStyleSheet(R"(
@@ -265,6 +269,7 @@ public:
         for(auto n:{x,y,dx,dy,h,pin,gap,growth,allowance})
             connect(n,qOverload<double>(&QDoubleSpinBox::valueChanged),this,dirty);
         connect(limit,&QCheckBox::toggled,this,dirty);
+        if(startOriginal)mode->setCurrentIndex(9);
         connect(mode,qOverload<int>(&QComboBox::currentIndexChanged),this,[this]{preset();if(evidence.isEmpty())run();});
         connect(go,&QPushButton::clicked,this,[this]{run();});
         timer.setSingleShot(true);connect(&timer,&QTimer::timeout,this,[this]{process.kill();});
