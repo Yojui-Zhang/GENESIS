@@ -7,10 +7,11 @@
 int main(int argc, char** argv){
     const bool branches=argc==2 && std::string(argv[1])=="--branches";
     const bool mechanisms=argc==2 && std::string(argv[1])=="--mechanisms";
+    const bool timing=argc==2 && std::string(argv[1])=="--timing";
     const bool wl2=argc==2 && std::string(argv[1])=="--wl2";
     const bool onset=argc==2 && std::string(argv[1])=="--onset";
     const bool velocity=argc==2 && std::string(argv[1])=="--velocity";
-    if(argc!=1 && !branches && !mechanisms && !wl2 && !onset && !velocity)return 2;
+    if(argc!=1 && !branches && !mechanisms && !timing && !wl2 && !onset && !velocity)return 2;
     int count;
     if(!(std::cin >> count) || count<1 || count>10000)return 2;
     std::cout<<std::setprecision(17);
@@ -42,10 +43,11 @@ int main(int argc, char** argv){
             }
             continue;
         }
-        if(mechanisms || wl2){
+        if(mechanisms || wl2 || timing){
             // Baseline, two signed impulses, two persistent changes, early changes and optional late controls.
-            for(int k=0;k<(wl2?9:7);++k){
-                int start=k>=7?20:(k>=5?10:15);
+            constexpr int starts[]={15,10,20,12,18,13,17};
+            for(int k=0;k<(timing?17:wl2?9:7);++k){
+                int start=k<3?15:starts[(k-3)/2];
                 auto branch=s.at(start);
                 double sign=k%2?-1.:1.;
                 if(k==1 || k==2)branch.v+=sign*.5;

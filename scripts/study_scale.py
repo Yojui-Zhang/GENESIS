@@ -96,7 +96,7 @@ def update(model, optimizer, train, batches):
     return perf_counter()-start
 
 
-def evaluate(model, tests):
+def evaluate(model, tests, predictions=None):
     model.eval()
     metrics = {}
     with torch.no_grad():
@@ -104,6 +104,8 @@ def evaluate(model, tests):
             start = perf_counter()
             pred = torch.cat([model(b)[:, -1] for b in x.split(256)]).numpy()
             elapsed = perf_counter()-start
+            if predictions is not None:
+                predictions[name] = pred
             metrics[name] = dict(**measure(pred, target, fixed, linear), seconds=elapsed)
     return metrics
 

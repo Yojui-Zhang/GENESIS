@@ -6,6 +6,8 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 study=study_scale
 if [[ $# == 1 && $1 == --budgets ]]; then
     study=study_budgets
+elif [[ $# == 1 && $1 == --timing ]]; then
+    study=study_timing
 elif (( $# )); then
     exit 2
 fi
