@@ -8,7 +8,8 @@ int main(int argc, char** argv){
     const bool branches=argc==2 && std::string(argv[1])=="--branches";
     const bool mechanisms=argc==2 && std::string(argv[1])=="--mechanisms";
     const bool wl2=argc==2 && std::string(argv[1])=="--wl2";
-    if(argc!=1 && !branches && !mechanisms && !wl2)return 2;
+    const bool onset=argc==2 && std::string(argv[1])=="--onset";
+    if(argc!=1 && !branches && !mechanisms && !wl2 && !onset)return 2;
     int count;
     if(!(std::cin >> count) || count<1 || count>10000)return 2;
     std::cout<<std::setprecision(17);
@@ -16,6 +17,28 @@ int main(int argc, char** argv){
         sandbox::State s;
         if(!(std::cin >> s.z >> s.v >> s.g) ||
            !(1<=s.z && s.z<=4 && std::abs(s.v)<=2 && -30<=s.g && s.g<=-3))return 2;
+        if(onset){
+            // Start tick, duration (zero for persistent), signed magnitude applied below.
+            struct Change { int start, duration; double acceleration, velocity; };
+            for(auto c:{Change{15,0,0,0}, Change{15,0,0,.5}, Change{15,0,4,0},
+                        Change{10,0,4,0}, Change{20,0,4,0}, Change{12,0,4,0},
+                        Change{18,0,4,0}, Change{15,0,3,0}, Change{10,10,4,0}}){
+                for(double sign:{-1.,1.}){
+                    auto branch=s.at(c.start);
+                    branch.g+=sign*c.acceleration;
+                    branch.v+=sign*c.velocity;
+                    for(int t=0;t<=30;t+=5){
+                        if(c.duration && t==c.start+c.duration){
+                            branch=branch.at(t);
+                            branch.g=s.g;
+                        }
+                        std::cout<<(t<c.start?s:branch).at(t).z<<(t==30?'\n':' ');
+                    }
+                    if(!c.acceleration && !c.velocity)break;
+                }
+            }
+            continue;
+        }
         if(mechanisms || wl2){
             // Baseline, two signed impulses, two persistent changes, early changes and optional late controls.
             for(int k=0;k<(wl2?9:7);++k){

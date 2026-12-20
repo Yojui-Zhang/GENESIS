@@ -17,8 +17,8 @@ def design(t):
     return np.column_stack((np.ones_like(t), t, t**2/2))
 
 
-def candidates(t, observed, bound):
-    """Return a compatibility mask and a nominal LS forecast per retained hypothesis."""
+def _compatible(t, observed, bound, offsets):
+    """Test the same quadratic nuisance model for every supplied effect."""
     t, observed = np.asarray(t, float), np.asarray(observed, float)
     if (t.ndim != 1 or len(t) < 4 or t[0] < 0 or t[-1] > .5
             or observed.ndim != 2 or observed.shape[1] != len(t)
@@ -35,8 +35,17 @@ def candidates(t, observed, bound):
     for row, ids in zip(contrasts, subsets):
         normal = np.linalg.qr(matrix[list(ids)], mode='complete')[0][:, -1]
         row[list(ids)] = normal/np.linalg.norm(normal, 1)
-    corrected = observed[:, None, :]-effects(t)
+    offsets = offsets(t)
+    if offsets.ndim != 2 or offsets.shape[1] != len(t) or not np.isfinite(offsets).all():
+        raise ValueError('invalid action offsets')
+    corrected = observed[:, None, :]-offsets
     keep = (np.abs(corrected @ contrasts.T) <= bound+1e-12).all(axis=2)
+    return keep, corrected, op
+
+
+def candidates(t, observed, bound):
+    """Return a compatibility mask and a nominal LS forecast per retained hypothesis."""
+    keep, corrected, op = _compatible(t, observed, bound, effects)
     forecast = corrected @ op[1]+effects(np.array([1.]))[:, 0]
     return keep, np.where(keep, forecast, np.nan)
 
@@ -47,3 +56,32 @@ def residual_features(t, observed):
         raise ValueError('invalid residual design')
     orthogonal = np.linalg.qr(design(t), mode='complete')[0][:, 3:]
     return observed @ op[1], observed @ orthogonal
+
+
+# Maintain the five original columns so the fixed control uses the same arithmetic.
+ONSET_TICKS = (15, *(k for k in range(10, 21) if k != 15))
+ONSET_NAMES = NAMES[:3]+tuple(f'step{sign}@{tick}' for tick in ONSET_TICKS for sign in '-+')
+
+
+def onset_candidates(t, observed, bound):
+    """One column per ONSET_NAMES hypothesis. Multiple starts remain distinct."""
+    def offsets(clock):
+        steps = [2*np.maximum(clock-tick/60, 0.)**2 for tick in ONSET_TICKS[1:]]
+        return np.vstack([effects(clock), *(row for step in steps for row in (-step, step))])
+    return _compatible(t, observed, bound, offsets)[0]
+
+
+def classify_onsets(keep):
+    """-2 means no compatible explanation, -1 unresolved, otherwise column ID.
+
+    Coarse IDs follow NAMES, collapsing only the start of persistent changes.
+    """
+    if keep.dtype != bool or keep.ndim != 2 or keep.shape[1] != len(ONSET_NAMES):
+        raise ValueError('bad onset mask')
+    coarse = np.column_stack((keep[:, :3], keep[:, 3::2].any(1), keep[:, 4::2].any(1)))
+
+    def classify(mask):
+        n = mask.sum(1)
+        return np.where(n == 1, mask.argmax(1), np.where(n == 0, -2, -1))
+
+    return classify(keep), classify(coarse)
