@@ -31,3 +31,15 @@ def test_unobservable_pair():
     assert evaluate(torch.full_like(y, .5), y)["accepted"] == 0
     model = EpisodicReadout()
     torch.testing.assert_close(OrderedRecall(model)(h, q), model(h, q))
+
+
+def test_support_and_preference_are_separate():
+    from scripts.study_recall_support import assess, distance
+    h = torch.zeros(2, 4, 17)
+    h[:, :, -1] = 1
+    q = torch.zeros(2, 16)
+    q[1].fill_(3)
+    p = EpisodicReadout()(h, q).sigmoid()
+    assert torch.equal(p[:1], p[1:])
+    supported = distance(h, q, torch.ones(16)) <= .1
+    assert assess(p, torch.ones(2), supported) == dict(n=2, accepted=1, correct=1, wrong=0, rejected=1)

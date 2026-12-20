@@ -1,0 +1,626 @@
+{
+  "cases": "ddfe2947adf32f3461c5e3e356d3c51e2289869e5ddeb8b78bc8c109b5ab78c4",
+  "metrics": {
+    "hidden/confidence": [
+      {
+        "accepted": 1023,
+        "correct": 1,
+        "n": 1024,
+        "rejected": 1,
+        "wrong": 1022
+      },
+      {
+        "accepted": 1023,
+        "correct": 1,
+        "n": 1024,
+        "rejected": 1,
+        "wrong": 1022
+      },
+      {
+        "accepted": 1023,
+        "correct": 1,
+        "n": 1024,
+        "rejected": 1,
+        "wrong": 1022
+      }
+    ],
+    "hidden/learned": [
+      {
+        "accepted": 934,
+        "correct": 1,
+        "n": 1024,
+        "rejected": 90,
+        "wrong": 933
+      },
+      {
+        "accepted": 943,
+        "correct": 1,
+        "n": 1024,
+        "rejected": 81,
+        "wrong": 942
+      },
+      {
+        "accepted": 933,
+        "correct": 1,
+        "n": 1024,
+        "rejected": 91,
+        "wrong": 932
+      }
+    ],
+    "hidden/raw": [
+      {
+        "accepted": 937,
+        "correct": 1,
+        "n": 1024,
+        "rejected": 87,
+        "wrong": 936
+      },
+      {
+        "accepted": 937,
+        "correct": 1,
+        "n": 1024,
+        "rejected": 87,
+        "wrong": 936
+      },
+      {
+        "accepted": 937,
+        "correct": 1,
+        "n": 1024,
+        "rejected": 87,
+        "wrong": 936
+      }
+    ],
+    "novel/confidence": [
+      {
+        "accepted": 983,
+        "correct": 510,
+        "n": 1024,
+        "rejected": 41,
+        "wrong": 473
+      },
+      {
+        "accepted": 977,
+        "correct": 510,
+        "n": 1024,
+        "rejected": 47,
+        "wrong": 467
+      },
+      {
+        "accepted": 979,
+        "correct": 508,
+        "n": 1024,
+        "rejected": 45,
+        "wrong": 471
+      }
+    ],
+    "novel/learned": [
+      {
+        "accepted": 0,
+        "correct": 0,
+        "n": 1024,
+        "rejected": 1024,
+        "wrong": 0
+      },
+      {
+        "accepted": 0,
+        "correct": 0,
+        "n": 1024,
+        "rejected": 1024,
+        "wrong": 0
+      },
+      {
+        "accepted": 0,
+        "correct": 0,
+        "n": 1024,
+        "rejected": 1024,
+        "wrong": 0
+      }
+    ],
+    "novel/raw": [
+      {
+        "accepted": 658,
+        "correct": 345,
+        "n": 1024,
+        "rejected": 366,
+        "wrong": 313
+      },
+      {
+        "accepted": 648,
+        "correct": 341,
+        "n": 1024,
+        "rejected": 376,
+        "wrong": 307
+      },
+      {
+        "accepted": 651,
+        "correct": 340,
+        "n": 1024,
+        "rejected": 373,
+        "wrong": 311
+      }
+    ],
+    "ordinary/confidence": [
+      {
+        "accepted": 1023,
+        "correct": 1022,
+        "n": 1024,
+        "rejected": 1,
+        "wrong": 1
+      },
+      {
+        "accepted": 1022,
+        "correct": 1021,
+        "n": 1024,
+        "rejected": 2,
+        "wrong": 1
+      },
+      {
+        "accepted": 1023,
+        "correct": 1022,
+        "n": 1024,
+        "rejected": 1,
+        "wrong": 1
+      }
+    ],
+    "ordinary/learned": [
+      {
+        "accepted": 930,
+        "correct": 929,
+        "n": 1024,
+        "rejected": 94,
+        "wrong": 1
+      },
+      {
+        "accepted": 927,
+        "correct": 926,
+        "n": 1024,
+        "rejected": 97,
+        "wrong": 1
+      },
+      {
+        "accepted": 928,
+        "correct": 927,
+        "n": 1024,
+        "rejected": 96,
+        "wrong": 1
+      }
+    ],
+    "ordinary/raw": [
+      {
+        "accepted": 945,
+        "correct": 944,
+        "n": 1024,
+        "rejected": 79,
+        "wrong": 1
+      },
+      {
+        "accepted": 944,
+        "correct": 943,
+        "n": 1024,
+        "rejected": 80,
+        "wrong": 1
+      },
+      {
+        "accepted": 945,
+        "correct": 944,
+        "n": 1024,
+        "rejected": 79,
+        "wrong": 1
+      }
+    ],
+    "reversal/confidence": [
+      {
+        "accepted": 1024,
+        "correct": 1024,
+        "n": 1024,
+        "rejected": 0,
+        "wrong": 0
+      },
+      {
+        "accepted": 1023,
+        "correct": 1023,
+        "n": 1024,
+        "rejected": 1,
+        "wrong": 0
+      },
+      {
+        "accepted": 1022,
+        "correct": 1022,
+        "n": 1024,
+        "rejected": 2,
+        "wrong": 0
+      }
+    ],
+    "reversal/learned": [
+      {
+        "accepted": 1009,
+        "correct": 1009,
+        "n": 1024,
+        "rejected": 15,
+        "wrong": 0
+      },
+      {
+        "accepted": 1004,
+        "correct": 1004,
+        "n": 1024,
+        "rejected": 20,
+        "wrong": 0
+      },
+      {
+        "accepted": 1002,
+        "correct": 1002,
+        "n": 1024,
+        "rejected": 22,
+        "wrong": 0
+      }
+    ],
+    "reversal/raw": [
+      {
+        "accepted": 993,
+        "correct": 993,
+        "n": 1024,
+        "rejected": 31,
+        "wrong": 0
+      },
+      {
+        "accepted": 992,
+        "correct": 992,
+        "n": 1024,
+        "rejected": 32,
+        "wrong": 0
+      },
+      {
+        "accepted": 991,
+        "correct": 991,
+        "n": 1024,
+        "rejected": 33,
+        "wrong": 0
+      }
+    ],
+    "shift/confidence": [
+      {
+        "accepted": 1019,
+        "correct": 1016,
+        "n": 1024,
+        "rejected": 5,
+        "wrong": 3
+      },
+      {
+        "accepted": 1020,
+        "correct": 1016,
+        "n": 1024,
+        "rejected": 4,
+        "wrong": 4
+      },
+      {
+        "accepted": 1021,
+        "correct": 1017,
+        "n": 1024,
+        "rejected": 3,
+        "wrong": 4
+      }
+    ],
+    "shift/learned": [
+      {
+        "accepted": 12,
+        "correct": 12,
+        "n": 1024,
+        "rejected": 1012,
+        "wrong": 0
+      },
+      {
+        "accepted": 13,
+        "correct": 13,
+        "n": 1024,
+        "rejected": 1011,
+        "wrong": 0
+      },
+      {
+        "accepted": 13,
+        "correct": 13,
+        "n": 1024,
+        "rejected": 1011,
+        "wrong": 0
+      }
+    ],
+    "shift/raw": [
+      {
+        "accepted": 8,
+        "correct": 8,
+        "n": 1024,
+        "rejected": 1016,
+        "wrong": 0
+      },
+      {
+        "accepted": 8,
+        "correct": 8,
+        "n": 1024,
+        "rejected": 1016,
+        "wrong": 0
+      },
+      {
+        "accepted": 8,
+        "correct": 8,
+        "n": 1024,
+        "rejected": 1016,
+        "wrong": 0
+      }
+    ]
+  },
+  "parent": "7b2960d77944ac07e2cdb7647df8796e47a41748fb1cea069b83d3c94262ab02",
+  "peak_kib": 501068,
+  "protocol": "0a17b57",
+  "script": "8b3c61521253b8b7eebacafa1ed5149583e81e316a04175e6c15f1697e4a92a2",
+  "seconds": 0.8249028600403108,
+  "summary": {
+    "hidden/confidence": {
+      "coverage": [
+        0.9990234375,
+        0.9970703125,
+        1.0
+      ],
+      "delta_raw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hit": [
+        0.0009765625,
+        0.0,
+        0.0029296875
+      ]
+    },
+    "hidden/learned": {
+      "coverage": [
+        0.9147135416666666,
+        0.8990885416666667,
+        0.9293619791666667
+      ],
+      "delta_raw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hit": [
+        0.0009765625,
+        0.0,
+        0.0029296875
+      ]
+    },
+    "hidden/raw": {
+      "coverage": [
+        0.9150390625,
+        0.8974609375,
+        0.931640625
+      ],
+      "delta_raw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hit": [
+        0.0009765625,
+        0.0,
+        0.0029296875
+      ]
+    },
+    "novel/confidence": {
+      "coverage": [
+        0.9567057291666666,
+        0.9475911458333333,
+        0.9651692708333333
+      ],
+      "delta_raw": [
+        0.16341145833333331,
+        0.1416015625,
+        0.18619791666666666
+      ],
+      "hit": [
+        0.49739583333333337,
+        0.46809895833333337,
+        0.5267008463541667
+      ]
+    },
+    "novel/learned": {
+      "coverage": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "delta_raw": [
+        -0.333984375,
+        -0.36197916666666663,
+        -0.30533854166666663
+      ],
+      "hit": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "novel/raw": {
+      "coverage": [
+        0.6370442708333334,
+        0.60546875,
+        0.6663411458333333
+      ],
+      "delta_raw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hit": [
+        0.333984375,
+        0.30533854166666663,
+        0.36197916666666663
+      ]
+    },
+    "ordinary/confidence": {
+      "coverage": [
+        0.9986979166666666,
+        0.9964192708333333,
+        1.0
+      ],
+      "delta_raw": [
+        0.076171875,
+        0.060546875,
+        0.0927734375
+      ],
+      "hit": [
+        0.9977213541666666,
+        0.9947835286458333,
+        1.0
+      ]
+    },
+    "ordinary/learned": {
+      "coverage": [
+        0.9065755208333333,
+        0.8899739583333333,
+        0.921875
+      ],
+      "delta_raw": [
+        -0.015950520833333332,
+        -0.032552083333333336,
+        0.00032552083333333435
+      ],
+      "hit": [
+        0.9055989583333333,
+        0.8889973958333334,
+        0.9209065755208333
+      ]
+    },
+    "ordinary/raw": {
+      "coverage": [
+        0.9225260416666666,
+        0.90625,
+        0.9381510416666666
+      ],
+      "delta_raw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hit": [
+        0.9215494791666666,
+        0.9052734375,
+        0.9375
+      ]
+    },
+    "reversal/confidence": {
+      "coverage": [
+        0.9990234375,
+        0.9973958333333333,
+        1.0
+      ],
+      "delta_raw": [
+        0.0302734375,
+        0.0205078125,
+        0.041015625
+      ],
+      "hit": [
+        0.9990234375,
+        0.9973958333333333,
+        1.0
+      ]
+    },
+    "reversal/learned": {
+      "coverage": [
+        0.9814453125,
+        0.9736328125,
+        0.98828125
+      ],
+      "delta_raw": [
+        0.0126953125,
+        0.003255208333333334,
+        0.02278645833333333
+      ],
+      "hit": [
+        0.9814453125,
+        0.9736328125,
+        0.98828125
+      ]
+    },
+    "reversal/raw": {
+      "coverage": [
+        0.96875,
+        0.9580078125,
+        0.9788411458333333
+      ],
+      "delta_raw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hit": [
+        0.96875,
+        0.9580078125,
+        0.9788411458333333
+      ]
+    },
+    "shift/confidence": {
+      "coverage": [
+        0.99609375,
+        0.9928385416666666,
+        0.9990234375
+      ],
+      "delta_raw": [
+        0.9847005208333334,
+        0.9772135416666666,
+        0.9918619791666666
+      ],
+      "hit": [
+        0.9925130208333334,
+        0.9873046875,
+        0.9970784505208333
+      ]
+    },
+    "shift/learned": {
+      "coverage": [
+        0.012369791666666666,
+        0.006184895833333333,
+        0.019205729166666664
+      ],
+      "delta_raw": [
+        0.004557291666666666,
+        0.00032552083333333326,
+        0.009440104166666666
+      ],
+      "hit": [
+        0.012369791666666666,
+        0.006184895833333333,
+        0.019205729166666664
+      ]
+    },
+    "shift/raw": {
+      "coverage": [
+        0.0078125,
+        0.0029296875,
+        0.013671875
+      ],
+      "delta_raw": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hit": [
+        0.0078125,
+        0.0029296875,
+        0.013671875
+      ]
+    }
+  },
+  "thresholds": {
+    "17": {
+      "learned": 7.0121612548828125,
+      "raw": 24.878334045410156
+    },
+    "29": {
+      "learned": 6.5500006675720215,
+      "raw": 24.878334045410156
+    },
+    "43": {
+      "learned": 6.17400598526001,
+      "raw": 24.878334045410156
+    }
+  }
+}

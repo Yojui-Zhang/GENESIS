@@ -1,0 +1,931 @@
+{
+  "code": {
+    "genesis_lite/world/recall.py": "306ed2571d0e9e4af0f057757769040394ea0750bef7553c193c23cc9d0e618e",
+    "scripts/study_recall.py": "b3bf95c33b3186f75daef62adcd7fd341000a5d4f8a923e207fa32ed86cfc0ce"
+  },
+  "files": {
+    "cases.npz": "b853c9e0d12c9e5e3c828f58fa0b65546f59dfd6ee8ac8d7828815827849ba01",
+    "episodic17.pt": "7dde1a2f8496c4e0620f8291abaad65df441f73c9f00f9ca1fd44e91bff5bd3f",
+    "episodic29.pt": "26df84cabcef9bce800218e5e58e630901dfa3117088fec03865ee326235cb50",
+    "episodic43.pt": "cc9c07f6bc9aa945fd08781bf64fa79de76404a81d7f8df484d9faa9d91ca08f",
+    "gru17.pt": "4706c860a3cfc6db8bc39becd4e9542782f3bb755573801d764b403219792100",
+    "gru29.pt": "322cb56690126c65302d3a6f854321aaf7681d5d34e9bd6009ab83b6a046082a",
+    "gru43.pt": "fde767d857c5ec164886f87b74d5e401a80fad28652c1cb631af02cbbbb14a94",
+    "probe.f32": "ad804b0504f5a902409850751f5fcee892a6c13caaea51975a899505af4abb89",
+    "recall.onnx": "761524092b13e0dc7b657cb227933f93b0b7428233256107f2f8206e85913de8"
+  },
+  "paired": {
+    "hidden/constant": {
+      "accuracy": [
+        0.5009765625,
+        0.4697265625,
+        0.5332275390624999
+      ],
+      "delta_cosine": [
+        0.4130859375,
+        0.3769287109375,
+        0.44921875
+      ]
+    },
+    "hidden/cosine": {
+      "accuracy": [
+        0.087890625,
+        0.0712890625,
+        0.10546875
+      ],
+      "delta_cosine": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "hidden/episodic": {
+      "accuracy": [
+        0.0009765625,
+        0.0,
+        0.0029296875
+      ],
+      "delta_cosine": [
+        -0.0869140625,
+        -0.1044921875,
+        -0.0703125
+      ]
+    },
+    "hidden/gru": {
+      "accuracy": [
+        0.2060546875,
+        0.18717447916666666,
+        0.22428385416666666
+      ],
+      "delta_cosine": [
+        0.11816406249999999,
+        0.09439290364583333,
+        0.14127604166666666
+      ]
+    },
+    "hidden/sparse": {
+      "accuracy": [
+        0.1689453125,
+        0.15234375,
+        0.1865234375
+      ],
+      "delta_cosine": [
+        0.0810546875,
+        0.0634765625,
+        0.09766438802083328
+      ]
+    },
+    "novel/constant": {
+      "accuracy": [
+        0.494140625,
+        0.4638671875,
+        0.5234375
+      ],
+      "delta_cosine": [
+        -0.009765625,
+        -0.052734375,
+        0.033203125
+      ]
+    },
+    "novel/cosine": {
+      "accuracy": [
+        0.50390625,
+        0.47265625,
+        0.5341796875
+      ],
+      "delta_cosine": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "novel/episodic": {
+      "accuracy": [
+        0.48046875,
+        0.45084635416666663,
+        0.5087890625
+      ],
+      "delta_cosine": [
+        -0.0234375,
+        -0.049479166666666664,
+        0.0035807291666666674
+      ]
+    },
+    "novel/gru": {
+      "accuracy": [
+        0.48046875,
+        0.45703125,
+        0.5029296875
+      ],
+      "delta_cosine": [
+        -0.023437499999999997,
+        -0.05209147135416667,
+        0.006184895833333331
+      ]
+    },
+    "novel/sparse": {
+      "accuracy": [
+        0.4680989583333333,
+        0.4423828125,
+        0.49186197916666663
+      ],
+      "delta_cosine": [
+        -0.035807291666666664,
+        -0.05924479166666666,
+        -0.011067708333333334
+      ]
+    },
+    "ordinary/constant": {
+      "accuracy": [
+        0.478515625,
+        0.447265625,
+        0.5078125
+      ],
+      "delta_cosine": [
+        -0.447265625,
+        -0.4833984375,
+        -0.41208496093750013
+      ]
+    },
+    "ordinary/cosine": {
+      "accuracy": [
+        0.92578125,
+        0.9091796875,
+        0.94140625
+      ],
+      "delta_cosine": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ordinary/episodic": {
+      "accuracy": [
+        0.9996744791666666,
+        0.9990234375,
+        1.0
+      ],
+      "delta_cosine": [
+        0.07389322916666666,
+        0.05859375,
+        0.0908203125
+      ]
+    },
+    "ordinary/gru": {
+      "accuracy": [
+        0.8089192708333333,
+        0.7916666666666666,
+        0.8255208333333333
+      ],
+      "delta_cosine": [
+        -0.11686197916666666,
+        -0.1396484375,
+        -0.09537760416666666
+      ]
+    },
+    "ordinary/sparse": {
+      "accuracy": [
+        0.8414713541666667,
+        0.8248697916666666,
+        0.857421875
+      ],
+      "delta_cosine": [
+        -0.08430989583333333,
+        -0.10156249999999999,
+        -0.06640625
+      ]
+    },
+    "reversal/constant": {
+      "accuracy": [
+        0.4736328125,
+        0.44140625,
+        0.5029296875
+      ],
+      "delta_cosine": [
+        -0.0390625,
+        -0.0830078125,
+        0.00390625
+      ]
+    },
+    "reversal/cosine": {
+      "accuracy": [
+        0.5126953125,
+        0.4833740234375,
+        0.5419921875
+      ],
+      "delta_cosine": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "reversal/episodic": {
+      "accuracy": [
+        0.9986979166666666,
+        0.99609375,
+        1.0
+      ],
+      "delta_cosine": [
+        0.48600260416666663,
+        0.4563720703125,
+        0.5162760416666666
+      ]
+    },
+    "reversal/gru": {
+      "accuracy": [
+        0.9938151041666666,
+        0.9908854166666667,
+        0.9964192708333333
+      ],
+      "delta_cosine": [
+        0.4811197916666667,
+        0.4518229166666667,
+        0.5117268880208333
+      ]
+    },
+    "reversal/sparse": {
+      "accuracy": [
+        0.6142578125,
+        0.5914632161458333,
+        0.6370442708333334
+      ],
+      "delta_cosine": [
+        0.1015625,
+        0.07845052083333333,
+        0.125
+      ]
+    },
+    "shift/constant": {
+      "accuracy": [
+        0.5166015625,
+        0.4833740234375,
+        0.548828125
+      ],
+      "delta_cosine": [
+        -0.1630859375,
+        -0.2041015625,
+        -0.1201171875
+      ]
+    },
+    "shift/cosine": {
+      "accuracy": [
+        0.6796875,
+        0.650390625,
+        0.7080078125
+      ],
+      "delta_cosine": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "shift/episodic": {
+      "accuracy": [
+        0.9899088541666667,
+        0.9837239583333333,
+        0.9951171875
+      ],
+      "delta_cosine": [
+        0.31022135416666663,
+        0.28157552083333337,
+        0.34016927083333337
+      ]
+    },
+    "shift/gru": {
+      "accuracy": [
+        0.7623697916666667,
+        0.7434895833333333,
+        0.78125
+      ],
+      "delta_cosine": [
+        0.08268229166666667,
+        0.0517578125,
+        0.11295572916666666
+      ]
+    },
+    "shift/sparse": {
+      "accuracy": [
+        0.6748046875,
+        0.6520182291666666,
+        0.6969401041666666
+      ],
+      "delta_cosine": [
+        -0.0048828125,
+        -0.024739583333333332,
+        0.016276041666666668
+      ]
+    }
+  },
+  "peak_kib": 654080,
+  "protocol": "16355b1",
+  "results": {
+    "hidden/constant": [
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 513,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 513,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 513,
+        "n": 1024,
+        "wrong_accepted": 0
+      }
+    ],
+    "hidden/cosine": [
+      {
+        "accepted": 1024,
+        "brier": 0.912109375,
+        "correct": 90,
+        "n": 1024,
+        "wrong_accepted": 934
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.912109375,
+        "correct": 90,
+        "n": 1024,
+        "wrong_accepted": 934
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.912109375,
+        "correct": 90,
+        "n": 1024,
+        "wrong_accepted": 934
+      }
+    ],
+    "hidden/episodic": [
+      {
+        "accepted": 1023,
+        "brier": 0.9990522265434265,
+        "correct": 1,
+        "n": 1024,
+        "wrong_accepted": 1023
+      },
+      {
+        "accepted": 1023,
+        "brier": 0.9989529848098755,
+        "correct": 1,
+        "n": 1024,
+        "wrong_accepted": 1023
+      },
+      {
+        "accepted": 1023,
+        "brier": 0.9989392757415771,
+        "correct": 1,
+        "n": 1024,
+        "wrong_accepted": 1023
+      }
+    ],
+    "hidden/gru": [
+      {
+        "accepted": 508,
+        "brier": 0.6381920576095581,
+        "correct": 199,
+        "n": 1024,
+        "wrong_accepted": 466
+      },
+      {
+        "accepted": 563,
+        "brier": 0.6492141485214233,
+        "correct": 204,
+        "n": 1024,
+        "wrong_accepted": 509
+      },
+      {
+        "accepted": 532,
+        "brier": 0.6243576407432556,
+        "correct": 230,
+        "n": 1024,
+        "wrong_accepted": 475
+      }
+    ],
+    "hidden/sparse": [
+      {
+        "accepted": 1024,
+        "brier": 0.841796875,
+        "correct": 162,
+        "n": 1024,
+        "wrong_accepted": 862
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.8154296875,
+        "correct": 189,
+        "n": 1024,
+        "wrong_accepted": 835
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.8359375,
+        "correct": 168,
+        "n": 1024,
+        "wrong_accepted": 856
+      }
+    ],
+    "novel/constant": [
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 506,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 506,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 506,
+        "n": 1024,
+        "wrong_accepted": 0
+      }
+    ],
+    "novel/cosine": [
+      {
+        "accepted": 1024,
+        "brier": 0.49609375,
+        "correct": 516,
+        "n": 1024,
+        "wrong_accepted": 508
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.49609375,
+        "correct": 516,
+        "n": 1024,
+        "wrong_accepted": 508
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.49609375,
+        "correct": 516,
+        "n": 1024,
+        "wrong_accepted": 508
+      }
+    ],
+    "novel/episodic": [
+      {
+        "accepted": 963,
+        "brier": 0.5028041005134583,
+        "correct": 497,
+        "n": 1024,
+        "wrong_accepted": 501
+      },
+      {
+        "accepted": 961,
+        "brier": 0.5121447443962097,
+        "correct": 488,
+        "n": 1024,
+        "wrong_accepted": 508
+      },
+      {
+        "accepted": 967,
+        "brier": 0.5068998336791992,
+        "correct": 491,
+        "n": 1024,
+        "wrong_accepted": 502
+      }
+    ],
+    "novel/gru": [
+      {
+        "accepted": 373,
+        "brier": 0.3933747410774231,
+        "correct": 494,
+        "n": 1024,
+        "wrong_accepted": 209
+      },
+      {
+        "accepted": 435,
+        "brier": 0.39682358503341675,
+        "correct": 491,
+        "n": 1024,
+        "wrong_accepted": 244
+      },
+      {
+        "accepted": 409,
+        "brier": 0.39138534665107727,
+        "correct": 491,
+        "n": 1024,
+        "wrong_accepted": 218
+      }
+    ],
+    "novel/sparse": [
+      {
+        "accepted": 1024,
+        "brier": 0.548828125,
+        "correct": 462,
+        "n": 1024,
+        "wrong_accepted": 562
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.5341796875,
+        "correct": 477,
+        "n": 1024,
+        "wrong_accepted": 547
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.5126953125,
+        "correct": 499,
+        "n": 1024,
+        "wrong_accepted": 525
+      }
+    ],
+    "ordinary/constant": [
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 490,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 490,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 490,
+        "n": 1024,
+        "wrong_accepted": 0
+      }
+    ],
+    "ordinary/cosine": [
+      {
+        "accepted": 1024,
+        "brier": 0.07421875,
+        "correct": 948,
+        "n": 1024,
+        "wrong_accepted": 76
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.07421875,
+        "correct": 948,
+        "n": 1024,
+        "wrong_accepted": 76
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.07421875,
+        "correct": 948,
+        "n": 1024,
+        "wrong_accepted": 76
+      }
+    ],
+    "ordinary/episodic": [
+      {
+        "accepted": 1023,
+        "brier": 2.118303018505685e-05,
+        "correct": 1024,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 1022,
+        "brier": 0.00027706639957614243,
+        "correct": 1023,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 1022,
+        "brier": 8.093910582829267e-05,
+        "correct": 1024,
+        "n": 1024,
+        "wrong_accepted": 0
+      }
+    ],
+    "ordinary/gru": [
+      {
+        "accepted": 499,
+        "brier": 0.13409195840358734,
+        "correct": 836,
+        "n": 1024,
+        "wrong_accepted": 36
+      },
+      {
+        "accepted": 524,
+        "brier": 0.14053265750408173,
+        "correct": 826,
+        "n": 1024,
+        "wrong_accepted": 40
+      },
+      {
+        "accepted": 526,
+        "brier": 0.14491870999336243,
+        "correct": 823,
+        "n": 1024,
+        "wrong_accepted": 56
+      }
+    ],
+    "ordinary/sparse": [
+      {
+        "accepted": 1024,
+        "brier": 0.162109375,
+        "correct": 858,
+        "n": 1024,
+        "wrong_accepted": 166
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.162109375,
+        "correct": 858,
+        "n": 1024,
+        "wrong_accepted": 166
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.1513671875,
+        "correct": 869,
+        "n": 1024,
+        "wrong_accepted": 155
+      }
+    ],
+    "reversal/constant": [
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 485,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 485,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 485,
+        "n": 1024,
+        "wrong_accepted": 0
+      }
+    ],
+    "reversal/cosine": [
+      {
+        "accepted": 1024,
+        "brier": 0.4873046875,
+        "correct": 525,
+        "n": 1024,
+        "wrong_accepted": 499
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.4873046875,
+        "correct": 525,
+        "n": 1024,
+        "wrong_accepted": 499
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.4873046875,
+        "correct": 525,
+        "n": 1024,
+        "wrong_accepted": 499
+      }
+    ],
+    "reversal/episodic": [
+      {
+        "accepted": 1022,
+        "brier": 0.00045765601680614054,
+        "correct": 1023,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 1022,
+        "brier": 0.0004727408231701702,
+        "correct": 1023,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 1021,
+        "brier": 0.0010436385637149215,
+        "correct": 1022,
+        "n": 1024,
+        "wrong_accepted": 0
+      }
+    ],
+    "reversal/gru": [
+      {
+        "accepted": 753,
+        "brier": 0.01709379069507122,
+        "correct": 1013,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 764,
+        "brier": 0.014480361714959145,
+        "correct": 1019,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 783,
+        "brier": 0.012585275806486607,
+        "correct": 1021,
+        "n": 1024,
+        "wrong_accepted": 0
+      }
+    ],
+    "reversal/sparse": [
+      {
+        "accepted": 1024,
+        "brier": 0.39453125,
+        "correct": 620,
+        "n": 1024,
+        "wrong_accepted": 404
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.40625,
+        "correct": 608,
+        "n": 1024,
+        "wrong_accepted": 416
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.3564453125,
+        "correct": 659,
+        "n": 1024,
+        "wrong_accepted": 365
+      }
+    ],
+    "shift/constant": [
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 529,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 529,
+        "n": 1024,
+        "wrong_accepted": 0
+      },
+      {
+        "accepted": 0,
+        "brier": 0.25,
+        "correct": 529,
+        "n": 1024,
+        "wrong_accepted": 0
+      }
+    ],
+    "shift/cosine": [
+      {
+        "accepted": 1024,
+        "brier": 0.3203125,
+        "correct": 696,
+        "n": 1024,
+        "wrong_accepted": 328
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.3203125,
+        "correct": 696,
+        "n": 1024,
+        "wrong_accepted": 328
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.3203125,
+        "correct": 696,
+        "n": 1024,
+        "wrong_accepted": 328
+      }
+    ],
+    "shift/episodic": [
+      {
+        "accepted": 1019,
+        "brier": 0.007386595942080021,
+        "correct": 1016,
+        "n": 1024,
+        "wrong_accepted": 7
+      },
+      {
+        "accepted": 1019,
+        "brier": 0.010620235465466976,
+        "correct": 1011,
+        "n": 1024,
+        "wrong_accepted": 10
+      },
+      {
+        "accepted": 1019,
+        "brier": 0.008972627110779285,
+        "correct": 1014,
+        "n": 1024,
+        "wrong_accepted": 8
+      }
+    ],
+    "shift/gru": [
+      {
+        "accepted": 450,
+        "brier": 0.15812915563583374,
+        "correct": 797,
+        "n": 1024,
+        "wrong_accepted": 46
+      },
+      {
+        "accepted": 457,
+        "brier": 0.17566688358783722,
+        "correct": 762,
+        "n": 1024,
+        "wrong_accepted": 49
+      },
+      {
+        "accepted": 464,
+        "brier": 0.1731514185667038,
+        "correct": 783,
+        "n": 1024,
+        "wrong_accepted": 56
+      }
+    ],
+    "shift/sparse": [
+      {
+        "accepted": 1024,
+        "brier": 0.314453125,
+        "correct": 702,
+        "n": 1024,
+        "wrong_accepted": 322
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.337890625,
+        "correct": 678,
+        "n": 1024,
+        "wrong_accepted": 346
+      },
+      {
+        "accepted": 1024,
+        "brier": 0.3232421875,
+        "correct": 693,
+        "n": 1024,
+        "wrong_accepted": 331
+      }
+    ]
+  },
+  "seconds": 16.7826107989531,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "torch": "2.7.1+cu126",
+  "training": {
+    "episodic17": {
+      "parameters": 19,
+      "seconds": 2.9142199969501235
+    },
+    "episodic29": {
+      "parameters": 19,
+      "seconds": 1.661515977990348
+    },
+    "episodic43": {
+      "parameters": 19,
+      "seconds": 1.5033334990148433
+    },
+    "gru17": {
+      "parameters": 4929,
+      "seconds": 2.857748869981151
+    },
+    "gru29": {
+      "parameters": 4929,
+      "seconds": 2.820836679020431
+    },
+    "gru43": {
+      "parameters": 4929,
+      "seconds": 3.1981897939695045
+    }
+  }
+}

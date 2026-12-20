@@ -13,3 +13,70 @@ CPU FP32 訓練及驗證，最多 2 個計算執行緒，單次 300 秒、RSS 4 
 ## C1 結果與 C2 預登記
 
 C1 的 19 參數讀取器在陌生線索仍高信心接受 2891/3072，否決單用 softmax 信心。固定同一批權重，C2 改測「證據充分性與結果偏好分開」。從獨立合成開發集（種子 72000，4096 普通，4096 可見反轉）求學得尺度下最近平方距離的第 95 百分位。以此為支持範圍，再套原信心 .9。不提供未來、真實姓名、穩定通道索引或類型。以同查詢比原信心及不學尺度的相同距離閘，後者也用自己的 95 百分位。三種子各用固定 73000–73004 五組各 1024 新回合，保留 93101。另驗未感知反轉與原觀測配對時輸出完全相同。每種子前三組各全分母接受且正確 ≥90%，陌生接受 0，未知不放行。任一未過即停，禁止修閾值。資源上限同 C1。本輪純離線，不發布。
+
+## 技術判斷 · 2026-12-21
+
+**保留有界的個體經驗讀取器作研究基線，暫不授予自主決策權。** 目前 [AgentState](../genesis_lite/world/autonomy.py) 依時鐘、能量、航點和恐懼門檻作決策，鄰近時保留有限的文字紀錄。[EmotionExpert](../genesis_lite/emotion.py) 可獨立更新。C1 在模型權重不變時利用最近的本人經驗改變預測，填補「記下事件後如何讀取」的一小段缺口。沒有改變 GUWM、世界狀態、情緒權重或 R0–R6 排程。
+
+| 來源與查核範圍 | 取捨 |
+|---|---|
+| [FlyWire 官方使用說明](https://home.flywire.ai/guidelines) 與 [Codex 快照](https://codex.flywire.ai/faq?dataset=fafb) | FAFB v783 是雌性成蠅腦，腦與神經索 BANC v888 為另一資料集。FlyWire 公開資料列 CC BY-NC 4.0。只作研究文獻，不匯入圖、標籤、衍生權重或輸出。連接並未指定所有動態、初態、可塑性及行為目標。 |
+| [Effectome 論文](https://www.nature.com/articles/s41586-024-07982-0) 與 [conn2eff](https://github.com/dp4846/conn2eff) | 以連線先驗提出有效作用與回路假說。可借用「依預期可辨識性安排干預，再用獨立結果反證」到 §10。分析與圖表程式未核得可納入專案的獨立授權，無代理訓練及原生交付證據。 |
+| [Shiu 等全腦 LIF](https://www.nature.com/articles/s41586-024-07763-9)、[Brian 2 程式及 v783 入口](https://github.com/philshiu/Drosophila_brain_model)、[MIT](https://github.com/philshiu/Drosophila_brain_model/blob/main/LICENSE) | 進食、梳理的感覺運動回路可作特定神經動力學對照。程式授權與資料分開。未找到它直接解決個體長期經驗、不同身體與資源上限的證據。未將模型輸出當 GENESIS 的個體感知。 |
+| [蕈狀體與多巴胺記憶](https://www.nature.com/articles/s41586-024-07819-w)、[脈衝模擬程式](https://github.com/annkennedy/mushroomBody) | 借稀疏擴張、事件回饋與多時間尺度的問題設定。C1 僅測一個固定投影近鄰對照，沒模擬可塑突觸、神經遞質或長短期鞏固。未核准搬入模擬程式。 |
+| [中央複合體航向整合](https://www.nature.com/articles/s41593-024-01823-z)、[環吸引子模擬](https://github.com/hrouault/RingAttractor) | 適合測航向遮擋、漂移、線索衝突。應與同感測預算的圓周濾波比較，另測多峰後驗。只保留原理，尚未確認程式再利用條件。 |
+| [NeuroMechFly / FlyGym 2.1.1](https://github.com/NeLy-EPFL/flygym/releases)、[Apache-2.0](https://github.com/NeLy-EPFL/flygym/blob/main/LICENSE) | 優先作 G4/G5 外部具身對照，拆觀測、控制、地形評測。軀體、相依項、預訓練及資料另核。專案已有 MuJoCo 對照，先證明增加的測件能改變判斷才導入。禁止形成第二份世界。 |
+| [Neural Episodic Control](https://proceedings.mlr.press/v70/pritzel17a.html)、[PyTorch GRU](https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html) | 借用內容尋址，直接重用既有 PyTorch 2.7.1 的 GRU、Adam、自動微分、ONNX 匯出及原生 ORT 1.20.1。C1 自行實作小型檢索頭，無外部模型或強化學習報酬估計。 |
+| [DNC 0.0.2](https://github.com/google-deepmind/dnc/blob/master/setup.py) Apache-2.0、[DreamerV3](https://github.com/danijar/dreamerv3) [MIT](https://github.com/danijar/dreamerv3/blob/main/LICENSE) | 前者可研究可微寫入與遺忘，但帶 TensorFlow/Sonnet 移植工作。後者適合作動作條件世界模型與策略對照，目前缺已驗證長期接觸及動作資料。未做同題實測，無效率排名。 |
+
+以上為查核日可見的版本與程式範圍。無固定可核版本或授權的倉庫只作線索。未引入第三方生物資料、程式、權重或新相依。未量測全腦模擬速度或節省多少開發人時。
+
+## 實測與否決依據
+
+[C1 分種子與區間](results_reuse/c1.json) 的每列 1024 個獨立回合，三訓練種子共用題目。百分比為強制作答正確率，基準的硬判定 0/1 僅為比較，不能當校準後機率。無記憶 .5 平手固定選正。未知線索的隨機標籤無可預測語意。隱藏反轉刻意使最近經驗失效。
+
+| 可見條件 | 無記憶 | 原始餘弦 | 稀疏擴張 | GRU | 學習檢索 | 檢索 Brier ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| 一般 | 47.85 | 92.58 | 84.15 | 80.89 | 99.97 | .00013 |
+| 可見反轉 | 47.36 | 51.27 | 61.43 | 99.38 | 99.87 | .00066 |
+| 干擾 ×3 | 51.66 | 67.97 | 67.48 | 76.24 | 98.99 | .00899 |
+| 陌生線索 | 49.41 | 50.39 | 46.81 | 48.05 | 48.05 | .50728 |
+| 未感知反轉 | 50.10 | 8.79 | 16.89 | 20.61 | 0.10 | .99898 |
+
+可辨識三組檢索落差 0.98 個百分點，最差組相對餘弦 +31.02 個百分點，按回合配對 95% 區間 [+28.16,+34.02]。檢索頭可學 16 維尺度、時間偏好、溫度與輸出幅度。固定四筆較易利用順序捷徑，反轉事件固定第一和第四筆，尚未驗隨機位置。稀疏對照在反轉優於餘弦但一般組退步，不能否決其他蕈狀體演算法。
+
+[C2 分種子與區間](results_reuse/c2.json)。表為各組三種子合計，每格「接受且答對 / 接受」，分母皆 3072。對陌生線索只看接受數。每位使用者的未感知變化不可由過去推斷，隱藏反轉配對觀測與預測逐值相同。
+
+| 組別 | 信心 | 原始距離加信心 | 學得距離加信心 |
+|---|---:|---:|---:|
+| 一般 | 3065 / 3068 | 2831 / 2834 | 2782 / 2785 |
+| 可見反轉 | 3069 / 3069 | 2976 / 2976 | 3015 / 3015 |
+| 干擾 ×3 | 3049 / 3060 | 24 / 24 | 38 / 38 |
+| 陌生線索 | 接受 2939 | 接受 1957 | 接受 0 |
+| 未感知反轉 | 3 / 3069 | 3 / 2811 | 3 / 2810 |
+
+C2 的干擾組全分母成功僅 1.24%，與最好可見組落差 96.91 個百分點。一般組接受且正確 90.56%。提高拒答可掩蓋大幅可用性下降。保持拒絕門檻，停止這個候選。下一個可反證假設是用不同感測噪聲的重複觀測估計可靠度，區分量測變化與新線索，與固定距離、同成本線性統計及無更新比較。須先換獨立資料和前綴，不用本輪測試調參。
+
+## 原生、資源及邊界
+
+本機 Xeon E5-1650 v4、31 GiB RAM，另有 GTX 1080 Ti 11 GiB。本輪 CPU FP32。C1 共 16.78 秒，峰值 654080 KiB，C2 0.82 秒、501068 KiB。GRU 4929 參數，檢索 19 參數共 76 bytes，另 16 bytes 固定位置。每個體四筆 17 維 FP32 為 272 bytes，一萬份約 2.59 MiB，不含身份、時間、索引與執行工作區。GRU 若改為串流，單層 32 維隱態僅 128 bytes，本輪重讀歷史。無同品質吞吐優勢證據。未測上萬個體併行。
+
+[原生探針](../native/runtime/recall_probe.cpp) 以單 Session 逐筆重用權重，CPU 一執行緒，僅限可信本機固定輸入。17 的 1024 次普通組原始 logit 最大差 1.45435e−5，超限。首筆 107.68 µs，穩態中位 15.27 µs、p95 18.85 µs，RSS 18296 KiB。改固定加總樹對自身 PyTorch 最大差 9.77516e−6，中位約 43 µs，但對原參考仍差 1.40667e−5，停用圖最佳化仍超限。原因未完全定位，不宣稱修復或部署。檔長錯配拒絕。測試只證明列間無混讀及梯度隔離，未驗權限系統、跨程序或持久記憶。
+
+未來若納入 R4，由唯一提交者按個體、分支、世代與事件時間提供可見歷史，已提交經驗與研究假設分離。模型只提意圖。被動物件不配置認知狀態。共享限同版權重和確定相同可見輸入的純計算，私有記憶獨立。先留因果與驗證成本，超額明拒。線上經驗更新與離線聯訓分開，另驗容量耗盡、遺忘、錯配身份、換身體與環境、兩動物碰撞反事實。情緒、策略、導航、長時持續學習、M1/M2 均未驗收。
+
+## 重現
+
+原始目錄 workspace/reuse/c1-16355b1、c1-ordered、c2-0a17b57。下列命令使用全新目錄。原始探針預期返回 2，應保留非零退出證據。
+
+```bash
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+d=$(mktemp -d workspace/reuse/cognition.XXXXXXXX)
+cmake -S native -B build/recall -DGENESIS_RUNTIME=ON -DORT_ROOT="$PWD/workspace/onnxruntime-linux-x64-1.20.1" -DCMAKE_BUILD_TYPE=Release
+cmake --build build/recall --target genesis-recall-probe -j2
+timeout 300 .venv/bin/python -E -m scripts.study_recall "$d/c1"
+timeout 300 .venv/bin/python -E -m scripts.study_recall_support "$d/c1" "$d/c2"
+.venv/bin/python -E -m scripts.check_recall_parity "$d/c1" "$d/ordered"
+build/recall/runtime/genesis-recall-probe "$d/c1/recall.onnx" "$d/c1/probe.f32"
+build/recall/runtime/genesis-recall-probe "$d/ordered/ordered.onnx" "$d/c1/probe.f32" --unfused
+```
