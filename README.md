@@ -38,6 +38,7 @@ bash scripts/test_world_axial.sh
 |---|---|
 | 操作介面與案例 | [Studio 操作、截圖與所需產物](docs/STUDIO.md) · [單軸測件](docs/WF3A.md) · [世界回放與分支](docs/WORLD_REVIEW.md) |
 | 理解專案 | [需求與終局目標](docs/REQUIREMENTS.md) · [架構 AL-1.3](docs/ARCHITECTURE_LOCK.md) · [研發計畫](PROJECT_PLAN.md) |
+| 世界學習 | [模型規模與合成觀測反推實驗](docs/PHASE1.md) |
 | 訓練與部署 | [環境及資料準備](TRAINING.md) · [四域訓練與原生部署](docs/NATIVE_TRAINING.md) · [設定](configs/) |
 | 三維造物 | [真實掃描](docs/P0_SURFACE.md) · [深度重建](docs/P0_DEPTH.md) · [造型實驗](docs/G2_ED.md) · [條件式幾何](docs/G2_SECTIONS.md) |
 | 服裝與接觸 | [資料來源](docs/GARMENT_DATA.md) · [服裝及骨架](docs/OUTFIT.md) · [碰撞驗證](docs/CONTACT.md) |
@@ -87,6 +88,7 @@ Most detailed research notes are in Traditional Chinese.
 |---|---|
 | Explore the demos | [Studio and required assets](docs/STUDIO.md) · [Axial test](docs/WF3A.md) · [Replay and branches](docs/WORLD_REVIEW.md) |
 | Understand the project | [Requirements](docs/REQUIREMENTS.md) · [Architecture](docs/ARCHITECTURE_LOCK.md) · [Research plan](PROJECT_PLAN.md) |
+| World learning | [Model sizing and inference from synthetic observations](docs/PHASE1.md) |
 | Train and deploy | [Setup and data](TRAINING.md) · [Training and native deployment](docs/NATIVE_TRAINING.md) · [Configs](configs/) |
 | Study geometry | [Scans](docs/P0_SURFACE.md) · [Depth](docs/P0_DEPTH.md) · [Shape experiments](docs/G2_ED.md) · [Conditional geometry](docs/G2_SECTIONS.md) |
 | Explore clothing and contact | [Data sources](docs/GARMENT_DATA.md) · [Outfits and rigs](docs/OUTFIT.md) · [Collision checks](docs/CONTACT.md) |
