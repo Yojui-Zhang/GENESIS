@@ -1,5 +1,6 @@
 #pragma once
 #include "view.hpp"
+#include "load_lab.hpp"
 #include "../world/axial.hpp"
 
 namespace sandbox {
@@ -77,12 +78,14 @@ public:
         setStyleSheet("QWidget{background:#101923;color:#e7eff8;font-size:16px;} QPushButton,QComboBox{background:#254054;padding:9px;border-radius:5px;}");
         auto layout=new QVBoxLayout(this);
         layout->setContentsMargins(22,20,22,20);layout->setSpacing(16);
-        auto title=new QLabel("GENESIS   /   WF3a      •      單軸拉伸與卸載     |     合成材料    1 m   ·   78 kg   ·   屈服 250 MPa");
+        auto title=new QLabel("GENESIS   /   WF3a      •      單軸拉伸與卸載     |     合成材料    1 m   ·   78 kg");
         title->setStyleSheet("color:#76dfda;font-size:20px;font-weight:bold;");
         layout->addWidget(title);
         auto controls=new QHBoxLayout;
         auto reset=new QPushButton("重設視角");
-        controls->addWidget(cases);controls->addWidget(magnify);controls->addWidget(reset);controls->addStretch();controls->addWidget(clock);
+        auto lab=new QPushButton("材料反推");
+        connect(lab,&QPushButton::clicked,this,[this]{stop(); LoadLab dialog(this); dialog.exec();});
+        controls->addWidget(cases);controls->addWidget(magnify);controls->addWidget(reset);controls->addWidget(lab);controls->addStretch();controls->addWidget(clock);
         layout->addLayout(controls);
         layout->addWidget(new QLabel("由上至下     原始形狀   /   當下形狀   /   完全卸載後的形狀（橘）             曲線與數值使用實際尺寸"));
         auto scene=new QHBoxLayout;
@@ -124,6 +127,8 @@ public:
                 require(runs[i]->head()==2,"view mutated history");
             }
             require(grab().save(folder+"/axial.png"),"cannot save image");
+            LoadLab dialog(this);dialog.show();dialog.check(folder);
+            for(auto& h:runs)require(h->head()==2,"lab mutated history");
             qApp->quit();
         });
     }
