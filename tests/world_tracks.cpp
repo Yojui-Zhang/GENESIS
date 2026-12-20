@@ -11,7 +11,8 @@ int main(int argc, char** argv){
     const bool wl2=argc==2 && std::string(argv[1])=="--wl2";
     const bool onset=argc==2 && std::string(argv[1])=="--onset";
     const bool velocity=argc==2 && std::string(argv[1])=="--velocity";
-    if(argc!=1 && !branches && !mechanisms && !timing && !wl2 && !onset && !velocity)return 2;
+    const bool witness=argc==2 && std::string(argv[1])=="--witness";
+    if(argc!=1 && !witness && !branches && !mechanisms && !timing && !wl2 && !onset && !velocity)return 2;
     int count;
     if(!(std::cin >> count) || count<1 || count>10000)return 2;
     std::cout<<std::setprecision(17);
@@ -19,22 +20,30 @@ int main(int argc, char** argv){
         sandbox::State s;
         if(!(std::cin >> s.z >> s.v >> s.g) ||
            !(1<=s.z && s.z<=4 && std::abs(s.v)<=2 && -30<=s.g && s.g<=-3))return 2;
-        if(onset || velocity){
+        if(onset || velocity || witness){
             // Start tick, duration (zero for persistent), signed magnitude applied below.
             struct Change { int start, duration; double acceleration, velocity; };
             for(auto c:{Change{15,0,0,0}, Change{15,0,0,.5}, Change{15,0,4,0},
                         Change{10,0,4,0}, Change{20,0,4,0}, Change{12,0,4,0},
-                        Change{18,0,4,0}, Change{15,0,3,0}, Change{10,10,4,0}}){
+                        Change{18,0,4,0}, Change{13,0,4,0}, Change{17,0,4,0},
+                        Change{15,0,3,0}, Change{10,10,4,0}, Change{10,19,4,0}, Change{10,21,4,0}}){
+                if(!witness && (c.start==13 || c.start==17 || c.duration>10))continue;
                 for(double sign:{-1.,1.}){
                     auto branch=s.at(c.start);
                     branch.g+=sign*c.acceleration;
                     branch.v+=sign*c.velocity;
-                    for(int t=0;t<=30;t+=(velocity?1:5)){
+                    for(int t=0;t<=(witness?60:30);t+=((velocity || witness)?1:5)){
                         if(c.duration && t==c.start+c.duration){
                             branch=branch.at(t);
                             branch.g=s.g;
                         }
                         auto sample=(t<c.start?s:branch).at(t);
+                        if(witness){
+                            if(t==3 || t==8 || t==17 || t==28 || t==30)std::cout<<sample.v<<' ';
+                            if(t<=30 && t%5==0)std::cout<<sample.z<<' ';
+                            if(t==60)std::cout<<sample.z<<'\n';
+                            continue;
+                        }
                         if(velocity)std::cout<<sample.v<<' ';
                         std::cout<<sample.z<<(t==30?'\n':' ');
                     }

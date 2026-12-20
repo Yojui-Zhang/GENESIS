@@ -17,11 +17,11 @@ def velocity_offsets(t):
                       *(row for step in steps for row in (-step, step))])
 
 
-@lru_cache(maxsize=3)
-def _operators(lag):
+@lru_cache(maxsize=4)
+def _operators(lag, ticks):
     # A position row observes [1,t,t²/2], a velocity row its derivative.
     p = np.asarray(BASE)/60
-    t = (np.asarray(EXTRA)+(lag or 0))/60
+    t = (np.asarray(ticks)+(lag or 0))/60
     if lag is None:
         matrix = design(np.r_[p, t])
         offsets = onset_offsets(np.r_[p, t])
@@ -43,7 +43,7 @@ def _operators(lag):
     return offsets, np.stack(contrasts)
 
 
-def compatible(position, extra, position_bound, extra_bound, *, lag):
+def compatible(position, extra, position_bound, extra_bound, *, lag, ticks=EXTRA):
     """lag=None for extra position samples, 0/1 for velocity at the indicated lag."""
     if lag not in (None, 0, 1):
         raise ValueError('unsupported clock')
@@ -53,7 +53,9 @@ def compatible(position, extra, position_bound, extra_bound, *, lag):
             or not np.isfinite([position_bound, extra_bound]).all()
             or min(position_bound, extra_bound) < 0):
         raise ValueError('invalid sensor readings')
-    offsets, contrasts = _operators(lag)
+    if ticks != EXTRA and not (lag == 0 and ticks == EXTRA[:3]+(30,)):
+        raise ValueError('unsupported sampling schedule')
+    offsets, contrasts = _operators(lag, ticks)
     data = np.hstack((position, extra))
     bounds = np.repeat([position_bound, extra_bound], [len(BASE), len(EXTRA)])
     limit = abs(contrasts) @ bounds + 1e-12
