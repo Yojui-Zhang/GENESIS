@@ -1,5 +1,5 @@
 #pragma once
-#include "../world/solid.hpp"
+#include "../world/background.hpp"
 #include <QtWidgets>
 
 namespace sandbox {
@@ -7,14 +7,15 @@ namespace sandbox {
 struct SolidMap {
     solid::Volume volume;
     solid::Audit report;
+    background::Grid basis;
     Vec lo,hi;
     explicit SolidMap(const Mesh& source):volume(solid::Builder().build(source)),
-        report(solid::audit(volume,source)),lo(source.points.front()),hi(lo){
+        report(solid::audit(volume,source)),basis(volume),lo(source.points.front()),hi(lo){
         for(auto p:source.points)for(int k=0;k<3;k++){
             lo[k]=std::min(lo[k],p[k]);hi[k]=std::max(hi[k],p[k]);
         }
     }
-    QPixmap render(int tick,bool wire,bool mark) const {
+    QPixmap render(int tick,bool wire,bool mark,bool support) const {
         QPixmap image(560,520);
         image.fill(QColor("#151f2b"));
         QPainter painter(&image);
@@ -25,7 +26,8 @@ struct SolidMap {
         };
         painter.setPen(QPen(wire?QColor("#234854"):QColor("#54bdb5"),.6));
         painter.setBrush(QColor("#54bdb5"));
-        for(auto t:volume.cells){
+        for(size_t index=0;index<volume.cells.size();index++){
+            auto t=volume.cells[index];
             QPolygonF polygon;
             for(int j=0;j<4;j++)for(int k=0;k<j;k++){
                 auto a=volume.points[t[j]],b=volume.points[t[k]];
@@ -35,7 +37,43 @@ struct SolidMap {
             if(polygon.size()<3)continue;
             // K4 edge enumeration emits opposite diagonals in the quad case.
             if(polygon.size()==4)std::swap(polygon[2],polygon[3]);
+            if(support){
+                const auto& piece=basis.pieces[basis.owner[index]];
+                bool extended=std::any_of(piece.nodes.begin(),piece.nodes.end(),
+                    [&](int i){return basis.weights[i].size()>1;});
+                QColor fill(extended?"#ffae58":piece.fraction<.1?"#b994ee":"#54bdb5");
+                painter.setBrush(fill);painter.setPen(fill);
+            }
             painter.drawPolygon(polygon);
+        }
+        if(support){
+            // Clip the overlay to grid cells intersecting the chosen height.
+            painter.setBrush(Qt::NoBrush);
+            painter.setPen(QColor("#34505e"));
+            int level=int(std::floor((z+1)*34.5));
+            if(wire)for(const auto& piece:basis.pieces)if(piece.base[2]==level){
+                auto a=background::position(piece.base);
+                auto b=background::position(background::corner(piece.base,3));
+                for(int d=0;d<3;d++){a[d]*=10;b[d]*=10;}
+                painter.drawRect(QRectF(project(a),project(b)).normalized());
+            }
+            // The supported corner can be outside the solid. Show both bounding
+            // grid planes of the current layer, even for subpixel fragments.
+            painter.setPen(Qt::NoPen);
+            painter.setBrush(QColor("#ffae58"));
+            for(size_t i=0;i<basis.nodes.size();i++){
+                auto node=basis.nodes[i];
+                if(basis.weights[i].size()==1 || node[2]<level || node[2]>level+1)continue;
+                auto v=background::position(node);
+                for(auto& x:v)x*=10;
+                painter.drawEllipse(project(v),2.4,2.4);
+            }
+            painter.setPen(Qt::white);
+            painter.drawText(14,470,QString("Z = %1 mm   /   橘點  本層上下延拓節點    紫色  小切格未延拓").arg(z*100,0,'f',2));
+            painter.drawText(14,500,QString("全件   %1 個節點   ·   %2 個延拓   ·   最遠支撐 %3 格")
+                             .arg(basis.nodes.size()).arg(basis.constrained).arg(basis.maxDepth));
+            painter.end();
+            return image;
         }
         if(mark){
             painter.setRenderHint(QPainter::Antialiasing);

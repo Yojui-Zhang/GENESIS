@@ -12,6 +12,10 @@
 
 ![三維切面與問題單元中心投影](studio/wf3b-solid.png)
 
+在「三維體積」中勾選「背景格」，拖動高度並開啟「網格」。橘點為切面所在格層上下兩面的延拓節點，可能位於物件外或投影重疊。橘色區域使用延拓，紫色為未使用延拓的小切格，青色為一般支撐。這是位移基底診斷，顏色不代表應力。全件統計包含其他高度。截圖命令另存 background.png。
+
+![三維背景格及延拓節點](studio/wf3b-background.png)
+
 ## WF3a · 單軸載入與卸載
 
 在專案根目錄執行 `bash scripts/studio.sh --axial`。使用下節相同 Linux 編譯環境，不需模型、E4b 產物或 MuJoCo。每次建立新的 workspace/studio/wf3a-* 目錄，內含五個獨立案例的 history.db 類型檔案（cycle-*.db）。`bash scripts/studio.sh --axial --capture` 自動檢查並保存 axial.png。

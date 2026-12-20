@@ -14,6 +14,7 @@ class SectionWindow final:public QWidget {
     std::unique_ptr<section::Trial> trial;
 
     QCheckBox *solidMode=new QCheckBox("三維體積");
+    QCheckBox *support=new QCheckBox("背景格");
     QCheckBox *markers=new QCheckBox("標出問題單元");
     QLabel *caption=new QLabel,*hint=new QLabel;
     std::unique_ptr<SolidMap> solidView;
@@ -30,16 +31,22 @@ class SectionWindow final:public QWidget {
     }
     void draw(){
         bool volume=solidMode->isChecked();
-        markers->setVisible(volume);
+        support->setVisible(volume);
+        markers->setVisible(volume && !support->isChecked());
         magnify->setVisible(!volume);
         if(volume){
             caption->setText("三維四面體網格    /    水平切面");
             hint->setText("拖動滑桿改變切面高度。標記可能重疊。此模式沒有施力或應力預測。");
-            map->setPixmap(solidView->render(seek->value(),grid->isChecked(),markers->isChecked()));
+            map->setPixmap(solidView->render(seek->value(),grid->isChecked(),markers->isChecked(),support->isChecked()));
             load->setText(QString("切面高度   %1 %").arg(100.*seek->value()/120,0,'f',1));
             stats->setText(QString("外殼逐面一致    |    表面相鄰劣質單元  %1    |    一次四面體求解  %2")
                            .arg(solidView->report.thinBoundary)
                            .arg(solidView->report.thin.empty()?"待驗證":"暫停"));
+            if(support->isChecked()){
+                caption->setText("位移背景格    /    水平切面");
+                hint->setText("拖動滑桿掃描高度。顏色表示材料的支撐方式。孔壁自由受力與完整三維求解仍待驗證。");
+                stats->setText("青色  一般支撐    |    小切格佔比門檻  10%    |    原表面保持不變    |    僅供離散診斷");
+            }
             return;
         }
         caption->setText("Z = 0 試片    /    von Mises 應力  (MPa)");
@@ -104,7 +111,7 @@ public:
         cases->addItems({"17-flat-0","29-flat-0","43-flat-0"});
         auto controls=new QHBoxLayout;
         markers->setChecked(true);
-        controls->addWidget(cases);controls->addWidget(solidMode);controls->addWidget(markers);controls->addWidget(magnify);controls->addWidget(grid);
+        controls->addWidget(cases);controls->addWidget(solidMode);controls->addWidget(support);controls->addWidget(markers);controls->addWidget(magnify);controls->addWidget(grid);
         controls->addStretch();controls->addWidget(load);
         box->addLayout(controls);
         auto panels=new QGridLayout;
@@ -118,18 +125,20 @@ public:
         select();
         connect(cases,&QComboBox::currentTextChanged,this,[this]{select();});
         connect(seek,&QSlider::valueChanged,this,[this]{draw();});
-        for(auto option:{grid,magnify,solidMode,markers})connect(option,&QCheckBox::toggled,this,[this]{draw();});
+        for(auto option:{grid,magnify,solidMode,markers,support})connect(option,&QCheckBox::toggled,this,[this]{draw();});
         if(capture)QTimer::singleShot(300,this,[this,folder]{
             for(int i=2;i>=0;--i){
                 cases->setCurrentIndex(i);
                 seek->setValue(0);grid->click();seek->setValue(120);grid->click();
                 magnify->click();seek->setValue(60);magnify->click();
                 solidMode->click();markers->click();seek->setValue(30);
-                markers->click();seek->setValue(60);solidMode->click();
+                markers->click();support->click();seek->setValue(60);support->click();solidMode->click();
             }
             require(grab().save(folder+"/section.png"),"capture");
             solidMode->click();grid->click();
             require(grab().save(folder+"/solid.png"),"volume capture");
+            support->click();seek->setValue(110);
+            require(grab().save(folder+"/background.png"),"background capture");
             qApp->quit();
         });
     }

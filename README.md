@@ -2,7 +2,7 @@
 
 [AL-1.2](docs/ARCHITECTURE_LOCK.md) 採世界核心與 G2 共同演進。見[當前計畫](PROJECT_PLAN.md)。以下入口均為限定研究原型。
 
-**WF3b 三維體積與中截面試片**　執行 `bash scripts/studio.sh --section` 比較三件本機 E4b 原件與薄片應力圖，勾選「三維體積」檢查四面體切面。[操作](docs/STUDIO.md) · [驗證範圍及受力停損](docs/WF3B.md)
+**WF3b 三維體積與中截面試片**　執行 `bash scripts/studio.sh --section` 比較三件本機 E4b 原件與薄片應力圖，勾選「三維體積」檢查四面體切面，再勾選「背景格」檢查位移支撐。[操作](docs/STUDIO.md) · [驗證範圍及受力停損](docs/WF3B.md)
 
 **WF3a 單軸載入與卸載**　執行 `bash scripts/studio.sh --axial`，可在無研究權重下重播合成測件。見 [操作](docs/STUDIO.md) 與 [實測界限](docs/WF3A.md)。
 
