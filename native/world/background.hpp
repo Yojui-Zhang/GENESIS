@@ -40,7 +40,8 @@ struct Grid {
 
     // Builder emits a unique interior apex per connected fragment. A matched
     // opposite face, not coincident corner coordinates, certifies adjacency.
-    explicit Grid(const solid::Volume& v,bool extend=true){
+    explicit Grid(const solid::Volume& v,bool extend=true,double threshold=.1){
+        require(threshold>0 && threshold<=1,"invalid support threshold");
         std::map<int,int> apices;
         std::map<solid::Face,int> faces;
         for(auto t:v.cells){
@@ -97,7 +98,7 @@ struct Grid {
         std::vector<int> host(pieces.size(),-1),depth(pieces.size()),support(nodes.size(),-1);
         for(int i=0;i<int(pieces.size());i++){
             require(pieces[i].fraction<=1+1e-9,"overfilled fragment");
-            if(!extend || pieces[i].fraction>=.1){queue.push(i);host[i]=i;}
+            if(!extend || pieces[i].fraction>=threshold){queue.push(i);host[i]=i;}
         }
         while(!queue.empty()){
             int i=queue.front();queue.pop();
