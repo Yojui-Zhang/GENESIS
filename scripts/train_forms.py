@@ -19,6 +19,7 @@ from genesis_lite.gre.layers.global_forms import (GLOBAL_CODEC, GLOBAL_FLOW, REG
     ShapeCodec, PatchCodec,
     ShapeFlow, field_loss, fine_batch, load_shape_codec)
 from genesis_lite.gre.layers.subsets import selection
+from genesis_lite.gre.layers.structure_flow import CHANNELS, VERSION, StructureFlow
 from genesis_lite.io import save_checkpoint
 
 
@@ -39,6 +40,7 @@ def main() -> None:
     p.add_argument('out',type=Path)
     p.add_argument('--codec',type=Path,help='Train flow using this frozen codec')
     p.add_argument('--seam-loss',action='store_true',help='Emphasize target slopes across patch boundaries')
+    p.add_argument('--structure-flow', action='store_true', help='R1d isolated patch backbone')
     p.add_argument('--region-variant', choices=['plain', 'modulated'])
     p.add_argument('--region-swiglu',action='store_true',help='Enable experimental R1a feed-forward after region attention')
     p.add_argument('--region-attention',action='store_true',help='Exchange features across the 4³ patch-flow region grid')
@@ -73,6 +75,10 @@ def main() -> None:
         p.error('--region-attention requires a patch codec and --fine')
     vector=fine and not patches
     width=a.width if a.width is not None else ((256 if vector else 32) if flow else (32 if fine else 64))
+    if a.structure_flow:
+        if not (flow and patches and fine) or a.region_attention or a.width not in (None, CHANNELS):
+            p.error('structure flow requires a patch codec, --fine and fixed architecture')
+        width = CHANNELS
     if (epochs<1 or width<16 or width>(512 if vector and flow else 128) or not 1<=a.batch<=128 or
             a.stop_after is not None and not 0<a.stop_after<epochs):
         p.error('invalid training parameters')
@@ -128,8 +134,17 @@ def main() -> None:
             cfg['region_variant']=a.region_variant
         if a.region_swiglu:
             cfg['region_swiglu']=True
-        net=(ShapeFlow(width) if vector else FormFlow(
-            width, attention=a.region_attention, region_swiglu=a.region_swiglu, region_variant=a.region_variant)).to(device)
+        if a.structure_flow:
+            cfg["backbone"] = VERSION
+            # Initialize inside a fork. Advance the CPU training stream exactly as
+            # R1b's reference initialization, independent of candidate capacity.
+            with torch.random.fork_rng(devices=[]):
+                net = StructureFlow()
+            FormFlow(32, attention=True)
+            net = net.to(device)
+        else:
+            net=(ShapeFlow(width) if vector else FormFlow(
+                width, attention=a.region_attention, region_swiglu=a.region_swiglu, region_variant=a.region_variant)).to(device)
         average=copy.deepcopy(net).eval().requires_grad_(False)
         rate=.00045 if vector else .00065
         del codec

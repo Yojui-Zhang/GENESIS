@@ -176,6 +176,14 @@ class FormFlow(nn.Module):
 
     @classmethod
     def from_checkpoint(cls, data):
+        config = data["config"]
+        if "backbone" in config:
+            from .structure_flow import CHANNELS, VERSION, StructureFlow
+            if (config["backbone"] != VERSION or data.get("format") != "patch-flow-v1"
+                    or config.get("width") != CHANNELS or data["width"] != CHANNELS
+                    or any(config.get(k) for k in ("region_attention", "region_variant", "region_swiglu"))):
+                raise ValueError("incompatible structure flow")
+            return StructureFlow()
         return cls(data["width"], attention=data["config"].get("region_attention", False),
                    region_swiglu=data["config"].get("region_swiglu", False),
                    region_variant=data["config"].get("region_variant"))
