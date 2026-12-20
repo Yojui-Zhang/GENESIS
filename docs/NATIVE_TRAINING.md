@@ -1,5 +1,7 @@
 # 四域訓練與 C++ 部署
 
+本頁記錄既有四域基準。封裝的 checkpoint 不證明 [AL-1.3](ARCHITECTURE_LOCK.md) 方案 G 共享學習或跨尺度部署通過。
+
 在專案根目錄執行。已測機器為 Linux x86-64、GTX 1080 Ti、Python 3.12、PyTorch 2.7.1+cu126。可直接開一般終端機，不需要先 activate。腳本會選擇專案 .venv/bin/python，移除繼承的 PYTHONPATH，預設使用 configs/train_cuda.json 的 cuda:0。CUDA 不可用會停止。編譯 C++ 和執行本版部署程式都不需要 CUDA。重建環境時在既有訓練依賴外另裝 .[deployment]。
 
 ## 訓練與資料

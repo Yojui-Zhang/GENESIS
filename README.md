@@ -1,6 +1,6 @@
 # GENESIS Lite
 
-[AL-1.2](docs/ARCHITECTURE_LOCK.md) 採世界核心與 G2 共同演進。見[當前計畫](PROJECT_PLAN.md)。以下入口均為限定研究原型。
+[AL-1.3](docs/ARCHITECTURE_LOCK.md) 採方案 G，讓生成、推斷、演化、觀測與學習共用世界語意。規格要求模型規模可配置，跨域共享收益須獨立驗證。[研究順序及下一次 Demo](PROJECT_PLAN.md) 已定義。10M 至 10T 是研究梯級，尚未完成統一模型的尺度驗證。以下入口均為限定研究原型。
 
 **WF3b 整件拉伸**　執行 `bash scripts/studio.sh --pull` 對照原件與放大位移，拖動滑桿觀察合成線彈性載入及卸載。[操作與畫面](docs/STUDIO.md)
 
@@ -12,9 +12,9 @@
 
 **E5 操作驗收**　有本機凍結模型時執行 `bash scripts/studio.sh --review`。見 [雙窗操作與截圖](docs/STUDIO.md) 及 [E2l–E5 實測](docs/G2_SECTIONS.md)。保留供幾何對照。
 
-> 唯一現行架構與路線見 [AL-1.2](docs/ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
+> 唯一現行架構與路線見 [AL-1.3](docs/ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
 
-從語意或設計圖建立可修改的三維資產，讓相機觀測持續運行的世界。核准主線由功能結構引導有向稀疏幾何，再依物質構成生成分層材質並以物理光照觀測。現階段優先驗證 **G2 幾何、局部精修與穿模**。Python / PyTorch 用於資料、訓練與評測，已部署的模型由 C++17 / ONNX Runtime CPU 執行。超擬真影片、自主演化與商用模型同條件對照仍待驗證。
+從語意或設計圖建立可修改的三維資產，讓相機觀測持續運行的世界。核准主線由功能結構引導有向稀疏幾何，再依物質構成生成分層材質並以物理光照觀測。下一步先驗證 WF3b-5 的夾持與網格誤差，保留 G2 幾何、細節與穿模對照。Python / PyTorch 用於資料、訓練與評測，已部署的模型由 C++17 / ONNX Runtime CPU 執行。超擬真影片、自主演化與商用模型同條件對照仍待驗證。
 
 **[GENESIS Studio PoC v0.1](docs/STUDIO.md)**　已備妥部署包及 Runtime 的 Linux 桌面執行 `bash scripts/studio.sh`，可生成服裝、檢視環形物件及重播局部操作。
 

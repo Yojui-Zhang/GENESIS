@@ -1,8 +1,10 @@
 # GENESIS 本機訓練與驗證
 
-最新 G2 進度見 [P0 第二階段，稀疏查詢與六面深度重建](docs/P0_DEPTH.md)。第一階段見 [P0 真實掃描、局部精修與拓撲驗證](docs/P0_SURFACE.md)。
+現行研究見 [AL-1.3 §5](docs/ARCHITECTURE_LOCK.md) 與[研發計畫](PROJECT_PLAN.md)。下列指令僅適用既有基準，方案 G 的容量設定與共享模型待實作。
 
-最新四域訓練與獨立部署見 [Python 訓練、混合蒸餾及 C++ 執行指令](docs/NATIVE_TRAINING.md)。
+歷史 G2 基準見 [P0 第二階段，稀疏查詢與六面深度重建](docs/P0_DEPTH.md)。第一階段見 [P0 真實掃描、局部精修與拓撲驗證](docs/P0_SURFACE.md)。
+
+既有四域訓練與獨立部署見 [Python 訓練、混合蒸餾及 C++ 執行指令](docs/NATIVE_TRAINING.md)。
 
 從專案根目錄使用 Bash。實機環境為 Linux、Python 3.12.2、PyTorch 2.7.1+cu126、GTX 1080 Ti 11 GiB。專案 .venv 使用系統套件以重用現有 PyTorch。換主機時應重建虛擬環境。腳本會清除繼承的 PYTHONPATH，避免 ROS Foxy 的 Python 3.8 外掛干擾 Python 3.12。各次輸出獨立存入 workspace，首行會顯示目錄。
 

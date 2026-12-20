@@ -2,7 +2,7 @@
 
 ## 目標
 
-依 [唯一架構與階段門檻](docs/ARCHITECTURE_LOCK.md) 推進可持續運行、可觀測的世界。當前工作與實驗入口見 [研發計畫](PROJECT_PLAN.md)。按任務查 [原始需求](docs/REQUIREMENTS.md)、相關實作、測試及最近結果。歷史版本只供對照。Python/PyTorch 用於離線資料、訓練及評測，正式推理與運行採原生 C++。
+依 [AL-1.3 唯一架構與階段門檻](docs/ARCHITECTURE_LOCK.md) 推進方案 G。區分已提交事實、觀測證據、個體信念及研究假設。共享模型可提前隔離研究，正式升級仍依 §6。當前工作與實驗入口見 [研發計畫](PROJECT_PLAN.md)。按任務查 [原始需求](docs/REQUIREMENTS.md)、相關實作、測試及最近結果。歷史版本只供對照。Python/PyTorch 用於離線資料、訓練及評測，正式推理與運行採原生 C++。
 
 ## 預設執行
 
