@@ -11,11 +11,39 @@ class View : public QOpenGLWidget {
     QVector3D center;
     float radius=1, pitch=12, yaw=22, zoom=1;
     QPoint last, pan;
+    QPointer<View> peer;
+    int fixture=-1;
+    void syncCamera(){
+        if(peer){
+            peer->pitch=pitch;peer->yaw=yaw;peer->zoom=zoom;peer->pan=pan;
+            peer->update();
+        }
+        update();
+    }
 public:
     int mode=0;
     int first=0, count=0;
-    void camera(float angle,float elevation){
-        yaw=angle;pitch=elevation;zoom=1;pan={};update();
+    bool showFixture=true;
+    void link(View* other){peer=other;}
+    void camera(float angle,float elevation,float scale=1){
+        yaw=angle;pitch=elevation;zoom=scale;pan={};syncCamera();
+    }
+    void tint(QVector3D color,int fixtureVertex=-1,int fixtureFace=-1){
+        std::fill(colors.begin(),colors.end(),color);
+        fixture=fixtureFace;
+        if(fixtureVertex>=0 && fixtureVertex<int(colors.size()))
+            std::fill(colors.begin()+fixtureVertex,colors.end(),QVector3D(.99,.67,.26));
+        update();
+    }
+    void displacements(const Mesh& original,double scale){
+        if(original.faces!=mesh.faces || original.points.size()!=mesh.points.size())
+            throw std::runtime_error("Surface correspondence changed");
+        for(size_t i=0;i<mesh.points.size();++i){
+            auto d=layer::minus(original.points[i],mesh.points[i]);
+            float t=float(std::clamp(scale*std::sqrt(layer::dot(d,d)),0.,1.));
+            parts[i]=QVector3D(.26,.4,.54)*(1-t)+QVector3D(1.,.67,.2)*t;
+        }
+        update();
     }
     void load(Mesh next,const QJsonArray& links,const QString& folder,bool fixedFrame=false){
         std::vector<QVector3D> paint(next.points.size(),QVector3D(.46,.78,.82));
@@ -46,7 +74,7 @@ public:
             if(a>=0 && n>0 && a<=int(parts.size())-n)
                 std::fill_n(parts.begin()+a,n,QVector3D(c.redF(),c.greenF(),c.blueF()));
         }
-        first=count=0;
+        first=count=0;fixture=-1;
         if(fixedFrame){
             // Household coordinates share a normalized origin and a 1.6 longest axis.
             center={};radius=1;update();return;
@@ -62,10 +90,10 @@ protected:
         auto d=e->pos()-last;last=e->pos();
         if(e->buttons()&Qt::LeftButton){yaw+=d.x()*.6;pitch=qBound(-90.f,pitch+d.y()*.5f,90.f);}
         else pan+=d;
-        update();
+        syncCamera();
     }
     void wheelEvent(QWheelEvent* e) override {
-        zoom=qBound(.2f,zoom*float(std::pow(1.0012,e->angleDelta().y())),14.f);update();
+        zoom=qBound(.2f,zoom*float(std::pow(1.0012,e->angleDelta().y())),14.f);syncCamera();
     }
     void paintGL() override {
         glClearColor(.096,.125,.165,1);glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
@@ -88,7 +116,8 @@ protected:
             glEnableClientState(GL_COLOR_ARRAY);
             glColorPointer(3,GL_FLOAT,sizeof(QVector3D),(mode==0?colors:parts).data());
         }else glColor3f(.79,.83,.88);
-        auto draw=[&]{glDrawElements(GL_TRIANGLES,int(mesh.faces.size()*3),GL_UNSIGNED_INT,mesh.faces.data());};
+        int faces=fixture>=0 && !showFixture?fixture:int(mesh.faces.size());
+        auto draw=[&]{glDrawElements(GL_TRIANGLES,faces*3,GL_UNSIGNED_INT,mesh.faces.data());};
         glEnable(GL_POLYGON_OFFSET_FILL);glPolygonOffset(1,1);draw();glDisable(GL_POLYGON_OFFSET_FILL);
         glDisableClientState(GL_COLOR_ARRAY);
         if(count>0 && first>=0 && first<=int(mesh.faces.size())-count){

@@ -281,6 +281,8 @@ public:
     }
 };
 
+#include "review.hpp"
+
 class Studio : public QWidget {
     QProcess process;
     QElapsedTimer clock;
@@ -517,6 +519,7 @@ public:
         top->addWidget(label("GENESIS   /   STUDIO","font-size:22px;font-weight:bold;color:#68e5c6"));
         top->addWidget(label("    PoC    0.1     ·     本機研究環境","color:#95aabe"));
         top->addStretch();top->addWidget(status);
+        button(top,"E5 造物驗收",[]{auto w=new review::Review;w->setAttribute(Qt::WA_DeleteOnClose);w->show();});
         button(top,"研發對照",[this]{
             auto path=QFileDialog::getOpenFileName(this,"E1 / E2b / E2c / E2d scores.json","workspace/ed","scores.json");
             if(path.isEmpty())return;
@@ -614,6 +617,11 @@ int main(int argc,char** argv){
     QSurfaceFormat format;format.setDepthBufferSize(24);format.setSamples(4);
     format.setVersion(2,1);QSurfaceFormat::setDefaultFormat(format);
     QApplication app(argc,argv);
+    if((argc==2 && QString(argv[1])=="--review") || (argc==3 && QString(argv[1])=="--check-review")){
+        QString dest=argc==3?QString(argv[2]):QString();
+        if(argc==3 && !QDir().mkdir(dest))return 2;
+        review::Review window(dest);window.show();return app.exec();
+    }
     if((argc==3 || (argc==5 && QString(argv[3])=="--capture")) && QString(argv[1])=="--study"){
         try{
             Study study(argv[2]);study.show();
