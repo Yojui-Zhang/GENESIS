@@ -35,6 +35,10 @@ def encode(x):
 
 def dataset(folder, seed, states, splits):
     tracks = generate(folder, seed, states)
+    return prepare(tracks, splits)
+
+
+def prepare(tracks, splits):
     offset, tests = 0, {}
     for name, (key, count) in splits.items():
         part = tracks[offset:offset+count]
@@ -67,15 +71,19 @@ def shape(width):
     return Shape(spec.count(), 2, width, 1)
 
 
-def fit(folder, seed, width, train, tests):
+def initialize(seed, width):
     torch.manual_seed(seed)
     model = build(shape(width))
     count = sum(p.numel() for p in model.parameters())
     if count != shape(width).count():
         raise ValueError('parameter mismatch')
     optimizer = torch.optim.AdamW(model.parameters(), lr=.001)
+    return model, optimizer, count
+
+
+def update(model, optimizer, train, batches):
+    model.train()
     x, y = train
-    batches = torch.randint(len(x), (256, 64), generator=torch.Generator().manual_seed(seed))
     start = perf_counter()
     for batch in batches:
         error = y[batch]-model(x[batch])[:, -1]
@@ -85,10 +93,10 @@ def fit(folder, seed, width, train, tests):
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         optimizer.step()
-    seconds = perf_counter()-start
-    path = folder/f'{seed}-{width}.pt'
-    save_checkpoint(model.state_dict(), path)
-    model.load_state_dict(torch.load(path, weights_only=True))
+    return perf_counter()-start
+
+
+def evaluate(model, tests):
     model.eval()
     metrics = {}
     with torch.no_grad():
@@ -97,6 +105,17 @@ def fit(folder, seed, width, train, tests):
             pred = torch.cat([model(b)[:, -1] for b in x.split(256)]).numpy()
             elapsed = perf_counter()-start
             metrics[name] = dict(**measure(pred, target, fixed, linear), seconds=elapsed)
+    return metrics
+
+
+def fit(folder, seed, width, train, tests):
+    model, optimizer, count = initialize(seed, width)
+    batches = torch.randint(len(train[0]), (256, 64), generator=torch.Generator().manual_seed(seed))
+    seconds = update(model, optimizer, train, batches)
+    path = folder/f'{seed}-{width}.pt'
+    save_checkpoint(model.state_dict(), path)
+    model.load_state_dict(torch.load(path, weights_only=True))
+    metrics = evaluate(model, tests)
     return dict(seed=seed, width=width, parameters=count, train_s=seconds, metrics=metrics)
 
 
@@ -106,6 +125,11 @@ def forecast(points):
     sizes = np.log([shape(w).count() for w in WIDTHS])
     line = np.polyfit(sizes[:3], np.log(points), 1)
     return dict(slope=line[0], predicted=np.exp(np.polyval(line, sizes[-1])), flat=points[-1])
+
+
+def acceptable(m):
+    return bool(m['mae'] <= .95*min(m['fixed'], m['linear']) and
+                .75 <= m['coverage'] <= .85 and m['crossing'] <= .01)
 
 
 def verdict(rows, predictions):
@@ -123,8 +147,7 @@ def verdict(rows, predictions):
     for r in held:
         for name in ('confirm_known', 'extrapolate_known', 'confirm_early'):
             m = r['metrics'][name]
-            m['passed'] = bool(m['mae'] <= .95*min(m['fixed'], m['linear']) and
-                               .75 <= m['coverage'] <= .85 and m['crossing'] <= .01)
+            m['passed'] = acceptable(m)
             candidate &= m['passed']
     return dict(checks=checks, curve=all(v['passed'] for v in checks.values()), candidate=candidate)
 
