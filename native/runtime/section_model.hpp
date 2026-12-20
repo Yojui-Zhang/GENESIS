@@ -48,7 +48,7 @@ struct Spec {
         if(profile=="solid"){
             check(!req.isMember("axes") && !req.isMember("center"),"solid has no opening");
         }else{
-            check(profile=="fixed" || profile=="scaled","unknown section profile");
+            check(profile=="fixed" || profile=="scaled" || profile=="analytic","unknown section profile");
             center=pair(req["center"],-1,1);
             if(profile=="fixed"){
                 check(!req.isMember("axes"),"fixed editor has no size control");
@@ -59,7 +59,7 @@ struct Spec {
             check(req["detail"].isString(),"expected detail policy");
             detail=req["detail"].asString();
         }
-        check(detail=="coarse" || (profile=="scaled" && (detail=="uniform" || detail=="adaptive")),
+        check(detail=="coarse" || ((profile=="scaled" || profile=="analytic") && (detail=="uniform" || detail=="adaptive")),
               "invalid detail policy for profile");
         if(req.isMember("wall")){
             wall=req["wall"];
@@ -123,7 +123,7 @@ struct Models {
             return std::make_unique<Network>(env,options,file,meta["files"]);
         };
         prior=load("prior");
-        if(req.profile!="solid") editor=load(req.profile);
+        if(req.profile!="solid" && req.profile!="analytic") editor=load(req.profile);
     }
     Field solid(const Spec& req) {
         Field features(128), field(XYZ);
@@ -142,6 +142,11 @@ struct Models {
         for(int i=0;i<XY;++i) for(int j=0;j<2;++j){
             double x=((j==0?i/N:i%N)-Mid)*(extent[j]/Mid)+offset[j]-req.center[j];
             features[2*i+j]=fixed?float(x):float(x)/float(req.axes[j]);
+        }
+        if(req.profile=="analytic"){
+            // Elliptic radial field in normalized coordinates, not Euclidean distance.
+            for(int i=0;i<XY;++i) values[i]=1.f-std::hypot(features[2*i],features[2*i+1]);
+            return values;
         }
         editor->run({{"features",&features}},{{"prediction",&values}});
         return values;
