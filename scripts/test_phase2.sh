@@ -18,6 +18,8 @@ elif [[ ${1:-} == --fusion ]]; then
     study=study_fusion
 elif [[ ${1:-} == --binding ]]; then
     study=study_binding
+elif [[ ${1:-} == --corroborate ]]; then
+    study=study_corroborate
 elif (( $# )); then
     exit 2
 fi
