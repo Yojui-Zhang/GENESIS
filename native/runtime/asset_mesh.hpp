@@ -4,9 +4,7 @@
 #include <locale>
 
 namespace layer {
-inline Mesh loadMesh(const fs::path& path,bool sheet=false) {
-    check(fs::is_regular_file(path) && !fs::is_symlink(path) && fs::file_size(path)<=512*1024*1024,"mesh budget");
-    std::ifstream file(path);
+inline Mesh parseMesh(std::istream& file,bool sheet=false) {
     file.imbue(std::locale::classic());
     Mesh mesh;
     std::string row;
@@ -37,4 +35,9 @@ inline Mesh loadMesh(const fs::path& path,bool sheet=false) {
     return mesh;
 }
 
+inline Mesh loadMesh(const fs::path& path,bool sheet=false) {
+    check(fs::is_regular_file(path) && !fs::is_symlink(path) && fs::file_size(path)<=512*1024*1024,"mesh budget");
+    std::ifstream file(path);
+    return parseMesh(file,sheet);
+}
 } // namespace layer

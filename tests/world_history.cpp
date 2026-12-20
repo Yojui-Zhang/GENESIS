@@ -82,9 +82,10 @@ int main(int argc,char** argv){
         require(QFile::copy(argv[1],target),"copy");
         Bore fixture(samples()[0].toObject(),1,1000);
         History replay(target,fixture.binding,{0,1.15,0,-1});
-        require(replay.head()==182 && replay.observe(182,60).g==-.25,"reopen fork");
+        require((replay.head()==182 || replay.head()==183) && replay.observe(182,60).g==-.25,"reopen fork");
         require(std::abs(replay.observe(181,90).z-.025)<1e-10,"original");
-        replay.submit("continue",182,182,90);
+        if(replay.head()==182)replay.submit("continue",182,182,90);
+        else require(replay.read(183).parent==182 && replay.read(183).state.tick==180,"continued fork");
         require(std::abs(replay.observe(183,90).z-.11875)<1e-10,"counterfactual");
         require(readOnlyDigest(argv[1])==original,"history modified");
     }

@@ -11,9 +11,16 @@ inline QByteArray verified(const QString& path,const QByteArray& expected){
     return data;
 }
 inline QJsonArray samples(){
-    return QJsonDocument::fromJson(verified("workspace/ed/e4b/scores.json",
+    auto index=QJsonDocument::fromJson(verified("workspace/ed/e4b/scores.json",
         "1073fd23a995e6a6d42f397ae9941343ae90463d22a04f44b0ca299abad4bd84"))
-        .object()["rows"].toArray();
+        .object();
+    auto rows=index["rows"].toArray();
+    for(int i=0;i<rows.size();++i){
+        auto row=rows.at(i).toObject();
+        row["manifest_sha256"]=index["manifest"];
+        rows[i]=row;
+    }
+    return rows;
 }
 struct Properties {
     double volume=0,mass=0;
@@ -75,22 +82,34 @@ inline double channel(const Mesh& body,double x,double y){
 struct Bore {
     Mesh body,pin;
     Properties physical;
-    QByteArray binding;
+    QByteArray binding,receipt,meshHash,gaugeHash,manifest;
+    QJsonObject request;
     double scale, margin;
     Bore(QJsonObject row,double meters,double density):scale(meters){
         auto root="workspace/ed/e4b/"+row["id"].toString()+"/support/candidate/";
-        auto sha=row["support"].toObject()["report"].toString().toLatin1();
-        auto r=QJsonDocument::fromJson(verified(root+"report.json",sha)).object();
+        auto support=row["support"].toObject();
+        receipt=support["report"].toString().toLatin1();
+        auto r=QJsonDocument::fromJson(verified(root+"report.json",receipt)).object();
         require(r["status"]=="PASS" && r["pin_check"].toObject()["status"]=="PASS"
                 && !r["world_commit"].toBool(true),"invalid static receipt");
+        request=r["request"].toObject();
+        auto base=request;
+        base.remove("wall");
+        meshHash=r["mesh_sha256"].toString().toLatin1();
+        gaugeHash=r["gauge_sha256"].toString().toLatin1();
+        manifest=r["manifest_sha256"].toString().toLatin1();
+        require(r["manifest_sha256"]==row["manifest_sha256"] && base==row["request"].toObject() && r["mesh_sha256"]==support["mesh"]
+                && r["field_sha256"]==support["field"],"candidate provenance mismatch");
         auto load=[&](QString name,QString key){
             auto path=root+name;
-            verified(path,r[key].toString().toLatin1());
-            return layer::loadMesh(path.toStdString());
+            QFileInfo info(path);
+            require(info.isFile() && !info.isSymLink(),"invalid mesh file");
+            std::istringstream data(verified(path,r[key].toString().toLatin1()).toStdString());
+            return layer::parseMesh(data);
         };
         body=load("mesh.obj","mesh_sha256");
         pin=load("gauge/mesh.obj","gauge_sha256");
-        auto req=r["request"].toObject();
+        const auto& req=request;
         auto center=req["center"].toArray();
         double pitch=r["grid_pitch"].toDouble();
         double x=center[0].toDouble()*pitch,y=center[1].toDouble()*pitch;
@@ -104,7 +123,7 @@ struct Bore {
             double k=radius/(pitch*r["gauge_radius"].toDouble());
             p={x+k*(p[0]-x),y+k*(p[1]-y),p[2]*.15};
         }
-        binding=sha+"/"+QByteArray::number(scale,'g',17)+"/"+QByteArray::number(density,'g',17);
+        binding=receipt+"/"+QByteArray::number(scale,'g',17)+"/"+QByteArray::number(density,'g',17);
     }
 };
 }

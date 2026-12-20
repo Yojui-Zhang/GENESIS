@@ -16,6 +16,9 @@ class Window final:public QWidget {
     History world;
     View *a=new View,*b=new View;
     QLabel *info=new QLabel,*trace=new QLabel;
+    QCheckBox *compare=new QCheckBox("右側對照原分支");
+    QLabel *difference=new QLabel;
+    qint64 original=0;
     QSlider* seek=new QSlider(Qt::Horizontal);
     QComboBox* branches=new QComboBox;
     QDoubleSpinBox* gravity=new QDoubleSpinBox;
@@ -24,8 +27,7 @@ class Window final:public QWidget {
     qint64 live=0,selected=0;
     std::atomic_bool running{false};
     std::thread worker;
-    void draw(int tick){
-        auto state=world.observe(selected,tick);
+    void renderState(View* view,const State& state){
         auto scene=bore.body;
         int offset=scene.points.size(),faces=scene.faces.size();
         for(auto p:bore.pin.points){
@@ -36,9 +38,23 @@ class Window final:public QWidget {
             for(auto& i:f)i+=offset;
             scene.faces.push_back(f);
         }
-        for(auto* view:{a,b}){
-            view->load(scene,{},QString(),true);
-            view->tint({.29,.76,.8},offset,faces);
+        view->load(std::move(scene),{},QString(),true);
+        view->tint({.29,.76,.8},offset,faces);
+    }
+    void draw(int tick){
+        auto state=world.observe(selected,tick);
+        renderState(a,state);
+        if(compare->isChecked() && tick>world.read(original).state.tick){
+            b->hide();
+            difference->setText("原分支沒有此時刻的紀錄，無法對照");
+        }else{
+            b->show();
+            auto ref=compare->isChecked()?world.observe(original,tick):state;
+            renderState(b,ref);
+            difference->setText(compare->isChecked()?
+                QString("左側選取分支 − 右側原分支    |    T%1    ·    ΔZ %2 m    ·    ΔV %3 m/s")
+                    .arg(tick).arg(state.z-ref.z,0,'f',5).arg(state.v-ref.v,0,'f',5):
+                "左右為相同狀態，視角可獨立操作");
         }
         info->setText(QString("T %1   ·   %2 s     |     Z %3 m     |     V %4 m/s     |     G %5 m/s²")
             .arg(tick).arg(tick/60.,0,'f',3).arg(state.z,0,'f',4).arg(state.v,0,'f',4).arg(state.g));
@@ -49,7 +65,9 @@ class Window final:public QWidget {
     }
     void select(qint64 id){
         selected=id;
-        auto s=world.read(id).state;
+        auto r=world.read(id);
+        if(r.branch==1)original=id;
+        auto s=r.state;
         QSignalBlocker guard(seek);
         seek->setRange(0,s.tick);seek->setValue(s.tick);draw(s.tick);
     }
@@ -62,6 +80,7 @@ class Window final:public QWidget {
             if(r.branch!=prev)branches->addItem(QString("分支 %1   ·   T%2").arg(r.branch).arg(r.state.tick),i);
             prev=r.branch;
         }
+        original=branches->itemData(branches->count()-1).toLongLong();
     }
     void pause(){
         running=false;
@@ -106,7 +125,33 @@ public:
         box->setContentsMargins(22,20,22,18);box->setSpacing(14);
         auto title=new QLabel("GENESIS    /    WORLD LAB      •      WF2     |     "+row["id"].toString()+"     軸銷自由落體");
         title->setStyleSheet("font-size:20px;font-weight:bold;color:#68dfc9");
-        box->addWidget(title);
+        auto heading=new QHBoxLayout;
+        heading->addWidget(title);heading->addStretch();
+        auto source=new QPushButton("G2 資產來源");
+        heading->addWidget(source);
+        heading->addWidget(compare);
+        box->addLayout(heading);
+        connect(source,&QPushButton::clicked,this,[this]{
+            QDialog dialog(this);
+            dialog.setWindowTitle("E4b  /  已核對的凍結候選");
+            auto layout=new QVBoxLayout(&dialog);
+            auto text=new QPlainTextEdit;
+            text->setReadOnly(true);
+            text->setPlainText("套筒來自條件生成，軸銷由量規縮放。原尺度未知。\n"
+                "WF2 指定 1 m/unit、1000 kg/m³，僅驗共軸無接觸。\n\n"
+                "SHA-256\n收據  "+bore.receipt+"\n套筒  "+bore.meshHash+"\n量規  "+bore.gaugeHash+
+                "\n模型清單  "+bore.manifest+"\n\n生成條件\n"+QJsonDocument(bore.request).toJson());
+            layout->addWidget(text);
+            dialog.resize(850,610);
+            dialog.exec();
+        });
+        connect(compare,&QCheckBox::toggled,this,[this](bool paired){
+            a->link(paired?b:nullptr);
+            b->link(paired?a:nullptr);
+            if(paired)a->camera(25,18,1.1);
+            else b->camera(0,90,1.55);
+            draw(seek->value());
+        });
         box->addWidget(new QLabel(QString("固定套筒   %1 kg    ·    1 m / unit    ·    1000 kg/m³    |    共軸掃掠 PASS    ·    額外裕度 %2 mm    |    僅限直線無接觸")
             .arg(bore.physical.mass,0,'f',3).arg(1000*bore.margin,0,'f',3)));
         auto views=new QHBoxLayout;box->addLayout(views,1);
@@ -119,8 +164,12 @@ public:
         gravity->setRange(-9.81,0);gravity->setValue(-.25);
         controls->addWidget(gravity);controls->addWidget(fork);
         auto reset=new QPushButton("重設視角");controls->addWidget(reset);
+        box->addWidget(difference);
         box->addWidget(trace);
-        connect(reset,&QPushButton::clicked,this,[this]{a->camera(25,18,.72);b->camera(0,90,1.55);});
+        connect(reset,&QPushButton::clicked,this,[this]{
+            a->camera(25,18,compare->isChecked()?1.1:.72);
+            if(!compare->isChecked())b->camera(0,90,1.55);
+        });
         connect(play,&QPushButton::clicked,this,[this]{toggle();});
         connect(&refresh,&QTimer::timeout,this,[this]{
             if(!running){pause();return;}
@@ -136,23 +185,43 @@ public:
         });
         pause();
         if(capture){
-            QTimer::singleShot(200,this,[this]{play->click();});
-            QTimer::singleShot(5000,this,[this,path]{
-                require(!running && seek->maximum()==180,"clock stalled");
-                auto old=live;
-                auto before=world.read(old).digest;
-                for(int i=0;i<1000;++i){
-                    (i%2?a:b)->camera(i%360,i%161-80,.75f+i%10*.05f);
-                    if(i%50==0){a->repaint();b->repaint();}
+            auto ready=new QTimer(this);
+            connect(ready,&QTimer::timeout,this,[this,path,ready]{
+                if(running || worker.joinable() || !fork->isEnabled())return;
+                ready->stop();
+                try{
+                    require(!running && seek->maximum()==180,"clock stalled");
+                    auto old=live;
+                    auto before=world.read(old).digest;
+                    for(int i=0;i<1000;++i){
+                        (i%2?a:b)->camera(i%360,i%161-80,.75f+i%10*.05f);
+                        if(i%50==0){a->repaint();b->repaint();}
+                    }
+                    require(world.head()==old && world.read(old).digest==before,"camera wrote history");
+                    a->camera(25,18,.72);b->camera(0,90,1.55);
+                    seek->setValue(60);fork->click();
+                    require(live!=old && world.observe(live,60).g==-.25,"fork");
+                    branches->setCurrentIndex(1);seek->setValue(90);
+                    require(selected==old && world.observe(selected,90).g==-1,"playback");
+                    require(grab().save(path+".png"),"capture");
+                    world.submit(key(),live,live,180);
+                    pause();
+                    compare->click();
+                    seek->setValue(90);
+                    require(difference->text().contains("0.09375 m") &&
+                            difference->text().contains("0.37500 m/s") &&
+                            world.read(old).digest==before && world.head()==live,"comparison");
+                    require(grab().save(path+".compare.png"),"comparison capture");
+                    qApp->quit();
+                }catch(const std::exception& e){
+                    std::cerr<<e.what()<<std::endl;
+                    qApp->exit(1);
                 }
-                require(world.head()==old && world.read(old).digest==before,"camera wrote history");
-                a->camera(25,18,.72);b->camera(0,90,1.55);
-                seek->setValue(60);fork->click();
-                require(live!=old && world.observe(live,60).g==-.25,"fork");
-                branches->setCurrentIndex(1);seek->setValue(90);
-                require(selected==old && world.observe(selected,90).g==-1,"playback");
-                require(grab().save(path+".png"),"capture");
-                qApp->quit();
+            });
+            QTimer::singleShot(200,this,[this,ready]{play->click();ready->start(50);});
+            QTimer::singleShot(60000,this,[]{
+                std::cerr<<"capture timeout"<<std::endl;
+                qApp->exit(1);
             });
         }
     }
