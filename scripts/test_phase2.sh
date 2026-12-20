@@ -8,6 +8,8 @@ if [[ ${1:-} == --local ]]; then
     study=study_local_effect
 elif [[ ${1:-} == --mechanisms ]]; then
     study=study_mechanisms
+elif [[ ${1:-} == --wl2 ]]; then
+    study=study_wl2
 elif (( $# )); then
     exit 2
 fi
