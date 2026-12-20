@@ -22,7 +22,7 @@ from scripts.study_velocity import generate
 ROOTS = {'primary': {'A'}, 'secondary': {'B'}, 'renamed': {'A'}}
 
 
-def trial(folder, model, native, key, split):
+def acquire(native, key, split):
     n = len(native)
     z = native[:, :, BASE, 1]+np.random.default_rng([key, 2]).uniform(-.01, .01, (n, 1, 7))
     a, b = [(native[:, :, EXTRA, 0]+np.random.default_rng([key, j]).uniform(
@@ -35,6 +35,13 @@ def trial(folder, model, native, key, split):
         primary.append(Reading('primary', *identity, 'velocity', EXTRA, 'm/s', .005, tuple(a[i].tolist())))
         secondary.append(Reading('secondary', *identity, 'velocity', EXTRA, 'm/s', .005, tuple(b[i].tolist())))
 
+    return positions, primary, secondary, other
+
+
+def trial(folder, model, native, key, split):
+    positions, primary, secondary, other = acquire(native, key, split)
+    n = len(native)
+
     def misbind(rows):
         return [replace(r, values=rows[j].values) for r, j in zip(rows, other)]
 
@@ -44,7 +51,7 @@ def trial(folder, model, native, key, split):
     arrays, counts = {}, {}
     truth = np.tile(LABELS, n)
     for readings, cases in (
-        (primary, dict(full=secondary, missing=[None]*len(a),
+        (primary, dict(full=secondary, missing=[None]*len(primary),
                        copy=[replace(r, source='renamed') for r in primary],
                        unknown=[replace(r, source='unregistered') for r in secondary],
                        conflict=[replace(r, values=(r.values[0]+.03, *r.values[1:])) for r in secondary])),

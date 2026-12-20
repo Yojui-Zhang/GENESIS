@@ -110,3 +110,35 @@ def corroborate(primary, witness, receipt, roots):
         return 'supported'
     except (TypeError, ValueError):
         return 'invalid'
+
+
+@dataclass(frozen=True)
+class EventAnchor:
+    """Scheduled event and sensor digests stored before the pairing stage."""
+    entity: str
+    event: str
+    primary: Receipt
+    secondary: Witness
+
+    @classmethod
+    def capture(cls, expected, position, velocity, witness):
+        if any((r.entity, r.event) != expected for r in (position, velocity, witness)):
+            raise ValueError('unexpected acquisition identity')
+        if witness.source == velocity.source:
+            raise ValueError('duplicate source')
+        return cls(*expected, Receipt.capture(position, velocity), Witness.capture(witness))
+
+    def check(self, expected, primary, secondary):
+        if (self.entity, self.event) != expected:
+            return 'conflict'
+        if self.primary != primary or self.secondary != secondary:
+            return 'conflict'
+        return 'matched'
+
+
+def anchor_status(index, expected, primary, secondary):
+    """Use the schedule key, never a key supplied by the paired readings."""
+    anchor = index.get(expected)
+    if anchor is None:
+        return 'unknown'
+    return anchor.check(expected, primary, secondary)

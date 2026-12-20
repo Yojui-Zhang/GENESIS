@@ -20,6 +20,8 @@ elif [[ ${1:-} == --binding ]]; then
     study=study_binding
 elif [[ ${1:-} == --corroborate ]]; then
     study=study_corroborate
+elif [[ ${1:-} == --anchor ]]; then
+    study=study_anchor
 elif (( $# )); then
     exit 2
 fi
