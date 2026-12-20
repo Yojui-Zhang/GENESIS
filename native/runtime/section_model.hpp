@@ -1,5 +1,6 @@
 #pragma once
 #include "network.hpp"
+#include "execution.hpp"
 #include "rigid.hpp"
 #include <memory>
 
@@ -116,15 +117,15 @@ namespace {
 struct Models {
     std::unique_ptr<Network> prior, editor;
     double flatScale;
-    Models(Ort::Env& env,const fs::path& dir,const Json::Value& meta,const Spec& req) {
+    Models(execution::Resources& resources,const fs::path& dir,const Json::Value& meta,const Spec& req) {
         flatScale=bounded(meta["flat_scale"],.01,1);
         Ort::SessionOptions options;
-        options.SetIntraOpNumThreads(2);options.SetInterOpNumThreads(1);
+        options.DisablePerSessionThreads();
         auto load=[&](const std::string& name){
             const auto file=dir/(name+"-"+std::to_string(req.seed)+".onnx");
             check(!fs::is_symlink(file) && fs::is_regular_file(file) && fs::file_size(file)<=2*1024*1024,
                   "bad section model file");
-            return std::make_unique<Network>(env,options,file,meta["files"]);
+            return std::make_unique<Network>(resources.env,options,file,meta["files"]);
         };
         prior=load("prior");
         if(req.profile!="solid" && req.profile!="analytic") editor=load(req.profile);

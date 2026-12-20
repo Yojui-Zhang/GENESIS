@@ -63,14 +63,13 @@ bool validate(const Mesh& mesh,const Spec& spec,contact::Options& opt,JsonV& res
     result["status"]="PASS";
     return true;
 }
-void evaluate(Models& model,const Spec& spec,const Gauge& gauge,const fs::path& dir,JsonV& result,
+void evaluate(Models& model,Field solid,const Spec& spec,const Gauge& gauge,const fs::path& dir,JsonV& result,
               contact::Options& opt,bool adaptive) {
     if(spec.profile!="solid") for(double a:spec.axes) result["effective_axes"].append(a);
     if(gauge.enabled){
         result["gauge_radius"]=gauge.outer;
         result["gauge_sides"]=Sides;
     }
-    auto solid=model.solid(spec);
     const double minimum=support(solid,spec,result);
     auto field=model.edit(spec,solid);
     saveField(dir,field,result);
@@ -155,23 +154,34 @@ int main(int argc,char** argv) try {
     Gauge gauge(guided,req);
     check(!fs::is_symlink(argv[4]),"invalid output path");
     layer::Stage stage(argv[4]);
-    Ort::Env env(ORT_LOGGING_LEVEL_ERROR,"genesis-sections");
-    Models model(env,argv[1],meta,spec);
+    execution::Resources resources("genesis-sections");
+    Models model(resources,argv[1],meta,spec);
     result["format"]="section-diagnostic-v1";result["request"]=req;
     result["manifest_sha256"]=argv[2];
-    result["backend"]="onnxruntime-cpu-f32";result["threads"]=2;
+    result["backend"]="onnxruntime-cpu-f32";result["threads"]=resources.threads;
     result["scope"]="isolated static geometry";result["world_commit"]=false;
     result["meters_per_unit"]=JsonV();result["grid_pitch"]=Pitch;
     contact::Options budget;
     budget.max_tests=spec.tests;
     JsonV attempt;
-    evaluate(model,adaptive?spec:guided,gauge,stage.path,attempt,budget,adaptive);
+    // The prior depends on the frozen model, seed and height only. Gauge
+    // guidance changes axes; support() later mutates the private working copy.
+    int priorRuns=0;
+    auto generate=[&](){++priorRuns;return model.solid(spec);};
+    const bool retain=adaptive && guided.axes!=spec.axes && resources.reserve(XYZ*sizeof(float));
+    const Field original=retain?generate():Field{};
+    auto apply=[&](const Spec& edit){
+        check(edit.seed==spec.seed && edit.flat==spec.flat && edit.height==spec.height,
+              "inconsistent prior input");
+        evaluate(model,retain?original:generate(),edit,gauge,stage.path,attempt,budget,adaptive);
+    };
+    apply(adaptive?spec:guided);
     if(adaptive){
         if(attempt.get("confirmed_conflict",false).asBool() && guided.axes!=spec.axes){
             if(budget.max_tests>0){
                 result["original_attempt"]=std::move(attempt);
                 attempt=JsonV();
-                evaluate(model,guided,gauge,stage.path,attempt,budget,true);
+                apply(guided);
             }else{
                 attempt["status"]="UNVERIFIED";
                 attempt["reason"]="contact budget exhausted before refit";
@@ -180,6 +190,12 @@ int main(int argc,char** argv) try {
         result["total_triangle_tests"]=Json::Int64(spec.tests-budget.max_tests);
     }
     for(const auto& k:attempt.getMemberNames())result[k]=std::move(attempt[k]);
+    auto& usage=result["execution"];
+    usage["ort_pool"]="process";
+    usage["shared_limit_bytes"]=resources.limit;
+    usage["retained_bytes"]=Json::UInt64(resources.retained());
+    usage["prior_runs"]=priorRuns;
+    usage["prior_reuses"]=(result.isMember("original_attempt")?2:1)-priorRuns;
     result["elapsed_ms"]=std::chrono::duration<double,std::milli>(Clock::now()-start).count();
     layer::report(stage.path,result);
     stage.commit();
