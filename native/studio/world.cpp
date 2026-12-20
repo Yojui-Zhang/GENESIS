@@ -1,3 +1,4 @@
+#include "axial.hpp"
 #include "view.hpp"
 #include "../world/bore.hpp"
 #include <atomic>
@@ -162,6 +163,10 @@ int main(int argc,char** argv)try{
     QApplication app(argc,argv);
     auto args=app.arguments();
     require(args.size()>=3 && args.size()<=4,"CASE DATABASE [--capture]");
+    if(args[1]=="--axial"){
+        AxialWindow window(args[2],args.size()==4 && args[3]=="--capture");
+        window.show();return app.exec();
+    }
     for(auto row:samples())if(row.toObject()["id"].toString()==args[1]){
         Window window(row.toObject(),args[2],args.size()==4 && args[3]=="--capture");
         window.show();return app.exec();

@@ -10,6 +10,12 @@ if [[ ! -x $bin ]] || find native/world native/studio native/runtime -newer "$bi
     mv "$tmp" "$bin"
 fi
 caseid=${1:-17-flat-0}
+if [[ $caseid == --axial ]]; then
+    [[ $# == 1 || ( $# == 2 && $2 == --capture ) ]] || exit 2
+    dir=$(mktemp -d workspace/studio/wf3a-XXXXXXXX)
+    echo "$dir"
+    exec "$bin" --axial "$dir" "${@:2}"
+fi
 if [[ $# -ge 2 && $2 != --capture ]]; then
     dir=$2
     [[ -f "$dir/history.db" && $# == 2 ]] || exit 2

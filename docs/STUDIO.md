@@ -1,5 +1,15 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+## WF3a · 單軸載入與卸載
+
+在專案根目錄執行 `bash scripts/studio.sh --axial`。使用下節相同 Linux 編譯環境，不需模型、E4b 產物或 MuJoCo。每次建立新的 workspace/studio/wf3a-* 目錄，內含五個獨立案例的 history.db 類型檔案（cycle-*.db）。`bash scripts/studio.sh --axial --capture` 自動檢查並保存 axial.png。
+
+1. 預設停在 317 MPa 案例卸載終點。按「播放」從頭回看，或拖至 1 秒峰值與 2 秒終點。世界 60 Hz，播放約每 33 ms 顯示一筆，播放速度不改變求解。
+2. 上方測件保持原長，中間為當下形狀，下方橘色為從該點完全卸載後的形狀。左拖旋轉、右拖平移、滾輪縮放。取消「顯示位移 ×100」可看實際比例。右圖橫軸及讀數始終使用實際伸長。
+3. 切換 250 MPa 和 317 MPa 觀察回復與永久伸長差異，再選剛體比較。這是既定載入歷史的只讀觀測。材料和幾何均為合成對照，適用範圍見 [WF3a](WF3A.md)。
+
+![317 MPa 完全卸載後的實拍](studio/wf3a.png)
+
 ## WF2 · 同一世界的雙視角與重力分支
 
 在 Linux 桌面、專案根目錄執行。需要 g++ C++17、pkg-config、Qt5 Widgets/OpenGL、GL、jsoncpp、SQLite3 開發套件與本機 workspace/ed/e4b 凍結結果。首次自動編譯。每次新建獨立歷史，終端列出案例及資料夾。可用第三行重開自己的資料夾。
