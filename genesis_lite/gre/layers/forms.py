@@ -13,6 +13,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from ..data import digest
+from .region_modulation import ModulatedRegion
 from ..model import text_features
 
 FORM='metric-latent-flow-v1'
@@ -95,22 +96,27 @@ class FiLMBlock(nn.Module):
 # See third_party/transformers/LICENSE. GENESIS fuses the second pre-norm
 # residual, SwiGLU and LayerScale, omits drop path and starts at identity.
 class RegionFeedForward(nn.Module):
-    def __init__(self, channels: int):
+    def __init__(self, channels: int, *, plain=False):
         super().__init__()
         hidden = (4 * channels * 2 // 3 + 7) // 8 * 8
         self.norm = nn.LayerNorm(channels, eps=1e-6)
-        self.weights_in = nn.Linear(channels, 2 * hidden)
+        self.plain = plain
+        if plain:
+            hidden = 3 * hidden // 2
+        self.weights_in = nn.Linear(channels, hidden if plain else 2 * hidden)
         self.weights_out = nn.Linear(hidden, channels)
         self.gain = nn.Parameter(torch.zeros(channels))
 
     def forward(self, tokens):
+        if self.plain:
+            return tokens + self.gain * self.weights_out(F.silu(self.weights_in(self.norm(tokens))))
         gate, value = self.weights_in(self.norm(tokens)).chunk(2, dim=-1)
         return tokens + self.gain * self.weights_out(F.silu(gate) * value)
 
 
 class RegionAttention(nn.Module):
     """Exchange information among the 64 coarse locations, not all 8³ fine cells."""
-    def __init__(self, channels: int, *, swiglu: bool = False):
+    def __init__(self, channels: int, *, swiglu: bool = False, plain=False):
         super().__init__()
         self.norm = nn.LayerNorm(channels)
         self.qkv = nn.Linear(channels, 3*channels)
@@ -120,15 +126,18 @@ class RegionAttention(nn.Module):
         self.scale = (channels//4)**-.5
         # Keep CPU data/noise draws paired with the attention-only run.
         self.ff = None
-        if swiglu:
+        if swiglu or plain:
             with torch.random.fork_rng(devices=[]):
-                self.ff = RegionFeedForward(channels)
+                self.ff = RegionFeedForward(channels, plain=plain)
+
+    def update(self, tokens):
+        q, k, v = self.qkv(self.norm(tokens)).reshape(tokens.shape[0], 64, 3, 4, -1).permute(2,0,3,1,4).unbind(0)
+        weights = ((q @ k.transpose(-1, -2))*self.scale).softmax(-1)
+        return self.out((weights @ v).transpose(1, 2).reshape_as(tokens))
 
     def forward(self, x):
         tokens = x.flatten(2).transpose(1, 2)
-        q, k, v = self.qkv(self.norm(tokens)).reshape(x.shape[0], 64, 3, 4, -1).permute(2,0,3,1,4).unbind(0)
-        weights = ((q @ k.transpose(-1, -2))*self.scale).softmax(-1)
-        update = self.out((weights @ v).transpose(1, 2).reshape_as(tokens))
+        update = self.update(tokens)
         if self.ff is None:
             return x + update.transpose(1, 2).reshape_as(x)
         return self.ff(tokens + update).transpose(1, 2).reshape_as(x)
@@ -136,8 +145,10 @@ class RegionAttention(nn.Module):
 
 class FormFlow(nn.Module):
     """Global spatial condition at 4³ and local corrections at 8³."""
-    def __init__(self,width: int=32, *, attention: bool=False, region_swiglu: bool=False):
+    def __init__(self,width: int=32, *, attention: bool=False, region_swiglu: bool=False, region_variant=None):
         super().__init__()
+        if region_variant is not None and (region_variant not in ("plain", "modulated") or not attention or region_swiglu):
+            raise ValueError("invalid region variant")
         if region_swiglu and not attention:
             raise ValueError("region_swiglu requires region_attention")
         if width not in (16,24,32,48,64):
@@ -158,12 +169,16 @@ class FormFlow(nn.Module):
         self.head=nn.Sequential(nn.GroupNorm(8,width),nn.SiLU(),nn.Conv3d(width,LATENT,3,padding=1))
         nn.init.zeros_(self.head[-1].weight)
         nn.init.zeros_(self.head[-1].bias)
-        self.exchange = RegionAttention(2*width, swiglu=region_swiglu) if attention else nn.Identity()
+        self.exchange = RegionAttention(2*width, swiglu=region_swiglu, plain=region_variant=="plain") if attention else nn.Identity()
+        if region_variant == "modulated":
+            with torch.random.fork_rng(devices=[]):
+                self.exchange = ModulatedRegion(2 * width, self.exchange)
 
     @classmethod
     def from_checkpoint(cls, data):
         return cls(data["width"], attention=data["config"].get("region_attention", False),
-                   region_swiglu=data["config"].get("region_swiglu", False))
+                   region_swiglu=data["config"].get("region_swiglu", False),
+                   region_variant=data["config"].get("region_variant"))
 
     def forward(self,z: torch.Tensor,t: torch.Tensor,c: torch.Tensor) -> torch.Tensor:
         phase=t[:,None]*self.freq
@@ -175,7 +190,8 @@ class FormFlow(nn.Module):
         x=torch.cat([self.down(skip),bias],dim=1)
         for op in self.center:
             x=op(x,h)
-        return self.head(self.low(skip+self.up(self.exchange(x)),h))
+        region = self.exchange(x, h) if isinstance(self.exchange, ModulatedRegion) else self.exchange(x)
+        return self.head(self.low(skip+self.up(region),h))
 
 
 @dataclass
