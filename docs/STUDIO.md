@@ -100,6 +100,16 @@ bash scripts/studio.sh --review
 
 每次原生比較存至新的 `workspace/studio/review-<uuid>/`。保留兩份輸入 `0.json`、`1.json`，子目錄的報告、粗場與通過的網格，以及 `comparison.json`。不寫入世界。關閉後用 `bash scripts/studio.sh` 回到原入口，或用 `--study workspace/ed/e2k/scores.json` 回看 E2k。詳見 [實驗與回歸紀錄](G2_SECTIONS.md)。
 
+### WF2 換銷再生成 · Phase 3 第四輪
+
+在 `bash scripts/studio.sh --review` 左上選「WF2 換銷再生成」。預設使用 17-flat-0 的生成條件，軸銷半徑改為 1.15 格、間隙 0.06 格。兩側都允許局部外壁補強。A 固定原半軸，B 使用既有量規引導，在指定上限內調整半軸，再由凍結模型生成。選「XY 截面」可對照量規和實際孔形。
+
+- 預設 A 拒絕、B 通過。改「擴孔上限」為 0 後按「生成對照」，兩側均拒絕。
+- 恢復上限 0.35，將銷半徑調到 1.85，再生成，兩側均應拒絕。調整其他參數後的任意組合未逐一驗證。
+- 此處直接以格距輸入。第三輪「掃掠診斷」的 115% 等於此處的 1.15。此視窗使用外接多邊形量規，第三輪使用理想圓銷。通過只核准離線比較，沒有寫入 WF2 歷史。
+
+![同一加嚴條件下的固定半軸拒絕與受限擴孔通過](studio/wf2-refit.png)
+
 ![條件孔形](studio/e5-pair-0.png)
 ![截面檢查](studio/e5-section.png)
 ![偏心破壁與補強](studio/e5-pair-4.png)
