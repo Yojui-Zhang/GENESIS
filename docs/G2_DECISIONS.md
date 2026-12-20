@@ -1,6 +1,6 @@
 # G2 架構決策與實驗順序
 
-> 唯一現行架構與路線見 [AL-1.1](ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
+> 唯一現行架構與路線見 [AL-1.2](ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
 
 2026-12-18 起，基於 [cd13e17](https://github.com/Yojui-Zhang/GENESIS/tree/cd13e17)。M1 / M2、R02–05、R09–15。Gemini 的 v2 藍圖用於提出對照假設，無發版或改動硬目標。現有 [分層幾何](P0_LAYERS_PROTOCOL.md) 與 [服飾](P0_WEARABLES_PROTOCOL.md) 協議繼續有效。
 

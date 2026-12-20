@@ -10,7 +10,7 @@
 
 ## WF2 人工評閱紀錄
 
-[操作及實拍](STUDIO.md)。保留 AL-1.1，未升級正式 Gate。回退用 `bash scripts/studio.sh --review`，不需轉換舊資料。開發起點 a7c619c。
+[操作及實拍](STUDIO.md)。實驗當時沿用 AL-1.1。補驗後採 [AL-1.2](ARCHITECTURE_LOCK.md)，未升級正式 Gate。回退用 `bash scripts/studio.sh --review`，不需轉換舊資料。開發起點 a7c619c。
 
 ### WF0 與 WF1
 

@@ -1,10 +1,12 @@
 # GENESIS Lite
 
+[AL-1.2](docs/ARCHITECTURE_LOCK.md) 採世界核心與 G2 共同演進。見[當前計畫](PROJECT_PLAN.md)。以下兩個入口均為限定研究原型。
+
 **WF2 世界操作驗收**　執行 `bash scripts/studio.sh --world`，需要本機 E4b 產物。見 [操作](docs/STUDIO.md) 與 [證據及限制](docs/WORLD_REVIEW.md)。
 
-**E5 操作驗收**　有本機凍結模型時執行 `bash scripts/studio.sh --review`。見 [雙窗操作與截圖](docs/STUDIO.md) 及 [E2l–E5 實測](docs/G2_SECTIONS.md)。目前停在人工評閱。
+**E5 操作驗收**　有本機凍結模型時執行 `bash scripts/studio.sh --review`。見 [雙窗操作與截圖](docs/STUDIO.md) 及 [E2l–E5 實測](docs/G2_SECTIONS.md)。保留供幾何對照。
 
-> 唯一現行架構與路線見 [AL-1.1](docs/ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
+> 唯一現行架構與路線見 [AL-1.2](docs/ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。
 
 從語意或設計圖建立可修改的三維資產，讓相機觀測持續運行的世界。核准主線由功能結構引導有向稀疏幾何，再依物質構成生成分層材質並以物理光照觀測。現階段優先驗證 **G2 幾何、局部精修與穿模**。Python / PyTorch 用於資料、訓練與評測，已部署的模型由 C++17 / ONNX Runtime CPU 執行。超擬真影片、自主演化與商用模型同條件對照仍待驗證。
 
