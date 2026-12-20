@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ ${1:-} == --axial || ${1:-} == --section ]]; then exec bash scripts/studio_world.sh "$@"; fi
+if [[ ${1:-} == --pull || ${1:-} == --axial || ${1:-} == --section ]]; then exec bash scripts/studio_world.sh "$@"; fi
 if [[ ${1:-} == --world ]]; then shift; exec bash scripts/studio_world.sh "$@"; fi
-if [[ ${1:-} == --help ]]; then echo "bash scripts/studio.sh [--section [--capture] | --axial [--capture] | --world [CASE [DIR]] | --review | --open WORK/world | --study scores.json [--capture NEW_DIR] | --check NEW_DIRECTORY]"; exit 0; fi
+if [[ ${1:-} == --help ]]; then echo "bash scripts/studio.sh [--pull [CASE] [--capture] | --section [--capture] | --axial [--capture] | --world [CASE [DIR]] | --review | --open WORK/world | --study scores.json [--capture NEW_DIR] | --check NEW_DIRECTORY]"; exit 0; fi
 for tool in genesis-run genesis-outfit genesis-check; do
     if [[ ! -x "build/runtime/bin/$tool" ]]; then
         echo 'Run bash scripts/build_runtime.sh first.' >&2

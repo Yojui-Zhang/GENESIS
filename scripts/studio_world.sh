@@ -10,6 +10,15 @@ if [[ ! -x $bin ]] || find native/world native/studio native/runtime -newer "$bi
     mv "$tmp" "$bin"
 fi
 caseid=${1:-17-flat-0}
+if [[ $caseid == --pull ]]; then
+    shift
+    id=17-flat-0
+    if [[ $# -gt 0 && $1 != --capture ]]; then id=$1; shift; fi
+    [[ $# == 0 || ( $# == 1 && $1 == --capture ) ]] || exit 2
+    dir=$(mktemp -d workspace/studio/wf3b-XXXXXXXX)
+    echo "$dir"
+    exec "$bin" --pull "$dir" "$id" "$@"
+fi
 if [[ $caseid == --axial || $caseid == --section ]]; then
     phase=wf3a
     if [[ $caseid == --section ]]; then phase=wf3b; fi
