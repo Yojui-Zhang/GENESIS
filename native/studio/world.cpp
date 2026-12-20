@@ -138,6 +138,13 @@ public:
             QTimer::singleShot(5000,this,[this,path]{
                 require(!running && seek->maximum()==180,"clock stalled");
                 auto old=live;
+                auto before=world.read(old).digest;
+                for(int i=0;i<1000;++i){
+                    (i%2?a:b)->camera(i%360,i%161-80,.75f+i%10*.05f);
+                    if(i%50==0){a->repaint();b->repaint();}
+                }
+                require(world.head()==old && world.read(old).digest==before,"camera wrote history");
+                a->camera(25,18,.72);b->camera(0,90,1.55);
                 seek->setValue(60);fork->click();
                 require(live!=old && world.observe(live,60).g==-.25,"fork");
                 branches->setCurrentIndex(1);seek->setValue(90);

@@ -1,5 +1,7 @@
 #include "bore.hpp"
 #include <future>
+#include <atomic>
+#include <thread>
 #include <iostream>
 using namespace sandbox;
 template<class F> void reject(F f){
@@ -11,7 +13,38 @@ QByteArray readOnlyDigest(QString path){
     require(f.open(QIODevice::ReadOnly),"open");
     return hash(f.readAll());
 }
+// Reuse the same request IDs so the whole chain is comparable across runs.
+void concurrentViews(){
+    std::vector<Revision> baseline;
+    for(int readers:{0,2,8}){
+        History h(":memory:","capture");
+        std::atomic<int> published{0},ready{0};
+        std::vector<std::future<void>> jobs;
+        try{
+            for(int j=0;j<readers;++j){
+                jobs.push_back(std::async(std::launch::async,[&]{
+                    ++ready;
+                    for(int tick=1;tick<=600;++tick){
+                        while(published<tick)std::this_thread::yield();
+                        auto& ref=baseline[tick-1];
+                        require(h.observe(tick+1,tick).bytes()==ref.state.bytes() &&
+                                h.read(tick+1).digest==ref.digest,"observer divergence");
+                    }
+                }));
+            }
+            while(ready<readers)std::this_thread::yield();
+            for(int tick=1;tick<=600;++tick){
+                auto id=h.submit(QByteArray::number(tick),tick,tick,tick);
+                if(!readers)baseline.push_back(h.read(id));
+                published=tick;
+            }
+        }catch(...){published=600;throw;}
+        for(auto& job:jobs)job.get();
+        require(h.head()==601 && h.read(601).digest==baseline.back().digest,"unexpected writes");
+    }
+}
 int main(int argc,char** argv){
+    concurrentViews();
     QTemporaryDir tmp;
     require(tmp.isValid(),"temp");
     auto path=tmp.filePath("world.db");

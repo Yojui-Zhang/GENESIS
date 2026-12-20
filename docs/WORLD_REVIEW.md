@@ -59,3 +59,9 @@ bash scripts/studio.sh --world 17-flat-0 --capture
 bash scripts/test_world.sh workspace/studio/wf2-XXXXXXXX/history.db
 GENESIS_TEST_CROSSINGS=build/ed/runtime/genesis-crossings timeout 300 bash scripts/test.sh
 ```
+
+## AL-1.2 裁決前補驗 · 2026-12-20
+
+預先固定 4ecfa72、同一資產與命令序列。CPU 10 分鐘、額外磁碟 256 MiB、無重訓。以無觀測逐筆提交 600 tick 為基準，另用 2、8 個原生讀取執行緒與單寫入者共用 History，逐版本比對狀態及鏈摘要，漏讀、變更、額外版本均須為零。Studio 暫停後呼叫 1000 次實際視角設定，同時檢查頭版本與摘要，保留原分支重播。任何差異先查交易與觀測隔離，不升級。此處不驗證多 GPU、八視窗吞吐或長時落盤。
+
+結果通過。以 `bash scripts/test_world.sh workspace/studio/wf2-8uRuEthW/history.db` 驗證 600 筆無觀測基準與 6000 次讀取比較，舊實拍歷史副本續跑通過。共用記憶體 SQLite 連線和互斥鎖，讀取可落後寫入，未證明無鎖平行、磁碟吞吐或每次排程都交錯。沙箱無法連接顯示器，改用授權 Xvfb 軟體 GL 執行上述 `--capture`，新目錄 workspace/studio/wf2-NGdLFNKC。兩視窗交替 1000 次 View::camera，定期重繪，頭版本與摘要不變，T60 分支和 T90 回看通過。這是介面呼叫測試，未量測 1000 個呈現幀。
