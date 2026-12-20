@@ -9,7 +9,8 @@ int main(int argc, char** argv){
     const bool mechanisms=argc==2 && std::string(argv[1])=="--mechanisms";
     const bool wl2=argc==2 && std::string(argv[1])=="--wl2";
     const bool onset=argc==2 && std::string(argv[1])=="--onset";
-    if(argc!=1 && !branches && !mechanisms && !wl2 && !onset)return 2;
+    const bool velocity=argc==2 && std::string(argv[1])=="--velocity";
+    if(argc!=1 && !branches && !mechanisms && !wl2 && !onset && !velocity)return 2;
     int count;
     if(!(std::cin >> count) || count<1 || count>10000)return 2;
     std::cout<<std::setprecision(17);
@@ -17,7 +18,7 @@ int main(int argc, char** argv){
         sandbox::State s;
         if(!(std::cin >> s.z >> s.v >> s.g) ||
            !(1<=s.z && s.z<=4 && std::abs(s.v)<=2 && -30<=s.g && s.g<=-3))return 2;
-        if(onset){
+        if(onset || velocity){
             // Start tick, duration (zero for persistent), signed magnitude applied below.
             struct Change { int start, duration; double acceleration, velocity; };
             for(auto c:{Change{15,0,0,0}, Change{15,0,0,.5}, Change{15,0,4,0},
@@ -27,12 +28,14 @@ int main(int argc, char** argv){
                     auto branch=s.at(c.start);
                     branch.g+=sign*c.acceleration;
                     branch.v+=sign*c.velocity;
-                    for(int t=0;t<=30;t+=5){
+                    for(int t=0;t<=30;t+=(velocity?1:5)){
                         if(c.duration && t==c.start+c.duration){
                             branch=branch.at(t);
                             branch.g=s.g;
                         }
-                        std::cout<<(t<c.start?s:branch).at(t).z<<(t==30?'\n':' ');
+                        auto sample=(t<c.start?s:branch).at(t);
+                        if(velocity)std::cout<<sample.v<<' ';
+                        std::cout<<sample.z<<(t==30?'\n':' ');
                     }
                     if(!c.acceleration && !c.velocity)break;
                 }

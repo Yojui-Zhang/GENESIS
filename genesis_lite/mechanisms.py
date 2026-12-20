@@ -63,12 +63,14 @@ ONSET_TICKS = (15, *(k for k in range(10, 21) if k != 15))
 ONSET_NAMES = NAMES[:3]+tuple(f'step{sign}@{tick}' for tick in ONSET_TICKS for sign in '-+')
 
 
+def onset_offsets(clock):
+    steps = [2*np.maximum(clock-tick/60, 0.)**2 for tick in ONSET_TICKS[1:]]
+    return np.vstack([effects(clock), *(row for step in steps for row in (-step, step))])
+
+
 def onset_candidates(t, observed, bound):
     """One column per ONSET_NAMES hypothesis. Multiple starts remain distinct."""
-    def offsets(clock):
-        steps = [2*np.maximum(clock-tick/60, 0.)**2 for tick in ONSET_TICKS[1:]]
-        return np.vstack([effects(clock), *(row for step in steps for row in (-step, step))])
-    return _compatible(t, observed, bound, offsets)[0]
+    return _compatible(t, observed, bound, onset_offsets)[0]
 
 
 def classify_onsets(keep):

@@ -12,6 +12,8 @@ elif [[ ${1:-} == --wl2 ]]; then
     study=study_wl2
 elif [[ ${1:-} == --onset ]]; then
     study=study_onset
+elif [[ ${1:-} == --velocity ]]; then
+    study=study_velocity
 elif (( $# )); then
     exit 2
 fi
