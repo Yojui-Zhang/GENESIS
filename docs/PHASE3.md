@@ -158,3 +158,10 @@ timeout 600 env PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/
 ```
 
 本機 workspace/phase3/original-E7GitMHL/run/scores.json SHA-256 `1a97814c748c3d4be4ca88ae9c466c485348a755e54fc9d24ceec2d845ecee42`，216 份回執摘要核對。74.65 s、566444 KiB RSS、140 MiB 產物。[Studio](STUDIO.md) refit-T2KRnWkB，20.78 s、475600 KiB，pair-14 至 16 分別驗 96 邊保留、確認干涉後 48 邊重算與限額未知。僅供分項評閱，無世界提交。
+
+## 第七輪預登記 · 分項 Demo 評閱
+
+基準 c860e33。收束操作與回歸，不開新模型實驗。採原 Studio 控制，預設 29-flat-0 原件優先。須同窗切換且 G2 的 B 通過、96 邊保留、網格摘要與 WF2 凍結套筒相等，A 不同。只比套筒，WF2 維持 0.70 格原銷，禁止把 1.15 格診斷量規或改形候選提交。另顯示獨立 WF3a 測件。
+
+- 重跑 17 組評閱（16 原生、1 OFFLINE），逐組檢查成功、拒絕、未知、回執及輸出。WF3a 沿用第一輪三策略、五留出、兩噪聲、四工況與 605 狀態回看檢查。WF2 沿用第二輪，重開歷史複本確認 T90 高度 0.025 / 0.11875 m，差值容差 1e−10 m。擷取同窗及分項畫面，輸出索引與重播指令。
+- CPU 虛擬顯示器各入口 300 s、4 GiB RSS、512 MiB 產物。工程錯誤可修正重驗。錯綁、未知誤放、歷史漂移均不通過，退回分開入口。只做機器回歸，人工評閱另列。
