@@ -16,6 +16,8 @@ elif [[ ${1:-} == --velocity ]]; then
     study=study_velocity
 elif [[ ${1:-} == --fusion ]]; then
     study=study_fusion
+elif [[ ${1:-} == --binding ]]; then
+    study=study_binding
 elif (( $# )); then
     exit 2
 fi
