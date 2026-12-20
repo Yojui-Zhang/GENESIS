@@ -71,9 +71,19 @@ bash scripts/studio.sh --world 17-flat-0 workspace/studio/wf2-XXXXXXXX
 
 ![WF2 同時刻比較，左為變更重力後的分支，右為原分支](studio/wf2-compare.png)
 
-執行 `bash scripts/studio.sh --world 17-flat-0 --capture` 可建立一組分支歷史及兩張截圖。用上方第三行指令重開輸出的目錄，選最新分支，拖至 T90 再勾選對照。[Phase 3 驗證](PHASE3.md)。
+執行 `bash scripts/studio.sh --world 17-flat-0 --capture` 可建立一組分支歷史及三張截圖。用上方第三行指令重開輸出的目錄，選最新分支，拖至 T90 再勾選對照。[Phase 3 驗證](PHASE3.md)。
 
 [驗證與限制](WORLD_REVIEW.md)。若世界試驗入口不可用，以下 E5 仍可獨立操作。
+
+### WF2 掃掠診斷
+
+開啟 `bash scripts/studio.sh --world 17-flat-0`，按「掃掠診斷」。運行中會先暫停。青色為套筒網格沿 Z 軸的局部投影，橘色為理想圓銷，白虛線加上最低徑向間隙。所有百分比相對於一個網格間距，毫米換算沿用 WF2 指定尺度。
+
+- 原始半徑 70%、間隙 6% 通過。改為 100%、25% 可看到圓銷尚有空隙，但無法滿足要求。改為 125% 半徑可看到接觸或干涉。按「恢復原條件」回到原件。
+- 固定半徑 115%、間隙 6%，切換啟動指令的案例 ID 比較。29-flat-0 通過、17-flat-0 間隙不足、17-flat-5 接觸或干涉。
+- 畫面為隔離試算，關閉後仍用原銷運行。判定使用投影三角形的最小距離，不以畫面像素量測。自動擷取另存 history.db.sweep.png。
+
+![WF2 圓銷仍可通過但徑向間隙不足](studio/wf2-sweep.png)
 
 ## E5 · 造物驗收
 

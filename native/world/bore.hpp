@@ -79,12 +79,28 @@ inline double channel(const Mesh& body,double x,double y){
     return best;
 }
 
+// All distances in metres. The ideal circular envelope is conservative
+// relative to the inscribed display mesh. Tangency is not a free sweep.
+enum class Fit { pass, clearance, contact };
+struct Sweep {
+    double axisX,axisY,pitch,capacity;
+    struct Result { Fit fit; double freeGap,margin; };
+    Result assess(double radius,double gap) const {
+        require(std::isfinite(capacity) && capacity>=0 && std::isfinite(radius) &&
+                radius>0 && std::isfinite(gap) && gap>=0,"invalid sweep dimensions");
+        double free=capacity-radius,extra=free-gap;
+        require(std::isfinite(extra),"invalid sweep margin");
+        return {free<=1e-10?Fit::contact:extra<=1e-10?Fit::clearance:Fit::pass,free,extra};
+    }
+};
+
 struct Bore {
     Mesh body,pin;
     Properties physical;
     QByteArray binding,receipt,meshHash,gaugeHash,manifest;
     QJsonObject request;
     double scale, margin;
+    Sweep sweep;
     Bore(QJsonObject row,double meters,double density):scale(meters){
         auto root="workspace/ed/e4b/"+row["id"].toString()+"/support/candidate/";
         auto support=row["support"].toObject();
@@ -115,8 +131,10 @@ struct Bore {
         double x=center[0].toDouble()*pitch,y=center[1].toDouble()*pitch;
         auto fixture=req["pin"].toObject();
         double radius=fixture["radius"].toDouble()*pitch;
-        margin=(channel(body,x,y)-radius-fixture["gap"].toDouble()*pitch)*scale;
-        require(margin>1e-10,"unverified axial sweep");
+        sweep={x*scale,y*scale,pitch*scale,channel(body,x,y)*scale};
+        auto baseline=sweep.assess(radius*scale,fixture["gap"].toDouble()*sweep.pitch);
+        margin=baseline.margin;
+        require(baseline.fit==Fit::pass,"unverified axial sweep");
         physical=integrate(body,scale,density);
         // Display a short inscribed pin, not the static clearance gauge.
         for(auto& p:pin.points){

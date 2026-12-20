@@ -1,4 +1,5 @@
 #include "pull.hpp"
+#include "sweep.hpp"
 #include "axial.hpp"
 #include "section.hpp"
 #include "../world/bore.hpp"
@@ -128,6 +129,13 @@ public:
         auto heading=new QHBoxLayout;
         heading->addWidget(title);heading->addStretch();
         auto source=new QPushButton("G2 資產來源");
+        auto sweep=new QPushButton("掃掠診斷");
+        heading->addWidget(sweep);
+        connect(sweep,&QPushButton::clicked,this,[this,id=row["id"].toString()]{
+            if(worker.joinable())pause();
+            SweepDialog dialog(this,bore,id);
+            dialog.exec();
+        });
         heading->addWidget(source);
         heading->addWidget(compare);
         box->addLayout(heading);
@@ -186,7 +194,7 @@ public:
         pause();
         if(capture){
             auto ready=new QTimer(this);
-            connect(ready,&QTimer::timeout,this,[this,path,ready]{
+            connect(ready,&QTimer::timeout,this,[this,path,ready,id=row["id"].toString()]{
                 if(running || worker.joinable() || !fork->isEnabled())return;
                 ready->stop();
                 try{
@@ -212,6 +220,12 @@ public:
                             difference->text().contains("0.37500 m/s") &&
                             world.read(old).digest==before && world.head()==live,"comparison");
                     require(grab().save(path+".compare.png"),"comparison capture");
+                    auto stamp=world.read(live).digest;
+                    SweepDialog dialog(this,bore,id);
+                    dialog.show();
+                    dialog.check(path);
+                    require(world.head()==live && world.read(live).digest==stamp &&
+                            world.read(old).digest==before,"sweep changed history");
                     qApp->quit();
                 }catch(const std::exception& e){
                     std::cerr<<e.what()<<std::endl;
