@@ -73,12 +73,29 @@ void exportCase(const QDir& out,QString id,const solid::Volume& v,const Grid& g,
     s<<p.result.energy<<p.force;
     require(s.status()==QDataStream::Ok && file.flush(),"export failed");
 }
-void check(QJsonObject row,const QDir& out){
+void check(QJsonObject row,const QDir& out,bool fixedGrip){
     auto id=row["id"].toString();
     sandbox::Bore b(row,.1,7800);
     auto v=solid::Builder().build(b.body);
     solid::audit(v,b.body);
     auto blocks=assemble(v,Grid(v));
+    if(fixedGrip){
+        Grid g(v,false);
+        std::vector<bool> fixed(g.nodes.size());
+        constexpr double limit=12*h; // Between indices 22 and 23 on the frozen grid.
+        for(size_t i=0;i<fixed.size();i++){
+            fixed[i]=grip(g,i,limit)!=0;
+            require(fixed[i]==(g.nodes[i][1]<=22 || g.nodes[i][1]>=47),"wrong grip span");
+        }
+        System sys{g,blocks};
+        require(sys.solve(Vector(g.nodes.size()),fixed).energy==0,"nonzero unloaded energy");
+        Pull p(v,g,blocks,b.body.points.size(),limit);
+        exportCase(out,id,v,g,p);
+        std::cout<<id.toStdString()<<" steps "<<p.result.iterations<<" N "<<p.force
+                 <<" J "<<p.result.energy<<" residual "<<p.result.residual
+                 <<" balance "<<p.balance<<" work "<<p.result.workError<<std::endl;
+        return;
+    }
     Vector baseline;
     double force=0;
     bool pass=true;
@@ -100,14 +117,15 @@ void check(QJsonObject row,const QDir& out){
     require(pass,"threshold sensitivity");
 }
 int main(int argc,char** argv)try{
-    require(argc==2,"output folder");
+    bool fixedGrip=argc==3 && std::string(argv[2])=="--fixed-grip";
+    require(argc==2 || fixedGrip,"output folder [--fixed-grip]");
     double coarse=bending(4),medium=bending(8),fine=bending(16);
     require(fine<=.02 && fine<medium && medium<coarse,"bend convergence");
     int count=0;
     for(auto item:sandbox::samples()){
         auto row=item.toObject();
         if(!row["id"].toString().endsWith("-flat-0"))continue;
-        try{check(row,QDir(argv[1]));count++;}
+        try{check(row,QDir(argv[1]),fixedGrip);count++;}
         catch(const std::exception& e){std::cerr<<row["id"].toString().toStdString()<<" "<<e.what()<<std::endl;}
     }
     require(count==3,"incomplete trial");

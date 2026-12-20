@@ -47,7 +47,7 @@ def coefficients():
     return np.linalg.solve(monomials(q), (B.transpose(0, 2, 1) @ D @ B).reshape(27, -1))
 
 
-def check(path):
+def reference(path, *, fixed_grip=False):
     with path.open("rb") as f:
         n, pieces, count = struct.unpack(">III", f.read(12))
         if not (0 < n < 30000 and 0 < pieces < 25000 and 0 < count < 200000):
@@ -86,9 +86,10 @@ def check(path):
     T = kron(P[:, master], np.eye(3), format='csr')
     A = T.T @ K @ T
     y = nodes[master, 1]*H-.1
-    free = np.repeat(np.abs(y) < .032, 3)
+    side = np.sign(y)*(np.abs(nodes[master, 1]-34.5) >= 12.5 if fixed_grip else np.abs(y) >= .032)
+    free = np.repeat(side == 0, 3)
     u = np.zeros(len(free))
-    u[1::3] = np.where(np.abs(y) < .032, 0, np.sign(y)*1e-6)
+    u[1::3] = side*1e-6
     interior = A[free][:, free].tocsr()
     rhs = -(A @ u)[free]
     u[free], status = cg(interior, rhs, M=diags(1/interior.diagonal()), rtol=1e-11, maxiter=2500)
@@ -96,14 +97,19 @@ def check(path):
         raise ValueError("reference convergence")
     F = A @ u
     reference = u @ F / 2
-    right = F[1::3][y >= .032].sum()
+    right = F[1::3][side > 0].sum()
     delta = native[master].ravel()-u
     errors = [abs(energy/reference-1), np.linalg.norm(delta[free])/np.linalg.norm(u[free]), abs(force/right-1)]
     print(path.stem, "energy, free displacement, reaction errors", *map(float, errors), flush=True)
-    if not np.all(np.asarray(errors) <= 1e-5):
+    passed = bool(np.all(np.asarray(errors) <= 1e-5))
+    if not passed and not fixed_grip:
         raise ValueError("reference mismatch")
+    if fixed_grip:
+        if not np.all(master):
+            raise ValueError("fixed grip requires unconstrained basis")
+        return nodes, cells, data, K, native, u.reshape(-1, 3), reference, right, passed
 
 
 if __name__ == "__main__":
     for seed in (17, 29, 43):
-        check(Path(sys.argv[1])/f"{seed}-flat-0.bin")
+        reference(Path(sys.argv[1])/f"{seed}-flat-0.bin")

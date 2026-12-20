@@ -119,19 +119,19 @@ struct System {
     }
 };
 
-inline double grip(const Grid& g,int node){
+inline double grip(const Grid& g,int node,double limit=.032){
     double y=position(g.nodes[node])[1];
-    return y<=-.032?-1:y>=.032?1:0;
+    return y<=-limit?-1:y>=limit?1:0;
 }
 struct Pull {
     Result result;
     double force=0,balance=0;
     Vector surface;
-    Pull(const solid::Volume& v,const Grid& g,const std::vector<Block>& blocks,size_t count){
+    Pull(const solid::Volume& v,const Grid& g,const std::vector<Block>& blocks,size_t count,double limit=.032){
         Vector prescribed(g.nodes.size());
         std::vector<bool> fixed(g.nodes.size());
-        for(size_t i=0;i<fixed.size();i++)if(g.weights[i].size()==1 && grip(g,i)){
-            prescribed[i][1]=grip(g,i)*1e-6;fixed[i]=true;
+        for(size_t i=0;i<fixed.size();i++)if(g.weights[i].size()==1 && grip(g,i,limit)){
+            prescribed[i][1]=grip(g,i,limit)*1e-6;fixed[i]=true;
         }
         for(auto& piece:g.pieces){
             double y=position(piece.base)[1];
@@ -142,7 +142,7 @@ struct Pull {
         Vec sum{};
         for(size_t i=0;i<fixed.size();i++)if(fixed[i]){
             add(sum,result.reaction[i],1);
-            if(grip(g,i)>0)force+=result.reaction[i][1];
+            if(grip(g,i,limit)>0)force+=result.reaction[i][1];
         }
         require(force>0,"missing reaction");
         balance=std::sqrt(layer::dot(sum,sum))/force;
