@@ -12,7 +12,8 @@ int main(int argc, char** argv){
     const bool onset=argc==2 && std::string(argv[1])=="--onset";
     const bool velocity=argc==2 && std::string(argv[1])=="--velocity";
     const bool witness=argc==2 && std::string(argv[1])=="--witness";
-    if(argc!=1 && !witness && !branches && !mechanisms && !timing && !wl2 && !onset && !velocity)return 2;
+    const bool futures=argc==2 && std::string(argv[1])=="--futures";
+    if(argc!=1 && !futures && !witness && !branches && !mechanisms && !timing && !wl2 && !onset && !velocity)return 2;
     int count;
     if(!(std::cin >> count) || count<1 || count>10000)return 2;
     std::cout<<std::setprecision(17);
@@ -20,6 +21,24 @@ int main(int argc, char** argv){
         sandbox::State s;
         if(!(std::cin >> s.z >> s.v >> s.g) ||
            !(1<=s.z && s.z<=4 && std::abs(s.v)<=2 && -30<=s.g && s.g<=-3))return 2;
+        if(futures){
+            for(double delta:{-4.,4.}){
+                auto active=s.at(10);
+                active.g+=delta;
+                for(int stop:{60,31,40,49,59,-40}){
+                    // Negative stop denotes the out-of-library reversal.
+                    auto changed=active.at(std::abs(stop));
+                    changed.g=stop<0?s.g-delta:s.g;
+                    auto sample=[&](int t){
+                        return t<10?s.at(t):t<std::abs(stop)?active.at(t):changed.at(t);
+                    };
+                    for(int t=0;t<=30;t+=5)std::cout<<sample(t).z<<' ';
+                    for(int t:{3,8,17,30,40,50,58})std::cout<<sample(t).v<<' ';
+                    std::cout<<sample(60).z<<'\n';
+                }
+            }
+            continue;
+        }
         if(onset || velocity || witness){
             // Start tick, duration (zero for persistent), signed magnitude applied below.
             struct Change { int start, duration; double acceleration, velocity; };

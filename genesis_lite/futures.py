@@ -1,0 +1,51 @@
+"""Offline conditional T60 intervals, for verified clocks and bounded sensors."""
+import numpy as np
+
+from genesis_lite.mechanisms import ONSET_NAMES
+from genesis_lite.velocity import EXTRA, compatible
+
+CLOCK = EXTRA[:3]+(30, 40, 50, 58)
+STOPS = tuple(range(31, 61))  # 60 means continued through the forecast horizon
+POSITION_ERROR = .01
+SPEED_ERROR = .005
+
+
+def identify(position, speed):
+    """Infer signed acceleration from the T30 prefix only, with zero for abstention."""
+    keep = compatible(position, speed, POSITION_ERROR, SPEED_ERROR, lag=0, ticks=CLOCK[:4])
+    change = np.zeros(len(ONSET_NAMES))
+    change[ONSET_NAMES.index('step-@10')] = -4
+    change[ONSET_NAMES.index('step+@10')] = 4
+    return np.where(keep.sum(1) == 1, change[keep.argmax(1)], 0.)
+
+
+def forecast(z30, change, speed):
+    """Columns follow STOPS. NaN means incompatible or unrecognized prefix."""
+    z30, change, speed = (np.asarray(a, float) for a in (z30, change, speed))
+    if (speed.ndim != 2 or not 4 <= speed.shape[1] <= len(CLOCK)
+            or z30.shape != (len(speed),) or change.shape != z30.shape
+            or not np.isin(change, [-4, 0, 4]).all()
+            or not np.isfinite(z30).all() or not np.isfinite(speed).all()):
+        raise ValueError('invalid forecast inputs')
+    t = np.array(CLOCK[:speed.shape[1]])/60
+    stop = np.array(STOPS)[:, None]/60
+    elapsed = np.maximum(t-10/60, 0)-np.maximum(t-stop, 0)
+    residual = speed[:, None, :]-change[:, None, None]*elapsed
+
+    # A common intercept exists iff all pairs of slope bounds intersect.
+    i, j = np.triu_indices(len(t), 1)
+    diff = residual[:, :, j]-residual[:, :, i]
+    span = t[j]-t[i]
+    feasible = ((diff-2*SPEED_ERROR)/span).max(2) <= ((diff+2*SPEED_ERROR)/span).min(2)+1e-12
+    feasible &= change[:, None] != 0
+
+    # Time integral of a line on [0.5,1] is half its value at 0.75.
+    # Intersect the bounds from each pair (two free coefficients).
+    w = (.75-t[i])/span
+    center = residual[:, :, i]+w*diff
+    radius = SPEED_ERROR*(abs(1-w)+abs(w))
+    integral = .5*((1-10/60)**2-(.5-10/60)**2-(1-stop[:, 0])**2)
+    base = z30[:, None]+change[:, None]*integral
+    lo = base-POSITION_ERROR+.5*(center-radius).max(2)
+    hi = base+POSITION_ERROR+.5*(center+radius).min(2)
+    return np.where(feasible, lo, np.nan), np.where(feasible, hi, np.nan)

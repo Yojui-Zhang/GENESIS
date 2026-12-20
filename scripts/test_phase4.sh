@@ -14,6 +14,8 @@ elif [[ $# == 1 && $1 == --projection ]]; then
     study=study_projection
 elif [[ $# == 1 && $1 == --witness ]]; then
     study=study_witness
+elif [[ $# == 1 && $1 == --futures ]]; then
+    study=study_futures
 elif (( $# )); then
     exit 2
 fi
