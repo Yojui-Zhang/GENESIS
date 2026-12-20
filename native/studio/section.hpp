@@ -1,5 +1,6 @@
 #pragma once
 #include "view.hpp"
+#include "solid_map.hpp"
 #include "../world/section_elastic.hpp"
 
 namespace sandbox {
@@ -12,6 +13,11 @@ class SectionWindow final:public QWidget {
     QCheckBox* magnify=new QCheckBox("位移 ×500");
     std::unique_ptr<section::Trial> trial;
 
+    QCheckBox *solidMode=new QCheckBox("三維體積");
+    QCheckBox *markers=new QCheckBox("標出問題單元");
+    QLabel *caption=new QLabel,*hint=new QLabel;
+    std::unique_ptr<SolidMap> solidView;
+
     static QColor color(double mpa){
         // A shared MPa scale for all cases, including the unloaded state.
         const QColor ramp[]={"#173454","#246898","#25b6b0","#e4e490","#ff9145","#df3858"};
@@ -23,6 +29,21 @@ class SectionWindow final:public QWidget {
                                 (1-f)*a.blueF()+f*b.blueF());
     }
     void draw(){
+        bool volume=solidMode->isChecked();
+        markers->setVisible(volume);
+        magnify->setVisible(!volume);
+        if(volume){
+            caption->setText("三維四面體網格    /    水平切面");
+            hint->setText("拖動滑桿改變切面高度。標記可能重疊。此模式沒有施力或應力預測。");
+            map->setPixmap(solidView->render(seek->value(),grid->isChecked(),markers->isChecked()));
+            load->setText(QString("切面高度   %1 %").arg(100.*seek->value()/120,0,'f',1));
+            stats->setText(QString("外殼逐面一致    |    表面相鄰劣質單元  %1    |    一次四面體求解  %2")
+                           .arg(solidView->report.thinBoundary)
+                           .arg(solidView->report.thin.empty()?"待驗證":"暫停"));
+            return;
+        }
+        caption->setText("Z = 0 試片    /    von Mises 應力  (MPa)");
+        hint->setText("起點  0%     →     中點  100%     →     終點  0%       •       僅驗證二維線彈性回復，未計算整件三維強度");
         const auto& t=*trial;
         int tick=seek->value();
         double level=std::min(tick,120-tick)/60.;
@@ -63,6 +84,7 @@ class SectionWindow final:public QWidget {
         auto next=std::make_unique<section::Trial>(id,256);
         for(auto row:samples())if(row.toObject()["id"].toString()==id){
             Bore b(row.toObject(),section::scale,7800);
+            solidView=std::make_unique<SolidMap>(b.body);
             source->load(b.body,{},QString());
             source->camera(10,55,1.24);
         }
@@ -76,33 +98,38 @@ public:
         setStyleSheet("QWidget{background:#101923;color:#e7eff8;font-size:16px;} QComboBox{background:#254054;padding:9px;border-radius:5px;}");
         auto box=new QVBoxLayout(this);
         box->setContentsMargins(22,18,22,18);box->setSpacing(12);
-        auto title=new QLabel("GENESIS   /   WF3b      •      G2 中截面彈性試驗     |     合成薄片   1 mm     ·     平面應力");
+        auto title=new QLabel("GENESIS   /   WF3b      •      G2 體積檢查與中截面試驗     |     合成尺度  0.1 m / unit");
         title->setStyleSheet("font-size:20px;color:#76dfda;font-weight:bold;");
         box->addWidget(title);
         cases->addItems({"17-flat-0","29-flat-0","43-flat-0"});
         auto controls=new QHBoxLayout;
-        controls->addWidget(cases);controls->addWidget(magnify);controls->addWidget(grid);
+        markers->setChecked(true);
+        controls->addWidget(cases);controls->addWidget(solidMode);controls->addWidget(markers);controls->addWidget(magnify);controls->addWidget(grid);
         controls->addStretch();controls->addWidget(load);
         box->addLayout(controls);
         auto panels=new QGridLayout;
         panels->addWidget(new QLabel("G2 原件    /    僅供觀測，可旋轉及縮放"),0,0);
-        panels->addWidget(new QLabel("Z = 0 試片    /    von Mises 應力  (MPa)"),0,1);
+        panels->addWidget(caption,0,1);
         panels->addWidget(source,1,0);panels->addWidget(map,1,1);
         box->addLayout(panels,1);
         box->addWidget(stats);
         seek->setRange(0,120);seek->setValue(60);box->addWidget(seek);
-        box->addWidget(new QLabel("起點  0%     →     中點  100%     →     終點  0%       •       僅驗證二維線彈性回復，未計算整件三維強度"));
+        box->addWidget(hint);
         select();
         connect(cases,&QComboBox::currentTextChanged,this,[this]{select();});
         connect(seek,&QSlider::valueChanged,this,[this]{draw();});
-        for(auto option:{grid,magnify})connect(option,&QCheckBox::toggled,this,[this]{draw();});
+        for(auto option:{grid,magnify,solidMode,markers})connect(option,&QCheckBox::toggled,this,[this]{draw();});
         if(capture)QTimer::singleShot(300,this,[this,folder]{
             for(int i=2;i>=0;--i){
                 cases->setCurrentIndex(i);
                 seek->setValue(0);grid->click();seek->setValue(120);grid->click();
                 magnify->click();seek->setValue(60);magnify->click();
+                solidMode->click();markers->click();seek->setValue(30);
+                markers->click();seek->setValue(60);solidMode->click();
             }
             require(grab().save(folder+"/section.png"),"capture");
+            solidMode->click();grid->click();
+            require(grab().save(folder+"/solid.png"),"volume capture");
             qApp->quit();
         });
     }
