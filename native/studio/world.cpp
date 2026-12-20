@@ -1,5 +1,5 @@
 #include "axial.hpp"
-#include "view.hpp"
+#include "section.hpp"
 #include "../world/bore.hpp"
 #include <atomic>
 #include <thread>
@@ -163,6 +163,10 @@ int main(int argc,char** argv)try{
     QApplication app(argc,argv);
     auto args=app.arguments();
     require(args.size()>=3 && args.size()<=4,"CASE DATABASE [--capture]");
+    if(args[1]=="--section"){
+        SectionWindow window(args[2],args.size()==4 && args[3]=="--capture");
+        window.show();return app.exec();
+    }
     if(args[1]=="--axial"){
         AxialWindow window(args[2],args.size()==4 && args[3]=="--capture");
         window.show();return app.exec();

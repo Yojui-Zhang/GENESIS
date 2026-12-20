@@ -1,5 +1,13 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+## WF3b · G2 中截面應力觀測
+
+執行 `bash scripts/studio.sh --section`，需要 WF2 的桌面環境及本機 E4b 凍結產物。左側為原生讀入的三維原件，右側為取自 Z=0 的 1 mm 合成試片。切換三個種子，拖動滑桿從零載入至中點峰值再卸載。勾選「位移 ×500」只放大位移，應力色階固定 0–35 MPa。網格可顯示三角形分布。左側物件不會跟著變形。
+
+`bash scripts/studio.sh --section --capture` 切換三例並將 section.png 存至新建的 workspace/studio/wf3b-*。滑桿依彈性解縮放載荷，無世界寫入。[驗證協議與限制](WF3B.md)。
+
+![G2 生成件與中截面應力分布](studio/wf3b.png)
+
 ## WF3a · 單軸載入與卸載
 
 在專案根目錄執行 `bash scripts/studio.sh --axial`。使用下節相同 Linux 編譯環境，不需模型、E4b 產物或 MuJoCo。每次建立新的 workspace/studio/wf3a-* 目錄，內含五個獨立案例的 history.db 類型檔案（cycle-*.db）。`bash scripts/studio.sh --axial --capture` 自動檢查並保存 axial.png。

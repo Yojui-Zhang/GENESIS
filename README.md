@@ -2,6 +2,8 @@
 
 [AL-1.2](docs/ARCHITECTURE_LOCK.md) 採世界核心與 G2 共同演進。見[當前計畫](PROJECT_PLAN.md)。以下入口均為限定研究原型。
 
+**WF3b 中截面試片**　執行 `bash scripts/studio.sh --section` 比較三件本機 E4b 原件與薄片應力圖。[操作](docs/STUDIO.md) · [二維驗證範圍](docs/WF3B.md)
+
 **WF3a 單軸載入與卸載**　執行 `bash scripts/studio.sh --axial`，可在無研究權重下重播合成測件。見 [操作](docs/STUDIO.md) 與 [實測界限](docs/WF3A.md)。
 
 **WF2 世界操作驗收**　執行 `bash scripts/studio.sh --world`，需要本機 E4b 產物。見 [操作](docs/STUDIO.md) 與 [證據及限制](docs/WORLD_REVIEW.md)。
