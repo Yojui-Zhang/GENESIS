@@ -71,7 +71,7 @@ bash scripts/studio.sh --world 17-flat-0 workspace/studio/wf2-XXXXXXXX
 
 ![WF2 同時刻比較，左為變更重力後的分支，右為原分支](studio/wf2-compare.png)
 
-執行 `bash scripts/studio.sh --world 17-flat-0 --capture` 可建立一組分支歷史及三張截圖。用上方第三行指令重開輸出的目錄，選最新分支，拖至 T90 再勾選對照。[Phase 3 驗證](PHASE3.md)。
+執行 `bash scripts/studio.sh --world 17-flat-0 --capture` 可建立一組分支歷史及四張截圖。用上方第三行指令重開輸出的目錄，選最新分支，拖至 T90 再勾選對照。[Phase 3 驗證](PHASE3.md)。
 
 [驗證與限制](WORLD_REVIEW.md)。若世界試驗入口不可用，以下 E5 仍可獨立操作。
 
@@ -84,6 +84,12 @@ bash scripts/studio.sh --world 17-flat-0 workspace/studio/wf2-XXXXXXXX
 - 畫面為隔離試算，關閉後仍用原銷運行。判定使用投影三角形的最小距離，不以畫面像素量測。自動擷取另存 history.db.sweep.png。
 
 ![WF2 圓銷仍可通過但徑向間隙不足](studio/wf2-sweep.png)
+
+### 量規精度診斷
+
+執行 `bash scripts/studio.sh --world 29-flat-0`，開啟「掃掠診斷」，將半徑改為 115%，間隙維持 6%。下方列出 48、96、192 邊外接量規的最壞方向裕度。正裕度超過容差代表整個外接圓可通過。負值表示此界限不足以判定，仍需實際三角形檢查。這裡的毫米依 WF2 指定尺度換算。使用 `--capture` 另存 history.db.gauge.png。
+
+![29-flat-0 在相同半徑下的量規裕度比較](studio/wf2-gauge.png)
 
 ## E5 · 造物驗收
 

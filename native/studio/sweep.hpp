@@ -1,5 +1,6 @@
 #pragma once
 #include "../world/bore.hpp"
+#include "../runtime/pin_envelope.hpp"
 #include <QtWidgets>
 
 namespace sandbox {
@@ -9,6 +10,7 @@ class SweepDialog final:public QDialog {
     Sweep geometry;
     QPixmap projection{500,500};
     QLabel *plot=new QLabel,*status=new QLabel,*metrics=new QLabel;
+    QLabel *bound=new QLabel;
     QSpinBox *radius=new QSpinBox,*gap=new QSpinBox;
     QPushButton *reset=new QPushButton("恢復原條件");
     Fit current=Fit::contact;
@@ -20,11 +22,18 @@ class SweepDialog final:public QDialog {
         current=result.fit;
         QString color=current==Fit::pass?"#74e5bd":current==Fit::clearance?"#ffbe65":"#ff8989";
         status->setStyleSheet("font-size:21px;font-weight:bold;color:"+color);
-        status->setText(current==Fit::pass?"通過共軸掃掠":
+        status->setText(current==Fit::pass?"理想圓銷通過":
                        current==Fit::clearance?"拒絕  /  徑向間隙不足":"拒絕  /  接觸或干涉");
         metrics->setText(QString("銷半徑     %1 mm\n要求間隙  %2 mm\n實際餘隙  %3 mm\n額外裕度  %4 mm")
             .arg(r*mm,0,'f',3).arg(g*mm,0,'f',3).arg(result.freeGap*1000,0,'f',3)
             .arg(result.margin*1000,0,'f',3));
+        QStringList margins;
+        for(int n:{48,96,192}){
+            double slack=geometry.capacity-sections::outerRadius(r+g,n)*geometry.pitch;
+            margins<<QString("%1 邊    %2 mm    %3").arg(n).arg(slack*1000,0,'f',4)
+                .arg(slack>1e-10?"全方向有餘裕":"無法保證");
+        }
+        bound->setText("量規頂點最壞方向裕度（僅估算）\n"+margins.join("\n"));
         auto image=projection.copy();
         QPainter painter(&image);
         painter.setRenderHint(QPainter::Antialiasing);
@@ -82,6 +91,7 @@ public:
         }
         panel->addWidget(metrics);
         panel->addWidget(status);
+        panel->addWidget(bound);
         panel->addWidget(reset);
         panel->addWidget(new QLabel("隔離預覽    ·    不更改世界或原軸銷\n僅限共軸直線，不計算碰撞反力"));
         connect(reset,&QPushButton::clicked,this,[this]{radius->setValue(70);gap->setValue(6);});
@@ -89,6 +99,9 @@ public:
     }
     void check(const QString& path){
         require(current==Fit::pass,"initial sweep");
+        radius->setValue(115);
+        require(bound->text().contains("192 邊"),"missing gauge bounds");
+        require(grab().save(path+".gauge.png"),"gauge capture");
         radius->setValue(100);
         gap->setValue(25);
         require(current==Fit::clearance,"gap rejection");
