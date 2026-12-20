@@ -114,3 +114,31 @@ def onset_intervals(t, observed, bound):
     upper = np.full_like(lower, np.nan)
     lower[keep], upper[keep] = np.minimum(lo, hi), np.maximum(lo, hi)
     return lower, upper
+
+
+def feasible_point(lower, upper, target=None):
+    """Nearest point in each union, lower tie break; empty rows return NaN.
+
+    Without a target minimize worst absolute error among feasible point
+    estimates. The worst loss equals half the hull width plus distance
+    to the hull center. A point here does not resolve ambiguous mechanisms.
+    """
+    lo, hi = np.asarray(lower, float), np.asarray(upper, float)
+    if (lo.ndim != 2 or lo.shape != hi.shape or not lo.shape[1]
+            or np.isinf(lo).any() or np.isinf(hi).any() or np.any(lo > hi)
+            or not np.array_equal(np.isnan(lo), np.isnan(hi))):
+        raise ValueError('invalid interval union')
+    valid = np.isfinite(lo)
+    active = valid.any(axis=1)
+    if target is None:
+        left = np.where(valid, lo, np.inf).min(axis=1)
+        right = np.where(valid, hi, -np.inf).max(axis=1)
+        target = np.zeros(len(lo))
+        target[active] = left[active]/2 + right[active]/2
+    target = np.asarray(target, float)
+    if target.shape != (len(lo),) or not np.isfinite(target).all():
+        raise ValueError('invalid point estimates')
+    points = np.maximum(lo, np.minimum(hi, target[:, None]))
+    distance = np.where(valid, abs(points-target[:, None]), np.inf)
+    nearest = valid & (distance == distance.min(axis=1, keepdims=True))
+    return np.where(active, np.where(nearest, points, np.inf).min(axis=1), np.nan)

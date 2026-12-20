@@ -10,6 +10,8 @@ elif [[ $# == 1 && $1 == --timing ]]; then
     study=study_timing
 elif [[ $# == 1 && $1 == --bounds ]]; then
     study=study_bounds
+elif [[ $# == 1 && $1 == --projection ]]; then
+    study=study_projection
 elif (( $# )); then
     exit 2
 fi
