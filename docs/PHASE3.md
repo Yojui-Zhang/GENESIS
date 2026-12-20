@@ -165,3 +165,12 @@ timeout 600 env PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/
 
 - 重跑 17 組評閱（16 原生、1 OFFLINE），逐組檢查成功、拒絕、未知、回執及輸出。WF3a 沿用第一輪三策略、五留出、兩噪聲、四工況與 605 狀態回看檢查。WF2 沿用第二輪，重開歷史複本確認 T90 高度 0.025 / 0.11875 m，差值容差 1e−10 m。擷取同窗及分項畫面，輸出索引與重播指令。
 - CPU 虛擬顯示器各入口 300 s、4 GiB RSS、512 MiB 產物。工程錯誤可修正重驗。錯綁、未知誤放、歷史漂移均不通過，退回分開入口。只做機器回歸，人工評閱另列。
+
+## 第七輪結果 · 同窗分項機器回歸通過，待人工評閱
+
+協議 743be7d，實作 5b0aa5e。[操作與畫面](STUDIO.md)。在本機以軟體 GL、Xvfb 1600×1100 跑 `bash scripts/studio.sh --phase3 --capture` 含編譯 30.36 s，峰值 612080 KiB。隨後 `bash scripts/test_phase3.sh` 全程 58.55 s，峰值 475384 KiB，含外部比較資料夾共約 13 MiB 新產物。全量回歸 364 passed，1 項 Starlette 棄用警告。
+
+- E5 舊腳本只列 11 組，已按現有控制補全至 17 組。workspace/studio/e5-fnQhH3Wn/actions.log 對應 19 張截圖、16 組原生配對與 1 組 OFFLINE。32 份原生回執中 17 PASS、11 FAIL、4 UNVERIFIED，拒絕與未知均未輸出 OBJ。包含重複操作與刻意超限，不估計成功率。
+- 同窗預設 A 與 B 均通過。B 直接保留原件，96 邊量規，套筒與 WF2 網格 SHA-256 同為 `c77c9d5a2cfeed49c8e7ea48184ec14f2122f58da4fbbcf740d1e48830a1c15a`。A 不同。WF2 重開複本核對 T90 原分支 0.025 m、改重力分支 0.11875 m，原庫摘要不變。WF3a 三策略兩噪聲、留出、再設計與 605 狀態回看檢查通過。
+- 本機 workspace/studio/phase3-oqo8vcpk/index.json 摘要 `33a732309721837c4a0289b03abe8d5949416b4e3ffe01c0d7d06fc3f21cb86b`，含九張畫面與分項檔案雜湊。可用 `bash scripts/studio.sh --world 29-flat-0 workspace/studio/phase3-oqo8vcpk` 回看，保留原庫時勿新增分支或續跑。
+- 僅套筒網格相符。WF2 未換銷，WF3a 未傳遞物性，WF3b-5 仍 HOLD。未證明整件物性閉環、共享收益或未知物件泛化。待發起人實機評閱，未推進階段 4。可退回 --review、--world、--axial 三個原入口。

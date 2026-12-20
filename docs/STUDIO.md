@@ -1,5 +1,22 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+## Phase 3 · 同窗分項評閱
+
+在有本機研究產物的 Linux 桌面執行。依下方 E5、WF2 兩節準備原生執行檔、Qt5、OpenGL、SQLite3、凍結權重及 E4b 資產。GitHub 不含本機權重與研究資料。
+
+```bash
+sha256sum -c configs/studio_sections.sha256 configs/studio_review.sha256
+bash scripts/studio.sh --phase3
+```
+
+1. **G2** 自動跑 29-flat-0。開 XY 截面，比較 A 擴孔與 B 用 96 邊量規保留原件。頂端比對上次 B 通過的套筒與 WF2 的網格 SHA-256。改種子後按「生成對照」，比較 17 的重算。勾「限額測試」再跑可觀察未知。切換到 OFFLINE 或重新生成會清空舊比對。
+2. **WF2** 按「運行」，再按下方 WF2 步驟於 T60 分支，比較 T90。此頁固定用 29-flat-0 和 0.70 格原銷。上一頁的 1.15 格量規與改形結果不會替換世界資產。
+3. **WF3a** 點「材料反推」，量測三次再揭示留出結果，對照兩種誤差下的預測區間。這是獨立合成單軸測件，套筒材料仍未知。
+
+終端會列出新目錄。用 `bash scripts/studio.sh --world 29-flat-0 目錄路徑` 重開該次世界。自動評閱需 xvfb-run，執行 `bash scripts/test_phase3.sh` 會另建資料夾，輸出截圖、索引及重播命令。見[第七輪紀錄](PHASE3.md)。
+
+![Phase 3 預設案例與網格比對](studio/phase3.png)
+
 ## WF3b · 三維拉伸與卸載
 
 執行 `bash scripts/studio.sh --pull`，預設 17-flat-0。可指定 `bash scripts/studio.sh --pull 29-flat-0` 或改用 43-flat-0。沿用下節環境及凍結產物。啟動時計算一次原生峰值解。兩窗同步旋轉、縮放，左為原件，右為 Y 軸拉伸。滑桿兩端皆為零載，中點每端 1 μm。線彈性下位移及反力隨載入比例變化，儲能隨比例平方變化。
