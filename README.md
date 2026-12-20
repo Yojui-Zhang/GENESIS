@@ -1,5 +1,7 @@
 # GENESIS Lite
 
+**WF2 世界操作驗收**　執行 `bash scripts/studio.sh --world`，需要本機 E4b 產物。見 [操作](docs/STUDIO.md) 與 [證據及限制](docs/WORLD_REVIEW.md)。
+
 **E5 操作驗收**　有本機凍結模型時執行 `bash scripts/studio.sh --review`。見 [雙窗操作與截圖](docs/STUDIO.md) 及 [E2l–E5 實測](docs/G2_SECTIONS.md)。目前停在人工評閱。
 
 > 唯一現行架構與路線見 [AL-1.1](docs/ARCHITECTURE_LOCK.md)。下文衝突處已棄用（Deprecated），只供歷史追溯。

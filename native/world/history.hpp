@@ -1,6 +1,7 @@
 #pragma once
 #include <sqlite3.h>
 #include <optional>
+#include <mutex>
 #include <QtCore>
 #include <cmath>
 #include <stdexcept>
@@ -60,6 +61,7 @@ public:
 // A single append log. Revision ID is the monotonic generation, even on fork.
 // SQL parameters never come from an observer. Branches share immutable prefixes.
 class History {
+    mutable std::recursive_mutex mutex;
     std::unique_ptr<sqlite3,decltype(&sqlite3_close)> db{nullptr,sqlite3_close};
     QByteArray asset;
     void exec(const char* sql){
@@ -90,9 +92,11 @@ public:
         for(qint64 i=head();i>0;--i) read(i);
     }
     qint64 head() const {
+        std::lock_guard<std::recursive_mutex> guard(mutex);
         Query q(db.get(),"SELECT max(id) FROM history");q.row();return q.number(0);
     }
     Revision read(qint64 id) const {
+        std::lock_guard<std::recursive_mutex> guard(mutex);
         Query q(db.get(),"SELECT a.parent,a.branch,a.state,a.request,a.payload,a.digest,b.digest FROM history a "
                          "LEFT JOIN history b ON b.id=a.parent WHERE a.id=?");
         q.bind(1,id);require(q.row(),"unknown revision");
@@ -112,6 +116,7 @@ public:
     }
     qint64 submit(QByteArray key,qint64 expected,qint64 base,int tick,
                   std::optional<double> gravity={},bool inject=false){
+        std::lock_guard<std::recursive_mutex> guard(mutex);
         require(!key.isEmpty()&&key.size()<=128 && tick>=0 && tick<=10000000,"bad request");
         const auto payload=QByteArray::number(expected)+"/"+QByteArray::number(base)+"/"+
             QByteArray::number(tick)+"/"+(gravity?QByteArray::number(*gravity,'g',17):"advance");

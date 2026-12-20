@@ -1,5 +1,23 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+## WF2 · 同一世界的雙視角與重力分支
+
+在 Linux 桌面、專案根目錄執行。需要 g++ C++17、pkg-config、Qt5 Widgets/OpenGL、GL、jsoncpp、SQLite3 開發套件與本機 workspace/ed/e4b 凍結結果。首次自動編譯。每次新建獨立歷史，終端列出案例及資料夾。可用第三行重開自己的資料夾。
+
+```bash
+bash scripts/studio.sh --world
+bash scripts/studio.sh --world 17-flat-0
+bash scripts/studio.sh --world 17-flat-0 workspace/studio/wf2-XXXXXXXX
+```
+
+1. 點「運行」，世界每秒目標 60 tick，到 T180 自動暫停。左右視窗各自左拖旋轉、右拖平移、滾輪縮放。青色軸銷沿 Z 軸通過固定套筒。套筒取自 E4b 既有條件生成，銷是程序測件。
+2. 暫停後拖到 T90，原分支 Z 約 0.025 m。拖回 T60，設重力 −0.25 m/s²，按「從此刻分支」，再運行至停止，拖到 T90 比對 Z 約 0.11875 m。分支繼承當時速度。
+3. 下拉選回原分支，同一時刻換角度觀看。時間軸只供回看，只有最新版本末端可接續運行，從舊版本繼續需顯式分支。重開預設選最新版本。歷史保存在資料夾內的 history.db，必須保留對應 E4b 資產。
+
+![WF2 實拍，建立分支後回看原分支 T90](studio/wf2.png)
+
+[驗證與限制](WORLD_REVIEW.md)。若世界試驗入口不可用，以下 E5 仍可獨立操作。
+
 ## E5 · 造物驗收
 
 在本機專案根目錄執行。Linux x86-64、C++17、Qt5 Widgets/OpenGL、jsoncpp、桌面 GL 及現有原生工具與 ONNX Runtime。若缺執行檔，先跑 `bash scripts/build_runtime.sh` 和 `bash scripts/build_sections.sh`。模型與研究資料未上傳，單獨 clone 不含本機證據。第一個摘要固定模型，第二個固定完整重播所需的五份評分表。使用既有凍結資料，勿為不同權重重寫摘要。

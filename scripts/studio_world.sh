@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p build/studio workspace/studio
+bin=build/studio/genesis-world
+if [[ ! -x $bin ]] || find native/world native/studio native/runtime -newer "$bin" -print -quit | grep -q .; then
+    tmp=$(mktemp build/studio/compile-XXXXXXXX)
+    g++ -std=c++17 -pthread -O2 -Wall -Wextra -Wno-deprecated-copy -fPIC -DQT_NO_KEYWORDS -Inative/runtime native/studio/world.cpp \
+        $(pkg-config --cflags --libs Qt5Widgets Qt5OpenGL jsoncpp sqlite3) -lGL -o "$tmp"
+    mv "$tmp" "$bin"
+fi
+caseid=${1:-17-flat-0}
+if [[ $# -ge 2 && $2 != --capture ]]; then
+    dir=$2
+    [[ -f "$dir/history.db" && $# == 2 ]] || exit 2
+else
+    dir=$(mktemp -d workspace/studio/wf2-XXXXXXXX)
+fi
+echo "$caseid $dir"
+if [[ ${2:-} == --capture ]]; then exec "$bin" "$caseid" "$dir/history.db" --capture; fi
+exec "$bin" "$caseid" "$dir/history.db"

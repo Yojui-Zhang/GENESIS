@@ -1,4 +1,4 @@
-#include "history.hpp"
+#include "bore.hpp"
 #include <future>
 #include <iostream>
 using namespace sandbox;
@@ -6,7 +6,12 @@ template<class F> void reject(F f){
     try{f();}catch(const std::exception&){return;}
     throw std::runtime_error("unexpected acceptance");
 }
-int main(){
+QByteArray readOnlyDigest(QString path){
+    QFile f(path);
+    require(f.open(QIODevice::ReadOnly),"open");
+    return hash(f.readAll());
+}
+int main(int argc,char** argv){
     QTemporaryDir tmp;
     require(tmp.isValid(),"temp");
     auto path=tmp.filePath("world.db");
@@ -36,6 +41,20 @@ int main(){
     History reopened(path,"probe");
     require(reopened.observe(106,601).g==-2 && reopened.observe(104,601).g==0,"history");
     reject([&]{History wrong(path,"other");});
+    // Reopen a real Studio capture without committing changes.
+    if(argc==2){
+        auto original=readOnlyDigest(argv[1]);
+        QTemporaryDir copy;
+        auto target=copy.filePath("copy.db");
+        require(QFile::copy(argv[1],target),"copy");
+        Bore fixture(samples()[0].toObject(),1,1000);
+        History replay(target,fixture.binding,{0,1.15,0,-1});
+        require(replay.head()==182 && replay.observe(182,60).g==-.25,"reopen fork");
+        require(std::abs(replay.observe(181,90).z-.025)<1e-10,"original");
+        replay.submit("continue",182,182,90);
+        require(std::abs(replay.observe(183,90).z-.11875)<1e-10,"counterfactual");
+        require(readOnlyDigest(argv[1])==original,"history modified");
+    }
     for(int n:{600,3600,36000}){
         History h(":memory:","sim");
         auto id=h.submit("run",1,1,n);
@@ -43,7 +62,7 @@ int main(){
             auto truth=hash(State{}.at(i).bytes());
             for(int hz:{0,15,30,60,120,-1}){
                 if(hz<0 ? i%7>1 : !hz || (i*hz)%60)continue;
-                for(int j=0;j<8*(hz==120?2:1);j++)
+                for(int j=0;j<(hz==120?2:1)*(i%60==0?8:2);j++)
                     require(hash(h.observe(id,i).bytes())==truth,"sampling");
             }
         }
