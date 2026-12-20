@@ -20,9 +20,9 @@ MASKS = ((0, 1, 2, 3, 4, 5, 6), (0, 2, 4, 6), (0, 3, 6), (0, 6))
 SIGMA = (.001, .01)
 
 
-def initial():
+def initial(splits=SPLITS):
     pieces = []
-    for split, (seed, n) in SPLITS.items():
+    for split, (seed, n) in splits.items():
         lo, hi = (-30, -18) if split == 'extrapolate' else (-15, -3)
         pieces.append(np.random.default_rng(seed).uniform([1, -2, lo], [4, 2, hi], (n, 3)))
     state = np.vstack(pieces)
@@ -31,8 +31,8 @@ def initial():
     return state
 
 
-def batches(output):
-    state = initial()
+def batches(output, splits=SPLITS):
+    state = initial(splits)
     if output.shape != (len(state), 8) or not np.isfinite(output).all():
         raise ValueError('invalid native rows')
     t = np.r_[TIMES, 1.]
@@ -40,7 +40,7 @@ def batches(output):
         raise ValueError('trajectory order or units')
     start = 0
     data = {}
-    for split, (seed, n) in SPLITS.items():
+    for split, (seed, n) in splits.items():
         idx = slice(start, start+n)
         start += n
         rng = np.random.default_rng([seed, 1])
