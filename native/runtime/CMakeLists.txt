@@ -100,3 +100,9 @@ add_executable(genesis-recall-probe EXCLUDE_FROM_ALL recall_probe.cpp)
 target_compile_features(genesis-recall-probe PRIVATE cxx_std_17)
 target_include_directories(genesis-recall-probe PRIVATE "${ORT_ROOT}/include")
 target_link_libraries(genesis-recall-probe PRIVATE ${ORT})
+
+# Request-scoped static surface experiment. No production entry point.
+add_executable(genesis-binding-probe EXCLUDE_FROM_ALL binding_probe.cpp)
+target_compile_features(genesis-binding-probe PRIVATE cxx_std_17)
+target_include_directories(genesis-binding-probe PRIVATE "${ORT_ROOT}/include")
+target_link_libraries(genesis-binding-probe PRIVATE ${ORT} jsoncpp OpenSSL::Crypto)
