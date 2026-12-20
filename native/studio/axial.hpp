@@ -127,7 +127,14 @@ public:
                 require(runs[i]->head()==2,"view mutated history");
             }
             require(grab().save(folder+"/axial.png"),"cannot save image");
+            auto history=[this]{
+                QByteArray states;
+                for(auto& h:runs)for(int t=0;t<=120;++t)states+=h->observe(2,t).bytes();
+                return states;
+            };
+            auto before=history();
             LoadLab dialog(this);dialog.show();dialog.check(folder);
+            require(before==history(),"lab changed replayed states");
             for(auto& h:runs)require(h->head()==2,"lab mutated history");
             qApp->quit();
         });
