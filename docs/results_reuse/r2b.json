@@ -1,0 +1,867 @@
+{
+  "artifact_bytes": 130650325,
+  "binary": "6fedee3f7e3494e135d4b7937030e0a550b7fae74f7d1e5878e36a3c83cd0f48",
+  "cases": [
+    {
+      "asset": "parts",
+      "faces": 4,
+      "maps": "e6d306fff648c1bb522dce963e315b8f6621f21b7290c5770e83f7d5d781db0c",
+      "mesh": "edcaab4f07d1d8c84bb80a9eae2786802075ce4c7e805035e19fe39ef4e97e33",
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 16,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 0.0,
+          "locked": 3,
+          "ms": 32.10168599616736,
+          "passed": true,
+          "peak_kib": 14936,
+          "revision": "edcaab4f07d1d8c84bb80a9eae2786802075ce4c7e805035e19fe39ef4e97e33-parts-v1",
+          "sha": "7463636d4f5b45b75321bb773d756a0fadfca17948a5fa33fa1ba34e4309f2d9"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 224,
+          "calls": 4,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 0.0,
+          "locked": 3,
+          "ms": 32.678581948857754,
+          "passed": true,
+          "peak_kib": 14660,
+          "revision": "edcaab4f07d1d8c84bb80a9eae2786802075ce4c7e805035e19fe39ef4e97e33-parts-v1",
+          "sha": "7463636d4f5b45b75321bb773d756a0fadfca17948a5fa33fa1ba34e4309f2d9"
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 16,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 0.0,
+          "locked": 3,
+          "ms": 32.62156597338617,
+          "passed": true,
+          "peak_kib": 14564,
+          "revision": "edcaab4f07d1d8c84bb80a9eae2786802075ce4c7e805035e19fe39ef4e97e33-parts-v1",
+          "sha": "7463636d4f5b45b75321bb773d756a0fadfca17948a5fa33fa1ba34e4309f2d9"
+        }
+      ]
+    },
+    {
+      "asset": "layers",
+      "faces": 4,
+      "maps": "e6d306fff648c1bb522dce963e315b8f6621f21b7290c5770e83f7d5d781db0c",
+      "mesh": "edcaab4f07d1d8c84bb80a9eae2786802075ce4c7e805035e19fe39ef4e97e33",
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 16,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 0.0,
+          "locked": 3,
+          "ms": 64.27589000668377,
+          "passed": true,
+          "peak_kib": 14136,
+          "revision": "edcaab4f07d1d8c84bb80a9eae2786802075ce4c7e805035e19fe39ef4e97e33-layers-v1",
+          "sha": "7463636d4f5b45b75321bb773d756a0fadfca17948a5fa33fa1ba34e4309f2d9"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 224,
+          "calls": 4,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 0.0,
+          "locked": 3,
+          "ms": 32.80105197336525,
+          "passed": true,
+          "peak_kib": 14912,
+          "revision": "edcaab4f07d1d8c84bb80a9eae2786802075ce4c7e805035e19fe39ef4e97e33-layers-v1",
+          "sha": "7463636d4f5b45b75321bb773d756a0fadfca17948a5fa33fa1ba34e4309f2d9"
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 16,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 0.0,
+          "locked": 3,
+          "ms": 32.34467300353572,
+          "passed": true,
+          "peak_kib": 14544,
+          "revision": "edcaab4f07d1d8c84bb80a9eae2786802075ce4c7e805035e19fe39ef4e97e33-layers-v1",
+          "sha": "7463636d4f5b45b75321bb773d756a0fadfca17948a5fa33fa1ba34e4309f2d9"
+        }
+      ]
+    },
+    {
+      "asset": "case0",
+      "faces": 9212,
+      "maps": "218fd1777430d4ecb9da7900749353f91ca3f053485ccde7f78b097ac7e20df5",
+      "mesh": "a3863fc633da6424f143c71892b7177df5cfcefd429a100f1a34b0be105fb288",
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 36848,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 9211,
+          "ms": 64.35187999159098,
+          "passed": true,
+          "peak_kib": 15828,
+          "revision": "a3863fc633da6424f143c71892b7177df5cfcefd429a100f1a34b0be105fb288-whole-v1",
+          "sha": "de421b20cbf8649aa316354972b52ebb13723de24f72bc00b0ba6d297ba9ea92"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 515872,
+          "calls": 9212,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 9211,
+          "ms": 64.45348501438275,
+          "passed": true,
+          "peak_kib": 16256,
+          "revision": "a3863fc633da6424f143c71892b7177df5cfcefd429a100f1a34b0be105fb288-whole-v1",
+          "sha": "de421b20cbf8649aa316354972b52ebb13723de24f72bc00b0ba6d297ba9ea92"
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 36848,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 9211,
+          "ms": 64.21966198831797,
+          "passed": true,
+          "peak_kib": 15828,
+          "revision": "a3863fc633da6424f143c71892b7177df5cfcefd429a100f1a34b0be105fb288-whole-v1",
+          "sha": "de421b20cbf8649aa316354972b52ebb13723de24f72bc00b0ba6d297ba9ea92"
+        }
+      ]
+    },
+    {
+      "asset": "case1",
+      "faces": 5284,
+      "maps": "630a67e84adf84e178f3f78c6653f0810d346684b9d4fa2cce1e721a4c64d342",
+      "mesh": "5d0a278a55848c356b8adda764d1b3666c23406eabcc65c8f3220a61cf6578d1",
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 21136,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 5283,
+          "ms": 64.30396600626409,
+          "passed": true,
+          "peak_kib": 14928,
+          "revision": "5d0a278a55848c356b8adda764d1b3666c23406eabcc65c8f3220a61cf6578d1-whole-v1",
+          "sha": "3ab6c785e9a82f5a7a7bbe5af39bca0d22dd50e10d103f0d0d41e378c19b820e"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 295904,
+          "calls": 5284,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 5283,
+          "ms": 64.24793100450188,
+          "passed": true,
+          "peak_kib": 15364,
+          "revision": "5d0a278a55848c356b8adda764d1b3666c23406eabcc65c8f3220a61cf6578d1-whole-v1",
+          "sha": "3ab6c785e9a82f5a7a7bbe5af39bca0d22dd50e10d103f0d0d41e378c19b820e"
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 21136,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 5283,
+          "ms": 64.28406300256029,
+          "passed": true,
+          "peak_kib": 14996,
+          "revision": "5d0a278a55848c356b8adda764d1b3666c23406eabcc65c8f3220a61cf6578d1-whole-v1",
+          "sha": "3ab6c785e9a82f5a7a7bbe5af39bca0d22dd50e10d103f0d0d41e378c19b820e"
+        }
+      ]
+    },
+    {
+      "asset": "case2",
+      "faces": 8964,
+      "maps": "380a355af701d5dc11eec8ccc6e2ac3138f5fb4a57fac5375406d164fd18e203",
+      "mesh": "6831bdf07ce0dd18aec29fa2b6e1af50e55ce4df3e895029afe489d5ad37dcf3",
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 35856,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 8963,
+          "ms": 114.51361700892448,
+          "passed": true,
+          "peak_kib": 15116,
+          "revision": "6831bdf07ce0dd18aec29fa2b6e1af50e55ce4df3e895029afe489d5ad37dcf3-whole-v1",
+          "sha": "3e7d108e8ff787c4e53c542056abacefa82dd67a9af39ff56901e3de144c78b6"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 501984,
+          "calls": 8964,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 8963,
+          "ms": 64.36177500290796,
+          "passed": true,
+          "peak_kib": 15912,
+          "revision": "6831bdf07ce0dd18aec29fa2b6e1af50e55ce4df3e895029afe489d5ad37dcf3-whole-v1",
+          "sha": "3e7d108e8ff787c4e53c542056abacefa82dd67a9af39ff56901e3de144c78b6"
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 35856,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 8963,
+          "ms": 64.31085499934852,
+          "passed": true,
+          "peak_kib": 15092,
+          "revision": "6831bdf07ce0dd18aec29fa2b6e1af50e55ce4df3e895029afe489d5ad37dcf3-whole-v1",
+          "sha": "3e7d108e8ff787c4e53c542056abacefa82dd67a9af39ff56901e3de144c78b6"
+        }
+      ]
+    },
+    {
+      "asset": "case3",
+      "faces": 17368,
+      "maps": "ee65c36dedf19cc91df2ebf9790d493c3cd1a0c279bf8b636d2f2fd4e197a644",
+      "mesh": "6badc703eda8d1ddaec6a736a587619633d8606d9a3c27d07a4a0090c15e6586",
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 69472,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 17367,
+          "ms": 114.4597590318881,
+          "passed": true,
+          "peak_kib": 16280,
+          "revision": "6badc703eda8d1ddaec6a736a587619633d8606d9a3c27d07a4a0090c15e6586-whole-v1",
+          "sha": "99090fec40f84663bb8f9e6074d0d089bb3fc2248edfba4ede8e0d6cfef6be0d"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 972608,
+          "calls": 17368,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 17367,
+          "ms": 114.3437169957906,
+          "passed": true,
+          "peak_kib": 17800,
+          "revision": "6badc703eda8d1ddaec6a736a587619633d8606d9a3c27d07a4a0090c15e6586-whole-v1",
+          "sha": "99090fec40f84663bb8f9e6074d0d089bb3fc2248edfba4ede8e0d6cfef6be0d"
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 69472,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 17367,
+          "ms": 114.37801702413708,
+          "passed": true,
+          "peak_kib": 16548,
+          "revision": "6badc703eda8d1ddaec6a736a587619633d8606d9a3c27d07a4a0090c15e6586-whole-v1",
+          "sha": "99090fec40f84663bb8f9e6074d0d089bb3fc2248edfba4ede8e0d6cfef6be0d"
+        }
+      ]
+    },
+    {
+      "asset": "case4",
+      "faces": 14660,
+      "maps": "15d1b95977f1629aec9389118e72e2d435e21c89faa055cfd6c03799ec25bf9c",
+      "mesh": "25c95eb3898f5867e17a5e087f5a82a30bc0a2a90574cae92aa9e04d5c211406",
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 58640,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 14659,
+          "ms": 114.70888403709978,
+          "passed": true,
+          "peak_kib": 15748,
+          "revision": "25c95eb3898f5867e17a5e087f5a82a30bc0a2a90574cae92aa9e04d5c211406-whole-v1",
+          "sha": "1d3fbcb14cc97f79948e966491f5968b9f7dee39a21c5f0d74fe2200ab68d3bc"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 820960,
+          "calls": 14660,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 14659,
+          "ms": 114.4500239752233,
+          "passed": true,
+          "peak_kib": 17192,
+          "revision": "25c95eb3898f5867e17a5e087f5a82a30bc0a2a90574cae92aa9e04d5c211406-whole-v1",
+          "sha": "1d3fbcb14cc97f79948e966491f5968b9f7dee39a21c5f0d74fe2200ab68d3bc"
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 58640,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 14659,
+          "ms": 114.35699497815222,
+          "passed": true,
+          "peak_kib": 16092,
+          "revision": "25c95eb3898f5867e17a5e087f5a82a30bc0a2a90574cae92aa9e04d5c211406-whole-v1",
+          "sha": "1d3fbcb14cc97f79948e966491f5968b9f7dee39a21c5f0d74fe2200ab68d3bc"
+        }
+      ]
+    },
+    {
+      "asset": "case5",
+      "faces": 15620,
+      "maps": "56df20cc08a31be656b86aa53304b7e7f3e784feae875619f87e7e05c1ae7a2d",
+      "mesh": "911a4844231beed3706a43c21871e8792a0c29cede55fde27c5ab693c703f64a",
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 62480,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 15619,
+          "ms": 114.37800200656056,
+          "passed": true,
+          "peak_kib": 15792,
+          "revision": "911a4844231beed3706a43c21871e8792a0c29cede55fde27c5ab693c703f64a-whole-v1",
+          "sha": "0d6bf82a4378c0646756959fb22bcbdad598466f88309ab7e8e96af3cbce9dd2"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 874720,
+          "calls": 15620,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 15619,
+          "ms": 114.51416701311246,
+          "passed": true,
+          "peak_kib": 17616,
+          "revision": "911a4844231beed3706a43c21871e8792a0c29cede55fde27c5ab693c703f64a-whole-v1",
+          "sha": "0d6bf82a4378c0646756959fb22bcbdad598466f88309ab7e8e96af3cbce9dd2"
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 62480,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 15619,
+          "ms": 114.74323802394792,
+          "passed": true,
+          "peak_kib": 15868,
+          "revision": "911a4844231beed3706a43c21871e8792a0c29cede55fde27c5ab693c703f64a-whole-v1",
+          "sha": "0d6bf82a4378c0646756959fb22bcbdad598466f88309ab7e8e96af3cbce9dd2"
+        }
+      ]
+    },
+    {
+      "asset": "case6",
+      "faces": 9276,
+      "maps": "c6e67bd42b4335bbc81fe734fe96668aa62d11a7fc1a924226010dbb2175d30d",
+      "mesh": "8e9b3da88fb2a3bb90626be9d8d4bea085e7ff2b08468cd5874c3e96de93faa3",
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 37104,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 9275,
+          "ms": 64.23883402021602,
+          "passed": true,
+          "peak_kib": 15800,
+          "revision": "8e9b3da88fb2a3bb90626be9d8d4bea085e7ff2b08468cd5874c3e96de93faa3-whole-v1",
+          "sha": "62dfe5400708c63bee6bbcd5824909f008197045a1d9a3cf90a38f264ccea365"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 519456,
+          "calls": 9276,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 9275,
+          "ms": 64.27337601780891,
+          "passed": true,
+          "peak_kib": 15960,
+          "revision": "8e9b3da88fb2a3bb90626be9d8d4bea085e7ff2b08468cd5874c3e96de93faa3-whole-v1",
+          "sha": "62dfe5400708c63bee6bbcd5824909f008197045a1d9a3cf90a38f264ccea365"
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 37104,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 9275,
+          "ms": 114.36719301855192,
+          "passed": true,
+          "peak_kib": 15836,
+          "revision": "8e9b3da88fb2a3bb90626be9d8d4bea085e7ff2b08468cd5874c3e96de93faa3-whole-v1",
+          "sha": "62dfe5400708c63bee6bbcd5824909f008197045a1d9a3cf90a38f264ccea365"
+        }
+      ]
+    },
+    {
+      "asset": "case7",
+      "faces": 4188,
+      "maps": "41cefd59f6903fbe5f2e47c3af031a70649739d5bdf28480cb0a29d1e59297e1",
+      "mesh": "198440c2978910060426a77e092cd147c155315ab051a08ce4b82a1e8bafe4fe",
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 16752,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 2.220446049250313e-16,
+          "locked": 4187,
+          "ms": 32.35627803951502,
+          "passed": true,
+          "peak_kib": 15500,
+          "revision": "198440c2978910060426a77e092cd147c155315ab051a08ce4b82a1e8bafe4fe-whole-v1",
+          "sha": "191d675ed754e2143b45ad22d4d02465f585c3572fae3aaa2c032ad4c019ae96"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 234528,
+          "calls": 4188,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 2.220446049250313e-16,
+          "locked": 4187,
+          "ms": 64.28937899181619,
+          "passed": true,
+          "peak_kib": 15132,
+          "revision": "198440c2978910060426a77e092cd147c155315ab051a08ce4b82a1e8bafe4fe-whole-v1",
+          "sha": "191d675ed754e2143b45ad22d4d02465f585c3572fae3aaa2c032ad4c019ae96"
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 16752,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 2.220446049250313e-16,
+          "locked": 4187,
+          "ms": 64.33406996075064,
+          "passed": true,
+          "peak_kib": 15388,
+          "revision": "198440c2978910060426a77e092cd147c155315ab051a08ce4b82a1e8bafe4fe-whole-v1",
+          "sha": "191d675ed754e2143b45ad22d4d02465f585c3572fae3aaa2c032ad4c019ae96"
+        }
+      ]
+    },
+    {
+      "asset": "case8",
+      "faces": 6120,
+      "maps": "b8af2bc6f3db192489bf3650ccbff94c1b53119649e694a7b4ef98c1cc02c71a",
+      "mesh": "9bbffa5cb713ebb1e91360f1ae4901db52e98b4cb1fc930711aecccedf8f89db",
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 24480,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 6119,
+          "ms": 64.27572900429368,
+          "passed": true,
+          "peak_kib": 15328,
+          "revision": "9bbffa5cb713ebb1e91360f1ae4901db52e98b4cb1fc930711aecccedf8f89db-whole-v1",
+          "sha": "b22ade0253ce81567f8d690b1127104a20c9d025e4c4892c0539ac7404677fec"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 342720,
+          "calls": 6120,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 6119,
+          "ms": 64.20778203755617,
+          "passed": true,
+          "peak_kib": 15456,
+          "revision": "9bbffa5cb713ebb1e91360f1ae4901db52e98b4cb1fc930711aecccedf8f89db-whole-v1",
+          "sha": "b22ade0253ce81567f8d690b1127104a20c9d025e4c4892c0539ac7404677fec"
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 24480,
+          "denied": [
+            "locked",
+            "asset",
+            "revision",
+            "part",
+            "layer",
+            "range",
+            "negative",
+            "sum",
+            "nan"
+          ],
+          "error": 3.3306690738754696e-16,
+          "locked": 6119,
+          "ms": 64.4551120349206,
+          "passed": true,
+          "peak_kib": 15156,
+          "revision": "9bbffa5cb713ebb1e91360f1ae4901db52e98b4cb1fc930711aecccedf8f89db-whole-v1",
+          "sha": "b22ade0253ce81567f8d690b1127104a20c9d025e4c4892c0539ac7404677fec"
+        }
+      ]
+    }
+  ],
+  "index": "bf630beb0154fbe60ba8c46b10bc1313c3f675a284dff46e4ea33a5607b2c2ba",
+  "passed": true,
+  "seconds": 3.6233027960406616
+}

@@ -1,4 +1,4 @@
-# GENESIS 新對話交接 · R2a → R2b
+# GENESIS 新對話交接 · R2b → R2c
 
 先讀 [工作規範](AGENTS.md)、[AL-1.3 §5–6](docs/ARCHITECTURE_LOCK.md)、[需求](docs/REQUIREMENTS.md)、[計畫首表](PROJECT_PLAN.md)、[R0–R1 實驗](docs/REUSE.md) 與 [驗證規範](CONTRIBUTING.md)。本文件為進度索引，架構以 AL-1.3 方案 G 為準。
 
@@ -9,5 +9,5 @@
 - [R1b](docs/R1B.md) 依 16355b1 封存，三種子、四臂各 80 更新。資料、還原與八個原生探針通過。最高平均損失改善 0.001398%，未達 1%，不開長訓或留出。原部署不變。保留 56 件挑戰與另 12 件封存，類名曾曝光，不可宣稱整族終局盲測。該輪 TRELLIS.2 只移植調制區塊。
 - [G5 C1/C2](docs/COGNITION.md) 隔離研究已完成。讀取經驗與判斷是否有足夠證據需分開。干擾放大後可用性失敗，C++ 與原參考最大差超限。保留原規則、獨立情緒與先前失敗，未接入世界。93101 未用。C2 停損，不改閾值。
 - [R1c–d](docs/R1CD.md) 完成，條件有影響但區域分支弱。替換主幹短跑退步 17.01%，不續訓。原生兩題相符。
-- [R2a](docs/R2.md) 27 次原生請求揭示 9/9 貼圖位置歧義，離線錯綁拒絕 18/18。下一步 R2b 先登記原生雙層表面身份、錯配、局部修改與結果重用對照。無可信新來源不宣稱終局提升。R2–R6 依計畫，Phase 4 第八輪延遲排 R4，不自動啟動舊 B 系列。
-- 主機 GTX 1080 Ti，研究採 CPU FP32。沙箱內 Starlette TestClient 卡在 asyncio，另用主機 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 bash scripts/test_cuda.sh 完整回歸 413 passed、9 warnings。CUDA 測試通過不等於本輪模型已做 GPU 品質驗收。
+- [R2a](docs/R2.md) 27 次原生請求揭示 9/9 貼圖位置歧義，離線錯綁拒絕 18/18。R2b 原生靜止面心 11 件 × 3 預算逐位元一致，求值少 75%，未證端到端加速。下一步 R2c 先查可追溯的語意、分件面與固有材質同源資料，分開人工標記與模型預測，登記錯配、缺失、換視角及重打光對照。無可信新來源不宣稱終局提升。R2–R6 依計畫，Phase 4 第八輪延遲排 R4，不自動啟動舊 B 系列。
+- 主機 GTX 1080 Ti，研究採 CPU FP32。沙箱內 Starlette TestClient 卡在 asyncio，另用主機 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 bash scripts/test_cuda.sh 完整回歸 416 passed、9 warnings。CUDA 測試通過不等於本輪模型已做 GPU 品質驗收。
