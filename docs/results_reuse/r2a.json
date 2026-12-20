@@ -1,0 +1,458 @@
+{
+  "binary": "8fd7199307197db24f93d2c8986e1d10e86e58033889b3a6a511e903370aafc9",
+  "cases": [
+    {
+      "edited": true,
+      "faces": 9212,
+      "geometry": true,
+      "max_span": 0.43995741884759687,
+      "mismatch_rejected": 2,
+      "occupied": 354,
+      "passed": true,
+      "prompt": "bar stool",
+      "runs": [
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "cbafb9aece6224bd54bc04336bc373e60623d6f80b6c7e5473895b881af46b9c",
+          "first": "70382516a866ae4e9a2b61fb3c99b1d66ba547443cad75dd61835ef81f63d171",
+          "maps": "218fd1777430d4ecb9da7900749353f91ca3f053485ccde7f78b097ac7e20df5",
+          "mesh": "a3863fc633da6424f143c71892b7177df5cfcefd429a100f1a34b0be105fb288",
+          "ms": 397.253235,
+          "peak_kib": 43548,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "cbafb9aece6224bd54bc04336bc373e60623d6f80b6c7e5473895b881af46b9c",
+          "first": "70382516a866ae4e9a2b61fb3c99b1d66ba547443cad75dd61835ef81f63d171",
+          "maps": "218fd1777430d4ecb9da7900749353f91ca3f053485ccde7f78b097ac7e20df5",
+          "mesh": "a3863fc633da6424f143c71892b7177df5cfcefd429a100f1a34b0be105fb288",
+          "ms": 402.713164,
+          "peak_kib": 43972,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "cbafb9aece6224bd54bc04336bc373e60623d6f80b6c7e5473895b881af46b9c",
+          "first": "fa4c8639d628c19b3deda94edd92693df68163b4d5e1948227edd7595b5c1cc3",
+          "maps": "a97e45463ba6292d8316bb820f4dbb477a2b28916ff27c0976aeb17728c153d2",
+          "mesh": "a3863fc633da6424f143c71892b7177df5cfcefd429a100f1a34b0be105fb288",
+          "ms": 403.22219,
+          "peak_kib": 43800,
+          "status": "returned"
+        }
+      ],
+      "same_maps": true,
+      "same_view": true,
+      "seed": 42,
+      "wide": 167
+    },
+    {
+      "edited": true,
+      "faces": 5284,
+      "geometry": true,
+      "max_span": 0.2059298579636503,
+      "mismatch_rejected": 2,
+      "occupied": 218,
+      "passed": true,
+      "prompt": "bar stool",
+      "runs": [
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "12fa6f57eb06c50365dd28d67cf4411dc7db7791bdecd0d56fb9e768a4e3a905",
+          "first": "cdd5b7d4e6490db17f955d87062be6a78f0647f709a4e9ca1fd1f4a8a42d32d1",
+          "maps": "630a67e84adf84e178f3f78c6653f0810d346684b9d4fa2cce1e721a4c64d342",
+          "mesh": "5d0a278a55848c356b8adda764d1b3666c23406eabcc65c8f3220a61cf6578d1",
+          "ms": 410.988652,
+          "peak_kib": 43844,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "12fa6f57eb06c50365dd28d67cf4411dc7db7791bdecd0d56fb9e768a4e3a905",
+          "first": "cdd5b7d4e6490db17f955d87062be6a78f0647f709a4e9ca1fd1f4a8a42d32d1",
+          "maps": "630a67e84adf84e178f3f78c6653f0810d346684b9d4fa2cce1e721a4c64d342",
+          "mesh": "5d0a278a55848c356b8adda764d1b3666c23406eabcc65c8f3220a61cf6578d1",
+          "ms": 397.354916,
+          "peak_kib": 44140,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "12fa6f57eb06c50365dd28d67cf4411dc7db7791bdecd0d56fb9e768a4e3a905",
+          "first": "bf2635b9c423bb04ee10ab8c2d18676b357f2ffe7e636b0568ed1a02769322a5",
+          "maps": "d2ea807c862111ff2cb0f793ff60640464a99445a300be310644f9c1766f9688",
+          "mesh": "5d0a278a55848c356b8adda764d1b3666c23406eabcc65c8f3220a61cf6578d1",
+          "ms": 438.594039,
+          "peak_kib": 45016,
+          "status": "returned"
+        }
+      ],
+      "same_maps": true,
+      "same_view": true,
+      "seed": 43,
+      "wide": 93
+    },
+    {
+      "edited": true,
+      "faces": 8964,
+      "geometry": true,
+      "max_span": 0.4956394815933471,
+      "mismatch_rejected": 2,
+      "occupied": 344,
+      "passed": true,
+      "prompt": "bar stool",
+      "runs": [
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "01e6ae97bdc1594ee0a919b43c643462cbad4dab74b105f4b63587f9d9f72549",
+          "first": "6263c4ebbd25b7f341ce99e741c3148fc8fe58c0b9fb616a5167d6053068c584",
+          "maps": "380a355af701d5dc11eec8ccc6e2ac3138f5fb4a57fac5375406d164fd18e203",
+          "mesh": "6831bdf07ce0dd18aec29fa2b6e1af50e55ce4df3e895029afe489d5ad37dcf3",
+          "ms": 407.995099,
+          "peak_kib": 43924,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "01e6ae97bdc1594ee0a919b43c643462cbad4dab74b105f4b63587f9d9f72549",
+          "first": "6263c4ebbd25b7f341ce99e741c3148fc8fe58c0b9fb616a5167d6053068c584",
+          "maps": "380a355af701d5dc11eec8ccc6e2ac3138f5fb4a57fac5375406d164fd18e203",
+          "mesh": "6831bdf07ce0dd18aec29fa2b6e1af50e55ce4df3e895029afe489d5ad37dcf3",
+          "ms": 423.682719,
+          "peak_kib": 43976,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "01e6ae97bdc1594ee0a919b43c643462cbad4dab74b105f4b63587f9d9f72549",
+          "first": "73943714a6fe2ee2ea929a29197a0cd5b9c1b6e3ba724330bc9fff69e4eaa00d",
+          "maps": "dd87ef570a6a94a8d9b52c43ea1df35aded9817bac243be395a8006b62afc082",
+          "mesh": "6831bdf07ce0dd18aec29fa2b6e1af50e55ce4df3e895029afe489d5ad37dcf3",
+          "ms": 451.046161,
+          "peak_kib": 43868,
+          "status": "returned"
+        }
+      ],
+      "same_maps": true,
+      "same_view": true,
+      "seed": 44,
+      "wide": 144
+    },
+    {
+      "edited": true,
+      "faces": 17368,
+      "geometry": true,
+      "max_span": 0.31482356463246935,
+      "mismatch_rejected": 2,
+      "occupied": 886,
+      "passed": true,
+      "prompt": "table vase",
+      "runs": [
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "b0a7e5a22727f8724c7199be15554d404a85a57a24317c8c9f8fb042d5c2bc6a",
+          "first": "d444b91efb96404e52eed6cdb58a1564112a489d0843e19e797108f512ab9f7b",
+          "maps": "ee65c36dedf19cc91df2ebf9790d493c3cd1a0c279bf8b636d2f2fd4e197a644",
+          "mesh": "6badc703eda8d1ddaec6a736a587619633d8606d9a3c27d07a4a0090c15e6586",
+          "ms": 446.486321,
+          "peak_kib": 43936,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "b0a7e5a22727f8724c7199be15554d404a85a57a24317c8c9f8fb042d5c2bc6a",
+          "first": "d444b91efb96404e52eed6cdb58a1564112a489d0843e19e797108f512ab9f7b",
+          "maps": "ee65c36dedf19cc91df2ebf9790d493c3cd1a0c279bf8b636d2f2fd4e197a644",
+          "mesh": "6badc703eda8d1ddaec6a736a587619633d8606d9a3c27d07a4a0090c15e6586",
+          "ms": 469.365184,
+          "peak_kib": 43952,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "b0a7e5a22727f8724c7199be15554d404a85a57a24317c8c9f8fb042d5c2bc6a",
+          "first": "dfc253eb17c7da30bd599d72d9d44f384d0f6e97dc6b5ba7bc12c4736fe0270c",
+          "maps": "d9cf284360a409c8917bbe0860cf6c57cd792da02ea5ff56c5e11bf11ffd8d84",
+          "mesh": "6badc703eda8d1ddaec6a736a587619633d8606d9a3c27d07a4a0090c15e6586",
+          "ms": 472.500373,
+          "peak_kib": 43968,
+          "status": "returned"
+        }
+      ],
+      "same_maps": true,
+      "same_view": true,
+      "seed": 42,
+      "wide": 97
+    },
+    {
+      "edited": true,
+      "faces": 14660,
+      "geometry": true,
+      "max_span": 0.30278015102199224,
+      "mismatch_rejected": 2,
+      "occupied": 813,
+      "passed": true,
+      "prompt": "table vase",
+      "runs": [
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "b76e22eeff4d1a3b3890abee03268125719d7ae43e7e18e573d343931fc283e1",
+          "first": "64220f7caaea6b041c0aba73b944da846e402e11fb38ae99a39cb768d6c8c055",
+          "maps": "15d1b95977f1629aec9389118e72e2d435e21c89faa055cfd6c03799ec25bf9c",
+          "mesh": "25c95eb3898f5867e17a5e087f5a82a30bc0a2a90574cae92aa9e04d5c211406",
+          "ms": 421.638563,
+          "peak_kib": 45616,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "b76e22eeff4d1a3b3890abee03268125719d7ae43e7e18e573d343931fc283e1",
+          "first": "64220f7caaea6b041c0aba73b944da846e402e11fb38ae99a39cb768d6c8c055",
+          "maps": "15d1b95977f1629aec9389118e72e2d435e21c89faa055cfd6c03799ec25bf9c",
+          "mesh": "25c95eb3898f5867e17a5e087f5a82a30bc0a2a90574cae92aa9e04d5c211406",
+          "ms": 447.265025,
+          "peak_kib": 44052,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "b76e22eeff4d1a3b3890abee03268125719d7ae43e7e18e573d343931fc283e1",
+          "first": "d75dd093041a89f534cc144b902e932e6965fcc08cbed20fe6e21dccf8190fa0",
+          "maps": "dccc90c4dc1e778d8b4f594dc422edf7c54dab7b9cc7a4cea91683ca55c1b0c4",
+          "mesh": "25c95eb3898f5867e17a5e087f5a82a30bc0a2a90574cae92aa9e04d5c211406",
+          "ms": 445.199461,
+          "peak_kib": 43944,
+          "status": "returned"
+        }
+      ],
+      "same_maps": true,
+      "same_view": true,
+      "seed": 43,
+      "wide": 114
+    },
+    {
+      "edited": true,
+      "faces": 15620,
+      "geometry": true,
+      "max_span": 0.35364759771877813,
+      "mismatch_rejected": 2,
+      "occupied": 860,
+      "passed": true,
+      "prompt": "table vase",
+      "runs": [
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "28fdd1b9b8c94482df0bb8365357671f2409993eab7c714f1a07454916ab5644",
+          "first": "203e969a916fd4101f761098e354bf2b2cdea9bdc5ec4e826b68b67fc5330919",
+          "maps": "56df20cc08a31be656b86aa53304b7e7f3e784feae875619f87e7e05c1ae7a2d",
+          "mesh": "911a4844231beed3706a43c21871e8792a0c29cede55fde27c5ab693c703f64a",
+          "ms": 424.461377,
+          "peak_kib": 45876,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "28fdd1b9b8c94482df0bb8365357671f2409993eab7c714f1a07454916ab5644",
+          "first": "203e969a916fd4101f761098e354bf2b2cdea9bdc5ec4e826b68b67fc5330919",
+          "maps": "56df20cc08a31be656b86aa53304b7e7f3e784feae875619f87e7e05c1ae7a2d",
+          "mesh": "911a4844231beed3706a43c21871e8792a0c29cede55fde27c5ab693c703f64a",
+          "ms": 443.67982,
+          "peak_kib": 44020,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "28fdd1b9b8c94482df0bb8365357671f2409993eab7c714f1a07454916ab5644",
+          "first": "3279c6b569d77d08e1afbc9a16efc965f717ff1467faf95fd54ec509a50d0d0e",
+          "maps": "2e1b2c74289d101988742b3071965b428b05cc702a3af2ba0dde4b6a5581137b",
+          "mesh": "911a4844231beed3706a43c21871e8792a0c29cede55fde27c5ab693c703f64a",
+          "ms": 439.661521,
+          "peak_kib": 43888,
+          "status": "returned"
+        }
+      ],
+      "same_maps": true,
+      "same_view": true,
+      "seed": 44,
+      "wide": 661
+    },
+    {
+      "edited": true,
+      "faces": 9276,
+      "geometry": true,
+      "max_span": 0.7004142535238681,
+      "mismatch_rejected": 2,
+      "occupied": 263,
+      "passed": true,
+      "prompt": "folding chair",
+      "runs": [
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "04aee4076b9e08d8570822212d5f0821565a8cb0276b5ca7fb621c2761f79ab7",
+          "first": "f25ab34459ed8d6043430ffb54cebcecb0098ddad118362e856245613825822b",
+          "maps": "c6e67bd42b4335bbc81fe734fe96668aa62d11a7fc1a924226010dbb2175d30d",
+          "mesh": "8e9b3da88fb2a3bb90626be9d8d4bea085e7ff2b08468cd5874c3e96de93faa3",
+          "ms": 410.320494,
+          "peak_kib": 45572,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "04aee4076b9e08d8570822212d5f0821565a8cb0276b5ca7fb621c2761f79ab7",
+          "first": "f25ab34459ed8d6043430ffb54cebcecb0098ddad118362e856245613825822b",
+          "maps": "c6e67bd42b4335bbc81fe734fe96668aa62d11a7fc1a924226010dbb2175d30d",
+          "mesh": "8e9b3da88fb2a3bb90626be9d8d4bea085e7ff2b08468cd5874c3e96de93faa3",
+          "ms": 410.305841,
+          "peak_kib": 43932,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "04aee4076b9e08d8570822212d5f0821565a8cb0276b5ca7fb621c2761f79ab7",
+          "first": "69e62c427a039911934f1859289c22c11cc026543e14b1b7858071be6c688044",
+          "maps": "47602de82b0a2a25cf45cf0aaea26e4f8749d5d6088e18da675e22194e2e9670",
+          "mesh": "8e9b3da88fb2a3bb90626be9d8d4bea085e7ff2b08468cd5874c3e96de93faa3",
+          "ms": 421.220985,
+          "peak_kib": 44044,
+          "status": "returned"
+        }
+      ],
+      "same_maps": true,
+      "same_view": true,
+      "seed": 42,
+      "wide": 119
+    },
+    {
+      "edited": true,
+      "faces": 4188,
+      "geometry": true,
+      "max_span": 0.5542492182630129,
+      "mismatch_rejected": 2,
+      "occupied": 127,
+      "passed": true,
+      "prompt": "folding chair",
+      "runs": [
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "84922cc233b588a27c24306f1f78c64bffe2fa43426c36f258da4ba1b54929c6",
+          "first": "899bfff327fc5a03cbc1eca173e1f33a7e0d4ba046b7f34dca1d5ceeee11a9b4",
+          "maps": "41cefd59f6903fbe5f2e47c3af031a70649739d5bdf28480cb0a29d1e59297e1",
+          "mesh": "198440c2978910060426a77e092cd147c155315ab051a08ce4b82a1e8bafe4fe",
+          "ms": 426.815066,
+          "peak_kib": 43764,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "84922cc233b588a27c24306f1f78c64bffe2fa43426c36f258da4ba1b54929c6",
+          "first": "899bfff327fc5a03cbc1eca173e1f33a7e0d4ba046b7f34dca1d5ceeee11a9b4",
+          "maps": "41cefd59f6903fbe5f2e47c3af031a70649739d5bdf28480cb0a29d1e59297e1",
+          "mesh": "198440c2978910060426a77e092cd147c155315ab051a08ce4b82a1e8bafe4fe",
+          "ms": 396.021378,
+          "peak_kib": 43720,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "84922cc233b588a27c24306f1f78c64bffe2fa43426c36f258da4ba1b54929c6",
+          "first": "6755b931588bf7e3c82ed4d5697e377fe441fd5079193f3ca4aa0b6bb1e3cedf",
+          "maps": "3f27f38194ffc07fff94a6bf1249e854d98bcc008eb76be10be628b0faf4d309",
+          "mesh": "198440c2978910060426a77e092cd147c155315ab051a08ce4b82a1e8bafe4fe",
+          "ms": 400.595724,
+          "peak_kib": 43836,
+          "status": "returned"
+        }
+      ],
+      "same_maps": true,
+      "same_view": true,
+      "seed": 43,
+      "wide": 77
+    },
+    {
+      "edited": true,
+      "faces": 6120,
+      "geometry": true,
+      "max_span": 0.5775501108932755,
+      "mismatch_rejected": 2,
+      "occupied": 211,
+      "passed": true,
+      "prompt": "folding chair",
+      "runs": [
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "71d340a741a2b6f96117acb05d20d67ee8100e8b80063f629f960f891b55eb27",
+          "first": "d0ebec1b65c04bf1488ed25943d0a984e0dbb818a9a83a31fc53059737b4fdd9",
+          "maps": "b8af2bc6f3db192489bf3650ccbff94c1b53119649e694a7b4ef98c1cc02c71a",
+          "mesh": "9bbffa5cb713ebb1e91360f1ae4901db52e98b4cb1fc930711aecccedf8f89db",
+          "ms": 399.228493,
+          "peak_kib": 43672,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "71d340a741a2b6f96117acb05d20d67ee8100e8b80063f629f960f891b55eb27",
+          "first": "d0ebec1b65c04bf1488ed25943d0a984e0dbb818a9a83a31fc53059737b4fdd9",
+          "maps": "b8af2bc6f3db192489bf3650ccbff94c1b53119649e694a7b4ef98c1cc02c71a",
+          "mesh": "9bbffa5cb713ebb1e91360f1ae4901db52e98b4cb1fc930711aecccedf8f89db",
+          "ms": 439.364956,
+          "peak_kib": 43956,
+          "status": "returned"
+        },
+        {
+          "collision": "PASS",
+          "diagnostic": false,
+          "field": "71d340a741a2b6f96117acb05d20d67ee8100e8b80063f629f960f891b55eb27",
+          "first": "0e6cc753111bbd962e07b3e65be869a96e034239165f6859e97e94a1ad17239e",
+          "maps": "998218b2524d16927745deba26d5278013b16c61f299222bef5b936ee3008a19",
+          "mesh": "9bbffa5cb713ebb1e91360f1ae4901db52e98b4cb1fc930711aecccedf8f89db",
+          "ms": 414.131138,
+          "peak_kib": 45628,
+          "status": "returned"
+        }
+      ],
+      "same_maps": true,
+      "same_view": true,
+      "seed": 44,
+      "wide": 71
+    }
+  ],
+  "control": {
+    "faces": 2,
+    "max_span": 0.5,
+    "occupied": 1,
+    "wide": 1
+  },
+  "model": "226310f0180895a3e2b0ee0f86b82bc87ca8c50f59f4c8735b0582476044bb97",
+  "protocol": "2f7e0fc",
+  "receipts": {
+    "PASS": 27
+  },
+  "seconds": 12.461545290017966
+}
