@@ -6,7 +6,8 @@
 
 int main(int argc, char** argv){
     const bool branches=argc==2 && std::string(argv[1])=="--branches";
-    if(argc!=1 && !branches)return 2;
+    const bool mechanisms=argc==2 && std::string(argv[1])=="--mechanisms";
+    if(argc!=1 && !branches && !mechanisms)return 2;
     int count;
     if(!(std::cin >> count) || count<1 || count>10000)return 2;
     std::cout<<std::setprecision(17);
@@ -14,6 +15,20 @@ int main(int argc, char** argv){
         sandbox::State s;
         if(!(std::cin >> s.z >> s.v >> s.g) ||
            !(1<=s.z && s.z<=4 && std::abs(s.v)<=2 && -30<=s.g && s.g<=-3))return 2;
+        if(mechanisms){
+            // Baseline, two signed impulses, two persistent changes, two early changes.
+            for(int k=0;k<7;++k){
+                int start=k>=5?10:15;
+                auto branch=s.at(start);
+                double sign=k%2?-1.:1.;
+                if(k==1 || k==2)branch.v+=sign*.5;
+                if(k>=3)branch.g+=sign*4;
+                for(int t=0;t<=30;t+=5)
+                    std::cout<<(t<start?s:branch).at(t).z<<' ';
+                std::cout<<branch.at(60).z<<'\n';
+            }
+            continue;
+        }
         for(int t=0;t<=30;t+=5)std::cout<<s.at(t).z<<' ';
         std::cout<<s.at(60).z;
         if(branches){

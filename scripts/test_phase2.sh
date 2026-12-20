@@ -6,6 +6,8 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 study=study_pair
 if [[ ${1:-} == --local ]]; then
     study=study_local_effect
+elif [[ ${1:-} == --mechanisms ]]; then
+    study=study_mechanisms
 elif (( $# )); then
     exit 2
 fi
