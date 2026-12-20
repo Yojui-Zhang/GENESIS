@@ -30,9 +30,21 @@ struct State {
         return out;
     }
 };
-struct Revision {
+struct Gravity60 {
+    using Snapshot=State;
+    static void checkInitial(const State&){}
+    static QByteArray prefix(){return "wf1-gravity60-v1/";}
+    static State decode(QDataStream& stream){
+        State s;
+        stream>>s.tick>>s.z>>s.v>>s.g;
+        return s;
+    }
+    static void changeGravity(State& s,double g){s.g=g;}
+};
+template<class S>
+struct RevisionOf {
     qint64 id=0,parent=0,branch=0;
-    State state;
+    S state;
     QByteArray digest;
 };
 class Query {
@@ -60,7 +72,10 @@ public:
 
 // A single append log. Revision ID is the monotonic generation, even on fork.
 // SQL parameters never come from an observer. Branches share immutable prefixes.
-class History {
+template<class Policy>
+class RevisionLog {
+    using State=typename Policy::Snapshot;
+    using Revision=RevisionOf<State>;
     mutable std::recursive_mutex mutex;
     std::unique_ptr<sqlite3,decltype(&sqlite3_close)> db{nullptr,sqlite3_close};
     QByteArray asset;
@@ -76,7 +91,8 @@ class History {
         q.bind(5,key);q.bind(6,payload);q.bind(7,stamp);q.row();
     }
 public:
-    History(const QString& path,QByteArray binding,State initial={}):asset(hash("wf1-gravity60-v1/"+binding+initial.bytes())){
+    RevisionLog(const QString& path,QByteArray binding,State initial={}):asset(hash(Policy::prefix()+binding+initial.bytes())){
+        Policy::checkInitial(initial);
         sqlite3* ptr=nullptr;
         auto rc=sqlite3_open(path.toUtf8(),&ptr);
         db.reset(ptr);
@@ -102,7 +118,7 @@ public:
         q.bind(1,id);require(q.row(),"unknown revision");
         Revision r{id,q.number(0),q.number(1),{},q.blob(5)};
         QDataStream stream(q.blob(2));
-        stream>>r.state.tick>>r.state.z>>r.state.v>>r.state.g;
+        r.state=Policy::decode(stream);
         require(stream.status()==QDataStream::Ok && r.parent<id && (id==1||q.blob(6).size()==64)
             && r.digest==hash(q.blob(6)+asset+QByteArray::number(id)+"/"+QByteArray::number(r.parent)+"/"+
                     QByteArray::number(r.branch)+r.state.bytes()+hash(q.blob(3))+hash(q.blob(4))),"invalid revision");
@@ -135,7 +151,7 @@ public:
                 require(std::isfinite(*gravity)&&std::abs(*gravity)<=800,"invalid gravity");
                 require(tick<=r.state.tick,"future fork");
                 while(r.state.tick>tick)r=read(r.parent);
-                s=r.state.at(tick);s.g=*gravity;
+                s=r.state.at(tick);Policy::changeGravity(s,*gravity);
             }else{
                 require(base==expected && tick>r.state.tick,"advance must extend head");
                 s=r.state.at(tick);
@@ -146,4 +162,6 @@ public:
         }catch(...){sqlite3_exec(db.get(),"ROLLBACK",nullptr,nullptr,nullptr);throw;}
     }
 };
+using Revision=RevisionOf<State>;
+using History=RevisionLog<Gravity60>;
 }
