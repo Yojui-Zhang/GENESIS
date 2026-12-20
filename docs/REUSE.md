@@ -29,3 +29,11 @@
 - 五案例三組各三次，另有五次單執行緒和五次不足額度，共 55 次，狀態、非資源非計時欄位及幾何檔案一致。四個非法設定拒絕且無提交。另跑 `bash scripts/test.sh tests/test_sections_native.py tests/test_sections.py` 17 passed。少 6 次先驗前向，沒有實證端到端加速或穩定記憶體節省。
 - 僅 genesis-sections 進程共用 ORT 工作池。GENESIS_ORT_THREADS 預設 2，範圍 1–128。GENESIS_SHARED_BYTES 預設 65536，範圍 0–1073741824。原件優先且可能重試才預留 55296 bytes FP32 原場。低於此額度時重算，設 0 可停用。複製後再補強外壁，每次重驗接觸，共用既有三角形測試額度。report.json 的 execution 列出使用量。額度只含保留的結果資料，不含副本、ORT、VTK 或整體 RSS。共享限單請求，未做跨進程、GPU、G1–G5 全域排程。
 - R1 優先補同題對照。本機 models/TripoSR/native.json 記錄 stabilityai/TripoSR revision 5b521936b01fbe1890f6f9baed0254ab6351c04a。MIT 檔案存在，model.safetensors 實算 SHA-256 f72bb520b8b1a5639600ac818496f22d6ccb3b42d3942412bd1e2375ef780a2b 與本機清單一致，已有 native/teachers/sr.cpp。仍須核對上游來源、輸入及教師輸出用途，密度場不得當公尺 SDF。models/TripoSG/vae 僅有 config.json，未確認完整可執行。未匯入任何新權重。G1 的本機 Qwen3 資料夾不證明具備 Embedding 版；G3 本機 deploy 有 conditions、appearance、velocity、decode、timeline ONNX，檔案存在不代表已共享。G4/G5 未驗權重升級。R1 應先分開單圖重建、幾何 codec 及條件生成，不能把不同輸入的分數混排。
+
+## R1a · G2 區域前饋源碼整合
+
+預先限定為工程驗證。來源為本機 transformers 4.57.6 的 models/dinov2/modeling_dinov2.py，SHA-256 e1376e0decc4cf3fd60042a17464a4118f1802a4e1ca2af4496c211fabb6d34b，[Apache-2.0](../third_party/transformers/LICENSE)。取 Dinov2SwiGLUFFN、Dinov2LayerScale 和 Dinov2Layer 第二殘差，改成 FormFlow 既有 64 個區域的可選前饋，倍率 4，通道增益初值 0。此單元學習每區域內的通道組合，跨區域仍由原注意力負責。無上游模型、權重或新執行期。尚未完成生成主幹比較。
+
+CPU 兩執行緒，寬 16，種子 17、29、43，合成張量同輸入同基礎參數。啟用非零輸出頭避免零解。初始須完全相同，增益及啟動後各層梯度有限且非零，舊新設定可還原，錯配拒絕。非零增益 ONNX CPU 對 PyTorch 絕對及相對容差各 1e-5。任一失敗停止升級。無資料集、無訓練品質推論。R1b 須另封存來源分組、成本與門檻後才可訓練。
+
+結果見 [測試](../tests/test_region_swiglu.py)。三種子均通過初始基礎參數、CPU 後續亂數、非零頭輸出等價、梯度、還原及 batch 1 ONNX Runtime CPU 比對。以手動增益 0.1 驗證啟用分支。搭配 shape_codec、compare_forms 共 10 passed，6 個匯出警告涉及舊版匯出器與 GroupNorm 追蹤。未測動態批次、C++ 整包、實際幾何品質或速度。訓練入口 scripts/train_forms.py 使用 patch codec、--fine、--region-attention，僅候選另加 --region-swiglu。選項預設關閉。初始化隔離限既有 CPU 建模再移到裝置流程。

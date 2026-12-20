@@ -39,6 +39,7 @@ def main() -> None:
     p.add_argument('out',type=Path)
     p.add_argument('--codec',type=Path,help='Train flow using this frozen codec')
     p.add_argument('--seam-loss',action='store_true',help='Emphasize target slopes across patch boundaries')
+    p.add_argument('--region-swiglu',action='store_true',help='Enable experimental R1a feed-forward after region attention')
     p.add_argument('--region-attention',action='store_true',help='Exchange features across the 4³ patch-flow region grid')
     p.add_argument('--fine',type=Path,help='Use 64³ supervision')
     layout=p.add_mutually_exclusive_group()
@@ -54,6 +55,8 @@ def main() -> None:
     p.add_argument('--resume',action='store_true')
     p.add_argument('--stop-after',type=int)
     a=p.parse_args()
+    if a.region_swiglu and not a.region_attention:
+        p.error('--region-swiglu requires --region-attention')
     flow=a.codec is not None
     epochs=a.epochs if a.epochs is not None else (320 if flow else 140)
     fine=a.fine is not None
@@ -118,7 +121,10 @@ def main() -> None:
         noises=torch.randn((4,*targets.shape),generator=validation_rng).to(device)
         if a.region_attention:
             cfg['region_attention']=True
-        net=(ShapeFlow(width) if vector else FormFlow(width, attention=a.region_attention)).to(device)
+        if a.region_swiglu:
+            cfg['region_swiglu']=True
+        net=(ShapeFlow(width) if vector else FormFlow(
+            width, attention=a.region_attention, region_swiglu=a.region_swiglu)).to(device)
         average=copy.deepcopy(net).eval().requires_grad_(False)
         rate=.00045 if vector else .00065
         del codec

@@ -90,9 +90,27 @@ class FiLMBlock(nn.Module):
         return x+self.body((1+gain)*self.norm(x)+bias)
 
 
+# Adapted from Transformers 4.57.6 modeling_dinov2.py, Apache-2.0.
+# Copyright 2023 Meta AI and The HuggingFace Inc. team. All rights reserved.
+# See third_party/transformers/LICENSE. GENESIS fuses the second pre-norm
+# residual, SwiGLU and LayerScale, omits drop path and starts at identity.
+class RegionFeedForward(nn.Module):
+    def __init__(self, channels: int):
+        super().__init__()
+        hidden = (4 * channels * 2 // 3 + 7) // 8 * 8
+        self.norm = nn.LayerNorm(channels, eps=1e-6)
+        self.weights_in = nn.Linear(channels, 2 * hidden)
+        self.weights_out = nn.Linear(hidden, channels)
+        self.gain = nn.Parameter(torch.zeros(channels))
+
+    def forward(self, tokens):
+        gate, value = self.weights_in(self.norm(tokens)).chunk(2, dim=-1)
+        return tokens + self.gain * self.weights_out(F.silu(gate) * value)
+
+
 class RegionAttention(nn.Module):
     """Exchange information among the 64 coarse locations, not all 8³ fine cells."""
-    def __init__(self, channels: int):
+    def __init__(self, channels: int, *, swiglu: bool = False):
         super().__init__()
         self.norm = nn.LayerNorm(channels)
         self.qkv = nn.Linear(channels, 3*channels)
@@ -100,19 +118,28 @@ class RegionAttention(nn.Module):
         nn.init.zeros_(self.out.weight)
         nn.init.zeros_(self.out.bias)
         self.scale = (channels//4)**-.5
+        # Keep CPU data/noise draws paired with the attention-only run.
+        self.ff = None
+        if swiglu:
+            with torch.random.fork_rng(devices=[]):
+                self.ff = RegionFeedForward(channels)
 
     def forward(self, x):
         tokens = x.flatten(2).transpose(1, 2)
         q, k, v = self.qkv(self.norm(tokens)).reshape(x.shape[0], 64, 3, 4, -1).permute(2,0,3,1,4).unbind(0)
         weights = ((q @ k.transpose(-1, -2))*self.scale).softmax(-1)
         update = self.out((weights @ v).transpose(1, 2).reshape_as(tokens))
-        return x + update.transpose(1, 2).reshape_as(x)
+        if self.ff is None:
+            return x + update.transpose(1, 2).reshape_as(x)
+        return self.ff(tokens + update).transpose(1, 2).reshape_as(x)
 
 
 class FormFlow(nn.Module):
     """Global spatial condition at 4³ and local corrections at 8³."""
-    def __init__(self,width: int=32, *, attention: bool=False):
+    def __init__(self,width: int=32, *, attention: bool=False, region_swiglu: bool=False):
         super().__init__()
+        if region_swiglu and not attention:
+            raise ValueError("region_swiglu requires region_attention")
         if width not in (16,24,32,48,64):
             raise ValueError('unsupported flow width')
         self.width=width
@@ -131,18 +158,19 @@ class FormFlow(nn.Module):
         self.head=nn.Sequential(nn.GroupNorm(8,width),nn.SiLU(),nn.Conv3d(width,LATENT,3,padding=1))
         nn.init.zeros_(self.head[-1].weight)
         nn.init.zeros_(self.head[-1].bias)
-        self.exchange = RegionAttention(2*width) if attention else nn.Identity()
+        self.exchange = RegionAttention(2*width, swiglu=region_swiglu) if attention else nn.Identity()
 
     @classmethod
     def from_checkpoint(cls, data):
-        return cls(data["width"], attention=data["config"].get("region_attention", False))
+        return cls(data["width"], attention=data["config"].get("region_attention", False),
+                   region_swiglu=data["config"].get("region_swiglu", False))
 
     def forward(self,z: torch.Tensor,t: torch.Tensor,c: torch.Tensor) -> torch.Tensor:
         phase=t[:,None]*self.freq
         text=self.text(c*8.)
         h=self.time(torch.cat([t[:,None],phase.sin(),phase.cos()],1))+text
         bias=self.spatial(text).reshape(-1,16,4,4,4)
-        x=self.inlet(torch.cat((z,self.xyz.expand(len(z),-1,-1,-1,-1)),dim=1))
+        x=self.inlet(torch.cat((z,self.xyz.expand(z.shape[0],-1,-1,-1,-1)),dim=1))
         skip=self.high(x,h)
         x=torch.cat([self.down(skip),bias],dim=1)
         for op in self.center:
