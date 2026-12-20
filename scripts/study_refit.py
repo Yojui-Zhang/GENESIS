@@ -39,9 +39,13 @@ def radial(rays, axes):
 def evaluate(folder, req, frozen):
     r = run(folder, req)
     check_receipt(r, req)
+    pin = req['pin']
+    return measure(folder, req, frozen, r, not pin['guide'] or pin['radius'] == .7)
+
+
+def measure(folder, req, frozen, r, locked):
     dest = folder/'candidate'
     pin = req['pin']
-    locked = not pin['guide'] or pin['radius'] == .7
     if locked and r['field_sha256'] != frozen['field']:
         raise ValueError('frozen geometry changed')
     if r['support']['max_shift'] > req['wall']['allowance']:

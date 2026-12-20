@@ -116,6 +116,16 @@ bash scripts/studio.sh --review
 
 ![同一加嚴條件下的固定半軸拒絕與受限擴孔通過](studio/wf2-refit.png)
 
+### WF2 原件優先 · Phase 3 第六輪
+
+執行 `bash scripts/studio.sh --review`，選「WF2 原件優先」。A 直接引導擴孔，B 先驗原件，兩側使用相同銷、孔心和補強限制。切換「XY 截面」可比較實測孔形。
+
+- 預設種子 29、半徑 1.15、間隙 0.06。B 用 96 邊量規保留半軸 2.9 × 1.2。A 的短半軸增加至約 1.313 格。
+- 換種子 17，按「生成對照」，B 確認干涉後重算。擴孔上限調到 0 時 B 拒絕。勾選「限額測試」再生成時應顯示未驗證。
+- B 的兩次檢查共用接觸限額，回執中 total_triangle_tests 是累計數，若有重算，original_attempt 保存第一次的檢查。兩側結果都不會寫入世界。
+
+![直接擴孔與原件優先對照](studio/wf2-original-first.png)
+
 ![條件孔形](studio/e5-pair-0.png)
 ![截面檢查](studio/e5-section.png)
 ![偏心破壁與補強](studio/e5-pair-4.png)

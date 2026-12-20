@@ -26,7 +26,8 @@ struct Work {
     long long tests=0;
     int probes=0;
     void tick() {
-        if(++tests>opt.max_tests)throw std::length_error("collision test budget exhausted");
+        if(tests>=opt.max_tests)throw std::length_error("collision test budget exhausted");
+        ++tests;
     }
 };
 struct Box {

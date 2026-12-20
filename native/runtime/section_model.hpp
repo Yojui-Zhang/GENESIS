@@ -28,7 +28,7 @@ struct Spec {
     explicit Spec(const Json::Value& req) {
         for(const auto& k:req.getMemberNames())
             check(k=="format" || k=="seed" || k=="height" || k=="profile" || k=="axes" ||
-                  k=="center" || k=="max_tests" || k=="detail" || k=="pin" || k=="wall",
+                  k=="center" || k=="original_first" || k=="max_tests" || k=="detail" || k=="pin" || k=="wall",
                   "unknown section attribute");
         check(req["format"]=="section-request-v1","unsupported section request");
         check(req["seed"].isInt(),"expected seed");
@@ -61,6 +61,10 @@ struct Spec {
         }
         check(detail=="coarse" || ((profile=="scaled" || profile=="analytic") && (detail=="uniform" || detail=="adaptive")),
               "invalid detail policy for profile");
+        if(req.isMember("original_first"))
+            check(req["original_first"].isBool() && req["original_first"].asBool() &&
+                  req.isMember("pin") && req.isMember("wall") && detail=="adaptive",
+                  "original_first requires adaptive pin and wall checks");
         if(req.isMember("wall")){
             wall=req["wall"];
             check(profile=="scaled" && wall.isObject() && wall.size()==3 && wall["guide"].isBool(),

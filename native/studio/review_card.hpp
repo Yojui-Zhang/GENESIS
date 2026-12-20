@@ -198,10 +198,17 @@ public:
         QString note=axes.isEmpty()?"無開孔":("半軸 "+pairText(axes,3));
         if(s.contains("min_wall"))note+="    ·    最薄壁 "+number(s["min_wall"].toDouble(),3)+" 格";
         if(!pass)note+="    ·    隔離";
+        auto original=r["original_attempt"].toObject();
+        if(r.contains("total_triangle_tests")){
+            note+=QString("    ·    %1 邊").arg(r["gauge_sides"].toInt());
+            if(!original.isEmpty())note+="重算";
+            else if(pass)note+="保留";
+        }
         detail->setText(note);
         trace->setText(QString("%1    ·    %2 次查詢    ·    %3 ms    ·    %4 MiB")
             .arg(pass?QString("%1 面").arg(r["faces"].toInt()):status)
-            .arg(r["coarse_queries"].toInt()+r["detail_queries"].toInt())
+            .arg(r["coarse_queries"].toInt()+r["detail_queries"].toInt()+
+                 original["coarse_queries"].toInt()+original["detail_queries"].toInt())
             .arg(number(r["elapsed_ms"].toDouble(),1)).arg(number(r["peak_kib"].toDouble()/1024,1)));
     }
 };

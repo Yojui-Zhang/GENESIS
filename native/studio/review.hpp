@@ -19,6 +19,7 @@ class Review final : public QWidget {
 
     bool busy=false;
     int kind() const {return mode->currentData().toInt();}
+    bool originalFirst() const {return mode->currentIndex()==9;}
     void display(){
         for(auto c:{a,b}) c->display(slice->isChecked(),wire->isChecked(),overlay->isChecked());
     }
@@ -29,7 +30,7 @@ class Review final : public QWidget {
     void preset(){
         int k=kind(),p=mode->currentIndex();
         const bool wall=k==4 || k==6;
-        seed->setCurrentIndex(p==6?1:0);
+        seed->setCurrentIndex(p==6 || originalFirst()?1:0);
         height->setCurrentIndex(k==1?2:k==4 || k==5 || p==6?1:0);
         h->setValue(9);
         x->setValue(k==0 || wall?2.9:k==3?1.6:2);
@@ -52,6 +53,7 @@ class Review final : public QWidget {
             "固定孔位和半軸。B 允許局部改變外輪廓。中央截面要求最薄壁 0.75 格。",
             "OFFLINE   已知服裝薄片重建。橙色為較大位移，最大色階為 ¼ 格。",
             "同一銷與外壁補強條件。A 固定半軸，B 可有限擴孔。兩側都須通過壁厚與量規檢查。"}[k]);
+        if(originalFirst())hint->setText("A 直接引導擴孔。B 先驗原件，必要時細分量規。確認干涉才可重算，兩次共用限額。");
         reset();
     }
     Object request(bool candidate){
@@ -64,8 +66,9 @@ class Review final : public QWidget {
         if(!fixed)r["axes"]=Array{x->value(),y->value()};
         if(k>=2)r["detail"]=k==2 && !candidate?"uniform":"adaptive";
         if(k>=3)r["pin"]=Object{{"radius",pin->value()},{"gap",gap->value()},
-            {"growth",k==4?0.:growth->value()},{"guide",k!=4 && candidate}};
+            {"growth",k==4?0.:growth->value()},{"guide",k!=4 && (candidate || originalFirst())}};
         if(k==4 || k==6)r["wall"]=Object{{"minimum",.75},{"allowance",allowance->value()},{"guide",k==6 || candidate}};
+        if(originalFirst() && candidate)r["original_first"]=true;
         if(limit->isChecked())r["max_tests"]=1;
         return r;
     }
@@ -98,8 +101,8 @@ class Review final : public QWidget {
         if(busy)return;
         busy=true;controls->setEnabled(false);go->setEnabled(false);
         const int k=kind();
-        a->begin(QStringList{"固定截面","最近高度","均勻取樣","只驗證","外壁鎖定","均勻分配","固定半軸"}[k]);
-        b->begin(QStringList{"條件截面","指定高度","孔壁集中取樣","間隙引導","允許補強","殘差分配","受限擴孔"}[k]);
+        a->begin(originalFirst()?"直接引導":QStringList{"固定截面","最近高度","均勻取樣","只驗證","外壁鎖定","均勻分配","固定半軸"}[k]);
+        b->begin(originalFirst()?"原件優先":QStringList{"條件截面","指定高度","孔壁集中取樣","間隙引導","允許補強","殘差分配","受限擴孔"}[k]);
         try{
             if(k==5){sheets();return;}
             sha=pinFor("configs/studio_sections.sha256","workspace/ed/section-model/manifest.json");
@@ -166,11 +169,12 @@ class Review final : public QWidget {
         }else next();
     }
     void next(){
-        if(++step==14){QCoreApplication::quit();return;}
-        mode->setCurrentIndex(step>=11?8:step==10?2:step<=7?step:0);preset();
+        if(++step==17){QCoreApplication::quit();return;}
+        mode->setCurrentIndex(step>=14?9:step>=11?8:step==10?2:step<=7?step:0);preset();
         if(step==12)growth->setValue(0);
         if(step==13)pin->setValue(1.85);
-        if(step==8)limit->setChecked(true);
+        if(step==15)seed->setCurrentIndex(0);
+        if(step==8 || step==16)limit->setChecked(true);
         if(step==10){
             seed->setCurrentIndex(2);height->setCurrentIndex(2);h->setValue(11.5);
             x->setValue(2.35);y->setValue(1.45);dx->setValue(.35);dy->setValue(-.25);
@@ -208,8 +212,8 @@ public:
         auto heading=[](QString text){return label(text,"font-size:14px;font-weight:600;color:#76dac4");};
         form->addWidget(heading("01     對照案例"));
         QStringList names{"E2l    圓孔與長孔","E2m  高度控制","E3b   孔壁細節","E4a   軸銷配合",
-                          "E4b   偏心破壁","E4a   尺寸鎖定","E4a   引導後仍干涉","E3a   服裝薄片  /  離線","WF2  換銷再生成"};
-        const int kinds[]={0,1,2,3,4,3,3,5,6};
+                          "E4b   偏心破壁","E4a   尺寸鎖定","E4a   引導後仍干涉","E3a   服裝薄片  /  離線","WF2  換銷再生成","WF2  原件優先"};
+        const int kinds[]={0,1,2,3,4,3,3,5,6,6};
         for(int i=0;i<names.size();++i)mode->addItem(names[i],kinds[i]);
         form->addWidget(mode);form->addWidget(hint);hint->setStyleSheet("color:#a6bbcb;padding:4px 0");
         form->addWidget(heading("02     結構條件    /    格距"));

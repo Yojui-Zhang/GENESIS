@@ -1,6 +1,7 @@
 // Isolated G2 Studio diagnostics. No world writer, no implicit fallback.
 #include "section_detail.hpp"
 #include "section_wall.hpp"
+#include "axial_channel.hpp"
 #include <chrono>
 #include <iostream>
 
@@ -62,7 +63,13 @@ bool validate(const Mesh& mesh,const Spec& spec,contact::Options& opt,JsonV& res
     result["status"]="PASS";
     return true;
 }
-void evaluate(Models& model,const Spec& spec,const Gauge& gauge,const fs::path& dir,JsonV& result) {
+void evaluate(Models& model,const Spec& spec,const Gauge& gauge,const fs::path& dir,JsonV& result,
+              contact::Options& opt,bool adaptive) {
+    if(spec.profile!="solid") for(double a:spec.axes) result["effective_axes"].append(a);
+    if(gauge.enabled){
+        result["gauge_radius"]=gauge.outer;
+        result["gauge_sides"]=Sides;
+    }
     auto solid=model.solid(spec);
     const double minimum=support(solid,spec,result);
     auto field=model.edit(spec,solid);
@@ -70,8 +77,6 @@ void evaluate(Models& model,const Spec& spec,const Gauge& gauge,const fs::path& 
     result["coarse_queries"]=spec.profile=="solid"?0:XY;
     result["detail_queries"]=0;
     result["samples_per_axis"]=N;
-    contact::Options opt;
-    opt.max_tests=spec.tests;
     Mesh mesh;
     try{
         mesh=extractCoarse(field);
@@ -93,11 +98,37 @@ void evaluate(Models& model,const Spec& spec,const Gauge& gauge,const fs::path& 
         if(opt.max_tests<=0){
             result["status"]="UNVERIFIED";result["reason"]="contact budget exhausted";return;
         }
-        auto pin=gauge.envelope(spec.center);
+        int sides=Sides;
+        bool blocked=false;
+        if(adaptive){
+            const double free=layer::channel(mesh,spec.center[0]*Pitch,spec.center[1]*Pitch);
+            result["channel_radius"]=free;
+            result["channel_faces"]=Json::UInt64(mesh.faces.size());
+            blocked=free-gauge.required*Pitch<=1e-10;
+            if(!blocked && free-gauge.outer*Pitch<=1e-10){
+                sides=96;
+                result["gauge_sides"]=sides;
+                result["gauge_radius"]=outerRadius(gauge.required,sides);
+                if(free-result["gauge_radius"].asDouble()*Pitch<=1e-10){
+                    result["status"]="UNVERIFIED";
+                    result["reason"]="insufficient gauge resolution";
+                    return;
+                }
+            }
+        }
+        auto pin=pinEnvelope(spec.center,Pitch,result["gauge_radius"].asDouble(),sides,false);
         auto& checkPin=result["pin_check"]=testGauge(mesh,pin,opt);
         if(!contact::passed(checkPin)){
             result["status"]=checkPin["status"];
             result["reason"]=checkPin.get("incomplete","pin clearance conflict");
+            if(adaptive && blocked && checkPin["penetrating_pairs"].asInt()==1 &&
+               checkPin["self_intersecting_links"].asInt()==0 && checkPin["unverified"].asInt()==0)
+                result["confirmed_conflict"]=true;
+            return;
+        }
+        if(blocked){
+            result["status"]="UNVERIFIED";
+            result["reason"]="inconsistent axial clearance";
             return;
         }
         auto folder=dir/"gauge";
@@ -119,8 +150,9 @@ int main(int argc,char** argv) try {
     const auto req=layer::loadJson(argv[3]);
     Spec spec(req);
     JsonV result;
-    Gauge gauge(spec,req,result);
-    if(spec.profile!="solid") for(double a:spec.axes) result["effective_axes"].append(a);
+    const bool adaptive=req.isMember("original_first");
+    Spec guided=spec;
+    Gauge gauge(guided,req);
     check(!fs::is_symlink(argv[4]),"invalid output path");
     layer::Stage stage(argv[4]);
     Ort::Env env(ORT_LOGGING_LEVEL_ERROR,"genesis-sections");
@@ -130,7 +162,24 @@ int main(int argc,char** argv) try {
     result["backend"]="onnxruntime-cpu-f32";result["threads"]=2;
     result["scope"]="isolated static geometry";result["world_commit"]=false;
     result["meters_per_unit"]=JsonV();result["grid_pitch"]=Pitch;
-    evaluate(model,spec,gauge,stage.path,result);
+    contact::Options budget;
+    budget.max_tests=spec.tests;
+    JsonV attempt;
+    evaluate(model,adaptive?spec:guided,gauge,stage.path,attempt,budget,adaptive);
+    if(adaptive){
+        if(attempt.get("confirmed_conflict",false).asBool() && guided.axes!=spec.axes){
+            if(budget.max_tests>0){
+                result["original_attempt"]=std::move(attempt);
+                attempt=JsonV();
+                evaluate(model,guided,gauge,stage.path,attempt,budget,true);
+            }else{
+                attempt["status"]="UNVERIFIED";
+                attempt["reason"]="contact budget exhausted before refit";
+            }
+        }
+        result["total_triangle_tests"]=Json::Int64(spec.tests-budget.max_tests);
+    }
+    for(const auto& k:attempt.getMemberNames())result[k]=std::move(attempt[k]);
     result["elapsed_ms"]=std::chrono::duration<double,std::milli>(Clock::now()-start).count();
     layer::report(stage.path,result);
     stage.commit();

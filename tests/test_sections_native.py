@@ -151,3 +151,42 @@ def test_wall_support_requires_outside_permission(native, tmp_path, seed, height
     for bad in (dict(minimum=0), dict(allowance=1.1), dict(guide=2), dict(overwrite=True)):
         wall = dict(minimum=.75, allowance=1, guide=True) | bad
         assert raw(native, tmp_path, spec | {"wall": wall}).returncode == 1
+
+
+def test_original_first_budget_and_lock(native, tmp_path):
+    from study_original_first import budget
+
+    req = native.request(17, 'flat', (2.9, 1.2), (1, 0), detail='adaptive', original_first=True,
+                         wall=dict(guide=True, minimum=.75, allowance=1),
+                         pin=dict(guide=True, growth=.35, radius=1.15, gap=.06))
+    result = native.run(tmp_path/'full', req)
+    first = result['original_attempt']
+    assert result['status']=='PASS' and first['confirmed_conflict']
+    total = budget(result)
+    used = 80000000-result['coarse_check']['static']['max_tests']
+    assert 0 < used < total
+    for cap in (1, used, used+1, total-1):
+        limited = native.run(tmp_path/f'limit-{cap}', req | dict(max_tests=cap))
+        assert limited['status']=='UNVERIFIED' and budget(limited)==cap
+        assert ('original_attempt' in limited) == (cap>used)
+    locked = native.run(tmp_path/'locked', req | dict(pin=req['pin'] | dict(growth=0)))
+    assert locked['status']=='FAIL' and 'original_attempt' not in locked
+    assert locked['field_sha256']==first['field_sha256']
+    # Positive circular clearance, but smaller than the 96-side vertex overshoot.
+    tight = first['channel_radius']/result['grid_pitch']-.06-.0001
+    unknown = native.run(tmp_path/'unknown', req | dict(pin=req['pin'] | dict(radius=tight)))
+    assert unknown['status']=='UNVERIFIED' and unknown['reason']=='insufficient gauge resolution'
+    assert 'original_attempt' not in unknown and 'pin_check' not in unknown
+
+
+def test_original_first_preserves_tight_bore(native, tmp_path):
+    from study_original_first import budget
+
+    req = native.request(29, 'flat', (2.9, 1.2), (1, 0), detail='adaptive',
+                         wall=dict(guide=True, minimum=.75, allowance=1),
+                         pin=dict(guide=True, growth=.35, radius=1.15, gap=.06))
+    original = native.run(tmp_path/'base', req | dict(pin=req['pin'] | dict(radius=.7)))
+    kept = native.run(tmp_path/'preserved', req | dict(original_first=True))
+    assert kept['status']=='PASS' and kept['gauge_sides']==96 and 'original_attempt' not in kept
+    assert kept['mesh_sha256']==original['mesh_sha256'] and budget(kept)>0
+    assert raw(native, tmp_path, req | dict(original_first='yes')).returncode==1
