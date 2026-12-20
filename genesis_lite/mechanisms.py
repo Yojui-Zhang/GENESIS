@@ -87,3 +87,30 @@ def classify_onsets(keep):
         return np.where(n == 1, mask.argmax(1), np.where(n == 0, -2, -1))
 
     return classify(keep), classify(coarse)
+
+
+def onset_intervals(t, observed, bound):
+    """Conditional T60 height intervals (m), one column per ONSET_NAMES entry.
+
+    For compatible samples the LP dual expresses height as a linear combination
+    of the readings. An optimal basic solution uses <=3 signed weights (three
+    polynomial coefficients). Enumerate the triples and intersect their bounds.
+    Incompatible hypotheses have NaN endpoints, never an interpolated gap.
+    """
+    keep, corrected, _ = _compatible(t, observed, bound, onset_offsets)
+    matrix = design(np.asarray(t, float))
+    triples = np.array(list(combinations(range(len(t)), 3)))
+    weights = np.zeros((len(triples), len(t)))
+    weights[np.arange(len(triples))[:, None], triples] = np.linalg.solve(
+        matrix[triples].transpose(0, 2, 1), np.array([1., 1., .5])[:, None])[..., 0]
+    radius = bound*np.abs(weights).sum(axis=1)
+    projected = corrected[keep] @ weights.T
+    offset = onset_offsets(np.array([1.]))[np.nonzero(keep)[1], 0]
+    lo = (projected-radius).max(axis=1)+offset
+    hi = (projected+radius).min(axis=1)+offset
+    if not np.isfinite([lo, hi]).all() or np.any(lo > hi+1e-9):
+        raise ArithmeticError('inconsistent height bounds')
+    lower = np.full(keep.shape, np.nan)
+    upper = np.full_like(lower, np.nan)
+    lower[keep], upper[keep] = np.minimum(lo, hi), np.maximum(lo, hi)
+    return lower, upper

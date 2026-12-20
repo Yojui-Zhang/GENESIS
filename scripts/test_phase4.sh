@@ -8,6 +8,8 @@ if [[ $# == 1 && $1 == --budgets ]]; then
     study=study_budgets
 elif [[ $# == 1 && $1 == --timing ]]; then
     study=study_timing
+elif [[ $# == 1 && $1 == --bounds ]]; then
+    study=study_bounds
 elif (( $# )); then
     exit 2
 fi
