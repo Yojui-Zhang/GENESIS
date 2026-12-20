@@ -1,0 +1,53 @@
+#include "history.hpp"
+#include <future>
+#include <iostream>
+using namespace sandbox;
+template<class F> void reject(F f){
+    try{f();}catch(const std::exception&){return;}
+    throw std::runtime_error("unexpected acceptance");
+}
+int main(){
+    QTemporaryDir tmp;
+    require(tmp.isValid(),"temp");
+    auto path=tmp.filePath("world.db");
+    History a(path,"probe"), b(path,"probe");
+    for(int i=1;i<=100;i++){
+        auto race=[i](History& h,QByteArray key){
+            try{h.submit(key+QByteArray::number(i),i,i,i);return 1;}
+            catch(const std::runtime_error& e){require(QByteArray(e.what())=="stale revision","unexpected conflict");return 0;}
+        };
+        auto x=std::async(std::launch::async,race,std::ref(a),"a");
+        int y=race(b,"b");
+        require(x.get()+y==1,"race");
+    }
+    reject([&]{a.submit("failure",101,101,125,{},true);});
+    require(b.head()==101,"rollback");
+    a.submit("advance",101,101,600);
+    a.submit("gravity",102,102,600,0.);
+    a.submit("future",103,103,3600);
+    auto old=a.read(104);
+    for(int i=0;i<1000;i++)require(a.observe(104,i%600).g==-9.81,"past");
+    require(a.head()==104 && a.read(104).digest==old.digest && a.observe(104,601).g==0,"observation");
+    require(a.submit("fork",104,104,300,-2.)==105,"fork");
+    require(b.submit("fork",104,104,300,-2.)==105,"retry");
+    reject([&]{a.submit("fork",104,104,300,-3.);});
+    reject([&]{a.submit("bad",105,105,300,NAN);});
+    a.submit("new",105,105,800);
+    History reopened(path,"probe");
+    require(reopened.observe(106,601).g==-2 && reopened.observe(104,601).g==0,"history");
+    reject([&]{History wrong(path,"other");});
+    for(int n:{600,3600,36000}){
+        History h(":memory:","sim");
+        auto id=h.submit("run",1,1,n);
+        for(int i=0;i<=n;i++){
+            auto truth=hash(State{}.at(i).bytes());
+            for(int hz:{0,15,30,60,120,-1}){
+                if(hz<0 ? i%7>1 : !hz || (i*hz)%60)continue;
+                for(int j=0;j<8*(hz==120?2:1);j++)
+                    require(hash(h.observe(id,i).bytes())==truth,"sampling");
+            }
+        }
+        require(h.head()==2,"writes");
+    }
+    std::cout<<"history PASS\n";
+}
