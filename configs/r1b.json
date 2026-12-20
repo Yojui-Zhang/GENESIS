@@ -1,0 +1,19 @@
+{
+  "schema": "g2-r1b-inputs-v1",
+  "sha256": {
+    "configs/household.json": "8cdf64da1a06275e31382614e9ed5aad65e4537e80486ab199a8fb1f0251a1bb",
+    "configs/household.lock.json": "23ed4b0187ec199a48fe55d636613b20d2211f618f5ec02ddddaf8af1687f41a",
+    "configs/household_prompts.json": "01e341699c5ef0aa0005daaf813fc5a6d0301933d0b9c843fd6dad647295e16e",
+    "configs/clip_eval.lock.json": "de8a97dfa4dbf35640e4f66569d56acc816e27bfcd446f41d039caf337874f42",
+    "workspace/p2/form_data/manifest.json": "1418217fcaab38ab644dd0bb2c9df1f72879b5b990b62d62c18122a8cfb886ff",
+    "workspace/p2/fields64/manifest.json": "51b6125bbf555af704679193cad252de820a5e84473f9a3837865c1d1dd16a3b",
+    "workspace/p2/reference/results.json": "1e8747a5fc9914760fcb5d321ceaf1c11beba4da96590ab0e484a7a7cca0fd9c",
+    "workspace/p4/patches17/best.pt": "8c4c81b7aeac4cc657c63c0eaf1d097fba3c9f542199a7297e170d2d5bf899aa",
+    "workspace/p5/attention17/best.pt": "8107b8a59d70469f61dfdefac95fbbbd5a28b368b708ae634d64fb933388a761",
+    "workspace/p5/test_control/results.json": "a14971610dc9348f45563d9eb9a6972227880cef5621f89f96f9ea497dff056f",
+    "workspace/p5/test/results.json": "6ee44c87bf418c4f272b9c6d1114bd2cce24b5e5e185f44065b227a29d4d4725",
+    "workspace/production-wtjButX4/train/production.pt": "90eff3ecd63116580c088d4eabefa96d6a6927a42a3baa64b2e794265ea073e6",
+    "workspace/p2/study/wide17/best.pt": "22fa1b57b67bfbd9a26d3e8dc55ea77f1945b081a692759aab929f5ec5e5e37c",
+    "workspace/p2/study/feedback17/best.pt": "4c2a65e460acc8797d5a6853ca26a62945a450b7215786432d515f5a86db4bc6"
+  }
+}
