@@ -1,5 +1,26 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+## E5 · 造物驗收
+
+在本機專案根目錄執行。Linux x86-64、C++17、Qt5 Widgets/OpenGL、jsoncpp、桌面 GL 及現有原生工具與 ONNX Runtime。若缺執行檔，先跑 `bash scripts/build_runtime.sh` 和 `bash scripts/build_sections.sh`。模型與研究資料未上傳，單獨 clone 不含本機證據。第一個摘要固定模型，第二個固定完整重播所需的五份評分表。使用既有凍結資料，勿為不同權重重寫摘要。
+
+```bash
+sha256sum -c configs/studio_sections.sha256 configs/studio_review.sha256
+bash scripts/studio.sh --review
+```
+
+1. 開啟後先看 E2l 固定孔與條件孔。換 E2m 指定高度或 E3b 孔壁細節，修改參數後點「生成對照」。左鍵拖曳旋轉、右鍵平移、滾輪縮放。兩窗共用相機，可切換頂面、正面、線框與 XY 截面。
+2. 選 E4b 偏心破壁，比較保持外框與允許局部補強的差異。開啟量規查看 E4a 軸銷，再試尺寸鎖定與引導後仍干涉。勾「限額測試」觀察預算不足。拒絕的粗場切片只能診斷，不可視為合格表面。
+3. E3a 是 OFFLINE 已知薄片重建，20 件 × 3 種子。其餘案例以 C++ CPU 執行限定形狀的條件生成與數值約束。灰模不代表材質能力，靜態間隙不代表動態安全。未驗收自由提示詞、承重、任意物件泛化或 G2 正式出口。
+
+每次原生比較存至新的 `workspace/studio/review-<uuid>/`。保留兩份輸入 `0.json`、`1.json`，子目錄的報告、粗場與通過的網格，以及 `comparison.json`。不寫入世界。關閉後用 `bash scripts/studio.sh` 回到原入口，或用 `--study workspace/ed/e2k/scores.json` 回看 E2k。詳見 [實驗與回歸紀錄](G2_SECTIONS.md)。
+
+![條件孔形](studio/e5-pair-0.png)
+![截面檢查](studio/e5-section.png)
+![偏心破壁與補強](studio/e5-pair-4.png)
+
+## 歷史對照
+
 > E2k 執行 `bash scripts/studio.sh --study workspace/ed/e2k/scores.json`。預設 17/flat-bored-0，切換 local 與 calibrated 比較高度，用「頂面」核對孔洞。高柱是未改動的對照。校正係數由固定扁平訓練類估計，偏心結果在各組 shifted。見 [E2k](G2_ED.md)。
 
 > E2j 執行 `bash scripts/studio.sh --study workspace/ed/e2j/scores.json`。選 17/tall-bored-0，切換 delta 與 local，點「頂面」檢視中央孔。17/flat-bored-0 可見比例退步。local 使用已知軸心與訓練所得單一直孔截面，僅供離線診斷。平移附加案例保存在 scores.json 的 shifted 及 local-種子/shift-高度 目錄，未列在選單。見 [E2j](G2_ED.md)。

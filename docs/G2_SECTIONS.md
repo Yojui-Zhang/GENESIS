@@ -151,3 +151,29 @@ E3b 過關則固定 adaptive，否則固定 coarse。對比同一種子、原始
 - 一個原生入口，雙窗同相機。可改種子、孔形、偏心、高度、軸銷、間隙與允許改動，實際再推理。E3a 薄片重建另標 OFFLINE。通過、拒絕、未知、錯誤分開。診斷可顯示拒絕原因與隔離場，不得寫世界或宣稱 G2 過關。
 - 先對最終 C++ runner 做凍結輸出回歸，E2n 282、修正後 E3b 459、E4a 288、E4b 162，共 1191 件，狀態、粗場、通過的網格和量規須逐位元一致。逐一核對 E3a 60 對本機診斷網格。這是整合重播，無訓練、無重選門檻。CPU 單序列，20 秒／件、每次原生峰值 256 MiB，總 30 分鐘，保留摘要及錯誤，磁碟 1 GiB。
 - 以 Xvfb、軟體 OpenGL 和真實 Qt 互動驗 E2l、E2m、E3a、E3b、E4a、E4b、切換相機、截面與線框、限額未知、鎖定、拒絕及同請求重播，保留實際擷取與報告。每輪 GUI 至多 20 對、5 分鐘、256 MiB。重驗 E0 摘要與原操作、相關及跨域回歸。交付時停止於 E5 等待發起人評閱，不自動開始 E6。
+
+## E5 實測 · 已交付，等待操作評閱
+
+[啟動、操作與實際截圖](STUDIO.md)。原生入口 52e1246。重播逐項核對狀態、原因、場、網格、量規、拓撲、查詢次數及靜態與接觸稽核（排除時間）。以下是不同對照臂的合計，包含刻意設計的反例，不可用合計估計生成成功率。
+
+|組別|通過|拒絕|與凍結證據不符|
+|---|---:|---:|---:|
+|E2n|279|3|0|
+|E3b shared|450|9|0|
+|E4a|107|181|0|
+|E4b|146|16|0|
+|總計|982|209|0|
+
+- 本機 `workspace/ed/e5-accept/scores.json`，SHA-256 `b199d23c19a90ec72e20840786e9521a1e16347ffa6f2007a0353d8d41a7c428`。197.48 秒，單件原生回報峰值最高 39288 KiB。另驗 E3a 離線 60 對的來源、量測網格與收據摘要。第一次比對 E2n 282 件缺舊格式查詢計數，確認差異僅此兩鍵後按既有實心 0、孔 576、細節 0 還原期望值。兩次中斷不計為通過，最終全量從頭重播。
+- Qt 實測 `workspace/studio/e5-QwEDmP96/actions.log` 與同層 screens。10 對原生、1 對離線、13 張擷取。含拒絕、限額未知、相同輸入重播。pair-10 手動指定條件種子 43、中心 (0.35, −0.25)、半軸 (2.35, 1.45)、高度 11.5。直徑目標 (4.70, 2.90)，均勻取樣 (4.509, 2.886)，自適應 (4.709, 2.921)。兩者實測高度都是 11.755，第二軸誤差也略增，不能將平均改善視為逐軸精確控制。
+- E0 回歸 `workspace/studio/check-5FdmzCLr` 通過。沙箱內 TestClient 逾時，停止該次測試，主機完整回歸 287 通過，1 則 Starlette 棄用警告。原始 E0 入口與 115c6f1 歷史基準可供回看。沒有寫入正式世界，未啟動 E6。評閱後才決定是否進入獨立確認。
+
+使用新目錄重播，已有目錄時請換名。介面測試需要 Xvfb 與 Mesa。
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 VTK_SMP_MAX_THREADS=2
+timeout 1800 .venv/bin/python scripts/verify_review.py workspace/ed/e5-recheck
+bash scripts/test_review.sh
+bash scripts/test_studio.sh --e0
+GENESIS_TEST_CROSSINGS=build/ed/runtime/genesis-crossings bash scripts/test.sh
+```
