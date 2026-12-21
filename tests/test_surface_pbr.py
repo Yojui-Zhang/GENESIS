@@ -57,3 +57,55 @@ def test_pbr_manifest_and_preserved_output(tmp_path):
     run_missing = subprocess.run([BIN, tmp_path/"absent", sha, bad], capture_output=True, timeout=15)
     assert run_missing.returncode == 1 and not bad.exists()
     assert digest(samples) == old
+
+
+@pytest.mark.skipif(not BIN.is_file(), reason="build genesis-pbr-probe first")
+def test_normal_mirror_repeat_and_rejection(tmp_path):
+    # Shared edge split into two UV islands, with opposite tangent signs.
+    obj, uv, atlas, frame, normal, manifest = [
+        tmp_path/name for name in ("mesh.obj", "uv.f64", "atlas.u8",
+                                    "frames.f64", "normal.u8", "parts.txt")]
+    obj.write_text("v 0 0 0\nv 1 0 0\nv 1 1 0\nv 0 0 0\nv 1 1 0\nv 0 1 0\nf 1 2 3\nf 4 5 6\n")
+    np.repeat([[.25, .5], [.75, .5]], 3, axis=0).astype("<f8").tofile(uv)
+    frames = np.tile(np.array([0, 0, 1, 1, 0, 0, 1], "<f8"), (6, 1))
+    frames[3:, 6] = -1
+    frames.tofile(frame)
+    with atlas.open("xb") as f:
+        f.truncate(2048*2048*5)
+    with normal.open("xb") as f:
+        f.truncate(2048*2048*3)
+        # Rotation by pi/2 after doubling U and translation by (-.25, .125).
+        # Both islands wrap to (.25, .625), preserving distinct orientations.
+        f.seek((1280*2048+512)*3)
+        f.write(bytes([128, 255, 255]))
+
+    def pin():
+        manifest.write_text(f"asset {'a'*64} {digest(obj)} {digest(uv)} {digest(atlas)} 1\n"
+                            f"panel 2\n{digest(frame)} {digest(normal)} 2 1 {np.pi/2} -.25 .125\n")
+        return digest(manifest)
+
+    def run(sha, error=None):
+        dest = tmp_path/("bad" if error else "ok")
+        proc = subprocess.run([BIN, tmp_path, sha, dest, "--normals"], timeout=15,
+                              capture_output=True, text=True)
+        if error:
+            assert proc.returncode == 1 and error in proc.stderr and not dest.exists()
+            assert not list(tmp_path.glob("*.stage-*"))
+        else:
+            assert proc.returncode == 0, proc.stderr
+            return np.fromfile(dest/"samples.f64", "<f8").reshape(3, 2, 25)
+
+    sha = pin()
+    data = run(sha)
+    v = np.array([1, 255, 255])/np.linalg.norm([1, 255, 255])
+    np.testing.assert_allclose(data[0, :, -3:], [v, v*[1, -1, 1]], atol=1e-12)
+    frames[0, 6] = -1
+    frames.tofile(frame)
+    run(sha, "digest mismatch")
+    run(pin(), "invalid handedness")
+    frames[:3, 6] = 1
+    frames[:3, 3:6] = 0
+    frames.tofile(frame)
+    run(pin(), "degenerate normal frame")
+    normal.rename(tmp_path/"missing")
+    run(digest(manifest), "regular file required")

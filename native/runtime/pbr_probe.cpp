@@ -1,5 +1,6 @@
 // R2c: offline, pinned, single-atlas GLB extraction only.
 #include "asset_mesh.hpp"
+#include "normal_atlas.hpp"
 #include "surface_binding.hpp"
 #include "verified_bytes.hpp"
 #include <cstring>
@@ -22,7 +23,8 @@ static double linear(unsigned char code) {
 }
 
 int main(int argc,char** argv) try {
-    check(argc==4,"directory manifest-sha output");
+    const bool normals=argc==5 && string(argv[4])=="--normals";
+    check(argc==4 || normals,"directory manifest-sha output [--normals]");
     fs::path root=argv[1];
     check(!fs::is_symlink(root),"input directory");
     const auto manifest=read(root,"parts.txt",argv[2],4096);
@@ -48,6 +50,18 @@ int main(int argc,char** argv) try {
         labels.push_back(label);
         offsets.push_back(owners.size());
         owners.insert(owners.end(),n,Owner{i,1,true});
+    }
+    NormalAtlas atlas;
+    if(normals) {
+        string basis,map;
+        check(bool(in>>basis>>map>>atlas.sx>>atlas.sy>>atlas.angle>>atlas.dx>>atlas.dy),
+              "missing normal inputs");
+        auto data=read(root,"frames.f64",basis,8<<20);
+        check(data.size()==mesh.points.size()*sizeof(NormalAtlas::Frame),"frame count");
+        atlas.frames.resize(mesh.points.size());
+        std::memcpy(atlas.frames.data(),data.data(),data.size());
+        atlas.pixels=read(root,"normal.u8",map,2048*2048*3);
+        check(atlas.pixels.size()==2048*2048*3,"normal size");
     }
     string extra;
     check(!(in>>extra) && owners.size()==count,"incomplete mapping");
@@ -85,7 +99,11 @@ int main(int argc,char** argv) try {
     using Sample=std::array<double,7>;
     size_t samples=0;
     std::vector<Sample> cache;
-    if(resources.reserve(count*sizeof(Sample))) cache.resize(count);
+    std::vector<Direction> directions;
+    if(resources.reserve(count*(sizeof(Sample)+(normals?sizeof(Direction):0)))) {
+        cache.resize(count);
+        if(normals) directions.resize(count);
+    }
     auto sample=[&](size_t i) {
         ++samples;
         auto f=faces[i];
@@ -110,11 +128,24 @@ int main(int argc,char** argv) try {
             auto& n=rest.normal;
             if(!cache.empty() && !pass) cache[i]=sample(i);
             auto [u,v,r,g,b,rough,metal]=cache.empty()?sample(i):cache[i];
-            double light=.2+.8*std::max(0.,pass==2 ? -n[0]:n[0]);
+            Direction normal{};
+            if(normals) {
+                if(directions.empty()) normal=atlas.decode(faces[i],u,v);
+                else {
+                    if(!pass) directions[i]=atlas.decode(faces[i],u,v);
+                    normal=directions[i];
+                }
+            }
+            double nx=normals ? normal.scene[0] : n[0];
+            double light=.2+.8*std::max(0.,pass==2 ? -nx:nx);
             double row[]={double(a.part),p[0],p[1],p[2],n[0],n[1],n[2],u,v,
                           r,g,b,rough,metal,pass==1?p[0]:p[1],p[2],
                           light*r,light*g,light*b};
             out.write(reinterpret_cast<const char*>(row),sizeof row);
+            if(normals) {
+                out.write(reinterpret_cast<const char*>(normal.tangent.data()),3*sizeof(double));
+                out.write(reinterpret_cast<const char*>(normal.scene.data()),3*sizeof(double));
+            }
         }
     }
     out.close();

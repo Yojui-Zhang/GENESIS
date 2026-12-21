@@ -1,4 +1,4 @@
-"""R2c. Offline adapter for six pinned, single-atlas Khronos GLBs."""
+"""R2c/d. Offline adapter for six pinned, single-atlas Khronos GLBs."""
 import argparse
 from hashlib import sha256
 from io import BytesIO
@@ -80,13 +80,36 @@ def lookup(doc, blob, key, uv):
         return np.asarray(im.convert("RGB"))[y, x].astype(float)/255
 
 
-def prepare(data, row, doc, blob, root):
+def unit(v):
+    lengths = np.linalg.norm(v, axis=-1, keepdims=True)
+    require(np.all(np.isfinite(lengths) & (lengths > 1e-12)), "degenerate frame")
+    return v/lengths
+
+
+def frame_data(doc, blob, attrs, transform, faces):
+    normal = accessor(doc, blob, attrs["NORMAL"], 3).astype(float)
+    tangent = accessor(doc, blob, attrs["TANGENT"], 4).astype(float)
+    rotation = transform[:3, :3]
+    require(np.allclose(rotation.T @ rotation, np.eye(3)) and np.linalg.det(rotation) > 0,
+            "only rigid source nodes")
+    frames = np.column_stack((normal @ rotation.T, tangent[:, :3] @ rotation.T, tangent[:, 3]))
+    # Reference operates in original node coordinates, then applies the known half turn.
+    axes = np.stack((tangent[:, :3], np.cross(normal, tangent[:, :3])*tangent[:, 3:], normal), 1)
+    basis = unit(axes[faces].mean(1))
+    handed = tangent[faces, 3]
+    require(np.all(np.abs(handed) == 1), "invalid handedness")
+    mixed = np.flatnonzero(np.any(handed != handed[:, :1], axis=1))
+    return frames, basis, int(np.all(handed < 0, axis=1).sum()), mixed
+
+
+def prepare(data, row, doc, blob, root, normals=False):
     # Trimesh builds the scene. The independent reference reads the original
     # indices and uses the known Y half-turn and translations in these six files.
     scene = trimesh.load_scene(BytesIO(data), file_type="glb", process=False)
     name = row["name"]
     require(len(doc["materials"]) == 1 and not doc.get("extensionsUsed"), "unsupported atlas")
     parts, coords, refs = [], [], []
+    frames, bases, negative, mixed = [], [], 0, []
     offset = 1
     atlas = None
     with (root/"mesh.obj").open("x") as obj:
@@ -110,6 +133,12 @@ def prepare(data, row, doc, blob, root):
             require(np.max(np.abs(uv-converted)) <= 6e-8, "UV orientation")
             # Preserve original accessor precision at texel boundaries.
             coords.append(uv)
+            if normals:
+                frame, basis, minus, bad = frame_data(doc, blob, attrs, transform, faces)
+                mixed.extend((bad + sum(n for _, n in parts)).tolist())
+                frames.append(frame)
+                bases.append(basis)
+                negative += minus
             points = trimesh.transform_points(mesh.vertices, transform)
             np.savetxt(obj, points, fmt="v %.17g %.17g %.17g")
             np.savetxt(obj, mesh.faces+offset, fmt="f %d %d %d")
@@ -120,6 +149,9 @@ def prepare(data, row, doc, blob, root):
                 atlas = np.dstack((np.asarray(mat.baseColorTexture.convert("RGB")),
                                    np.asarray(mat.metallicRoughnessTexture.convert("RGB"))[:, :, 1:3]))
                 atlas.tofile(root/"atlas.u8")
+                if normals:
+                    require(mat.normalTexture.size == (2048, 2048), "normal resolution")
+                    np.asarray(mat.normalTexture.convert("RGB")).tofile(root/"normal.u8")
             tri = ((vertices + node.get("translation", [0, 0, 0]))*[-1, 1, -1])[faces]
             a, b, c = tri.transpose(1, 0, 2)
             n = np.cross(b-a, c-a)
@@ -130,43 +162,77 @@ def prepare(data, row, doc, blob, root):
     ref = np.vstack(refs)
     rgb = srgb_to_linear(lookup(doc, blob, "baseColorTexture", ref[:, 7:9]))
     mr = lookup(doc, blob, "metallicRoughnessTexture", ref[:, 7:9])[:, 1:3]
+    extra = []
+    nx = ref[:, 4:5]
+    if normals:
+        tex = doc["materials"][0]["normalTexture"]
+        require(set(tex) == {"index"}, "unsupported normal texture settings")
+        image = doc["images"][doc["textures"][tex["index"]]["source"]]
+        with Image.open(BytesIO(chunk(doc, blob, image["bufferView"]))) as im:
+            x, y = np.floor(ref[:, 7:9].T*2048).astype(int) % 2048
+            local = unit(np.asarray(im.convert("RGB"))[y, x].astype(float)*2-255)
+        world = unit(np.einsum("ni,nij->nj", local, np.vstack(bases)))*[-1, 1, -1]
+        extra = [local, world]
+        nx = world[:, :1]
+        np.vstack(frames).astype("<f8").tofile(root/"frames.f64")
     expected = []
     for i in range(3):
-        light = .2+.8*np.maximum(0, ref[:, 4:5]*(-1 if i == 2 else 1))
-        expected.append(np.column_stack((ref, rgb, mr, ref[:, 1 if i == 1 else 2], ref[:, 3], rgb*light)))
+        light = .2+.8*np.maximum(0, nx*(-1 if i == 2 else 1))
+        expected.append(np.column_stack((ref, rgb, mr, ref[:, 1 if i == 1 else 2], ref[:, 3], rgb*light, *extra)))
     files = [digest(root/f) for f in ("mesh.obj", "uv.f64", "atlas.u8")]
     with (root/"parts.txt").open("x") as f:
         print(name, row["sha256"], *files, len(parts), file=f)
         for label, count in parts:
             print(label, count, file=f)
-    return parts, np.stack(expected)
+        if normals:
+            print(digest(root/"frames.f64"), digest(root/"normal.u8"), 1, 1, 0, 0, 0, file=f)
+    if mixed:
+        # Never score an interpolated frame for an undefined surface.
+        return parts, None, mixed
+    return parts, np.stack(expected), negative
+
+
+def check_mixed(root):
+    runs = []
+    for budget in (0, 4 << 20, 1):
+        dest = root/str(budget)
+        env = dict(os.environ, GENESIS_ORT_THREADS="1", GENESIS_SHARED_BYTES=str(budget))
+        run = subprocess.run([BIN, root, digest(root/"parts.txt"), dest, "--normals"],
+                             env=env, timeout=15, capture_output=True, text=True)
+        rejected = (run.returncode == 1 and run.stderr.strip() == "invalid handedness"
+                    and not dest.exists() and not list(root.glob("*.stage-*")))
+        runs.append(dict(budget=budget, rejected=rejected, code=run.returncode))
+    return runs
 
 
 def replay(root, parts, expected):
     runs = []
     count = expected.shape[1]
     sha = digest(root/"parts.txt")
-    for budget in (0, 4 << 20):
+    normals = expected.shape[-1] == 25
+    for budget in ((0, 4 << 20, 1) if normals else (0, 4 << 20)):
         dest = root/str(budget)
         env = dict(os.environ, GENESIS_ORT_THREADS="1", GENESIS_SHARED_BYTES=str(budget))
         start = time.monotonic()
-        subprocess.run([BIN, root, sha, dest], env=env, check=True, timeout=15)
+        subprocess.run([BIN, root, sha, dest] + (["--normals"] if normals else []), env=env, check=True, timeout=15)
         elapsed = time.monotonic()-start
         log = json.loads((dest/"report.json").read_bytes())
         sample = dest/"samples.f64"
         values = np.fromfile(sample, "<f8").reshape(expected.shape)
         error = float(np.max(np.abs(values-expected)))
-        passed = (error <= 1e-8 and elapsed <= 15 and 0 < log["peak_kib"] <= 256*1024
+        if normals:
+            log["unit_error"] = float(np.max(np.abs(np.linalg.norm(values[:, :, -3:], axis=2)-1)))
+        passed = (log.get("unit_error", 0) <= 1e-8 and error <= 1e-8 and elapsed <= 15 and 0 < log["peak_kib"] <= 256*1024
                   and log["checked"] == [p for p, _ in parts]
-                  and log["calls"] == log["samples"] == count*(1 if budget else 3)
-                  and (0 < log["bytes"] <= budget if budget else log["bytes"] == 0))
+                  and log["calls"] == log["samples"] == count*(1 if budget > 1 else 3)
+                  and (0 < log["bytes"] <= budget if budget > 1 else log["bytes"] == 0))
         runs.append(dict(budget=budget, error=error, ms=elapsed*1000, sha=digest(sample),
                          passed=passed, **log))
-    passed = all(r["passed"] for r in runs) and runs[0]["sha"] == runs[1]["sha"]
+    passed = all(r["passed"] for r in runs) and len({r["sha"] for r in runs}) == 1
     return dict(parts=parts, manifest=sha, runs=runs, passed=passed)
 
 
-def study(out):
+def study(out, normals=False):
     start = time.monotonic()
     require(trimesh.__version__ == "4.12.2" and digest(Path(gltf.__file__)) == LOADER, "loader")
     out.mkdir()
@@ -183,8 +249,20 @@ def study(out):
         else:
             root = out/name
             root.mkdir()
-            parts, expected = prepare(data, row, doc, blob, root)
-            case.update(replay(root, parts, expected))
+            try:
+                parts, expected, negative = prepare(data, row, doc, blob, root, normals)
+                if expected is None:
+                    case.update(passed=False, failure="mixed handedness", mixed_faces=negative,
+                                parts=parts, refusal_checks=check_mixed(root))
+                    cases.append(case)
+                    continue
+                case.update(replay(root, parts, expected))
+                if normals:
+                    delta = np.linalg.norm(expected[0, :, -3:]-expected[0, :, 4:7], axis=1)
+                    case.update(negative_faces=negative, mean_normal_delta=float(delta.mean()),
+                                max_normal_delta=float(delta.max()))
+            except (ValueError, subprocess.SubprocessError) as exc:
+                case.update(passed=False, failure=str(exc)[:200])
         cases.append(case)
     elapsed = time.monotonic()-start
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
@@ -192,7 +270,7 @@ def study(out):
           and [c["name"] for c in cases if "unknown" in c] == ["ToyCar"]
           and sum(len(c.get("parts", [])) for c in cases) == 8
           and all(c.get("passed") for c in cases if "unknown" not in c))
-    publish(out/"results.json", dict(binary=digest(BIN), loader=LOADER, index=INDEX_SHA,
+    publish(out/"results.json", dict(normals=normals, binary=digest(BIN), loader=LOADER, index=INDEX_SHA,
                                      cases=cases, passed=ok, seconds=elapsed, artifact_bytes=size))
     return ok
 
@@ -200,4 +278,6 @@ def study(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
-    raise SystemExit(0 if study(parser.parse_args().out) else 1)
+    parser.add_argument("--normals", action="store_true")
+    args = parser.parse_args()
+    raise SystemExit(0 if study(args.out, args.normals) else 1)
