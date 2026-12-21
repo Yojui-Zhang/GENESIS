@@ -1,0 +1,547 @@
+{
+  "c1": "7b2960d77944ac07e2cdb7647df8796e47a41748fb1cea069b83d3c94262ab02",
+  "c2": "062646330e039cee88fa235f05135890e2c53122daf988e482e130d405ef815e",
+  "fingerprint": "bcb7462a7d7ff7ff88509ddcf10c631d31818323679f8fc8eaac9bb8aad7b4bd",
+  "protocol": "98f6f47",
+  "rows": {
+    "hidden": {
+      "faults": {
+        "available": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "branch": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "cue": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "entity": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "generation": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "missing": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "order": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "outcomes": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "payload": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "receipt": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "revision": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        }
+      },
+      "metrics": {
+        "before_capture": {
+          "17": {
+            "accepted": 939,
+            "correct": 939,
+            "n": 1024,
+            "rejected": 85,
+            "wrong": 0
+          },
+          "29": {
+            "accepted": 940,
+            "correct": 940,
+            "n": 1024,
+            "rejected": 84,
+            "wrong": 0
+          },
+          "43": {
+            "accepted": 940,
+            "correct": 940,
+            "n": 1024,
+            "rejected": 84,
+            "wrong": 0
+          }
+        },
+        "clean": {
+          "17": {
+            "accepted": 939,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 85,
+            "wrong": 939
+          },
+          "29": {
+            "accepted": 940,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 84,
+            "wrong": 940
+          },
+          "43": {
+            "accepted": 940,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 84,
+            "wrong": 940
+          }
+        }
+      },
+      "seed": 74004
+    },
+    "novel": {
+      "faults": {
+        "available": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "branch": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "cue": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "entity": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "generation": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "missing": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "order": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "outcomes": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "payload": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "receipt": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "revision": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        }
+      },
+      "metrics": {
+        "before_capture": {
+          "17": {
+            "accepted": 0,
+            "n": 1024,
+            "rejected": 1024
+          },
+          "29": {
+            "accepted": 0,
+            "n": 1024,
+            "rejected": 1024
+          },
+          "43": {
+            "accepted": 0,
+            "n": 1024,
+            "rejected": 1024
+          }
+        },
+        "clean": {
+          "17": {
+            "accepted": 0,
+            "n": 1024,
+            "rejected": 1024
+          },
+          "29": {
+            "accepted": 0,
+            "n": 1024,
+            "rejected": 1024
+          },
+          "43": {
+            "accepted": 0,
+            "n": 1024,
+            "rejected": 1024
+          }
+        }
+      },
+      "seed": 74003
+    },
+    "ordinary": {
+      "faults": {
+        "available": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "branch": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "cue": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "entity": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "generation": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "missing": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "order": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "outcomes": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "payload": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "receipt": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "revision": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        }
+      },
+      "metrics": {
+        "before_capture": {
+          "17": {
+            "accepted": 921,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 103,
+            "wrong": 921
+          },
+          "29": {
+            "accepted": 930,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 94,
+            "wrong": 930
+          },
+          "43": {
+            "accepted": 924,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 100,
+            "wrong": 924
+          }
+        },
+        "clean": {
+          "17": {
+            "accepted": 921,
+            "correct": 921,
+            "n": 1024,
+            "rejected": 103,
+            "wrong": 0
+          },
+          "29": {
+            "accepted": 930,
+            "correct": 930,
+            "n": 1024,
+            "rejected": 94,
+            "wrong": 0
+          },
+          "43": {
+            "accepted": 924,
+            "correct": 924,
+            "n": 1024,
+            "rejected": 100,
+            "wrong": 0
+          }
+        }
+      },
+      "seed": 74000
+    },
+    "reversal": {
+      "faults": {
+        "available": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "branch": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "cue": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "entity": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "generation": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "missing": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "order": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "outcomes": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "payload": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "receipt": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "revision": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        }
+      },
+      "metrics": {
+        "before_capture": {
+          "17": {
+            "accepted": 1008,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 16,
+            "wrong": 1008
+          },
+          "29": {
+            "accepted": 1005,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 19,
+            "wrong": 1005
+          },
+          "43": {
+            "accepted": 1006,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 18,
+            "wrong": 1006
+          }
+        },
+        "clean": {
+          "17": {
+            "accepted": 1008,
+            "correct": 1008,
+            "n": 1024,
+            "rejected": 16,
+            "wrong": 0
+          },
+          "29": {
+            "accepted": 1005,
+            "correct": 1005,
+            "n": 1024,
+            "rejected": 19,
+            "wrong": 0
+          },
+          "43": {
+            "accepted": 1006,
+            "correct": 1006,
+            "n": 1024,
+            "rejected": 18,
+            "wrong": 0
+          }
+        }
+      },
+      "seed": 74001
+    },
+    "shift": {
+      "faults": {
+        "available": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "branch": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "cue": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "entity": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "generation": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        },
+        "missing": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "order": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "outcomes": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "payload": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "receipt": {
+          "bound": 0,
+          "context": 1024,
+          "direct": 1024
+        },
+        "revision": {
+          "bound": 0,
+          "context": 0,
+          "direct": 1024
+        }
+      },
+      "metrics": {
+        "before_capture": {
+          "17": {
+            "accepted": 17,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 1007,
+            "wrong": 17
+          },
+          "29": {
+            "accepted": 16,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 1008,
+            "wrong": 16
+          },
+          "43": {
+            "accepted": 18,
+            "correct": 0,
+            "n": 1024,
+            "rejected": 1006,
+            "wrong": 18
+          }
+        },
+        "clean": {
+          "17": {
+            "accepted": 17,
+            "correct": 17,
+            "n": 1024,
+            "rejected": 1007,
+            "wrong": 0
+          },
+          "29": {
+            "accepted": 16,
+            "correct": 16,
+            "n": 1024,
+            "rejected": 1008,
+            "wrong": 0
+          },
+          "43": {
+            "accepted": 18,
+            "correct": 18,
+            "n": 1024,
+            "rejected": 1006,
+            "wrong": 0
+          }
+        }
+      },
+      "seed": 74002
+    }
+  },
+  "rss_kib": 434512,
+  "seconds": 2.8346373529639095,
+  "sources": {
+    "genesis_lite/io.py": "a1c38e8a9f27ec3753d24e5bafcce8128265f41979ddfa8acd1a9f1b3c049a87",
+    "genesis_lite/world/recall.py": "306ed2571d0e9e4af0f057757769040394ea0750bef7553c193c23cc9d0e618e",
+    "genesis_lite/world/recall_binding.py": "5dc6eebeaed1664b956dd9ab7e24602f81f310944932b8526cbef565731b56f1",
+    "scripts/study_recall.py": "56da39498d8f1873ac7dd82ba4381befd1fafa1c75fcb25210d2cc2942d805e9",
+    "scripts/study_recall_binding.py": "3050f8aaf615669ce7b2c14a951b7757fc53c846701394557e9720d30115af11",
+    "scripts/study_recall_support.py": "148bdf3cce803f332be44ade4a11109249491926a1e80f1d8dc7e2df2bbed507"
+  },
+  "torch": "2.7.1+cu126"
+}
