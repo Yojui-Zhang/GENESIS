@@ -107,6 +107,15 @@ def evaluate(model, dev, ids):
                 worst_class=[ids[int(ce.argmax())], ce.max().item()])
 
 
+def mismatch_all(labels):
+    order = labels.argsort(stable=True)
+    shift = int(labels.bincount().max())
+    wrong = torch.empty_like(labels)
+    wrong[order] = labels[order].roll(shift)
+    require((wrong != labels).all() and torch.equal(labels.bincount(), wrong.bincount()), "mismatch")
+    return wrong
+
+
 def trial(arm, seed, train, dev, ids):
     start = time.monotonic()
     torch.manual_seed(seed)
@@ -145,15 +154,33 @@ def trial(arm, seed, train, dev, ids):
                 trainable=sum(p.numel() for p in model.parameters()))
 
 
-def study(out):
+def supplement(runs, train, dev, ids, excluded):
+    old = json.loads(checked(Path("docs/results_reuse/r3b.json"),
+                             "23dac533bd465d0ff1c6be945619b443f5ae8edd3587f171701aa10198a47f84"))
+    require(old["dev"] == ids and old["excluded"] == excluded and old["pins"] == INPUTS
+            and old["torch"] == torch.__version__, "reference")
+    wrong = mismatch_all(train[1])
+    require(old["changed_labels"] == int((train[1] != train[1].roll(1)).sum()), "labels")
+    for seed, arms in runs.items():
+        for arm, metrics in arms.items():
+            prior = old["runs"][str(seed)][arm]
+            require(metrics == dict(prior, seconds=metrics["seconds"]), "replay")
+    return dict(replayed=True, changed=len(wrong), runs={
+        seed: trial("S2", seed, (train[0], wrong, train[2]), dev, ids) for seed in runs})
+
+
+def study(out, extra=False):
     start = time.monotonic()
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     train, dev, ids, excluded = dataset()
     runs = {seed: {arm: trial(arm, seed, train, dev, ids) for arm in ARMS} for seed in (17, 29, 43)}
+    control = supplement(runs, train, dev, ids, excluded) if extra else None
     result = dict(pins=INPUTS, torch=torch.__version__, dev=ids, excluded=excluded, runs=runs,
                   changed_labels=int((train[1] != train[1].roll(1)).sum()),
                   seconds=time.monotonic()-start, peak_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    if extra:
+        result["supplement"] = control
     require(result["seconds"] <= 180 and result["peak_kib"] <= 2*1024**2
             and len(json.dumps(result, indent=2))+1 <= 32 << 20, "budget")
     publish(out, result)
@@ -162,4 +189,6 @@ def study(out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
-    study(parser.parse_args().out)
+    parser.add_argument("--supplement", action="store_true")
+    args = parser.parse_args()
+    study(args.out, args.supplement)

@@ -1,0 +1,841 @@
+{
+  "changed_labels": 18,
+  "dev": [
+    "njc-household-03696",
+    "njc-household-04680",
+    "njc-household-00404",
+    "njc-household-02415",
+    "njc-household-02709",
+    "njc-household-04277",
+    "njc-household-01600",
+    "njc-household-01327",
+    "njc-household-00953",
+    "njc-household-02570",
+    "njc-household-04508",
+    "njc-household-01288",
+    "njc-household-02001",
+    "njc-household-04186",
+    "njc-household-00218",
+    "njc-household-00048",
+    "njc-household-01539",
+    "njc-household-01778",
+    "njc-household-01687",
+    "njc-household-03602",
+    "njc-household-03622",
+    "njc-household-03717",
+    "njc-household-02965",
+    "njc-household-03328",
+    "njc-household-04470",
+    "njc-household-03516",
+    "njc-household-01447",
+    "njc-household-03160",
+    "njc-household-02132",
+    "njc-household-02403",
+    "njc-household-00320",
+    "njc-household-00261",
+    "njc-household-03427",
+    "njc-household-05446"
+  ],
+  "excluded": [
+    "njc-household-00997",
+    "njc-household-04287"
+  ],
+  "peak_kib": 637480,
+  "pins": "9a8e847653c29416b422e7d691a199efd7538a34a9b28664852d61957c54c252",
+  "runs": {
+    "17": {
+      "S0": {
+        "correct": 17,
+        "first_calls": [
+          2,
+          2
+        ],
+        "mse": 0.014794055372476578,
+        "norms": {
+          "first": [
+            0.05856426286809606,
+            0.0
+          ],
+          "other_first": [
+            0.0,
+            0.02285320215476435
+          ],
+          "other_second": [
+            0.0,
+            0.05011716449982594
+          ],
+          "second": [
+            0.07043574607403286,
+            0.0
+          ]
+        },
+        "seconds": 1.3067445890046656,
+        "trainable": 67090,
+        "worst_class": [
+          "njc-household-00261",
+          16.664949417114258
+        ],
+        "worst_shape": [
+          "njc-household-00320",
+          0.1225452572107315
+        ]
+      },
+      "S1": {
+        "correct": 18,
+        "first_calls": [
+          2,
+          2
+        ],
+        "mse": 0.014784975908696651,
+        "norms": {
+          "first": [
+            0.05856426286809606,
+            0.0
+          ],
+          "other_first": [
+            0.0,
+            0.02285320215476435
+          ],
+          "other_second": [
+            0.0,
+            0.05011716449982594
+          ],
+          "second": [
+            0.07043574607403286,
+            0.0
+          ]
+        },
+        "seconds": 0.30895526497624815,
+        "trainable": 67090,
+        "worst_class": [
+          "njc-household-00261",
+          14.840094566345215
+        ],
+        "worst_shape": [
+          "njc-household-00320",
+          0.12210972607135773
+        ]
+      },
+      "S2": {
+        "correct": 17,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.014647596515715122,
+        "norms": {
+          "first": [
+            0.05856426286809606,
+            0.02285320215476435
+          ],
+          "other_second": [
+            0.0,
+            0.05011716449982594
+          ],
+          "second": [
+            0.07043574607403286,
+            0.0
+          ]
+        },
+        "seconds": 0.24999097199179232,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-00261",
+          12.227522850036621
+        ],
+        "worst_shape": [
+          "njc-household-00320",
+          0.12253828346729279
+        ]
+      },
+      "S3": {
+        "correct": 15,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.017541535198688507,
+        "norms": {
+          "first": [
+            0.05856426286809606,
+            0.02285320215476435
+          ],
+          "second": [
+            0.07043574607403286,
+            0.05011716449982594
+          ]
+        },
+        "seconds": 0.21841269102878869,
+        "trainable": 38290,
+        "worst_class": [
+          "njc-household-00261",
+          12.985102653503418
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.13768744468688965
+        ]
+      },
+      "mismatch": {
+        "correct": 15,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.01473532896488905,
+        "norms": {
+          "first": [
+            0.06025963639899327,
+            0.02285320215476435
+          ],
+          "other_second": [
+            0.0,
+            0.05011716449982594
+          ],
+          "second": [
+            0.0698490407145809,
+            0.0
+          ]
+        },
+        "seconds": 0.24627991602756083,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-02965",
+          3.322714328765869
+        ],
+        "worst_shape": [
+          "njc-household-00320",
+          0.12249845266342163
+        ]
+      },
+      "stop_class": {
+        "correct": 4,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.014794055372476578,
+        "norms": {
+          "first": [
+            0.0,
+            0.02285320215476435
+          ],
+          "other_second": [
+            0.0,
+            0.05011716449982594
+          ],
+          "second": [
+            0.07043574607403286,
+            0.0
+          ]
+        },
+        "seconds": 0.25015252106823027,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-00953",
+          4.825557231903076
+        ],
+        "worst_shape": [
+          "njc-household-00320",
+          0.1225452572107315
+        ]
+      },
+      "stop_shape": {
+        "correct": 17,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.014882206916809082,
+        "norms": {
+          "first": [
+            0.05856426286809606,
+            0.0
+          ],
+          "other_second": [
+            0.0,
+            0.05011716449982594
+          ],
+          "second": [
+            0.07043574607403286,
+            0.0
+          ]
+        },
+        "seconds": 0.24735595390666276,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-00261",
+          16.664949417114258
+        ],
+        "worst_shape": [
+          "njc-household-00320",
+          0.1225486695766449
+        ]
+      }
+    },
+    "29": {
+      "S0": {
+        "correct": 16,
+        "first_calls": [
+          2,
+          2
+        ],
+        "mse": 0.01561542134732008,
+        "norms": {
+          "first": [
+            0.045575715267161525,
+            0.0
+          ],
+          "other_first": [
+            0.0,
+            0.024613817912338375
+          ],
+          "other_second": [
+            0.0,
+            0.05535662485042084
+          ],
+          "second": [
+            0.06132364235808248,
+            0.0
+          ]
+        },
+        "seconds": 0.2891959099797532,
+        "trainable": 67090,
+        "worst_class": [
+          "njc-household-00261",
+          16.696224212646484
+        ],
+        "worst_shape": [
+          "njc-household-00320",
+          0.13058729469776154
+        ]
+      },
+      "S1": {
+        "correct": 17,
+        "first_calls": [
+          2,
+          2
+        ],
+        "mse": 0.01711425930261612,
+        "norms": {
+          "first": [
+            0.045575715267161525,
+            0.0
+          ],
+          "other_first": [
+            0.0,
+            0.024613817912338375
+          ],
+          "other_second": [
+            0.0,
+            0.05535662485042084
+          ],
+          "second": [
+            0.06132364235808248,
+            0.0
+          ]
+        },
+        "seconds": 0.2999225310049951,
+        "trainable": 67090,
+        "worst_class": [
+          "njc-household-00261",
+          14.689837455749512
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.15489080548286438
+        ]
+      },
+      "S2": {
+        "correct": 18,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.019311025738716125,
+        "norms": {
+          "first": [
+            0.045575715267161525,
+            0.024613817912338375
+          ],
+          "other_second": [
+            0.0,
+            0.05535662485042084
+          ],
+          "second": [
+            0.06132364235808248,
+            0.0
+          ]
+        },
+        "seconds": 0.24617485399357975,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-00261",
+          10.522794723510742
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.23637428879737854
+        ]
+      },
+      "S3": {
+        "correct": 15,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.01814517006278038,
+        "norms": {
+          "first": [
+            0.045575715267161525,
+            0.024613817912338375
+          ],
+          "second": [
+            0.06132364235808248,
+            0.05535662485042084
+          ]
+        },
+        "seconds": 0.2162205190397799,
+        "trainable": 38290,
+        "worst_class": [
+          "njc-household-02965",
+          4.212161064147949
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.22232595086097717
+        ]
+      },
+      "mismatch": {
+        "correct": 16,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.020160874351859093,
+        "norms": {
+          "first": [
+            0.045115767377635965,
+            0.024613817912338375
+          ],
+          "other_second": [
+            0.0,
+            0.05535662485042084
+          ],
+          "second": [
+            0.05982846708980128,
+            0.0
+          ]
+        },
+        "seconds": 0.24163488298654556,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-02132",
+          4.173547267913818
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.2494012713432312
+        ]
+      },
+      "stop_class": {
+        "correct": 6,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.01561542134732008,
+        "norms": {
+          "first": [
+            0.0,
+            0.024613817912338375
+          ],
+          "other_second": [
+            0.0,
+            0.05535662485042084
+          ],
+          "second": [
+            0.06132364235808248,
+            0.0
+          ]
+        },
+        "seconds": 0.23995236796326935,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-00953",
+          4.18345308303833
+        ],
+        "worst_shape": [
+          "njc-household-00320",
+          0.13058729469776154
+        ]
+      },
+      "stop_shape": {
+        "correct": 16,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.020714471116662025,
+        "norms": {
+          "first": [
+            0.045575715267161525,
+            0.0
+          ],
+          "other_second": [
+            0.0,
+            0.05535662485042084
+          ],
+          "second": [
+            0.06132364235808248,
+            0.0
+          ]
+        },
+        "seconds": 0.2518201050115749,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-00261",
+          16.696224212646484
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.215854212641716
+        ]
+      }
+    },
+    "43": {
+      "S0": {
+        "correct": 18,
+        "first_calls": [
+          2,
+          2
+        ],
+        "mse": 0.01651298999786377,
+        "norms": {
+          "first": [
+            0.04999159456709159,
+            0.0
+          ],
+          "other_first": [
+            0.0,
+            0.020646877948854562
+          ],
+          "other_second": [
+            0.0,
+            0.04905941343262954
+          ],
+          "second": [
+            0.05362538845253555,
+            0.0
+          ]
+        },
+        "seconds": 0.28789551404770464,
+        "trainable": 67090,
+        "worst_class": [
+          "njc-household-02570",
+          5.900468826293945
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.15356756746768951
+        ]
+      },
+      "S1": {
+        "correct": 17,
+        "first_calls": [
+          2,
+          2
+        ],
+        "mse": 0.015830950811505318,
+        "norms": {
+          "first": [
+            0.04999159456709159,
+            0.0
+          ],
+          "other_first": [
+            0.0,
+            0.020646877948854562
+          ],
+          "other_second": [
+            0.0,
+            0.04905941343262954
+          ],
+          "second": [
+            0.05362538845253555,
+            0.0
+          ]
+        },
+        "seconds": 0.31170038308482617,
+        "trainable": 67090,
+        "worst_class": [
+          "njc-household-02570",
+          5.865120887756348
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.12712295353412628
+        ]
+      },
+      "S2": {
+        "correct": 17,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.01865307055413723,
+        "norms": {
+          "first": [
+            0.04999159456709159,
+            0.020646877948854562
+          ],
+          "other_second": [
+            0.0,
+            0.04905941343262954
+          ],
+          "second": [
+            0.05362538845253555,
+            0.0
+          ]
+        },
+        "seconds": 0.243638411979191,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-00261",
+          5.311460494995117
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.24649688601493835
+        ]
+      },
+      "S3": {
+        "correct": 14,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.020351147279143333,
+        "norms": {
+          "first": [
+            0.04999159456709159,
+            0.020646877948854562
+          ],
+          "second": [
+            0.05362538845253555,
+            0.04905941343262954
+          ]
+        },
+        "seconds": 0.2177057689987123,
+        "trainable": 38290,
+        "worst_class": [
+          "njc-household-02570",
+          3.6715688705444336
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.2868480384349823
+        ]
+      },
+      "mismatch": {
+        "correct": 18,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.01805037073791027,
+        "norms": {
+          "first": [
+            0.04955100833307377,
+            0.020646877948854562
+          ],
+          "other_second": [
+            0.0,
+            0.04905941343262954
+          ],
+          "second": [
+            0.05128235571411707,
+            0.0
+          ]
+        },
+        "seconds": 0.24924236303195357,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-02570",
+          3.4981722831726074
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.2295515537261963
+        ]
+      },
+      "stop_class": {
+        "correct": 5,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.01651298999786377,
+        "norms": {
+          "first": [
+            0.0,
+            0.020646877948854562
+          ],
+          "other_second": [
+            0.0,
+            0.04905941343262954
+          ],
+          "second": [
+            0.05362538845253555,
+            0.0
+          ]
+        },
+        "seconds": 0.25542710500303656,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-02132",
+          5.048013687133789
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.15356756746768951
+        ]
+      },
+      "stop_shape": {
+        "correct": 18,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.01744537428021431,
+        "norms": {
+          "first": [
+            0.04999159456709159,
+            0.0
+          ],
+          "other_second": [
+            0.0,
+            0.04905941343262954
+          ],
+          "second": [
+            0.05362538845253555,
+            0.0
+          ]
+        },
+        "seconds": 0.24395552405621856,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-02570",
+          5.900468826293945
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.2074379324913025
+        ]
+      }
+    }
+  },
+  "seconds": 8.20586473599542,
+  "supplement": {
+    "changed": 241,
+    "replayed": true,
+    "runs": {
+      "17": {
+        "correct": 2,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.014795595780014992,
+        "norms": {
+          "first": [
+            0.04601799581132609,
+            0.02285320215476435
+          ],
+          "other_second": [
+            0.0,
+            0.05011716449982594
+          ],
+          "second": [
+            0.07290404244983599,
+            0.0
+          ]
+        },
+        "seconds": 0.24686911806929857,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-03602",
+          16.608428955078125
+        ],
+        "worst_shape": [
+          "njc-household-00320",
+          0.12218257784843445
+        ]
+      },
+      "29": {
+        "correct": 0,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.018477443605661392,
+        "norms": {
+          "first": [
+            0.04941230422593386,
+            0.024613817912338375
+          ],
+          "other_second": [
+            0.0,
+            0.05535662485042084
+          ],
+          "second": [
+            0.057305399855588426,
+            0.0
+          ]
+        },
+        "seconds": 0.2428216109983623,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-02132",
+          14.343652725219727
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.21514102816581726
+        ]
+      },
+      "43": {
+        "correct": 0,
+        "first_calls": [
+          1,
+          2
+        ],
+        "mse": 0.016779260709881783,
+        "norms": {
+          "first": [
+            0.041780317115105506,
+            0.020646877948854562
+          ],
+          "other_second": [
+            0.0,
+            0.04905941343262954
+          ],
+          "second": [
+            0.05533897479205704,
+            0.0
+          ]
+        },
+        "seconds": 0.24318869202397764,
+        "trainable": 42450,
+        "worst_class": [
+          "njc-household-00320",
+          11.357389450073242
+        ],
+        "worst_shape": [
+          "njc-household-00261",
+          0.18106034398078918
+        ]
+      }
+    }
+  },
+  "torch": "2.7.1+cu126"
+}
