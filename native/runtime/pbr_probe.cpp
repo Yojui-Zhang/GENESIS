@@ -23,8 +23,9 @@ static double linear(unsigned char code) {
 }
 
 int main(int argc,char** argv) try {
-    const bool normals=argc==5 && string(argv[4])=="--normals";
-    check(argc==4 || normals,"directory manifest-sha output [--normals]");
+    const bool partial=argc==5 && string(argv[4])=="--partial-normals";
+    const bool normals=partial || (argc==5 && string(argv[4])=="--normals");
+    check(argc==4 || normals,"directory manifest-sha output [--normals|--partial-normals]");
     fs::path root=argv[1];
     check(!fs::is_symlink(root),"input directory");
     const auto manifest=read(root,"parts.txt",argv[2],4096);
@@ -60,6 +61,7 @@ int main(int argc,char** argv) try {
         check(data.size()==mesh.points.size()*sizeof(NormalAtlas::Frame),"frame count");
         atlas.frames.resize(mesh.points.size());
         std::memcpy(atlas.frames.data(),data.data(),data.size());
+        atlas.validateFrames();
         atlas.pixels=read(root,"normal.u8",map,2048*2048*3);
         check(atlas.pixels.size()==2048*2048*3,"normal size");
     }
@@ -116,6 +118,13 @@ int main(int argc,char** argv) try {
         double r=linear(pixel[0]),g=linear(pixel[1]),b=linear(pixel[2]);
         return Sample{u,v,r,g,b,pixel[3]/255.,pixel[4]/255.};
     };
+    // This mask is part of the result, independent of the optional cache.
+    std::vector<unsigned char> valid;
+    if(partial) {
+        valid.reserve(count);
+        for(const auto& f:faces) valid.push_back(atlas.coherent(f));
+    }
+    size_t decodes=0;
     layer::Stage stage(argv[3]);
     std::ofstream out(stage.path/"samples.f64",std::ios::binary);
     for(int pass=0;pass<3;++pass) {
@@ -129,7 +138,12 @@ int main(int argc,char** argv) try {
             if(!cache.empty() && !pass) cache[i]=sample(i);
             auto [u,v,r,g,b,rough,metal]=cache.empty()?sample(i):cache[i];
             Direction normal{};
-            if(normals) {
+            const bool unknown=partial && !valid[i];
+            if(unknown) {
+                normal.tangent.fill(std::numeric_limits<double>::quiet_NaN());
+                normal.scene=normal.tangent;
+            } else if(normals) {
+                if(directions.empty() || !pass) ++decodes;
                 if(directions.empty()) normal=atlas.decode(faces[i],u,v);
                 else {
                     if(!pass) directions[i]=atlas.decode(faces[i],u,v);
@@ -137,7 +151,7 @@ int main(int argc,char** argv) try {
                 }
             }
             double nx=normals ? normal.scene[0] : n[0];
-            double light=.2+.8*std::max(0.,pass==2 ? -nx:nx);
+            double light=unknown ? std::numeric_limits<double>::quiet_NaN() : .2+.8*std::max(0.,pass==2 ? -nx:nx);
             double row[]={double(a.part),p[0],p[1],p[2],n[0],n[1],n[2],u,v,
                           r,g,b,rough,metal,pass==1?p[0]:p[1],p[2],
                           light*r,light*g,light*b};
@@ -150,6 +164,14 @@ int main(int argc,char** argv) try {
     }
     out.close();
     check(bool(out),"write");
+    if(partial) {
+        std::ofstream mask(stage.path/"normal_valid.u8",std::ios::binary);
+        mask.write(reinterpret_cast<const char*>(valid.data()),valid.size());
+        mask.close();
+        check(bool(mask),"mask write");
+        log["unknown"]=Json::UInt64(std::count(valid.begin(),valid.end(),0));
+        log["normal_decodes"]=Json::UInt64(decodes);
+    }
     log["samples"]=Json::UInt64(samples);
     log["calls"]=Json::UInt64(snap.evaluations());
     log["bytes"]=Json::UInt64(resources.retained());

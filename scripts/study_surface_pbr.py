@@ -1,4 +1,4 @@
-"""R2c/d. Offline adapter for six pinned, single-atlas Khronos GLBs."""
+"""R2c–e. Offline adapter for six pinned, single-atlas Khronos GLBs."""
 import argparse
 from hashlib import sha256
 from io import BytesIO
@@ -95,10 +95,12 @@ def frame_data(doc, blob, attrs, transform, faces):
     frames = np.column_stack((normal @ rotation.T, tangent[:, :3] @ rotation.T, tangent[:, 3]))
     # Reference operates in original node coordinates, then applies the known half turn.
     axes = np.stack((tangent[:, :3], np.cross(normal, tangent[:, :3])*tangent[:, 3:], normal), 1)
-    basis = unit(axes[faces].mean(1))
     handed = tangent[faces, 3]
     require(np.all(np.abs(handed) == 1), "invalid handedness")
-    mixed = np.flatnonzero(np.any(handed != handed[:, :1], axis=1))
+    valid = np.all(handed == handed[:, :1], axis=1)
+    mixed = np.flatnonzero(~valid)
+    basis = np.full((len(faces), 3, 3), np.nan)
+    basis[valid] = unit(axes[faces[valid]].mean(1))
     return frames, basis, int(np.all(handed < 0, axis=1).sum()), mixed
 
 
@@ -171,7 +173,11 @@ def prepare(data, row, doc, blob, root, normals=False):
         with Image.open(BytesIO(chunk(doc, blob, image["bufferView"]))) as im:
             x, y = np.floor(ref[:, 7:9].T*2048).astype(int) % 2048
             local = unit(np.asarray(im.convert("RGB"))[y, x].astype(float)*2-255)
-        world = unit(np.einsum("ni,nij->nj", local, np.vstack(bases)))*[-1, 1, -1]
+        valid = np.ones(len(ref), dtype=bool)
+        valid[mixed] = False
+        local[~valid] = np.nan
+        world = np.full_like(local, np.nan)
+        world[valid] = unit(np.einsum("ni,nij->nj", local[valid], np.vstack(bases)[valid]))*[-1, 1, -1]
         extra = [local, world]
         nx = world[:, :1]
         np.vstack(frames).astype("<f8").tofile(root/"frames.f64")
@@ -186,10 +192,7 @@ def prepare(data, row, doc, blob, root, normals=False):
             print(label, count, file=f)
         if normals:
             print(digest(root/"frames.f64"), digest(root/"normal.u8"), 1, 1, 0, 0, 0, file=f)
-    if mixed:
-        # Never score an interpolated frame for an undefined surface.
-        return parts, None, mixed
-    return parts, np.stack(expected), negative
+    return parts, np.stack(expected), negative, mixed
 
 
 def check_mixed(root):
@@ -205,23 +208,35 @@ def check_mixed(root):
     return runs
 
 
-def replay(root, parts, expected):
+def replay(root, parts, expected, *, partial=False):
     runs = []
     count = expected.shape[1]
     sha = digest(root/"parts.txt")
     normals = expected.shape[-1] == 25
+    flags = ["--partial-normals"] if partial else (["--normals"] if normals else [])
+    valid = np.isfinite(expected[0, :, -1])
+    known = np.isfinite(expected)
     for budget in ((0, 4 << 20, 1) if normals else (0, 4 << 20)):
-        dest = root/str(budget)
+        dest = root/(("partial-" if partial else "")+str(budget))
         env = dict(os.environ, GENESIS_ORT_THREADS="1", GENESIS_SHARED_BYTES=str(budget))
         start = time.monotonic()
-        subprocess.run([BIN, root, sha, dest] + (["--normals"] if normals else []), env=env, check=True, timeout=15)
+        subprocess.run([BIN, root, sha, dest] + flags, env=env, check=True, timeout=15)
         elapsed = time.monotonic()-start
         log = json.loads((dest/"report.json").read_bytes())
         sample = dest/"samples.f64"
         values = np.fromfile(sample, "<f8").reshape(expected.shape)
-        error = float(np.max(np.abs(values-expected)))
-        if normals:
-            log["unit_error"] = float(np.max(np.abs(np.linalg.norm(values[:, :, -3:], axis=2)-1)))
+        require(np.isfinite(values[known]).all() and np.isnan(values[~known]).all(), "invalid values")
+        error = float(np.max(np.abs(values[known]-expected[known])))
+        if partial:
+            mask = dest/"normal_valid.u8"
+            require(np.array_equal(np.fromfile(mask, "u1"), valid), "incorrect validity mask")
+            require(log["unknown"] == int((~valid).sum()), "incorrect unknown count")
+            require(log["normal_decodes"] == int(valid.sum())*(1 if budget > 1 else 3),
+                    "incorrect normal decode count")
+            log["mask_sha"] = digest(mask)
+        if normals and valid.any():
+            lengths = np.linalg.norm(values[:, valid, -3:], axis=2)
+            log["unit_error"] = float(np.max(np.abs(lengths-1)))
         passed = (log.get("unit_error", 0) <= 1e-8 and error <= 1e-8 and elapsed <= 15 and 0 < log["peak_kib"] <= 256*1024
                   and log["checked"] == [p for p, _ in parts]
                   and log["calls"] == log["samples"] == count*(1 if budget > 1 else 3)
@@ -232,11 +247,33 @@ def replay(root, parts, expected):
     return dict(parts=parts, manifest=sha, runs=runs, passed=passed)
 
 
-def study(out, normals=False):
+def compare_partial(root, parts, expected, mixed, archived):
+    require(mixed == archived.get("mixed_faces", []), "unknown set differs from R2d")
+    result = replay(root, parts, expected, partial=True)
+    result["mixed_faces"] = mixed
+    result["known_faces"] = expected.shape[1]-len(mixed)
+    if mixed:
+        result["refusal_checks"] = check_mixed(root)
+        result["passed"] &= all(r["rejected"] for r in result["refusal_checks"])
+    else:
+        strict = replay(root, parts, expected)
+        original = [r["sha"] for r in archived["runs"]]
+        result["strict_runs"] = strict["runs"]
+        result["passed"] &= (strict["passed"] and [r["sha"] for r in strict["runs"]] == original
+                             and [r["sha"] for r in result["runs"]] == original)
+    return result
+
+
+def study(out, normals=False, partial=False):
     start = time.monotonic()
     require(trimesh.__version__ == "4.12.2" and digest(Path(gltf.__file__)) == LOADER, "loader")
     out.mkdir()
     cases = []
+    if partial:
+        normals = True
+        pin = Path("docs/results_reuse/r2d.json")
+        verify(pin, Path("docs"), "30c96e8a70b135c69acc11a5034fe4771741a33f4adf8df9db38e94a10ed74d4")
+        previous = {c["name"]: c for c in json.loads(pin.read_bytes())["cases"]}
     for row, path in inputs():
         name = row["name"]
         with path.open("rb") as f:
@@ -250,9 +287,13 @@ def study(out, normals=False):
             root = out/name
             root.mkdir()
             try:
-                parts, expected, negative = prepare(data, row, doc, blob, root, normals)
-                if expected is None:
-                    case.update(passed=False, failure="mixed handedness", mixed_faces=negative,
+                parts, expected, negative, mixed = prepare(data, row, doc, blob, root, normals)
+                if partial:
+                    case.update(compare_partial(root, parts, expected, mixed, previous[name]))
+                    cases.append(case)
+                    continue
+                if mixed:
+                    case.update(passed=False, failure="mixed handedness", mixed_faces=mixed,
                                 parts=parts, refusal_checks=check_mixed(root))
                     cases.append(case)
                     continue
@@ -270,7 +311,10 @@ def study(out, normals=False):
           and [c["name"] for c in cases if "unknown" in c] == ["ToyCar"]
           and sum(len(c.get("parts", [])) for c in cases) == 8
           and all(c.get("passed") for c in cases if "unknown" not in c))
-    publish(out/"results.json", dict(normals=normals, binary=digest(BIN), loader=LOADER, index=INDEX_SHA,
+    if partial:
+        ok = (ok and sum(c.get("known_faces", 0) for c in cases) == 38730
+              and sum(len(c.get("mixed_faces", [])) for c in cases) == 80)
+    publish(out/"results.json", dict(partial=partial, normals=normals, binary=digest(BIN), loader=LOADER, index=INDEX_SHA,
                                      cases=cases, passed=ok, seconds=elapsed, artifact_bytes=size))
     return ok
 
@@ -279,5 +323,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("out", type=Path)
     parser.add_argument("--normals", action="store_true")
+    parser.add_argument("--partial-normals", action="store_true")
     args = parser.parse_args()
-    raise SystemExit(0 if study(args.out, args.normals) else 1)
+    raise SystemExit(0 if study(args.out, args.normals, args.partial_normals) else 1)

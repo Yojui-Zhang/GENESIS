@@ -84,9 +84,10 @@ def test_normal_mirror_repeat_and_rejection(tmp_path):
                             f"panel 2\n{digest(frame)} {digest(normal)} 2 1 {np.pi/2} -.25 .125\n")
         return digest(manifest)
 
-    def run(sha, error=None):
-        dest = tmp_path/("bad" if error else "ok")
-        proc = subprocess.run([BIN, tmp_path, sha, dest, "--normals"], timeout=15,
+    def run(sha, error=None, *, partial=False):
+        dest = tmp_path/("bad" if error else ("partial" if partial else "ok"))
+        mode = "--partial-normals" if partial else "--normals"
+        proc = subprocess.run([BIN, tmp_path, sha, dest, mode], timeout=15,
                               capture_output=True, text=True)
         if error:
             assert proc.returncode == 1 and error in proc.stderr and not dest.exists()
@@ -102,10 +103,28 @@ def test_normal_mirror_repeat_and_rejection(tmp_path):
     frames[0, 6] = -1
     frames.tofile(frame)
     run(sha, "digest mismatch")
+    run(sha, "digest mismatch", partial=True)
     run(pin(), "invalid handedness")
+    isolated = run(pin(), partial=True)
+    assert (tmp_path/"partial/normal_valid.u8").read_bytes() == bytes([0, 1])
+    np.testing.assert_array_equal(isolated[:, :, :16], data[:, :, :16])
+    np.testing.assert_array_equal(isolated[:, 1], data[:, 1])
+    assert np.isnan(isolated[:, 0, 16:]).all()
+    frames[0, 6] = 0
+    frames.tofile(frame)
+    run(pin(), "invalid handedness", partial=True)
+    frames[0, 6] = -1
+    for xyz in ([np.nan, 0, 0], [0, 0, 0], [0, 0, 1]):
+        frames[0, 3:6] = xyz
+        frames.tofile(frame)
+        run(pin(), "degenerate normal frame", partial=True)
     frames[:3, 6] = 1
     frames[:3, 3:6] = 0
     frames.tofile(frame)
     run(pin(), "degenerate normal frame")
+    frames[:3, 3] = 1
+    frames.tofile(frame)
+    sha = pin()
     normal.rename(tmp_path/"missing")
-    run(digest(manifest), "regular file required")
+    run(sha, "regular file required")
+    run(sha, "regular file required", partial=True)
