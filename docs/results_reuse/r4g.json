@@ -1,0 +1,1264 @@
+{
+  "c1": "7b2960d77944ac07e2cdb7647df8796e47a41748fb1cea069b83d3c94262ab02",
+  "c2": "062646330e039cee88fa235f05135890e2c53122daf988e482e130d405ef815e",
+  "fingerprint": "9fc57d9ab69345c8b9413f3ab025a5506a15036bf8bd1c8f7b7cfd80d246b3d0",
+  "protocol": "da3e138",
+  "rows": {
+    "hidden": {
+      "copy": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 685,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 339,
+              "wrong": 685
+            },
+            "29": {
+              "accepted": 688,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 336,
+              "wrong": 688
+            },
+            "43": {
+              "accepted": 684,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 340,
+              "wrong": 684
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 685,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 339,
+              "wrong": 685
+            },
+            "29": {
+              "accepted": 688,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 336,
+              "wrong": 688
+            },
+            "43": {
+              "accepted": 684,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 340,
+              "wrong": 684
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 685,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 339,
+              "wrong": 685
+            },
+            "29": {
+              "accepted": 688,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 336,
+              "wrong": 688
+            },
+            "43": {
+              "accepted": 684,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 340,
+              "wrong": 684
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "independent": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 685,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 339,
+              "wrong": 685
+            },
+            "29": {
+              "accepted": 688,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 336,
+              "wrong": 688
+            },
+            "43": {
+              "accepted": 684,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 340,
+              "wrong": 684
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 1022,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 2,
+              "wrong": 1022
+            },
+            "29": {
+              "accepted": 1019,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 5,
+              "wrong": 1019
+            },
+            "43": {
+              "accepted": 1021,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 3,
+              "wrong": 1021
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 1022,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 2,
+              "wrong": 1022
+            },
+            "29": {
+              "accepted": 1023,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 1,
+              "wrong": 1023
+            },
+            "43": {
+              "accepted": 1022,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 2,
+              "wrong": 1022
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "partial": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 685,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 339,
+              "wrong": 685
+            },
+            "29": {
+              "accepted": 688,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 336,
+              "wrong": 688
+            },
+            "43": {
+              "accepted": 684,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 340,
+              "wrong": 684
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 887,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 137,
+              "wrong": 887
+            },
+            "29": {
+              "accepted": 884,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 140,
+              "wrong": 884
+            },
+            "43": {
+              "accepted": 889,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 135,
+              "wrong": 889
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 955,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 69,
+              "wrong": 955
+            },
+            "29": {
+              "accepted": 948,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 76,
+              "wrong": 948
+            },
+            "43": {
+              "accepted": 943,
+              "correct": 0,
+              "n": 1024,
+              "rejected": 81,
+              "wrong": 943
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "novel": {
+      "copy": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "29": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "43": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "29": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "43": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "29": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "43": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            }
+          }
+        },
+        "paired": {}
+      },
+      "independent": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "29": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "43": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "29": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "43": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "29": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "43": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            }
+          }
+        },
+        "paired": {}
+      },
+      "partial": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "29": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "43": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "29": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "43": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "29": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            },
+            "43": {
+              "accepted": 0,
+              "n": 1024,
+              "rejected": 1024
+            }
+          }
+        },
+        "paired": {}
+      }
+    },
+    "ordinary": {
+      "copy": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 690,
+              "correct": 690,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 334,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 699,
+              "correct": 699,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 325,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 704,
+              "correct": 704,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 320,
+              "wrong": 0
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 690,
+              "correct": 690,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 334,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 699,
+              "correct": 699,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 325,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 704,
+              "correct": 704,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 320,
+              "wrong": 0
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 690,
+              "correct": 690,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 334,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 699,
+              "correct": 699,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 325,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 704,
+              "correct": 704,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 320,
+              "wrong": 0
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "independent": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 690,
+              "correct": 690,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 334,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 699,
+              "correct": 699,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 325,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 704,
+              "correct": 704,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 320,
+              "wrong": 0
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 1021,
+              "correct": 1021,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 3,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 1022,
+              "correct": 1022,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 2,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 1021,
+              "correct": 1021,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 3,
+              "wrong": 0
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 1023,
+              "correct": 1023,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 1,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 1023,
+              "correct": 1023,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 1,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 1022,
+              "correct": 1022,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 2,
+              "wrong": 0
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.3173828125,
+            0.2900390625,
+            0.3444091796874999
+          ],
+          "mean": [
+            0.0013020833333333333,
+            0.0,
+            0.003255208333333333
+          ]
+        }
+      },
+      "partial": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 690,
+              "correct": 690,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 334,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 699,
+              "correct": 699,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 325,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 704,
+              "correct": 704,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 320,
+              "wrong": 0
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 871,
+              "correct": 871,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 153,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 864,
+              "correct": 864,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 160,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 866,
+              "correct": 866,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 158,
+              "wrong": 0
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 934,
+              "correct": 934,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 90,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 928,
+              "correct": 928,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 96,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 937,
+              "correct": 937,
+              "n": 1024,
+              "opposite_correct": 0,
+              "rejected": 87,
+              "wrong": 0
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.22981770833333331,
+            0.2063720703125,
+            0.2522786458333333
+          ],
+          "mean": [
+            0.064453125,
+            0.052408854166666664,
+            0.076171875
+          ]
+        }
+      }
+    },
+    "reversal": {
+      "copy": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 897,
+              "correct": 896,
+              "n": 1024,
+              "rejected": 127,
+              "wrong": 1
+            },
+            "29": {
+              "accepted": 890,
+              "correct": 889,
+              "n": 1024,
+              "rejected": 134,
+              "wrong": 1
+            },
+            "43": {
+              "accepted": 895,
+              "correct": 894,
+              "n": 1024,
+              "rejected": 129,
+              "wrong": 1
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 897,
+              "correct": 896,
+              "n": 1024,
+              "rejected": 127,
+              "wrong": 1
+            },
+            "29": {
+              "accepted": 890,
+              "correct": 889,
+              "n": 1024,
+              "rejected": 134,
+              "wrong": 1
+            },
+            "43": {
+              "accepted": 895,
+              "correct": 894,
+              "n": 1024,
+              "rejected": 129,
+              "wrong": 1
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 897,
+              "correct": 896,
+              "n": 1024,
+              "rejected": 127,
+              "wrong": 1
+            },
+            "29": {
+              "accepted": 890,
+              "correct": 889,
+              "n": 1024,
+              "rejected": 134,
+              "wrong": 1
+            },
+            "43": {
+              "accepted": 895,
+              "correct": 894,
+              "n": 1024,
+              "rejected": 129,
+              "wrong": 1
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "independent": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 897,
+              "correct": 896,
+              "n": 1024,
+              "rejected": 127,
+              "wrong": 1
+            },
+            "29": {
+              "accepted": 890,
+              "correct": 889,
+              "n": 1024,
+              "rejected": 134,
+              "wrong": 1
+            },
+            "43": {
+              "accepted": 895,
+              "correct": 894,
+              "n": 1024,
+              "rejected": 129,
+              "wrong": 1
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 1024,
+              "correct": 1024,
+              "n": 1024,
+              "rejected": 0,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 1024,
+              "correct": 1024,
+              "n": 1024,
+              "rejected": 0,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 1024,
+              "correct": 1024,
+              "n": 1024,
+              "rejected": 0,
+              "wrong": 0
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 1024,
+              "correct": 1024,
+              "n": 1024,
+              "rejected": 0,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 1024,
+              "correct": 1024,
+              "n": 1024,
+              "rejected": 0,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 1024,
+              "correct": 1024,
+              "n": 1024,
+              "rejected": 0,
+              "wrong": 0
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.1279296875,
+            0.10936686197916666,
+            0.1477945963541666
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "partial": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 897,
+              "correct": 896,
+              "n": 1024,
+              "rejected": 127,
+              "wrong": 1
+            },
+            "29": {
+              "accepted": 890,
+              "correct": 889,
+              "n": 1024,
+              "rejected": 134,
+              "wrong": 1
+            },
+            "43": {
+              "accepted": 895,
+              "correct": 894,
+              "n": 1024,
+              "rejected": 129,
+              "wrong": 1
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 1003,
+              "correct": 1003,
+              "n": 1024,
+              "rejected": 21,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 1003,
+              "correct": 1003,
+              "n": 1024,
+              "rejected": 21,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 999,
+              "correct": 999,
+              "n": 1024,
+              "rejected": 25,
+              "wrong": 0
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 1019,
+              "correct": 1019,
+              "n": 1024,
+              "rejected": 5,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 1014,
+              "correct": 1014,
+              "n": 1024,
+              "rejected": 10,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 1018,
+              "correct": 1018,
+              "n": 1024,
+              "rejected": 6,
+              "wrong": 0
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.12109374999999999,
+            0.103515625,
+            0.140625
+          ],
+          "mean": [
+            0.01497395833333333,
+            0.009440104166666666,
+            0.021484375
+          ]
+        }
+      }
+    },
+    "shift": {
+      "copy": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 3,
+              "correct": 3,
+              "n": 1024,
+              "rejected": 1021,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 4,
+              "correct": 4,
+              "n": 1024,
+              "rejected": 1020,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 3,
+              "correct": 3,
+              "n": 1024,
+              "rejected": 1021,
+              "wrong": 0
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 3,
+              "correct": 3,
+              "n": 1024,
+              "rejected": 1021,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 4,
+              "correct": 4,
+              "n": 1024,
+              "rejected": 1020,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 3,
+              "correct": 3,
+              "n": 1024,
+              "rejected": 1021,
+              "wrong": 0
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 3,
+              "correct": 3,
+              "n": 1024,
+              "rejected": 1021,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 4,
+              "correct": 4,
+              "n": 1024,
+              "rejected": 1020,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 3,
+              "correct": 3,
+              "n": 1024,
+              "rejected": 1021,
+              "wrong": 0
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "independent": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 3,
+              "correct": 3,
+              "n": 1024,
+              "rejected": 1021,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 4,
+              "correct": 4,
+              "n": 1024,
+              "rejected": 1020,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 3,
+              "correct": 3,
+              "n": 1024,
+              "rejected": 1021,
+              "wrong": 0
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 348,
+              "correct": 348,
+              "n": 1024,
+              "rejected": 676,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 339,
+              "correct": 339,
+              "n": 1024,
+              "rejected": 685,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 339,
+              "correct": 339,
+              "n": 1024,
+              "rejected": 685,
+              "wrong": 0
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 1021,
+              "correct": 1021,
+              "n": 1024,
+              "rejected": 3,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 1018,
+              "correct": 1018,
+              "n": 1024,
+              "rejected": 6,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 1021,
+              "correct": 1021,
+              "n": 1024,
+              "rejected": 3,
+              "wrong": 0
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.9928385416666667,
+            0.9879557291666666,
+            0.9970703125
+          ],
+          "mean": [
+            0.662109375,
+            0.6337890625,
+            0.6888020833333333
+          ]
+        }
+      },
+      "partial": {
+        "metrics": {
+          "first": {
+            "17": {
+              "accepted": 3,
+              "correct": 3,
+              "n": 1024,
+              "rejected": 1021,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 4,
+              "correct": 4,
+              "n": 1024,
+              "rejected": 1020,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 3,
+              "correct": 3,
+              "n": 1024,
+              "rejected": 1021,
+              "wrong": 0
+            }
+          },
+          "mean": {
+            "17": {
+              "accepted": 16,
+              "correct": 16,
+              "n": 1024,
+              "rejected": 1008,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 14,
+              "correct": 14,
+              "n": 1024,
+              "rejected": 1010,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 15,
+              "correct": 15,
+              "n": 1024,
+              "rejected": 1009,
+              "wrong": 0
+            }
+          },
+          "scaled": {
+            "17": {
+              "accepted": 417,
+              "correct": 417,
+              "n": 1024,
+              "rejected": 607,
+              "wrong": 0
+            },
+            "29": {
+              "accepted": 399,
+              "correct": 399,
+              "n": 1024,
+              "rejected": 625,
+              "wrong": 0
+            },
+            "43": {
+              "accepted": 420,
+              "correct": 420,
+              "n": 1024,
+              "rejected": 604,
+              "wrong": 0
+            }
+          }
+        },
+        "paired": {
+          "first": [
+            0.3990885416666667,
+            0.3714192708333333,
+            0.42838541666666663
+          ],
+          "mean": [
+            0.3876953125,
+            0.3603434244791667,
+            0.41732584635416664
+          ]
+        }
+      }
+    }
+  },
+  "rss_kib": 476976,
+  "seconds": 4.908428026014008,
+  "seeds": {
+    "hidden": 75005,
+    "novel": 75004,
+    "ordinary": 75001,
+    "reversal": 75002,
+    "shift": 75003
+  },
+  "sources": {
+    "genesis_lite/io.py": "a1c38e8a9f27ec3753d24e5bafcce8128265f41979ddfa8acd1a9f1b3c049a87",
+    "genesis_lite/world/recall.py": "306ed2571d0e9e4af0f057757769040394ea0750bef7553c193c23cc9d0e618e",
+    "genesis_lite/world/recall_binding.py": "5dc6eebeaed1664b956dd9ab7e24602f81f310944932b8526cbef565731b56f1",
+    "genesis_lite/world/repeated.py": "f31f14e693e70e0aae54de4cac2094f003b6a230d7a928efb897ff01d8025041",
+    "scripts/study_recall.py": "56da39498d8f1873ac7dd82ba4381befd1fafa1c75fcb25210d2cc2942d805e9",
+    "scripts/study_recall_binding.py": "3050f8aaf615669ce7b2c14a951b7757fc53c846701394557e9720d30115af11",
+    "scripts/study_recall_support.py": "148bdf3cce803f332be44ade4a11109249491926a1e80f1d8dc7e2df2bbed507",
+    "scripts/study_repeated.py": "1d221790215d06ed1ca856cf85bc863999dff2f06378a25321b1847cb1d98da8"
+  },
+  "torch": "2.7.1+cu126",
+  "verdict": {
+    "gain": true,
+    "independent_eligible": true,
+    "quality": {
+      "copy": false,
+      "independent": true,
+      "partial": false
+    },
+    "unknown_correlation": false,
+    "unseen": true
+  }
+}

@@ -1,4 +1,4 @@
-# GENESIS 新對話交接 · R4f / C3 → G5 C4 重複觀測
+# GENESIS 新對話交接 · R4g / C4 → G5 C5 跨來源核對
 
 先讀 [工作規範](AGENTS.md)、[AL-1.3 §5–6](docs/ARCHITECTURE_LOCK.md)、[需求](docs/REQUIREMENTS.md)、[計畫首表](PROJECT_PLAN.md)、[R0–R1 實驗](docs/REUSE.md) 與 [驗證規範](CONTRIBUTING.md)。本文件為進度索引，架構以 AL-1.3 方案 G 為準。
 
@@ -16,6 +16,7 @@
 - [R4c](docs/R4C.md) 有界高度決策合成研究通過。相同讀數下超界脈衝仍有 768 次錯答。工作站 R4c CPU 指紋已核對。
 - [R4d](docs/R4D.md) 工作站已獲授權，研究子集及重跑指令見報告。兩機六切分計數一致，原生近界回答率 66.20%，超界 256 錯。工作站未驗完整世界依賴或 GPU 訓練。
 - [R4e](docs/R4E.md) 兩機計數一致，延遲一 tick 近界回答率 62.77%，界內無錯。可見錯配全拒，隱藏錯標與超界仍失敗。
-- [R4f / C3](docs/R4F.md) 傳遞完整性雙機通過，登記前錯誤仍放行，干擾組僅 51/3072。下一步讀 docs/COGNITION.md 與 R4F，先登記 C4 等成本重複觀測及共因偏差。保留 C2 負例與 93101，不寫入正式記憶。
+- [R4f / C3](docs/R4F.md) 傳遞完整性雙機通過，登記前錯誤仍放行，干擾組僅 51/3072。保留 C2 負例與 93101，不寫入正式記憶。
+- [R4g / C4](docs/R4G.md) 雙機計數相同。強干擾成功率獨立 99.61%、部分相關 40.23%、複製 0.33%。未感知反轉獨立加權接受 3067 次全錯。下一步先登記 C5 等預算跨來源與新結果證據，保留 C1–C4 負例，禁止升級至世界。
 - 本機 GTX 1080 Ti，R4a 採 CPU FP64。沙箱內 Starlette TestClient 卡在 asyncio，另用主機 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 bash scripts/test_cuda.sh 完整回歸 434 passed、9 warnings。CUDA 測試通過不等於本輪模型已做 GPU 品質驗收。
 - 已授權工作站的 RTX PRO 6000 通過 CUDA 核心、PyTorch FP32、BF16 與權重還原小測。2080 Ti 啟動報供電不足、Xid 140，雙卡未通過。工作站研究只用驗明的 PRO GPU，透過指定專案根目錄下 bin/cuda 執行。遠端檔案、環境、暫存與結果均留指定目錄，不修改 base，不公開登入資訊。單卡煙霧測試不替代專案驗收。
