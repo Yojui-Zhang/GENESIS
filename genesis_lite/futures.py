@@ -101,9 +101,40 @@ def sensor_bounds(z58, v3, v8, v58, *, tick, limit):
         return -unknown, unknown
     if not np.isfinite(limit) or limit < 0:
         raise ValueError("invalid acceleration bound")
+    return _project_height(z, early, later, v, 0., limit)
+
+
+def _project_height(z, early, later, v, lag, limit):
+    # Integrals on either side of v58 have opposite gravity terms.
+    # The unknown action may change sign at T58, so its error radii add.
     dt = 2/60
     g = (later-early)*12
-    center = z+dt*v+.5*dt**2*g
-    radius = POSITION_ERROR+dt*SPEED_ERROR+.5*dt**2*(limit+24*SPEED_ERROR)
+    center = z+(dt+lag)*v+.5*(dt**2-lag**2)*g
+    radius = (POSITION_ERROR+(dt+lag)*SPEED_ERROR
+              + .5*((dt**2+lag**2)*limit+(dt**2-lag**2)*24*SPEED_ERROR))
     ok = np.isfinite(center)
-    return np.where(ok, center-radius, -unknown), np.where(ok, center+radius, unknown)
+    return np.where(ok, center-radius, -np.inf), np.where(ok, center+radius, np.inf)
+
+
+def attributed_bounds(height, speeds, *, expected, observed, tick, limit):
+    """Batch of height packets against trusted velocity contexts (entity, branch, revision).
+
+    Context equality cannot authenticate a falsely labelled measurement.
+    The independent bound must cover the full interval from tick through T60.
+    """
+    z, v = np.asarray(height, float), np.asarray(speeds, float)
+    if z.ndim != 1 or v.shape != (z.size, 3):
+        raise ValueError("expected one height and three speeds per context")
+    unknown = np.full(z.shape, np.inf)
+    if tick not in (57, 58) or limit is None or expected is None or observed is None:
+        return -unknown, unknown
+    if not np.isfinite(limit) or limit < 0:
+        raise ValueError("invalid acceleration bound")
+    ref, src = np.asarray(expected), np.asarray(observed)
+    for ids in (ref, src):
+        if ids.shape != v.shape or ids.dtype.kind not in "iu":
+            raise ValueError("invalid evidence context")
+    valid = ((ref == src) & (ref > 0)).all(1) & np.isfinite(z) & np.isfinite(v).all(1)
+    lo, hi = -unknown, unknown
+    lo[valid], hi[valid] = _project_height(z[valid], *v[valid].T, (58-tick)/60, limit)
+    return lo, hi

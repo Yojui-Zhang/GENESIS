@@ -15,7 +15,8 @@ int main(int argc, char** argv){
     const bool velocity=argc==2 && std::string(argv[1])=="--velocity";
     const bool witness=argc==2 && std::string(argv[1])=="--witness";
     const bool futures=argc==2 && std::string(argv[1])=="--futures";
-    const bool sensor=argc==2 && std::string(argv[1])=="--sensor";
+    const bool reliability=argc==2 && std::string(argv[1])=="--reliability";
+    const bool sensor=reliability || (argc==2 && std::string(argv[1])=="--sensor");
     const bool delays=sensor || (argc==2 && std::string(argv[1])=="--delays");
     if(argc!=1 && !delays && !futures && !witness && !branches && !mechanisms && !timing && !wl2 && !onset && !velocity)return 2;
     int count;
@@ -46,6 +47,7 @@ int main(int argc, char** argv){
                     };
                     for(int t=0;t<=30;t+=5)std::cout<<sample(t).z<<' ';
                     for(int t:clocks)std::cout<<sample(t).v<<' ';
+                    if(reliability)std::cout<<sample(57).z<<' ';
                     if(sensor)std::cout<<sample(58).z<<' ';
                     std::cout<<sample(60).z<<'\n';
                 }

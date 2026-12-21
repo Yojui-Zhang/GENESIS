@@ -21,9 +21,9 @@ def generate(folder, states, *, mode="--futures", cases=CASES, clock=CLOCK):
     np.savetxt(stream, states, header=str(len(states)), comments='')
     raw = subprocess.run([folder/'tracks', mode], input=stream.getvalue().encode(),
                          stdout=subprocess.PIPE, check=True).stdout
-    sensor = mode == "--sensor"
+    sensor = {"--sensor": 1, "--reliability": 2}.get(mode, 0)
     native = np.loadtxt(io.BytesIO(raw)).reshape(len(states), 2, len(cases), 8+len(clock)+sensor)
-    t = np.r_[TIMES, 58/60, 1.] if sensor else np.r_[TIMES, 1.]
+    t = np.r_[TIMES, np.arange(59-sensor, 59)/60, 1.]
     u = np.array(clock)/60
     stop = np.array(cases)[:, None]
     factor = np.where(stop < 0, 2., 1.)

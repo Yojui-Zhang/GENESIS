@@ -71,27 +71,30 @@ def trial(seed, tracks):
     return dict(seed=seed, groups=groups, valid=valid)
 
 
-def run(folder):
+def run(folder, *, study=trial, first=5101, mode="--sensor", protocol="6d02ea4"):
+    """Shared native trajectory and lineage checks for the paired sensor studies."""
     start = perf_counter()
     if {p.name for p in folder.iterdir()} != {"tracks"}:
         raise ValueError("fresh tracks directory required")
-    splits = [(s+i, k) for s in (5101, 5111, 5121) for i, k in enumerate(("confirm", "extrapolate"))]
+    splits = [(s+i, k) for s in range(first, first+30, 10) for i, k in enumerate(("confirm", "extrapolate"))]
     states = np.vstack([initial({k: (s, 32)}) for s, k in splits])
-    prior = [initial({k: (s-100*d, size)}) for s, k in splits
-             for d, size in enumerate((32, 32, 128, 256, 256, 256, 256), 1)]
+    prior = [initial({k: (s-first+base, 32 if base >= 4901 else 128 if base == 4801 else 256)})
+             for s, k in splits for base in range(4401, first, 100)]
     prior += [initial(dict(train=(s, 1024), validation=(s+1, 512), extrapolate=(s+2, 512),
                            confirm=(s+3, 512))) for s in (4301, 4311, 4321)]
     all_states = np.vstack([states, *prior])
     if len(np.unique(all_states, axis=0)) != len(all_states):
         raise ValueError("trajectory overlap")
-    native = generate(folder, states, mode="--sensor", cases=PATHS, clock=TICKS)
-    rows = [dict(split=k, **trial(s, batch))
+    native = generate(folder, states, mode=mode, cases=PATHS, clock=TICKS)
+    rows = [dict(split=k, **study(s, batch))
             for (s, k), batch in zip(splits, np.split(native, len(splits)))]
     paths = ["scripts/study_sensor.py", "scripts/study_ambiguity.py", "scripts/study_delays.py",
              "scripts/study_futures.py", "scripts/study_noise.py", "scripts/test_phase4.sh",
              "genesis_lite/velocity.py", "genesis_lite/futures.py", "genesis_lite/uncertainty.py",
              "genesis_lite/mechanisms.py", "tests/world_tracks.cpp", "native/world/gravity.hpp"]
-    report = dict(protocol="6d02ea4", rows=rows, valid=all(r["valid"] for r in rows),
+    if mode == "--reliability":
+        paths.append("scripts/study_reliability.py")
+    report = dict(protocol=protocol, rows=rows, valid=all(r["valid"] for r in rows),
                   usage="offline only; external action bound required", numpy=np.__version__,
                   seconds=perf_counter()-start, rss_kib=resource.getrusage(0).ru_maxrss,
                   sources={p: digest(Path(p)) for p in paths}, tracks=digest(folder/"tracks"))
