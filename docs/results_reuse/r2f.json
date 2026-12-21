@@ -1,0 +1,620 @@
+{
+  "artifact_bytes": 379490358,
+  "binary": "0313b225dc30adade589e9fcc4526f1f4b1d2e6626a1ec8a11cbc60a35b41072",
+  "loader": "2cb526d86179ab36d6b475ac6b9909935811661af4b920ff0f83b58c6c84b558",
+  "nodes": [
+    {
+      "faces": 19680,
+      "label": "Hose_low",
+      "material": "HoseMat",
+      "transmission": "absent",
+      "unknown_faces": [],
+      "width": 2048
+    },
+    {
+      "faces": 24178,
+      "label": "RubberWood_low",
+      "material": "RubberWoodMat",
+      "transmission": "absent",
+      "unknown_faces": [
+        1435,
+        1453,
+        1454,
+        1455,
+        3035,
+        3036,
+        3040
+      ],
+      "width": 2048
+    },
+    {
+      "faces": 8136,
+      "label": "GlassPlastic_low",
+      "material": "GlassPlasticMat",
+      "transmission": "absent",
+      "unknown_faces": [],
+      "width": 2048
+    },
+    {
+      "faces": 20096,
+      "label": "MetalParts_low",
+      "material": "MetalPartsMat",
+      "transmission": "absent",
+      "unknown_faces": [],
+      "width": 2048
+    },
+    {
+      "faces": 21896,
+      "label": "LeatherParts_low",
+      "material": "LeatherPartsMat",
+      "transmission": "absent",
+      "unknown_faces": [],
+      "width": 2048
+    },
+    {
+      "faces": 736,
+      "label": "Lenses_low",
+      "material": "LensesMat",
+      "transmission": "unknown",
+      "unknown_faces": [],
+      "width": 1024
+    }
+  ],
+  "passed": true,
+  "runs": [
+    {
+      "atlas_bytes": 176160768,
+      "budget": 0,
+      "loads": 6,
+      "ms": 1015.9820390399545,
+      "nodes": [
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 59040,
+          "checked": [
+            "Hose_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "55bb10f56f8812683df459b5e480aa25942e9dbb34e26dc7e5036ddd3b9a17ff",
+          "material": "HoseMat",
+          "normal_decodes": 59040,
+          "part": 1,
+          "passed": true,
+          "peak_kib": 51668,
+          "sample": "dcc0f8550f60988260fdccb203c3128a0c84f9ed28c46e73c9403f48483712c4",
+          "samples": 59040,
+          "transmission": "absent",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 72534,
+          "checked": [
+            "RubberWood_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "90be7fd1e83cccecb1ae35ab68c4ffc7beecfb888a332bdabf431ddc9391f73b",
+          "material": "RubberWoodMat",
+          "normal_decodes": 72513,
+          "part": 2,
+          "passed": true,
+          "peak_kib": 53208,
+          "sample": "ada54f1af260aba1a9176afd90e9f21b54a688bb8e672e5bd7e8e1f8a3cb5452",
+          "samples": 72534,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 7,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 24408,
+          "checked": [
+            "GlassPlastic_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "0c1169d29ef531a637cf26c7d8ead7aba2e20569f385a7e0f8a5b3493e27926d",
+          "material": "GlassPlasticMat",
+          "normal_decodes": 24408,
+          "part": 3,
+          "passed": true,
+          "peak_kib": 53208,
+          "sample": "e3795341ded4c276b3f9f659fa21464fd4532367143b734dc193dfa519011ac8",
+          "samples": 24408,
+          "transmission": "absent",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 60288,
+          "checked": [
+            "MetalParts_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "b1edf5a0c26bf0354afa1465d8f2abdf3e50e1169f5f62ade20c938217c2e357",
+          "material": "MetalPartsMat",
+          "normal_decodes": 60288,
+          "part": 4,
+          "passed": true,
+          "peak_kib": 54000,
+          "sample": "32cc9b9ea2e1a9bf995111482f727bfea294b6ee9aec7da584038a84aea52388",
+          "samples": 60288,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 65688,
+          "checked": [
+            "LeatherParts_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "eef35c40861ae528d9c3cb656af96a4ad09ac431cb45334366ad72d551a42945",
+          "material": "LeatherPartsMat",
+          "normal_decodes": 65688,
+          "part": 5,
+          "passed": true,
+          "peak_kib": 54000,
+          "sample": "b8a84c997f2cce6ac22f1fe08cc45524805fa3c821fcfbfd0170d5dd404fc4f4",
+          "samples": 65688,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 2208,
+          "checked": [
+            "Lenses_low"
+          ],
+          "error": 2.220446049250313e-16,
+          "mask": "508f2a7c5de0b18e6d31349cd89faa7ca839a75fb5d2ff1164f77ea46adb0f2f",
+          "material": "LensesMat",
+          "normal_decodes": 2208,
+          "part": 6,
+          "passed": true,
+          "peak_kib": 54000,
+          "sample": "7a53790a4a83b6c439f41e246db3fa53436b1701600d2354724c9c3a98cc52e4",
+          "samples": 2208,
+          "transmission": "unknown",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 1024
+        }
+      ],
+      "passed": true,
+      "peak_kib": 54000,
+      "peak_reserved": 0,
+      "scene": "667a3f67e22a0cf41ad38f14222eec6c2adf187784293ec40cdd57a9d6fddb28"
+    },
+    {
+      "atlas_bytes": 176160768,
+      "budget": 4194304,
+      "loads": 6,
+      "ms": 915.9459740621969,
+      "nodes": [
+        {
+          "atlas_reused": false,
+          "bytes": 3148800,
+          "calls": 19680,
+          "checked": [
+            "Hose_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "55bb10f56f8812683df459b5e480aa25942e9dbb34e26dc7e5036ddd3b9a17ff",
+          "material": "HoseMat",
+          "normal_decodes": 19680,
+          "part": 1,
+          "passed": true,
+          "peak_kib": 54932,
+          "sample": "dcc0f8550f60988260fdccb203c3128a0c84f9ed28c46e73c9403f48483712c4",
+          "samples": 19680,
+          "transmission": "absent",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 3868480,
+          "calls": 24178,
+          "checked": [
+            "RubberWood_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "90be7fd1e83cccecb1ae35ab68c4ffc7beecfb888a332bdabf431ddc9391f73b",
+          "material": "RubberWoodMat",
+          "normal_decodes": 24171,
+          "part": 2,
+          "passed": true,
+          "peak_kib": 57100,
+          "sample": "ada54f1af260aba1a9176afd90e9f21b54a688bb8e672e5bd7e8e1f8a3cb5452",
+          "samples": 24178,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 7,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 1301760,
+          "calls": 8136,
+          "checked": [
+            "GlassPlastic_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "0c1169d29ef531a637cf26c7d8ead7aba2e20569f385a7e0f8a5b3493e27926d",
+          "material": "GlassPlasticMat",
+          "normal_decodes": 8136,
+          "part": 3,
+          "passed": true,
+          "peak_kib": 57100,
+          "sample": "e3795341ded4c276b3f9f659fa21464fd4532367143b734dc193dfa519011ac8",
+          "samples": 8136,
+          "transmission": "absent",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 3215360,
+          "calls": 20096,
+          "checked": [
+            "MetalParts_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "b1edf5a0c26bf0354afa1465d8f2abdf3e50e1169f5f62ade20c938217c2e357",
+          "material": "MetalPartsMat",
+          "normal_decodes": 20096,
+          "part": 4,
+          "passed": true,
+          "peak_kib": 57100,
+          "sample": "32cc9b9ea2e1a9bf995111482f727bfea294b6ee9aec7da584038a84aea52388",
+          "samples": 20096,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 3503360,
+          "calls": 21896,
+          "checked": [
+            "LeatherParts_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "eef35c40861ae528d9c3cb656af96a4ad09ac431cb45334366ad72d551a42945",
+          "material": "LeatherPartsMat",
+          "normal_decodes": 21896,
+          "part": 5,
+          "passed": true,
+          "peak_kib": 57100,
+          "sample": "b8a84c997f2cce6ac22f1fe08cc45524805fa3c821fcfbfd0170d5dd404fc4f4",
+          "samples": 21896,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 117760,
+          "calls": 736,
+          "checked": [
+            "Lenses_low"
+          ],
+          "error": 2.220446049250313e-16,
+          "mask": "508f2a7c5de0b18e6d31349cd89faa7ca839a75fb5d2ff1164f77ea46adb0f2f",
+          "material": "LensesMat",
+          "normal_decodes": 736,
+          "part": 6,
+          "passed": true,
+          "peak_kib": 57100,
+          "sample": "7a53790a4a83b6c439f41e246db3fa53436b1701600d2354724c9c3a98cc52e4",
+          "samples": 736,
+          "transmission": "unknown",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 1024
+        }
+      ],
+      "passed": true,
+      "peak_kib": 57100,
+      "peak_reserved": 3868480,
+      "scene": "667a3f67e22a0cf41ad38f14222eec6c2adf187784293ec40cdd57a9d6fddb28"
+    },
+    {
+      "atlas_bytes": 142606336,
+      "budget": 37748736,
+      "loads": 5,
+      "ms": 815.6944529619068,
+      "nodes": [
+        {
+          "atlas_reused": false,
+          "bytes": 36703232,
+          "calls": 19680,
+          "checked": [
+            "Hose_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "55bb10f56f8812683df459b5e480aa25942e9dbb34e26dc7e5036ddd3b9a17ff",
+          "material": "HoseMat",
+          "normal_decodes": 19680,
+          "part": 1,
+          "passed": true,
+          "peak_kib": 54616,
+          "sample": "dcc0f8550f60988260fdccb203c3128a0c84f9ed28c46e73c9403f48483712c4",
+          "samples": 19680,
+          "transmission": "absent",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": true,
+          "bytes": 37422912,
+          "calls": 24178,
+          "checked": [
+            "RubberWood_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "90be7fd1e83cccecb1ae35ab68c4ffc7beecfb888a332bdabf431ddc9391f73b",
+          "material": "RubberWoodMat",
+          "normal_decodes": 24171,
+          "part": 2,
+          "passed": true,
+          "peak_kib": 56948,
+          "sample": "ada54f1af260aba1a9176afd90e9f21b54a688bb8e672e5bd7e8e1f8a3cb5452",
+          "samples": 24178,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 7,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 1301760,
+          "calls": 8136,
+          "checked": [
+            "GlassPlastic_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "0c1169d29ef531a637cf26c7d8ead7aba2e20569f385a7e0f8a5b3493e27926d",
+          "material": "GlassPlasticMat",
+          "normal_decodes": 8136,
+          "part": 3,
+          "passed": true,
+          "peak_kib": 56948,
+          "sample": "e3795341ded4c276b3f9f659fa21464fd4532367143b734dc193dfa519011ac8",
+          "samples": 8136,
+          "transmission": "absent",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 3215360,
+          "calls": 20096,
+          "checked": [
+            "MetalParts_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "b1edf5a0c26bf0354afa1465d8f2abdf3e50e1169f5f62ade20c938217c2e357",
+          "material": "MetalPartsMat",
+          "normal_decodes": 20096,
+          "part": 4,
+          "passed": true,
+          "peak_kib": 56948,
+          "sample": "32cc9b9ea2e1a9bf995111482f727bfea294b6ee9aec7da584038a84aea52388",
+          "samples": 20096,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 3503360,
+          "calls": 21896,
+          "checked": [
+            "LeatherParts_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "eef35c40861ae528d9c3cb656af96a4ad09ac431cb45334366ad72d551a42945",
+          "material": "LeatherPartsMat",
+          "normal_decodes": 21896,
+          "part": 5,
+          "passed": true,
+          "peak_kib": 56948,
+          "sample": "b8a84c997f2cce6ac22f1fe08cc45524805fa3c821fcfbfd0170d5dd404fc4f4",
+          "samples": 21896,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 117760,
+          "calls": 736,
+          "checked": [
+            "Lenses_low"
+          ],
+          "error": 2.220446049250313e-16,
+          "mask": "508f2a7c5de0b18e6d31349cd89faa7ca839a75fb5d2ff1164f77ea46adb0f2f",
+          "material": "LensesMat",
+          "normal_decodes": 736,
+          "part": 6,
+          "passed": true,
+          "peak_kib": 56948,
+          "sample": "7a53790a4a83b6c439f41e246db3fa53436b1701600d2354724c9c3a98cc52e4",
+          "samples": 736,
+          "transmission": "unknown",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 1024
+        }
+      ],
+      "passed": true,
+      "peak_kib": 56948,
+      "peak_reserved": 37422912,
+      "scene": "667a3f67e22a0cf41ad38f14222eec6c2adf187784293ec40cdd57a9d6fddb28"
+    },
+    {
+      "atlas_bytes": 176160768,
+      "budget": 1,
+      "loads": 6,
+      "ms": 1016.105487011373,
+      "nodes": [
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 59040,
+          "checked": [
+            "Hose_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "55bb10f56f8812683df459b5e480aa25942e9dbb34e26dc7e5036ddd3b9a17ff",
+          "material": "HoseMat",
+          "normal_decodes": 59040,
+          "part": 1,
+          "passed": true,
+          "peak_kib": 51620,
+          "sample": "dcc0f8550f60988260fdccb203c3128a0c84f9ed28c46e73c9403f48483712c4",
+          "samples": 59040,
+          "transmission": "absent",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 72534,
+          "checked": [
+            "RubberWood_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "90be7fd1e83cccecb1ae35ab68c4ffc7beecfb888a332bdabf431ddc9391f73b",
+          "material": "RubberWoodMat",
+          "normal_decodes": 72513,
+          "part": 2,
+          "passed": true,
+          "peak_kib": 53084,
+          "sample": "ada54f1af260aba1a9176afd90e9f21b54a688bb8e672e5bd7e8e1f8a3cb5452",
+          "samples": 72534,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 7,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 24408,
+          "checked": [
+            "GlassPlastic_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "0c1169d29ef531a637cf26c7d8ead7aba2e20569f385a7e0f8a5b3493e27926d",
+          "material": "GlassPlasticMat",
+          "normal_decodes": 24408,
+          "part": 3,
+          "passed": true,
+          "peak_kib": 53084,
+          "sample": "e3795341ded4c276b3f9f659fa21464fd4532367143b734dc193dfa519011ac8",
+          "samples": 24408,
+          "transmission": "absent",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 60288,
+          "checked": [
+            "MetalParts_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "b1edf5a0c26bf0354afa1465d8f2abdf3e50e1169f5f62ade20c938217c2e357",
+          "material": "MetalPartsMat",
+          "normal_decodes": 60288,
+          "part": 4,
+          "passed": true,
+          "peak_kib": 53876,
+          "sample": "32cc9b9ea2e1a9bf995111482f727bfea294b6ee9aec7da584038a84aea52388",
+          "samples": 60288,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 65688,
+          "checked": [
+            "LeatherParts_low"
+          ],
+          "error": 3.3306690738754696e-16,
+          "mask": "eef35c40861ae528d9c3cb656af96a4ad09ac431cb45334366ad72d551a42945",
+          "material": "LeatherPartsMat",
+          "normal_decodes": 65688,
+          "part": 5,
+          "passed": true,
+          "peak_kib": 53876,
+          "sample": "b8a84c997f2cce6ac22f1fe08cc45524805fa3c821fcfbfd0170d5dd404fc4f4",
+          "samples": 65688,
+          "transmission": "absent",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 0,
+          "width": 2048
+        },
+        {
+          "atlas_reused": false,
+          "bytes": 0,
+          "calls": 2208,
+          "checked": [
+            "Lenses_low"
+          ],
+          "error": 2.220446049250313e-16,
+          "mask": "508f2a7c5de0b18e6d31349cd89faa7ca839a75fb5d2ff1164f77ea46adb0f2f",
+          "material": "LensesMat",
+          "normal_decodes": 2208,
+          "part": 6,
+          "passed": true,
+          "peak_kib": 53876,
+          "sample": "7a53790a4a83b6c439f41e246db3fa53436b1701600d2354724c9c3a98cc52e4",
+          "samples": 2208,
+          "transmission": "unknown",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0,
+          "width": 1024
+        }
+      ],
+      "passed": true,
+      "peak_kib": 53876,
+      "peak_reserved": 0,
+      "scene": "667a3f67e22a0cf41ad38f14222eec6c2adf187784293ec40cdd57a9d6fddb28"
+    }
+  ],
+  "seconds": 10.098453567945398,
+  "source": "2ec56f4ebda7bcc0bd163d6c25bf8b4846777426b471525dda6bfb8f6f92d83e"
+}

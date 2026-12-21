@@ -1,4 +1,4 @@
-# GENESIS 新對話交接 · R2e → R2f
+# GENESIS 新對話交接 · R2f → R3a
 
 先讀 [工作規範](AGENTS.md)、[AL-1.3 §5–6](docs/ARCHITECTURE_LOCK.md)、[需求](docs/REQUIREMENTS.md)、[計畫首表](PROJECT_PLAN.md)、[R0–R1 實驗](docs/REUSE.md) 與 [驗證規範](CONTRIBUTING.md)。本文件為進度索引，架構以 AL-1.3 方案 G 為準。
 
@@ -9,6 +9,6 @@
 - [R1b](docs/R1B.md) 依 16355b1 封存，三種子、四臂各 80 更新。資料、還原與八個原生探針通過。最高平均損失改善 0.001398%，未達 1%，不開長訓或留出。原部署不變。保留 56 件挑戰與另 12 件封存，類名曾曝光，不可宣稱整族終局盲測。該輪 TRELLIS.2 只移植調制區塊。
 - [G5 C1/C2](docs/COGNITION.md) 隔離研究已完成。讀取經驗與判斷是否有足夠證據需分開。干擾放大後可用性失敗，C++ 與原參考最大差超限。保留原規則、獨立情緒與先前失敗，未接入世界。93101 未用。C2 停損，不改閾值。
 - [R1c–d](docs/R1CD.md) 完成，條件有影響但區域分支弱。替換主幹短跑退步 17.01%，不續訓。原生兩題相符。
-- [R2a](docs/R2.md) 27 次原生請求揭示 9/9 貼圖位置歧義，離線錯綁拒絕 18/18。R2b 原生靜止面心 11 件 × 3 預算逐位元一致，求值少 75%，未證端到端加速。R2c 六件八個作者節點回放通過，ToyCar 擴充未知。R2d 八通道五件通過，WaterBottle 80 面混合手性，三組皆拒絕整件，維持 HOLD。R2e 逐面未知通過，保留 4430 個有效面，另 80 面仍未知。FlightHelmet 六節點五圖集已驗來源。下一步 R2f 先登記多圖集串流、重用與部件錯配，保留 transmission 未知。無可信新來源不宣稱終局提升。R2–R6 依計畫，Phase 4 第八輪延遲排 R4，不自動啟動舊 B 系列。
-- 本機 GTX 1080 Ti，R2e 採 CPU FP64。沙箱內 Starlette TestClient 卡在 asyncio，另用主機 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 bash scripts/test_cuda.sh 完整回歸 420 passed、9 warnings。CUDA 測試通過不等於本輪模型已做 GPU 品質驗收。
+- [R2a](docs/R2.md) 27 次原生請求揭示 9/9 貼圖位置歧義，離線錯綁拒絕 18/18。R2b 原生靜止面心 11 件 × 3 預算逐位元一致，求值少 75%，未證端到端加速。R2c 六件八個作者節點回放通過，ToyCar 擴充未知。R2d 八通道五件通過，WaterBottle 80 面混合手性，三組皆拒絕整件，維持 HOLD。R2e 逐面未知通過，保留 4430 個有效面，另 80 面仍未知。R2f 六節點串流通過，少讀 32 MiB，7 面方向及鏡片透射未知。下一步 R3a 先盤點 G1–G3 參數、輸入依賴與同源切分，登記 S0–S3、斷梯度、錯配及無快取消融。無可信新來源不宣稱終局提升。R2–R6 依計畫，Phase 4 第八輪延遲排 R4，不自動啟動舊 B 系列。
+- 本機 GTX 1080 Ti，R2f 採 CPU FP64。沙箱內 Starlette TestClient 卡在 asyncio，另用主機 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 bash scripts/test_cuda.sh 完整回歸 421 passed、9 warnings。CUDA 測試通過不等於本輪模型已做 GPU 品質驗收。
 - 已授權工作站的 RTX PRO 6000 通過 CUDA 核心、PyTorch FP32、BF16 與權重還原小測。2080 Ti 啟動報供電不足、Xid 140，雙卡未通過。工作站研究只用驗明的 PRO GPU，透過指定專案根目錄下 bin/cuda 執行。遠端檔案、環境、暫存與結果均留指定目錄，不修改 base，不公開登入資訊。單卡煙霧測試不替代專案驗收。
