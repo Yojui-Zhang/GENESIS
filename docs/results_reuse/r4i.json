@@ -1,0 +1,1216 @@
+{
+  "c1": "7b2960d77944ac07e2cdb7647df8796e47a41748fb1cea069b83d3c94262ab02",
+  "c2": "062646330e039cee88fa235f05135890e2c53122daf988e482e130d405ef815e",
+  "counts": {
+    "ordinary": {
+      "17": {
+        "cosine": {
+          "last_related": {
+            "correct": 746,
+            "n": 1023,
+            "rejected": 0,
+            "relevant_pair": 743,
+            "wrong": 277
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 252,
+            "irrelevant_pair": 252,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 252,
+            "wrong": 234
+          },
+          "other_single": {
+            "correct": 1559,
+            "irrelevant_pair": 1559,
+            "n": 1563,
+            "rejected": 0,
+            "relevant_pair": 1555,
+            "wrong": 4
+          },
+          "unrelated": {
+            "correct": 1811,
+            "irrelevant_pair": 1811,
+            "n": 2049,
+            "rejected": 0,
+            "relevant_pair": 1807,
+            "wrong": 238
+          }
+        },
+        "last": {
+          "last_related": {
+            "correct": 1023,
+            "n": 1023,
+            "rejected": 0,
+            "relevant_pair": 1023,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 251,
+            "irrelevant_pair": 0,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 235
+          },
+          "other_single": {
+            "correct": 768,
+            "irrelevant_pair": 0,
+            "n": 1563,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 795
+          },
+          "unrelated": {
+            "correct": 1019,
+            "irrelevant_pair": 0,
+            "n": 2049,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 1030
+          }
+        },
+        "learned": {
+          "last_related": {
+            "correct": 1015,
+            "n": 1023,
+            "rejected": 8,
+            "relevant_pair": 1015,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 1,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 474,
+            "irrelevant_pair": 474,
+            "n": 486,
+            "rejected": 12,
+            "relevant_pair": 474,
+            "wrong": 0
+          },
+          "other_single": {
+            "correct": 1555,
+            "irrelevant_pair": 1552,
+            "n": 1563,
+            "rejected": 7,
+            "relevant_pair": 1553,
+            "wrong": 1
+          },
+          "unrelated": {
+            "correct": 2029,
+            "irrelevant_pair": 2026,
+            "n": 2049,
+            "rejected": 19,
+            "relevant_pair": 2027,
+            "wrong": 1
+          }
+        },
+        "minimum": {
+          "last_related": {
+            "correct": 755,
+            "n": 1023,
+            "rejected": 1,
+            "relevant_pair": 755,
+            "wrong": 267
+          },
+          "novel": {
+            "accepted": 1,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 243,
+            "irrelevant_pair": 243,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 243,
+            "wrong": 243
+          },
+          "other_single": {
+            "correct": 1561,
+            "irrelevant_pair": 1561,
+            "n": 1563,
+            "rejected": 2,
+            "relevant_pair": 1561,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 1804,
+            "irrelevant_pair": 1804,
+            "n": 2049,
+            "rejected": 2,
+            "relevant_pair": 1804,
+            "wrong": 243
+          }
+        },
+        "recent": {
+          "last_related": {
+            "correct": 1022,
+            "n": 1023,
+            "rejected": 1,
+            "relevant_pair": 1022,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 1,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 486,
+            "irrelevant_pair": 486,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 486,
+            "wrong": 0
+          },
+          "other_single": {
+            "correct": 1561,
+            "irrelevant_pair": 1561,
+            "n": 1563,
+            "rejected": 2,
+            "relevant_pair": 1561,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 2047,
+            "irrelevant_pair": 2047,
+            "n": 2049,
+            "rejected": 2,
+            "relevant_pair": 2047,
+            "wrong": 0
+          }
+        }
+      },
+      "29": {
+        "cosine": {
+          "last_related": {
+            "correct": 746,
+            "n": 1023,
+            "rejected": 0,
+            "relevant_pair": 743,
+            "wrong": 277
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 252,
+            "irrelevant_pair": 252,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 252,
+            "wrong": 234
+          },
+          "other_single": {
+            "correct": 1559,
+            "irrelevant_pair": 1559,
+            "n": 1563,
+            "rejected": 0,
+            "relevant_pair": 1555,
+            "wrong": 4
+          },
+          "unrelated": {
+            "correct": 1811,
+            "irrelevant_pair": 1811,
+            "n": 2049,
+            "rejected": 0,
+            "relevant_pair": 1807,
+            "wrong": 238
+          }
+        },
+        "last": {
+          "last_related": {
+            "correct": 1023,
+            "n": 1023,
+            "rejected": 0,
+            "relevant_pair": 1023,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 251,
+            "irrelevant_pair": 0,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 235
+          },
+          "other_single": {
+            "correct": 768,
+            "irrelevant_pair": 0,
+            "n": 1563,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 795
+          },
+          "unrelated": {
+            "correct": 1019,
+            "irrelevant_pair": 0,
+            "n": 2049,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 1030
+          }
+        },
+        "learned": {
+          "last_related": {
+            "correct": 1016,
+            "n": 1023,
+            "rejected": 7,
+            "relevant_pair": 1016,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 1,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 473,
+            "irrelevant_pair": 473,
+            "n": 486,
+            "rejected": 13,
+            "relevant_pair": 473,
+            "wrong": 0
+          },
+          "other_single": {
+            "correct": 1557,
+            "irrelevant_pair": 1554,
+            "n": 1563,
+            "rejected": 5,
+            "relevant_pair": 1555,
+            "wrong": 1
+          },
+          "unrelated": {
+            "correct": 2030,
+            "irrelevant_pair": 2027,
+            "n": 2049,
+            "rejected": 18,
+            "relevant_pair": 2028,
+            "wrong": 1
+          }
+        },
+        "minimum": {
+          "last_related": {
+            "correct": 757,
+            "n": 1023,
+            "rejected": 1,
+            "relevant_pair": 757,
+            "wrong": 265
+          },
+          "novel": {
+            "accepted": 1,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 255,
+            "irrelevant_pair": 255,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 255,
+            "wrong": 231
+          },
+          "other_single": {
+            "correct": 1562,
+            "irrelevant_pair": 1562,
+            "n": 1563,
+            "rejected": 1,
+            "relevant_pair": 1562,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 1817,
+            "irrelevant_pair": 1817,
+            "n": 2049,
+            "rejected": 1,
+            "relevant_pair": 1817,
+            "wrong": 231
+          }
+        },
+        "recent": {
+          "last_related": {
+            "correct": 1021,
+            "n": 1023,
+            "rejected": 1,
+            "relevant_pair": 1021,
+            "wrong": 1
+          },
+          "novel": {
+            "accepted": 1,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 486,
+            "irrelevant_pair": 486,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 486,
+            "wrong": 0
+          },
+          "other_single": {
+            "correct": 1562,
+            "irrelevant_pair": 1562,
+            "n": 1563,
+            "rejected": 1,
+            "relevant_pair": 1562,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 2048,
+            "irrelevant_pair": 2048,
+            "n": 2049,
+            "rejected": 1,
+            "relevant_pair": 2048,
+            "wrong": 0
+          }
+        }
+      },
+      "43": {
+        "cosine": {
+          "last_related": {
+            "correct": 746,
+            "n": 1023,
+            "rejected": 0,
+            "relevant_pair": 743,
+            "wrong": 277
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 252,
+            "irrelevant_pair": 252,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 252,
+            "wrong": 234
+          },
+          "other_single": {
+            "correct": 1559,
+            "irrelevant_pair": 1559,
+            "n": 1563,
+            "rejected": 0,
+            "relevant_pair": 1555,
+            "wrong": 4
+          },
+          "unrelated": {
+            "correct": 1811,
+            "irrelevant_pair": 1811,
+            "n": 2049,
+            "rejected": 0,
+            "relevant_pair": 1807,
+            "wrong": 238
+          }
+        },
+        "last": {
+          "last_related": {
+            "correct": 1023,
+            "n": 1023,
+            "rejected": 0,
+            "relevant_pair": 1023,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 251,
+            "irrelevant_pair": 0,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 235
+          },
+          "other_single": {
+            "correct": 768,
+            "irrelevant_pair": 0,
+            "n": 1563,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 795
+          },
+          "unrelated": {
+            "correct": 1019,
+            "irrelevant_pair": 0,
+            "n": 2049,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 1030
+          }
+        },
+        "learned": {
+          "last_related": {
+            "correct": 1015,
+            "n": 1023,
+            "rejected": 8,
+            "relevant_pair": 1015,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 471,
+            "irrelevant_pair": 471,
+            "n": 486,
+            "rejected": 15,
+            "relevant_pair": 471,
+            "wrong": 0
+          },
+          "other_single": {
+            "correct": 1559,
+            "irrelevant_pair": 1557,
+            "n": 1563,
+            "rejected": 3,
+            "relevant_pair": 1558,
+            "wrong": 1
+          },
+          "unrelated": {
+            "correct": 2030,
+            "irrelevant_pair": 2028,
+            "n": 2049,
+            "rejected": 18,
+            "relevant_pair": 2029,
+            "wrong": 1
+          }
+        },
+        "minimum": {
+          "last_related": {
+            "correct": 756,
+            "n": 1023,
+            "rejected": 0,
+            "relevant_pair": 756,
+            "wrong": 267
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 242,
+            "irrelevant_pair": 242,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 242,
+            "wrong": 244
+          },
+          "other_single": {
+            "correct": 1562,
+            "irrelevant_pair": 1562,
+            "n": 1563,
+            "rejected": 1,
+            "relevant_pair": 1562,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 1804,
+            "irrelevant_pair": 1804,
+            "n": 2049,
+            "rejected": 1,
+            "relevant_pair": 1804,
+            "wrong": 244
+          }
+        },
+        "recent": {
+          "last_related": {
+            "correct": 1023,
+            "n": 1023,
+            "rejected": 0,
+            "relevant_pair": 1023,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 486,
+            "irrelevant_pair": 486,
+            "n": 486,
+            "rejected": 0,
+            "relevant_pair": 486,
+            "wrong": 0
+          },
+          "other_single": {
+            "correct": 1562,
+            "irrelevant_pair": 1562,
+            "n": 1563,
+            "rejected": 1,
+            "relevant_pair": 1562,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 2048,
+            "irrelevant_pair": 2048,
+            "n": 2049,
+            "rejected": 1,
+            "relevant_pair": 2048,
+            "wrong": 0
+          }
+        }
+      }
+    },
+    "shift": {
+      "17": {
+        "cosine": {
+          "last_related": {
+            "correct": 772,
+            "n": 1036,
+            "rejected": 0,
+            "relevant_pair": 767,
+            "wrong": 264
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 238,
+            "irrelevant_pair": 237,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 237,
+            "wrong": 258
+          },
+          "other_single": {
+            "correct": 1529,
+            "irrelevant_pair": 1525,
+            "n": 1540,
+            "rejected": 0,
+            "relevant_pair": 1515,
+            "wrong": 11
+          },
+          "unrelated": {
+            "correct": 1767,
+            "irrelevant_pair": 1762,
+            "n": 2036,
+            "rejected": 0,
+            "relevant_pair": 1752,
+            "wrong": 269
+          }
+        },
+        "last": {
+          "last_related": {
+            "correct": 1036,
+            "n": 1036,
+            "rejected": 0,
+            "relevant_pair": 1036,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 276,
+            "irrelevant_pair": 0,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 220
+          },
+          "other_single": {
+            "correct": 786,
+            "irrelevant_pair": 0,
+            "n": 1540,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 754
+          },
+          "unrelated": {
+            "correct": 1062,
+            "irrelevant_pair": 0,
+            "n": 2036,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 974
+          }
+        },
+        "learned": {
+          "last_related": {
+            "correct": 1029,
+            "n": 1036,
+            "rejected": 7,
+            "relevant_pair": 1029,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 479,
+            "irrelevant_pair": 478,
+            "n": 496,
+            "rejected": 17,
+            "relevant_pair": 479,
+            "wrong": 0
+          },
+          "other_single": {
+            "correct": 1536,
+            "irrelevant_pair": 1532,
+            "n": 1540,
+            "rejected": 4,
+            "relevant_pair": 1531,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 2015,
+            "irrelevant_pair": 2010,
+            "n": 2036,
+            "rejected": 21,
+            "relevant_pair": 2010,
+            "wrong": 0
+          }
+        },
+        "minimum": {
+          "last_related": {
+            "correct": 769,
+            "n": 1036,
+            "rejected": 2,
+            "relevant_pair": 769,
+            "wrong": 265
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 251,
+            "irrelevant_pair": 251,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 251,
+            "wrong": 245
+          },
+          "other_single": {
+            "correct": 1537,
+            "irrelevant_pair": 1537,
+            "n": 1540,
+            "rejected": 3,
+            "relevant_pair": 1537,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 1788,
+            "irrelevant_pair": 1788,
+            "n": 2036,
+            "rejected": 3,
+            "relevant_pair": 1788,
+            "wrong": 245
+          }
+        },
+        "recent": {
+          "last_related": {
+            "correct": 1033,
+            "n": 1036,
+            "rejected": 2,
+            "relevant_pair": 1033,
+            "wrong": 1
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 495,
+            "irrelevant_pair": 495,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 495,
+            "wrong": 1
+          },
+          "other_single": {
+            "correct": 1537,
+            "irrelevant_pair": 1537,
+            "n": 1540,
+            "rejected": 3,
+            "relevant_pair": 1537,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 2032,
+            "irrelevant_pair": 2032,
+            "n": 2036,
+            "rejected": 3,
+            "relevant_pair": 2032,
+            "wrong": 1
+          }
+        }
+      },
+      "29": {
+        "cosine": {
+          "last_related": {
+            "correct": 772,
+            "n": 1036,
+            "rejected": 0,
+            "relevant_pair": 767,
+            "wrong": 264
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 238,
+            "irrelevant_pair": 237,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 237,
+            "wrong": 258
+          },
+          "other_single": {
+            "correct": 1529,
+            "irrelevant_pair": 1525,
+            "n": 1540,
+            "rejected": 0,
+            "relevant_pair": 1515,
+            "wrong": 11
+          },
+          "unrelated": {
+            "correct": 1767,
+            "irrelevant_pair": 1762,
+            "n": 2036,
+            "rejected": 0,
+            "relevant_pair": 1752,
+            "wrong": 269
+          }
+        },
+        "last": {
+          "last_related": {
+            "correct": 1036,
+            "n": 1036,
+            "rejected": 0,
+            "relevant_pair": 1036,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 276,
+            "irrelevant_pair": 0,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 220
+          },
+          "other_single": {
+            "correct": 786,
+            "irrelevant_pair": 0,
+            "n": 1540,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 754
+          },
+          "unrelated": {
+            "correct": 1062,
+            "irrelevant_pair": 0,
+            "n": 2036,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 974
+          }
+        },
+        "learned": {
+          "last_related": {
+            "correct": 1029,
+            "n": 1036,
+            "rejected": 7,
+            "relevant_pair": 1029,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 478,
+            "irrelevant_pair": 476,
+            "n": 496,
+            "rejected": 18,
+            "relevant_pair": 478,
+            "wrong": 0
+          },
+          "other_single": {
+            "correct": 1535,
+            "irrelevant_pair": 1529,
+            "n": 1540,
+            "rejected": 5,
+            "relevant_pair": 1530,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 2013,
+            "irrelevant_pair": 2005,
+            "n": 2036,
+            "rejected": 23,
+            "relevant_pair": 2008,
+            "wrong": 0
+          }
+        },
+        "minimum": {
+          "last_related": {
+            "correct": 758,
+            "n": 1036,
+            "rejected": 2,
+            "relevant_pair": 758,
+            "wrong": 276
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 241,
+            "irrelevant_pair": 241,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 241,
+            "wrong": 255
+          },
+          "other_single": {
+            "correct": 1535,
+            "irrelevant_pair": 1535,
+            "n": 1540,
+            "rejected": 5,
+            "relevant_pair": 1535,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 1776,
+            "irrelevant_pair": 1776,
+            "n": 2036,
+            "rejected": 5,
+            "relevant_pair": 1776,
+            "wrong": 255
+          }
+        },
+        "recent": {
+          "last_related": {
+            "correct": 1032,
+            "n": 1036,
+            "rejected": 2,
+            "relevant_pair": 1032,
+            "wrong": 2
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 495,
+            "irrelevant_pair": 495,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 495,
+            "wrong": 1
+          },
+          "other_single": {
+            "correct": 1535,
+            "irrelevant_pair": 1535,
+            "n": 1540,
+            "rejected": 5,
+            "relevant_pair": 1535,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 2030,
+            "irrelevant_pair": 2030,
+            "n": 2036,
+            "rejected": 5,
+            "relevant_pair": 2030,
+            "wrong": 1
+          }
+        }
+      },
+      "43": {
+        "cosine": {
+          "last_related": {
+            "correct": 772,
+            "n": 1036,
+            "rejected": 0,
+            "relevant_pair": 767,
+            "wrong": 264
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 238,
+            "irrelevant_pair": 237,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 237,
+            "wrong": 258
+          },
+          "other_single": {
+            "correct": 1529,
+            "irrelevant_pair": 1525,
+            "n": 1540,
+            "rejected": 0,
+            "relevant_pair": 1515,
+            "wrong": 11
+          },
+          "unrelated": {
+            "correct": 1767,
+            "irrelevant_pair": 1762,
+            "n": 2036,
+            "rejected": 0,
+            "relevant_pair": 1752,
+            "wrong": 269
+          }
+        },
+        "last": {
+          "last_related": {
+            "correct": 1036,
+            "n": 1036,
+            "rejected": 0,
+            "relevant_pair": 1036,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 3072,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 276,
+            "irrelevant_pair": 0,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 220
+          },
+          "other_single": {
+            "correct": 786,
+            "irrelevant_pair": 0,
+            "n": 1540,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 754
+          },
+          "unrelated": {
+            "correct": 1062,
+            "irrelevant_pair": 0,
+            "n": 2036,
+            "rejected": 0,
+            "relevant_pair": 0,
+            "wrong": 974
+          }
+        },
+        "learned": {
+          "last_related": {
+            "correct": 1027,
+            "n": 1036,
+            "rejected": 9,
+            "relevant_pair": 1027,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 475,
+            "irrelevant_pair": 473,
+            "n": 496,
+            "rejected": 21,
+            "relevant_pair": 475,
+            "wrong": 0
+          },
+          "other_single": {
+            "correct": 1536,
+            "irrelevant_pair": 1532,
+            "n": 1540,
+            "rejected": 4,
+            "relevant_pair": 1532,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 2011,
+            "irrelevant_pair": 2005,
+            "n": 2036,
+            "rejected": 25,
+            "relevant_pair": 2007,
+            "wrong": 0
+          }
+        },
+        "minimum": {
+          "last_related": {
+            "correct": 758,
+            "n": 1036,
+            "rejected": 1,
+            "relevant_pair": 758,
+            "wrong": 277
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 244,
+            "irrelevant_pair": 244,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 244,
+            "wrong": 252
+          },
+          "other_single": {
+            "correct": 1536,
+            "irrelevant_pair": 1536,
+            "n": 1540,
+            "rejected": 4,
+            "relevant_pair": 1536,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 1780,
+            "irrelevant_pair": 1780,
+            "n": 2036,
+            "rejected": 4,
+            "relevant_pair": 1780,
+            "wrong": 252
+          }
+        },
+        "recent": {
+          "last_related": {
+            "correct": 1035,
+            "n": 1036,
+            "rejected": 1,
+            "relevant_pair": 1035,
+            "wrong": 0
+          },
+          "novel": {
+            "accepted": 0,
+            "n": 3072
+          },
+          "other_repeat": {
+            "correct": 495,
+            "irrelevant_pair": 495,
+            "n": 496,
+            "rejected": 0,
+            "relevant_pair": 495,
+            "wrong": 1
+          },
+          "other_single": {
+            "correct": 1536,
+            "irrelevant_pair": 1536,
+            "n": 1540,
+            "rejected": 4,
+            "relevant_pair": 1536,
+            "wrong": 0
+          },
+          "unrelated": {
+            "correct": 2031,
+            "irrelevant_pair": 2031,
+            "n": 2036,
+            "rejected": 4,
+            "relevant_pair": 2031,
+            "wrong": 1
+          }
+        }
+      }
+    }
+  },
+  "fingerprint": "9e30f3e5f456d67569cf7504ed9f6b761f7e0f724a1ee322cc0cbcd67d8f1c77",
+  "gains": {
+    "ordinary": {
+      "cosine": [
+        0.10671871900558472,
+        0.09288677666336298,
+        0.1205466091632843
+      ],
+      "last": [
+        0.49324876070022583,
+        0.47258827090263367,
+        0.5150479674339294
+      ],
+      "minimum": [
+        0.10802017897367477,
+        0.09483894798904657,
+        0.12168944533914325
+      ],
+      "recent": [
+        -0.008784772828221321,
+        -0.012851797044277191,
+        -0.0052057914435863495
+      ]
+    },
+    "shift": {
+      "cosine": [
+        0.1208251491189003,
+        0.10641371235251426,
+        0.13506875932216644
+      ],
+      "last": [
+        0.4670923352241516,
+        0.44564094170928004,
+        0.48935821652412415
+      ],
+      "minimum": [
+        0.11378519982099533,
+        0.10036018490791321,
+        0.12737393379211426
+      ],
+      "recent": [
+        -0.008840864524245262,
+        -0.01293385773897171,
+        -0.005075311288237572
+      ]
+    }
+  },
+  "protocol": "88d4248",
+  "rss_kib": 500744,
+  "seconds": 2.599853233085014,
+  "seeds": {
+    "ordinary": 77001,
+    "shift": 77002
+  },
+  "sources": {
+    "genesis_lite/io.py": "a1c38e8a9f27ec3753d24e5bafcce8128265f41979ddfa8acd1a9f1b3c049a87",
+    "genesis_lite/world/recall.py": "306ed2571d0e9e4af0f057757769040394ea0750bef7553c193c23cc9d0e618e",
+    "genesis_lite/world/recall_binding.py": "5dc6eebeaed1664b956dd9ab7e24602f81f310944932b8526cbef565731b56f1",
+    "genesis_lite/world/repeated.py": "e8aa4561ab92efaffc3e3dbc734c146893495fae2c4ef94b6976947162efece5",
+    "scripts/study_interleaved.py": "8107050141a9d864aa6f937c2ec0524e411006fc5c266526b86af276640d95a3",
+    "scripts/study_recall.py": "56da39498d8f1873ac7dd82ba4381befd1fafa1c75fcb25210d2cc2942d805e9",
+    "scripts/study_recall_binding.py": "3050f8aaf615669ce7b2c14a951b7757fc53c846701394557e9720d30115af11",
+    "scripts/study_recall_support.py": "148bdf3cce803f332be44ade4a11109249491926a1e80f1d8dc7e2df2bbed507",
+    "scripts/study_repeated.py": "1d221790215d06ed1ca856cf85bc863999dff2f06378a25321b1847cb1d98da8"
+  },
+  "torch": "2.7.1+cu126",
+  "verdict": {
+    "ordinary": {
+      "beats_last": true,
+      "eligible": false,
+      "neural_gain": false,
+      "quality": true,
+      "selective": true,
+      "unseen": false
+    },
+    "shift": {
+      "beats_last": true,
+      "eligible": false,
+      "neural_gain": false,
+      "quality": true,
+      "selective": true,
+      "unseen": true
+    }
+  }
+}
