@@ -111,3 +111,10 @@ add_executable(genesis-pbr-probe EXCLUDE_FROM_ALL pbr_probe.cpp)
 target_compile_features(genesis-pbr-probe PRIVATE cxx_std_17)
 target_include_directories(genesis-pbr-probe PRIVATE "${ORT_ROOT}/include")
 target_link_libraries(genesis-pbr-probe PRIVATE ${ORT} jsoncpp OpenSSL::Crypto)
+
+# R3a: instrument the P5 path without changing the installed runtime.
+add_executable(genesis-sharing-probe EXCLUDE_FROM_ALL main.cpp inference.cpp surface.cpp cell_runtime.cpp)
+target_compile_definitions(genesis-sharing-probe PRIVATE GENESIS_SHARING_PROBE)
+target_compile_features(genesis-sharing-probe PRIVATE cxx_std_17)
+target_include_directories(genesis-sharing-probe PRIVATE "${ORT_ROOT}/include" "${VTK_HEADERS}")
+target_link_libraries(genesis-sharing-probe PRIVATE ${runtime_libs} genesis-contact)

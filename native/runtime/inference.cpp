@@ -1,5 +1,8 @@
 #include "latent_rng.hpp"
 #include "network.hpp"
+#ifdef GENESIS_SHARING_PROBE
+#include "conditioning_probe.hpp"
+#endif
 extern "C" int crypto_generichash_blake2b(unsigned char*, size_t, const unsigned char*,
                                          unsigned long long, const unsigned char*, size_t);
 namespace {
@@ -186,10 +189,20 @@ Field infer(const Request& req,Json::Value& report,Mesh& mesh){
     require(n>=16 && n<=128 && n%4==0 && d>=32 && d<=4096 && l>=2 && (global || l<=64) &&
             t>0 && t<=1 && margin>=0 && margin<=1,"invalid model configuration");
     report["model"]=manifest;
+#ifdef GENESIS_SHARING_PROBE
+    execution::Resources resources("conditioning");
+    require(patches && req.threads==1 && resources.threads==1 && req.guidance==1.5f,
+            "fixed P5 probe settings required");
+    auto& env=resources.env;
+#else
     Ort::Env env(ORT_LOGGING_LEVEL_WARNING,"genesis");
+#endif
     Ort::SessionOptions opts;
     opts.SetIntraOpNumThreads(req.threads);
     opts.DisableCpuMemArena();
+#ifdef GENESIS_SHARING_PROBE
+    opts.DisablePerSessionThreads();
+#endif
     const int latentSide=metric ? 8 : n/4;
     Field c=features(req.prompt,d),z=noise(global ? l : l*latentSide*latentSide*latentSide,req.seed);
     Field anchor(z.size()),coarse(n*n*n),fine(coarse.size()),critic(coarse.size()),field(coarse.size());
@@ -199,10 +212,19 @@ Field infer(const Request& req,Json::Value& report,Mesh& mesh){
         for(float& v:z) v*=.25f;
     } else report["guidance"]=req.guidance;
     {
+#ifdef GENESIS_SHARING_PROBE
+        ConditioningProbe shared(resources,opts,req.model,manifest["files"],c,report["conditioning"]);
+#else
         auto velocity=network("velocity.onnx");
+#endif
         Field time(1),v(z.size()),pred(z.size()),u(z.size());
         Field empty(d),unconditional(z.size());
         auto step=[&](Field& x,Field& y){
+#ifdef GENESIS_SHARING_PROBE
+            shared.run(x,time,c,std::getenv("GENESIS_PROBE_SWAP")!=nullptr,y);
+            shared.run(x,time,empty,true,unconditional);
+            for(size_t i=0;i<y.size();++i) y[i]=unconditional[i]+req.guidance*(y[i]-unconditional[i]);
+#else
             if(!metric) {
                 velocity.run({{"z",&x},{"t",&time},{"c",&c},{"anchor",&anchor}},{{"v",&y}});
                 return;
@@ -213,6 +235,7 @@ Field infer(const Request& req,Json::Value& report,Mesh& mesh){
                 velocity.run({{"z",&x},{"t",&time},{"c",&empty}},{{"v",&unconditional}});
                 for(size_t i=0;i<y.size();++i) y[i]=unconditional[i]+req.guidance*(y[i]-unconditional[i]);
             }
+#endif
         };
         for(int k=0;k<req.steps;++k){
             time[0]=float(k)/req.steps;step(z,v);

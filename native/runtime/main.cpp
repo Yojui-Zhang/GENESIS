@@ -126,7 +126,7 @@ int main(int argc,char** argv){
             std::cerr<<report["collision"]<<'\n';
             return report["collision"]["status"]=="FAIL"?2:3;
         }
-#ifdef GENESIS_REFINE_PROBE
+#if defined(GENESIS_REFINE_PROBE) || defined(GENESIS_SHARING_PROBE)
         report["diagnostic_only"]=true;
 #endif
         const auto finalPath=req.out;
