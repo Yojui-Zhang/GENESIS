@@ -1,0 +1,1682 @@
+{
+  "numpy": "2.1.3",
+  "protocol": "bf8c1ef",
+  "rows": [
+    {
+      "groups": {
+        "half": {
+          "compensated": {
+            "answered": 76829,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 157,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76825,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 251,
+            "near_wrong": 123,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5022
+          },
+          "hidden_time": {
+            "answered": 76824,
+            "misses": 125,
+            "near": 256,
+            "near_answers": 238,
+            "near_wrong": 110,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 307
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76836,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 164,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "compensated": {
+            "answered": 2266558,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 4734,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 2266558,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7452,
+            "near_wrong": 3676,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 148075
+          },
+          "hidden_time": {
+            "answered": 2266748,
+            "misses": 3739,
+            "near": 7552,
+            "near_answers": 7297,
+            "near_wrong": 3508,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 9251
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 2266844,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 5020,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "compensated": {
+            "answered": 76834,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 169,
+            "near_wrong": 38,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 38
+          },
+          "hidden_entity": {
+            "answered": 76826,
+            "misses": 126,
+            "near": 256,
+            "near_answers": 252,
+            "near_wrong": 124,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5015
+          },
+          "hidden_time": {
+            "answered": 76826,
+            "misses": 122,
+            "near": 256,
+            "near_answers": 245,
+            "near_wrong": 116,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 308
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76838,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 172,
+            "near_wrong": 40,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 40
+          }
+        },
+        "pulse12": {
+          "compensated": {
+            "answered": 76835,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 163,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76835,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 251,
+            "near_wrong": 123,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5018
+          },
+          "hidden_time": {
+            "answered": 76850,
+            "misses": 127,
+            "near": 256,
+            "near_answers": 249,
+            "near_wrong": 121,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 318
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76842,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 170,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "compensated": {
+            "answered": 76826,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 154,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76826,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 252,
+            "near_wrong": 124,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5018
+          },
+          "hidden_time": {
+            "answered": 76836,
+            "misses": 127,
+            "near": 256,
+            "near_answers": 248,
+            "near_wrong": 120,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 316
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76833,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 161,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "negative_rows": 4288,
+      "rejected": {
+        "branch": 4288,
+        "entity": 4288,
+        "missing": 4288,
+        "revision": 4288,
+        "stale": 4288,
+        "unknown": 4288
+      },
+      "seed": 5201,
+      "split": "confirm",
+      "valid": true
+    },
+    {
+      "groups": {
+        "half": {
+          "compensated": {
+            "answered": 76824,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 152,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76832,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5586
+          },
+          "hidden_time": {
+            "answered": 76846,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 989
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76827,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 155,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "compensated": {
+            "answered": 2266571,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 4747,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 2266588,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 3776,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 164719
+          },
+          "hidden_time": {
+            "answered": 2266831,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 3776,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 29190
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 2266813,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 4989,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "compensated": {
+            "answered": 76816,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 158,
+            "near_wrong": 27,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 27
+          },
+          "hidden_entity": {
+            "answered": 76840,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 255,
+            "near_wrong": 127,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5589
+          },
+          "hidden_time": {
+            "answered": 76846,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 995
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76830,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 168,
+            "near_wrong": 34,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 34
+          }
+        },
+        "pulse12": {
+          "compensated": {
+            "answered": 76834,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 162,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76830,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5583
+          },
+          "hidden_time": {
+            "answered": 76841,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 988
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76846,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 174,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "compensated": {
+            "answered": 76824,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 152,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76834,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5591
+          },
+          "hidden_time": {
+            "answered": 76841,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 988
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76830,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 158,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "negative_rows": 4288,
+      "rejected": {
+        "branch": 4288,
+        "entity": 4288,
+        "missing": 4288,
+        "revision": 4288,
+        "stale": 4288,
+        "unknown": 4288
+      },
+      "seed": 5202,
+      "split": "extrapolate",
+      "valid": true
+    },
+    {
+      "groups": {
+        "half": {
+          "compensated": {
+            "answered": 76837,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 165,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76833,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5693
+          },
+          "hidden_time": {
+            "answered": 76846,
+            "misses": 126,
+            "near": 256,
+            "near_answers": 250,
+            "near_wrong": 120,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 373
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76846,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 174,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "compensated": {
+            "answered": 2266561,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 4737,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 2266543,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7534,
+            "near_wrong": 3758,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 167735
+          },
+          "hidden_time": {
+            "answered": 2266857,
+            "misses": 3751,
+            "near": 7552,
+            "near_answers": 7437,
+            "near_wrong": 3645,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 11044
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 2266829,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 5005,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "compensated": {
+            "answered": 76838,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 175,
+            "near_wrong": 41,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 41
+          },
+          "hidden_entity": {
+            "answered": 76834,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 254,
+            "near_wrong": 126,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5692
+          },
+          "hidden_time": {
+            "answered": 76848,
+            "misses": 125,
+            "near": 256,
+            "near_answers": 251,
+            "near_wrong": 122,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 377
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76846,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 181,
+            "near_wrong": 45,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 45
+          }
+        },
+        "pulse12": {
+          "compensated": {
+            "answered": 76833,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 161,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76825,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 255,
+            "near_wrong": 127,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5687
+          },
+          "hidden_time": {
+            "answered": 76841,
+            "misses": 127,
+            "near": 256,
+            "near_answers": 252,
+            "near_wrong": 124,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 369
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76840,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 168,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "compensated": {
+            "answered": 76834,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 162,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76837,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 255,
+            "near_wrong": 127,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5695
+          },
+          "hidden_time": {
+            "answered": 76846,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 253,
+            "near_wrong": 123,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 376
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76844,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 172,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "negative_rows": 4288,
+      "rejected": {
+        "branch": 4288,
+        "entity": 4288,
+        "missing": 4288,
+        "revision": 4288,
+        "stale": 4288,
+        "unknown": 4288
+      },
+      "seed": 5211,
+      "split": "confirm",
+      "valid": true
+    },
+    {
+      "groups": {
+        "half": {
+          "compensated": {
+            "answered": 76829,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 157,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76830,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5578
+          },
+          "hidden_time": {
+            "answered": 76846,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 896
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76835,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 163,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "compensated": {
+            "answered": 2266596,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 4772,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 2266540,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 3776,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 164654
+          },
+          "hidden_time": {
+            "answered": 2266846,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 3776,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 26613
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 2266820,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 4996,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "compensated": {
+            "answered": 76830,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 168,
+            "near_wrong": 34,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 34
+          },
+          "hidden_entity": {
+            "answered": 76832,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5585
+          },
+          "hidden_time": {
+            "answered": 76846,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 899
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76836,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 172,
+            "near_wrong": 37,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 37
+          }
+        },
+        "pulse12": {
+          "compensated": {
+            "answered": 76834,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 162,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76833,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5582
+          },
+          "hidden_time": {
+            "answered": 76839,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 901
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76840,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 168,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "compensated": {
+            "answered": 76831,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 159,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76829,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 5578
+          },
+          "hidden_time": {
+            "answered": 76845,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 900
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76839,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 167,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "negative_rows": 4288,
+      "rejected": {
+        "branch": 4288,
+        "entity": 4288,
+        "missing": 4288,
+        "revision": 4288,
+        "stale": 4288,
+        "unknown": 4288
+      },
+      "seed": 5212,
+      "split": "extrapolate",
+      "valid": true
+    },
+    {
+      "groups": {
+        "half": {
+          "compensated": {
+            "answered": 76839,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 167,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76830,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 6123
+          },
+          "hidden_time": {
+            "answered": 76840,
+            "misses": 123,
+            "near": 256,
+            "near_answers": 242,
+            "near_wrong": 110,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 293
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76850,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 178,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "compensated": {
+            "answered": 2266540,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 4716,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 2266573,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 3776,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 180535
+          },
+          "hidden_time": {
+            "answered": 2266829,
+            "misses": 3628,
+            "near": 7552,
+            "near_answers": 7214,
+            "near_wrong": 3359,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 8523
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 2266825,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 5001,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "compensated": {
+            "answered": 76832,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 171,
+            "near_wrong": 39,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 39
+          },
+          "hidden_entity": {
+            "answered": 76830,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 6115
+          },
+          "hidden_time": {
+            "answered": 76844,
+            "misses": 124,
+            "near": 256,
+            "near_answers": 244,
+            "near_wrong": 112,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 290
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76844,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 179,
+            "near_wrong": 45,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 45
+          }
+        },
+        "pulse12": {
+          "compensated": {
+            "answered": 76831,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 159,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76835,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 6127
+          },
+          "hidden_time": {
+            "answered": 76843,
+            "misses": 122,
+            "near": 256,
+            "near_answers": 242,
+            "near_wrong": 112,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 293
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76841,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 169,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "compensated": {
+            "answered": 76837,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 165,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76830,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 6119
+          },
+          "hidden_time": {
+            "answered": 76844,
+            "misses": 122,
+            "near": 256,
+            "near_answers": 247,
+            "near_wrong": 114,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 286
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76846,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 174,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "negative_rows": 4288,
+      "rejected": {
+        "branch": 4288,
+        "entity": 4288,
+        "missing": 4288,
+        "revision": 4288,
+        "stale": 4288,
+        "unknown": 4288
+      },
+      "seed": 5221,
+      "split": "confirm",
+      "valid": true
+    },
+    {
+      "groups": {
+        "half": {
+          "compensated": {
+            "answered": 76833,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 161,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76831,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 253,
+            "near_wrong": 125,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 6411
+          },
+          "hidden_time": {
+            "answered": 76842,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 947
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76842,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 170,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "compensated": {
+            "answered": 2266562,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 4738,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 2266549,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7468,
+            "near_wrong": 3679,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 189217
+          },
+          "hidden_time": {
+            "answered": 2266828,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 3776,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 27879
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 2266836,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 5012,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "compensated": {
+            "answered": 76832,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 172,
+            "near_wrong": 40,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 40
+          },
+          "hidden_entity": {
+            "answered": 76840,
+            "misses": 126,
+            "near": 256,
+            "near_answers": 255,
+            "near_wrong": 126,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 6424
+          },
+          "hidden_time": {
+            "answered": 76844,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 948
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76840,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 178,
+            "near_wrong": 44,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 44
+          }
+        },
+        "pulse12": {
+          "compensated": {
+            "answered": 76835,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 163,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76835,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 253,
+            "near_wrong": 124,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 6419
+          },
+          "hidden_time": {
+            "answered": 76843,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 945
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76840,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 168,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "compensated": {
+            "answered": 76832,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 160,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "hidden_entity": {
+            "answered": 76831,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 254,
+            "near_wrong": 125,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 6415
+          },
+          "hidden_time": {
+            "answered": 76844,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 945
+          },
+          "strict": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sync": {
+            "answered": 76842,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 170,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "negative_rows": 4288,
+      "rejected": {
+        "branch": 4288,
+        "entity": 4288,
+        "missing": 4288,
+        "revision": 4288,
+        "stale": 4288,
+        "unknown": 4288
+      },
+      "seed": 5222,
+      "split": "extrapolate",
+      "valid": true
+    }
+  ],
+  "rss_kib": 459044,
+  "seconds": 1.3630355290370062,
+  "sources": {
+    "genesis_lite/futures.py": "6300598fbe21f4a93ab4b4f26833acc288293f585595d1149d2d65c5cfafe9ec",
+    "genesis_lite/mechanisms.py": "6ed023ba4ab966cc0c1664071b777a05d00472676a477dce4bc5fb67101f2b8a",
+    "genesis_lite/uncertainty.py": "32ee567aa8ea28b2bf601bcfda3f0237e1a6c9bb04aa70148fc43d987239d808",
+    "genesis_lite/velocity.py": "e7f628d493a8464414d13160c970eb64a0f957a0353fdcf1d4111260639b9ce7",
+    "native/world/gravity.hpp": "fcd0fafeb25298598ba9c21febacebaf9e131e63b7cc9395f09ef400f5d55c81",
+    "scripts/study_ambiguity.py": "c1b8ed69b061b1ccfe081fd5c66296bdd7444bc97f33a0e9b3d52f9e52b53f38",
+    "scripts/study_delays.py": "b4352580136c511e065b72dee8bc70bd962d20382f4f8af22d4c6c91fa6fd4c4",
+    "scripts/study_futures.py": "a16c1098d4113da3a7e880a03aa81cc629e0b11e093c5f5654774961b351266a",
+    "scripts/study_noise.py": "314289b0dd23ae1c14f025b0353d1ff16d8cae7c24fbe12c2bc5ab146a6483ed",
+    "scripts/study_reliability.py": "6eff2df5f698c3b13cfa32c17bcd26fba7d6af1588909b548c8078d500ad96c0",
+    "scripts/study_sensor.py": "4880a12056e85725b11d6276846b903b7bede6f1d0da5eb40bbf39730c01003a",
+    "scripts/test_phase4.sh": "2d46abf7ec14f1e19d093ea78c148e406bdb4c8e784040f2f9a86dff9749dd66",
+    "tests/world_tracks.cpp": "1ae5171f33912c9e08dd36610ecdcc10eab2f12ad920a33eb077b1278b76b7ce"
+  },
+  "tracks": "8032f5e8536c8accc03e4643cafb492ff946d1a089f3fd3d8c241a7e85c5b033",
+  "usage": "offline only; external action bound required",
+  "valid": true
+}
