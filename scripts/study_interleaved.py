@@ -2,6 +2,7 @@
 import argparse
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 import resource
 from time import perf_counter
@@ -19,7 +20,12 @@ SEEDS = {"ordinary": 77001, "shift": 77002}
 
 
 def fixture(group, n=3072):
-    rng = torch.Generator().manual_seed(SEEDS[group])
+    known, other, *rest = paired_queries(group, n, SEEDS[group], (0.,))
+    return known, other[0.], *rest
+
+
+def paired_queries(group, n, seed, correlations):
+    rng = torch.Generator().manual_seed(seed)
     keys = torch.randn(n, 4, 8, generator=rng)
     order = torch.rand(n, 4, generator=rng).argsort(1)
     ids = torch.tensor([0, 0, 1, 2])[order]
@@ -35,16 +41,22 @@ def fixture(group, n=3072):
     noise[..., :8] *= .1
     noise[..., 8:] *= 3 if group == "shift" else 1
 
-    def observe(q):
-        slots = torch.column_stack((ids, q))
+    def observe(key):
+        stable = torch.cat((keys[rows[:, None], ids], key[:, None]), dim=1)
         x = noise.clone()
-        x[..., :8] += (keys[rows[:, None], slots]+event_noise)[:, None]
+        x[..., :8] += (stable+event_noise)[:, None]
         return aggregate(x)["scaled"]
 
-    known, novel = observe(query), observe(torch.full_like(query, 3))
-    # Use the exact same aggregated history for the paired unseen query.
-    novel[:, :4] = known[:, :4]
-    return known, novel, outcomes, ids, query, target
+    original = keys[rows, query]
+    known = observe(original)
+    others = {}
+    for rho in correlations:
+        if not 0 <= rho <= 1:
+            raise ValueError("invalid key correlation")
+        other = observe(rho*original+math.sqrt(1-rho**2)*keys[:, 3])
+        other[:, :4] = known[:, :4]
+        others[rho] = other
+    return known, others, outcomes, ids, query, target
 
 
 def predict(net, limit, h, q):
@@ -132,22 +144,22 @@ def verdict(counts, gains):
 
 
 @torch.no_grad()
-def run(root, out):
+def run(root, out, *, study=trial, decide=verdict, seeds=SEEDS, protocol="88d4248", extra=()):
     torch.set_num_threads(2)
     start = perf_counter()
     out.mkdir(parents=True)
     weights = models(root)
     counts, gains = {}, {}
-    for group in SEEDS:
-        counts[group], gains[group] = trial(group, weights)
-    decisions = {g: verdict(counts[g], gains[g]) for g in SEEDS}
+    for group in seeds:
+        counts[group], gains[group] = study(group, weights)
+    decisions = {g: decide(counts[g], gains[g]) for g in seeds}
     sources = {p: digest(Path(p)) for p in ("genesis_lite/io.py", "genesis_lite/world/recall.py",
                "genesis_lite/world/recall_binding.py", "genesis_lite/world/repeated.py",
                "scripts/study_recall.py", "scripts/study_recall_support.py",
-               "scripts/study_recall_binding.py", "scripts/study_repeated.py", "scripts/study_interleaved.py")}
+               "scripts/study_recall_binding.py", "scripts/study_repeated.py", "scripts/study_interleaved.py", *extra)}
     fingerprint = sha256(json.dumps([sources, counts], sort_keys=True).encode()).hexdigest()
-    report = dict(protocol="88d4248", c1=C1, c2=C2, sources=sources, counts=counts,
-                  seeds=SEEDS, gains=gains, verdict=decisions, fingerprint=fingerprint,
+    report = dict(protocol=protocol, c1=C1, c2=C2, sources=sources, counts=counts,
+                  seeds=seeds, gains=gains, verdict=decisions, fingerprint=fingerprint,
                   torch=str(torch.__version__), seconds=perf_counter()-start,
                   rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     publish(out/"result.json", report)

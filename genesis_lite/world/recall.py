@@ -15,12 +15,17 @@ class EpisodicReadout(nn.Module):
         self.register_buffer("position", torch.arange(-3., 1.))
 
     def forward(self, history, query):
+        return self.with_attention(history, query)[0]
+
+    def with_attention(self, history, query):
+        """Expose the existing event weights for offline selection diagnostics."""
         scale = self.log_scale.exp()
         keys = F.normalize(history[:, :, :16] * scale, dim=-1)
         cue = F.normalize(query * scale, dim=-1)
         similarity = (keys * cue.unsqueeze(1)).sum(-1)
         score = self.temperature.exp() * similarity + self.recency * self.position
-        return self.margin.exp() * (score.softmax(1) * history[:, :, 16]).sum(1)
+        attention = score.softmax(1)
+        return self.margin.exp() * (attention * history[:, :, 16]).sum(1), attention
 
 
 class RecurrentReadout(nn.Module):
