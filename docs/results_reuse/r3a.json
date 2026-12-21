@@ -1,0 +1,1115 @@
+{
+  "binary": "2fcd22a662cfe49eeacd80fb318e7557648c22f04cf142318045003ee82afd71",
+  "bytes_before_summary": 68040885,
+  "cases": [
+    {
+      "order": [
+        "original",
+        "recompute",
+        "reuse",
+        "fallback"
+      ],
+      "passed": true,
+      "prompt": "bar stool",
+      "runs": {
+        "fallback": {
+          "calls": 32,
+          "inference_ms": 391.214991,
+          "ms": 420.11652095243335,
+          "native_ms": 402.185092,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42072,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "cc7a935c3439a1221547d9a89add8231b5dcf3cdba7669935aa8f4f6687d66b3"
+        },
+        "original": {
+          "calls": 32,
+          "inference_ms": 381.633742,
+          "ms": 407.45802398305386,
+          "native_ms": 392.51558,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 43472,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "cc7a935c3439a1221547d9a89add8231b5dcf3cdba7669935aa8f4f6687d66b3"
+        },
+        "recompute": {
+          "calls": 32,
+          "inference_ms": 403.341706,
+          "ms": 428.4545179689303,
+          "native_ms": 414.151913,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42348,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "cc7a935c3439a1221547d9a89add8231b5dcf3cdba7669935aa8f4f6687d66b3"
+        },
+        "reuse": {
+          "calls": 32,
+          "inference_ms": 384.731219,
+          "ms": 409.7859369358048,
+          "native_ms": 395.974748,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42328,
+          "projections": 2,
+          "retained": 9216,
+          "same_steps": true,
+          "trace_sha": "cc7a935c3439a1221547d9a89add8231b5dcf3cdba7669935aa8f4f6687d66b3"
+        }
+      },
+      "seed": 42
+    },
+    {
+      "order": [
+        "recompute",
+        "reuse",
+        "fallback",
+        "original"
+      ],
+      "passed": true,
+      "prompt": "bar stool",
+      "runs": {
+        "fallback": {
+          "calls": 32,
+          "inference_ms": 383.592008,
+          "ms": 408.52636797353625,
+          "native_ms": 390.321336,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42248,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "13a3b1a5cf04826c4814f6ec98c28528603a9fe923fb4a30d5922f8043acea87"
+        },
+        "original": {
+          "calls": 32,
+          "inference_ms": 376.68387,
+          "ms": 400.9858419885859,
+          "native_ms": 383.3496,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 44264,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "13a3b1a5cf04826c4814f6ec98c28528603a9fe923fb4a30d5922f8043acea87"
+        },
+        "recompute": {
+          "calls": 32,
+          "inference_ms": 377.788372,
+          "ms": 397.4829380167648,
+          "native_ms": 384.561463,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 41816,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "13a3b1a5cf04826c4814f6ec98c28528603a9fe923fb4a30d5922f8043acea87"
+        },
+        "reuse": {
+          "calls": 32,
+          "inference_ms": 399.641032,
+          "ms": 420.24190293159336,
+          "native_ms": 406.282552,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 41656,
+          "projections": 2,
+          "retained": 9216,
+          "same_steps": true,
+          "trace_sha": "13a3b1a5cf04826c4814f6ec98c28528603a9fe923fb4a30d5922f8043acea87"
+        }
+      },
+      "seed": 43
+    },
+    {
+      "order": [
+        "reuse",
+        "fallback",
+        "original",
+        "recompute"
+      ],
+      "passed": true,
+      "prompt": "bar stool",
+      "runs": {
+        "fallback": {
+          "calls": 32,
+          "inference_ms": 392.639273,
+          "ms": 424.71754795406014,
+          "native_ms": 403.4529,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 43208,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "4c46e92786e59320e4ff4ed6c82232242e2228838efa58537d7d2004b26ea8ce"
+        },
+        "original": {
+          "calls": 32,
+          "inference_ms": 388.399748,
+          "ms": 413.3838709676638,
+          "native_ms": 399.453049,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 43868,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "4c46e92786e59320e4ff4ed6c82232242e2228838efa58537d7d2004b26ea8ce"
+        },
+        "recompute": {
+          "calls": 32,
+          "inference_ms": 402.811183,
+          "ms": 426.90526600927114,
+          "native_ms": 413.580834,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 41928,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "4c46e92786e59320e4ff4ed6c82232242e2228838efa58537d7d2004b26ea8ce"
+        },
+        "reuse": {
+          "calls": 32,
+          "inference_ms": 428.299733,
+          "ms": 452.8435720130801,
+          "native_ms": 438.987398,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 43188,
+          "projections": 2,
+          "retained": 9216,
+          "same_steps": true,
+          "trace_sha": "4c46e92786e59320e4ff4ed6c82232242e2228838efa58537d7d2004b26ea8ce"
+        }
+      },
+      "seed": 44
+    },
+    {
+      "order": [
+        "fallback",
+        "original",
+        "recompute",
+        "reuse"
+      ],
+      "passed": true,
+      "prompt": "table vase",
+      "runs": {
+        "fallback": {
+          "calls": 32,
+          "inference_ms": 439.09834,
+          "ms": 473.54954306501895,
+          "native_ms": 458.550697,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42728,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "de7f1a95e04623c423dfb42a1056e7a05b7fb0d10f54505e678969d3d420d0e7"
+        },
+        "original": {
+          "calls": 32,
+          "inference_ms": 430.306584,
+          "ms": 476.4573849970475,
+          "native_ms": 460.167713,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 44536,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "de7f1a95e04623c423dfb42a1056e7a05b7fb0d10f54505e678969d3d420d0e7"
+        },
+        "recompute": {
+          "calls": 32,
+          "inference_ms": 457.629833,
+          "ms": 502.7680319035426,
+          "native_ms": 484.562268,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42572,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "de7f1a95e04623c423dfb42a1056e7a05b7fb0d10f54505e678969d3d420d0e7"
+        },
+        "reuse": {
+          "calls": 32,
+          "inference_ms": 404.461181,
+          "ms": 438.47596494015306,
+          "native_ms": 423.799938,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42864,
+          "projections": 2,
+          "retained": 9216,
+          "same_steps": true,
+          "trace_sha": "de7f1a95e04623c423dfb42a1056e7a05b7fb0d10f54505e678969d3d420d0e7"
+        }
+      },
+      "seed": 42
+    },
+    {
+      "order": [
+        "original",
+        "recompute",
+        "reuse",
+        "fallback"
+      ],
+      "passed": true,
+      "prompt": "table vase",
+      "runs": {
+        "fallback": {
+          "calls": 32,
+          "inference_ms": 417.263831,
+          "ms": 449.0335680311546,
+          "native_ms": 434.701185,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 41884,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "9d4892be97f67bb4ad89de7f306844d9ae9c8171d042836f7d9cbe326ec4f94a"
+        },
+        "original": {
+          "calls": 32,
+          "inference_ms": 443.286602,
+          "ms": 474.98176398221403,
+          "native_ms": 461.894364,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 46160,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "9d4892be97f67bb4ad89de7f306844d9ae9c8171d042836f7d9cbe326ec4f94a"
+        },
+        "recompute": {
+          "calls": 32,
+          "inference_ms": 407.446478,
+          "ms": 440.64675306435674,
+          "native_ms": 423.795527,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42128,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "9d4892be97f67bb4ad89de7f306844d9ae9c8171d042836f7d9cbe326ec4f94a"
+        },
+        "reuse": {
+          "calls": 32,
+          "inference_ms": 406.458193,
+          "ms": 443.1522369850427,
+          "native_ms": 423.337096,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42988,
+          "projections": 2,
+          "retained": 9216,
+          "same_steps": true,
+          "trace_sha": "9d4892be97f67bb4ad89de7f306844d9ae9c8171d042836f7d9cbe326ec4f94a"
+        }
+      },
+      "seed": 43
+    },
+    {
+      "order": [
+        "recompute",
+        "reuse",
+        "fallback",
+        "original"
+      ],
+      "passed": true,
+      "prompt": "table vase",
+      "runs": {
+        "fallback": {
+          "calls": 32,
+          "inference_ms": 429.367031,
+          "ms": 463.6310189962387,
+          "native_ms": 447.051608,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42468,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "7d4186cefa2f544cae3b97f35c5699fdf1c99e03d2f9e58691ba2e81b6e6069e"
+        },
+        "original": {
+          "calls": 32,
+          "inference_ms": 432.282884,
+          "ms": 466.52289293706417,
+          "native_ms": 449.608737,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 46484,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "7d4186cefa2f544cae3b97f35c5699fdf1c99e03d2f9e58691ba2e81b6e6069e"
+        },
+        "recompute": {
+          "calls": 32,
+          "inference_ms": 406.262511,
+          "ms": 440.4731020331383,
+          "native_ms": 424.611321,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 45084,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "7d4186cefa2f544cae3b97f35c5699fdf1c99e03d2f9e58691ba2e81b6e6069e"
+        },
+        "reuse": {
+          "calls": 32,
+          "inference_ms": 405.770914,
+          "ms": 438.17258696071804,
+          "native_ms": 423.680503,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 43512,
+          "projections": 2,
+          "retained": 9216,
+          "same_steps": true,
+          "trace_sha": "7d4186cefa2f544cae3b97f35c5699fdf1c99e03d2f9e58691ba2e81b6e6069e"
+        }
+      },
+      "seed": 44
+    },
+    {
+      "order": [
+        "reuse",
+        "fallback",
+        "original",
+        "recompute"
+      ],
+      "passed": true,
+      "prompt": "folding chair",
+      "runs": {
+        "fallback": {
+          "calls": 32,
+          "inference_ms": 388.730211,
+          "ms": 413.36406394839287,
+          "native_ms": 399.972631,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42016,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "619b12bb0f9abba712b58bd6abec0cd38ce3df2599cab7cef6a327b087aa0da3"
+        },
+        "original": {
+          "calls": 32,
+          "inference_ms": 389.175997,
+          "ms": 416.107849101536,
+          "native_ms": 400.374343,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 46300,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "619b12bb0f9abba712b58bd6abec0cd38ce3df2599cab7cef6a327b087aa0da3"
+        },
+        "recompute": {
+          "calls": 32,
+          "inference_ms": 406.267038,
+          "ms": 435.61012600548565,
+          "native_ms": 417.464615,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 43340,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "619b12bb0f9abba712b58bd6abec0cd38ce3df2599cab7cef6a327b087aa0da3"
+        },
+        "reuse": {
+          "calls": 32,
+          "inference_ms": 383.87874,
+          "ms": 408.6853039916605,
+          "native_ms": 395.150186,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42012,
+          "projections": 2,
+          "retained": 9216,
+          "same_steps": true,
+          "trace_sha": "619b12bb0f9abba712b58bd6abec0cd38ce3df2599cab7cef6a327b087aa0da3"
+        }
+      },
+      "seed": 42
+    },
+    {
+      "order": [
+        "fallback",
+        "original",
+        "recompute",
+        "reuse"
+      ],
+      "passed": true,
+      "prompt": "folding chair",
+      "runs": {
+        "fallback": {
+          "calls": 32,
+          "inference_ms": 379.683174,
+          "ms": 405.55630798917264,
+          "native_ms": 385.291313,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 48848,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "79497387e5c3facd7aaefc3dd62e9c5ab229182dc9dd04f703cdeaa94d784429"
+        },
+        "original": {
+          "calls": 32,
+          "inference_ms": 415.448497,
+          "ms": 436.1343099735677,
+          "native_ms": 421.656967,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 45532,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "79497387e5c3facd7aaefc3dd62e9c5ab229182dc9dd04f703cdeaa94d784429"
+        },
+        "recompute": {
+          "calls": 32,
+          "inference_ms": 371.050511,
+          "ms": 389.70501301810145,
+          "native_ms": 376.910756,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 43172,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "79497387e5c3facd7aaefc3dd62e9c5ab229182dc9dd04f703cdeaa94d784429"
+        },
+        "reuse": {
+          "calls": 32,
+          "inference_ms": 372.788335,
+          "ms": 390.3161910129711,
+          "native_ms": 378.611354,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 43184,
+          "projections": 2,
+          "retained": 9216,
+          "same_steps": true,
+          "trace_sha": "79497387e5c3facd7aaefc3dd62e9c5ab229182dc9dd04f703cdeaa94d784429"
+        }
+      },
+      "seed": 43
+    },
+    {
+      "order": [
+        "original",
+        "recompute",
+        "reuse",
+        "fallback"
+      ],
+      "passed": true,
+      "prompt": "folding chair",
+      "runs": {
+        "fallback": {
+          "calls": 32,
+          "inference_ms": 368.793078,
+          "ms": 391.39686606358737,
+          "native_ms": 376.579033,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42172,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "f28fcbe714773a96fe7b32665893abb2334973a54383423c1b52db10d3334b34"
+        },
+        "original": {
+          "calls": 32,
+          "inference_ms": 385.077782,
+          "ms": 410.172745003365,
+          "native_ms": 392.64988,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 45040,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "f28fcbe714773a96fe7b32665893abb2334973a54383423c1b52db10d3334b34"
+        },
+        "recompute": {
+          "calls": 32,
+          "inference_ms": 370.400885,
+          "ms": 395.29476407915354,
+          "native_ms": 378.167474,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 43308,
+          "projections": 32,
+          "retained": 0,
+          "same_steps": true,
+          "trace_sha": "f28fcbe714773a96fe7b32665893abb2334973a54383423c1b52db10d3334b34"
+        },
+        "reuse": {
+          "calls": 32,
+          "inference_ms": 365.391674,
+          "ms": 393.20467598736286,
+          "native_ms": 372.961602,
+          "outputs": {
+            "field": true,
+            "first": true,
+            "maps": true,
+            "mesh": true
+          },
+          "passed": true,
+          "peak_kib": 42204,
+          "projections": 2,
+          "retained": 9216,
+          "same_steps": true,
+          "trace_sha": "f28fcbe714773a96fe7b32665893abb2334973a54383423c1b52db10d3334b34"
+        }
+      },
+      "seed": 44
+    }
+  ],
+  "inventory": {
+    "bundle": "55a3a4963d1f91448720d184288347b7e3b17a70f43f522391c4ea96802f39c4",
+    "extracted": {
+      "dynamic.onnx": {
+        "elements": 928988,
+        "initializers": 60,
+        "inputs": [
+          "z",
+          "t",
+          "/text/text.2/Gemm_output_0",
+          "/spatial/Gemm_output_0"
+        ],
+        "multi_use": 0,
+        "nodes": 331,
+        "outputs": [
+          "v"
+        ],
+        "sha": "810de542591d11d6035f00525b06c47870b8be20946ec7c69dd843d677e0fb28"
+      },
+      "projection.onnx": {
+        "elements": 214272,
+        "initializers": 6,
+        "inputs": [
+          "c"
+        ],
+        "multi_use": 0,
+        "nodes": 7,
+        "outputs": [
+          "/text/text.2/Gemm_output_0",
+          "/spatial/Gemm_output_0"
+        ],
+        "sha": "a2c09c05eccf6b55fbbb2a99077ef2f42f36121fbfa9d94c3645a4a9dcbb4fc7"
+      }
+    },
+    "graphs": {
+      "appearance.onnx": {
+        "elements": 108528,
+        "initializers": 27,
+        "inputs": [
+          "tokens",
+          "geometry",
+          "rgb",
+          "noise"
+        ],
+        "multi_use": 14,
+        "nodes": 425,
+        "outputs": [
+          "maps"
+        ]
+      },
+      "cells.onnx": {
+        "elements": 600535,
+        "initializers": 10,
+        "inputs": [
+          "patches"
+        ],
+        "multi_use": 0,
+        "nodes": 32,
+        "outputs": [
+          "distances"
+        ]
+      },
+      "decode.onnx": {
+        "elements": 380088,
+        "initializers": 32,
+        "inputs": [
+          "z"
+        ],
+        "multi_use": 0,
+        "nodes": 87,
+        "outputs": [
+          "field"
+        ]
+      },
+      "feedback.onnx": {
+        "elements": 359193,
+        "initializers": 12,
+        "inputs": [
+          "patches",
+          "initial",
+          "field",
+          "context"
+        ],
+        "multi_use": 0,
+        "nodes": 45,
+        "outputs": [
+          "proposal",
+          "quality"
+        ]
+      },
+      "timeline.onnx": {
+        "elements": 19270,
+        "initializers": 8,
+        "inputs": [
+          "text",
+          "phase"
+        ],
+        "multi_use": 0,
+        "nodes": 13,
+        "outputs": [
+          "motion",
+          "camera"
+        ]
+      },
+      "velocity.onnx": {
+        "elements": 1143260,
+        "initializers": 66,
+        "inputs": [
+          "z",
+          "t",
+          "c"
+        ],
+        "multi_use": 0,
+        "nodes": 338,
+        "outputs": [
+          "v"
+        ]
+      }
+    },
+    "manifest": "226310f0180895a3e2b0ee0f86b82bc87ca8c50f59f4c8735b0582476044bb97",
+    "parent": "90eff3ecd63116580c088d4eabefa96d6a6927a42a3baa64b2e794265ea073e6",
+    "shared_training": false,
+    "splits": {
+      "cell_mesh": {
+        "distinct": {
+          "test": 32,
+          "train": 155,
+          "val": 17
+        },
+        "overlap": {
+          "test/train": 0,
+          "test/val": 0,
+          "train/val": 0
+        },
+        "rows": {
+          "test": 32,
+          "train": 155,
+          "val": 17
+        }
+      },
+      "forms_source": {
+        "distinct": {
+          "test": 54,
+          "train": 305,
+          "unseen": 39,
+          "val": 36
+        },
+        "overlap": {
+          "test/train": 0,
+          "test/unseen": 0,
+          "test/val": 0,
+          "train/unseen": 0,
+          "train/val": 0,
+          "unseen/val": 0
+        },
+        "rows": {
+          "test": 54,
+          "train": 305,
+          "unseen": 39,
+          "val": 36
+        }
+      },
+      "material_condition": {
+        "distinct": {
+          "train": 3,
+          "val": 3
+        },
+        "overlap": {
+          "train/val": 3
+        },
+        "rows": {
+          "train": 38,
+          "val": 10
+        }
+      },
+      "material_form_id_overlap": 0,
+      "material_id": {
+        "distinct": {
+          "train": 38,
+          "val": 10
+        },
+        "overlap": {
+          "train/val": 0
+        },
+        "rows": {
+          "train": 38,
+          "val": 10
+        }
+      },
+      "material_license": {
+        "synthetic-demo": 48
+      },
+      "ranking": {
+        "distinct": {
+          "train": 3,
+          "val": 3
+        },
+        "overlap": {
+          "train/val": 3
+        },
+        "rows": {
+          "train": 38,
+          "val": 10
+        }
+      },
+      "selected_train_sources": 241,
+      "semantic_family": {
+        "distinct": {
+          "train": 12,
+          "val": 12
+        },
+        "overlap": {
+          "train/val": 0
+        },
+        "rows": {
+          "train": 12,
+          "val": 12
+        }
+      },
+      "semantic_prompt": {
+        "distinct": {
+          "train": 12,
+          "val": 12
+        },
+        "overlap": {
+          "train/val": 0
+        },
+        "rows": {
+          "train": 12,
+          "val": 12
+        }
+      },
+      "timeline_family": {
+        "distinct": {
+          "train": 9,
+          "val": 9
+        },
+        "overlap": {
+          "train/val": 9
+        },
+        "rows": {
+          "train": 225,
+          "val": 72
+        }
+      }
+    },
+    "storage": {
+      "aliases": [],
+      "allocations": 405,
+      "groups": {
+        "adapter": {
+          "entries": 224,
+          "logical": 2293760,
+          "modules": {
+            "base_model": 2293760
+          },
+          "unique": 2293760
+        },
+        "cell": {
+          "entries": 10,
+          "logical": 600535,
+          "modules": {
+            "encoder": 172800,
+            "head": 132055,
+            "residual": 295680
+          },
+          "unique": 600535
+        },
+        "codec": {
+          "entries": 54,
+          "logical": 657995,
+          "modules": {
+            "decoder": 380064,
+            "encoder": 277931
+          },
+          "unique": 657995
+        },
+        "feedback": {
+          "entries": 12,
+          "logical": 359193,
+          "modules": {
+            "critic": 12482,
+            "input": 206400,
+            "middle": 74112,
+            "update": 66199
+          },
+          "unique": 359193
+        },
+        "flow": {
+          "entries": 66,
+          "logical": 1143260,
+          "modules": {
+            "center": 713856,
+            "down": 12336,
+            "exchange": 16768,
+            "head": 10444,
+            "high": 63680,
+            "inlet": 12992,
+            "low": 63680,
+            "spatial": 132096,
+            "text": 82176,
+            "time": 18816,
+            "up": 16416
+          },
+          "unique": 1143260
+        },
+        "material": {
+          "entries": 34,
+          "logical": 126072,
+          "modules": {
+            "material": 34680,
+            "query": 9312,
+            "world": 82080
+          },
+          "unique": 126072
+        },
+        "timeline": {
+          "entries": 8,
+          "logical": 19270,
+          "modules": {
+            "camera": 195,
+            "motion": 195,
+            "trunk": 18880
+          },
+          "unique": 19270
+        }
+      },
+      "unique": 5200085
+    },
+    "student": {
+      "external_elements": 751632384,
+      "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "sha": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+    }
+  },
+  "onnx": "1.17.0",
+  "passed": true,
+  "peak_kib": 691452,
+  "rejected": {
+    "budget": true,
+    "digest": true,
+    "swap": true
+  },
+  "seconds": 20.380126264994033
+}
