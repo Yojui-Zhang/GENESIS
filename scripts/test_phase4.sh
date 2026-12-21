@@ -18,6 +18,8 @@ elif [[ $# == 1 && $1 == --futures ]]; then
     study=study_futures
 elif [[ $# == 1 && $1 == --delays ]]; then
     study=study_delays
+elif [[ $# == 1 && $1 == --ambiguity ]]; then
+    study=study_ambiguity
 elif (( $# )); then
     exit 2
 fi

@@ -6,6 +6,7 @@ from genesis_lite.velocity import EXTRA, compatible
 
 CLOCK = EXTRA[:3]+(30, 40, 50, 58)
 STOPS = tuple(range(31, 61))  # 60 means continued through the forecast horizon
+PATHS = STOPS + tuple(-t for t in STOPS[:-1])  # negative ticks denote reversals
 POSITION_ERROR = .01
 SPEED_ERROR = .005
 
@@ -19,8 +20,8 @@ def identify(position, speed):
     return np.where(keep.sum(1) == 1, change[keep.argmax(1)], 0.)
 
 
-def forecast(z30, change, speed, *, ticks=None):
-    """Columns follow STOPS. NaN means incompatible or unrecognized prefix."""
+def forecast(z30, change, speed, *, ticks=None, reversals=False):
+    """Columns follow STOPS or PATHS with reversals enabled. NaN means incompatible or unrecognized prefix."""
     z30, change, speed = (np.asarray(a, float) for a in (z30, change, speed))
     if (speed.ndim != 2 or not 4 <= speed.shape[1] <= len(CLOCK)
             or z30.shape != (len(speed),) or change.shape != z30.shape
@@ -33,8 +34,11 @@ def forecast(z30, change, speed, *, ticks=None):
             or np.any(ticks[1:] <= ticks[:-1])):
         raise ValueError("invalid forecast clock")
     t = ticks/60
-    stop = np.array(STOPS)[:, None]/60
-    elapsed = np.maximum(t-10/60, 0)-np.maximum(t-stop, 0)
+    paths = np.array(PATHS if reversals else STOPS)[:, None]
+    stop = abs(paths)/60
+    # Switching from +a to -a removes twice the continued contribution.
+    factor = np.where(paths < 0, 2., 1.)
+    elapsed = np.maximum(t-10/60, 0)-factor*np.maximum(t-stop, 0)
     residual = speed[:, None, :]-change[:, None, None]*elapsed
 
     # A common intercept exists iff all pairs of slope bounds intersect.
@@ -49,7 +53,7 @@ def forecast(z30, change, speed, *, ticks=None):
     w = (.75-t[i])/span
     center = residual[:, :, i]+w*diff
     radius = SPEED_ERROR*(abs(1-w)+abs(w))
-    integral = .5*((1-10/60)**2-(.5-10/60)**2-(1-stop[:, 0])**2)
+    integral = .5*((1-10/60)**2-(.5-10/60)**2-factor[:, 0]*(1-stop[:, 0])**2)
     base = z30[:, None]+change[:, None]*integral
     lo = base-POSITION_ERROR+.5*(center-radius).max(2)
     hi = base+POSITION_ERROR+.5*(center+radius).min(2)
