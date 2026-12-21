@@ -106,3 +106,8 @@ add_executable(genesis-binding-probe EXCLUDE_FROM_ALL binding_probe.cpp)
 target_compile_features(genesis-binding-probe PRIVATE cxx_std_17)
 target_include_directories(genesis-binding-probe PRIVATE "${ORT_ROOT}/include")
 target_link_libraries(genesis-binding-probe PRIVATE ${ORT} jsoncpp OpenSSL::Crypto)
+
+add_executable(genesis-pbr-probe EXCLUDE_FROM_ALL pbr_probe.cpp)
+target_compile_features(genesis-pbr-probe PRIVATE cxx_std_17)
+target_include_directories(genesis-pbr-probe PRIVATE "${ORT_ROOT}/include")
+target_link_libraries(genesis-pbr-probe PRIVATE ${ORT} jsoncpp OpenSSL::Crypto)
