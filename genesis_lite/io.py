@@ -53,3 +53,9 @@ def publish(path: Path, data: dict):
         tmp = Path(folder) / "data.json"
         tmp.write_text(json.dumps(data, allow_nan=False, sort_keys=True, indent=2) + "\n")
         path.hardlink_to(tmp)
+
+
+def verify(path: Path, root: Path, expected: str, limit: int = 64 << 20):
+    if (not path.resolve(strict=True).is_relative_to(root.resolve()) or path.is_symlink()
+            or not path.is_file() or path.stat().st_size > limit or digest(path) != expected):
+        raise ValueError(f"untrusted input {path}")

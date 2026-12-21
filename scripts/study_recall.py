@@ -11,7 +11,7 @@ from torch.nn import functional as F
 
 from genesis_lite.io import digest, save_checkpoint
 from genesis_lite.world.recall import EpisodicReadout, RecurrentReadout
-from scripts.r1b.data import publish
+from genesis_lite.io import publish
 
 GROUPS = ("ordinary", "reversal", "shift", "novel", "hidden")
 SEEDS = (17, 29, 43)

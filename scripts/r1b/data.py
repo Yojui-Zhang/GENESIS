@@ -7,7 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
-from genesis_lite.io import publish
+from genesis_lite.io import publish, verify
 
 import numpy as np
 import torch
@@ -33,12 +33,6 @@ TERMS = frozenset("""
     frame handle handles holders legs lid open rectangular rim round rounded seat shape
     shelf shelves sides single slatted spout square three tiered top two vertical
 """.split())
-
-
-def verify(path: Path, root: Path, expected: str, limit: int = 64 << 20):
-    if (not path.resolve(strict=True).is_relative_to(root.resolve()) or path.is_symlink()
-            or not path.is_file() or path.stat().st_size > limit or digest(path) != expected):
-        raise ValueError(f"untrusted input {path}")
 
 
 def pinned():

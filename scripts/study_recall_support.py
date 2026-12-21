@@ -10,7 +10,7 @@ import torch
 
 from genesis_lite.io import digest
 from genesis_lite.world.recall import EpisodicReadout
-from scripts.r1b.data import publish, verify
+from genesis_lite.io import publish, verify
 from scripts.study_recall import GROUPS, SEEDS, episodes, interval
 
 
