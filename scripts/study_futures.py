@@ -21,8 +21,9 @@ def generate(folder, states, *, mode="--futures", cases=CASES, clock=CLOCK):
     np.savetxt(stream, states, header=str(len(states)), comments='')
     raw = subprocess.run([folder/'tracks', mode], input=stream.getvalue().encode(),
                          stdout=subprocess.PIPE, check=True).stdout
-    native = np.loadtxt(io.BytesIO(raw)).reshape(len(states), 2, len(cases), 8+len(clock))
-    t = np.r_[TIMES, 1.]
+    sensor = mode == "--sensor"
+    native = np.loadtxt(io.BytesIO(raw)).reshape(len(states), 2, len(cases), 8+len(clock)+sensor)
+    t = np.r_[TIMES, 58/60, 1.] if sensor else np.r_[TIMES, 1.]
     u = np.array(clock)/60
     stop = np.array(cases)[:, None]
     factor = np.where(stop < 0, 2., 1.)
@@ -31,7 +32,7 @@ def generate(folder, states, *, mode="--futures", cases=CASES, clock=CLOCK):
     dv = delta*(np.maximum(u-10/60, 0)-factor*np.maximum(u-abs(stop)/60, 0))
     z = (states @ design(t).T)[:, None, None]+dz
     v = (states[:, 1:2]+states[:, 2:3]*u)[:, None, None]+dv
-    np.testing.assert_allclose(native, np.concatenate((z[..., :-1], v, z[..., -1:]), axis=-1),
+    np.testing.assert_allclose(native, np.concatenate((z[..., :7], v, z[..., 7:]), axis=-1),
                                atol=1e-12, rtol=0, equal_nan=False)
     return native
 

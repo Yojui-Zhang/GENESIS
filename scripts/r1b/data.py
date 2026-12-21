@@ -7,7 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
-from tempfile import TemporaryDirectory
+from genesis_lite.io import publish
 
 import numpy as np
 import torch
@@ -33,15 +33,6 @@ TERMS = frozenset("""
     frame handle handles holders legs lid open rectangular rim round rounded seat shape
     shelf shelves sides single slatted spout square three tiered top two vertical
 """.split())
-
-
-def publish(path: Path, data: dict):
-    """Link a complete JSON file once. Never replace a prior receipt or follow its link."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=path.parent) as folder:
-        tmp = Path(folder) / "data.json"
-        tmp.write_text(json.dumps(data, allow_nan=False, sort_keys=True, indent=2) + "\n")
-        path.hardlink_to(tmp)
 
 
 def verify(path: Path, root: Path, expected: str, limit: int = 64 << 20):

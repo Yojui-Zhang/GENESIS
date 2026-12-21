@@ -7,8 +7,7 @@ from time import perf_counter
 import numpy as np
 
 from genesis_lite.futures import CLOCK, PATHS, STOPS, forecast, identify
-from genesis_lite.io import digest
-from scripts.r1b.data import publish
+from genesis_lite.io import digest, publish
 from scripts.study_delays import TICKS
 from scripts.study_futures import generate, summary
 from scripts.study_noise import initial
@@ -96,7 +95,7 @@ def run(folder):
     paths = ["scripts/study_ambiguity.py", "scripts/study_delays.py", "scripts/study_futures.py",
              "scripts/study_noise.py", "scripts/test_phase4.sh", "genesis_lite/velocity.py",
              "genesis_lite/futures.py", "genesis_lite/mechanisms.py", "tests/world_tracks.cpp",
-             "native/world/history.hpp"]
+             "native/world/gravity.hpp"]
     report = dict(protocol="db9768b", rows=rows, valid=all(r["valid"] for r in rows),
                   usage="offline only; unmodelled action always possible", numpy=np.__version__,
                   seconds=perf_counter()-start, rss_kib=resource.getrusage(0).ru_maxrss,

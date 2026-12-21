@@ -87,3 +87,23 @@ def height_bounds(z30, speed):
     valid = (lower <= limit*h+1e-12).all(1)
     tight = loose-(np.minimum(lower, limit*h)**2).sum(1)/(4*limit)
     return center, np.where(valid, loose, np.inf), np.where(valid, tight, np.inf)
+
+
+def sensor_bounds(z58, v3, v8, v58, *, tick, limit):
+    """Conditional T60 interval from a synchronized height and three speeds.
+
+    The caller must independently establish a bound on extra acceleration
+    throughout the last two ticks. Missing evidence produces no decision.
+    """
+    z, early, later, v = np.broadcast_arrays(*[np.asarray(x, float) for x in (z58, v3, v8, v58)])
+    unknown = np.full(z.shape, np.inf)
+    if tick != 58 or limit is None:
+        return -unknown, unknown
+    if not np.isfinite(limit) or limit < 0:
+        raise ValueError("invalid acceleration bound")
+    dt = 2/60
+    g = (later-early)*12
+    center = z+dt*v+.5*dt**2*g
+    radius = POSITION_ERROR+dt*SPEED_ERROR+.5*dt**2*(limit+24*SPEED_ERROR)
+    ok = np.isfinite(center)
+    return np.where(ok, center-radius, -unknown), np.where(ok, center+radius, unknown)

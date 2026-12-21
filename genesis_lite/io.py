@@ -1,3 +1,4 @@
+import json
 import hashlib
 from contextlib import contextmanager
 import os
@@ -43,3 +44,12 @@ def digest(path: Path) -> str:
         h = hashlib.sha256()
         for chunk in iter(lambda: f.read(1024*1024), b''): h.update(chunk)
     return h.hexdigest()
+
+
+def publish(path: Path, data: dict):
+    """Link a complete JSON file once. Never replace a prior receipt or follow its link."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        tmp = Path(folder) / "data.json"
+        tmp.write_text(json.dumps(data, allow_nan=False, sort_keys=True, indent=2) + "\n")
+        path.hardlink_to(tmp)

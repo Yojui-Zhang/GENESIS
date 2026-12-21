@@ -1,4 +1,5 @@
 #pragma once
+#include "gravity.hpp"
 #include <sqlite3.h>
 #include <optional>
 #include <mutex>
@@ -13,15 +14,12 @@ inline void require(bool ok,const char* msg){
 inline QByteArray hash(const QByteArray& b){
     return QCryptographicHash::hash(b,QCryptographicHash::Sha256).toHex();
 }
-// Constant vertical acceleration, no drag or contact. Absolute segment time
-// keeps playback independent of display sampling and request batching.
 struct State {
     int tick=0;
     double z=2,v=0,g=-9.81;
     State at(int next) const {
-        require(next>=tick && next<=10000000,"tick outside segment budget");
-        const double dt=(next-tick)/60.;
-        return {next,z+dt*(v+.5*g*dt),v+g*dt,g};
+        const auto s=GravitySample{tick,z,v,g}.at(next);
+        return {s.tick,s.z,s.v,s.g};
     }
     QByteArray bytes() const {
         QByteArray out;

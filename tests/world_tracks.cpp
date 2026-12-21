@@ -1,6 +1,7 @@
 #include <vector>
 // Offline generator only. No interaction or ground plane in this gravity segment.
-#include "history.hpp"
+#include "gravity.hpp"
+#include <cmath>
 #include <iomanip>
 #include <iostream>
 #include <string>
@@ -14,13 +15,14 @@ int main(int argc, char** argv){
     const bool velocity=argc==2 && std::string(argv[1])=="--velocity";
     const bool witness=argc==2 && std::string(argv[1])=="--witness";
     const bool futures=argc==2 && std::string(argv[1])=="--futures";
-    const bool delays=argc==2 && std::string(argv[1])=="--delays";
+    const bool sensor=argc==2 && std::string(argv[1])=="--sensor";
+    const bool delays=sensor || (argc==2 && std::string(argv[1])=="--delays");
     if(argc!=1 && !delays && !futures && !witness && !branches && !mechanisms && !timing && !wl2 && !onset && !velocity)return 2;
     int count;
     if(!(std::cin >> count) || count<1 || count>10000)return 2;
     std::cout<<std::setprecision(17);
     for(int i=0;i<count;i++){
-        sandbox::State s;
+        sandbox::GravitySample s;
         if(!(std::cin >> s.z >> s.v >> s.g) ||
            !(1<=s.z && s.z<=4 && std::abs(s.v)<=2 && -30<=s.g && s.g<=-3))return 2;
         if(futures || delays){
@@ -44,6 +46,7 @@ int main(int argc, char** argv){
                     };
                     for(int t=0;t<=30;t+=5)std::cout<<sample(t).z<<' ';
                     for(int t:clocks)std::cout<<sample(t).v<<' ';
+                    if(sensor)std::cout<<sample(58).z<<' ';
                     std::cout<<sample(60).z<<'\n';
                 }
             }

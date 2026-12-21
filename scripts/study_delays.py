@@ -7,8 +7,7 @@ from time import perf_counter
 import numpy as np
 
 from genesis_lite.futures import CLOCK, STOPS, forecast, identify
-from genesis_lite.io import digest
-from scripts.r1b.data import publish
+from genesis_lite.io import digest, publish
 from scripts.study_futures import generate, summary
 from scripts.study_noise import initial
 
@@ -127,7 +126,7 @@ def run(folder):
             for (seed, split), part in zip(splits, np.split(native, len(splits)))]
     paths = ["scripts/study_delays.py", "scripts/study_futures.py", "scripts/study_noise.py",
              "scripts/test_phase4.sh", "genesis_lite/velocity.py", "genesis_lite/futures.py",
-             "genesis_lite/mechanisms.py", "tests/world_tracks.cpp", "native/world/history.hpp"]
+             "genesis_lite/mechanisms.py", "tests/world_tracks.cpp", "native/world/gravity.hpp"]
     valid = all(a["valid"] for r in rows for a in r["arms"].values())
     eligible = {k: valid and all(qualifies(r["arms"]["base"], r["arms"][k]) for r in rows)
                 for k in ("early", "late")}

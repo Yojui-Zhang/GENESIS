@@ -22,11 +22,15 @@ elif [[ $# == 1 && $1 == --ambiguity ]]; then
     study=study_ambiguity
 elif [[ $# == 1 && $1 == --decisions ]]; then
     study=study_decisions
+elif [[ $# == 1 && $1 == --sensor ]]; then
+    study=study_sensor
 elif (( $# )); then
     exit 2
 fi
-mkdir -p workspace/phase4
-out=$(mktemp -d workspace/phase4/dense-XXXXXXXX)
+root=${GENESIS_ROOT:+$GENESIS_ROOT/runs}
+root=${root:-workspace/phase4}
+mkdir -p "$root"
+out=$(mktemp -d "$root/dense-XXXXXXXX")
 echo "$out"
-g++ -std=c++17 -O2 -Wall -Wextra -Wno-deprecated-copy -fPIC -Inative/world -Inative/runtime tests/world_tracks.cpp $(pkg-config --cflags --libs Qt5Core sqlite3 jsoncpp) -o "$out/tracks"
-.venv/bin/python -m "scripts.$study" "$out"
+g++ -std=c++17 -O2 -Wall -Wextra -Wno-deprecated-copy -fPIC -Inative/world -Inative/runtime tests/world_tracks.cpp -o "$out/tracks"
+"${GENESIS_PYTHON:-.venv/bin/python}" -B -m "scripts.$study" "$out"
