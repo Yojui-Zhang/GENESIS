@@ -58,3 +58,32 @@ def forecast(z30, change, speed, *, ticks=None, reversals=False):
     lo = base-POSITION_ERROR+.5*(center-radius).max(2)
     hi = base+POSITION_ERROR+.5*(center+radius).min(2)
     return np.where(feasible, lo, np.nan), np.where(feasible, hi, np.nan)
+
+
+def height_bounds(z30, speed):
+    """Offline T60 center and two radii, conditional on constant g and |extra| <= 4.
+
+    T3..8 must be free of forcing. A feasible endpoint check cannot certify
+    acceleration between readings. Inconsistent readings get infinite radii.
+    """
+    z, v = np.asarray(z30, float), np.asarray(speed, float)
+    if (v.shape != (len(z) if z.ndim else 0, len(CLOCK)) or z.ndim != 1
+            or not np.isfinite(v).all() or not np.isfinite(z).all()):
+        raise ValueError("expected finite T30 heights and CLOCK speeds")
+    h = np.diff(CLOCK[3:])/60
+    tail = (60-CLOCK[-1])/60
+    prefix = (CLOCK[1]-CLOCK[0])/60
+    g = (v[:, 1]-v[:, 0])/prefix
+    dg = 2*SPEED_ERROR/prefix
+    center = (z+((v[:, 3:-1]+v[:, 4:])*h/2).sum(1)
+              +v[:, -1]*tail+.5*g*tail**2)
+    limit = 4.
+    common = POSITION_ERROR+.5*SPEED_ERROR+.5*(limit+dg)*tail**2
+    loose = np.full_like(z, common+limit*(h@h)/4)
+    # After subtracting gravity the maximum trapezoid error is achieved
+    # by slopes +limit then -limit. Fixed endpoint change d removes d²/(4L).
+    change = abs(np.diff(v[:, 3:], axis=1)-g[:, None]*h)
+    lower = np.maximum(change-2*SPEED_ERROR-dg*h, 0)
+    valid = (lower <= limit*h+1e-12).all(1)
+    tight = loose-(np.minimum(lower, limit*h)**2).sum(1)/(4*limit)
+    return center, np.where(valid, loose, np.inf), np.where(valid, tight, np.inf)

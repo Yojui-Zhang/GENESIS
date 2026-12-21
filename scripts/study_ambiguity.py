@@ -29,7 +29,7 @@ def score(pair, y, labels):
                 true_path_hits=int(covered.sum()))
 
 
-def trial(seed, tracks):
+def observations(seed, tracks):
     n = len(tracks)
     z = tracks[:, :, 0, :7]+np.random.default_rng([seed, 2]).uniform(-.01, .01, (n, 1, 7))
     v = tracks[..., [7+TICKS.index(t) for t in CLOCK]]
@@ -46,6 +46,11 @@ def trial(seed, tracks):
     v = v.reshape(*y.shape, len(CLOCK))
     np.testing.assert_array_equal(v[:, :, :4], np.broadcast_to(v[:, :1, :4], v[:, :, :4].shape))
     z = z.reshape(2*n, 7)
+    return z, v, y
+
+
+def trial(seed, tracks):
+    z, v, y = observations(seed, tracks)
     change = identify(z, v[:, 0, :4])
     args = (np.repeat(z[:, -1], y.shape[1]), np.repeat(change, y.shape[1]), v.reshape(-1, len(CLOCK)))
     pair = forecast(*args, reversals=True)

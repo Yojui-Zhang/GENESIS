@@ -20,6 +20,8 @@ elif [[ $# == 1 && $1 == --delays ]]; then
     study=study_delays
 elif [[ $# == 1 && $1 == --ambiguity ]]; then
     study=study_ambiguity
+elif [[ $# == 1 && $1 == --decisions ]]; then
+    study=study_decisions
 elif (( $# )); then
     exit 2
 fi
