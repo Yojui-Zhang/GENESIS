@@ -1,0 +1,87 @@
+{
+  "FlightHelmet.bin": {
+    "blob": "3a878be10d32ec4eb4ab4c37b781792abe94a332",
+    "sha256": "9e623a27f837e1cc995d1380da5fd3becf4d29586fefba882fc0ba76b49f94bf",
+    "size": 3227148
+  },
+  "FlightHelmet.gltf": {
+    "blob": "03b53b40cffe79b6b6647af7a51c37c4abfabf9b",
+    "sha256": "c9c16c8b85749f62f38ec6069700e5388c6894d8e566f51a35cc270255402cd3",
+    "size": 18698
+  },
+  "FlightHelmet_Materials_GlassPlasticMat_BaseColor.png": {
+    "blob": "6d8e33b53dc0f7676a175c0aeb43cc71c8f006cb",
+    "sha256": "0914544aabe161046f417274051e34ecc85163cfce6698581b3e1e18c96fe4f1",
+    "size": 2306649
+  },
+  "FlightHelmet_Materials_GlassPlasticMat_Normal.png": {
+    "blob": "25aa956368b82bd3368259b6283c0f087b236cee",
+    "sha256": "c297f18f3b4259fc8b411cdc843a4a44b8cef3e3a53b21cec7b53574e5ef6872",
+    "size": 2648815
+  },
+  "FlightHelmet_Materials_GlassPlasticMat_OcclusionRoughMetal.png": {
+    "blob": "01ff83ed9cb29ed84466aa20db37bcbb81b6f0f8",
+    "sha256": "d4519704f15395c7138421a5814b478df549a2411bc6fa97dd6d02ba62dc6c54",
+    "size": 3696183
+  },
+  "FlightHelmet_Materials_LeatherPartsMat_BaseColor.png": {
+    "blob": "693a01d35c260d030d7c5bdd1f9bd3ff1c140401",
+    "sha256": "c9346ac6daa3ad34d0b36c1e7cf311ccbcc298710ea453cdf3b6ad40dc60013f",
+    "size": 5478748
+  },
+  "FlightHelmet_Materials_LeatherPartsMat_Normal.png": {
+    "blob": "5d2d37bbeba9e46e7f6c5234a6ab75cd601fcdf7",
+    "sha256": "7fb69b26f80c67df41e87d7344bde9d24dda0be77546b0a6acabc4040694872a",
+    "size": 5675531
+  },
+  "FlightHelmet_Materials_LeatherPartsMat_OcclusionRoughMetal.png": {
+    "blob": "72ea477505d6614dec6e7193eba63585272a67e2",
+    "sha256": "b77e60f175e4632cd3d892bc9f0e748f522c9288a469585d5cb90270cd68910e",
+    "size": 4375686
+  },
+  "FlightHelmet_Materials_LensesMat_BaseColor.png": {
+    "blob": "d2dd7873f05af6363d48a1810b5bb80d97f393b1",
+    "sha256": "b55f6561f8adabc907360443aab010f3effaf05074fdccea46d8c2d66247cf16",
+    "size": 696304
+  },
+  "FlightHelmet_Materials_LensesMat_Normal.png": {
+    "blob": "3989a09819f1e50550d76a93082417ccd98e4ef9",
+    "sha256": "430775894001933044c89070b1bfd4f9b8489f74780b1ab7079efb0afca95d8d",
+    "size": 5575
+  },
+  "FlightHelmet_Materials_LensesMat_OcclusionRoughMetal.png": {
+    "blob": "372a426ddd7832e6a99f8ee86a08e0100ddeb5ed",
+    "sha256": "35d81a71ab184f9b50f63ff8f3e0f90cfb6c99f9b2d9ed9d9887a902c16a458d",
+    "size": 601603
+  },
+  "FlightHelmet_Materials_MetalPartsMat_BaseColor.png": {
+    "blob": "908a88b4a6bf151e0fcd93cbb6ed723f5ffcbb46",
+    "sha256": "8e26add3ad1b2398d58638580bb1fe56f2fbae3572b4a682b6595a5a26fb1b40",
+    "size": 2680488
+  },
+  "FlightHelmet_Materials_MetalPartsMat_Normal.png": {
+    "blob": "191ef7ef0c22a59a5e86ad181c9ca7e90769c49e",
+    "sha256": "a833fcc12718c02bcba97cbc9760d06c4a711ce7f36c23076e7cf6d4393a80e7",
+    "size": 3273483
+  },
+  "FlightHelmet_Materials_MetalPartsMat_OcclusionRoughMetal.png": {
+    "blob": "95075d80991d015d094330ab5a5d0e68113f90f4",
+    "sha256": "17f3e27b51011b8f98751dae25958e2b850fcf1467f1019bec812553e0e5eb1d",
+    "size": 2976508
+  },
+  "FlightHelmet_Materials_RubberWoodMat_BaseColor.png": {
+    "blob": "02dff40201fc3133a2d356a71fbfe6c8af001553",
+    "sha256": "f751d643d1f220b300705d9ad57ed284a883eb7d3788469199b752f4381dcc37",
+    "size": 3594300
+  },
+  "FlightHelmet_Materials_RubberWoodMat_Normal.png": {
+    "blob": "c3e6f7906eae6547997f11f23bb8c38586cb7741",
+    "sha256": "bb70753c836c59db7e245e5fe2c9db8eee833d29d67e03da348f6adb1e95142a",
+    "size": 3327566
+  },
+  "FlightHelmet_Materials_RubberWoodMat_OcclusionRoughMetal.png": {
+    "blob": "6ce3f642ca76811a7b121b8ba87344222799d19d",
+    "sha256": "2727d4638514f75fcbd29777bf03db6bd2f0f1ad926e2976cf2346aa22c0bd19",
+    "size": 3809284
+  }
+}
