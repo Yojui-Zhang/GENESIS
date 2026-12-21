@@ -1,4 +1,4 @@
-# GENESIS 新對話交接 · R4c → 感測證據充分性
+# GENESIS 新對話交接 · R4d → 感測可靠度與作用界
 
 先讀 [工作規範](AGENTS.md)、[AL-1.3 §5–6](docs/ARCHITECTURE_LOCK.md)、[需求](docs/REQUIREMENTS.md)、[計畫首表](PROJECT_PLAN.md)、[R0–R1 實驗](docs/REUSE.md) 與 [驗證規範](CONTRIBUTING.md)。本文件為進度索引，架構以 AL-1.3 方案 G 為準。
 
@@ -13,6 +13,7 @@
 - [R3a–b](docs/R3.md) 原生投影 32→2，36 次逐步及產物一致，未證加速。共享主幹 S2、S3 幾何誤差增加 12.12%、19.43%，不升級。原錯配只改 18 件，另做 241 件全錯配並重現原七臂。
 - [R4a](docs/PHASE4.md) 等讀數比較完成。保留 40/50/58 合成基準，T54 反向與 T50 撤力同解，提前與延後皆未達替換門檻。禁止將研究候選寫入世界或個體，不自動啟動舊 B 系列。
 - [R4b](docs/R4B.md) 庫內條件集合通過，庫外 T59 減半 384/384 漏拒。禁止將庫內單例視為確因。
-- [R4c](docs/R4C.md) 有界高度決策合成研究通過。相同讀數下超界脈衝仍有 768 次錯答。下接獨立感測與固定任務閾值，先登記新切分，未知作用上限不得直接套用。工作站 bin/cuda 可用，pkg-config 未找到 Qt5Core、sqlite3、jsoncpp。跨機測試尚未授權傳輸。
+- [R4c](docs/R4C.md) 有界高度決策合成研究通過。相同讀數下超界脈衝仍有 768 次錯答。工作站 R4c CPU 指紋已核對。
+- [R4d](docs/R4D.md) 工作站已獲授權，研究子集及重跑指令見報告。兩機六切分計數一致，原生近界回答率 66.20%，超界 256 錯。下接等上限感測成本與錯配、延遲對照。工作站未驗完整世界依賴或 GPU 訓練。
 - 本機 GTX 1080 Ti，R4a 採 CPU FP64。沙箱內 Starlette TestClient 卡在 asyncio，另用主機 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 bash scripts/test_cuda.sh 完整回歸 434 passed、9 warnings。CUDA 測試通過不等於本輪模型已做 GPU 品質驗收。
 - 已授權工作站的 RTX PRO 6000 通過 CUDA 核心、PyTorch FP32、BF16 與權重還原小測。2080 Ti 啟動報供電不足、Xid 140，雙卡未通過。工作站研究只用驗明的 PRO GPU，透過指定專案根目錄下 bin/cuda 執行。遠端檔案、環境、暫存與結果均留指定目錄，不修改 base，不公開登入資訊。單卡煙霧測試不替代專案驗收。

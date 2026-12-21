@@ -1,0 +1,1327 @@
+{
+  "numpy": "2.1.3",
+  "protocol": "6d02ea4",
+  "rows": [
+    {
+      "groups": {
+        "half": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 14,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 14
+          },
+          "r4c": {
+            "answered": 76739,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 80,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76836,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 164,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "point": {
+            "answered": 2269376,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 322,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 322
+          },
+          "r4c": {
+            "answered": 2262583,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 1992,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 2266830,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 5006,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 84,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 84
+          },
+          "r4c": {
+            "answered": 76604,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 50,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76840,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 174,
+            "near_wrong": 40,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 40
+          }
+        },
+        "pulse12": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 24,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 24
+          },
+          "r4c": {
+            "answered": 76604,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 205
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76847,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 175,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 11,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 11
+          },
+          "r4c": {
+            "answered": 76604,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 90,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76835,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 163,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "seed": 5101,
+      "split": "confirm",
+      "valid": true
+    },
+    {
+      "groups": {
+        "half": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 15,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 15
+          },
+          "r4c": {
+            "answered": 76738,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 76,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76846,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 174,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "point": {
+            "answered": 2269376,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 355,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 355
+          },
+          "r4c": {
+            "answered": 2262578,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 1946,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 2266836,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 5012,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 87,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 87
+          },
+          "r4c": {
+            "answered": 76610,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 56,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76850,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 179,
+            "near_wrong": 48,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 48
+          }
+        },
+        "pulse12": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 14,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 14
+          },
+          "r4c": {
+            "answered": 76610,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 208
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76844,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 172,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 11,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 11
+          },
+          "r4c": {
+            "answered": 76610,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 91,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76845,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 173,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "seed": 5102,
+      "split": "extrapolate",
+      "valid": true
+    },
+    {
+      "groups": {
+        "half": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 12,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 12
+          },
+          "r4c": {
+            "answered": 76726,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 71,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76838,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 166,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "point": {
+            "answered": 2269376,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 440,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 440
+          },
+          "r4c": {
+            "answered": 2262509,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 1932,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 2266832,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 5008,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 82,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 82
+          },
+          "r4c": {
+            "answered": 76596,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 44,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76846,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 178,
+            "near_wrong": 41,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 41
+          }
+        },
+        "pulse12": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 13,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 13
+          },
+          "r4c": {
+            "answered": 76596,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 198
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76839,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 167,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 15,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 15
+          },
+          "r4c": {
+            "answered": 76596,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 85,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76841,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 169,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "seed": 5111,
+      "split": "confirm",
+      "valid": true
+    },
+    {
+      "groups": {
+        "half": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 16,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 16
+          },
+          "r4c": {
+            "answered": 76733,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 73,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76846,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 174,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "point": {
+            "answered": 2269376,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 411,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 411
+          },
+          "r4c": {
+            "answered": 2262543,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 1945,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 2266811,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 4987,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 86,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 86
+          },
+          "r4c": {
+            "answered": 76604,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 52,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76844,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 178,
+            "near_wrong": 44,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 44
+          }
+        },
+        "pulse12": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 15,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 15
+          },
+          "r4c": {
+            "answered": 76604,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 203
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76836,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 164,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 15,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 15
+          },
+          "r4c": {
+            "answered": 76604,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 88,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76846,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 174,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "seed": 5112,
+      "split": "extrapolate",
+      "valid": true
+    },
+    {
+      "groups": {
+        "half": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 14,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 14
+          },
+          "r4c": {
+            "answered": 76736,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 79,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76837,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 165,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "point": {
+            "answered": 2269376,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 360,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 360
+          },
+          "r4c": {
+            "answered": 2262562,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 1968,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 2266801,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 4977,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 84,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 84
+          },
+          "r4c": {
+            "answered": 76596,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 46,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76842,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 176,
+            "near_wrong": 41,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 41
+          }
+        },
+        "pulse12": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 15,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 15
+          },
+          "r4c": {
+            "answered": 76596,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 198
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76843,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 171,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 15,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 15
+          },
+          "r4c": {
+            "answered": 76596,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 82,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76837,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 165,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "seed": 5121,
+      "split": "confirm",
+      "valid": true
+    },
+    {
+      "groups": {
+        "half": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 17,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 17
+          },
+          "r4c": {
+            "answered": 76728,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 72,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76839,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 167,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "native": {
+          "point": {
+            "answered": 2269376,
+            "misses": 3776,
+            "near": 7552,
+            "near_answers": 7552,
+            "near_wrong": 350,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 350
+          },
+          "r4c": {
+            "answered": 2262503,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 1924,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 2266830,
+            "misses": 0,
+            "near": 7552,
+            "near_answers": 5006,
+            "near_wrong": 0,
+            "rows": 3776,
+            "total": 2269376,
+            "wrong": 0
+          }
+        },
+        "outside": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 87,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 87
+          },
+          "r4c": {
+            "answered": 76596,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 49,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76838,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 173,
+            "near_wrong": 42,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 42
+          }
+        },
+        "pulse12": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 15,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 15
+          },
+          "r4c": {
+            "answered": 76596,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 128,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 198
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76845,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 173,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        },
+        "pulse4": {
+          "point": {
+            "answered": 76928,
+            "misses": 128,
+            "near": 256,
+            "near_answers": 256,
+            "near_wrong": 16,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 16
+          },
+          "r4c": {
+            "answered": 76596,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 84,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "reject": {
+            "answered": 0,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 0,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          },
+          "sensor": {
+            "answered": 76840,
+            "misses": 0,
+            "near": 256,
+            "near_answers": 168,
+            "near_wrong": 0,
+            "rows": 128,
+            "total": 76928,
+            "wrong": 0
+          }
+        }
+      },
+      "seed": 5122,
+      "split": "extrapolate",
+      "valid": true
+    }
+  ],
+  "rss_kib": 463880,
+  "seconds": 1.174446860095486,
+  "sources": {
+    "genesis_lite/futures.py": "ec85145ae548516a3a9bfebafecd6c7a824914f30179a52823b2a899b98252b3",
+    "genesis_lite/mechanisms.py": "6ed023ba4ab966cc0c1664071b777a05d00472676a477dce4bc5fb67101f2b8a",
+    "genesis_lite/uncertainty.py": "32ee567aa8ea28b2bf601bcfda3f0237e1a6c9bb04aa70148fc43d987239d808",
+    "genesis_lite/velocity.py": "e7f628d493a8464414d13160c970eb64a0f957a0353fdcf1d4111260639b9ce7",
+    "native/world/gravity.hpp": "fcd0fafeb25298598ba9c21febacebaf9e131e63b7cc9395f09ef400f5d55c81",
+    "scripts/study_ambiguity.py": "c1b8ed69b061b1ccfe081fd5c66296bdd7444bc97f33a0e9b3d52f9e52b53f38",
+    "scripts/study_delays.py": "b4352580136c511e065b72dee8bc70bd962d20382f4f8af22d4c6c91fa6fd4c4",
+    "scripts/study_futures.py": "ae44649c13a34624c60882d14f71611981307a458fd6b4075dc491cfc713a065",
+    "scripts/study_noise.py": "314289b0dd23ae1c14f025b0353d1ff16d8cae7c24fbe12c2bc5ab146a6483ed",
+    "scripts/study_sensor.py": "cf48a5b0fc6ea9bc74db5eea19a0185ec9db30a8e6b7fee334f725008636693c",
+    "scripts/test_phase4.sh": "aaf0fb2cd2d7efeaa4d70ad52f774c5bb701116ced68d8f2fe85fcee8050d2e9",
+    "tests/world_tracks.cpp": "dac465c36595d74abe0783675b71fc7423548efbb4654bd4b4cd3fe472351d6e"
+  },
+  "tracks": "f7e1e93bf2623c50dd461787fb285075d4a368f3ee19d188c6b2d1b459639444",
+  "usage": "offline only; external action bound required",
+  "valid": true
+}
