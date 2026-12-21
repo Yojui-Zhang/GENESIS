@@ -35,5 +35,15 @@ public:
         return true;
     }
     size_t retained()const{return reserved;}
+
+    // Serial children only. All child buffers must die before the scope exits.
+    class Scope {
+        Resources& owner;
+        const size_t mark;
+    public:
+        explicit Scope(Resources& r):owner(r),mark(r.retained()){}
+        Scope(const Scope&)=delete;
+        ~Scope(){owner.reserved=mark;}
+    };
 };
 }

@@ -10,6 +10,7 @@ struct NormalAtlas {
     using Frame = std::array<double,7>; // scene N, T, handedness
     std::vector<Frame> frames;
     std::vector<unsigned char> pixels;
+    size_t width=2048;
     // KHR_texture_transform, UV0, REPEAT only.
     double sx=1,sy=1,angle=0,dx=0,dy=0;
 
@@ -50,13 +51,13 @@ struct NormalAtlas {
         }
         n=unit(n); t=unit(t); b=unit(b);
         const double c=std::cos(angle),s=std::sin(angle);
-        auto index=[](double x) {
+        auto index=[this](double x) {
             layer::check(std::isfinite(x),"invalid UV transform");
-            return size_t((x-std::floor(x))*2048)%2048;
+            return size_t((x-std::floor(x))*width)%width;
         };
         const auto x=index(c*sx*u-s*sy*v+dx),y=index(s*sx*u+c*sy*v+dy);
         Vec local{},world{};
-        for(int i=0;i<3;++i) local[i]=pixels.at(3*(y*2048+x)+i)/127.5-1;
+        for(int i=0;i<3;++i) local[i]=pixels.at(3*(y*width+x)+i)/127.5-1;
         local=unit(local);
         for(int i=0;i<3;++i) world[i]=local[0]*t[i]+local[1]*b[i]+local[2]*n[i];
         return {local,unit(world)};

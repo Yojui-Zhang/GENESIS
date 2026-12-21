@@ -1,4 +1,4 @@
-// R2c: offline, pinned, single-atlas GLB extraction only.
+// R2c–f: offline, pinned surface replay only.
 #include "asset_mesh.hpp"
 #include "normal_atlas.hpp"
 #include "surface_binding.hpp"
@@ -22,13 +22,36 @@ static double linear(unsigned char code) {
     return v<=.04045 ? v/12.92 : std::pow((v+.055)/1.055,2.4);
 }
 
-int main(int argc,char** argv) try {
-    const bool partial=argc==5 && string(argv[4])=="--partial-normals";
-    const bool normals=partial || (argc==5 && string(argv[4])=="--normals");
-    check(argc==4 || normals,"directory manifest-sha output [--normals|--partial-normals]");
-    fs::path root=argv[1];
+static auto readAtlas(const fs::path& root,const string& file,const string& sha,size_t size,bool multi) {
+    if(!multi) return read(root,file,sha,size);
+    check(sha.size()==64 && sha.find_first_not_of("0123456789abcdef")==string::npos,"atlas key");
+    return read(root.parent_path(),sha+".u8",sha,size);
+}
+
+struct Node {
+    string label,material,manifest,colour,normal,source;
+    size_t width=2048;
+    unsigned id=0;
+    int transmission=0;
+};
+
+// Only immutable source bytes move to the next node. Never retain geometry,
+// UVs, authorizations, transformed normals or samples across node boundaries.
+struct AtlasBytes {
+    std::vector<unsigned char> colour,normal;
+};
+
+struct Usage {
+    size_t loads=0,loaded=0,peak=0;
+};
+
+static void renderNode(const fs::path& root,const fs::path& dest,const Node& node,
+                         bool normals,bool partial,execution::Resources& resources,Usage& usage,
+                         AtlasBytes* incoming=nullptr,AtlasBytes* outgoing=nullptr) {
+    execution::Resources::Scope scope(resources);
+    const size_t width=node.width;
     check(!fs::is_symlink(root),"input directory");
-    const auto manifest=read(root,"parts.txt",argv[2],4096);
+    const auto manifest=read(root,"parts.txt",node.manifest,4096);
     std::istringstream in(string(manifest.begin(),manifest.end()));
     string asset,source,geometry,coords,texture;
     unsigned parts;
@@ -52,7 +75,20 @@ int main(int argc,char** argv) try {
         offsets.push_back(owners.size());
         owners.insert(owners.end(),n,Owner{i,1,true});
     }
+    if(node.id)
+        check(parts==1 && labels.front()==node.label && asset=="FlightHelmet" &&
+              source==node.source && texture==node.colour,"node binding");
+    if(node.id) {
+        string material;
+        unsigned part;
+        size_t resolution;
+        int transmission;
+        check(bool(in>>part>>material>>resolution>>transmission) && part==node.id &&
+              material==node.material && resolution==width && transmission==node.transmission,
+              "material binding");
+    }
     NormalAtlas atlas;
+    atlas.width=width;
     if(normals) {
         string basis,map;
         check(bool(in>>basis>>map>>atlas.sx>>atlas.sy>>atlas.angle>>atlas.dx>>atlas.dy),
@@ -62,8 +98,10 @@ int main(int argc,char** argv) try {
         atlas.frames.resize(mesh.points.size());
         std::memcpy(atlas.frames.data(),data.data(),data.size());
         atlas.validateFrames();
-        atlas.pixels=read(root,"normal.u8",map,2048*2048*3);
-        check(atlas.pixels.size()==2048*2048*3,"normal size");
+        if(node.id) check(map==node.normal,"normal binding");
+        if(incoming) atlas.pixels=std::move(incoming->normal);
+        else atlas.pixels=readAtlas(root,"normal.u8",map,width*width*3,node.id);
+        check(atlas.pixels.size()==width*width*3,"normal size");
     }
     string extra;
     check(!(in>>extra) && owners.size()==count,"incomplete mapping");
@@ -73,23 +111,33 @@ int main(int argc,char** argv) try {
     check(raw.size()==uv.size()*sizeof(UV),"UV size");
     std::memcpy(uv.data(),raw.data(),raw.size());
     for(auto v:uv) for(auto x:v) check(x>=0 && x<=1,"UV range");
-    constexpr size_t width=2048, size=width*width*5;
-    const auto pixels=read(root,"atlas.u8",texture,size);
+    const size_t size=width*width*5;
+    auto pixels=incoming ? std::move(incoming->colour) : readAtlas(root,"atlas.u8",texture,size,node.id);
     check(pixels.size()==size,"texture size");
 
-    execution::Resources resources("pbr");
-    const string revision=source+"/"+argv[2];
+    if(!incoming) {
+        ++usage.loads;
+        usage.loaded+=pixels.size()+atlas.pixels.size();
+    }
+    const string revision=source+"/"+node.manifest;
+    if(node.id) for(auto& owner:owners) owner.part=node.id;
     const auto faces=mesh.faces;
     Snapshot snap(asset,revision,std::move(mesh),std::move(owners),resources);
     auto address=[&](const string& label,size_t face) {
         auto it=std::find(labels.begin(),labels.end(),label);
         unsigned id=it==labels.end() ? 0 : unsigned(it-labels.begin()+1);
+        if(node.id && id) id=node.id;
         return Anchor{asset,revision,id,1,face,Snapshot::centre};
     };
     Json::Value log;
     for(size_t i=0;i<parts;++i) {
         auto a=address(labels[i],offsets[i]);
         check(snap.accepts(a,false),"missing match");
+        if(node.id) {
+            auto swapped=a;
+            swapped.part=node.id==1 ? 2 : 1;
+            check(!snap.accepts(swapped,false),"part swap");
+        }
         auto bad=a; bad.asset+="x"; check(!snap.accepts(bad,false),"asset");
         bad=a; bad.revision+="old"; check(!snap.accepts(bad,false),"revision");
         check(!snap.accepts(address("",a.face),false),"missing label");
@@ -113,7 +161,7 @@ int main(int argc,char** argv) try {
             return (uv[f[0]][d]+uv[f[1]][d]+uv[f[2]][d])/3.;
         };
         double u=coord(0),v=coord(1);
-        auto index=[](double x){ return size_t(x*width)%width; };
+        auto index=[width](double x){ return size_t(x*width)%width; };
         auto pixel=&pixels[5*(index(v)*width+index(u))];
         double r=linear(pixel[0]),g=linear(pixel[1]),b=linear(pixel[2]);
         return Sample{u,v,r,g,b,pixel[3]/255.,pixel[4]/255.};
@@ -125,7 +173,7 @@ int main(int argc,char** argv) try {
         for(const auto& f:faces) valid.push_back(atlas.coherent(f));
     }
     size_t decodes=0;
-    layer::Stage stage(argv[3]);
+    layer::Stage stage(dest);
     std::ofstream out(stage.path/"samples.f64",std::ios::binary);
     for(int pass=0;pass<3;++pass) {
         size_t part=0;
@@ -175,8 +223,81 @@ int main(int argc,char** argv) try {
     log["samples"]=Json::UInt64(samples);
     log["calls"]=Json::UInt64(snap.evaluations());
     log["bytes"]=Json::UInt64(resources.retained());
+    if(node.id) {
+        log["material"]=node.material;
+        log["part"]=node.id;
+        log["width"]=Json::UInt64(width);
+        log["transmission"]=node.transmission ? "unknown" : "absent";
+        log["atlas_reused"]=bool(incoming);
+    }
     layer::report(stage.path,log);
     stage.commit();
+    if(outgoing) {
+        outgoing->colour=std::move(pixels);
+        outgoing->normal=std::move(atlas.pixels);
+    }
+    usage.peak=std::max(usage.peak,resources.retained());
+}
+
+static void stream(const fs::path& root,const string& sha,const fs::path& dest,
+                   execution::Resources& resources) {
+    auto raw=read(root,"scene.txt",sha,8192);
+    std::istringstream text(string(raw.begin(),raw.end()));
+    std::array<Node,6> nodes;
+    std::set<string> labels;
+    string source;
+    check(bool(text>>source) && source.size()==64,"missing revision");
+    unsigned id=0;
+    for(auto& n:nodes) {
+        n.source=source;
+        n.id=++id;
+        check(bool(text>>n.label>>n.material>>n.width>>n.transmission>>n.manifest>>n.colour>>n.normal)
+              && labels.insert(n.label).second && (n.width==1024 || n.width==2048)
+              && (n.transmission==0 || n.transmission==1),"bad node descriptor");
+    }
+    string extra;
+    check(!(text>>extra),"extra nodes");
+    layer::Stage stage(dest);
+    Usage usage;
+    for(size_t i=0;i<nodes.size();) {
+        execution::Resources::Scope pair(resources);
+        auto& n=nodes[i];
+        const auto bytes=n.width*n.width*8;
+        const bool reuse=i+1<nodes.size() && n.width==nodes[i+1].width &&
+                         n.colour==nodes[i+1].colour && n.normal==nodes[i+1].normal &&
+                         resources.reserve(bytes);
+        AtlasBytes shared;
+        for(unsigned j=0;j<(reuse?2u:1u);++j,++i) {
+            string dir=std::to_string(i);
+            renderNode(root/dir,stage.path/dir,nodes[i],true,true,resources,usage,
+                       j ? &shared : nullptr, reuse && !j ? &shared : nullptr);
+        }
+    }
+    check(resources.retained()==0,"reservation leak");
+    Json::Value log;
+    log["loads"]=Json::UInt64(usage.loads);
+    log["atlas_bytes"]=Json::UInt64(usage.loaded);
+    log["peak_reserved"]=Json::UInt64(usage.peak);
+    log["scene"]=sha;
+    layer::report(stage.path,log);
+    stage.commit();
+}
+
+int main(int argc,char** argv) try {
+    const bool partial=argc==5 && string(argv[4])=="--partial-normals";
+    const bool normals=partial || (argc==5 && string(argv[4])=="--normals");
+    const bool multi=argc==5 && string(argv[4])=="--stream";
+    check(argc==4 || normals || multi,"directory manifest-sha output [--normals|--partial-normals|--stream]");
+    fs::path root=argv[1];
+    check(!fs::is_symlink(root),"input directory");
+    execution::Resources resources("pbr");
+    if(multi) stream(root,argv[2],argv[3],resources);
+    else {
+        Node node;
+        node.manifest=argv[2];
+        Usage usage;
+        renderNode(root,argv[3],node,normals,partial,resources,usage);
+    }
     return 0;
 } catch(const std::exception& e) {
     std::cerr<<e.what()<<'\n';
