@@ -16,15 +16,15 @@ from scripts.study_scale import TIMES, initial, write
 CASES = (60, 31, 40, 49, 59, -40)
 
 
-def generate(folder, states):
+def generate(folder, states, *, mode="--futures", cases=CASES, clock=CLOCK):
     stream = io.StringIO()
     np.savetxt(stream, states, header=str(len(states)), comments='')
-    raw = subprocess.run([folder/'tracks', '--futures'], input=stream.getvalue().encode(),
+    raw = subprocess.run([folder/'tracks', mode], input=stream.getvalue().encode(),
                          stdout=subprocess.PIPE, check=True).stdout
-    native = np.loadtxt(io.BytesIO(raw)).reshape(len(states), 2, len(CASES), 15)
+    native = np.loadtxt(io.BytesIO(raw)).reshape(len(states), 2, len(cases), 8+len(clock))
     t = np.r_[TIMES, 1.]
-    u = np.array(CLOCK)/60
-    stop = np.array(CASES)[:, None]
+    u = np.array(clock)/60
+    stop = np.array(cases)[:, None]
     factor = np.where(stop < 0, 2., 1.)
     delta = np.array([-4., 4.])[:, None, None]
     dz = .5*delta*(np.maximum(t-10/60, 0)**2-factor*np.maximum(t-abs(stop)/60, 0)**2)

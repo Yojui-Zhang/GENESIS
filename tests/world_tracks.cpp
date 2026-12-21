@@ -1,3 +1,4 @@
+#include <vector>
 // Offline generator only. No interaction or ground plane in this gravity segment.
 #include "history.hpp"
 #include <iomanip>
@@ -13,7 +14,8 @@ int main(int argc, char** argv){
     const bool velocity=argc==2 && std::string(argv[1])=="--velocity";
     const bool witness=argc==2 && std::string(argv[1])=="--witness";
     const bool futures=argc==2 && std::string(argv[1])=="--futures";
-    if(argc!=1 && !futures && !witness && !branches && !mechanisms && !timing && !wl2 && !onset && !velocity)return 2;
+    const bool delays=argc==2 && std::string(argv[1])=="--delays";
+    if(argc!=1 && !delays && !futures && !witness && !branches && !mechanisms && !timing && !wl2 && !onset && !velocity)return 2;
     int count;
     if(!(std::cin >> count) || count<1 || count>10000)return 2;
     std::cout<<std::setprecision(17);
@@ -21,11 +23,19 @@ int main(int argc, char** argv){
         sandbox::State s;
         if(!(std::cin >> s.z >> s.v >> s.g) ||
            !(1<=s.z && s.z<=4 && std::abs(s.v)<=2 && -30<=s.g && s.g<=-3))return 2;
-        if(futures){
+        if(futures || delays){
+            std::vector<int> cases{60,31,40,49,59,-40};
+            std::vector<int> clocks{3,8,17,30,40,50,58};
+            if(delays){
+                cases.clear();
+                for(int t=31;t<=60;++t)cases.push_back(t);
+                for(int t=31;t<60;++t)cases.push_back(-t);
+                clocks={3,8,17,30,39,40,42,48,50,53,58};
+            }
             for(double delta:{-4.,4.}){
                 auto active=s.at(10);
                 active.g+=delta;
-                for(int stop:{60,31,40,49,59,-40}){
+                for(int stop:cases){
                     // Negative stop denotes the out-of-library reversal.
                     auto changed=active.at(std::abs(stop));
                     changed.g=stop<0?s.g-delta:s.g;
@@ -33,7 +43,7 @@ int main(int argc, char** argv){
                         return t<10?s.at(t):t<std::abs(stop)?active.at(t):changed.at(t);
                     };
                     for(int t=0;t<=30;t+=5)std::cout<<sample(t).z<<' ';
-                    for(int t:{3,8,17,30,40,50,58})std::cout<<sample(t).v<<' ';
+                    for(int t:clocks)std::cout<<sample(t).v<<' ';
                     std::cout<<sample(60).z<<'\n';
                 }
             }

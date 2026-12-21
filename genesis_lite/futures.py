@@ -19,7 +19,7 @@ def identify(position, speed):
     return np.where(keep.sum(1) == 1, change[keep.argmax(1)], 0.)
 
 
-def forecast(z30, change, speed):
+def forecast(z30, change, speed, *, ticks=None):
     """Columns follow STOPS. NaN means incompatible or unrecognized prefix."""
     z30, change, speed = (np.asarray(a, float) for a in (z30, change, speed))
     if (speed.ndim != 2 or not 4 <= speed.shape[1] <= len(CLOCK)
@@ -27,7 +27,12 @@ def forecast(z30, change, speed):
             or not np.isin(change, [-4, 0, 4]).all()
             or not np.isfinite(z30).all() or not np.isfinite(speed).all()):
         raise ValueError('invalid forecast inputs')
-    t = np.array(CLOCK[:speed.shape[1]])/60
+    ticks = np.asarray(CLOCK[:speed.shape[1]] if ticks is None else ticks)
+    if (ticks.shape != (speed.shape[1],) or ticks.dtype.kind not in "iu"
+            or not np.array_equal(ticks[:4], CLOCK[:4]) or ticks[-1] > 58
+            or np.any(ticks[1:] <= ticks[:-1])):
+        raise ValueError("invalid forecast clock")
+    t = ticks/60
     stop = np.array(STOPS)[:, None]/60
     elapsed = np.maximum(t-10/60, 0)-np.maximum(t-stop, 0)
     residual = speed[:, None, :]-change[:, None, None]*elapsed
