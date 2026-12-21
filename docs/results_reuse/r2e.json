@@ -1,0 +1,823 @@
+{
+  "artifact_bytes": 337056108,
+  "binary": "d5d61c82fa7c5ae1c5178f5339aee609ce998a9fb220ce6ce8f96df94e516b91",
+  "cases": [
+    {
+      "card_sha256": "076b9fbb0bd7ccf39a3dcba838544331dfa71186014c24141929fbcb3e2a507e",
+      "known_faces": 682,
+      "manifest": "dfd8a694ab48ed6e38646570ce1ce58f701f0c1b3029fe505ed8fcceb419d28d",
+      "mixed_faces": [],
+      "name": "Avocado",
+      "occupied": 923,
+      "parts": [
+        [
+          "Avocado",
+          682
+        ]
+      ],
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 2046,
+          "checked": [
+            "Avocado"
+          ],
+          "error": 1.1102230246251565e-15,
+          "mask_sha": "79a59811bd371e1db64d4d9e6babbb3698164c32108f63b986799aaf4ffa5191",
+          "ms": 164.4412190071307,
+          "normal_decodes": 2046,
+          "passed": true,
+          "peak_kib": 47640,
+          "samples": 2046,
+          "sha": "268ec032fb4b15135203b412f4c87cb04f1af9b3c2868b83edaf2cd5ee0d84f1",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        },
+        {
+          "budget": 4194304,
+          "bytes": 109120,
+          "calls": 682,
+          "checked": [
+            "Avocado"
+          ],
+          "error": 1.1102230246251565e-15,
+          "mask_sha": "79a59811bd371e1db64d4d9e6babbb3698164c32108f63b986799aaf4ffa5191",
+          "ms": 165.81203596433625,
+          "normal_decodes": 682,
+          "passed": true,
+          "peak_kib": 47340,
+          "samples": 682,
+          "sha": "268ec032fb4b15135203b412f4c87cb04f1af9b3c2868b83edaf2cd5ee0d84f1",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 2046,
+          "checked": [
+            "Avocado"
+          ],
+          "error": 1.1102230246251565e-15,
+          "mask_sha": "79a59811bd371e1db64d4d9e6babbb3698164c32108f63b986799aaf4ffa5191",
+          "ms": 164.30290398420766,
+          "normal_decodes": 2046,
+          "passed": true,
+          "peak_kib": 47596,
+          "samples": 2046,
+          "sha": "268ec032fb4b15135203b412f4c87cb04f1af9b3c2868b83edaf2cd5ee0d84f1",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        }
+      ],
+      "sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+      "split": "train",
+      "strict_runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 2046,
+          "checked": [
+            "Avocado"
+          ],
+          "error": 1.1102230246251565e-15,
+          "ms": 164.4506190204993,
+          "passed": true,
+          "peak_kib": 47648,
+          "samples": 2046,
+          "sha": "268ec032fb4b15135203b412f4c87cb04f1af9b3c2868b83edaf2cd5ee0d84f1",
+          "unit_error": 2.220446049250313e-16
+        },
+        {
+          "budget": 4194304,
+          "bytes": 109120,
+          "calls": 682,
+          "checked": [
+            "Avocado"
+          ],
+          "error": 1.1102230246251565e-15,
+          "ms": 164.4859859952703,
+          "passed": true,
+          "peak_kib": 47532,
+          "samples": 682,
+          "sha": "268ec032fb4b15135203b412f4c87cb04f1af9b3c2868b83edaf2cd5ee0d84f1",
+          "unit_error": 2.220446049250313e-16
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 2046,
+          "checked": [
+            "Avocado"
+          ],
+          "error": 1.1102230246251565e-15,
+          "ms": 164.5158050232567,
+          "passed": true,
+          "peak_kib": 47688,
+          "samples": 2046,
+          "sha": "268ec032fb4b15135203b412f4c87cb04f1af9b3c2868b83edaf2cd5ee0d84f1",
+          "unit_error": 2.220446049250313e-16
+        }
+      ],
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Avocado/glTF-Binary/Avocado.glb"
+    },
+    {
+      "card_sha256": "4a0ba4006d903b85dea52788053399d835b22ebb3ab4b1e305ccee103d7b2271",
+      "known_faces": 6036,
+      "manifest": "4dc44d22a1d4157fc8bbeae82b36477ba6bb9d1afc398bad17c0bbfa657e1084",
+      "mixed_faces": [],
+      "name": "BoomBox",
+      "occupied": 3228,
+      "parts": [
+        [
+          "BoomBox",
+          6036
+        ]
+      ],
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 18108,
+          "checked": [
+            "BoomBox"
+          ],
+          "error": 5.88418203051333e-14,
+          "mask_sha": "501722f980044d3d109355e13395ed37ae039f888456c98ec0c6faedb8bce07a",
+          "ms": 164.25767994951457,
+          "normal_decodes": 18108,
+          "passed": true,
+          "peak_kib": 48440,
+          "samples": 18108,
+          "sha": "1a4cb0effb4e8cd2d831c20ce8dad59fba032ddbefda6766d7db6820e7b3fd48",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        },
+        {
+          "budget": 4194304,
+          "bytes": 965760,
+          "calls": 6036,
+          "checked": [
+            "BoomBox"
+          ],
+          "error": 5.88418203051333e-14,
+          "mask_sha": "501722f980044d3d109355e13395ed37ae039f888456c98ec0c6faedb8bce07a",
+          "ms": 164.41297699930146,
+          "normal_decodes": 6036,
+          "passed": true,
+          "peak_kib": 49572,
+          "samples": 6036,
+          "sha": "1a4cb0effb4e8cd2d831c20ce8dad59fba032ddbefda6766d7db6820e7b3fd48",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 18108,
+          "checked": [
+            "BoomBox"
+          ],
+          "error": 5.88418203051333e-14,
+          "mask_sha": "501722f980044d3d109355e13395ed37ae039f888456c98ec0c6faedb8bce07a",
+          "ms": 164.3330980441533,
+          "normal_decodes": 18108,
+          "passed": true,
+          "peak_kib": 48212,
+          "samples": 18108,
+          "sha": "1a4cb0effb4e8cd2d831c20ce8dad59fba032ddbefda6766d7db6820e7b3fd48",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        }
+      ],
+      "sha256": "f8b918445ebdd006768232205a62f5182d2208ca57f84c6ccc084943c0bc8f15",
+      "split": "train",
+      "strict_runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 18108,
+          "checked": [
+            "BoomBox"
+          ],
+          "error": 5.88418203051333e-14,
+          "ms": 164.34310702607036,
+          "passed": true,
+          "peak_kib": 48440,
+          "samples": 18108,
+          "sha": "1a4cb0effb4e8cd2d831c20ce8dad59fba032ddbefda6766d7db6820e7b3fd48",
+          "unit_error": 2.220446049250313e-16
+        },
+        {
+          "budget": 4194304,
+          "bytes": 965760,
+          "calls": 6036,
+          "checked": [
+            "BoomBox"
+          ],
+          "error": 5.88418203051333e-14,
+          "ms": 164.4462610129267,
+          "passed": true,
+          "peak_kib": 49720,
+          "samples": 6036,
+          "sha": "1a4cb0effb4e8cd2d831c20ce8dad59fba032ddbefda6766d7db6820e7b3fd48",
+          "unit_error": 2.220446049250313e-16
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 18108,
+          "checked": [
+            "BoomBox"
+          ],
+          "error": 5.88418203051333e-14,
+          "ms": 164.37565704109147,
+          "passed": true,
+          "peak_kib": 48352,
+          "samples": 18108,
+          "sha": "1a4cb0effb4e8cd2d831c20ce8dad59fba032ddbefda6766d7db6820e7b3fd48",
+          "unit_error": 2.220446049250313e-16
+        }
+      ],
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/BoomBox/glTF-Binary/BoomBox.glb"
+    },
+    {
+      "card_sha256": "437e4a46f008ed20326d9681b36b381db1ac6ef6730a94bc26f61ca366e12384",
+      "known_faces": 18324,
+      "manifest": "44b0dc338e37d0fdda2dcd34c12b094e16af8f7f2d0eabd703d4ba720a38b63d",
+      "mixed_faces": [],
+      "name": "Corset",
+      "occupied": 852,
+      "parts": [
+        [
+          "Corset",
+          18324
+        ]
+      ],
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 54972,
+          "checked": [
+            "Corset"
+          ],
+          "error": 1.099120794378905e-14,
+          "mask_sha": "06bb78ca9a9ffab1ed05c27d5b006cd432f0197b885cb3d6e4c44a7c7a344eba",
+          "ms": 264.68319399282336,
+          "normal_decodes": 54972,
+          "passed": true,
+          "peak_kib": 51368,
+          "samples": 54972,
+          "sha": "3a33239ea6f396fab55c487cf6382379374f27d12f89d4ad0bdfa090cc2f6e8f",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 0
+        },
+        {
+          "budget": 4194304,
+          "bytes": 2931840,
+          "calls": 18324,
+          "checked": [
+            "Corset"
+          ],
+          "error": 1.099120794378905e-14,
+          "mask_sha": "06bb78ca9a9ffab1ed05c27d5b006cd432f0197b885cb3d6e4c44a7c7a344eba",
+          "ms": 214.35382997151464,
+          "normal_decodes": 18324,
+          "passed": true,
+          "peak_kib": 54608,
+          "samples": 18324,
+          "sha": "3a33239ea6f396fab55c487cf6382379374f27d12f89d4ad0bdfa090cc2f6e8f",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 0
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 54972,
+          "checked": [
+            "Corset"
+          ],
+          "error": 1.099120794378905e-14,
+          "mask_sha": "06bb78ca9a9ffab1ed05c27d5b006cd432f0197b885cb3d6e4c44a7c7a344eba",
+          "ms": 264.69583599828184,
+          "normal_decodes": 54972,
+          "passed": true,
+          "peak_kib": 50940,
+          "samples": 54972,
+          "sha": "3a33239ea6f396fab55c487cf6382379374f27d12f89d4ad0bdfa090cc2f6e8f",
+          "unit_error": 3.3306690738754696e-16,
+          "unknown": 0
+        }
+      ],
+      "sha256": "9582c0dc0dee813be77f60e6ddf7213987c7e11497bf3cc66fd7b18957ae0d26",
+      "split": "train",
+      "strict_runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 54972,
+          "checked": [
+            "Corset"
+          ],
+          "error": 1.099120794378905e-14,
+          "ms": 214.3215149990283,
+          "passed": true,
+          "peak_kib": 51332,
+          "samples": 54972,
+          "sha": "3a33239ea6f396fab55c487cf6382379374f27d12f89d4ad0bdfa090cc2f6e8f",
+          "unit_error": 3.3306690738754696e-16
+        },
+        {
+          "budget": 4194304,
+          "bytes": 2931840,
+          "calls": 18324,
+          "checked": [
+            "Corset"
+          ],
+          "error": 1.099120794378905e-14,
+          "ms": 214.44949798751622,
+          "passed": true,
+          "peak_kib": 54556,
+          "samples": 18324,
+          "sha": "3a33239ea6f396fab55c487cf6382379374f27d12f89d4ad0bdfa090cc2f6e8f",
+          "unit_error": 3.3306690738754696e-16
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 54972,
+          "checked": [
+            "Corset"
+          ],
+          "error": 1.099120794378905e-14,
+          "ms": 264.6232040133327,
+          "passed": true,
+          "peak_kib": 51316,
+          "samples": 54972,
+          "sha": "3a33239ea6f396fab55c487cf6382379374f27d12f89d4ad0bdfa090cc2f6e8f",
+          "unit_error": 3.3306690738754696e-16
+        }
+      ],
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Corset/glTF-Binary/Corset.glb"
+    },
+    {
+      "card_sha256": "58a4903ae9c0bbb7d3f6ff1b9263b3b480edb7ca82109afdb06723275835a6c7",
+      "known_faces": 5394,
+      "manifest": "1f8fe46e9f2af137678530473f8b733a33b5c7cf0da85ccb7b293ca7f8dd3367",
+      "mixed_faces": [],
+      "name": "Lantern",
+      "occupied": 184,
+      "parts": [
+        [
+          "LanternPole_Body",
+          872
+        ],
+        [
+          "LanternPole_Chain",
+          1248
+        ],
+        [
+          "LanternPole_Lantern",
+          3274
+        ]
+      ],
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 16182,
+          "checked": [
+            "LanternPole_Body",
+            "LanternPole_Chain",
+            "LanternPole_Lantern"
+          ],
+          "error": 5.329070518200751e-15,
+          "mask_sha": "9821f28f7609e6a67f908e3c5f34d17fdf9bda5e2cbc23e63176e817258d98d8",
+          "ms": 214.61242699297145,
+          "normal_decodes": 16182,
+          "passed": true,
+          "peak_kib": 48132,
+          "samples": 16182,
+          "sha": "fadbf81e2adcc7f09e288e7c35859ea24be2baa6b7fee6b6d53442f891f7fd03",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        },
+        {
+          "budget": 4194304,
+          "bytes": 863040,
+          "calls": 5394,
+          "checked": [
+            "LanternPole_Body",
+            "LanternPole_Chain",
+            "LanternPole_Lantern"
+          ],
+          "error": 5.329070518200751e-15,
+          "mask_sha": "9821f28f7609e6a67f908e3c5f34d17fdf9bda5e2cbc23e63176e817258d98d8",
+          "ms": 164.40669796429574,
+          "normal_decodes": 5394,
+          "passed": true,
+          "peak_kib": 49644,
+          "samples": 5394,
+          "sha": "fadbf81e2adcc7f09e288e7c35859ea24be2baa6b7fee6b6d53442f891f7fd03",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 16182,
+          "checked": [
+            "LanternPole_Body",
+            "LanternPole_Chain",
+            "LanternPole_Lantern"
+          ],
+          "error": 5.329070518200751e-15,
+          "mask_sha": "9821f28f7609e6a67f908e3c5f34d17fdf9bda5e2cbc23e63176e817258d98d8",
+          "ms": 164.44652201607823,
+          "normal_decodes": 16182,
+          "passed": true,
+          "peak_kib": 48360,
+          "samples": 16182,
+          "sha": "fadbf81e2adcc7f09e288e7c35859ea24be2baa6b7fee6b6d53442f891f7fd03",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        }
+      ],
+      "sha256": "a79458c4b02d695187a952f23a63b8bf278e7bc3d316a3c2a314f2d6974181f1",
+      "split": "train",
+      "strict_runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 16182,
+          "checked": [
+            "LanternPole_Body",
+            "LanternPole_Chain",
+            "LanternPole_Lantern"
+          ],
+          "error": 5.329070518200751e-15,
+          "ms": 164.1930370242335,
+          "passed": true,
+          "peak_kib": 48124,
+          "samples": 16182,
+          "sha": "fadbf81e2adcc7f09e288e7c35859ea24be2baa6b7fee6b6d53442f891f7fd03",
+          "unit_error": 2.220446049250313e-16
+        },
+        {
+          "budget": 4194304,
+          "bytes": 863040,
+          "calls": 5394,
+          "checked": [
+            "LanternPole_Body",
+            "LanternPole_Chain",
+            "LanternPole_Lantern"
+          ],
+          "error": 5.329070518200751e-15,
+          "ms": 164.25370099022985,
+          "passed": true,
+          "peak_kib": 49312,
+          "samples": 5394,
+          "sha": "fadbf81e2adcc7f09e288e7c35859ea24be2baa6b7fee6b6d53442f891f7fd03",
+          "unit_error": 2.220446049250313e-16
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 16182,
+          "checked": [
+            "LanternPole_Body",
+            "LanternPole_Chain",
+            "LanternPole_Lantern"
+          ],
+          "error": 5.329070518200751e-15,
+          "ms": 164.37553300056607,
+          "passed": true,
+          "peak_kib": 48088,
+          "samples": 16182,
+          "sha": "fadbf81e2adcc7f09e288e7c35859ea24be2baa6b7fee6b6d53442f891f7fd03",
+          "unit_error": 2.220446049250313e-16
+        }
+      ],
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Lantern/glTF-Binary/Lantern.glb"
+    },
+    {
+      "card_sha256": "4ddb88bb6b835ab1b658041f1c5391b5b2128be65725d1ef84b1e434d818eb1c",
+      "known_faces": 4430,
+      "manifest": "aea84bb1208baf59e70310b158f5b083dfecc867cf8b0c742f3beadda8e7f9e2",
+      "mixed_faces": [
+        2990,
+        2991,
+        2992,
+        2993,
+        2994,
+        2995,
+        2996,
+        2997,
+        2998,
+        2999,
+        3000,
+        3001,
+        3002,
+        3003,
+        3004,
+        3005,
+        3006,
+        3007,
+        3008,
+        3009,
+        3010,
+        3071,
+        3072,
+        3073,
+        3074,
+        3075,
+        3076,
+        3077,
+        3078,
+        3079,
+        3080,
+        3081,
+        3082,
+        3083,
+        3084,
+        3085,
+        3086,
+        3087,
+        3088,
+        3089,
+        3090,
+        3091,
+        3092,
+        3093,
+        3094,
+        3095,
+        3096,
+        3097,
+        3098,
+        3099,
+        3100,
+        3101,
+        3102,
+        3103,
+        3104,
+        3105,
+        3106,
+        3107,
+        3108,
+        3109,
+        3110,
+        3111,
+        3112,
+        3113,
+        3114,
+        3115,
+        3116,
+        3117,
+        3118,
+        3119,
+        3120,
+        3121,
+        3122,
+        3123,
+        3124,
+        3125,
+        3126,
+        3127,
+        3128,
+        3129
+      ],
+      "name": "WaterBottle",
+      "occupied": 843,
+      "parts": [
+        [
+          "WaterBottle",
+          4510
+        ]
+      ],
+      "passed": true,
+      "refusal_checks": [
+        {
+          "budget": 0,
+          "code": 1,
+          "rejected": true
+        },
+        {
+          "budget": 4194304,
+          "code": 1,
+          "rejected": true
+        },
+        {
+          "budget": 1,
+          "code": 1,
+          "rejected": true
+        }
+      ],
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 13530,
+          "checked": [
+            "WaterBottle"
+          ],
+          "error": 1.7763568394002505e-15,
+          "mask_sha": "0d1509b5b0eb091c1b8db9de77236dcdf9970a121d62963449ed9ce406f1ff13",
+          "ms": 164.19610800221562,
+          "normal_decodes": 13290,
+          "passed": true,
+          "peak_kib": 47964,
+          "samples": 13530,
+          "sha": "f9b8f088f7f3b949debdf5de2c05e842a91b49b09eb91b785d09187af63cf8d3",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 80
+        },
+        {
+          "budget": 4194304,
+          "bytes": 721600,
+          "calls": 4510,
+          "checked": [
+            "WaterBottle"
+          ],
+          "error": 1.7763568394002505e-15,
+          "mask_sha": "0d1509b5b0eb091c1b8db9de77236dcdf9970a121d62963449ed9ce406f1ff13",
+          "ms": 164.24917802214622,
+          "normal_decodes": 4430,
+          "passed": true,
+          "peak_kib": 49036,
+          "samples": 4510,
+          "sha": "f9b8f088f7f3b949debdf5de2c05e842a91b49b09eb91b785d09187af63cf8d3",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 80
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 13530,
+          "checked": [
+            "WaterBottle"
+          ],
+          "error": 1.7763568394002505e-15,
+          "mask_sha": "0d1509b5b0eb091c1b8db9de77236dcdf9970a121d62963449ed9ce406f1ff13",
+          "ms": 164.2531619872898,
+          "normal_decodes": 13290,
+          "passed": true,
+          "peak_kib": 47964,
+          "samples": 13530,
+          "sha": "f9b8f088f7f3b949debdf5de2c05e842a91b49b09eb91b785d09187af63cf8d3",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 80
+        }
+      ],
+      "sha256": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b",
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/WaterBottle/glTF-Binary/WaterBottle.glb"
+    },
+    {
+      "card_sha256": "0a872d23709643379fe2a13261d535d110060d73154ad9b2141a90f3a49351c4",
+      "known_faces": 3864,
+      "manifest": "1892044834ab2c8d224e695e2a015fc45794c0e125560a3fbe6772848a626122",
+      "mixed_faces": [],
+      "name": "BarramundiFish",
+      "occupied": 242,
+      "parts": [
+        [
+          "BarramundiFish",
+          3864
+        ]
+      ],
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 11592,
+          "checked": [
+            "BarramundiFish"
+          ],
+          "error": 1.8318679906315083e-14,
+          "mask_sha": "81217890f0b2331c6aa681ebda6667450ad988ca68eea98341c419a5a8561193",
+          "ms": 164.24335504416376,
+          "normal_decodes": 11592,
+          "passed": true,
+          "peak_kib": 47836,
+          "samples": 11592,
+          "sha": "8703843a94bd09c58e579ce475a64598bdb395245b0bdf95c27d5112072c6d30",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        },
+        {
+          "budget": 4194304,
+          "bytes": 618240,
+          "calls": 3864,
+          "checked": [
+            "BarramundiFish"
+          ],
+          "error": 1.8318679906315083e-14,
+          "mask_sha": "81217890f0b2331c6aa681ebda6667450ad988ca68eea98341c419a5a8561193",
+          "ms": 164.36995897674933,
+          "normal_decodes": 3864,
+          "passed": true,
+          "peak_kib": 48568,
+          "samples": 3864,
+          "sha": "8703843a94bd09c58e579ce475a64598bdb395245b0bdf95c27d5112072c6d30",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 11592,
+          "checked": [
+            "BarramundiFish"
+          ],
+          "error": 1.8318679906315083e-14,
+          "mask_sha": "81217890f0b2331c6aa681ebda6667450ad988ca68eea98341c419a5a8561193",
+          "ms": 164.19382905587554,
+          "normal_decodes": 11592,
+          "passed": true,
+          "peak_kib": 47580,
+          "samples": 11592,
+          "sha": "8703843a94bd09c58e579ce475a64598bdb395245b0bdf95c27d5112072c6d30",
+          "unit_error": 2.220446049250313e-16,
+          "unknown": 0
+        }
+      ],
+      "sha256": "ecc3bafb6b00f2c8b810863c388e3768a7b7ea0d0335e8cb8c574c266e571f4a",
+      "split": "val",
+      "strict_runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 11592,
+          "checked": [
+            "BarramundiFish"
+          ],
+          "error": 1.8318679906315083e-14,
+          "ms": 164.2983149504289,
+          "passed": true,
+          "peak_kib": 47576,
+          "samples": 11592,
+          "sha": "8703843a94bd09c58e579ce475a64598bdb395245b0bdf95c27d5112072c6d30",
+          "unit_error": 2.220446049250313e-16
+        },
+        {
+          "budget": 4194304,
+          "bytes": 618240,
+          "calls": 3864,
+          "checked": [
+            "BarramundiFish"
+          ],
+          "error": 1.8318679906315083e-14,
+          "ms": 164.26190099446103,
+          "passed": true,
+          "peak_kib": 48804,
+          "samples": 3864,
+          "sha": "8703843a94bd09c58e579ce475a64598bdb395245b0bdf95c27d5112072c6d30",
+          "unit_error": 2.220446049250313e-16
+        },
+        {
+          "budget": 1,
+          "bytes": 0,
+          "calls": 11592,
+          "checked": [
+            "BarramundiFish"
+          ],
+          "error": 1.8318679906315083e-14,
+          "ms": 164.36186496866867,
+          "passed": true,
+          "peak_kib": 47888,
+          "samples": 11592,
+          "sha": "8703843a94bd09c58e579ce475a64598bdb395245b0bdf95c27d5112072c6d30",
+          "unit_error": 2.220446049250313e-16
+        }
+      ],
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/BarramundiFish/glTF-Binary/BarramundiFish.glb"
+    },
+    {
+      "card_sha256": "aed216cda25deab59a115bdd6f486da0437fe4e1d9df11c34e496242dbf89fe2",
+      "name": "ToyCar",
+      "occupied": 677,
+      "sha256": "01a60862de55cd4b9f3acfab0b0def86451800f9c42467fcd61052c16cb9838c",
+      "split": "test",
+      "unknown": [
+        "KHR_texture_transform",
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_sheen"
+      ],
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/ToyCar/glTF-Binary/ToyCar.glb"
+    }
+  ],
+  "index": "58aeb72fa41fc818e29a89d2491250643164c7808bb803f2b399fd1693fa305f",
+  "loader": "2cb526d86179ab36d6b475ac6b9909935811661af4b920ff0f83b58c6c84b558",
+  "normals": true,
+  "partial": true,
+  "passed": true,
+  "seconds": 12.516830017033499
+}
