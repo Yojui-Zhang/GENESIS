@@ -1,0 +1,312 @@
+{
+  "artifact_bytes": 163870174,
+  "binary": "d0a23595bbdb6a0d968b711e04de87a4f6ed8d35b550a718cbb693b09de526ec",
+  "cases": [
+    {
+      "card_sha256": "076b9fbb0bd7ccf39a3dcba838544331dfa71186014c24141929fbcb3e2a507e",
+      "manifest": "75bdb11d2ca3c8ed9ad273833076440b83d1a2b509b9ed09ddcbad72d2944770",
+      "name": "Avocado",
+      "occupied": 923,
+      "parts": [
+        [
+          "Avocado",
+          682
+        ]
+      ],
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 2046,
+          "checked": [
+            "Avocado"
+          ],
+          "error": 1.1102230246251565e-15,
+          "ms": 114.26460603252053,
+          "passed": true,
+          "peak_kib": 34940,
+          "samples": 2046,
+          "sha": "d5c13ce0636246cb87651da857da93e1a92557f804c1c42e00cf3dd4b8d7d4e5"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 76384,
+          "calls": 682,
+          "checked": [
+            "Avocado"
+          ],
+          "error": 1.1102230246251565e-15,
+          "ms": 114.67807996086776,
+          "passed": true,
+          "peak_kib": 35440,
+          "samples": 682,
+          "sha": "d5c13ce0636246cb87651da857da93e1a92557f804c1c42e00cf3dd4b8d7d4e5"
+        }
+      ],
+      "sha256": "ccc9c3ce56423720b09399c2351537207cd5a65f859f9e6e2f30922762f3abd4",
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Avocado/glTF-Binary/Avocado.glb"
+    },
+    {
+      "card_sha256": "4a0ba4006d903b85dea52788053399d835b22ebb3ab4b1e305ccee103d7b2271",
+      "manifest": "7a4d145c789e6f0fae79124ec37b7687bc7fd8e655aa41adc670b59d8795e9b6",
+      "name": "BoomBox",
+      "occupied": 3228,
+      "parts": [
+        [
+          "BoomBox",
+          6036
+        ]
+      ],
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 18108,
+          "checked": [
+            "BoomBox"
+          ],
+          "error": 5.88418203051333e-14,
+          "ms": 114.28869201336056,
+          "passed": true,
+          "peak_kib": 35420,
+          "samples": 18108,
+          "sha": "da50fa7b5557fd4c1c9ce69d026eb8899eb2aad3afbb9191eac9722f5fda81dd"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 676032,
+          "calls": 6036,
+          "checked": [
+            "BoomBox"
+          ],
+          "error": 5.88418203051333e-14,
+          "ms": 114.20275800628588,
+          "passed": true,
+          "peak_kib": 36828,
+          "samples": 6036,
+          "sha": "da50fa7b5557fd4c1c9ce69d026eb8899eb2aad3afbb9191eac9722f5fda81dd"
+        }
+      ],
+      "sha256": "f8b918445ebdd006768232205a62f5182d2208ca57f84c6ccc084943c0bc8f15",
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/BoomBox/glTF-Binary/BoomBox.glb"
+    },
+    {
+      "card_sha256": "437e4a46f008ed20326d9681b36b381db1ac6ef6730a94bc26f61ca366e12384",
+      "manifest": "08765574635ecde2311a955e4115dbcdbffedbb1fe34dfc4674aa5dcfcd89762",
+      "name": "Corset",
+      "occupied": 852,
+      "parts": [
+        [
+          "Corset",
+          18324
+        ]
+      ],
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 54972,
+          "checked": [
+            "Corset"
+          ],
+          "error": 1.099120794378905e-14,
+          "ms": 214.3926649587229,
+          "passed": true,
+          "peak_kib": 37988,
+          "samples": 54972,
+          "sha": "811ad7965e6280e1f71e875f211dd5bae56a505065a83e0ed82dad1282cfffce"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 2052288,
+          "calls": 18324,
+          "checked": [
+            "Corset"
+          ],
+          "error": 1.099120794378905e-14,
+          "ms": 164.34878500876948,
+          "passed": true,
+          "peak_kib": 40236,
+          "samples": 18324,
+          "sha": "811ad7965e6280e1f71e875f211dd5bae56a505065a83e0ed82dad1282cfffce"
+        }
+      ],
+      "sha256": "9582c0dc0dee813be77f60e6ddf7213987c7e11497bf3cc66fd7b18957ae0d26",
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Corset/glTF-Binary/Corset.glb"
+    },
+    {
+      "card_sha256": "58a4903ae9c0bbb7d3f6ff1b9263b3b480edb7ca82109afdb06723275835a6c7",
+      "manifest": "4d88120ced8303782d6ad927817b4996440cf391290d7766155b8b20473694eb",
+      "name": "Lantern",
+      "occupied": 184,
+      "parts": [
+        [
+          "LanternPole_Body",
+          872
+        ],
+        [
+          "LanternPole_Chain",
+          1248
+        ],
+        [
+          "LanternPole_Lantern",
+          3274
+        ]
+      ],
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 16182,
+          "checked": [
+            "LanternPole_Body",
+            "LanternPole_Chain",
+            "LanternPole_Lantern"
+          ],
+          "error": 5.329070518200751e-15,
+          "ms": 114.14405301911756,
+          "passed": true,
+          "peak_kib": 35852,
+          "samples": 16182,
+          "sha": "b027630c6d64b0bb793c6386de7840d65f870ab1f1a8c00f5971e8764a01fb24"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 604128,
+          "calls": 5394,
+          "checked": [
+            "LanternPole_Body",
+            "LanternPole_Chain",
+            "LanternPole_Lantern"
+          ],
+          "error": 5.329070518200751e-15,
+          "ms": 164.4726800150238,
+          "passed": true,
+          "peak_kib": 36588,
+          "samples": 5394,
+          "sha": "b027630c6d64b0bb793c6386de7840d65f870ab1f1a8c00f5971e8764a01fb24"
+        }
+      ],
+      "sha256": "a79458c4b02d695187a952f23a63b8bf278e7bc3d316a3c2a314f2d6974181f1",
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/Lantern/glTF-Binary/Lantern.glb"
+    },
+    {
+      "card_sha256": "4ddb88bb6b835ab1b658041f1c5391b5b2128be65725d1ef84b1e434d818eb1c",
+      "manifest": "2c8c58756ef9f9f30e76e8c7a1c4d746c3730a0f6b8f9f851953bf646d83e317",
+      "name": "WaterBottle",
+      "occupied": 843,
+      "parts": [
+        [
+          "WaterBottle",
+          4510
+        ]
+      ],
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 13530,
+          "checked": [
+            "WaterBottle"
+          ],
+          "error": 1.7763568394002505e-15,
+          "ms": 114.16272702626884,
+          "passed": true,
+          "peak_kib": 35212,
+          "samples": 13530,
+          "sha": "d5370b5f18568c69239d0f12cdd32844100281cadd86aa7decf6c2c65c0db2bf"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 505120,
+          "calls": 4510,
+          "checked": [
+            "WaterBottle"
+          ],
+          "error": 1.7763568394002505e-15,
+          "ms": 114.27313199965283,
+          "passed": true,
+          "peak_kib": 36220,
+          "samples": 4510,
+          "sha": "d5370b5f18568c69239d0f12cdd32844100281cadd86aa7decf6c2c65c0db2bf"
+        }
+      ],
+      "sha256": "b337e526fd6a162013c2984aeec163f5fbb4f717252724dfc3f3458bd51df94b",
+      "split": "train",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/WaterBottle/glTF-Binary/WaterBottle.glb"
+    },
+    {
+      "card_sha256": "0a872d23709643379fe2a13261d535d110060d73154ad9b2141a90f3a49351c4",
+      "manifest": "61233f8e7e6e223c5b51b29a3dc92ceb03fd4b9d1695e704cca3def2a6a40e0a",
+      "name": "BarramundiFish",
+      "occupied": 242,
+      "parts": [
+        [
+          "BarramundiFish",
+          3864
+        ]
+      ],
+      "passed": true,
+      "runs": [
+        {
+          "budget": 0,
+          "bytes": 0,
+          "calls": 11592,
+          "checked": [
+            "BarramundiFish"
+          ],
+          "error": 1.8318679906315083e-14,
+          "ms": 114.03707304270938,
+          "passed": true,
+          "peak_kib": 35572,
+          "samples": 11592,
+          "sha": "1ebe9c0b9b049e5a0a6eaa18d559ebb4d5873dd5e6ab94f6bbcb5ef6f6731bbe"
+        },
+        {
+          "budget": 4194304,
+          "bytes": 432768,
+          "calls": 3864,
+          "checked": [
+            "BarramundiFish"
+          ],
+          "error": 1.8318679906315083e-14,
+          "ms": 114.25017600413412,
+          "passed": true,
+          "peak_kib": 35764,
+          "samples": 3864,
+          "sha": "1ebe9c0b9b049e5a0a6eaa18d559ebb4d5873dd5e6ab94f6bbcb5ef6f6731bbe"
+        }
+      ],
+      "sha256": "ecc3bafb6b00f2c8b810863c388e3768a7b7ea0d0335e8cb8c574c266e571f4a",
+      "split": "val",
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/BarramundiFish/glTF-Binary/BarramundiFish.glb"
+    },
+    {
+      "card_sha256": "aed216cda25deab59a115bdd6f486da0437fe4e1d9df11c34e496242dbf89fe2",
+      "name": "ToyCar",
+      "occupied": 677,
+      "sha256": "01a60862de55cd4b9f3acfab0b0def86451800f9c42467fcd61052c16cb9838c",
+      "split": "test",
+      "unknown": [
+        "KHR_texture_transform",
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_sheen"
+      ],
+      "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/6927e3f720516e33929f0361d564a2c075f4b3d2/Models/ToyCar/glTF-Binary/ToyCar.glb"
+    }
+  ],
+  "index": "58aeb72fa41fc818e29a89d2491250643164c7808bb803f2b399fd1693fa305f",
+  "loader": "2cb526d86179ab36d6b475ac6b9909935811661af4b920ff0f83b58c6c84b558",
+  "passed": true,
+  "seconds": 5.685769381991122
+}
