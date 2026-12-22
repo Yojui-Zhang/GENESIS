@@ -1,0 +1,453 @@
+{
+  "bytes_before_report": 9491618,
+  "checks": {
+    "output": true,
+    "protocol": true,
+    "rss": true,
+    "sources": true,
+    "time": true
+  },
+  "combined_rss_upper_bound_kib": 1062564,
+  "cpu_affinity_count": 2,
+  "data_sha256": "fb58fca687eabc5b4d5319cc752e1e99433595908dc3b6589f624916a2b9e775",
+  "issues": [],
+  "max_rss_child_kib": 636016,
+  "max_rss_parent_kib": 426548,
+  "numpy": "2.1.3",
+  "passed": true,
+  "protocol_sha256": "5aced2b5c026d276e7e7821053ab1d93f39c75c556e7646b31ccd102aa04fb02",
+  "python": "3.12.2",
+  "rows": [
+    {
+      "data_sha256": "fb58fca687eabc5b4d5319cc752e1e99433595908dc3b6589f624916a2b9e775",
+      "passed": true,
+      "prefix_exact": true,
+      "rows": [
+        {
+          "fields": {
+            "average": {
+              "exact": true,
+              "max_abs": null
+            },
+            "best": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "config": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "cpu_rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "epoch": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "gpu_rng": {
+              "exact": true,
+              "max_abs": null
+            },
+            "lr": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "net": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "opt": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "steps": {
+              "exact": true,
+              "max_abs": 0.0
+            }
+          },
+          "next_update": {
+            "exact": true,
+            "max_abs": 0.0,
+            "metrics": [
+              0.021331787109375
+            ],
+            "train": 1.538177728652954,
+            "val": 1.5036907196044922
+          },
+          "original_bytes_equal": true,
+          "passed": true,
+          "restored_bytes": 413760,
+          "restored_sha256": "ba54c2916264bf707cd593a15efc85d270203e6f0678f84139201ecff1d182eb",
+          "shard_bytes": 4096,
+          "shards": 102
+        },
+        {
+          "fields": {
+            "average": {
+              "exact": true,
+              "max_abs": null
+            },
+            "best": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "config": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "cpu_rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "epoch": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "gpu_rng": {
+              "exact": true,
+              "max_abs": null
+            },
+            "lr": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "net": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "opt": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "steps": {
+              "exact": true,
+              "max_abs": 0.0
+            }
+          },
+          "next_update": {
+            "exact": true,
+            "max_abs": 0.0,
+            "metrics": [
+              0.021331787109375
+            ],
+            "train": 1.538177728652954,
+            "val": 1.5036907196044922
+          },
+          "original_bytes_equal": true,
+          "passed": true,
+          "restored_bytes": 413760,
+          "restored_sha256": "ba54c2916264bf707cd593a15efc85d270203e6f0678f84139201ecff1d182eb",
+          "shard_bytes": 65536,
+          "shards": 7
+        }
+      ],
+      "seed": 17,
+      "steps": [
+        1,
+        2
+      ],
+      "stopped_sha256": "ba54c2916264bf707cd593a15efc85d270203e6f0678f84139201ecff1d182eb"
+    },
+    {
+      "data_sha256": "fb58fca687eabc5b4d5319cc752e1e99433595908dc3b6589f624916a2b9e775",
+      "passed": true,
+      "prefix_exact": true,
+      "rows": [
+        {
+          "fields": {
+            "average": {
+              "exact": true,
+              "max_abs": null
+            },
+            "best": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "config": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "cpu_rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "epoch": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "gpu_rng": {
+              "exact": true,
+              "max_abs": null
+            },
+            "lr": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "net": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "opt": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "steps": {
+              "exact": true,
+              "max_abs": 0.0
+            }
+          },
+          "next_update": {
+            "exact": true,
+            "max_abs": 0.0,
+            "metrics": [
+              0.02008056640625
+            ],
+            "train": 1.5497597455978394,
+            "val": 1.4934091567993164
+          },
+          "original_bytes_equal": true,
+          "passed": true,
+          "restored_bytes": 413760,
+          "restored_sha256": "c81fbe53e2a743ae11aae8fe9018dc54e4d2fab37e4203bf9b441d8e1f849d6c",
+          "shard_bytes": 4096,
+          "shards": 102
+        },
+        {
+          "fields": {
+            "average": {
+              "exact": true,
+              "max_abs": null
+            },
+            "best": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "config": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "cpu_rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "epoch": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "gpu_rng": {
+              "exact": true,
+              "max_abs": null
+            },
+            "lr": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "net": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "opt": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "steps": {
+              "exact": true,
+              "max_abs": 0.0
+            }
+          },
+          "next_update": {
+            "exact": true,
+            "max_abs": 0.0,
+            "metrics": [
+              0.02008056640625
+            ],
+            "train": 1.5497597455978394,
+            "val": 1.4934091567993164
+          },
+          "original_bytes_equal": true,
+          "passed": true,
+          "restored_bytes": 413760,
+          "restored_sha256": "c81fbe53e2a743ae11aae8fe9018dc54e4d2fab37e4203bf9b441d8e1f849d6c",
+          "shard_bytes": 65536,
+          "shards": 7
+        }
+      ],
+      "seed": 29,
+      "steps": [
+        1,
+        2
+      ],
+      "stopped_sha256": "c81fbe53e2a743ae11aae8fe9018dc54e4d2fab37e4203bf9b441d8e1f849d6c"
+    },
+    {
+      "data_sha256": "fb58fca687eabc5b4d5319cc752e1e99433595908dc3b6589f624916a2b9e775",
+      "passed": true,
+      "prefix_exact": true,
+      "rows": [
+        {
+          "fields": {
+            "average": {
+              "exact": true,
+              "max_abs": null
+            },
+            "best": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "config": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "cpu_rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "epoch": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "gpu_rng": {
+              "exact": true,
+              "max_abs": null
+            },
+            "lr": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "net": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "opt": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "steps": {
+              "exact": true,
+              "max_abs": 0.0
+            }
+          },
+          "next_update": {
+            "exact": true,
+            "max_abs": 0.0,
+            "metrics": [
+              0.020416259765625
+            ],
+            "train": 1.410467505455017,
+            "val": 1.3738092184066772
+          },
+          "original_bytes_equal": true,
+          "passed": true,
+          "restored_bytes": 413760,
+          "restored_sha256": "38bfa041f13ca762e7847d94d43e94c7bcec22764c707c05a81ed4eae4484b65",
+          "shard_bytes": 4096,
+          "shards": 102
+        },
+        {
+          "fields": {
+            "average": {
+              "exact": true,
+              "max_abs": null
+            },
+            "best": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "config": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "cpu_rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "epoch": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "gpu_rng": {
+              "exact": true,
+              "max_abs": null
+            },
+            "lr": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "net": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "opt": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "rng": {
+              "exact": true,
+              "max_abs": 0.0
+            },
+            "steps": {
+              "exact": true,
+              "max_abs": 0.0
+            }
+          },
+          "next_update": {
+            "exact": true,
+            "max_abs": 0.0,
+            "metrics": [
+              0.020416259765625
+            ],
+            "train": 1.410467505455017,
+            "val": 1.3738092184066772
+          },
+          "original_bytes_equal": true,
+          "passed": true,
+          "restored_bytes": 413760,
+          "restored_sha256": "38bfa041f13ca762e7847d94d43e94c7bcec22764c707c05a81ed4eae4484b65",
+          "shard_bytes": 65536,
+          "shards": 7
+        }
+      ],
+      "seed": 43,
+      "steps": [
+        1,
+        2
+      ],
+      "stopped_sha256": "38bfa041f13ca762e7847d94d43e94c7bcec22764c707c05a81ed4eae4484b65"
+    }
+  ],
+  "scope": "offline CPU byte storage; epoch boundaries only; EMA, CUDA, multi-host and native deployment untested",
+  "sources": {
+    "configs/household_prompts.json": "01e341699c5ef0aa0005daaf813fc5a6d0301933d0b9c843fd6dad647295e16e",
+    "genesis_lite/checkpoint_shards.py": "c0345e7402d34f4a2ca0c24aa37271aa3c20ad1a729d11461896d04e52458ae6",
+    "genesis_lite/gre/data.py": "f3aff7999c1ef83b2aa3b4de352ed0c5b7514ffae3b0f1e7edc31ce76af3ee9e",
+    "genesis_lite/gre/layers/forms.py": "6d07aa2c6f071d7572d8ca6c09c097583b62ca38e395367415641d21ff291ec1",
+    "genesis_lite/gre/model.py": "4d29d37748afd7b239d7a8bc85da90b422bffe9c637bb9df674a7ff74589f97c",
+    "genesis_lite/io.py": "a1c38e8a9f27ec3753d24e5bafcce8128265f41979ddfa8acd1a9f1b3c049a87",
+    "scripts/study_checkpoint_shards.py": "4ce0e92ddeae160d34dea84ef63782f51b61166d81d7c2f49567933ffcc79442",
+    "scripts/train_forms.py": "8e21a4e82129b3b7075412db898cb58c84532dd074c1118b4e61b961b3d66418"
+  },
+  "subprocess_threads": 1,
+  "torch": "2.7.1+cu126",
+  "wall_seconds": 52.90622465999331
+}
