@@ -1,0 +1,511 @@
+{
+  "study": "R15_A2A0_Q1_PUBLIC_RESULTS_V1",
+  "verdict": "PASS_ENGINEERING_ONLY",
+  "source_git": "2f958890da4ca1ac8d2b53151e2a6d7ca6d831fa",
+  "source_bundle_sha256": "ec6aeb712b001cf300aa060853c326f60ca5e36705b14295087f0afd2776ae17",
+  "original_Q1_receipts": {
+    "outer_sha256": "7a0baa3ab8f9d3e9c6fefb593b9bcd0ea61bf0e9bfb3e8b4ef43fe335ec5f242",
+    "score_sha256": "18336f8324bda242dda8216d68a8d68e8cf97ec22ad518d6149aef2889373237",
+    "all_136_local_rows_sha256": "b3f51b24dfa558e3c4bf8f32e9023b1541e1a8e5a0ece635407c77dc17ad5d89",
+    "selfcheck_sha256": "ca1c2e8a51a2de112e600fff67048823648049c89ffa86275b344d7456cd2efc",
+    "controls_76_sha256": "0b81964acbedeac59daefb34a716b7a77d46d8e5d6256a440824bf76e0e2fa72",
+    "controls_12_sha256": "7789385d22f09058656790d711a7149348f8da1be51ee9fc439405c8d977bc9f",
+    "outer_shell_report_set_sha256": "e6258b2359da3c6582e21ada038d6f0a7b66d1abacc774c74f1e92027c42de47",
+    "grant_sha256": "16f7715ccca5271e700123d834527d99fb2d306f7c6a382a8a8c2c1d2f318370",
+    "atomic_q_claim_sha256": "9369c6c3931679841bc327ea8a48f69d30dcba52d06283d2801832838a1d7299",
+    "N_session_receipt_sha256": "596d7a0fe29c2fffcdfe6f34d03c25e0a21886e14aae5629b53054d3c20f2937"
+  },
+  "first_and_only": {
+    "raw_exit": 0,
+    "selfcheck_exit": 0,
+    "score_exit": 0,
+    "retries": 0,
+    "native_calls_by_Q": 0,
+    "selfcheck_original": [
+      76,
+      76
+    ],
+    "selfcheck_separate_C2": [
+      12,
+      12
+    ],
+    "completed_gates": [
+      "fixed-input-original-private-commitment",
+      "20-early-20-late-db-raw-row-and-hash-custody",
+      "376-original-wire-176-kernel-lifetimes-40-seals-before-late",
+      "20-real-early-db-copies-privilege-and-os-clock-proof",
+      "454-real-states-434-real-legs-real-levels-spans-energy-and-optics",
+      "online-identity-erase-restart-and-136-real-terminal-effects",
+      "32-refusals-4-identical-replays-4-off-8-real-views"
+    ]
+  },
+  "admission": {
+    "scope": "A cooperative source-pinned run, not a malicious host security proof.",
+    "before": {
+      "barrier": "fa52587e6a12d2cf43e7adbd93440c6c00f1d985e7fa4c1b0ff649717dbbd464",
+      "phase": "e862d857e97c79a2d64d50e384a1056ec274904ac8a0915d97075138347e26d7",
+      "relay": "9ce903c1f81815a093b8589e43a8ba2e68e4927906c44743834602589b4c205c",
+      "science": "394bf94633ce5ef8c43dba6d249bbe6304740400fa1f28c0f1ed8df725643c42"
+    },
+    "after": {
+      "barrier": "fa52587e6a12d2cf43e7adbd93440c6c00f1d985e7fa4c1b0ff649717dbbd464",
+      "phase": "e862d857e97c79a2d64d50e384a1056ec274904ac8a0915d97075138347e26d7",
+      "relay": "9ce903c1f81815a093b8589e43a8ba2e68e4927906c44743834602589b4c205c",
+      "science": "394bf94633ce5ef8c43dba6d249bbe6304740400fa1f28c0f1ed8df725643c42"
+    },
+    "pre_post_originals_identical": true,
+    "scientific_files": 67,
+    "relay_files": 3,
+    "barrier_files": 1,
+    "auxiliary_originals_pre": 29,
+    "auxiliary_originals_post": 29,
+    "pre_acquisition_file": 1,
+    "early_original_DB_copies": 20,
+    "external_OS_fd_wait_fsync_originals": 8,
+    "pregoal_real_frames": 240,
+    "pregoal_original_IPC_bytes": 21120,
+    "post_goal_real_frames": 136,
+    "post_goal_original_IPC_bytes": 11968,
+    "two_byte_files_durable_before_old_process_exit": 40,
+    "goal_instances_started_before_barrier": 0
+  },
+  "actuals": {
+    "actual_policy_frames": 376,
+    "authority_and_view": {
+      "OFF": 4,
+      "READ": 8,
+      "REJECT": 32,
+      "REPLAY": 4
+    },
+    "bank_records": 176,
+    "base_snapshots": 180,
+    "nonzero_steps": 266,
+    "online_processes": 40,
+    "online_updates": 80,
+    "private_checks_all_before_data": true,
+    "root_transitions": 160,
+    "roots": 20,
+    "seal_files": 40,
+    "semantic_transport_bytes": 33088,
+    "states": 454,
+    "terminal_D": 90,
+    "terminal_J": 46,
+    "terminal_processes": 136,
+    "terminal_rows": 136,
+    "terminal_transitions": 274,
+    "true_currents": 40,
+    "true_physical_commits": 434,
+    "true_probe_roundtrips": 80,
+    "two_contexts_same_phenomenon_not_training": true,
+    "zero_steps": 168
+  },
+  "independently_grounded": {
+    "raw_frames_grounded_to_science": 376,
+    "right_and_view": {
+      "OFF": 4,
+      "READ": 8,
+      "REJECT": 32,
+      "REPLAY": 4
+    },
+    "terminal_physics": 136,
+    "terminal_semantics_crossed": 136
+  },
+  "counts": {
+    "autonomous_hits": 50,
+    "branches": 136,
+    "justified_unique_H": 32,
+    "justified_unique_action": 50,
+    "legitimate_abstentions": 78,
+    "physical_hits": 52,
+    "shadow_only": 8
+  },
+  "strata": {
+    "L1": {
+      "autonomous_hits": 4,
+      "branches": 8,
+      "justified_unique_H": 4,
+      "justified_unique_action": 4,
+      "legitimate_abstentions": 4,
+      "physical_hits": 4,
+      "shadow_only": 0
+    },
+    "L2": {
+      "autonomous_hits": 4,
+      "branches": 8,
+      "justified_unique_H": 4,
+      "justified_unique_action": 4,
+      "legitimate_abstentions": 4,
+      "physical_hits": 4,
+      "shadow_only": 0
+    },
+    "L3": {
+      "autonomous_hits": 0,
+      "branches": 8,
+      "justified_unique_H": 0,
+      "justified_unique_action": 0,
+      "legitimate_abstentions": 8,
+      "physical_hits": 0,
+      "shadow_only": 0
+    },
+    "L4": {
+      "autonomous_hits": 2,
+      "branches": 8,
+      "justified_unique_H": 0,
+      "justified_unique_action": 2,
+      "legitimate_abstentions": 6,
+      "physical_hits": 2,
+      "shadow_only": 0
+    },
+    "core_D": {
+      "autonomous_hits": 32,
+      "branches": 64,
+      "justified_unique_H": 16,
+      "justified_unique_action": 32,
+      "legitimate_abstentions": 32,
+      "physical_hits": 32,
+      "shadow_only": 0
+    },
+    "core_J": {
+      "autonomous_hits": 8,
+      "branches": 32,
+      "justified_unique_H": 8,
+      "justified_unique_action": 8,
+      "legitimate_abstentions": 24,
+      "physical_hits": 8,
+      "shadow_only": 0
+    },
+    "forced_D": {
+      "autonomous_hits": 0,
+      "branches": 4,
+      "justified_unique_H": 0,
+      "justified_unique_action": 0,
+      "legitimate_abstentions": 0,
+      "physical_hits": 0,
+      "shadow_only": 4
+    },
+    "forced_J": {
+      "autonomous_hits": 0,
+      "branches": 4,
+      "justified_unique_H": 0,
+      "justified_unique_action": 0,
+      "legitimate_abstentions": 0,
+      "physical_hits": 2,
+      "shadow_only": 4
+    }
+  },
+  "unforced_geometry_owner_counts": {
+    "NN:subject0": {
+      "hit": 5,
+      "legitimate_abstention": 11,
+      "n": 16
+    },
+    "NN:subject1": {
+      "hit": 7,
+      "legitimate_abstention": 9,
+      "n": 16
+    },
+    "NW:subject0": {
+      "hit": 5,
+      "legitimate_abstention": 11,
+      "n": 16
+    },
+    "NW:subject1": {
+      "hit": 8,
+      "legitimate_abstention": 8,
+      "n": 16
+    },
+    "WN:subject0": {
+      "hit": 5,
+      "legitimate_abstention": 11,
+      "n": 16
+    },
+    "WN:subject1": {
+      "hit": 8,
+      "legitimate_abstention": 8,
+      "n": 16
+    },
+    "WW:subject0": {
+      "hit": 5,
+      "legitimate_abstention": 11,
+      "n": 16
+    },
+    "WW:subject1": {
+      "hit": 7,
+      "legitimate_abstention": 9,
+      "n": 16
+    }
+  },
+  "checks28_max_absolute_by_original_units": {
+    "actor_gross_uL": 0,
+    "actual_pump_work_J": 0,
+    "closed_round_q_uL": 0,
+    "conservation_uL": 0,
+    "counter_h_um": 0,
+    "counter_volume_uL_step_uL": 0,
+    "current_dp_Pa": 0,
+    "current_q_uL": 0,
+    "forced_physical_gauge_um": 0,
+    "gross_volume_uL": 0,
+    "independent_common_load_Pa": 0,
+    "independent_readonly_view_um": 0,
+    "independent_true_endpoint_or_span_um": 0,
+    "joint_final_q_uL": 0,
+    "main_h_um": 0,
+    "main_volume_uL_step_uL": 0,
+    "positive_work_J": 2.168404344971009e-19,
+    "potential_J": 0,
+    "potential_work_J": 0,
+    "pressure_Pa": 0,
+    "pressure_from_measured_levels_Pa": 1.4210854715202004e-14,
+    "probe_source_dp_Pa": 0,
+    "probe_source_q_uL": 0,
+    "q_counter_uL": 0,
+    "q_main_uL": 0,
+    "q_uL_step_uL": 0,
+    "recovered_work_J": 2.168404344971009e-19,
+    "signed_work_J": 0
+  },
+  "checks_observations_per_quantity": {
+    "actor_gross_uL": 868,
+    "actual_pump_work_J": 434,
+    "closed_round_q_uL": 80,
+    "conservation_uL": 434,
+    "counter_h_um": 434,
+    "counter_volume_uL_step_uL": 434,
+    "current_dp_Pa": 40,
+    "current_q_uL": 40,
+    "forced_physical_gauge_um": 8,
+    "gross_volume_uL": 434,
+    "independent_common_load_Pa": 434,
+    "independent_readonly_view_um": 16,
+    "independent_true_endpoint_or_span_um": 136,
+    "joint_final_q_uL": 46,
+    "main_h_um": 434,
+    "main_volume_uL_step_uL": 434,
+    "positive_work_J": 434,
+    "potential_J": 434,
+    "potential_work_J": 434,
+    "pressure_Pa": 434,
+    "pressure_from_measured_levels_Pa": 434,
+    "probe_source_dp_Pa": 80,
+    "probe_source_q_uL": 80,
+    "q_counter_uL": 434,
+    "q_main_uL": 434,
+    "q_uL_step_uL": 434,
+    "recovered_work_J": 434,
+    "signed_work_J": 434
+  },
+  "physical_cost": {
+    "pregoal_actors": 40,
+    "total_real_root_fee_milli": 4000,
+    "true_fee_milli_per_actor": 100
+  },
+  "counterfactual_baselines_not_extra_world_runs": {
+    "analytical_support": {
+      "false_or_unjustified_forced": 0,
+      "justified_unique_action": 50,
+      "physical_hits": 50,
+      "rows": 128,
+      "utility_before_common_fee": 96.79999999999988,
+      "valid_abstention": 78
+    },
+    "authorized_tape": {
+      "false_or_unjustified_forced": 0,
+      "justified_unique_action": 50,
+      "physical_hits": 50,
+      "rows": 128,
+      "utility_before_common_fee": 96.79999999999988,
+      "valid_abstention": 78
+    },
+    "current_only": {
+      "false_or_unjustified_forced": 0,
+      "justified_unique_action": 0,
+      "physical_hits": 0,
+      "rows": 128,
+      "utility_before_common_fee": 76.79999999999998,
+      "valid_abstention": 128
+    },
+    "fixed_small": {
+      "false_or_unjustified_forced": 128,
+      "justified_unique_action": 0,
+      "physical_hits": 52,
+      "rows": 128,
+      "utility_before_common_fee": 52,
+      "valid_abstention": 0
+    },
+    "latest_delivered": {
+      "false_or_unjustified_forced": 0,
+      "justified_unique_action": 22,
+      "physical_hits": 22,
+      "rows": 128,
+      "utility_before_common_fee": 85.59999999999992,
+      "valid_abstention": 106
+    },
+    "latest_valid_observation": {
+      "false_or_unjustified_forced": 0,
+      "justified_unique_action": 30,
+      "physical_hits": 30,
+      "rows": 128,
+      "utility_before_common_fee": 88.7999999999999,
+      "valid_abstention": 98
+    },
+    "two_ternary_online": {
+      "false_or_unjustified_forced": 0,
+      "justified_unique_action": 50,
+      "physical_hits": 50,
+      "rows": 128,
+      "utility_before_common_fee": 96.79999999999988,
+      "valid_abstention": 78
+    },
+    "uniform_random": {
+      "expected_physical_hits": 57.00000000000003,
+      "reward_not_evidence": 57.00000000000003,
+      "rows": 128,
+      "unjustified_forced_trials": 128
+    }
+  },
+  "last_information_ablation": {
+    "core_unique_subject_histories_with_bright_then_dark": 8,
+    "scope": "offline assess later; never uses scored H/goal to choose which earlier observation was valid",
+    "strata": {
+      "L1:latest_delivered": {
+        "analytic_target_hits_not_native_extra_runs": 4,
+        "justified_unique_action": 4,
+        "positions": 8,
+        "support_abstain": 4
+      },
+      "L1:latest_valid_observation": {
+        "analytic_target_hits_not_native_extra_runs": 4,
+        "justified_unique_action": 4,
+        "positions": 8,
+        "support_abstain": 4
+      },
+      "L2:latest_delivered": {
+        "analytic_target_hits_not_native_extra_runs": 0,
+        "justified_unique_action": 0,
+        "positions": 8,
+        "support_abstain": 8
+      },
+      "L2:latest_valid_observation": {
+        "analytic_target_hits_not_native_extra_runs": 0,
+        "justified_unique_action": 0,
+        "positions": 8,
+        "support_abstain": 8
+      },
+      "L3:latest_delivered": {
+        "analytic_target_hits_not_native_extra_runs": 0,
+        "justified_unique_action": 0,
+        "positions": 8,
+        "support_abstain": 8
+      },
+      "L3:latest_valid_observation": {
+        "analytic_target_hits_not_native_extra_runs": 0,
+        "justified_unique_action": 0,
+        "positions": 8,
+        "support_abstain": 8
+      },
+      "L4:latest_delivered": {
+        "analytic_target_hits_not_native_extra_runs": 2,
+        "justified_unique_action": 2,
+        "positions": 8,
+        "support_abstain": 6
+      },
+      "L4:latest_valid_observation": {
+        "analytic_target_hits_not_native_extra_runs": 2,
+        "justified_unique_action": 2,
+        "positions": 8,
+        "support_abstain": 6
+      },
+      "core_D:latest_delivered": {
+        "analytic_target_hits_not_native_extra_runs": 16,
+        "justified_unique_action": 16,
+        "positions": 64,
+        "support_abstain": 48
+      },
+      "core_D:latest_valid_observation": {
+        "analytic_target_hits_not_native_extra_runs": 24,
+        "justified_unique_action": 24,
+        "positions": 64,
+        "support_abstain": 40
+      },
+      "core_J:latest_delivered": {
+        "analytic_target_hits_not_native_extra_runs": 0,
+        "justified_unique_action": 0,
+        "positions": 32,
+        "support_abstain": 32
+      },
+      "core_J:latest_valid_observation": {
+        "analytic_target_hits_not_native_extra_runs": 0,
+        "justified_unique_action": 0,
+        "positions": 32,
+        "support_abstain": 32
+      }
+    }
+  },
+  "one_bit_mathematical_bounds_distinct_from_physical_trials": {
+    "direction_full_cells": 8,
+    "direction_max_forced": 6,
+    "direction_max_safe": 4,
+    "fixed_joint_encoders": 16,
+    "joint_single_encoder": true,
+    "joint_span_full_cells": 4,
+    "profiles_D_forced_safe_J_forced_safe": [
+      [
+        4,
+        0,
+        2,
+        0
+      ],
+      [
+        4,
+        0,
+        3,
+        2
+      ],
+      [
+        6,
+        2,
+        2,
+        1
+      ],
+      [
+        6,
+        2,
+        3,
+        1
+      ],
+      [
+        6,
+        4,
+        2,
+        0
+      ]
+    ],
+    "scope": "analytic full lawful histories only; no extra hydraulic runs",
+    "separate_best_honest_utility_before_common_fee": {
+      "D": 0.8,
+      "J": 0.8
+    },
+    "span_max_forced": 3,
+    "span_max_safe": 2
+  },
+  "resource": {
+    "wall_s_bounded_inner": 0.7288905630121008,
+    "wall_s_inclusive_gnu_time": 0.89,
+    "monitor_cpu_s": 0.171537,
+    "serial_child_cpu_s": 0.5495,
+    "gnu_user_s": 0.63,
+    "gnu_system_s": 0.09,
+    "conservative_tree_peak_RSS_bytes": 45879296,
+    "sampled_tree_peak_RSS_bytes": 45871104,
+    "peak_processes": 2,
+    "elapsed_selfchecks_s": 0.25655571301467717,
+    "elapsed_original_score_s": 0.4381824590964243,
+    "scientific_Q_all_output_logical_bytes_after_close": 62257,
+    "scientific_Q_all_output_allocated_bytes_after_close": 86016,
+    "shell_original_receipt_allocated_bytes": 28672,
+    "root_grant_prior_Q_static_allocation": 212992,
+    "posthoc_documentation_excluded_from_runtime_not_from_project_disk": true
+  },
+  "scope": "Scripted 3×3 legal private memory, independent physical outcomes and access control in one public 20-root family. No training, zero-shot adaptation, cross-family identity, deployment, M1/M2 or G1–5 pass."
+}
