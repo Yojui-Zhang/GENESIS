@@ -26,6 +26,8 @@ elif [[ $# == 1 && $1 == --sensor ]]; then
     study=study_sensor
 elif [[ $# == 1 && $1 == --reliability ]]; then
     study=study_reliability
+elif [[ $# == 1 && $1 == --beliefs ]]; then
+    study=study_beliefs
 elif (( $# )); then
     exit 2
 fi
