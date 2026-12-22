@@ -46,3 +46,27 @@ def decide(probability, defer=.2):
     if not 0 <= defer <= .5 or not np.all((0 <= p) & (p <= 1)):
         raise ValueError("invalid probability or cost")
     return np.where(p > 1-defer, 1, np.where(p < defer, 0, -1))
+
+
+def evidence_history(log_odds, reports):
+    """Offline batch of tracks sharing one visible provenance pattern.
+
+    Yield after each report. A missing root supplies no additional evidence.
+    Roots are local to this history and never resolved through a global ID.
+    """
+    odds = np.asarray(log_odds, float)
+    seen = {}
+    for root, cue in reports:
+        cue = np.asarray(cue)
+        if cue.dtype.kind != "b" or cue.shape != odds.shape:
+            raise ValueError("invalid report")
+        if root is not None:
+            if not isinstance(root, str) or not root.strip():
+                raise ValueError("invalid evidence root")
+            if root in seen:
+                if not np.array_equal(cue, seen[root]):
+                    raise ValueError("conflicting copy")
+            else:
+                seen[root] = cue.copy()
+                odds = odds + np.where(cue, 1., -1.)*np.log(.9/(1-.9))
+        yield belief(odds)

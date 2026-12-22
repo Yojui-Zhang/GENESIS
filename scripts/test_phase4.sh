@@ -32,6 +32,8 @@ elif [[ $# == 1 && $1 == --beliefs ]]; then
 elif [[ $# == 1 && $1 == --beliefs-replication ]]; then
     study=study_beliefs
     options=(--replicate)
+elif [[ $# == 1 && $1 == --counterevidence ]]; then
+    study=study_counterevidence
 elif (( $# )); then
     exit 2
 fi
