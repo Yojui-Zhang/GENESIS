@@ -35,3 +35,29 @@ class ReceiptMemory:
                 updated = self.total[paid] / self.mass[paid]
             self.factor[paid] = np.clip(updated, 0, 1)
         return posterior
+
+
+class ProbeWindow:
+    """Test sustained delivery on each channel using only balanced random probes."""
+    def __init__(self, width=2):
+        if width not in (1, 2):
+            raise ValueError("expected one or two batches")
+        self.history = np.ones((width, 2), dtype=bool)
+
+    @property
+    def available(self):
+        return self.history.all(axis=0)
+
+    def plan(self, early, late):
+        a, b = _variances(early, late)
+        return choose(a * (a / (a + b)) * self.available)
+
+    def record(self, actions, replies):
+        keys = np.asarray(actions)
+        values = np.asarray(replies, float)
+        if (keys.shape != (8,) or keys.dtype.kind not in "iu" or
+                not np.array_equal(np.sort(keys), [0]*4 + [1]*4) or
+                values.shape != keys.shape or np.isinf(values).any()):
+            raise ValueError("expected four probes per channel")
+        self.history[:-1] = self.history[1:]
+        self.history[-1] = [np.isfinite(values[keys == j]).all() for j in (0, 1)]
