@@ -1,0 +1,16 @@
+{
+  "atol": 0,
+  "exit_code": 0,
+  "max_rss_kib": 454984,
+  "preregistered_verifier_invocations": 1,
+  "private_output_bytes_before_outer_receipt": 32868,
+  "report_bytes": 32769,
+  "report_sha256": "5d6033d92d7852cc3f8f3807b39e36c83354ba3460faf7403dafab8655ad1a80",
+  "rtol": 0,
+  "schema": "r5e.verifier-outer.v1",
+  "stderr_bytes": 0,
+  "stdout_sha256": "8578e256b7d883990bdea4c79939aeb6fbb0dc432bfd30de92613feda2d334d9",
+  "timer_sha256": "3bae232abfec85b7457f2f3c43fb37e5d3471b4fcf055e128b311a2491c073a3",
+  "training_invocations": 0,
+  "wall_seconds": 1.9
+}

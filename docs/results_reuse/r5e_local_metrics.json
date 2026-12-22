@@ -1,0 +1,21 @@
+{
+  "artifact_bytes_before_this_receipt": 3809408,
+  "combined_rss_upper_kib": 1094304,
+  "cpu_affinity_bound": 2,
+  "exit_code": 0,
+  "math_threads": 1,
+  "max_rss_kib": 631116,
+  "one_formal_invocation": true,
+  "protocol_sha256": "7866c51d549ebb0b0ce81d59ff55dd786d6603b4910ee3bf08c9d985a045f2eb",
+  "schema": "r5e.source-outer.v1",
+  "sealed_a_sha256": "0a33fb003ffe7b9d83afd92de2950374088ea7dcf70a128cb60449e345b6c97d",
+  "source_control_exact": true,
+  "source_list_sha256": "25518b5109fbf0bb402150629c5e08582392f36760ef5e66443a39fce4cf6859",
+  "sources_unchanged": true,
+  "stderr_bytes": 0,
+  "stdout_sha256": "f9fbba925bfe5922b0acde6736218e45a3a23249e103900d9b90f3124a0ddc5b",
+  "timer_exit_code": 0,
+  "timer_sha256": "3d37cc6ccc8f11fda97fdb9d35e5641cb7edc2316a345ae7a50d7e92167cb195",
+  "wall_seconds": 12.22,
+  "within_budget": true
+}
