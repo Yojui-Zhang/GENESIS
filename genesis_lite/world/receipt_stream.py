@@ -1,7 +1,7 @@
 """Offline, per-channel paid observation memory. No access to hidden readings."""
 import numpy as np
 
-from .active_view import _variances, revise
+from .active_view import COST, _variances, revise
 from .receipt_value import choose
 
 
@@ -61,3 +61,19 @@ class ProbeWindow:
             raise ValueError("expected four probes per channel")
         self.history[:-1] = self.history[1:]
         self.history[-1] = [np.isfinite(values[keys == j]).all() for j in (0, 1)]
+
+
+def limit_growth(key, gain, previous, step=24):
+    """Reassign the cheapest excess choices among non-probe rows, in place."""
+    for side in (0, 1):
+        rows = np.flatnonzero(key == side)
+        excess = len(rows) - previous[side] - step
+        if excess <= 0:
+            continue
+        alternative = gain[rows, 1-side]
+        loss = gain[rows, side] - np.maximum(alternative, COST)
+        move = rows[np.argsort(loss, kind="stable")[:excess]]
+        room = max(0, previous[1-side] + step - np.count_nonzero(key == 1-side))
+        key[move] = -1
+        eligible = move[gain[move, 1-side] > COST]
+        key[eligible[:room]] = 1-side

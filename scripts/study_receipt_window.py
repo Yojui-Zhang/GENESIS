@@ -30,7 +30,7 @@ def deliver(key, prior, late, coin, side, channel):
     return reply
 
 
-def simulate(arm, branch, side, data, budget):
+def simulate(arm, branch, side, data, budget, allocate=None):
     a, b, prior, late, coin, probes, shuffle, targets = data
     window = ProbeWindow(1 if arm == "one" else 2)
     memory = ReceiptMemory() if arm == "decay" else window
@@ -49,6 +49,8 @@ def simulate(arm, branch, side, data, budget):
         else:
             key[:] = memory.plan(a[s], b[s])
             key[indices] = np.arange(8) % 2
+            if allocate is not None:
+                allocate(t, key, indices, window.available, a[s], b[s])
         np.testing.assert_array_equal(revise(prior[s], a[s], b[s], key, None, 39), prior[s])
         reply = deliver(key, prior[s], late[s], coin[s], side, mechanism(branch, t+1))
         if arm == "decay":
@@ -99,7 +101,7 @@ def compare(branch, rows):
     return checks
 
 
-def trial(folder, seed):
+def sample(folder, seed):
     n = BATCH*STEPS
     rng, v, noise, rms2, offset, truth = sensors(folder, seed, n)
     sigma = rng.uniform([.39, .06], [.55, .18], v.shape)
@@ -109,6 +111,11 @@ def trial(folder, seed):
             np.stack([rng.permutation(BATCH)[:8] for _ in range(STEPS)]),
             np.stack([rng.permutation(BATCH) for _ in range(STEPS)]),
             rng.integers(2, size=(STEPS, BATCH)))
+    return data, offset, truth
+
+
+def trial(folder, seed):
+    data, offset, truth = sample(folder, seed)
     groups, prefixes = {}, {}
     for side in range(2):
         for branch in BRANCHES:
