@@ -1,0 +1,922 @@
+{
+  "artificial_control": {
+    "arms": {
+      "direct": {
+        "best_epoch": 1,
+        "best_equals_last_weights": true,
+        "bytes_exact": {
+          "best.pt": true,
+          "last.pt": true
+        },
+        "last_epoch": 2,
+        "max_output_difference": 0.0,
+        "max_parameter_difference": 0.0,
+        "output_exact": true,
+        "output_sha256": "d9c8365b7f5a518585273c9d1d29b12930c1715c9094c161e29789b04fa52f33",
+        "output_shape": [
+          1,
+          1,
+          32,
+          32,
+          32
+        ],
+        "parameter_count": 31323,
+        "parameter_tensors": 24,
+        "parameters_exact": true,
+        "score": 1.477606177330017,
+        "steps": 2
+      },
+      "paired": {
+        "best_epoch": 1,
+        "best_equals_last_weights": true,
+        "bytes_exact": {
+          "best.pt": true,
+          "last.pt": true
+        },
+        "last_epoch": 2,
+        "max_output_difference": 0.0,
+        "max_parameter_difference": 0.0,
+        "output_exact": true,
+        "output_sha256": "d9c8365b7f5a518585273c9d1d29b12930c1715c9094c161e29789b04fa52f33",
+        "output_shape": [
+          1,
+          1,
+          32,
+          32,
+          32
+        ],
+        "parameter_count": 31323,
+        "parameter_tensors": 24,
+        "parameters_exact": true,
+        "score": 1.477606177330017,
+        "steps": 2
+      }
+    },
+    "external_anchor": "c080f9d0a08fd0c6987416e565e0a6db8ff2d8592a35769b3a7ce756fcf112cf",
+    "identity": {
+      "format": "genesis-training-generation-v1",
+      "members": [
+        {
+          "name": "last.pt",
+          "sha256": "55c058d23af26a4f6d7bf283ccbf0864bae65e10d5a28dc9f2348b503aac5055",
+          "size": 413760
+        },
+        {
+          "name": "best.pt",
+          "sha256": "fc24f5704a5ea62fb9e51d0557481294025c6441af58264dab732d9affd97b64",
+          "size": 133979
+        }
+      ]
+    },
+    "intervention": {
+      "before_source_anchor": "abfb8fb1ea84af71baaca35ba498718a601f9f310978d5cededde363721e0aca",
+      "best_bytes_unchanged": true,
+      "cpu_rng_advanced": true,
+      "identical_model_weights": true,
+      "intervention_last_sha256": "55c4547e52e18134d467333b4b8df3a6b73d8c1b85d4d6908b1ad56815dcde53",
+      "nature": "controlled zero next learning rate; not natural learning evidence",
+      "original_rates": [
+        0.00105
+      ],
+      "original_unchanged": true,
+      "steps": [
+        1,
+        2
+      ],
+      "supplied_rates": [
+        0.0
+      ],
+      "validation": [
+        1.477606177330017,
+        1.477606177330017
+      ]
+    },
+    "only_last": {
+      "best_missing": true,
+      "bytes_exact": true,
+      "horizon_updates": 0,
+      "real_loader": "FileNotFoundError"
+    },
+    "passed": true,
+    "seconds": 4.19982009800151,
+    "seed": 53,
+    "source": {
+      "best_epoch": 1,
+      "best_equals_last_weights": true,
+      "last_epoch": 2,
+      "output_sha256": "d9c8365b7f5a518585273c9d1d29b12930c1715c9094c161e29789b04fa52f33",
+      "output_shape": [
+        1,
+        1,
+        32,
+        32,
+        32
+      ],
+      "parameter_count": 31323,
+      "parameter_tensors": 24,
+      "score": 1.477606177330017,
+      "steps": 2
+    }
+  },
+  "calls": [
+    {
+      "log": "001-train_forms.txt",
+      "module": "scripts.train_forms",
+      "seconds": 3.2027933259960264,
+      "status": 0
+    },
+    {
+      "log": "002-checkpoint_shards.txt",
+      "module": "genesis_lite.checkpoint_shards",
+      "seconds": 0.41989615198690444,
+      "status": 0
+    },
+    {
+      "log": "003-checkpoint_shards.txt",
+      "module": "genesis_lite.checkpoint_shards",
+      "seconds": 0.09193390200380236,
+      "status": 0
+    },
+    {
+      "log": "004-train_forms.txt",
+      "module": "scripts.train_forms",
+      "seconds": 2.998146614059806,
+      "status": 0
+    },
+    {
+      "log": "005-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.622349303914234,
+      "status": 0
+    },
+    {
+      "log": "006-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.14051343698520213,
+      "status": 0
+    },
+    {
+      "log": "007-train_forms.txt",
+      "module": "scripts.train_forms",
+      "seconds": 3.210077904048376,
+      "status": 0
+    },
+    {
+      "log": "008-checkpoint_shards.txt",
+      "module": "genesis_lite.checkpoint_shards",
+      "seconds": 0.39115182298701257,
+      "status": 0
+    },
+    {
+      "log": "009-checkpoint_shards.txt",
+      "module": "genesis_lite.checkpoint_shards",
+      "seconds": 0.08855708397459239,
+      "status": 0
+    },
+    {
+      "log": "010-train_forms.txt",
+      "module": "scripts.train_forms",
+      "seconds": 2.884652897948399,
+      "status": 0
+    },
+    {
+      "log": "011-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.6157924779690802,
+      "status": 0
+    },
+    {
+      "log": "012-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.14139108906965703,
+      "status": 0
+    },
+    {
+      "log": "013-train_forms.txt",
+      "module": "scripts.train_forms",
+      "seconds": 3.164537888020277,
+      "status": 0
+    },
+    {
+      "log": "014-checkpoint_shards.txt",
+      "module": "genesis_lite.checkpoint_shards",
+      "seconds": 0.4003393220482394,
+      "status": 0
+    },
+    {
+      "log": "015-checkpoint_shards.txt",
+      "module": "genesis_lite.checkpoint_shards",
+      "seconds": 0.10233590705320239,
+      "status": 0
+    },
+    {
+      "log": "016-train_forms.txt",
+      "module": "scripts.train_forms",
+      "seconds": 2.8903886530315503,
+      "status": 0
+    },
+    {
+      "log": "017-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.6375486729666591,
+      "status": 0
+    },
+    {
+      "log": "018-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.15633809892460704,
+      "status": 0
+    },
+    {
+      "log": "019-train_forms.txt",
+      "module": "scripts.train_forms",
+      "seconds": 3.136901921010576,
+      "status": 0
+    },
+    {
+      "log": "020-train_forms.txt",
+      "module": "scripts.train_forms",
+      "seconds": 3.0126053229905665,
+      "status": 0
+    },
+    {
+      "log": "021-checkpoint_shards.txt",
+      "module": "genesis_lite.checkpoint_shards",
+      "seconds": 0.3831464600516483,
+      "status": 0
+    },
+    {
+      "log": "022-checkpoint_shards.txt",
+      "module": "genesis_lite.checkpoint_shards",
+      "seconds": 0.08583499293308705,
+      "status": 0
+    },
+    {
+      "log": "023-train_forms.txt",
+      "module": "scripts.train_forms",
+      "seconds": 2.8824536988977343,
+      "status": 0
+    },
+    {
+      "log": "024-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.619260989013128,
+      "status": 0
+    },
+    {
+      "log": "025-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.13724250707309693,
+      "status": 0
+    },
+    {
+      "log": "026-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.044646888971328735,
+      "status": 1
+    },
+    {
+      "log": "027-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.05052638798952103,
+      "status": 1
+    },
+    {
+      "log": "028-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.5840283629950136,
+      "status": 1
+    },
+    {
+      "log": "029-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.5661365000996739,
+      "status": 1
+    },
+    {
+      "log": "030-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.5886603039689362,
+      "status": 1
+    },
+    {
+      "log": "031-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.05335275502875447,
+      "status": 1
+    },
+    {
+      "log": "032-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.05470444599632174,
+      "status": 1
+    },
+    {
+      "log": "033-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.05965438997372985,
+      "status": 1
+    },
+    {
+      "log": "034-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.055644107051193714,
+      "status": 1
+    },
+    {
+      "log": "035-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.055840010987594724,
+      "status": 1
+    },
+    {
+      "log": "036-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.10767104802653193,
+      "status": 1
+    },
+    {
+      "log": "037-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.12358361296355724,
+      "status": 1
+    },
+    {
+      "log": "038-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.05854772205930203,
+      "status": 1
+    },
+    {
+      "log": "039-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.05306099099107087,
+      "status": 1
+    },
+    {
+      "log": "040-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.05361778102815151,
+      "status": 1
+    },
+    {
+      "log": "041-checkpoint_generation.txt",
+      "module": "genesis_lite.checkpoint_generation",
+      "seconds": 0.056420956971123815,
+      "status": 1
+    }
+  ],
+  "checks": {
+    "affinity": true,
+    "disk": true,
+    "memory": true,
+    "protocol": true,
+    "source_fingerprints": true,
+    "time": true
+  },
+  "costs": {
+    "bytes_before_report": 16325233,
+    "max_rss_child_kib": 636900,
+    "max_rss_parent_kib": 465552,
+    "sum_of_peaks_upper_bound_kib": 1102452,
+    "wall_seconds": 36.79425581905525
+  },
+  "data_sha256": "fbce4b167b89a12ba5601180e59612f312d1fde4b2bea97b576af3adc8ff4186",
+  "fault_checks": [
+    {
+      "case": "pack-missing_last",
+      "error": "CLI rejected",
+      "final": "absent",
+      "log": "026-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.0587547899922356
+    },
+    {
+      "case": "pack-missing_best",
+      "error": "CLI rejected",
+      "final": "absent",
+      "log": "027-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.06663441401906312
+    },
+    {
+      "case": "pack-corrupt",
+      "error": "CLI rejected",
+      "final": "absent",
+      "log": "028-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.5952666240045801
+    },
+    {
+      "case": "pack-other_valid_generation",
+      "error": "CLI rejected",
+      "final": "absent",
+      "log": "029-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.582059137057513
+    },
+    {
+      "case": "pack-wrong_anchor",
+      "error": "CLI rejected",
+      "final": "absent",
+      "log": "030-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.6019577899714932
+    },
+    {
+      "case": "pack-existing_empty",
+      "error": "CLI rejected",
+      "final": "original_unchanged",
+      "log": "031-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.066162422997877
+    },
+    {
+      "case": "pack-existing_nonempty",
+      "error": "CLI rejected",
+      "final": "original_unchanged",
+      "log": "032-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.06541111296974123
+    },
+    {
+      "case": "pack-existing_link",
+      "error": "CLI rejected",
+      "final": "original_unchanged",
+      "log": "033-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.07496368000283837
+    },
+    {
+      "boundary": [
+        "one_completed",
+        "interrupted"
+      ],
+      "case": "pack-between_members",
+      "error": "controlled OSError",
+      "final": "absent",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.35485772497486323
+    },
+    {
+      "boundary": [
+        "interrupted"
+      ],
+      "case": "pack-before_publish",
+      "error": "controlled OSError",
+      "final": "absent",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.5622161389328539
+    },
+    {
+      "case": "restore-missing_last",
+      "error": "CLI rejected",
+      "final": "absent",
+      "log": "034-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.07272637193091214
+    },
+    {
+      "case": "restore-missing_best",
+      "error": "CLI rejected",
+      "final": "absent",
+      "log": "035-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.07282289396971464
+    },
+    {
+      "case": "restore-corrupt",
+      "error": "CLI rejected",
+      "final": "absent",
+      "log": "036-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.11852573801297694
+    },
+    {
+      "case": "restore-other_valid_generation",
+      "error": "CLI rejected",
+      "final": "absent",
+      "log": "037-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.1385269509628415
+    },
+    {
+      "case": "restore-wrong_anchor",
+      "error": "CLI rejected",
+      "final": "absent",
+      "log": "038-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.07366241398267448
+    },
+    {
+      "case": "restore-existing_empty",
+      "error": "CLI rejected",
+      "final": "original_unchanged",
+      "log": "039-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.06797925906721503
+    },
+    {
+      "case": "restore-existing_nonempty",
+      "error": "CLI rejected",
+      "final": "original_unchanged",
+      "log": "040-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.06829112197738141
+    },
+    {
+      "case": "restore-existing_link",
+      "error": "CLI rejected",
+      "final": "original_unchanged",
+      "log": "041-checkpoint_generation.txt",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.07031749503221363
+    },
+    {
+      "boundary": [
+        "one_completed",
+        "interrupted"
+      ],
+      "case": "restore-between_members",
+      "error": "controlled OSError",
+      "final": "absent",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.04944804101251066
+    },
+    {
+      "boundary": [
+        "interrupted"
+      ],
+      "case": "restore-before_publish",
+      "error": "controlled OSError",
+      "final": "absent",
+      "passed": true,
+      "prior_unchanged": true,
+      "seconds": 0.09984639892354608
+    }
+  ],
+  "issues": [],
+  "natural": [
+    {
+      "arms": {
+        "direct": {
+          "best_epoch": 2,
+          "best_equals_last_weights": true,
+          "bytes_exact": {
+            "best.pt": true,
+            "last.pt": true
+          },
+          "last_epoch": 2,
+          "max_output_difference": 0.0,
+          "max_parameter_difference": 0.0,
+          "output_exact": true,
+          "output_sha256": "b8c583e4e7e08d622bcf7871878b220009995db2b055a0f1374612dd5883bfef",
+          "output_shape": [
+            1,
+            1,
+            32,
+            32,
+            32
+          ],
+          "parameter_count": 31323,
+          "parameter_tensors": 24,
+          "parameters_exact": true,
+          "score": 1.416063666343689,
+          "steps": 2
+        },
+        "paired": {
+          "best_epoch": 2,
+          "best_equals_last_weights": true,
+          "bytes_exact": {
+            "best.pt": true,
+            "last.pt": true
+          },
+          "last_epoch": 2,
+          "max_output_difference": 0.0,
+          "max_parameter_difference": 0.0,
+          "output_exact": true,
+          "output_sha256": "b8c583e4e7e08d622bcf7871878b220009995db2b055a0f1374612dd5883bfef",
+          "output_shape": [
+            1,
+            1,
+            32,
+            32,
+            32
+          ],
+          "parameter_count": 31323,
+          "parameter_tensors": 24,
+          "parameters_exact": true,
+          "score": 1.416063666343689,
+          "steps": 2
+        }
+      },
+      "external_anchor": "861644a464ca38e848c24a3712e610ddd3f0c310f2eae7c923525dd05f38586f",
+      "identity": {
+        "format": "genesis-training-generation-v1",
+        "members": [
+          {
+            "name": "last.pt",
+            "sha256": "a72e027467cff2d86b7e770cae92246a0e8522dcc4db19d345364f4336d29120",
+            "size": 413696
+          },
+          {
+            "name": "best.pt",
+            "sha256": "1c9f1a4fe13a0c5b0f91164d5e67196c4fbb110440667d6b46816bd36d29287b",
+            "size": 133979
+          }
+        ]
+      },
+      "only_last": {
+        "best_missing": true,
+        "bytes_exact": true,
+        "horizon_updates": 0,
+        "real_loader": "FileNotFoundError"
+      },
+      "passed": true,
+      "seconds": 4.371116398018785,
+      "seed": 53,
+      "source": {
+        "best_epoch": 2,
+        "best_equals_last_weights": true,
+        "last_epoch": 2,
+        "output_sha256": "b8c583e4e7e08d622bcf7871878b220009995db2b055a0f1374612dd5883bfef",
+        "output_shape": [
+          1,
+          1,
+          32,
+          32,
+          32
+        ],
+        "parameter_count": 31323,
+        "parameter_tensors": 24,
+        "score": 1.416063666343689,
+        "steps": 2
+      },
+      "val_by_epoch": [
+        1.477606177330017,
+        1.416063666343689
+      ]
+    },
+    {
+      "arms": {
+        "direct": {
+          "best_epoch": 2,
+          "best_equals_last_weights": true,
+          "bytes_exact": {
+            "best.pt": true,
+            "last.pt": true
+          },
+          "last_epoch": 2,
+          "max_output_difference": 0.0,
+          "max_parameter_difference": 0.0,
+          "output_exact": true,
+          "output_sha256": "05426448f114de79c15a0207dfb3ed86324cec5557e7c4826a3bace31f461c0a",
+          "output_shape": [
+            1,
+            1,
+            32,
+            32,
+            32
+          ],
+          "parameter_count": 31323,
+          "parameter_tensors": 24,
+          "parameters_exact": true,
+          "score": 1.5566797256469727,
+          "steps": 2
+        },
+        "paired": {
+          "best_epoch": 2,
+          "best_equals_last_weights": true,
+          "bytes_exact": {
+            "best.pt": true,
+            "last.pt": true
+          },
+          "last_epoch": 2,
+          "max_output_difference": 0.0,
+          "max_parameter_difference": 0.0,
+          "output_exact": true,
+          "output_sha256": "05426448f114de79c15a0207dfb3ed86324cec5557e7c4826a3bace31f461c0a",
+          "output_shape": [
+            1,
+            1,
+            32,
+            32,
+            32
+          ],
+          "parameter_count": 31323,
+          "parameter_tensors": 24,
+          "parameters_exact": true,
+          "score": 1.5566797256469727,
+          "steps": 2
+        }
+      },
+      "external_anchor": "72c1a6160736729c3ac1ed4151b08e99ea195c419dadf9503513dc5feff25e87",
+      "identity": {
+        "format": "genesis-training-generation-v1",
+        "members": [
+          {
+            "name": "last.pt",
+            "sha256": "cfdd943ce66bd7e77a2787abb9cc50a4cf718b14142d4d105d14562d6e9fe0cc",
+            "size": 413760
+          },
+          {
+            "name": "best.pt",
+            "sha256": "19cf295365d1ec29b11b97579814ed53449e5772c3ee83656002086e79a547aa",
+            "size": 133979
+          }
+        ]
+      },
+      "only_last": {
+        "best_missing": true,
+        "bytes_exact": true,
+        "horizon_updates": 0,
+        "real_loader": "FileNotFoundError"
+      },
+      "passed": true,
+      "seconds": 4.214414209942333,
+      "seed": 71,
+      "source": {
+        "best_epoch": 2,
+        "best_equals_last_weights": true,
+        "last_epoch": 2,
+        "output_sha256": "05426448f114de79c15a0207dfb3ed86324cec5557e7c4826a3bace31f461c0a",
+        "output_shape": [
+          1,
+          1,
+          32,
+          32,
+          32
+        ],
+        "parameter_count": 31323,
+        "parameter_tensors": 24,
+        "score": 1.5566797256469727,
+        "steps": 2
+      },
+      "val_by_epoch": [
+        1.6596601009368896,
+        1.5566797256469727
+      ]
+    },
+    {
+      "arms": {
+        "direct": {
+          "best_epoch": 2,
+          "best_equals_last_weights": true,
+          "bytes_exact": {
+            "best.pt": true,
+            "last.pt": true
+          },
+          "last_epoch": 2,
+          "max_output_difference": 0.0,
+          "max_parameter_difference": 0.0,
+          "output_exact": true,
+          "output_sha256": "6cf664fc207f99b577ea9212cca0ebfecc57433456660939d8b52ee0e8658974",
+          "output_shape": [
+            1,
+            1,
+            32,
+            32,
+            32
+          ],
+          "parameter_count": 31323,
+          "parameter_tensors": 24,
+          "parameters_exact": true,
+          "score": 1.4276793003082275,
+          "steps": 2
+        },
+        "paired": {
+          "best_epoch": 2,
+          "best_equals_last_weights": true,
+          "bytes_exact": {
+            "best.pt": true,
+            "last.pt": true
+          },
+          "last_epoch": 2,
+          "max_output_difference": 0.0,
+          "max_parameter_difference": 0.0,
+          "output_exact": true,
+          "output_sha256": "6cf664fc207f99b577ea9212cca0ebfecc57433456660939d8b52ee0e8658974",
+          "output_shape": [
+            1,
+            1,
+            32,
+            32,
+            32
+          ],
+          "parameter_count": 31323,
+          "parameter_tensors": 24,
+          "parameters_exact": true,
+          "score": 1.4276793003082275,
+          "steps": 2
+        }
+      },
+      "external_anchor": "ddbe4d55d8b7e750c44bccc925e39a77d3697cab32ceab76cd16ea86d94a6416",
+      "identity": {
+        "format": "genesis-training-generation-v1",
+        "members": [
+          {
+            "name": "last.pt",
+            "sha256": "32c0c9417f453e36f68f4d37b3f6a3aef14d849b0530737b7a0a1c23e9fa745f",
+            "size": 413760
+          },
+          {
+            "name": "best.pt",
+            "sha256": "a87b6c06a3e0d182e49e1d7025c31c65a4b247546105df5cbaa4fa20a2133f40",
+            "size": 133979
+          }
+        ]
+      },
+      "only_last": {
+        "best_missing": true,
+        "bytes_exact": true,
+        "horizon_updates": 0,
+        "real_loader": "FileNotFoundError"
+      },
+      "passed": true,
+      "seconds": 4.277178991003893,
+      "seed": 89,
+      "source": {
+        "best_epoch": 2,
+        "best_equals_last_weights": true,
+        "last_epoch": 2,
+        "output_sha256": "6cf664fc207f99b577ea9212cca0ebfecc57433456660939d8b52ee0e8658974",
+        "output_shape": [
+          1,
+          1,
+          32,
+          32,
+          32
+        ],
+        "parameter_count": 31323,
+        "parameter_tensors": 24,
+        "score": 1.4276793003082275,
+        "steps": 2
+      },
+      "val_by_epoch": [
+        1.4736095666885376,
+        1.4276793003082275
+      ]
+    }
+  ],
+  "natural_earlier_best_count": 0,
+  "passed": true,
+  "protocol_sha256": "c39ab2ebea7816d03c3135e0248e353769ad7052f7cbb86562d187a40ce0b73e",
+  "scope": "Single host, stopped writer, paired bytes and CPU codec consumer only; no SIGKILL, power loss, concurrent acquisition, raw provenance attestation, device migration or quality claim.",
+  "settings": {
+    "child_threads": 1,
+    "cpu_affinity_count": 2,
+    "epochs": 2,
+    "independent_datasets": 1,
+    "seeds": [
+      53,
+      71,
+      89
+    ],
+    "shard_bytes": 65536,
+    "train_items": 2,
+    "val_items": 1
+  },
+  "sources": {
+    "configs/household_prompts.json": "01e341699c5ef0aa0005daaf813fc5a6d0301933d0b9c843fd6dad647295e16e",
+    "docs/R5B_PROTOCOL.md": "c39ab2ebea7816d03c3135e0248e353769ad7052f7cbb86562d187a40ce0b73e",
+    "genesis_lite/checkpoint_generation.py": "03b6a6564e18a971f9a666f888e8f07fdd429a36099b60044f0e7dab7daf621e",
+    "genesis_lite/checkpoint_shards.py": "c0345e7402d34f4a2ca0c24aa37271aa3c20ad1a729d11461896d04e52458ae6",
+    "genesis_lite/gre/data.py": "f3aff7999c1ef83b2aa3b4de352ed0c5b7514ffae3b0f1e7edc31ce76af3ee9e",
+    "genesis_lite/gre/layers/forms.py": "6d07aa2c6f071d7572d8ca6c09c097583b62ca38e395367415641d21ff291ec1",
+    "genesis_lite/gre/layers/global_forms.py": "89cc959ef575fab47e48b8ef21efe22f7b6a8b542ca7480ab98a614522a0b0e6",
+    "genesis_lite/gre/layers/region_modulation.py": "1d0f88250ee8cc1e40a22f640c363084403e11f6de160d23b5147235c4dfe8ca",
+    "genesis_lite/gre/layers/structure_flow.py": "e9a7b3d29028c69cebd18fb3ddb823fccf1f3220308a01235ae164b0302d33d2",
+    "genesis_lite/gre/layers/subsets.py": "735468bcecf9262bc5d36d1035026bc1ad7f3f470cb97e9205f41dfcc1cc7865",
+    "genesis_lite/gre/model.py": "4d29d37748afd7b239d7a8bc85da90b422bffe9c637bb9df674a7ff74589f97c",
+    "genesis_lite/io.py": "a1c38e8a9f27ec3753d24e5bafcce8128265f41979ddfa8acd1a9f1b3c049a87",
+    "scripts/study_checkpoint_generation.py": "562e333d8576aaf157bea949a3d42bbfdd4510512856dedbf9a9526242cc1432",
+    "scripts/study_checkpoint_shards.py": "4ce0e92ddeae160d34dea84ef63782f51b61166d81d7c2f49567933ffcc79442",
+    "scripts/train_forms.py": "8e21a4e82129b3b7075412db898cb58c84532dd074c1118b4e61b961b3d66418",
+    "tests/test_checkpoint_generation.py": "12df1119158d18f1d3f10f43d8c2a1496a881a9e43050e6bfe5e28c35811edcd"
+  },
+  "test_input_sha256": "d4b7a346446f0887fbaee0ffc4f49e8e2c2234fc5c31a13b1f100f79bffaa92c",
+  "versions": {
+    "numpy": "2.1.3",
+    "python": "3.12.2",
+    "torch": "2.7.1+cu126"
+  }
+}
