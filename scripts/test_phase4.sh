@@ -40,6 +40,8 @@ elif [[ $# == 1 && $1 == --active-view ]]; then
     study=study_active_view
 elif [[ $# == 1 && $1 == --receipts ]]; then
     study=study_receipts
+elif [[ $# == 1 && $1 == --receipt-stream ]]; then
+    study=study_receipt_stream
 elif (( $# )); then
     exit 2
 fi
@@ -49,7 +51,7 @@ mkdir -p "$root"
 out=$(mktemp -d "$root/dense-XXXXXXXX")
 echo "$out"
 g++ -std=c++17 -O2 -Wall -Wextra -Wno-deprecated-copy -fPIC -Inative/world -Inative/runtime tests/world_tracks.cpp -o "$out/tracks"
-if [[ $study == study_active_view || $study == study_receipts ]]; then
+if [[ $study == study_active_view || $study == study_receipts || $study == study_receipt_stream ]]; then
     g++ -std=c++17 -O2 -Wall -Wextra -fPIC -Inative/world tests/active_history.cpp -o "$out/history" $(pkg-config --cflags --libs Qt5Core sqlite3)
 fi
 "${GENESIS_PYTHON:-.venv/bin/python}" -B -m "scripts.$study" "$out" "${options[@]}"
