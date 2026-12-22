@@ -1,0 +1,2417 @@
+{
+  "B5_extra": {
+    "actual_joint_true_positive_and_goal": 10,
+    "baseline_note": "never-buy, all-buy and best legal value are analytical comparisons using the same prechoice information, not extra native runs",
+    "not_purchased": 24,
+    "observed_terminal_counts": [
+      {
+        "count": 5,
+        "delta_mean_velocity_m_s": 0.25,
+        "force_mN": 1000,
+        "support": 1
+      },
+      {
+        "count": 5,
+        "delta_mean_velocity_m_s": 0.25,
+        "force_mN": 2000,
+        "support": 2
+      },
+      {
+        "count": 26,
+        "delta_mean_velocity_m_s": 0.0,
+        "force_mN": 0,
+        "support": 3
+      }
+    ],
+    "purchased_without_identification": 2
+  },
+  "by_block": {
+    "B1": {
+      "engineering": {
+        "FAIL": 0,
+        "NOT_RUN": 0,
+        "PASS": 36,
+        "UNKNOWN": 0
+      },
+      "measured": {
+        "empty_or_invalid": 0,
+        "physical_goal_hit": 24,
+        "semantic_abstention": 12,
+        "singleton_correct": 24,
+        "true_positive_and_actual_goal_met": 24
+      },
+      "n": 36,
+      "policy_evidence": "actuation_may_be_forced; declaration_not_natural_choice_rate"
+    },
+    "B2": {
+      "engineering": {
+        "FAIL": 0,
+        "NOT_RUN": 0,
+        "PASS": 18,
+        "UNKNOWN": 0
+      },
+      "measured": {
+        "empty_or_invalid": 0,
+        "physical_goal_hit": 0,
+        "semantic_abstention": 18,
+        "singleton_correct": 0,
+        "true_positive_and_actual_goal_met": 0
+      },
+      "n": 18,
+      "policy_evidence": "actuation_may_be_forced; declaration_not_natural_choice_rate"
+    },
+    "B3": {
+      "engineering": {
+        "FAIL": 0,
+        "NOT_RUN": 0,
+        "PASS": 12,
+        "UNKNOWN": 0
+      },
+      "measured": {
+        "empty_or_invalid": 0,
+        "physical_goal_hit": 4,
+        "semantic_abstention": 8,
+        "singleton_correct": 4,
+        "true_positive_and_actual_goal_met": 4
+      },
+      "n": 12,
+      "policy_evidence": "actuation_may_be_forced; declaration_not_natural_choice_rate"
+    },
+    "B4": {
+      "engineering": {
+        "FAIL": 0,
+        "NOT_RUN": 0,
+        "PASS": 32,
+        "UNKNOWN": 0
+      },
+      "measured": {
+        "empty_or_invalid": 0,
+        "physical_goal_hit": 32,
+        "semantic_abstention": 0,
+        "singleton_correct": 32,
+        "true_positive_and_actual_goal_met": 32
+      },
+      "n": 32,
+      "policy_evidence": "actuation_may_be_forced; declaration_not_natural_choice_rate"
+    },
+    "B5": {
+      "engineering": {
+        "FAIL": 0,
+        "NOT_RUN": 0,
+        "PASS": 36,
+        "UNKNOWN": 0
+      },
+      "measured": {
+        "empty_or_invalid": 0,
+        "physical_goal_hit": 10,
+        "semantic_abstention": 26,
+        "singleton_correct": 10,
+        "true_positive_and_actual_goal_met": 10
+      },
+      "n": 36,
+      "policy_evidence": "natural_economic_choice"
+    },
+    "B6": {
+      "engineering": {
+        "FAIL": 0,
+        "NOT_RUN": 0,
+        "PASS": 30,
+        "UNKNOWN": 0
+      },
+      "measured": {
+        "empty_or_invalid": 0,
+        "physical_goal_hit": 6,
+        "semantic_abstention": 10,
+        "singleton_correct": 20,
+        "true_positive_and_actual_goal_met": 4
+      },
+      "n": 30,
+      "policy_evidence": "actuation_may_be_forced; declaration_not_natural_choice_rate"
+    },
+    "B7": {
+      "engineering": {
+        "FAIL": 0,
+        "NOT_RUN": 0,
+        "PASS": 4,
+        "UNKNOWN": 0
+      },
+      "measured": {
+        "empty_or_invalid": 0,
+        "physical_goal_hit": 0,
+        "semantic_abstention": 4,
+        "singleton_correct": 0,
+        "true_positive_and_actual_goal_met": 0
+      },
+      "n": 4,
+      "policy_evidence": "actuation_may_be_forced; declaration_not_natural_choice_rate"
+    }
+  },
+  "cross_evidence": {
+    "B5_36_real_choices_physics_and_information_separate": {
+      "actual_physical_hits": 10,
+      "actual_total_net_milli": 23800,
+      "all_buy_expected_total_milli": 19200,
+      "buy_count": 12,
+      "by_q_price": {
+        "0_100": {
+          "actual_net_milli": 2400,
+          "n": 4
+        },
+        "0_250": {
+          "actual_net_milli": 2400,
+          "n": 4
+        },
+        "0_450": {
+          "actual_net_milli": 2400,
+          "n": 4
+        },
+        "1000_100": {
+          "actual_net_milli": 3600,
+          "n": 4
+        },
+        "1000_250": {
+          "actual_net_milli": 3000,
+          "n": 4
+        },
+        "1000_450": {
+          "actual_net_milli": 2400,
+          "n": 4
+        },
+        "500_100": {
+          "actual_net_milli": 2800,
+          "n": 4
+        },
+        "500_250": {
+          "actual_net_milli": 2400,
+          "n": 4
+        },
+        "500_450": {
+          "actual_net_milli": 2400,
+          "n": 4
+        }
+      },
+      "explicit_abstentions": 26,
+      "never_buy_total_milli": 21600,
+      "on_policy_stage_calls": 108,
+      "on_policy_worlds": 36,
+      "same_information_upper_total_milli": 23800,
+      "singleton_correct": 10,
+      "spent_milli": 1800
+    },
+    "actual_84_matched_prefixes_and_same_wire_action": {
+      "distinct_observed_input_frames": 91,
+      "explicit_paired_prefixes": 84,
+      "observed_calls": 504
+    },
+    "all_168_times_15_analytic_not_native_leaves": {
+      "full_finite_tree_sha256": "d38456e7e22fcd5a9ec14f7596b013afb89d8c746975813ea5038f8f7d0d1844",
+      "observed_world_paths_not_multiplied": 168,
+      "theoretical_leaf_positions": 2520,
+      "theoretical_support_mask_counts": {
+        "1": 630,
+        "2": 630,
+        "3": 1260
+      }
+    },
+    "four_paid_neutral_controls": {
+      "actual_coupon_milli_each": 100,
+      "matched_paid_versus_free_count": 4,
+      "not_a_policy_choice": true
+    },
+    "full_six_fault_support_and_analytic_legal_tree_twins": {
+      "actual_terminal_partition_sizes_L_C": {
+        "B2": {
+          "-1": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "0": [
+            [
+              3,
+              3
+            ]
+          ],
+          "1": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        "B3": {
+          "-1": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "0": [
+            [
+              2,
+              2
+            ]
+          ],
+          "1": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "analytical_leaf_positions_not_physical_observations": {
+        "B2": 270,
+        "B3": 180
+      },
+      "full_tree_twin_comparisons": 9,
+      "no_postterminal_reward_visible": true
+    },
+    "independent_ruler_is_not_a_label_and_role_covariance": {
+      "B1_h_pairs": 18,
+      "B4_actual_role_pairs": 16
+    },
+    "real_physical_closure_without_erasing_effort_or_fee": {
+      "compared_to_independent_coast_not_new_trials": true,
+      "max_abs": {
+        "coast_closure_m": 0.0,
+        "coast_closure_m_s": 0.0
+      },
+      "native_states_at_t4": 168,
+      "with_nonzero_completed_pulse": 108
+    },
+    "thirty_real_B6_terminal_branches": {
+      "distinct_H_terminal_force_triplets": 10,
+      "genuine_signed_terminal_leaves": 30,
+      "max_abs": {
+        "actual_terminal_cross_m_s": 0.0
+      }
+    }
+  },
+  "cross_gates": {
+    "B5_36_real_choices_physics_and_information_separate": "PASS",
+    "actual_84_matched_prefixes_and_same_wire_action": "PASS",
+    "all_168_times_15_analytic_not_native_leaves": "PASS",
+    "four_paid_neutral_controls": "PASS",
+    "full_six_fault_support_and_analytic_legal_tree_twins": "PASS",
+    "independent_ruler_is_not_a_label_and_role_covariance": "PASS",
+    "real_physical_closure_without_erasing_effort_or_fee": "PASS",
+    "thirty_real_B6_terminal_branches": "PASS"
+  },
+  "engineering_case_counts": {
+    "FAIL": 0,
+    "NOT_RUN": 0,
+    "PASS": 168,
+    "UNKNOWN": 0
+  },
+  "engineering_case_tick_verdicts": [
+    {
+      "case": "A1W000",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W001",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W002",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W003",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W004",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W005",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W006",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W007",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W008",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W009",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W010",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W011",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W012",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W013",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W014",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W015",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W016",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W017",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W018",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W019",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W020",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W021",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W022",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W023",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W024",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W025",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W026",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W027",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W028",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W029",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W030",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W031",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W032",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W033",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W034",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W035",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W036",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W037",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W038",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W039",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W040",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W041",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W042",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W043",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W044",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W045",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W046",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W047",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W048",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W049",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W050",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W051",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W052",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W053",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W054",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W055",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W056",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W057",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W058",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W059",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W060",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W061",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W062",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W063",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W064",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W065",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W066",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W067",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W068",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W069",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W070",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W071",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W072",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W073",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W074",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W075",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W076",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W077",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W078",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W079",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W080",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W081",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W082",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W083",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W084",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W085",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W086",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W087",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W088",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W089",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W090",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W091",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W092",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W093",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W094",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W095",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W096",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W097",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W098",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W099",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W100",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W101",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W102",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W103",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W104",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W105",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W106",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W107",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W108",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W109",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W110",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W111",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W112",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W113",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W114",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W115",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W116",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W117",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W118",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W119",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W120",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W121",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W122",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W123",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W124",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W125",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W126",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W127",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W128",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W129",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W130",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W131",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W132",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W133",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W134",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W135",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W136",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W137",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W138",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W139",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W140",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W141",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W142",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W143",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W144",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W145",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W146",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W147",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W148",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W149",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W150",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W151",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W152",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W153",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W154",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W155",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W156",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W157",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W158",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W159",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W160",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W161",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W162",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W163",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W164",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W165",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W166",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    },
+    {
+      "case": "A1W167",
+      "engineering_case": "PASS",
+      "engineering_tick0_through_tick5": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ]
+    }
+  ],
+  "engineering_state_counts": {
+    "FAIL": 0,
+    "NOT_RUN": 0,
+    "PASS": 1008,
+    "UNKNOWN": 0
+  },
+  "independent_tolerance_per_quantity": 1e-12,
+  "limitations": [
+    "public scripted finite fixture; no learning, unobserved-world transfer, persistent identity or M1/M2 promotion",
+    "valid semantic ambiguity or target miss in a prescribed control is not a missing or failed engineering row",
+    "2520 theoretical terminal positions are not 2520 physical runs; 30 B6 branches traversed separately",
+    "no A2 or formal P1F execution"
+  ],
+  "max_absolute": {
+    "abs_effort_N_s": 0.0,
+    "actuator_work_J": 0.0,
+    "background_work_J": 0.0,
+    "constraint_N": 0.0,
+    "constraint_offset_m": 0.0,
+    "constraint_relative_v_m_s": 0.0,
+    "constraint_work_J": 0.0,
+    "constraint_work_from_real_states_J": 0.0,
+    "delta_K_J": 0.0,
+    "delta_K_from_real_states_J": 0.0,
+    "effort_increment_N_s": 0.0,
+    "external_N": 0.0,
+    "final_increment_m_s": 0.0,
+    "kinematic_m": 0.0,
+    "kinetic_J": 0.0,
+    "net_internal_N": 0.0,
+    "node_momentum_N_s": 0.0,
+    "position_m": 0.0,
+    "signed_impulse_N_s": 0.0,
+    "signed_increment_N_s": 0.0,
+    "split_work_J": 0.0,
+    "total_momentum_N_s": 0.0,
+    "velocity_m_s": 0.0,
+    "work_from_real_states_J": 0.0
+  },
+  "observed": {
+    "independent_transport": {
+      "all_reported_waits_returned_zero": true,
+      "calls": 504,
+      "raw_pipe_bytes": 40320,
+      "unique_reported_pids": 504
+    },
+    "states": 1008,
+    "transitions": 840,
+    "verified_original_databases": 168,
+    "worlds": 168
+  },
+  "original_comparison_sha256": "67c001c54b847a1c1835a64cedfc1222e94c3aaef8376bdf19901ecde565900b",
+  "planned_population": {
+    "planned_actor_calls": 504,
+    "planned_cases": 168,
+    "planned_relay_attachments": 2,
+    "planned_science_inputs": 170,
+    "planned_states": 1008,
+    "planned_transitions": 840,
+    "registered_economic_cases": 36,
+    "registered_economic_round_trips": 108,
+    "registered_forced_terminal_cross": 30,
+    "separate_coupons": 4
+  },
+  "result": "PASS_PUBLIC_A1_ONLY",
+  "schema": "R15_A1_Q1_PUBLIC_RESULTS_V1",
+  "scope": "scripted public finite engineering only"
+}
