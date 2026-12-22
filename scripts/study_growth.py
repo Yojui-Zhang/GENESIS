@@ -52,8 +52,8 @@ def inspect_mesh(folder, r):
                           for angle in (0., math.pi/48, math.pi/96)])
 
 
-def evaluate(root, seed, radius, arm):
-    req = request(seed, radius, arm)
+def evaluate(root, seed, radius, arm, *, make_request=request):
+    req = make_request(seed, radius, arm)
     folder = root/f"{seed}-{radius}-{arm}"
     path = root/(folder.name+".json")
     path.write_text(json.dumps(req))
