@@ -4,7 +4,7 @@
 
 ## 目前位置
 
-發起人核准的 AL-1.3 §5.6 與統一排程見 682c30a。接續先核對 git status -sb、git log -4 --oneline、git diff --stat 及 git ls-remote origin refs/heads/main。保護本機 workspace/reuse 下的來源及不可覆寫結果。
+AL-1.3 §5.7 新增個體發育與定義來源，延續 §5.6。下一輪 C9 見研發計畫 R4，外部年齡標籤不得直接影響能力。接續先核對 git status -sb、git log -4 --oneline、git diff --stat 及 git ls-remote origin refs/heads/main。保護本機 workspace/reuse 下的來源及不可覆寫結果。
 
 - [R1b](docs/R1B.md) 依 16355b1 封存，三種子、四臂各 80 更新。資料、還原與八個原生探針通過。最高平均損失改善 0.001398%，未達 1%，不開長訓或留出。原部署不變。保留 56 件挑戰與另 12 件封存，類名曾曝光，不可宣稱整族終局盲測。該輪 TRELLIS.2 只移植調制區塊。
 - [G5 C1/C2](docs/COGNITION.md) 隔離研究已完成。讀取經驗與判斷是否有足夠證據需分開。干擾放大後可用性失敗，C++ 與原參考最大差超限。保留原規則、獨立情緒與先前失敗，未接入世界。93101 未用。C2 停損，不改閾值。
