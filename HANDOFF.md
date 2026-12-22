@@ -1,10 +1,10 @@
-# GENESIS 新對話交接 · R4q / C14 → 自主子目標
+# GENESIS 新對話交接 · R4r / C15 → 查證與後續觀測
 
 先讀 [工作規範](AGENTS.md)、[AL-1.3 §5–6](docs/ARCHITECTURE_LOCK.md)、[需求](docs/REQUIREMENTS.md)、[計畫首表](PROJECT_PLAN.md)、[R0–R1 實驗](docs/REUSE.md) 與 [驗證規範](CONTRIBUTING.md)。本文件為進度索引，架構以 AL-1.3 方案 G 為準。
 
 ## 目前位置
 
-AL-1.3 §5.7 新增個體發育與定義來源，延續 §5.6。下一輪 C15 見研發計畫 R4，外部年齡標籤不得直接影響能力。接續先核對 git status -sb、git log -4 --oneline、git diff --stat 及 git ls-remote origin refs/heads/main。保護本機 workspace/reuse 下的來源及不可覆寫結果。
+AL-1.3 §5.7 新增個體發育與定義來源，延續 §5.6。C9–C15 已審查，下一步見研發計畫 R4，外部年齡標籤不得直接影響能力。接續先核對 git status -sb、git log -4 --oneline、git diff --stat 及 git ls-remote origin refs/heads/main。保護本機 workspace/reuse 下的來源及不可覆寫結果。
 
 - [R1b](docs/R1B.md) 依 16355b1 封存，三種子、四臂各 80 更新。資料、還原與八個原生探針通過。最高平均損失改善 0.001398%，未達 1%，不開長訓或留出。原部署不變。保留 56 件挑戰與另 12 件封存，類名曾曝光，不可宣稱整族終局盲測。該輪 TRELLIS.2 只移植調制區塊。
 - [G5 C1/C2](docs/COGNITION.md) 隔離研究已完成。讀取經驗與判斷是否有足夠證據需分開。干擾放大後可用性失敗，C++ 與原參考最大差超限。保留原規則、獨立情緒與先前失敗，未接入世界。93101 未用。C2 停損，不改閾值。
@@ -27,6 +27,7 @@ AL-1.3 §5.7 新增個體發育與定義來源，延續 §5.6。下一輪 C15 �
 - [R4n / C11](docs/R4N.md) 完整痕跡過線，隱藏複製與替代語境未過。
 - [R4o / C12](docs/R4O.md) 只有乾淨獨立情境衝突優先過線，單次查證不足以改對高信心錯答。
 - [R4p / C13](docs/R4P.md) 公平且規律穩定時有限遷移過線。反轉及偏選失敗。C14 分開驗證隱藏反轉前後、可感知反證與偏選下的自我能力預測。
-- [R4q / C14](docs/R4Q.md) 完整回饋過線，偏選下衝突風險低估，決策器保持固定。C15 驗私有預報對子目標選擇與實際收益的因果影響。
+- [R4q / C14](docs/R4Q.md) 完整回饋過線，偏選下衝突風險低估，決策器保持固定。
+- [R4r / C15](docs/R4R.md) 只有完整高成本過條件線，與等實付固定衝突完全同分。見[階段審查](docs/C9_C15_REVIEW.md)，優先驗行動改變後續觀測，不沿用二元翻轉任務擴大訓練。
 - 本機 GTX 1080 Ti，R4a 採 CPU FP64。沙箱內 Starlette TestClient 卡在 asyncio，另用主機 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 bash scripts/test_cuda.sh 完整回歸 434 passed、9 warnings。CUDA 測試通過不等於本輪模型已做 GPU 品質驗收。
 - 已授權工作站的 RTX PRO 6000 通過 CUDA 核心、PyTorch FP32、BF16 與權重還原小測。2080 Ti 啟動報供電不足、Xid 140，雙卡未通過。工作站研究只用驗明的 PRO GPU，透過指定專案根目錄下 bin/cuda 執行。遠端檔案、環境、暫存與結果均留指定目錄，不修改 base，不公開登入資訊。單卡煙霧測試不替代專案驗收。
