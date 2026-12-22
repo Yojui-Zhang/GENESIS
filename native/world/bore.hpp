@@ -92,14 +92,50 @@ struct Bore {
         auto r=QJsonDocument::fromJson(verified(root+"report.json",receipt)).object();
         require(r["status"]=="PASS" && r["pin_check"].toObject()["status"]=="PASS"
                 && !r["world_commit"].toBool(true),"invalid static receipt");
-        request=r["request"].toObject();
+        auto request=r["request"].toObject();
         auto base=request;
         base.remove("wall");
+        auto meshHash=r["mesh_sha256"].toString().toLatin1();
+        require(r["manifest_sha256"]==row["manifest_sha256"] && base==row["request"].toObject() && r["mesh_sha256"]==support["mesh"]
+                && r["field_sha256"]==support["field"],"candidate provenance mismatch");
+        initialize(root,r,density);
+    }
+
+    // The seal comes from the child process pipe, never from the review directory.
+    static Bore generated(const QString& folder,const QJsonObject& expected,const QByteArray& seal){
+        require(QRegularExpression(R"(^workspace/studio/review-[0-9a-f]{32}\z)").match(folder).hasMatch(),
+                "unauthorized candidate path");
+        const QString root=folder+"/1/";
+        for(const auto& name:QStringList{"report.json","coarse.f32","mesh.obj","gauge/mesh.obj"}){
+            QFileInfo file(root+name);
+            require(file.isFile() && file.canonicalFilePath()==file.absoluteFilePath(),"invalid candidate path");
+        }
+        auto r=QJsonDocument::fromJson(verified(root+"report.json",seal)).object();
+        const QByteArray model="95e447c35157f88ab1ca59f4ff46805253a35ccc14a35e9bc8d0add18ad7b800";
+        require(r["format"]=="section-diagnostic-v1" && r["status"]=="PASS" &&
+                r["pin_check"].toObject()["status"]=="PASS" && r["static"].toObject()["status"]=="PASS" &&
+                r["topology"].toBool() && r["meters_per_unit"].isNull() && !r["world_commit"].toBool(true) &&
+                r["request"].toObject()==expected && expected["original_first"].toBool() &&
+                expected["wall"].toObject()["guide"].toBool() && expected["pin"].toObject()["guide"].toBool() &&
+                r["manifest_sha256"].toString().toLatin1()==model && r["gauge_radius"].toDouble()>0,
+                "ineligible generated receipt");
+        verified("workspace/ed/section-model/manifest.json",model);
+        require(verified(root+"coarse.f32",r["field_sha256"].toString().toLatin1()).size()==24*24*24*4,
+                "invalid generated field");
+        Bore b;
+        b.receipt=seal;
+        b.scale=1;
+        b.initialize(root,r,1000);
+        return b;
+    }
+
+private:
+    Bore()=default;
+    void initialize(const QString& root,const QJsonObject& r,double density){
+        request=r["request"].toObject();
         meshHash=r["mesh_sha256"].toString().toLatin1();
         gaugeHash=r["gauge_sha256"].toString().toLatin1();
         manifest=r["manifest_sha256"].toString().toLatin1();
-        require(r["manifest_sha256"]==row["manifest_sha256"] && base==row["request"].toObject() && r["mesh_sha256"]==support["mesh"]
-                && r["field_sha256"]==support["field"],"candidate provenance mismatch");
         auto load=[&](QString name,QString key){
             auto path=root+name;
             QFileInfo info(path);

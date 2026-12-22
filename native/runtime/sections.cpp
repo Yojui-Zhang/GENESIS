@@ -143,7 +143,8 @@ void evaluate(Models& model,Field solid,const Spec& spec,const Gauge& gauge,cons
 
 int main(int argc,char** argv) try {
     using namespace sections;
-    check(argc==5,"genesis-sections MODEL_DIR MANIFEST_SHA256 REQUEST.json NEW_DIRECTORY");
+    const bool seal=argc==6 && std::string(argv[5])=="--receipt";
+    check(argc==5 || seal,"genesis-sections MODEL_DIR MANIFEST_SHA256 REQUEST.json NEW_DIRECTORY [--receipt]");
     const auto start=Clock::now();
     auto meta=manifest(argv[1],argv[2]);
     const auto req=layer::loadJson(argv[3]);
@@ -198,7 +199,9 @@ int main(int argc,char** argv) try {
     usage["prior_reuses"]=(result.isMember("original_attempt")?2:1)-priorRuns;
     result["elapsed_ms"]=std::chrono::duration<double,std::milli>(Clock::now()-start).count();
     layer::report(stage.path,result);
+    const auto receipt=seal?hashMesh(stage.path/"report.json"):std::string{};
     stage.commit();
+    if(seal)std::cout<<receipt<<' ';
     std::cout<<result["status"].asString()<<'\n';
     return result["status"]=="PASS"?0:result["status"]=="FAIL"?2:3;
 }catch(const std::exception& e){

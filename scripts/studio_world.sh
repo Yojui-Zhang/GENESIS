@@ -23,7 +23,7 @@ if [[ $caseid == --phase3 || $caseid == --axial || $caseid == --section ]]; then
     phase=wf3a
     if [[ $caseid == --phase3 ]]; then phase=phase3; fi
     if [[ $caseid == --section ]]; then phase=wf3b; fi
-    [[ $# == 1 || ( $# == 2 && $2 == --capture ) ]] || exit 2
+    [[ $# == 1 || ( $# == 2 && ( $2 == --capture || ( $phase == phase3 && $2 == --capture-live ) ) ) ]] || exit 2
     dir=$(mktemp -d workspace/studio/"$phase"-XXXXXXXX)
     echo "$dir"
     exec "$bin" "$caseid" "$dir" "${@:2}"

@@ -120,8 +120,10 @@ class Review final : public QWidget {
         status->setText(index?"B  /  正在驗證":"A  /  正在驗證");
         trace->setText(folder);
         timer.start(20000);
-        process.start("build/ed/runtime/genesis-sections",{"workspace/ed/section-model",sha,
-            folder+QString("/%1.json").arg(index),folder+"/"+QString::number(index)});
+        QStringList args{"workspace/ed/section-model",sha,
+            folder+QString("/%1.json").arg(index),folder+"/"+QString::number(index)};
+        if(onResult)args<<"--receipt";
+        process.start("build/ed/runtime/genesis-sections",args);
     }
     void finish(int code){
         if(!busy)return;
@@ -134,6 +136,12 @@ class Review final : public QWidget {
             ensure(r["format"]=="section-diagnostic-v1" && r["request"].toObject()==requests[index] &&
                    r["manifest_sha256"]==sha && !r["world_commit"].toBool(true) &&
                    r["status"]==(code==0?"PASS":code==2?"FAIL":"UNVERIFIED"),"原生回執不符");
+            if(onResult){
+                auto line=process.readAllStandardOutput().trimmed();
+                seal=line.left(64);
+                ensure(line==seal+" "+r["status"].toString().toLatin1() && seal.size()==64 &&
+                       hashFile(path).toLatin1()==seal,"原生摘要不符，請重建 genesis-sections");
+            }
             receipts[index]=r;
             (index?b:a)->receive(dir,r);
             if(!index){index=1;launch();return;}
@@ -187,7 +195,14 @@ class Review final : public QWidget {
     void closeEvent(QCloseEvent* e)override{if(busy)e->ignore();}
 public:
     bool pending() const{return busy;}
+    QByteArray seal;
     std::function<void(QString,Object,Object)> onResult;
+    void captureControl(bool exhausted){
+        seed->setCurrentText("17");
+        growth->setValue(exhausted?.35:0.);
+        limit->setChecked(exhausted);
+        go->click();
+    }
     explicit Review(QString captureDir={},bool startOriginal=false):evidence(captureDir){
         setWindowTitle("GENESIS Studio   /   E5 造物驗收");
         resize(1410,850);
@@ -263,7 +278,7 @@ public:
         root->addWidget(status);status->setStyleSheet("color:#86ddcc;font-weight:600");
         root->addWidget(trace);trace->setTextInteractionFlags(Qt::TextSelectableByMouse);
         trace->setStyleSheet("font-size:12px;color:#95abbd");
-        auto dirty=[this]{if(!busy)status->setText("條件已變更   ·   按下生成更新畫面");};
+        auto dirty=[this]{if(!busy){if(onResult)onResult({},{},{});status->setText("條件已變更   ·   按下生成更新畫面");}};
         connect(height,qOverload<int>(&QComboBox::currentIndexChanged),this,[this,dirty]{h->setEnabled(height->currentIndex()==2);dirty();});
         for(auto c:{seed,sheet})connect(c,qOverload<int>(&QComboBox::currentIndexChanged),this,dirty);
         for(auto n:{x,y,dx,dy,h,pin,gap,growth,allowance})

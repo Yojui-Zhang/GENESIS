@@ -117,21 +117,23 @@ class Window final:public QWidget {
         refresh.start(33);
     }
 public:
-    Window(QJsonObject row,QString path,bool capture):bore(row,1,1000),
+    Window(QJsonObject row,QString path,bool capture)
+        :Window(Bore(row,1,1000),row["id"].toString(),path,capture){}
+    Window(Bore asset,QString id,QString path,bool capture):bore(std::move(asset)),
         world(path,bore.binding,start()){
         setWindowTitle("GENESIS Studio   /   WF2");
         resize(1260,780);
         setStyleSheet("QWidget{background:#111923;color:#e7eff8;font-size:15px;} QPushButton,QComboBox,QDoubleSpinBox{background:#233449;border-radius:6px;padding:9px;} QPushButton:disabled{color:#768794;} QPushButton:hover{background:#245a65;}");
         auto box=new QVBoxLayout(this);
         box->setContentsMargins(22,20,22,18);box->setSpacing(14);
-        auto title=new QLabel("GENESIS    /    WORLD LAB      •      WF2     |     "+row["id"].toString()+"     軸銷自由落體");
+        auto title=new QLabel("GENESIS    /    WORLD LAB      •      WF2     |     "+id+"     軸銷自由落體");
         title->setStyleSheet("font-size:20px;font-weight:bold;color:#68dfc9");
         auto heading=new QHBoxLayout;
         heading->addWidget(title);heading->addStretch();
         auto source=new QPushButton("G2 資產來源");
         auto sweep=new QPushButton("掃掠診斷");
         heading->addWidget(sweep);
-        connect(sweep,&QPushButton::clicked,this,[this,id=row["id"].toString()]{
+        connect(sweep,&QPushButton::clicked,this,[this,id]{
             if(worker.joinable())pause();
             SweepDialog dialog(this,bore,id);
             dialog.exec();
@@ -141,7 +143,7 @@ public:
         box->addLayout(heading);
         connect(source,&QPushButton::clicked,this,[this]{
             QDialog dialog(this);
-            dialog.setWindowTitle("E4b  /  已核對的凍結候選");
+            dialog.setWindowTitle("WF2  /  已核對的資產收據");
             auto layout=new QVBoxLayout(&dialog);
             auto text=new QPlainTextEdit;
             text->setReadOnly(true);
@@ -192,7 +194,7 @@ public:
             catch(const std::exception& e){trace->setText("REJECT   "+QString::fromUtf8(e.what()));}
         });
         pause();
-        if(capture)startCapture(path,row["id"].toString());
+        if(capture)startCapture(path,id);
     }
     const Bore& fixture() const{return bore;}
     void startCapture(QString path,QString id){
@@ -224,6 +226,7 @@ public:
                         world.read(old).digest==before && world.head()==live,"comparison");
                 require(grab().save(path+".compare.png"),"comparison capture");
                 auto stamp=world.read(live).digest;
+                if(id.startsWith("R6 ")){qApp->quit();return;}
                 SweepDialog dialog(this,bore,id);
                 dialog.show();
                 dialog.check(path);
@@ -261,9 +264,9 @@ int main(int argc,char** argv)try{
     }
     require(args.size()>=3 && args.size()<=4,"CASE DATABASE [--capture]");
     if(args[1]=="--phase3"){
-        require(args.size()==3 || args[3]=="--capture","--phase3 DIR [--capture]");
+        require(args.size()==3 || args[3]=="--capture" || args[3]=="--capture-live","--phase3 DIR [--capture|--capture-live]");
         for(auto row:samples())if(row.toObject()["id"]=="29-flat-0"){
-            Phase3 window(row.toObject(),args[2],args.size()==4);
+            Phase3 window(row.toObject(),args[2],args.value(3)=="--capture",args.value(3)=="--capture-live");
             window.show();return app.exec();
         }
         throw std::runtime_error("missing Phase 3 fixture");

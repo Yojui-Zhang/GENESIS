@@ -80,8 +80,8 @@ public:
         panel->addWidget(new QLabel(QString("單位為網格間距的百分比，100% = %1 mm").arg(1000*geometry.pitch,0,'f',3)));
         auto form=new QFormLayout;
         panel->addLayout(form);
-        radius->setRange(70,300);
-        gap->setRange(0,25);
+        radius->setRange(10,300);
+        gap->setRange(0,50);
         form->addRow("銷半徑",radius);
         form->addRow("要求間隙",gap);
         for(auto spin:{radius,gap}){
@@ -94,7 +94,12 @@ public:
         panel->addWidget(bound);
         panel->addWidget(reset);
         panel->addWidget(new QLabel("隔離預覽    ·    不更改世界或原軸銷\n僅限共軸直線，不計算碰撞反力"));
-        connect(reset,&QPushButton::clicked,this,[this]{radius->setValue(70);gap->setValue(6);});
+        auto pin=bore.request["pin"].toObject();
+        connect(reset,&QPushButton::clicked,this,[this,pin]{
+            radius->setValue(qRound(100*pin["radius"].toDouble()));
+            gap->setValue(qRound(100*pin["gap"].toDouble()));
+            refresh();
+        });
         reset->click();
     }
     void check(const QString& path){
