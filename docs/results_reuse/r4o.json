@@ -1,0 +1,3246 @@
+{
+  "numpy": "2.1.3",
+  "passed": false,
+  "protocol": "21b3710",
+  "rates": [
+    [
+      0.8468292682926829,
+      0.15317073170731707,
+      0.15658536585365854,
+      0.8409756097560975,
+      0.14390243902439023,
+      0.15853658536585366
+    ],
+    [
+      0.15365853658536585,
+      0.848780487804878,
+      0.16195121951219513,
+      0.14292682926829267,
+      0.8404878048780487,
+      0.15804878048780488
+    ],
+    [
+      0.1473170731707317,
+      0.13951219512195123,
+      0.8512195121951219,
+      0.144390243902439,
+      0.16829268292682928,
+      0.8429268292682927
+    ]
+  ],
+  "rows": [
+    {
+      "checks": {
+        "clean_independent": {
+          "conflict": true,
+          "mixed": false,
+          "uncertain": false
+        },
+        "clean_noisy": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        },
+        "clean_selected": {
+          "conflict": true,
+          "mixed": false,
+          "uncertain": false
+        },
+        "mixed_independent": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        },
+        "mixed_noisy": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        },
+        "mixed_selected": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        }
+      },
+      "groups": {
+        "clean": {
+          "base": {
+            "accuracy": 0.8999837239583334,
+            "brier": 0.11967083168391224,
+            "confusion": [
+              [
+                3348,
+                32,
+                32,
+                684
+              ],
+              [
+                46,
+                3401,
+                36,
+                613
+              ],
+              [
+                41,
+                34,
+                3393,
+                628
+              ]
+            ],
+            "corrected": 0,
+            "cost": 0.04931640625,
+            "coverage": 0.8433430989583334,
+            "ece": 0.0047485254371322705,
+            "false_direct": 0.0106201171875,
+            "high_after": 221,
+            "high_before": 221,
+            "loss": 0.04931640625,
+            "n": 12288,
+            "new": 0,
+            "queries": 0,
+            "reached": 0,
+            "received": 0,
+            "targeted": 0,
+            "withdrawn": 0
+          },
+          "independent": {
+            "conflict": {
+              "accuracy": 0.92822265625,
+              "brier": 0.08340720599123996,
+              "confusion": [
+                [
+                  3551,
+                  18,
+                  17,
+                  510
+                ],
+                [
+                  24,
+                  3592,
+                  16,
+                  464
+                ],
+                [
+                  28,
+                  22,
+                  3576,
+                  470
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.03867513020833333,
+              "coverage": 0.8824869791666666,
+              "ece": 0.0036418581749102174,
+              "false_direct": 0.00634765625,
+              "high_after": 125,
+              "high_before": 221,
+              "loss": 0.033675130208333334,
+              "n": 12288,
+              "new": 20,
+              "queries": 3072,
+              "reached": 117,
+              "received": 3072,
+              "targeted": 117,
+              "withdrawn": 116
+            },
+            "mixed": {
+              "accuracy": 0.9720865885416666,
+              "brier": 0.047245182843266155,
+              "confusion": [
+                [
+                  3948,
+                  40,
+                  28,
+                  80
+                ],
+                [
+                  49,
+                  3967,
+                  38,
+                  42
+                ],
+                [
+                  48,
+                  38,
+                  3925,
+                  85
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.027981770833333332,
+              "coverage": 0.983154296875,
+              "ece": 0.0035310611263140077,
+              "false_direct": 0.0118408203125,
+              "high_after": 241,
+              "high_before": 221,
+              "loss": 0.02298177083333333,
+              "n": 12288,
+              "new": 53,
+              "queries": 3072,
+              "reached": 34,
+              "received": 3072,
+              "targeted": 34,
+              "withdrawn": 33
+            },
+            "random": {
+              "accuracy": 0.9200846354166666,
+              "brier": 0.09616746396964983,
+              "confusion": [
+                [
+                  3497,
+                  29,
+                  26,
+                  544
+                ],
+                [
+                  36,
+                  3523,
+                  28,
+                  509
+                ],
+                [
+                  35,
+                  24,
+                  3544,
+                  493
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.0446484375,
+              "coverage": 0.8741861979166666,
+              "ece": 0.005264672669017096,
+              "false_direct": 0.0086669921875,
+              "high_after": 178,
+              "high_before": 221,
+              "loss": 0.0396484375,
+              "n": 12288,
+              "new": 17,
+              "queries": 3072,
+              "reached": 63,
+              "received": 3072,
+              "targeted": 63,
+              "withdrawn": 60
+            },
+            "uncertain": {
+              "accuracy": 0.9742838541666666,
+              "brier": 0.04320135858309293,
+              "confusion": [
+                [
+                  3996,
+                  31,
+                  22,
+                  47
+                ],
+                [
+                  50,
+                  3962,
+                  33,
+                  51
+                ],
+                [
+                  56,
+                  34,
+                  3940,
+                  66
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.026061197916666667,
+              "coverage": 0.9866536458333334,
+              "ece": 0.0032608072356229752,
+              "false_direct": 0.012939453125,
+              "high_after": 226,
+              "high_before": 221,
+              "loss": 0.021061197916666666,
+              "n": 12288,
+              "new": 57,
+              "queries": 3072,
+              "reached": 52,
+              "received": 3072,
+              "targeted": 52,
+              "withdrawn": 52
+            }
+          },
+          "noisy": {
+            "conflict": {
+              "accuracy": 0.846923828125,
+              "brier": 0.1512917301631067,
+              "confusion": [
+                [
+                  3237,
+                  42,
+                  49,
+                  768
+                ],
+                [
+                  55,
+                  3289,
+                  43,
+                  709
+                ],
+                [
+                  55,
+                  40,
+                  3230,
+                  771
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.06470052083333333,
+              "coverage": 0.8170572916666666,
+              "ece": 0.050821395658379336,
+              "false_direct": 0.013427734375,
+              "high_after": 284,
+              "high_before": 221,
+              "loss": 0.059700520833333326,
+              "n": 12288,
+              "new": 162,
+              "queries": 3072,
+              "reached": 117,
+              "received": 3072,
+              "targeted": 117,
+              "withdrawn": 99
+            },
+            "mixed": {
+              "accuracy": 0.9038899739583334,
+              "brier": 0.13024580284894607,
+              "confusion": [
+                [
+                  3676,
+                  106,
+                  96,
+                  218
+                ],
+                [
+                  113,
+                  3702,
+                  102,
+                  179
+                ],
+                [
+                  100,
+                  95,
+                  3618,
+                  283
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.06587239583333333,
+              "coverage": 0.9446614583333334,
+              "ece": 0.04514325915504583,
+              "false_direct": 0.0260009765625,
+              "high_after": 612,
+              "high_before": 221,
+              "loss": 0.060872395833333336,
+              "n": 12288,
+              "new": 419,
+              "queries": 3072,
+              "reached": 34,
+              "received": 3072,
+              "targeted": 34,
+              "withdrawn": 28
+            },
+            "random": {
+              "accuracy": 0.88037109375,
+              "brier": 0.13317960274213983,
+              "confusion": [
+                [
+                  3341,
+                  39,
+                  48,
+                  668
+                ],
+                [
+                  54,
+                  3355,
+                  51,
+                  636
+                ],
+                [
+                  57,
+                  42,
+                  3385,
+                  612
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.059866536458333335,
+              "coverage": 0.8440755208333334,
+              "ece": 0.02101404611321124,
+              "false_direct": 0.0135498046875,
+              "high_after": 291,
+              "high_before": 221,
+              "loss": 0.05486653645833334,
+              "n": 12288,
+              "new": 117,
+              "queries": 3072,
+              "reached": 63,
+              "received": 3072,
+              "targeted": 63,
+              "withdrawn": 47
+            },
+            "uncertain": {
+              "accuracy": 0.8946126302083334,
+              "brier": 0.1356456598695938,
+              "confusion": [
+                [
+                  3732,
+                  97,
+                  97,
+                  170
+                ],
+                [
+                  112,
+                  3642,
+                  97,
+                  245
+                ],
+                [
+                  115,
+                  90,
+                  3527,
+                  364
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.067158203125,
+              "coverage": 0.9366048177083334,
+              "ece": 0.05436493065860367,
+              "false_direct": 0.0277099609375,
+              "high_after": 608,
+              "high_before": 221,
+              "loss": 0.062158203125,
+              "n": 12288,
+              "new": 436,
+              "queries": 3072,
+              "reached": 52,
+              "received": 3072,
+              "targeted": 52,
+              "withdrawn": 49
+            }
+          },
+          "selected": {
+            "conflict": {
+              "accuracy": 0.90234375,
+              "brier": 0.10463335685545923,
+              "confusion": [
+                [
+                  3509,
+                  33,
+                  30,
+                  524
+                ],
+                [
+                  45,
+                  3509,
+                  34,
+                  508
+                ],
+                [
+                  43,
+                  34,
+                  3476,
+                  543
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.04845703125,
+              "coverage": 0.871826171875,
+              "ece": 0.019410727077449088,
+              "false_direct": 0.0107421875,
+              "high_after": 219,
+              "high_before": 221,
+              "loss": 0.04345703125,
+              "n": 12288,
+              "new": 7,
+              "queries": 3072,
+              "reached": 10,
+              "received": 2523,
+              "targeted": 117,
+              "withdrawn": 9
+            },
+            "mixed": {
+              "accuracy": 0.906494140625,
+              "brier": 0.08546810231753144,
+              "confusion": [
+                [
+                  3812,
+                  35,
+                  32,
+                  217
+                ],
+                [
+                  49,
+                  3676,
+                  39,
+                  332
+                ],
+                [
+                  54,
+                  37,
+                  3564,
+                  441
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.0411328125,
+              "coverage": 0.91943359375,
+              "ece": 0.03184616076226377,
+              "false_direct": 0.0125732421875,
+              "high_after": 246,
+              "high_before": 221,
+              "loss": 0.0361328125,
+              "n": 12288,
+              "new": 28,
+              "queries": 3072,
+              "reached": 3,
+              "received": 2112,
+              "targeted": 34,
+              "withdrawn": 3
+            },
+            "random": {
+              "accuracy": 0.9016927083333334,
+              "brier": 0.11005055779332783,
+              "confusion": [
+                [
+                  3466,
+                  32,
+                  29,
+                  569
+                ],
+                [
+                  48,
+                  3471,
+                  37,
+                  540
+                ],
+                [
+                  45,
+                  34,
+                  3450,
+                  567
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.050589192708333335,
+              "coverage": 0.8636067708333334,
+              "ece": 0.010400599955143927,
+              "false_direct": 0.0113525390625,
+              "high_after": 225,
+              "high_before": 221,
+              "loss": 0.04558919270833334,
+              "n": 12288,
+              "new": 9,
+              "queries": 3072,
+              "reached": 6,
+              "received": 2668,
+              "targeted": 63,
+              "withdrawn": 5
+            },
+            "uncertain": {
+              "accuracy": 0.9068196614583334,
+              "brier": 0.08352631334037004,
+              "confusion": [
+                [
+                  3859,
+                  34,
+                  32,
+                  171
+                ],
+                [
+                  49,
+                  3680,
+                  39,
+                  328
+                ],
+                [
+                  57,
+                  36,
+                  3565,
+                  438
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.04035156249999999,
+              "coverage": 0.9237467447916666,
+              "ece": 0.03520136440505478,
+              "false_direct": 0.012939453125,
+              "high_after": 247,
+              "high_before": 221,
+              "loss": 0.035351562499999996,
+              "n": 12288,
+              "new": 31,
+              "queries": 3072,
+              "reached": 5,
+              "received": 2053,
+              "targeted": 52,
+              "withdrawn": 5
+            }
+          }
+        },
+        "mixed": {
+          "base": {
+            "accuracy": 0.704833984375,
+            "brier": 0.3197283298119427,
+            "confusion": [
+              [
+                3348,
+                32,
+                32,
+                684
+              ],
+              [
+                373,
+                2115,
+                65,
+                1543
+              ],
+              [
+                372,
+                61,
+                2072,
+                1591
+              ]
+            ],
+            "corrected": 0,
+            "cost": 0.138232421875,
+            "coverage": 0.6892903645833334,
+            "ece": 0.12415324846267929,
+            "false_direct": 0.0909423828125,
+            "high_after": 935,
+            "high_before": 935,
+            "loss": 0.138232421875,
+            "n": 12288,
+            "new": 0,
+            "queries": 0,
+            "reached": 0,
+            "received": 0,
+            "targeted": 0,
+            "withdrawn": 0
+          },
+          "independent": {
+            "conflict": {
+              "accuracy": 0.8619791666666666,
+              "brier": 0.21329402674214035,
+              "confusion": [
+                [
+                  3575,
+                  36,
+                  24,
+                  461
+                ],
+                [
+                  404,
+                  3211,
+                  70,
+                  411
+                ],
+                [
+                  394,
+                  66,
+                  3216,
+                  420
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.10692057291666668,
+              "coverage": 0.8948567708333334,
+              "ece": 0.0609902251391467,
+              "false_direct": 0.097412109375,
+              "high_after": 994,
+              "high_before": 935,
+              "loss": 0.10192057291666667,
+              "n": 12288,
+              "new": 77,
+              "queries": 3072,
+              "reached": 18,
+              "received": 3072,
+              "targeted": 18,
+              "withdrawn": 18
+            },
+            "mixed": {
+              "accuracy": 0.833984375,
+              "brier": 0.21901034691710167,
+              "confusion": [
+                [
+                  3773,
+                  41,
+                  34,
+                  248
+                ],
+                [
+                  390,
+                  3378,
+                  74,
+                  254
+                ],
+                [
+                  368,
+                  67,
+                  2574,
+                  1087
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.110126953125,
+              "coverage": 0.8706868489583334,
+              "ece": 0.08133734172331981,
+              "false_direct": 0.092529296875,
+              "high_after": 974,
+              "high_before": 935,
+              "loss": 0.10512695312499999,
+              "n": 12288,
+              "new": 90,
+              "queries": 3072,
+              "reached": 64,
+              "received": 3072,
+              "targeted": 64,
+              "withdrawn": 51
+            },
+            "random": {
+              "accuracy": 0.7689615885416666,
+              "brier": 0.26079576652026504,
+              "confusion": [
+                [
+                  3497,
+                  29,
+                  26,
+                  544
+                ],
+                [
+                  309,
+                  2450,
+                  47,
+                  1290
+                ],
+                [
+                  314,
+                  48,
+                  2440,
+                  1294
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.118818359375,
+              "coverage": 0.7454427083333334,
+              "ece": 0.09164523829253668,
+              "false_direct": 0.0760498046875,
+              "high_after": 773,
+              "high_before": 935,
+              "loss": 0.113818359375,
+              "n": 12288,
+              "new": 31,
+              "queries": 3072,
+              "reached": 224,
+              "received": 3072,
+              "targeted": 224,
+              "withdrawn": 193
+            },
+            "uncertain": {
+              "accuracy": 0.8855794270833334,
+              "brier": 0.19548085844127605,
+              "confusion": [
+                [
+                  3805,
+                  41,
+                  34,
+                  216
+                ],
+                [
+                  412,
+                  3371,
+                  78,
+                  235
+                ],
+                [
+                  396,
+                  69,
+                  3220,
+                  411
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.10285156250000001,
+              "coverage": 0.9298502604166666,
+              "ece": 0.060044736976639944,
+              "false_direct": 0.0986328125,
+              "high_after": 1030,
+              "high_before": 935,
+              "loss": 0.0978515625,
+              "n": 12288,
+              "new": 95,
+              "queries": 3072,
+              "reached": 0,
+              "received": 3072,
+              "targeted": 0,
+              "withdrawn": 0
+            }
+          },
+          "noisy": {
+            "conflict": {
+              "accuracy": 0.7762044270833334,
+              "brier": 0.3255637799941093,
+              "confusion": [
+                [
+                  3476,
+                  59,
+                  55,
+                  506
+                ],
+                [
+                  607,
+                  2793,
+                  134,
+                  562
+                ],
+                [
+                  568,
+                  125,
+                  2705,
+                  698
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.15972005208333337,
+              "coverage": 0.8562825520833334,
+              "ece": 0.12240863168816424,
+              "false_direct": 0.1434326171875,
+              "high_after": 1548,
+              "high_before": 935,
+              "loss": 0.15472005208333336,
+              "n": 12288,
+              "new": 630,
+              "queries": 3072,
+              "reached": 18,
+              "received": 3072,
+              "targeted": 18,
+              "withdrawn": 17
+            },
+            "mixed": {
+              "accuracy": 0.759033203125,
+              "brier": 0.3238403836207136,
+              "confusion": [
+                [
+                  3579,
+                  106,
+                  64,
+                  347
+                ],
+                [
+                  634,
+                  2881,
+                  133,
+                  448
+                ],
+                [
+                  463,
+                  132,
+                  2364,
+                  1137
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.16111979166666668,
+              "coverage": 0.8427734375,
+              "ece": 0.13645332174443683,
+              "false_direct": 0.1339111328125,
+              "high_after": 1532,
+              "high_before": 935,
+              "loss": 0.15611979166666667,
+              "n": 12288,
+              "new": 637,
+              "queries": 3072,
+              "reached": 64,
+              "received": 3072,
+              "targeted": 64,
+              "withdrawn": 40
+            },
+            "random": {
+              "accuracy": 0.716552734375,
+              "brier": 0.3178038078130854,
+              "confusion": [
+                [
+                  3341,
+                  39,
+                  48,
+                  668
+                ],
+                [
+                  389,
+                  2237,
+                  77,
+                  1393
+                ],
+                [
+                  379,
+                  72,
+                  2232,
+                  1413
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.14324869791666667,
+              "coverage": 0.71728515625,
+              "ece": 0.12125157994774478,
+              "false_direct": 0.09375,
+              "high_after": 1004,
+              "high_before": 935,
+              "loss": 0.13824869791666666,
+              "n": 12288,
+              "new": 218,
+              "queries": 3072,
+              "reached": 224,
+              "received": 3072,
+              "targeted": 224,
+              "withdrawn": 149
+            },
+            "uncertain": {
+              "accuracy": 0.8004557291666666,
+              "brier": 0.3177639878935552,
+              "confusion": [
+                [
+                  3640,
+                  106,
+                  71,
+                  279
+                ],
+                [
+                  653,
+                  2909,
+                  141,
+                  393
+                ],
+                [
+                  586,
+                  131,
+                  2814,
+                  565
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.16250325520833334,
+              "coverage": 0.8993326822916666,
+              "ece": 0.12164320577416571,
+              "false_direct": 0.1512451171875,
+              "high_after": 1688,
+              "high_before": 935,
+              "loss": 0.15750325520833333,
+              "n": 12288,
+              "new": 753,
+              "queries": 3072,
+              "reached": 0,
+              "received": 3072,
+              "targeted": 0,
+              "withdrawn": 0
+            }
+          },
+          "selected": {
+            "conflict": {
+              "accuracy": 0.7210286458333334,
+              "brier": 0.2905057971138682,
+              "confusion": [
+                [
+                  3510,
+                  34,
+                  30,
+                  522
+                ],
+                [
+                  400,
+                  2424,
+                  65,
+                  1207
+                ],
+                [
+                  390,
+                  65,
+                  2373,
+                  1268
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.13385742187500002,
+              "coverage": 0.756103515625,
+              "ece": 0.1316686569448404,
+              "false_direct": 0.096435546875,
+              "high_after": 984,
+              "high_before": 935,
+              "loss": 0.12885742187500002,
+              "n": 12288,
+              "new": 52,
+              "queries": 3072,
+              "reached": 3,
+              "received": 1214,
+              "targeted": 18,
+              "withdrawn": 3
+            },
+            "mixed": {
+              "accuracy": 0.718505859375,
+              "brier": 0.28649396940530736,
+              "confusion": [
+                [
+                  3632,
+                  35,
+                  32,
+                  397
+                ],
+                [
+                  404,
+                  2459,
+                  67,
+                  1166
+                ],
+                [
+                  384,
+                  65,
+                  2283,
+                  1364
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.13296223958333334,
+              "coverage": 0.7618001302083334,
+              "ece": 0.1377880066839048,
+              "false_direct": 0.09619140625,
+              "high_after": 987,
+              "high_before": 935,
+              "loss": 0.12796223958333333,
+              "n": 12288,
+              "new": 56,
+              "queries": 3072,
+              "reached": 7,
+              "received": 1527,
+              "targeted": 64,
+              "withdrawn": 4
+            },
+            "random": {
+              "accuracy": 0.7115885416666666,
+              "brier": 0.30515494455966485,
+              "confusion": [
+                [
+                  3466,
+                  32,
+                  29,
+                  569
+                ],
+                [
+                  378,
+                  2227,
+                  65,
+                  1426
+                ],
+                [
+                  373,
+                  60,
+                  2179,
+                  1484
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.13787760416666667,
+              "coverage": 0.7168782552083334,
+              "ece": 0.12631756397986862,
+              "false_direct": 0.0916748046875,
+              "high_after": 937,
+              "high_before": 935,
+              "loss": 0.13287760416666666,
+              "n": 12288,
+              "new": 20,
+              "queries": 3072,
+              "reached": 28,
+              "received": 2191,
+              "targeted": 224,
+              "withdrawn": 18
+            },
+            "uncertain": {
+              "accuracy": 0.7236328125,
+              "brier": 0.28417899520117185,
+              "confusion": [
+                [
+                  3659,
+                  35,
+                  32,
+                  370
+                ],
+                [
+                  407,
+                  2454,
+                  67,
+                  1168
+                ],
+                [
+                  391,
+                  65,
+                  2339,
+                  1301
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.13234375,
+              "coverage": 0.7689615885416666,
+              "ece": 0.13470075935296835,
+              "false_direct": 0.097412109375,
+              "high_after": 997,
+              "high_before": 935,
+              "loss": 0.12734375,
+              "n": 12288,
+              "new": 62,
+              "queries": 3072,
+              "reached": 0,
+              "received": 988,
+              "targeted": 0,
+              "withdrawn": 0
+            }
+          }
+        }
+      },
+      "passed": false,
+      "seed": 84001
+    },
+    {
+      "checks": {
+        "clean_independent": {
+          "conflict": true,
+          "mixed": false,
+          "uncertain": false
+        },
+        "clean_noisy": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        },
+        "clean_selected": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        },
+        "mixed_independent": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        },
+        "mixed_noisy": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        },
+        "mixed_selected": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        }
+      },
+      "groups": {
+        "clean": {
+          "base": {
+            "accuracy": 0.8973795572916666,
+            "brier": 0.12275505940283322,
+            "confusion": [
+              [
+                3366,
+                38,
+                42,
+                650
+              ],
+              [
+                44,
+                3381,
+                45,
+                626
+              ],
+              [
+                35,
+                44,
+                3399,
+                618
+              ]
+            ],
+            "corrected": 0,
+            "cost": 0.05100911458333333,
+            "coverage": 0.8458658854166666,
+            "ece": 0.004421344043945758,
+            "false_direct": 0.0096435546875,
+            "high_after": 248,
+            "high_before": 248,
+            "loss": 0.05100911458333333,
+            "n": 12288,
+            "new": 0,
+            "queries": 0,
+            "reached": 0,
+            "received": 0,
+            "targeted": 0,
+            "withdrawn": 0
+          },
+          "independent": {
+            "conflict": {
+              "accuracy": 0.9269205729166666,
+              "brier": 0.0849344738036274,
+              "confusion": [
+                [
+                  3572,
+                  22,
+                  23,
+                  479
+                ],
+                [
+                  28,
+                  3577,
+                  24,
+                  467
+                ],
+                [
+                  25,
+                  26,
+                  3576,
+                  469
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.04007486979166666,
+              "coverage": 0.8848470052083334,
+              "ece": 0.003434488011983847,
+              "false_direct": 0.0064697265625,
+              "high_after": 148,
+              "high_before": 248,
+              "loss": 0.035074869791666664,
+              "n": 12288,
+              "new": 29,
+              "queries": 3072,
+              "reached": 134,
+              "received": 3072,
+              "targeted": 134,
+              "withdrawn": 129
+            },
+            "mixed": {
+              "accuracy": 0.9718424479166666,
+              "brier": 0.049011375915213234,
+              "confusion": [
+                [
+                  3969,
+                  44,
+                  39,
+                  44
+                ],
+                [
+                  47,
+                  3956,
+                  47,
+                  46
+                ],
+                [
+                  44,
+                  49,
+                  3950,
+                  53
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.029300130208333337,
+              "coverage": 0.9883626302083334,
+              "ece": 0.002462219621554395,
+              "false_direct": 0.0111083984375,
+              "high_after": 270,
+              "high_before": 248,
+              "loss": 0.024300130208333336,
+              "n": 12288,
+              "new": 65,
+              "queries": 3072,
+              "reached": 48,
+              "received": 3072,
+              "targeted": 48,
+              "withdrawn": 43
+            },
+            "random": {
+              "accuracy": 0.91796875,
+              "brier": 0.09914870563539553,
+              "confusion": [
+                [
+                  3515,
+                  34,
+                  34,
+                  513
+                ],
+                [
+                  38,
+                  3516,
+                  30,
+                  512
+                ],
+                [
+                  33,
+                  34,
+                  3522,
+                  507
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.04645507812499999,
+              "coverage": 0.8753255208333334,
+              "ece": 0.004428017189224486,
+              "false_direct": 0.0086669921875,
+              "high_after": 203,
+              "high_before": 248,
+              "loss": 0.041455078124999996,
+              "n": 12288,
+              "new": 18,
+              "queries": 3072,
+              "reached": 71,
+              "received": 3072,
+              "targeted": 71,
+              "withdrawn": 63
+            },
+            "uncertain": {
+              "accuracy": 0.97265625,
+              "brier": 0.04682454715223692,
+              "confusion": [
+                [
+                  3979,
+                  38,
+                  30,
+                  49
+                ],
+                [
+                  52,
+                  3949,
+                  38,
+                  57
+                ],
+                [
+                  47,
+                  45,
+                  3942,
+                  62
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.028079427083333337,
+              "coverage": 0.986328125,
+              "ece": 0.0013186823911808514,
+              "false_direct": 0.0120849609375,
+              "high_after": 250,
+              "high_before": 248,
+              "loss": 0.023079427083333336,
+              "n": 12288,
+              "new": 66,
+              "queries": 3072,
+              "reached": 66,
+              "received": 3072,
+              "targeted": 66,
+              "withdrawn": 64
+            }
+          },
+          "noisy": {
+            "conflict": {
+              "accuracy": 0.841796875,
+              "brier": 0.1575990794007471,
+              "confusion": [
+                [
+                  3252,
+                  50,
+                  58,
+                  736
+                ],
+                [
+                  64,
+                  3269,
+                  42,
+                  721
+                ],
+                [
+                  54,
+                  64,
+                  3213,
+                  765
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.06818359375000001,
+              "coverage": 0.8191731770833334,
+              "ece": 0.05663101668882523,
+              "false_direct": 0.014404296875,
+              "high_after": 332,
+              "high_before": 248,
+              "loss": 0.06318359375,
+              "n": 12288,
+              "new": 189,
+              "queries": 3072,
+              "reached": 134,
+              "received": 3072,
+              "targeted": 134,
+              "withdrawn": 105
+            },
+            "mixed": {
+              "accuracy": 0.9029947916666666,
+              "brier": 0.13671609814366645,
+              "confusion": [
+                [
+                  3693,
+                  108,
+                  113,
+                  182
+                ],
+                [
+                  115,
+                  3704,
+                  107,
+                  170
+                ],
+                [
+                  118,
+                  123,
+                  3620,
+                  235
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.07021809895833335,
+              "coverage": 0.9522298177083334,
+              "ece": 0.048907390648952324,
+              "false_direct": 0.0284423828125,
+              "high_after": 684,
+              "high_before": 248,
+              "loss": 0.06521809895833335,
+              "n": 12288,
+              "new": 472,
+              "queries": 3072,
+              "reached": 48,
+              "received": 3072,
+              "targeted": 48,
+              "withdrawn": 36
+            },
+            "random": {
+              "accuracy": 0.8776041666666666,
+              "brier": 0.13679506430396685,
+              "confusion": [
+                [
+                  3337,
+                  52,
+                  60,
+                  647
+                ],
+                [
+                  57,
+                  3354,
+                  49,
+                  636
+                ],
+                [
+                  52,
+                  48,
+                  3380,
+                  616
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.061787109375,
+              "coverage": 0.845458984375,
+              "ece": 0.02407729343064957,
+              "false_direct": 0.0133056640625,
+              "high_after": 318,
+              "high_before": 248,
+              "loss": 0.056787109375000006,
+              "n": 12288,
+              "new": 119,
+              "queries": 3072,
+              "reached": 71,
+              "received": 3072,
+              "targeted": 71,
+              "withdrawn": 49
+            },
+            "uncertain": {
+              "accuracy": 0.88916015625,
+              "brier": 0.14526859752412416,
+              "confusion": [
+                [
+                  3714,
+                  102,
+                  108,
+                  172
+                ],
+                [
+                  119,
+                  3649,
+                  98,
+                  230
+                ],
+                [
+                  123,
+                  120,
+                  3480,
+                  373
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.072138671875,
+              "coverage": 0.9369303385416666,
+              "ece": 0.059792916364393156,
+              "false_direct": 0.029541015625,
+              "high_after": 670,
+              "high_before": 248,
+              "loss": 0.067138671875,
+              "n": 12288,
+              "new": 475,
+              "queries": 3072,
+              "reached": 66,
+              "received": 3072,
+              "targeted": 66,
+              "withdrawn": 53
+            }
+          },
+          "selected": {
+            "conflict": {
+              "accuracy": 0.89990234375,
+              "brier": 0.10786033663578283,
+              "confusion": [
+                [
+                  3515,
+                  41,
+                  40,
+                  500
+                ],
+                [
+                  42,
+                  3514,
+                  47,
+                  493
+                ],
+                [
+                  38,
+                  46,
+                  3478,
+                  534
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.050524088541666665,
+              "coverage": 0.875732421875,
+              "ece": 0.023111909019272497,
+              "false_direct": 0.009765625,
+              "high_after": 254,
+              "high_before": 248,
+              "loss": 0.04552408854166667,
+              "n": 12288,
+              "new": 16,
+              "queries": 3072,
+              "reached": 15,
+              "received": 2505,
+              "targeted": 134,
+              "withdrawn": 10
+            },
+            "mixed": {
+              "accuracy": 0.904541015625,
+              "brier": 0.0883329393292495,
+              "confusion": [
+                [
+                  3818,
+                  43,
+                  42,
+                  193
+                ],
+                [
+                  48,
+                  3689,
+                  51,
+                  308
+                ],
+                [
+                  45,
+                  49,
+                  3563,
+                  439
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.04292317708333333,
+              "coverage": 0.9235026041666666,
+              "ece": 0.03433941005849262,
+              "false_direct": 0.0113525390625,
+              "high_after": 278,
+              "high_before": 248,
+              "loss": 0.037923177083333336,
+              "n": 12288,
+              "new": 35,
+              "queries": 3072,
+              "reached": 8,
+              "received": 2066,
+              "targeted": 48,
+              "withdrawn": 5
+            },
+            "random": {
+              "accuracy": 0.89990234375,
+              "brier": 0.11307780005670931,
+              "confusion": [
+                [
+                  3490,
+                  38,
+                  40,
+                  528
+                ],
+                [
+                  46,
+                  3452,
+                  45,
+                  553
+                ],
+                [
+                  39,
+                  45,
+                  3441,
+                  571
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.052477213541666665,
+              "coverage": 0.8655598958333334,
+              "ece": 0.012747058713260014,
+              "false_direct": 0.0103759765625,
+              "high_after": 253,
+              "high_before": 248,
+              "loss": 0.04747721354166667,
+              "n": 12288,
+              "new": 11,
+              "queries": 3072,
+              "reached": 9,
+              "received": 2659,
+              "targeted": 71,
+              "withdrawn": 6
+            },
+            "uncertain": {
+              "accuracy": 0.9044596354166666,
+              "brier": 0.0879704869853843,
+              "confusion": [
+                [
+                  3826,
+                  43,
+                  42,
+                  185
+                ],
+                [
+                  49,
+                  3689,
+                  50,
+                  308
+                ],
+                [
+                  46,
+                  49,
+                  3562,
+                  439
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.04287434895833333,
+              "coverage": 0.9241536458333334,
+              "ece": 0.03709219608920763,
+              "false_direct": 0.0115966796875,
+              "high_after": 279,
+              "high_before": 248,
+              "loss": 0.03787434895833333,
+              "n": 12288,
+              "new": 36,
+              "queries": 3072,
+              "reached": 7,
+              "received": 2049,
+              "targeted": 66,
+              "withdrawn": 5
+            }
+          }
+        },
+        "mixed": {
+          "base": {
+            "accuracy": 0.6942545572916666,
+            "brier": 0.3280038147342273,
+            "confusion": [
+              [
+                3366,
+                38,
+                42,
+                650
+              ],
+              [
+                380,
+                2051,
+                67,
+                1598
+              ],
+              [
+                387,
+                66,
+                2068,
+                1575
+              ]
+            ],
+            "corrected": 0,
+            "cost": 0.14197591145833333,
+            "coverage": 0.6888834635416666,
+            "ece": 0.13058952963317647,
+            "false_direct": 0.0936279296875,
+            "high_after": 980,
+            "high_before": 980,
+            "loss": 0.14197591145833333,
+            "n": 12288,
+            "new": 0,
+            "queries": 0,
+            "reached": 0,
+            "received": 0,
+            "targeted": 0,
+            "withdrawn": 0
+          },
+          "independent": {
+            "conflict": {
+              "accuracy": 0.8553873697916666,
+              "brier": 0.2233008786257271,
+              "confusion": [
+                [
+                  3602,
+                  40,
+                  37,
+                  417
+                ],
+                [
+                  419,
+                  3188,
+                  77,
+                  412
+                ],
+                [
+                  412,
+                  75,
+                  3165,
+                  444
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.11198242187500002,
+              "coverage": 0.8964029947916666,
+              "ece": 0.06556521151543852,
+              "false_direct": 0.1014404296875,
+              "high_after": 1060,
+              "high_before": 980,
+              "loss": 0.10698242187500001,
+              "n": 12288,
+              "new": 101,
+              "queries": 3072,
+              "reached": 22,
+              "received": 3072,
+              "targeted": 22,
+              "withdrawn": 21
+            },
+            "mixed": {
+              "accuracy": 0.830322265625,
+              "brier": 0.22563804960762265,
+              "confusion": [
+                [
+                  3759,
+                  45,
+                  40,
+                  252
+                ],
+                [
+                  390,
+                  3346,
+                  70,
+                  290
+                ],
+                [
+                  382,
+                  70,
+                  2541,
+                  1103
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.11291015625,
+              "coverage": 0.8661295572916666,
+              "ece": 0.08270023844264505,
+              "false_direct": 0.09423828125,
+              "high_after": 997,
+              "high_before": 980,
+              "loss": 0.10791015625,
+              "n": 12288,
+              "new": 94,
+              "queries": 3072,
+              "reached": 90,
+              "received": 3072,
+              "targeted": 90,
+              "withdrawn": 77
+            },
+            "random": {
+              "accuracy": 0.7610677083333334,
+              "brier": 0.26739045428527813,
+              "confusion": [
+                [
+                  3515,
+                  34,
+                  34,
+                  513
+                ],
+                [
+                  306,
+                  2405,
+                  46,
+                  1339
+                ],
+                [
+                  320,
+                  53,
+                  2388,
+                  1335
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.12140625000000001,
+              "coverage": 0.7406412760416666,
+              "ece": 0.09396535452812745,
+              "false_direct": 0.076416015625,
+              "high_after": 793,
+              "high_before": 980,
+              "loss": 0.11640625,
+              "n": 12288,
+              "new": 36,
+              "queries": 3072,
+              "reached": 257,
+              "received": 3072,
+              "targeted": 257,
+              "withdrawn": 223
+            },
+            "uncertain": {
+              "accuracy": 0.8780110677083334,
+              "brier": 0.2074221755441612,
+              "confusion": [
+                [
+                  3796,
+                  46,
+                  47,
+                  207
+                ],
+                [
+                  423,
+                  3338,
+                  82,
+                  253
+                ],
+                [
+                  418,
+                  77,
+                  3187,
+                  414
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.108173828125,
+              "coverage": 0.9288736979166666,
+              "ece": 0.06283261426691227,
+              "false_direct": 0.1026611328125,
+              "high_after": 1093,
+              "high_before": 980,
+              "loss": 0.10317382812499999,
+              "n": 12288,
+              "new": 113,
+              "queries": 3072,
+              "reached": 0,
+              "received": 3072,
+              "targeted": 0,
+              "withdrawn": 0
+            }
+          },
+          "noisy": {
+            "conflict": {
+              "accuracy": 0.7694498697916666,
+              "brier": 0.33893629806727704,
+              "confusion": [
+                [
+                  3499,
+                  68,
+                  67,
+                  462
+                ],
+                [
+                  615,
+                  2757,
+                  131,
+                  593
+                ],
+                [
+                  619,
+                  152,
+                  2674,
+                  651
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.16720703125,
+              "coverage": 0.8611653645833334,
+              "ece": 0.131427461520396,
+              "false_direct": 0.150634765625,
+              "high_after": 1652,
+              "high_before": 980,
+              "loss": 0.16220703125,
+              "n": 12288,
+              "new": 689,
+              "queries": 3072,
+              "reached": 22,
+              "received": 3072,
+              "targeted": 22,
+              "withdrawn": 17
+            },
+            "mixed": {
+              "accuracy": 0.7544759114583334,
+              "brier": 0.3326319823876409,
+              "confusion": [
+                [
+                  3575,
+                  108,
+                  75,
+                  338
+                ],
+                [
+                  629,
+                  2850,
+                  131,
+                  486
+                ],
+                [
+                  488,
+                  148,
+                  2326,
+                  1134
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.16536783854166667,
+              "coverage": 0.8406575520833334,
+              "ece": 0.13938790404854698,
+              "false_direct": 0.1363525390625,
+              "high_after": 1579,
+              "high_before": 980,
+              "loss": 0.16036783854166667,
+              "n": 12288,
+              "new": 656,
+              "queries": 3072,
+              "reached": 90,
+              "received": 3072,
+              "targeted": 90,
+              "withdrawn": 57
+            },
+            "random": {
+              "accuracy": 0.707763671875,
+              "brier": 0.32693982198566773,
+              "confusion": [
+                [
+                  3337,
+                  52,
+                  60,
+                  647
+                ],
+                [
+                  388,
+                  2201,
+                  77,
+                  1430
+                ],
+                [
+                  397,
+                  78,
+                  2191,
+                  1430
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.14769205729166668,
+              "coverage": 0.714599609375,
+              "ece": 0.12568588484411872,
+              "false_direct": 0.0958251953125,
+              "high_after": 1052,
+              "high_before": 980,
+              "loss": 0.14269205729166667,
+              "n": 12288,
+              "new": 240,
+              "queries": 3072,
+              "reached": 257,
+              "received": 3072,
+              "targeted": 257,
+              "withdrawn": 168
+            },
+            "uncertain": {
+              "accuracy": 0.7925618489583334,
+              "brier": 0.33262172218518693,
+              "confusion": [
+                [
+                  3637,
+                  109,
+                  88,
+                  262
+                ],
+                [
+                  653,
+                  2873,
+                  138,
+                  432
+                ],
+                [
+                  641,
+                  153,
+                  2779,
+                  523
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.16982747395833336,
+              "coverage": 0.9009602864583334,
+              "ece": 0.12762810424317658,
+              "false_direct": 0.157958984375,
+              "high_after": 1782,
+              "high_before": 980,
+              "loss": 0.16482747395833336,
+              "n": 12288,
+              "new": 802,
+              "queries": 3072,
+              "reached": 0,
+              "received": 3072,
+              "targeted": 0,
+              "withdrawn": 0
+            }
+          },
+          "selected": {
+            "conflict": {
+              "accuracy": 0.7113444010416666,
+              "brier": 0.30179117099630726,
+              "confusion": [
+                [
+                  3517,
+                  41,
+                  41,
+                  497
+                ],
+                [
+                  413,
+                  2363,
+                  70,
+                  1250
+                ],
+                [
+                  410,
+                  70,
+                  2344,
+                  1272
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.1391796875,
+              "coverage": 0.7543131510416666,
+              "ece": 0.14030809568190314,
+              "false_direct": 0.1004638671875,
+              "high_after": 1045,
+              "high_before": 980,
+              "loss": 0.1341796875,
+              "n": 12288,
+              "new": 67,
+              "queries": 3072,
+              "reached": 3,
+              "received": 1164,
+              "targeted": 22,
+              "withdrawn": 2
+            },
+            "mixed": {
+              "accuracy": 0.709228515625,
+              "brier": 0.29774543351317717,
+              "confusion": [
+                [
+                  3606,
+                  43,
+                  42,
+                  405
+                ],
+                [
+                  411,
+                  2395,
+                  69,
+                  1221
+                ],
+                [
+                  398,
+                  71,
+                  2255,
+                  1372
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.13794270833333336,
+              "coverage": 0.7560221354166666,
+              "ece": 0.14381974366794126,
+              "false_direct": 0.0987548828125,
+              "high_after": 1034,
+              "high_before": 980,
+              "loss": 0.13294270833333335,
+              "n": 12288,
+              "new": 63,
+              "queries": 3072,
+              "reached": 15,
+              "received": 1444,
+              "targeted": 90,
+              "withdrawn": 9
+            },
+            "random": {
+              "accuracy": 0.7023111979166666,
+              "brier": 0.31368590683739883,
+              "confusion": [
+                [
+                  3490,
+                  38,
+                  40,
+                  528
+                ],
+                [
+                  379,
+                  2161,
+                  64,
+                  1492
+                ],
+                [
+                  388,
+                  68,
+                  2143,
+                  1497
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.14175130208333334,
+              "coverage": 0.7137858072916666,
+              "ece": 0.1318422714611819,
+              "false_direct": 0.0936279296875,
+              "high_after": 977,
+              "high_before": 980,
+              "loss": 0.13675130208333333,
+              "n": 12288,
+              "new": 24,
+              "queries": 3072,
+              "reached": 39,
+              "received": 2167,
+              "targeted": 257,
+              "withdrawn": 27
+            },
+            "uncertain": {
+              "accuracy": 0.71337890625,
+              "brier": 0.2970057443713093,
+              "confusion": [
+                [
+                  3638,
+                  43,
+                  43,
+                  372
+                ],
+                [
+                  417,
+                  2386,
+                  70,
+                  1223
+                ],
+                [
+                  414,
+                  71,
+                  2314,
+                  1297
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.13817057291666665,
+              "coverage": 0.7646484375,
+              "ece": 0.14249274545581184,
+              "false_direct": 0.1014404296875,
+              "high_after": 1058,
+              "high_before": 980,
+              "loss": 0.13317057291666665,
+              "n": 12288,
+              "new": 78,
+              "queries": 3072,
+              "reached": 0,
+              "received": 942,
+              "targeted": 0,
+              "withdrawn": 0
+            }
+          }
+        }
+      },
+      "passed": false,
+      "seed": 84011
+    },
+    {
+      "checks": {
+        "clean_independent": {
+          "conflict": true,
+          "mixed": false,
+          "uncertain": false
+        },
+        "clean_noisy": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        },
+        "clean_selected": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        },
+        "mixed_independent": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        },
+        "mixed_noisy": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        },
+        "mixed_selected": {
+          "conflict": false,
+          "mixed": false,
+          "uncertain": false
+        }
+      },
+      "groups": {
+        "clean": {
+          "base": {
+            "accuracy": 0.8986002604166666,
+            "brier": 0.12157620558383166,
+            "confusion": [
+              [
+                3350,
+                39,
+                37,
+                670
+              ],
+              [
+                37,
+                3380,
+                40,
+                639
+              ],
+              [
+                33,
+                46,
+                3402,
+                615
+              ]
+            ],
+            "corrected": 0,
+            "cost": 0.0501953125,
+            "coverage": 0.8434244791666666,
+            "ece": 0.006486445198514636,
+            "false_direct": 0.008544921875,
+            "high_after": 232,
+            "high_before": 232,
+            "loss": 0.0501953125,
+            "n": 12288,
+            "new": 0,
+            "queries": 0,
+            "reached": 0,
+            "received": 0,
+            "targeted": 0,
+            "withdrawn": 0
+          },
+          "independent": {
+            "conflict": {
+              "accuracy": 0.9281412760416666,
+              "brier": 0.08716265751657602,
+              "confusion": [
+                [
+                  3520,
+                  26,
+                  23,
+                  527
+                ],
+                [
+                  32,
+                  3571,
+                  17,
+                  476
+                ],
+                [
+                  19,
+                  29,
+                  3584,
+                  464
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.040758463541666665,
+              "coverage": 0.880615234375,
+              "ece": 0.0024529292992532636,
+              "false_direct": 0.0062255859375,
+              "high_after": 146,
+              "high_before": 232,
+              "loss": 0.03575846354166667,
+              "n": 12288,
+              "new": 35,
+              "queries": 3072,
+              "reached": 124,
+              "received": 3072,
+              "targeted": 124,
+              "withdrawn": 121
+            },
+            "mixed": {
+              "accuracy": 0.9715983072916666,
+              "brier": 0.049444159162173824,
+              "confusion": [
+                [
+                  3921,
+                  44,
+                  41,
+                  90
+                ],
+                [
+                  53,
+                  3964,
+                  33,
+                  46
+                ],
+                [
+                  36,
+                  50,
+                  3936,
+                  74
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.02933268229166667,
+              "coverage": 0.98291015625,
+              "ece": 0.0028292838843523072,
+              "false_direct": 0.0108642578125,
+              "high_after": 257,
+              "high_before": 232,
+              "loss": 0.024332682291666668,
+              "n": 12288,
+              "new": 72,
+              "queries": 3072,
+              "reached": 48,
+              "received": 3072,
+              "targeted": 48,
+              "withdrawn": 47
+            },
+            "random": {
+              "accuracy": 0.91796875,
+              "brier": 0.09887756987325981,
+              "confusion": [
+                [
+                  3479,
+                  31,
+                  32,
+                  554
+                ],
+                [
+                  32,
+                  3511,
+                  27,
+                  526
+                ],
+                [
+                  26,
+                  39,
+                  3532,
+                  499
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.045917968749999996,
+              "coverage": 0.8715006510416666,
+              "ece": 0.004851580769443301,
+              "false_direct": 0.007080078125,
+              "high_after": 187,
+              "high_before": 232,
+              "loss": 0.04091796875,
+              "n": 12288,
+              "new": 20,
+              "queries": 3072,
+              "reached": 67,
+              "received": 3072,
+              "targeted": 67,
+              "withdrawn": 65
+            },
+            "uncertain": {
+              "accuracy": 0.9734700520833334,
+              "brier": 0.045894078094810414,
+              "confusion": [
+                [
+                  3974,
+                  38,
+                  36,
+                  48
+                ],
+                [
+                  55,
+                  3954,
+                  28,
+                  59
+                ],
+                [
+                  42,
+                  47,
+                  3953,
+                  54
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.027639973958333335,
+              "coverage": 0.9868977864583334,
+              "ece": 0.0012392942944100555,
+              "false_direct": 0.0118408203125,
+              "high_after": 246,
+              "high_before": 232,
+              "loss": 0.022639973958333334,
+              "n": 12288,
+              "new": 75,
+              "queries": 3072,
+              "reached": 63,
+              "received": 3072,
+              "targeted": 63,
+              "withdrawn": 61
+            }
+          },
+          "noisy": {
+            "conflict": {
+              "accuracy": 0.8465983072916666,
+              "brier": 0.156561408467001,
+              "confusion": [
+                [
+                  3200,
+                  55,
+                  51,
+                  790
+                ],
+                [
+                  65,
+                  3272,
+                  47,
+                  712
+                ],
+                [
+                  44,
+                  54,
+                  3243,
+                  755
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.06745117187500001,
+              "coverage": 0.8163248697916666,
+              "ece": 0.050334770708663046,
+              "false_direct": 0.0133056640625,
+              "high_after": 316,
+              "high_before": 232,
+              "loss": 0.06245117187500001,
+              "n": 12288,
+              "new": 185,
+              "queries": 3072,
+              "reached": 124,
+              "received": 3072,
+              "targeted": 124,
+              "withdrawn": 101
+            },
+            "mixed": {
+              "accuracy": 0.8973795572916666,
+              "brier": 0.14096391197178482,
+              "confusion": [
+                [
+                  3638,
+                  121,
+                  101,
+                  236
+                ],
+                [
+                  132,
+                  3690,
+                  112,
+                  162
+                ],
+                [
+                  84,
+                  124,
+                  3581,
+                  307
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.07132486979166668,
+              "coverage": 0.942626953125,
+              "ece": 0.05005379783794748,
+              "false_direct": 0.0263671875,
+              "high_after": 674,
+              "high_before": 232,
+              "loss": 0.06632486979166667,
+              "n": 12288,
+              "new": 476,
+              "queries": 3072,
+              "reached": 48,
+              "received": 3072,
+              "targeted": 48,
+              "withdrawn": 34
+            },
+            "random": {
+              "accuracy": 0.8772786458333334,
+              "brier": 0.13688705572717555,
+              "confusion": [
+                [
+                  3316,
+                  45,
+                  49,
+                  686
+                ],
+                [
+                  51,
+                  3368,
+                  50,
+                  627
+                ],
+                [
+                  49,
+                  61,
+                  3355,
+                  631
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.06146158854166666,
+              "coverage": 0.841796875,
+              "ece": 0.023411455825109395,
+              "false_direct": 0.01220703125,
+              "high_after": 305,
+              "high_before": 232,
+              "loss": 0.05646158854166666,
+              "n": 12288,
+              "new": 119,
+              "queries": 3072,
+              "reached": 67,
+              "received": 3072,
+              "targeted": 67,
+              "withdrawn": 46
+            },
+            "uncertain": {
+              "accuracy": 0.8877766927083334,
+              "brier": 0.14700111920139922,
+              "confusion": [
+                [
+                  3697,
+                  113,
+                  108,
+                  178
+                ],
+                [
+                  134,
+                  3618,
+                  106,
+                  238
+                ],
+                [
+                  94,
+                  122,
+                  3510,
+                  370
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.07288736979166667,
+              "coverage": 0.93603515625,
+              "ece": 0.059978535199058845,
+              "false_direct": 0.02783203125,
+              "high_after": 677,
+              "high_before": 232,
+              "loss": 0.06788736979166667,
+              "n": 12288,
+              "new": 496,
+              "queries": 3072,
+              "reached": 63,
+              "received": 3072,
+              "targeted": 63,
+              "withdrawn": 51
+            }
+          },
+          "selected": {
+            "conflict": {
+              "accuracy": 0.901123046875,
+              "brier": 0.1088966596737704,
+              "confusion": [
+                [
+                  3475,
+                  39,
+                  37,
+                  545
+                ],
+                [
+                  38,
+                  3494,
+                  41,
+                  523
+                ],
+                [
+                  36,
+                  46,
+                  3468,
+                  546
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.050556640624999996,
+              "coverage": 0.86865234375,
+              "ece": 0.018428088298140178,
+              "false_direct": 0.009033203125,
+              "high_after": 237,
+              "high_before": 232,
+              "loss": 0.045556640625,
+              "n": 12288,
+              "new": 19,
+              "queries": 3072,
+              "reached": 17,
+              "received": 2496,
+              "targeted": 124,
+              "withdrawn": 14
+            },
+            "mixed": {
+              "accuracy": 0.9055989583333334,
+              "brier": 0.08803425084385978,
+              "confusion": [
+                [
+                  3773,
+                  42,
+                  39,
+                  242
+                ],
+                [
+                  47,
+                  3695,
+                  43,
+                  311
+                ],
+                [
+                  40,
+                  49,
+                  3561,
+                  446
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.04241861979166667,
+              "coverage": 0.918701171875,
+              "ece": 0.03132223128850229,
+              "false_direct": 0.0106201171875,
+              "high_after": 260,
+              "high_before": 232,
+              "loss": 0.03741861979166667,
+              "n": 12288,
+              "new": 33,
+              "queries": 3072,
+              "reached": 6,
+              "received": 2080,
+              "targeted": 48,
+              "withdrawn": 5
+            },
+            "random": {
+              "accuracy": 0.89990234375,
+              "brier": 0.11279067854254042,
+              "confusion": [
+                [
+                  3457,
+                  40,
+                  37,
+                  562
+                ],
+                [
+                  38,
+                  3452,
+                  39,
+                  567
+                ],
+                [
+                  36,
+                  46,
+                  3445,
+                  569
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.051842447916666666,
+              "coverage": 0.86181640625,
+              "ece": 0.0108779357014063,
+              "false_direct": 0.009033203125,
+              "high_after": 236,
+              "high_before": 232,
+              "loss": 0.04684244791666667,
+              "n": 12288,
+              "new": 9,
+              "queries": 3072,
+              "reached": 6,
+              "received": 2669,
+              "targeted": 67,
+              "withdrawn": 5
+            },
+            "uncertain": {
+              "accuracy": 0.9055989583333334,
+              "brier": 0.08630038942349318,
+              "confusion": [
+                [
+                  3822,
+                  41,
+                  38,
+                  195
+                ],
+                [
+                  47,
+                  3694,
+                  42,
+                  313
+                ],
+                [
+                  42,
+                  51,
+                  3561,
+                  442
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.04170247395833333,
+              "coverage": 0.9226888020833334,
+              "ece": 0.035163095696219095,
+              "false_direct": 0.0108642578125,
+              "high_after": 261,
+              "high_before": 232,
+              "loss": 0.036702473958333336,
+              "n": 12288,
+              "new": 35,
+              "queries": 3072,
+              "reached": 8,
+              "received": 2041,
+              "targeted": 63,
+              "withdrawn": 6
+            }
+          }
+        },
+        "mixed": {
+          "base": {
+            "accuracy": 0.6957194010416666,
+            "brier": 0.33339201269924673,
+            "confusion": [
+              [
+                3350,
+                39,
+                37,
+                670
+              ],
+              [
+                391,
+                2061,
+                61,
+                1583
+              ],
+              [
+                407,
+                71,
+                2016,
+                1602
+              ]
+            ],
+            "corrected": 0,
+            "cost": 0.14461263020833331,
+            "coverage": 0.686279296875,
+            "ece": 0.1334665568970828,
+            "false_direct": 0.097412109375,
+            "high_after": 1006,
+            "high_before": 1006,
+            "loss": 0.14461263020833331,
+            "n": 12288,
+            "new": 0,
+            "queries": 0,
+            "reached": 0,
+            "received": 0,
+            "targeted": 0,
+            "withdrawn": 0
+          },
+          "independent": {
+            "conflict": {
+              "accuracy": 0.857421875,
+              "brier": 0.22677553442528742,
+              "confusion": [
+                [
+                  3558,
+                  43,
+                  34,
+                  461
+                ],
+                [
+                  427,
+                  3187,
+                  57,
+                  425
+                ],
+                [
+                  432,
+                  83,
+                  3170,
+                  411
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.11367513020833335,
+              "coverage": 0.8944498697916666,
+              "ece": 0.06378914693910924,
+              "false_direct": 0.1048583984375,
+              "high_after": 1076,
+              "high_before": 1006,
+              "loss": 0.10867513020833335,
+              "n": 12288,
+              "new": 94,
+              "queries": 3072,
+              "reached": 25,
+              "received": 3072,
+              "targeted": 25,
+              "withdrawn": 24
+            },
+            "mixed": {
+              "accuracy": 0.8273111979166666,
+              "brier": 0.22965480953453699,
+              "confusion": [
+                [
+                  3744,
+                  46,
+                  39,
+                  267
+                ],
+                [
+                  406,
+                  3342,
+                  65,
+                  283
+                ],
+                [
+                  385,
+                  75,
+                  2504,
+                  1132
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.11505859375000001,
+              "coverage": 0.8631184895833334,
+              "ece": 0.08446523045629524,
+              "false_direct": 0.0965576171875,
+              "high_after": 1016,
+              "high_before": 1006,
+              "loss": 0.11005859375,
+              "n": 12288,
+              "new": 97,
+              "queries": 3072,
+              "reached": 96,
+              "received": 3072,
+              "targeted": 96,
+              "withdrawn": 87
+            },
+            "random": {
+              "accuracy": 0.7631022135416666,
+              "brier": 0.27076469384522045,
+              "confusion": [
+                [
+                  3479,
+                  31,
+                  32,
+                  554
+                ],
+                [
+                  321,
+                  2411,
+                  46,
+                  1318
+                ],
+                [
+                  314,
+                  61,
+                  2378,
+                  1343
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.12283854166666668,
+              "coverage": 0.7383626302083334,
+              "ece": 0.09478953898441299,
+              "false_direct": 0.0775146484375,
+              "high_after": 805,
+              "high_before": 1006,
+              "loss": 0.11783854166666667,
+              "n": 12288,
+              "new": 32,
+              "queries": 3072,
+              "reached": 261,
+              "received": 3072,
+              "targeted": 261,
+              "withdrawn": 233
+            },
+            "uncertain": {
+              "accuracy": 0.8744303385416666,
+              "brier": 0.21305275611603006,
+              "confusion": [
+                [
+                  3772,
+                  51,
+                  44,
+                  229
+                ],
+                [
+                  438,
+                  3330,
+                  69,
+                  259
+                ],
+                [
+                  434,
+                  84,
+                  3136,
+                  442
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.11128255208333333,
+              "coverage": 0.92431640625,
+              "ece": 0.06611511777445477,
+              "false_direct": 0.1064453125,
+              "high_after": 1120,
+              "high_before": 1006,
+              "loss": 0.10628255208333333,
+              "n": 12288,
+              "new": 114,
+              "queries": 3072,
+              "reached": 0,
+              "received": 3072,
+              "targeted": 0,
+              "withdrawn": 0
+            }
+          },
+          "noisy": {
+            "conflict": {
+              "accuracy": 0.77392578125,
+              "brier": 0.3398930309694032,
+              "confusion": [
+                [
+                  3454,
+                  71,
+                  60,
+                  511
+                ],
+                [
+                  616,
+                  2787,
+                  136,
+                  557
+                ],
+                [
+                  624,
+                  148,
+                  2674,
+                  650
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.16764648437500002,
+              "coverage": 0.8601888020833334,
+              "ece": 0.12631573853484465,
+              "false_direct": 0.1513671875,
+              "high_after": 1655,
+              "high_before": 1006,
+              "loss": 0.162646484375,
+              "n": 12288,
+              "new": 669,
+              "queries": 3072,
+              "reached": 25,
+              "received": 3072,
+              "targeted": 25,
+              "withdrawn": 20
+            },
+            "mixed": {
+              "accuracy": 0.752197265625,
+              "brier": 0.33913538220487977,
+              "confusion": [
+                [
+                  3538,
+                  123,
+                  70,
+                  365
+                ],
+                [
+                  646,
+                  2862,
+                  151,
+                  437
+                ],
+                [
+                  478,
+                  158,
+                  2300,
+                  1160
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.16925781250000002,
+              "coverage": 0.84033203125,
+              "ece": 0.14195649683301517,
+              "false_direct": 0.13720703125,
+              "high_after": 1626,
+              "high_before": 1006,
+              "loss": 0.16425781250000002,
+              "n": 12288,
+              "new": 687,
+              "queries": 3072,
+              "reached": 96,
+              "received": 3072,
+              "targeted": 96,
+              "withdrawn": 67
+            },
+            "random": {
+              "accuracy": 0.7105305989583334,
+              "brier": 0.3287202480098615,
+              "confusion": [
+                [
+                  3316,
+                  45,
+                  49,
+                  686
+                ],
+                [
+                  381,
+                  2219,
+                  82,
+                  1414
+                ],
+                [
+                  407,
+                  91,
+                  2166,
+                  1432
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.14834309895833336,
+              "coverage": 0.7125651041666666,
+              "ece": 0.12596329995935993,
+              "false_direct": 0.09619140625,
+              "high_after": 1055,
+              "high_before": 1006,
+              "loss": 0.14334309895833336,
+              "n": 12288,
+              "new": 226,
+              "queries": 3072,
+              "reached": 261,
+              "received": 3072,
+              "targeted": 261,
+              "withdrawn": 177
+            },
+            "uncertain": {
+              "accuracy": 0.789306640625,
+              "brier": 0.34057377949417744,
+              "confusion": [
+                [
+                  3601,
+                  126,
+                  74,
+                  295
+                ],
+                [
+                  674,
+                  2875,
+                  157,
+                  390
+                ],
+                [
+                  640,
+                  163,
+                  2732,
+                  561
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.17453125,
+              "coverage": 0.8986002604166666,
+              "ece": 0.13154310654327786,
+              "false_direct": 0.160400390625,
+              "high_after": 1834,
+              "high_before": 1006,
+              "loss": 0.16953125,
+              "n": 12288,
+              "new": 828,
+              "queries": 3072,
+              "reached": 0,
+              "received": 3072,
+              "targeted": 0,
+              "withdrawn": 0
+            }
+          },
+          "selected": {
+            "conflict": {
+              "accuracy": 0.713623046875,
+              "brier": 0.30504010332197196,
+              "confusion": [
+                [
+                  3480,
+                  40,
+                  38,
+                  538
+                ],
+                [
+                  418,
+                  2386,
+                  61,
+                  1231
+                ],
+                [
+                  430,
+                  74,
+                  2320,
+                  1272
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.14083984375,
+              "coverage": 0.7525227864583334,
+              "ece": 0.13688412991088839,
+              "false_direct": 0.103515625,
+              "high_after": 1061,
+              "high_before": 1006,
+              "loss": 0.13583984375,
+              "n": 12288,
+              "new": 59,
+              "queries": 3072,
+              "reached": 5,
+              "received": 1170,
+              "targeted": 25,
+              "withdrawn": 4
+            },
+            "mixed": {
+              "accuracy": 0.7102864583333334,
+              "brier": 0.29950164178923727,
+              "confusion": [
+                [
+                  3596,
+                  44,
+                  39,
+                  417
+                ],
+                [
+                  421,
+                  2434,
+                  62,
+                  1179
+                ],
+                [
+                  413,
+                  71,
+                  2223,
+                  1389
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.139033203125,
+              "coverage": 0.757080078125,
+              "ece": 0.14316256554028875,
+              "false_direct": 0.101806640625,
+              "high_after": 1050,
+              "high_before": 1006,
+              "loss": 0.134033203125,
+              "n": 12288,
+              "new": 51,
+              "queries": 3072,
+              "reached": 9,
+              "received": 1470,
+              "targeted": 96,
+              "withdrawn": 7
+            },
+            "random": {
+              "accuracy": 0.7018229166666666,
+              "brier": 0.31903099293220916,
+              "confusion": [
+                [
+                  3457,
+                  40,
+                  37,
+                  562
+                ],
+                [
+                  389,
+                  2179,
+                  60,
+                  1468
+                ],
+                [
+                  402,
+                  71,
+                  2098,
+                  1525
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.14416015625000003,
+              "coverage": 0.710693359375,
+              "ece": 0.13521996965397157,
+              "false_direct": 0.0965576171875,
+              "high_after": 999,
+              "high_before": 1006,
+              "loss": 0.13916015625000003,
+              "n": 12288,
+              "new": 17,
+              "queries": 3072,
+              "reached": 32,
+              "received": 2143,
+              "targeted": 261,
+              "withdrawn": 24
+            },
+            "uncertain": {
+              "accuracy": 0.715576171875,
+              "brier": 0.2988240896462949,
+              "confusion": [
+                [
+                  3619,
+                  44,
+                  39,
+                  394
+                ],
+                [
+                  423,
+                  2425,
+                  62,
+                  1186
+                ],
+                [
+                  431,
+                  74,
+                  2282,
+                  1309
+                ]
+              ],
+              "corrected": 0,
+              "cost": 0.13934244791666667,
+              "coverage": 0.764892578125,
+              "ece": 0.14032810456555428,
+              "false_direct": 0.104248046875,
+              "high_after": 1073,
+              "high_before": 1006,
+              "loss": 0.13434244791666666,
+              "n": 12288,
+              "new": 67,
+              "queries": 3072,
+              "reached": 0,
+              "received": 982,
+              "targeted": 0,
+              "withdrawn": 0
+            }
+          }
+        }
+      },
+      "passed": false,
+      "seed": 84021
+    }
+  ],
+  "rss_kib": 43456,
+  "seconds": 0.660824692924507,
+  "sources": {
+    "genesis_lite/io.py": "a1c38e8a9f27ec3753d24e5bafcce8128265f41979ddfa8acd1a9f1b3c049a87",
+    "genesis_lite/world/attribution.py": "e69bb642d4d2cb2c29ebc32c815589f82f16c0fca82a75111d62e0371ead3d5b",
+    "genesis_lite/world/inquiry.py": "603a431ba5f5eeec080679e53b8fe2ccde531472f2d855b6ba4b23f414ed91a7",
+    "scripts/study_attribution.py": "33dd380546542ae2ff32af4e2cce45c8544b5a2a1f3fc6e2c0d68c5ee68ba721",
+    "scripts/study_inquiry.py": "06eb5d78d421d315223e78d81fdd29fa93dda7d2c82bd079e5157e83f21bd77d"
+  }
+}
