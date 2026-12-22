@@ -1,8 +1,12 @@
-# GENESIS 新對話交接 · R6 同件造物與世界重播
+# GENESIS 新對話交接 · R14 分支派工與主控台匯總
 
 先讀 [工作規範](AGENTS.md)、[AL-1.3 §5–6](docs/ARCHITECTURE_LOCK.md)、[需求](docs/REQUIREMENTS.md)、[計畫首表](PROJECT_PLAN.md)、[R0–R1 實驗](docs/REUSE.md) 與 [驗證規範](CONTRIBUTING.md)。本文件為進度索引，架構以 AL-1.3 方案 G 為準。
 
-## 目前位置
+## 主控台目前位置
+
+先看 [R14 分派總表](docs/R14/README.md)及[收件表](docs/R14/RETURN.md)。各處自行建分支，依凍結 SHA 交回。此處負責核對、整合及最終判定。未收到分支或回條前不假設已開工。收到「繼續」先核對實際遠端進度與依賴，避免與分支重複實驗。
+
+## 已完成的研究切片
 
 主控台已決定以 main 整合至 `2e54879` 的研究紀錄，原暫停推送安排結束。[當前里程碑與否決條件](PROJECT_PLAN.md#主線決策--r6-第一個整合里程碑) 管近期順序。[R6 同件整合](docs/R6_LIVE_RESULTS.md) 已限定通過。先看[啟動方式](docs/STUDIO.md)。程式 2c0b9a6，確認組 live-S32BI6px，實拍 phase3-B6mS8v7B。**G2 同件造物品質紀錄**，[R7](docs/R7_GROWTH_RESULTS.md) 保形配對通過，額外裕度下降。[R8](docs/R8_OFFSET_RESULTS.md) 偏心確認組完成，維持 A，[R9](docs/R9_MOUTH_RESULTS.md) 已定位孔口缺測，[R10](docs/R10_DEPTH_RESULTS.md) 確認 40/48 首次不足位置在理想開孔時已偏薄。[R11](docs/R11_SUPPORT_RESULTS.md) 局部支撐為隔離候選，[R12](docs/R12_SELECTIVE_RESULTS.md) 修復正負 Y 但保形未過，鎖定 south 29/1.26，[R13](docs/R13_REPAIR_RESULTS.md) 唯讀選件限定通過，R12 負例仍保留。接續 G1 未見語句與工況對照。B42 不開。
 
