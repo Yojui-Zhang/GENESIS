@@ -23,7 +23,7 @@ struct Spec {
     int seed, tests=80000000;
     std::string profile, detail="coarse";
     double height=0, halfDepth=0;
-    bool flat=false;
+    bool flat=false, selective=false;
     Pair axes{}, center{};
     Json::Value wall;
     explicit Spec(const Json::Value& req) {
@@ -72,9 +72,14 @@ struct Spec {
             if(wall.isObject() && wall.isMember("half_depth")){
                 check(req.isMember("original_first"),"depth requires adaptive pin checks");
                 halfDepth=bounded(wall["half_depth"],.125,1.5);
+                if(wall.isMember("measure_first")){
+                    check(wall["measure_first"].isBool() && wall["measure_first"].asBool() &&
+                          wall["guide"].isBool() && wall["guide"].asBool(),"expected guided measure_first");
+                    selective=true;
+                }
             }
 #endif
-            check(profile=="scaled" && wall.isObject() && wall.size()==(halfDepth?4u:3u) &&
+            check(profile=="scaled" && wall.isObject() && wall.size()==(selective?5u:halfDepth?4u:3u) &&
                   wall.isMember("minimum") && wall.isMember("allowance") && wall["guide"].isBool(),
                   "expected wall minimum, allowance and guide on a scaled section");
         }

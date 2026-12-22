@@ -6,6 +6,7 @@
 
 | 工作 | 已驗證 | 未通過或待驗 |
 |---|---|---|
+| [R12 先量測](docs/R12_SELECTIVE_RESULTS.md) | 24/24 取樣深度通過，正負 Y 修復 7 件 | 整體未過，保留 8/9，負 Y 29 號體積差 7.294% |
 | [R11 局部支撐](docs/R11_SUPPORT_RESULTS.md) | 半深 1 格從 10/18 到 18/18，研究候選通過 | 兩件多餘補材，缺 Y 向修復證據，不升級 |
 | [R10 有效孔深](docs/R10_DEPTH_RESULTS.md) | 24/24 網格半深 .75 達標，半深 1 為 0/24，40/48 首次不足見證在理想開孔時已偏薄 | 限三個原實體，局部支撐待驗 |
 | [R9 孔口診斷](docs/R9_MOUTH_RESULTS.md) | 48/48 缺測有端面高度不足見證，132/132 原可測重現 | 孔深、連續厚度與粗場歸因待驗 |
@@ -28,7 +29,7 @@
 
 ### 執行順序與停損
 
-以下四步已依[預登記](docs/R6_LIVE_PROTOCOL.md)完成限定驗證。跨後端等價仍未驗。接續「後續順序」第 1 項，[R7](docs/R7_GROWTH_RESULTS.md) 已完成六件診斷及新條件確認。[R8](docs/R8_OFFSET_RESULTS.md) 已確認平行偏心與內層截面，[R9](docs/R9_MOUTH_RESULTS.md) 已定位缺測。[R10](docs/R10_DEPTH_RESULTS.md) 已比較孔深與粗場，[R11](docs/R11_SUPPORT_RESULTS.md) 已完成明示深度的局部支撐，接續驗證方向與減少不必要變形。
+以下四步已依[預登記](docs/R6_LIVE_PROTOCOL.md)完成限定驗證。跨後端等價仍未驗。接續「後續順序」第 1 項，[R7](docs/R7_GROWTH_RESULTS.md) 已完成六件診斷及新條件確認。[R8](docs/R8_OFFSET_RESULTS.md) 已確認平行偏心與內層截面，[R9](docs/R9_MOUTH_RESULTS.md) 已定位缺測。[R10](docs/R10_DEPTH_RESULTS.md) 已比較孔深與粗場，[R11](docs/R11_SUPPORT_RESULTS.md) 已完成明示深度的局部支撐，[R12](docs/R12_SELECTIVE_RESULTS.md) 已驗正負 Y，保形未過。接續分開既有資產修復與新生成對照。
 
 | 先後 | 交付與對照 | 通過條件與回退 |
 |---|---|---|

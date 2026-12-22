@@ -4,6 +4,7 @@
 #include "axial_channel.hpp"
 #include <chrono>
 #include <iostream>
+#include <utility>
 
 namespace sections {
 using JsonV=Json::Value;
@@ -170,12 +171,36 @@ int main(int argc,char** argv) try {
     // guidance changes axes; support() later mutates the private working copy.
     int priorRuns=0;
     auto generate=[&](){++priorRuns;return model.solid(spec);};
-    const bool retain=adaptive && guided.axes!=spec.axes && resources.reserve(XYZ*sizeof(float));
+    const bool retain=adaptive && (spec.selective || guided.axes!=spec.axes) && resources.reserve(XYZ*sizeof(float));
     const Field original=retain?generate():Field{};
-    auto apply=[&](const Spec& edit){
+    int evaluations=0;
+    auto run=[&](const Spec& edit){
+        ++evaluations;
         check(edit.seed==spec.seed && edit.flat==spec.flat && edit.height==spec.height,
               "inconsistent prior input");
         evaluate(model,retain?original:generate(),edit,gauge,stage.path,attempt,budget,adaptive);
+    };
+    auto apply=[&](const Spec& edit){
+        if(!edit.selective){run(edit);return;}
+        Spec probe=edit;
+        probe.wall["guide"]=false;
+        run(probe);
+        // Only a measured thickness violation authorizes another pass.
+        // In particular, missing pairs, pin conflicts and budget exhaustion do not.
+        if(attempt["status"]!="FAIL" || edit.wall["allowance"].asDouble()==0) return;
+        const auto& evidence=std::as_const(attempt);
+        const auto& wall=evidence["section"]["status"]=="FAIL" ?
+            evidence["section"]["min_wall"] : evidence["depth_check"]["failed_wall"];
+        if(!wall.isNumeric() || !(wall.asDouble()<edit.wall["minimum"].asDouble())) return;
+        if(budget.max_tests<=0){
+            attempt["status"]="UNVERIFIED";
+            attempt["reason"]="contact budget exhausted before support";
+            return;
+        }
+        JsonV prior=std::move(attempt);
+        attempt=JsonV();
+        run(edit);
+        attempt["before_support"]=std::move(prior);
     };
     apply(adaptive?spec:guided);
     if(adaptive){
@@ -197,7 +222,7 @@ int main(int argc,char** argv) try {
     usage["shared_limit_bytes"]=resources.limit;
     usage["retained_bytes"]=Json::UInt64(resources.retained());
     usage["prior_runs"]=priorRuns;
-    usage["prior_reuses"]=(result.isMember("original_attempt")?2:1)-priorRuns;
+    usage["prior_reuses"]=evaluations-priorRuns;
     result["elapsed_ms"]=std::chrono::duration<double,std::milli>(Clock::now()-start).count();
     layer::report(stage.path,result);
     const auto receipt=seal?hashMesh(stage.path/"report.json"):std::string{};

@@ -170,6 +170,8 @@ inline bool measureDepth(const Mesh& mesh,const Spec& spec,double minimum,Json::
             result["status"]=slice["status"];
             result["reason"]=slice["reason"];
             audit["failed_z"]=z;
+            if(slice["section"].isMember("min_wall"))
+                audit["failed_wall"]=slice["section"]["min_wall"];
             return false;
         }
         least=std::min(least,slice["section"]["min_wall"].asDouble());

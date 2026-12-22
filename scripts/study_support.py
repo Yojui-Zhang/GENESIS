@@ -31,8 +31,8 @@ def request(seed, radius, arm):
     return req
 
 
-def run(root, seed, radius, arm):
-    row = base.evaluate(root, seed, radius, arm, make_request=request, binary=BIN)
+def run(root, seed, radius, arm, *, make_request=request, binary=BIN):
+    row = base.evaluate(root, seed, radius, arm, make_request=make_request, binary=binary)
     folder = root/f"{seed}-{radius}-{arm}"
     r = json.loads((folder/"report.json").read_bytes())
     row.update(support=r.get("support"), check=r.get("depth_check"))
@@ -47,6 +47,9 @@ def run(root, seed, radius, arm):
     pairs, counts, _ = trace(mesh.vertices/PITCH-[*center, 0], mesh.faces, levels)
     valid = (counts > 0) & (counts % 2 == 0)
     wall = float(np.diff(pairs, axis=2).min()) if valid.all() else None
+    if wall is not None:
+        i, j = np.unravel_index(np.diff(pairs, axis=2).argmin(), counts.shape)
+        row.update(least_z=float(levels[i]), least_deg=float(j*360/128))
     row.update(least=wall, deep=wall is not None and wall >= .75, volume=float(mesh.volume))
     if "half_depth" in req["wall"]:
         row["agree"] = wall is not None and abs(row["check"]["min_wall"]-wall) <= 1e-6
