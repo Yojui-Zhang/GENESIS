@@ -1,0 +1,35 @@
+{
+  "A0_budget_file_sha256": "44c58cc28bd516f5158b214cdf23d10da71146e2de50c8e60743b76957de86fe",
+  "A1": {
+    "A1_static_conservative_charge_bytes": 4194304,
+    "N_full_alloc_plus_source_bytes": 7252488,
+    "N_peak_sampled_bytes": 340013056,
+    "Q_conservative_upper_bound_bytes": 118120448,
+    "Q_original_alloc_including_dirs": 249856,
+    "Q_peak_sampled_bytes": 39297024,
+    "Q_public_summary_alloc_bytes": 81920,
+    "note": "The root and static charges conservatively bound actual paper/file/custody work, not measured execution. They intentionally overcount overlaps, include Q static 528384 allocated and public files, and supersede rather than add the earlier 10s/65536B custody allowance. No raw receipt rewritten; serial peaks not added.",
+    "root_full_storage_reserve_bytes": 67108864,
+    "root_full_time_reserve_s": 300
+  },
+  "A2_authority": "DESIGN_ONLY_NEW_PACKAGE_AND_BUDGET_REQUIRED",
+  "M1_M2_G1_G5_formal_release": false,
+  "N_session_sha256": "b5a92d50440964dc4ea5d66b069afc50eb6e49127c3c8f8bd6d1654c0c8d93cb",
+  "P1F_formal_slots_used": 0,
+  "Q_outer_sha256": "29fd7707441146aa3e7fa1bcea6ba4896148f1279d9f51dac9ebd317d0042d3d",
+  "observed_actual_execution_seconds": {
+    "A0_N": 20.76,
+    "A0_Q_before_final_receipt": 0.8565673850243911,
+    "A1_N": 91.92,
+    "A1_Q_before_final_receipt": 1.8630326599813998,
+    "sum": 115.3996000450058
+  },
+  "package_charged_new_bytes": 147761925,
+  "package_charged_wall_s": 715.3996000450061,
+  "root_Q_close_sha256": "85cf4172882864eb00d8be06edda4f0e9dc92e69d4b9a36454fa9e2318fb4a0d",
+  "schema": "R15_A0_A1_FIRST_PACKAGE_CLOSED",
+  "scope": "first review engineering only; no A2 computation authorization",
+  "status": "CLOSED_A0_A1_FIRST_REVIEW",
+  "unused_bytes_not_carried_to_A2": 389108987,
+  "unused_time_s_not_carried_to_A2": 2884.600399954994
+}
