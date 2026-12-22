@@ -1,0 +1,220 @@
+{
+  "manifest": "95e447c35157f88ab1ca59f4ff46805253a35ccc14a35e9bc8d0add18ad7b800",
+  "binary": "fb687448294059b0c11dbeb7e1c17c3fbabee2e1ad3b0c3144793c205ed2bec1",
+  "checks": {
+    "seeds": true,
+    "refit": true,
+    "split": true,
+    "controls": true
+  },
+  "rows": [
+    {
+      "seed": 17,
+      "radius": 0.82,
+      "seal": "f6d9c9b87f4bca6dbe748521d8d8f76abeffd4553da6537a187eff162a6ae0b6",
+      "status": "PASS",
+      "refit": false,
+      "expected": null,
+      "mesh_sha256": "23f6f6dddca591249b63a7f28c763105165b029dba1f086036b5cfeaa1a5ae94",
+      "gauge_sha256": "6796decf05adee1c33bd1861cc6404d42d8e74daeba949cd6f518275b4356fa6",
+      "faces": 6628,
+      "vertices": 3314,
+      "effective_axes": [
+        2.9,
+        1.2
+      ],
+      "elapsed_ms": 75.238998,
+      "peak_kib": 32524,
+      "capacity_m": 0.1050021981842737,
+      "error_m": 0,
+      "history": "4e2d2edf7fa8d3323c151b5e4674ed079d53f52c3e69c9ab4f06419d1eecb437",
+      "margin_m": 0.02848045905383892,
+      "probe_pass": false,
+      "matches_old_mesh": [
+        "17-flat-0"
+      ]
+    },
+    {
+      "seed": 17,
+      "radius": 1.16,
+      "seal": "129d0282e53e7117a4fc711189fe3cbfaeb3395ad51f9b18cc03a18f622bedc0",
+      "status": "PASS",
+      "refit": true,
+      "expected": null,
+      "mesh_sha256": "301e811f9af70bafdbc406416892c4aac7d05a614a5893680ca6786ea5814cbf",
+      "gauge_sha256": "0c7fab3cb42aa25abdac5805a35962506256fbb2bdc7295fdfc3c70e159f9416",
+      "faces": 6572,
+      "vertices": 3286,
+      "effective_axes": [
+        2.9,
+        1.3226177183849057
+      ],
+      "elapsed_ms": 123.360421,
+      "peak_kib": 33976,
+      "capacity_m": 0.11569366840206574,
+      "error_m": 0,
+      "history": "0ae697edf1a6f7934e5d2d1918309a5e2f2b100b953edd6b5e50364931a1c7de",
+      "margin_m": 0.009606711880326621,
+      "probe_pass": true,
+      "matches_old_mesh": []
+    },
+    {
+      "seed": 29,
+      "radius": 0.82,
+      "seal": "0be199975d1a3ba683493b8975d75491ada834215ef7b6f77eade7cc20f98179",
+      "status": "PASS",
+      "refit": false,
+      "expected": null,
+      "mesh_sha256": "c77c9d5a2cfeed49c8e7ea48184ec14f2122f58da4fbbcf740d1e48830a1c15a",
+      "gauge_sha256": "6796decf05adee1c33bd1861cc6404d42d8e74daeba949cd6f518275b4356fa6",
+      "faces": 6488,
+      "vertices": 3244,
+      "effective_axes": [
+        2.9,
+        1.2
+      ],
+      "elapsed_ms": 78.577411,
+      "peak_kib": 32900,
+      "capacity_m": 0.10535702916838086,
+      "error_m": 0,
+      "history": "3bd4ba29cc1542a745929b19b52d5ddb4e62e05008969f66c00b3c48fb10869a",
+      "margin_m": 0.028835290037946076,
+      "probe_pass": true,
+      "matches_old_mesh": [
+        "29-flat-0"
+      ]
+    },
+    {
+      "seed": 29,
+      "radius": 1.16,
+      "seal": "f41f5061bb7ba1b083cc6bd99eca848b45a9fd74c3f500d17d3d09329a784fae",
+      "status": "PASS",
+      "refit": true,
+      "expected": null,
+      "mesh_sha256": "340f456c34caf9918e9277406eee0e3f3803bbfc31ddbd38f552e3ade9f7d908",
+      "gauge_sha256": "0c7fab3cb42aa25abdac5805a35962506256fbb2bdc7295fdfc3c70e159f9416",
+      "faces": 6456,
+      "vertices": 3228,
+      "effective_axes": [
+        2.9,
+        1.3226177183849057
+      ],
+      "elapsed_ms": 123.754874,
+      "peak_kib": 34064,
+      "capacity_m": 0.11606743116729801,
+      "error_m": 0,
+      "history": "eadee734b9ea179a10aef2020a01edd7718b7c31dcd141bb7c0fdec981a74ad8",
+      "margin_m": 0.009980474645558887,
+      "probe_pass": true,
+      "matches_old_mesh": []
+    },
+    {
+      "seed": 43,
+      "radius": 0.82,
+      "seal": "a0295a86cc6f37e56858ecb331ea5e6f03ed8a6957e1fb743fae0de96600b0d9",
+      "status": "PASS",
+      "refit": false,
+      "expected": null,
+      "mesh_sha256": "bae9c194e8afdeaa22ac7343a7f4a3dd8c1e12f1951ca4db902dc3486d7a13f4",
+      "gauge_sha256": "6796decf05adee1c33bd1861cc6404d42d8e74daeba949cd6f518275b4356fa6",
+      "faces": 6656,
+      "vertices": 3328,
+      "effective_axes": [
+        2.9,
+        1.2
+      ],
+      "elapsed_ms": 75.000323,
+      "peak_kib": 32840,
+      "capacity_m": 0.10533440645373626,
+      "error_m": 0,
+      "history": "ff7c1761be3527128cf5644f07dd60a8bc23d97cf2bd8e5dae788212ee6eb6a4",
+      "margin_m": 0.028812667323301483,
+      "probe_pass": true,
+      "matches_old_mesh": [
+        "43-flat-0"
+      ]
+    },
+    {
+      "seed": 43,
+      "radius": 1.16,
+      "seal": "c58e619e6768f69d5d8274f4f65d81d324a2c400631856f38f1e5c8547c2c6dd",
+      "status": "PASS",
+      "refit": true,
+      "expected": null,
+      "mesh_sha256": "5b7e1f60716ed83a83367629d37041e711ff8d73151eea12bc0cab21e1196f3e",
+      "gauge_sha256": "0c7fab3cb42aa25abdac5805a35962506256fbb2bdc7295fdfc3c70e159f9416",
+      "faces": 6596,
+      "vertices": 3298,
+      "effective_axes": [
+        2.9,
+        1.3226177183849057
+      ],
+      "elapsed_ms": 149.319836,
+      "peak_kib": 34176,
+      "capacity_m": 0.11606016783731499,
+      "error_m": 0,
+      "history": "b81bff159215825f807c78b829ada15f463a6f45b74b5a97093fe41d45ecdbd6",
+      "margin_m": 0.009973211315575867,
+      "probe_pass": true,
+      "matches_old_mesh": []
+    },
+    {
+      "seed": 17,
+      "radius": 1.15,
+      "seal": "b198358c40cd5be880ef6a4abf1c9755dbb8c41f246f03eb0ce9dc98f75cf968",
+      "status": "FAIL",
+      "refit": false,
+      "expected": "FAIL",
+      "mesh_sha256": null,
+      "gauge_sha256": null,
+      "faces": null,
+      "vertices": null,
+      "effective_axes": [
+        2.9,
+        1.2
+      ],
+      "elapsed_ms": 82.400675,
+      "peak_kib": 32304,
+      "matches_old_mesh": []
+    },
+    {
+      "seed": 17,
+      "radius": 1.15,
+      "seal": "7c11b32ddc2e6d6408830089b37ba9464b8deac7768351b85ce5a2c5df68a8af",
+      "status": "UNVERIFIED",
+      "refit": false,
+      "expected": "UNVERIFIED",
+      "mesh_sha256": null,
+      "gauge_sha256": null,
+      "faces": null,
+      "vertices": null,
+      "effective_axes": [
+        2.9,
+        1.2
+      ],
+      "elapsed_ms": 51.74974,
+      "peak_kib": 31016,
+      "matches_old_mesh": []
+    }
+  ],
+  "capture": {
+    "rows": 183,
+    "receipt": "2004f2383a51d381122ef2dfaa136578d0afe8e5637a029cb723a716e6ba4f69",
+    "mesh": "c77c9d5a2cfeed49c8e7ea48184ec14f2122f58da4fbbcf740d1e48830a1c15a",
+    "pin": {
+      "gap": 0.06,
+      "growth": 0.35,
+      "guide": true,
+      "radius": 1.15
+    },
+    "head": "23947ef0d99696f47f6f44bc169644ae4269114de02d9fd82de53f53bb64327b",
+    "captures": {
+      "PASS": "b6eb5072362c18bd6d7410c62df74d2e3d77e3dedcedd90f834a1749ca6b6361",
+      "FAIL": "6dad6bff22789ee174bca66aa326609ab952eb302cce9013c4e15f20b9a8f80e",
+      "UNVERIFIED": "0a0edf153ff9e43cd95f4876083ba24cb474ca774994fc89be096c8d520d057a",
+      "live": "dd2a17236c42721d32ba0a3f486d157ff8f991061fb4c42f93089d035fad5a63",
+      "history": "d9e04790fbf4dc93eb9c9537bf86db7ab273c9026f36a80885904e94ca3fd456",
+      "history.compare": "eb21785c7c06636d907f9e32bbf2419f430d28a05650d3f3b7a0c46059aefb37"
+    }
+  }
+}

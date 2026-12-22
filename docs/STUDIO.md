@@ -1,5 +1,21 @@
 # GENESIS Studio PoC v0.1 · P0-PoC
 
+## R6 · 用剛生成的 B 建立研究世界
+
+在已有下節研究產物的 Linux 桌面，首次更新後先重建生成器。新 Studio 需要支援 `--receipt` 的執行檔。
+
+```bash
+bash scripts/build_sections.sh
+bash scripts/studio.sh --phase3
+```
+
+1. 第一頁保持「WF2 原件優先」。預設種子 29、銷 1.15 格、間隙 .06 格。等待 B 通過，按右上「以 B 建立研究世界」。新頁籤以 R6 和收據摘要命名。第二頁仍保留舊對照。
+2. 在新頁按「運行」至 T180，拖回 T60，保持分支重力 −0.25，按「從此刻分支」，再按「運行」。勾選「右側對照原分支」，拖至 T90。點「G2 資產來源」核對原請求，點「掃掠診斷」檢查不同間隙。
+3. 回第一頁，選種子 17，分別將銷設 .82、1.16，擴孔上限 .35。每次修改後按「生成對照」再建世界。兩件分別保留原形和重算。若改成 1.15、上限 0 會拒絕；恢復 .35 並勾選限額 1 會顯示未驗證。舊合法頁仍可操作。
+4. 終端列出 `live` 開頭的資料庫、來源目錄及摘要。新頁的歷史保存在本機，當前 UI 僅在本次工作階段切回新件。下節舊 `--world` 重開指令只適用固定測件。
+
+[結果及實拍](R6_LIVE_RESULTS.md) · 原生回歸 `bash scripts/test_world_live.sh`。自動 GUI 另用 `xvfb-run -a -s '-screen 0 1800x1100x24' env LIBGL_ALWAYS_SOFTWARE=1 bash scripts/studio.sh --phase3 --capture-live`，結束後將輸出的完整 live 行作為 `python3 -B scripts/audit_live_capture.py` 的四個參數。
+
 ## Phase 3 · 同窗分項評閱
 
 在有本機研究產物的 Linux 桌面執行。依下方 E5、WF2 兩節準備原生執行檔、Qt5、OpenGL、SQLite3、凍結權重及 E4b 資產。GitHub 不含本機權重與研究資料。
