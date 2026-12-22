@@ -1,0 +1,595 @@
+{
+  "binary": "fb687448294059b0c11dbeb7e1c17c3fbabee2e1ad3b0c3144793c205ed2bec1",
+  "manifest": "95e447c35157f88ab1ca59f4ff46805253a35ccc14a35e9bc8d0add18ad7b800",
+  "checks": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "rows": [
+    {
+      "seed": 17,
+      "radius": 0.8,
+      "arm": "A",
+      "growth": 0.35,
+      "seal": "a280de9eb69ffc9b9377cf7265f5fea1090d0fa1e63df988f2283962609c0b13",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.2
+      ],
+      "refit": false,
+      "conflict": false,
+      "ms": 103.974543,
+      "peak_kib": 32608,
+      "bytes": 368313,
+      "valid": true,
+      "mesh": "37b3ec3b204fa7d0482f79907d73fefb689dfd24952d6ec97ab8e7e38eb69aec",
+      "wall": 1.0478234999999998,
+      "margin_mm": 30.060412734472852,
+      "shape_mm": 0.6836906793466057,
+      "effective_mm": 0.6836906793466057,
+      "surface_mm": 0.4951953431685113,
+      "probe_mm": [
+        -0.3743698742227908,
+        -0.6001317591647487,
+        -0.43073476169791514
+      ]
+    },
+    {
+      "seed": 17,
+      "radius": 0.8,
+      "arm": "B",
+      "growth": 0,
+      "seal": "b6e8c238fdbfa03f3117c4628aa408e0b1de628d2b2032ecf621f83749925203",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.2
+      ],
+      "refit": false,
+      "conflict": false,
+      "ms": 73.136704,
+      "peak_kib": 32484,
+      "bytes": 368294,
+      "valid": true,
+      "mesh": "37b3ec3b204fa7d0482f79907d73fefb689dfd24952d6ec97ab8e7e38eb69aec",
+      "wall": 1.0478234999999998,
+      "margin_mm": 30.060412734472852,
+      "shape_mm": 0.6836906793466057,
+      "effective_mm": 0.6836906793466057,
+      "surface_mm": 0.4951953431685113,
+      "probe_mm": [
+        -0.3743698742227908,
+        -0.6001317591647487,
+        -0.43073476169791514
+      ]
+    },
+    {
+      "seed": 17,
+      "radius": 1.19,
+      "arm": "A",
+      "growth": 0.35,
+      "seal": "e02fd5ecff31eebe39e3846dc6dd2384892a95bfb7f61b60adb4b4e60a1fa24e",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.3526820885091246
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 122.596687,
+      "peak_kib": 34272,
+      "bytes": 373507,
+      "valid": true,
+      "mesh": "ad12705209a89d0679b89678cea789393c69fedbed77ad171c49001e9d4f6f2e",
+      "wall": 1.0434172999999998,
+      "margin_mm": 9.496665878859446,
+      "shape_mm": 10.803553388032318,
+      "effective_mm": 0.6384846775780949,
+      "surface_mm": 0.5677886171964325,
+      "probe_mm": [
+        12.974926748424668,
+        12.74916486348271,
+        12.918561860949543
+      ]
+    },
+    {
+      "seed": 17,
+      "radius": 1.19,
+      "arm": "B",
+      "growth": 0.05268208850912459,
+      "seal": "c36fda40d3b3ef49fac5a621df62bb31f0f6c3bc116418d0a072d691281d64f2",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.2526820885091245
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 123.48163,
+      "peak_kib": 33832,
+      "bytes": 374774,
+      "valid": true,
+      "mesh": "14faf79741ab37441646af0ecd5f0872bb42538ac00a229a99c5ef33f0b86d16",
+      "wall": 1.0461565999999998,
+      "margin_mm": 0.7584139959721375,
+      "shape_mm": 3.642078297705943,
+      "effective_mm": 0.6618658747075645,
+      "surface_mm": 0.5251889082221739,
+      "probe_mm": [
+        4.23667486553736,
+        4.010912980595402,
+        4.180309978062235
+      ]
+    },
+    {
+      "seed": 17,
+      "radius": 1.32,
+      "arm": "A",
+      "growth": 0.35,
+      "seal": "9b54d11d954cfd9c2bb1eea0efdc41bfeba0e861a6ec8fac1f42614e657cbb24",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.4829610257140737
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 118.810052,
+      "peak_kib": 34124,
+      "bytes": 373484,
+      "valid": true,
+      "mesh": "ce8c2f5966f5af63bd156c2d63bb7df15a25633fd6bd239e5a098779c2a1ddbf",
+      "wall": 1.0404993999999999,
+      "margin_mm": 9.545691062813818,
+      "shape_mm": 19.877098892045584,
+      "effective_mm": 0.5770936859551702,
+      "surface_mm": 0.5925583920248223,
+      "probe_mm": [
+        24.32829975846601,
+        24.102537873524053,
+        24.271934870990886
+      ]
+    },
+    {
+      "seed": 17,
+      "radius": 1.32,
+      "arm": "B",
+      "growth": 0.1829610257140737,
+      "seal": "07e5ab2df7e9127ac7ff4a0318aafe4055472ea0b50f640905c8fc1ac6b26013",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.3829610257140736
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 123.090078,
+      "peak_kib": 34084,
+      "bytes": 373089,
+      "valid": true,
+      "mesh": "dc05fb87fd1abf03bb845ca1fe2dd5af1336310ef1a9ac0939e7dfb46046b257",
+      "wall": 1.0426807,
+      "margin_mm": 0.8397646251467328,
+      "shape_mm": 12.950982186234603,
+      "effective_mm": 0.6168295393310125,
+      "surface_mm": 0.5822841282707714,
+      "probe_mm": [
+        15.622373320798925,
+        15.396611435856967,
+        15.5660084333238
+      ]
+    },
+    {
+      "seed": 29,
+      "radius": 0.8,
+      "arm": "A",
+      "growth": 0.35,
+      "seal": "097a2a5aea509a80f1eea4ff745cfde3c7839755971e5c25d31755a6e13f5da4",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.2
+      ],
+      "refit": false,
+      "conflict": false,
+      "ms": 79.315272,
+      "peak_kib": 33160,
+      "bytes": 363403,
+      "valid": true,
+      "mesh": "17797eb4446585792da633a7d4a2084c263665e48c089eaf9b7ba913e8706367",
+      "wall": 0.8671341999999997,
+      "margin_mm": 30.38853228841261,
+      "shape_mm": 0.7104529760213332,
+      "effective_mm": 0.7104529760213332,
+      "surface_mm": 0.8233148971082682,
+      "probe_mm": [
+        -0.046250320283033886,
+        -0.2720122052249918,
+        -0.10261520775815824
+      ]
+    },
+    {
+      "seed": 29,
+      "radius": 0.8,
+      "arm": "B",
+      "growth": 0,
+      "seal": "65bc6cff043236d4f6546c9a480ab332086842355a5233e5fcd081bf66c7a763",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.2
+      ],
+      "refit": false,
+      "conflict": false,
+      "ms": 83.861809,
+      "peak_kib": 32764,
+      "bytes": 363385,
+      "valid": true,
+      "mesh": "17797eb4446585792da633a7d4a2084c263665e48c089eaf9b7ba913e8706367",
+      "wall": 0.8671341999999997,
+      "margin_mm": 30.38853228841261,
+      "shape_mm": 0.7104529760213332,
+      "effective_mm": 0.7104529760213332,
+      "surface_mm": 0.8233148971082682,
+      "probe_mm": [
+        -0.046250320283033886,
+        -0.2720122052249918,
+        -0.10261520775815824
+      ]
+    },
+    {
+      "seed": 29,
+      "radius": 1.19,
+      "arm": "A",
+      "growth": 0.35,
+      "seal": "144ddbaeac0257fd1db47485619f5b20e352d7182477bee85fac46d7da5495dd",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.3526820885091246
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 113.842478,
+      "peak_kib": 33916,
+      "bytes": 368802,
+      "valid": true,
+      "mesh": "2e53225ff2c2d82c9ccbda6f2b2fb5eb4fa630838e3a14929cd73311e09d1a39",
+      "wall": 0.8623346999999999,
+      "margin_mm": 9.87319070270805,
+      "shape_mm": 10.89516017536504,
+      "effective_mm": 0.6983490797520076,
+      "surface_mm": 0.944313441045036,
+      "probe_mm": [
+        13.351451572273271,
+        13.125689687331313,
+        13.295086684798147
+      ]
+    },
+    {
+      "seed": 29,
+      "radius": 1.19,
+      "arm": "B",
+      "growth": 0.05268208850912459,
+      "seal": "c17e61a4693203ae0914eb919c2a86570bc74bbaa2e66df5793347720ef7b217",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.2526820885091245
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 123.226861,
+      "peak_kib": 33848,
+      "bytes": 370012,
+      "valid": true,
+      "mesh": "43874780ac66890475fcd1e34433ebbc24afc65d03f115e31dd0e52c48088371",
+      "wall": 0.8653228,
+      "margin_mm": 1.0881127198839184,
+      "shape_mm": 3.7105789770537685,
+      "effective_mm": 0.7035607797484668,
+      "surface_mm": 0.8548876321339549,
+      "probe_mm": [
+        4.566373589449141,
+        4.340611704507183,
+        4.510008701974017
+      ]
+    },
+    {
+      "seed": 29,
+      "radius": 1.32,
+      "arm": "A",
+      "growth": 0.35,
+      "seal": "1242e8fe25530676f6739644656c640158afc204db8d410b0884764b723d8349",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.4829610257140737
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 139.977793,
+      "peak_kib": 34060,
+      "bytes": 386831,
+      "valid": true,
+      "mesh": "909038e1b101e09fa0cf6291304aabd3fe38e77547ba3f0b1b9a725f22eb1090",
+      "wall": 1.8435506,
+      "margin_mm": 9.942905574777242,
+      "shape_mm": 20.00579617465428,
+      "effective_mm": 0.6507986277593105,
+      "surface_mm": 0.9897729039882452,
+      "probe_mm": [
+        24.725514270429432,
+        24.499752385487476,
+        24.66914938295431
+      ]
+    },
+    {
+      "seed": 29,
+      "radius": 1.32,
+      "arm": "B",
+      "growth": 0.1829610257140737,
+      "seal": "d21ecb13e2b763b47d267f48b5a99dccd7821aaee1956969434b5060d1b22df5",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.3829610257140736
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 114.474538,
+      "peak_kib": 33896,
+      "bytes": 368362,
+      "valid": true,
+      "mesh": "f8fd99221afa52c5e931f470a77e56c6d8573233e472accef6c829c8608e5993",
+      "wall": 0.8615285999999998,
+      "margin_mm": 1.2083577637450327,
+      "shape_mm": 13.066872261610804,
+      "effective_mm": 0.6834174469397071,
+      "surface_mm": 0.9508772668690713,
+      "probe_mm": [
+        15.990966459397224,
+        15.765204574455266,
+        15.9346015719221
+      ]
+    },
+    {
+      "seed": 43,
+      "radius": 0.8,
+      "arm": "A",
+      "growth": 0.35,
+      "seal": "89ade26032fa6bf2cc487f9437629e6d305bfa2d52fe32d2216bb60518fcd1fe",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.2
+      ],
+      "refit": false,
+      "conflict": false,
+      "ms": 72.595369,
+      "peak_kib": 32952,
+      "bytes": 371061,
+      "valid": true,
+      "mesh": "6c49b16a1ae15fc752867ea2c46cbb25920561714872c37e75fbad31336250bb",
+      "wall": 0.9896707999999999,
+      "margin_mm": 30.363654222928485,
+      "shape_mm": 0.8150492391292147,
+      "effective_mm": 0.8150492391292147,
+      "surface_mm": 0.7984368316241441,
+      "probe_mm": [
+        -0.07112838576715796,
+        -0.2968902707091159,
+        -0.12749327324228232
+      ]
+    },
+    {
+      "seed": 43,
+      "radius": 0.8,
+      "arm": "B",
+      "growth": 0,
+      "seal": "e90e7daa1a1c6ce2c2140010d2811ae4435c0201f56cea05db9f33953b3cb125",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.2
+      ],
+      "refit": false,
+      "conflict": false,
+      "ms": 70.010852,
+      "peak_kib": 32744,
+      "bytes": 371052,
+      "valid": true,
+      "mesh": "6c49b16a1ae15fc752867ea2c46cbb25920561714872c37e75fbad31336250bb",
+      "wall": 0.9896707999999999,
+      "margin_mm": 30.363654222928485,
+      "shape_mm": 0.8150492391292147,
+      "effective_mm": 0.8150492391292147,
+      "surface_mm": 0.7984368316241441,
+      "probe_mm": [
+        -0.07112838576715796,
+        -0.2968902707091159,
+        -0.12749327324228232
+      ]
+    },
+    {
+      "seed": 43,
+      "radius": 1.19,
+      "arm": "A",
+      "growth": 0.35,
+      "seal": "033f022019616999eba78430f780cb9f519e00bb09836fb3c425bcc97ef9e224",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.3526820885091246
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 117.036588,
+      "peak_kib": 34328,
+      "bytes": 376080,
+      "valid": true,
+      "mesh": "8938e9af59c39e076ce6189b4bec50000d990e5df079c13a3bc074db9e7d949e",
+      "wall": 0.9847633999999998,
+      "margin_mm": 9.832621559034596,
+      "shape_mm": 10.751617110858406,
+      "effective_mm": 0.807211715621575,
+      "surface_mm": 0.9037442973715837,
+      "probe_mm": [
+        13.310882428599818,
+        13.08512054365786,
+        13.254517541124693
+      ]
+    },
+    {
+      "seed": 43,
+      "radius": 1.19,
+      "arm": "B",
+      "growth": 0.05268208850912459,
+      "seal": "763af78e2e1d2c1ca3ef2b55c2d3b67a4ab34c6eebd2b50eb810402c840be6d7",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.2526820885091245
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 123.407691,
+      "peak_kib": 34204,
+      "bytes": 377345,
+      "valid": true,
+      "mesh": "b03d730271e3454271bbc25dd49afa97517ac469ea637243e1029fc1f30033d0",
+      "wall": 0.9878196999999997,
+      "margin_mm": 1.0793575050882658,
+      "shape_mm": 3.6118474553146385,
+      "effective_mm": 0.803470630142348,
+      "surface_mm": 0.8461324173383022,
+      "probe_mm": [
+        4.557618374653488,
+        4.33185648971153,
+        4.501253487178364
+      ]
+    },
+    {
+      "seed": 43,
+      "radius": 1.32,
+      "arm": "A",
+      "growth": 0.35,
+      "seal": "51eff4609e5703d5262c13ed1a95ed4457dd079462c416a9d1473edc3959823d",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.4829610257140737
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 119.265129,
+      "peak_kib": 33788,
+      "bytes": 375088,
+      "valid": true,
+      "mesh": "10bdee3f0a4bbe7fc6a07d35693bd24214d98eb33ec6a2cf7a4a574ae7c484df",
+      "wall": 0.9814870999999998,
+      "margin_mm": 9.907935140845217,
+      "shape_mm": 19.83492375617602,
+      "effective_mm": 0.7685169604628737,
+      "surface_mm": 0.9548024700562208,
+      "probe_mm": [
+        24.690543836497408,
+        24.46478195155545,
+        24.634178949022285
+      ]
+    },
+    {
+      "seed": 43,
+      "radius": 1.32,
+      "arm": "B",
+      "growth": 0.1829610257140737,
+      "seal": "cc4c092e2e3e302ea3403a0dea83a3869fe336131e507aff6cf6a294d5b6e5df",
+      "status": "PASS",
+      "reason": null,
+      "axes": [
+        2.8,
+        1.3829610257140736
+      ],
+      "refit": true,
+      "conflict": true,
+      "ms": 142.48417,
+      "peak_kib": 34060,
+      "bytes": 375289,
+      "valid": true,
+      "mesh": "fa8f111c81c8bf25ce12f57177067fc3d45cc183f8262b60259fd2b6ff1ef28d",
+      "wall": 0.9839384,
+      "margin_mm": 1.1876929115976487,
+      "shape_mm": 12.906329462697757,
+      "effective_mm": 0.7932178545484038,
+      "surface_mm": 0.9302124147216873,
+      "probe_mm": [
+        15.97030160724984,
+        15.744539722307882,
+        15.913936719774716
+      ]
+    },
+    {
+      "seed": 17,
+      "radius": 1.19,
+      "arm": "locked",
+      "growth": 0,
+      "seal": "100c4cd3da7fbb293d4d877f4a26fe82f52d5329af510b91265c3e86475e387d",
+      "status": "FAIL",
+      "reason": "pin clearance conflict",
+      "axes": [
+        2.8,
+        1.2
+      ],
+      "refit": false,
+      "conflict": false,
+      "ms": 65.310602,
+      "peak_kib": 32440,
+      "bytes": 62627
+    },
+    {
+      "seed": 17,
+      "radius": 1.19,
+      "arm": "limited",
+      "growth": 0.35,
+      "seal": "f36dd505cfa0af1ef5fe6b69785a72aa03f119c3dd2dd264bb3aa2613f33048f",
+      "status": "UNVERIFIED",
+      "reason": "collision test budget exhausted",
+      "axes": [
+        2.8,
+        1.2
+      ],
+      "refit": false,
+      "conflict": false,
+      "ms": 34.991089,
+      "peak_kib": 29664,
+      "bytes": 57506
+    }
+  ]
+}

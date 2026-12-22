@@ -86,7 +86,7 @@ def generate(seed, radius, name, negative=None):
         if not any(x["status"] == "PASS" for x in rows):
             corruptions(folder, seal, req)
     else:
-        # Rejected generations have no field/mesh. No DB may be created.
+        # A diagnostic field may remain, but no accepted mesh. No DB may be created.
         verify(folder, seal, req, name, "invalid candidate path")
     with (out/"cases.jsonl").open("a") as stream:
         print(json.dumps(row), file=stream)
