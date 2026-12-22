@@ -42,5 +42,6 @@ AL-1.3 §5.7 新增個體發育與定義來源，延續 §5.6。R4x、R4y 已在
 - [WP-D／R5c](docs/R5C_RESULTS.md) Linux 程序資源探針，42 項合成控制通過；兩機真實混合 cgroup 均只回 `partial`、不給 RAM 建議。純 v2 的有限父子正例仍只在夾具；不可拿 12/8 的 affinity 上界或整機 MemAvailable 做資源預留。
 - [WP-D／R5d](docs/R5D_RESULTS.md) 兩台皆能映射自身 v1 CPU/RAM 控制器，均未見有限 cap；有限父層真機正例 0/2。僅可見限制，不發預算、未測強制執行。
 - [WP-D／R5e](docs/R5E_RESULTS.md) 同一雙檔世代從第 1 個 epoch 真正移至第二台 CPU，下一個 epoch 的四個配對比較各 25 組逐值精確；盲傳、分片復原與原 loader 已核。僅一世代、兩個 x86 CPU 環境，不證 GPU、任意硬體、半批或整體 R5。
+- [WF3b-6a](docs/WF3B_6A_RESULTS.md) 固定實體夾持下，兩個矩形製造例通過局部數值檢查；三個舊套筒同格 A→B 的場量有小幅改變，不能解除第五輪 2h/h 的 0/3 HOLD。第二機缺既有開發依賴，未跑；獨立 h/2 仍需先核幾何與資源。
 - 本機 GTX 1080 Ti，R4a 採 CPU FP64。沙箱內 Starlette TestClient 卡在 asyncio，另用主機 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 bash scripts/test_cuda.sh 完整回歸 434 passed、9 warnings。CUDA 測試通過不等於本輪模型已做 GPU 品質驗收。
 - 已授權工作站的 RTX PRO 6000 通過 CUDA 核心、PyTorch FP32、BF16 與權重還原小測。2080 Ti 啟動報供電不足、Xid 140，雙卡未通過。工作站研究只用驗明的 PRO GPU，透過指定專案根目錄下 bin/cuda 執行。遠端檔案、環境、暫存與結果均留指定目錄，不修改 base，不公開登入資訊。單卡煙霧測試不替代專案驗收。
