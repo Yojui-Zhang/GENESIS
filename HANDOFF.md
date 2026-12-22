@@ -4,7 +4,7 @@
 
 ## 目前位置
 
-**Phase 3 三個分項已由發起人委託的原生 Dot 實機審查通過**：[原規格](docs/OWNER_REVIEW.md)、[新 GUI 畫面、原始收據及獨立裁決](docs/PHASE3_DOT_REVIEW_RESULTS.md)。只終止原 Demo 待審，不能把拒絕／未知改稱通過。[B41a 局部證與 60 列覆核](docs/G2_B41A_RESULTS.md)：3/3 原兩端合格列仍缺全程結論，B41 HOLD；不開 B42，不推送。
+**Phase 3 三個分項已由發起人委託的原生 Dot 實機審查通過**：[原規格](docs/OWNER_REVIEW.md)、[新 GUI 畫面、原始收據及獨立裁決](docs/PHASE3_DOT_REVIEW_RESULTS.md)。只終止原 Demo 待審，不能把拒絕／未知改稱通過。[B41a 固定軸](docs/G2_B41A_RESULTS.md)、[B41b 子樹整段盒](docs/G2_B41B_RESULTS.md)均有真局部證；B41b 的 27 個合成控制在兩機重現，但原機 3/3 兩端合格列仍缺全程結論。B41 HOLD；不開 B42，不推送。
 
 AL-1.3 §5.7 新增個體發育與定義來源，延續 §5.6。R4x、R4y 已在兩台主機依各自協議獨立核對；R4y 重現隱藏共因誤修、未升級，下一步見研發計畫 R4，外部年齡標籤不得直接影響能力。接續先核對 git status -sb、git log -4 --oneline、git diff --stat 及 git ls-remote origin refs/heads/main。保護本機 workspace/reuse 下的來源及不可覆寫結果。
 
