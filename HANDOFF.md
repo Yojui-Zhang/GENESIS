@@ -45,5 +45,6 @@ AL-1.3 §5.7 新增個體發育與定義來源，延續 §5.6。R4x、R4y 已在
 - [WP-D／R5f](docs/R5F_RESULTS.md) 兩機各實測 1 萬筆 C3：2,720,000 B history、4,240,000 B 邏輯輸入、3,360,000 B 輸出；非整機或一萬個即時物件。本機兩個 32 筆分支工作窗差 8,192 UTF‑8 B、各自完整 56 事件可重播；隔離原生額度拒選用快取時不失因果。第二機未驗 Runtime／原生額度；不升級 G5 或排程。
 - [WF3b-6a](docs/WF3B_6A_RESULTS.md) 固定實體夾持下，兩個矩形製造例通過局部數值檢查；三個舊套筒同格 A→B 的場量有小幅改變，不能解除第五輪 2h/h 的 0/3 HOLD。第二機缺既有開發依賴，未跑；獨立 h/2 仍需先核幾何與資源。
 - [WF3b-6b](docs/WF3B_6B_RESULTS.md) 新合成有孔薄壁域兩臂各 15/15 幾何門通過，有一個可證的新中央 P1 帽；未做任何力學／舊件或第二機，原全件 0/3 及固定劣質面仍 HOLD。
+- [G1a](docs/G1A_RESULTS.md) 四類新語意盲題：原模型已確認 4/16、1 逾時未知，LoRA 1/16；兩格皆對分別 1/8、0/8。51 項工程控制非語意樣本。正式 G1 未驗收；維持現有管線，不重訓或調整既有題。
 - 本機 GTX 1080 Ti，R4a 採 CPU FP64。沙箱內 Starlette TestClient 卡在 asyncio，另用主機 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 bash scripts/test_cuda.sh 完整回歸 434 passed、9 warnings。CUDA 測試通過不等於本輪模型已做 GPU 品質驗收。
 - 已授權工作站的 RTX PRO 6000 通過 CUDA 核心、PyTorch FP32、BF16 與權重還原小測。2080 Ti 啟動報供電不足、Xid 140，雙卡未通過。工作站研究只用驗明的 PRO GPU，透過指定專案根目錄下 bin/cuda 執行。遠端檔案、環境、暫存與結果均留指定目錄，不修改 base，不公開登入資訊。單卡煙霧測試不替代專案驗收。
