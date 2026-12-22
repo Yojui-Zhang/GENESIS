@@ -4,7 +4,7 @@
 
 ## 目前位置
 
-主控台已決定以 main 整合至 `2e54879` 的研究紀錄，原暫停推送安排結束。[當前里程碑與否決條件](PROJECT_PLAN.md#主線決策--r6-第一個整合里程碑) 管近期順序。[R6 同件整合](docs/R6_LIVE_RESULTS.md) 已限定通過。先看[啟動方式](docs/STUDIO.md)。程式 2c0b9a6，確認組 live-S32BI6px，實拍 phase3-B6mS8v7B。**接續 G2 同件造物品質**，[R7](docs/R7_GROWTH_RESULTS.md) 保形配對通過，額外裕度下降。[R8](docs/R8_OFFSET_RESULTS.md) 偏心確認組完成，維持 A，[R9](docs/R9_MOUTH_RESULTS.md) 已定位孔口缺測，接續診斷有效孔深及粗場與抽面差異。B42 不開。
+主控台已決定以 main 整合至 `2e54879` 的研究紀錄，原暫停推送安排結束。[當前里程碑與否決條件](PROJECT_PLAN.md#主線決策--r6-第一個整合里程碑) 管近期順序。[R6 同件整合](docs/R6_LIVE_RESULTS.md) 已限定通過。先看[啟動方式](docs/STUDIO.md)。程式 2c0b9a6，確認組 live-S32BI6px，實拍 phase3-B6mS8v7B。**接續 G2 同件造物品質**，[R7](docs/R7_GROWTH_RESULTS.md) 保形配對通過，額外裕度下降。[R8](docs/R8_OFFSET_RESULTS.md) 偏心確認組完成，維持 A，[R9](docs/R9_MOUTH_RESULTS.md) 已定位孔口缺測，[R10](docs/R10_DEPTH_RESULTS.md) 確認 40/48 首次不足位置在理想開孔時已偏薄。接續明示深度的局部支撐，保留 43 號邊界案例。B42 不開。
 
 [WF2-L1 結果](docs/WF2_DISK_HISTORY_RESULTS.md) · 協議 610dd1c、程式 14e9a1b。已核對原機 36,000 筆實檔提交與外部回執，四項限定通過。保留原庫與副本，不重開正式樣本。第二機預檢缺開發標頭，零正式寫入。跨後端已盤點，尚無等價重播證據。
 

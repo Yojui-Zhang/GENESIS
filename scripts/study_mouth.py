@@ -41,14 +41,14 @@ def meridian(vertices, faces, angle):
     return heights.min(), heights.max(), segments
 
 
-def trace(vertices, faces):
+def trace(vertices, faces, levels=LEVELS):
     angles = np.arange(128)*np.pi/64
-    hits = np.full((len(LEVELS), len(angles), 2), np.nan)
+    hits = np.full((len(levels), len(angles), 2), np.nan)
     counts = np.zeros(hits.shape[:2], dtype=int)
     bounds = np.zeros(hits.shape[:2])
     for j, angle in enumerate(angles):
         low, high, segments = meridian(vertices, faces, angle)
-        for i, level in enumerate(LEVELS):
+        for i, level in enumerate(levels):
             bounds[i, j] = max(low-level, level-high)
             a, b = segments.transpose(1, 0, 2)
             take = (a[:, 1] > level) != (b[:, 1] > level)
