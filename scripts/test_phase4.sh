@@ -48,6 +48,8 @@ elif [[ $# == 1 && $1 == --receipt-allocation ]]; then
     study=study_receipt_allocation
 elif [[ $# == 1 && $1 == --receipt-bias ]]; then
     study=study_receipt_bias
+elif [[ $# == 1 && $1 == --receipt-cross-calibration ]]; then
+    study=study_receipt_cross_calibration
 elif (( $# )); then
     exit 2
 fi
