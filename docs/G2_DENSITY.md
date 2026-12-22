@@ -425,3 +425,5 @@ d=$(mktemp -d workspace/p24/replay-XXXXXX)
 ### B41 暫停紀錄 · 未通過
 
 `workspace/p25/b41.json` SHA-256 a8dab582f4b84650ea151fb7341bd0945034c95806b391b45214ab7687538f54，54.83 秒。60 次依原版、終點、區間順序，54 次皆 FAIL，3 次 PASS / PASS / UNVERIFIED，3 次皆 UNVERIFIED。間距不足不等於實際自交。B38 重播 300 項符合預期，B39、40 合成各 60 項通過。243 測試通過。保留 p20、p22、p25、種子 17/29/43 與未套用 QEF 的合法基準。等待 Demo 評閱後再決定層內間距與預算未知如何處理。未啟動 B42。
+
+受委託的 [Phase 3 三頁 Demo 審查](PHASE3_DOT_REVIEW_RESULTS.md)已完成。[B41a](G2_B41A_RESULTS.md) 是保留原 10 μm／500 萬次／15 秒的獨立診斷：合成 19 項通過，歷史 54 個起點違規、3 個雙端合格但全程未知、3 個全未知均未改。沒有新增全程淨空，也未啟動 B42。

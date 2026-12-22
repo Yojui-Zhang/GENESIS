@@ -38,7 +38,7 @@
 
 ## 當前基準及下一個驗證問題
 
-[WF0 → WF1 → E6 → WF2 及補驗](docs/WORLD_REVIEW.md) 已支持架構責任分離。[Studio 雙視角與重力分支](docs/STUDIO.md) 仍為限定原型。保留 E5 a7c619c、WF2 4ecfa72 及補驗 7f0c140。E6 只驗同族尺寸，未完成跨族確認。G2 P0-C / WP-C 的 B41 仍未通過，原預設與安全負例不得移除。
+[WF0 → WF1 → E6 → WF2 及補驗](docs/WORLD_REVIEW.md) 已支持架構責任分離。[Studio 雙視角與重力分支](docs/STUDIO.md) 仍為限定原型。保留 E5 a7c619c、WF2 4ecfa72 及補驗 7f0c140。E6 只驗同族尺寸，未完成跨族確認。G2 P0-C / WP-C 的 B41 仍未通過，原預設與安全負例不得移除。[B41a](docs/G2_B41A_RESULTS.md) 的 10,429 張局部證未改變 60 列任何狀態。
 
 | 順序 | 研究問題與對照 | 進入下一步所需證據 |
 |---|---|---|
