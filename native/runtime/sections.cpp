@@ -5,6 +5,9 @@
 #include <chrono>
 #include <iostream>
 #include <utility>
+#ifdef GENESIS_DEPTH_STUDY
+#include "section_repair.hpp"
+#endif
 
 namespace sections {
 using JsonV=Json::Value;
@@ -145,6 +148,9 @@ void evaluate(Models& model,Field solid,const Spec& spec,const Gauge& gauge,cons
 
 int main(int argc,char** argv) try {
     using namespace sections;
+#ifdef GENESIS_DEPTH_STUDY
+    if(argc>1 && std::string(argv[1])=="--repair") return repair(argc,argv);
+#endif
     const bool seal=argc==6 && std::string(argv[5])=="--receipt";
     check(argc==5 || seal,"genesis-sections MODEL_DIR MANIFEST_SHA256 REQUEST.json NEW_DIRECTORY [--receipt]");
     const auto start=Clock::now();
