@@ -1,0 +1,37 @@
+{
+  "A1_execution_authority": false,
+  "A2_execution_authority": false,
+  "P1F_formal_slots_used": 0,
+  "charged_bytes": 68874493,
+  "charged_wall_s": 321.6165673850244,
+  "conservative_charges": {
+    "all_integration_changed_file_logical_bytes_before_this_note": 291379,
+    "note": "root reserve is a conservative charge, not measured runtime; all public final file bytes counted again to avoid undercounting overlap with N/Q source/prereg; covers root receipts, copied public blobs, static work, documentation, and budget file. Both phases serial; do not sum their RSS peaks.",
+    "root_storage_reserve_bytes": 67108864,
+    "root_time_reserve_s": 300
+  },
+  "evidence": {
+    "N_session_sha256": "a2e5d9898926b1a1d6dc089a9bddf38eacda23a29a5e4db387bb38211356d198",
+    "Q_outer_sha256": "782149937e7efc0d7a0e09a3ff90f2df2189850a6f0adf39efb98f16b1ca75d5",
+    "root_close_sha256": "757ea77cb2055aa91bb0f30955f23cf42188b4c11d41ddd85d5d9dc4a54e0165"
+  },
+  "limits": {
+    "cpu": 2,
+    "new_bytes": 536870912,
+    "rss_bytes": 4294967296,
+    "wall_seconds": 3600
+  },
+  "observed": {
+    "N_allocated_plus_all_source_bytes": 1261258,
+    "N_external_wall_s": 20.76,
+    "N_peak_rss_sampled_bytes": 339951616,
+    "Q_allocated_with_directory_reserve_bytes": 212992,
+    "Q_conservative_peak_upper_bound_bytes": 112308224,
+    "Q_outer_wall_s_before_receipt": 0.8565673850243911,
+    "Q_sampled_peak_bytes": 32567296
+  },
+  "remaining_new_bytes_upper": 467996419,
+  "remaining_wall_s_upper": 3278.3834326149754,
+  "schema": "R15_A0_CLOSED_CONSERVATIVE_BUDGET",
+  "scope": "A0 only; eligibility for A1 must be separately adjudicated"
+}
