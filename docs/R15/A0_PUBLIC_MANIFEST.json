@@ -1,0 +1,28 @@
+{
+  "decision": "684f9e038d6d1fe04c387cd6e363b62b68cf8282",
+  "files": {
+    "docs/R15/A0_NATIVE_CANDIDATE.md": "d9d5347824690fe743aeeb671b833104d8df74c31b88ae14579c6840047b4049",
+    "docs/R15/A0_NATIVE_LEASE_REVIEW.md": "fc032d91ea38cee4eed1e2a0ed3ad790b1052bddb67987c44bcf32cc3cc9b134",
+    "docs/R15/A0_NATIVE_N1_RETURN.md": "aa39f4e1f8944f6254d02f676c2890a49f4b44d116e53342db4e4be7473c4844",
+    "docs/R15/A0_Q1_PUBLIC_RESULTS.json": "a07b642fc21523039ca51d36d1347d402c2d1b45f34cf18cb3eee26a9bcddbb3",
+    "docs/R15/A0_Q1_PUBLIC_SELFCHECK.json": "cfc0fea1ae38dca1d4c852e08f67eb928a76d099eb3a46b8088a78a4a351128c",
+    "docs/R15/A0_Q1_RESULTS.md": "0e04f5e359979ef4dccfd9d85519a4665837f08b20e1ca86a8e796e03b79c1c7",
+    "docs/R15/A0_Q_TOOL.md": "36393978e5a9547efd83c275cc43442e8557a3e559bff395f538e8f38dbc608f",
+    "docs/R15/A0_RESULT_DECISION.md": "aec23ea84d6e03760f6588fde74aa28556dc524b2ad459a6f38ee8fff64aab76",
+    "native/world/r15_a0_native.cpp": "d61fa28ddd29343b319428ce39fd360c675f10727c335691659a0333d5117d1b",
+    "native/world/r15_a0_native_io.hpp": "9b23e4f1cd4e62e7639a8e1ed522d888a8f0d469b0b2a2c33b636085c2778754",
+    "native/world/r15_a0_native_journal.hpp": "ce43935a2dbfce3b20b2768561c324097a7aa2e8ac4b814f1d7559149926a439",
+    "native/world/r15_a0_policy.cpp": "dd9043b677b533fb6acce22a52e19c529450029e8f4281653d07f8b5874bfcc8",
+    "scripts/r15_a0_native_build.sh": "77a5d0276d6af071c49bf7cc890af34e1dfb3c45ef466bcef88b37585be7f0da",
+    "scripts/r15_a0_native_session.py": "01eab7604db2fbdaa39ee0efccbb8c79315c1702184fd6e9a0ec1ab2ca504c90",
+    "scripts/r15_a0_oracle.py": "76f6cce45998859e628c9c3c5d99616253012f33e0a503d46bc2934577ff4d1b",
+    "scripts/r15_a0_q_envelope.py": "453d520cd56a647447f11bfa3e24b0996d2c38db740b7b178ef9819fd1abe407",
+    "tests/test_r15_a0_native.py": "44d391e42848978b25771c1f1f27384481439a5f69d1db272244813c7c4bda74"
+  },
+  "results_n": "f584fe14eacdb493d08fdfdba57e30db23bd607e",
+  "results_q": "f38f41b8636e1fa8b4a204faf99a1cb0c556d583",
+  "schema": "R15_A0_APPROVED_PUBLIC_FINAL_BLOBS",
+  "scope": "A0 research-only; private expected files and raw original artifacts excluded",
+  "source_n": "40e9a2083efeed3d9341bc050b50be15af3dc274",
+  "source_q": "d2a0161f8662803c71aa0097f789c4c45a1b37bb"
+}

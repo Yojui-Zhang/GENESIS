@@ -1,0 +1,1654 @@
+{
+  "schema": "R15_A0_Q1_PUBLIC_RECEIPT_V1",
+  "scope": "public toy A0 engineering only; single preregistered run; no model-training, causal identification or external gate release",
+  "result": "PASS_PUBLIC_A0_ONLY",
+  "science_claim": false,
+  "A1": "NOT_RUN",
+  "P1F": "NOT_RUN",
+  "contract": {
+    "joint_design_git": "c6c61328f6e7f4a17e526aea9bb5bb08370187af",
+    "public_native_abi_git": "5a37b0c46833c18c9392b7c1dc294dcab5eeb3f3",
+    "fixture_protocol_git": "d6a4ca56f3e7e42eb97d1f35a504509b8ba095ec",
+    "native_executable_source_git": "40e9a2083efeed3d9341bc050b50be15af3dc274",
+    "independent_oracle_git": "d2a0161f8662803c71aa0097f789c4c45a1b37bb",
+    "public_fixture_sha256": "8376a7f2498e824c837c22f23c419a43e5a1b04db8befc2756ad86ba5cf270a9",
+    "precommitted_q_op_ledger_digest_only": "53fabcdd67c72750d7eec63d5da6ddcbf974396184e278fef99a71b335bde7da",
+    "q_numerical_output_digest_only": "0907fadf180625b92566ce77d6b1e7d11cf6c571e3baa67d3faef2721ad62a0a",
+    "q_evaluator_sha256": "76f6cce45998859e628c9c3c5d99616253012f33e0a503d46bc2934577ff4d1b",
+    "q_resource_envelope_sha256": "453d520cd56a647447f11bfa3e24b0996d2c38db740b7b178ef9819fd1abe407",
+    "actual_inputs_available_to_actor": "one fixed 16-byte observation; 4-byte bounded action; headless local simulation; unknown=-1, early=-2; no private ledger supplied"
+  },
+  "denominators": {
+    "cases": 20,
+    "original_sqlite_databases": 20,
+    "init": 20,
+    "operations": 223,
+    "total_trace_rows": 243,
+    "actual_by_status": {
+      "OK": 222,
+      "REJECT": 20,
+      "REPLAY": 1
+    },
+    "actual_by_op_and_status": {
+      "init": {
+        "OK": 20
+      },
+      "read": {
+        "OK": 34,
+        "REJECT": 3
+      },
+      "reopen": {
+        "OK": 20
+      },
+      "replay": {
+        "OK": 20
+      },
+      "sense": {
+        "OK": 8,
+        "REJECT": 6
+      },
+      "step": {
+        "OK": 120,
+        "REJECT": 11,
+        "REPLAY": 1
+      }
+    },
+    "judgement_by_row": {
+      "FAIL": 0,
+      "NOT_RUN": 0,
+      "PASS": 243,
+      "UNKNOWN": 0
+    },
+    "errors": 0,
+    "native_policy_calls": 43,
+    "separate_fault_policy_calls_not_in_243": 2,
+    "q_policy_or_solver_calls": 0,
+    "unaccounted_rows": 0
+  },
+  "numeric_ABS_gate": {
+    "tolerance_per_reported_quantity": 1e-12,
+    "raw_result_max_abs_by_SI_quantity": {
+      "position_m": 0.0,
+      "velocity_m_s": 0.0,
+      "signed_impulse_N_s": 0,
+      "cumulative_unsigned_effort_N_s": 0.0,
+      "work_J": 0.0,
+      "work_minus_delta_kinetic_energy_J": 0.0
+    },
+    "no_normalized_or_pooled_errors": true
+  },
+  "cross_case_results": {
+    "both_real_projections": "PASS",
+    "different_absolute_same_private": "PASS",
+    "different_hidden_unknown_same_private": "PASS",
+    "irrelevant_read_schedule": "PASS",
+    "mask_not_early": "PASS",
+    "same_prefix_and_different_second_action": "PASS",
+    "signed_and_later_force": "PASS"
+  },
+  "q_engineering_controls": {
+    "pass": 32,
+    "total": 32,
+    "per_control": {
+      "all_nonidentifiable_same": "PASS",
+      "changed_actor_receipt_size": "PASS",
+      "complete_order": "PASS",
+      "correct_row": "PASS",
+      "double_effect_on_retry": "PASS",
+      "duplicate_json_key": "PASS",
+      "early_data": "PASS",
+      "fake_private_hash": "PASS",
+      "forbidden_truth_read": "PASS",
+      "hand_computed_higher_mass": "PASS",
+      "hand_computed_lower_mass": "PASS",
+      "missing_db_or_trace": "PASS",
+      "missing_row": "PASS",
+      "nonfinite_json": "PASS",
+      "original_mock_sqlite": "PASS",
+      "parent_changed_by_spectator": "PASS",
+      "permuted_rows": "PASS",
+      "plausible_wrong_action": "PASS",
+      "private_tag_in_reserved": "PASS",
+      "repeated_key": "PASS",
+      "spurious_extra_wire_key": "PASS",
+      "sql_original_state_wrong": "PASS",
+      "sql_parent_tamper": "PASS",
+      "sql_payload_tamper": "PASS",
+      "unaccounted_effort": "PASS",
+      "wire_endian": "PASS",
+      "wrong_finite": "PASS",
+      "wrong_force_sign": "PASS",
+      "wrong_position": "PASS",
+      "wrong_projection": "PASS",
+      "wrong_receipt_source": "PASS",
+      "wrong_work": "PASS"
+    }
+  },
+  "actual_rejections": {
+    "FUTURE_READ": 2,
+    "UNSCHEDULED_SAMPLE": 1,
+    "BAD_BINDING": 8,
+    "BAD_AUTHORITY": 2,
+    "BAD_UNIT": 1,
+    "BAD_FORCE": 1,
+    "STALE_PARENT": 1,
+    "BAD_POLICY_TICK": 1,
+    "BAD_OP": 1,
+    "DUPLICATE_CONFLICT": 1,
+    "BUDGET_EXCEEDED": 1
+  },
+  "row_evidence": {
+    "fields": "Original trace order within each public case; i=-1 init. These are adjudicated observed row positions, not a source or release of the independent expected matrix.",
+    "per_case": {
+      "MassLow": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "MassHigh": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "Translation": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "Zero": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "PosForce": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "NegForce": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "LateForce": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "NoObserver": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "TwoObservers": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 8,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 9,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 10,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 11,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 12,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 13,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 14,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 15,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 16,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 17,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 18,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 19,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 20,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 21,
+          "op": "replay",
+          "result": "PASS"
+        },
+        {
+          "i": 22,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 23,
+          "op": "read",
+          "result": "PASS"
+        }
+      ],
+      "ReorderedViews": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 8,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 9,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 10,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 11,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 12,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 13,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 14,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 15,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 16,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 17,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 18,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 19,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 20,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 21,
+          "op": "replay",
+          "result": "PASS"
+        },
+        {
+          "i": 22,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 23,
+          "op": "read",
+          "result": "PASS"
+        }
+      ],
+      "OccludeSecond": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "OutOfRange": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "HiddenTwin": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "Delayed": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 8,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 9,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 10,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 11,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 12,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 13,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 14,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 15,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 16,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 17,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "Rejects": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 8,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 9,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 10,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 11,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 12,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 13,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 14,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 15,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 16,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 17,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 18,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 19,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 20,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 21,
+          "op": "sense",
+          "result": "PASS"
+        },
+        {
+          "i": 22,
+          "op": "read",
+          "result": "PASS"
+        },
+        {
+          "i": 23,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 24,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "EffortCap": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 8,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 9,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 10,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 11,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "ThresholdAt": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "ThresholdBelow": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "RangeAt": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ],
+      "RangeZero": [
+        {
+          "i": -1,
+          "op": "init",
+          "result": "PASS"
+        },
+        {
+          "i": 0,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 1,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 2,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 3,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 4,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 5,
+          "op": "step",
+          "result": "PASS"
+        },
+        {
+          "i": 6,
+          "op": "reopen",
+          "result": "PASS"
+        },
+        {
+          "i": 7,
+          "op": "replay",
+          "result": "PASS"
+        }
+      ]
+    }
+  },
+  "source_hashes": {
+    "canonical_before_root": "fe8921bf168158b13cb9d99c398ca659bf9ab1d785965e924c89964f6c9257ae",
+    "canonical_during_first_q_score": "fe8921bf168158b13cb9d99c398ca659bf9ab1d785965e924c89964f6c9257ae",
+    "canonical_after_q": "fe8921bf168158b13cb9d99c398ca659bf9ab1d785965e924c89964f6c9257ae",
+    "after_bytes_equal_root_original_manifest": true,
+    "changed_files": 0,
+    "db_file_sha256_by_public_case": {
+      "Delayed": "f798b6e09fd735752670b2f9bc3f416a172ea836e340c88511bc51ab4af39066",
+      "EffortCap": "fb7351f7aef2af16f93d329979b43ef7f9e0f387a98cdce37d5a3b5d07b3f05e",
+      "HiddenTwin": "f9c23bee316973dc7e6b2d74de597b37aa2a0f39d983b5b71108e3d1ce0bb95e",
+      "LateForce": "1c27c845eb8824fdaecdcedd6784be715b3ad62a24b4e06647e76a3931463032",
+      "MassHigh": "dd7d06656400d7b872adac186c288ead77f63f6831dae52c3ac012f932b46729",
+      "MassLow": "f798b6e09fd735752670b2f9bc3f416a172ea836e340c88511bc51ab4af39066",
+      "NegForce": "70a80b08b682404f5049c674673320f0811e0d9778f501e028db999384b1aad6",
+      "NoObserver": "f798b6e09fd735752670b2f9bc3f416a172ea836e340c88511bc51ab4af39066",
+      "OccludeSecond": "202a401acaa16c926648e6d2d07e5788b98e3ea06bd65e9445f39da7bbc63366",
+      "OutOfRange": "16668a5590ffa4b20b4cbb0ff6b7c72af360532754e6f38145d75accd95562cd",
+      "PosForce": "da9f6e9f79f09b20ebfb065a1645df8ca84a6c40d75173011058c9cb2c755baa",
+      "RangeAt": "8d8b852278ea174aecaa356b8b6827080f776d58627ae8a7f66c880695d5812d",
+      "RangeZero": "11fc1902886f5b7fe233b9f00a37b58ebb5194ff56d2989268764b0a312fb3ca",
+      "Rejects": "f0e566aa0ed18a9a391dad5c08efb918cc95d5cfcc08be4784c7eca075e4d847",
+      "ReorderedViews": "f798b6e09fd735752670b2f9bc3f416a172ea836e340c88511bc51ab4af39066",
+      "ThresholdAt": "2136e9df865a48b68c056e34aec0672cbfae7020b2055838c932f77013f4becf",
+      "ThresholdBelow": "6025d34a7da0dbd24ad705c399c15aaa5fad9c71bfd1f6603b7b1ff7c533fb1a",
+      "Translation": "d993ed97fae9445fb1a99c5bcf939f972d44723cd808c5b81b709eb54dcdcb53",
+      "TwoObservers": "f798b6e09fd735752670b2f9bc3f416a172ea836e340c88511bc51ab4af39066",
+      "Zero": "5eaf9e9df8a751b0e0cf973349b13319934ff7c8d5ab6a033d0cbcdaaaaae119"
+    },
+    "native_run_json": "6bc0f8042ad62ecc8bd50ca0ef7494f80ae9b80e8dc1fdded99fa74eb823f105",
+    "native_trace_jsonl": "339bb842c0ee1919a2b99452332fbf96f439ad1bb6ff49a88fcf6939e6f4c112",
+    "native_session": "a2e5d9898926b1a1d6dc089a9bddf38eacda23a29a5e4db387bb38211356d198",
+    "native_outer_manifest": "04f38cc490afe87f5a91701e35a608523b277d725a045797bf93221017ea1fcc",
+    "policy_binary": "7f39943dad07042faf8ec54c0b3389fb0f8143770ff88b31f5483b444b8ed8f7",
+    "world_binary": "1047693580bf0a6f8f4039cca65830afa0830f53625ac84b95e423c4dfbe13a6",
+    "q_original_outputs": {
+      "outer": "782149937e7efc0d7a0e09a3ff90f2df2189850a6f0adf39efb98f16b1ca75d5",
+      "controls": "cfc0fea1ae38dca1d4c852e08f67eb928a76d099eb3a46b8088a78a4a351128c",
+      "controls_receipt": "0f87a08f4b412d6b36d24d7ff9e5649961dd64f03cc8f27933684f848de4ec4e",
+      "comparison": "868b16c17713619fe601c5eced0db5e96a4087ead8d22837c810c7425b0c895d",
+      "score_receipt": "c0eea3646ebdd766acfe7bf484395b6c40551ef3024630fd4433ff8fdf7982e9",
+      "controls_stdout": "c75391361ff13386e883ff15a172689119d80e712f3e9674193259f5444b8572",
+      "controls_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "score_stdout": "124ec418360df36229d10995b4524136d0e454a55be618c5ef030a0e1b019751",
+      "score_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native_pre_session_raw_file_manifest": "ce0c7f7adc3746563d98067b91b5d294f9607ecaa5b7138944749d1cc333dbf7"
+  },
+  "captured_transport": {
+    "frames": 43,
+    "paired_bytes": 860,
+    "distinct_native_processes_reported": 43,
+    "all_ordinals_and_16_input_4_output_bytes_and_zero_exit_verified": true,
+    "raw_bytes_equal_ordered_trace_frames": true,
+    "frames_with_in_range_measurement": 36,
+    "frames_marked_unknown_no_measurement": 7,
+    "pending_frames_sent_to_policy": 0,
+    "audit_sense_receipts_only": {
+      "PENDING": 3,
+      "OK": 5
+    },
+    "live_transport_sha256": "1701b7a774b13b1d5d4141b3da95367b33db4328dde26aa48d3a5526720a52ba",
+    "live_process_ledger_sha256": "fa68a822b8db1770db2b42f06131010f2645036b3ef54a194725a185565530c6"
+  },
+  "mass_twins_measured": [
+    {
+      "case_id": "MassLow",
+      "mass_kg": 1,
+      "three_captured_calls": [
+        {
+          "acquired_tick": 0,
+          "decision_tick": 1,
+          "range_mm": 1500,
+          "in_hex": "0000000000000001000005dc00000000",
+          "out_hex": "000007d0",
+          "force_mN": 2000,
+          "committed_tick": 2,
+          "revision": 3,
+          "x_m": 0.25,
+          "v_m_s": 1
+        },
+        {
+          "acquired_tick": 2,
+          "decision_tick": 3,
+          "range_mm": 1250,
+          "in_hex": "0000000200000003000004e200000000",
+          "out_hex": "fffff830",
+          "force_mN": -2000,
+          "committed_tick": 4,
+          "revision": 5,
+          "x_m": 1,
+          "v_m_s": 0
+        },
+        {
+          "acquired_tick": 4,
+          "decision_tick": 5,
+          "range_mm": 500,
+          "in_hex": "0000000400000005000001f400000000",
+          "out_hex": "fffff830",
+          "force_mN": -2000,
+          "committed_tick": 6,
+          "revision": 7,
+          "x_m": 0.75,
+          "v_m_s": -1
+        }
+      ]
+    },
+    {
+      "case_id": "MassHigh",
+      "mass_kg": 2,
+      "three_captured_calls": [
+        {
+          "acquired_tick": 0,
+          "decision_tick": 1,
+          "range_mm": 1500,
+          "in_hex": "0000000000000001000005dc00000000",
+          "out_hex": "000007d0",
+          "force_mN": 2000,
+          "committed_tick": 2,
+          "revision": 3,
+          "x_m": 0.125,
+          "v_m_s": 0.5
+        },
+        {
+          "acquired_tick": 2,
+          "decision_tick": 3,
+          "range_mm": 1375,
+          "in_hex": "00000002000000030000055f00000000",
+          "out_hex": "000007d0",
+          "force_mN": 2000,
+          "committed_tick": 4,
+          "revision": 5,
+          "x_m": 0.75,
+          "v_m_s": 1
+        },
+        {
+          "acquired_tick": 4,
+          "decision_tick": 5,
+          "range_mm": 750,
+          "in_hex": "0000000400000005000002ee00000000",
+          "out_hex": "fffff830",
+          "force_mN": -2000,
+          "committed_tick": 6,
+          "revision": 7,
+          "x_m": 1.625,
+          "v_m_s": 0.5
+        }
+      ]
+    }
+  ],
+  "supplementary_SQL_transaction_fault": {
+    "in_scientific_rows": false,
+    "scope": "separate native engineering challenge after INSERT before COMMIT; read existing evidence only",
+    "case_count": 1,
+    "status": "PASS",
+    "fault_reason": "TXN_FAULT_INJECTED",
+    "retry_status": "OK",
+    "repeat_status": "REPLAY",
+    "transaction_views": {
+      "before": {
+        "visible_rows": 2,
+        "request_present": false,
+        "revision": 2,
+        "tick": 1
+      },
+      "tentative_writer": {
+        "visible_rows": 3,
+        "request_present": true,
+        "revision": 3,
+        "tick": 2
+      },
+      "concurrent_reader": {
+        "visible_rows": 2,
+        "request_present": false,
+        "revision": 2,
+        "tick": 1
+      },
+      "after_rollback": {
+        "visible_rows": 2,
+        "request_present": false,
+        "revision": 2,
+        "tick": 1
+      },
+      "after_reopen": {
+        "visible_rows": 2,
+        "request_present": false,
+        "revision": 2,
+        "tick": 1
+      },
+      "after_good": {
+        "visible_rows": 3,
+        "request_present": true,
+        "revision": 3,
+        "tick": 2
+      },
+      "after_repeat": {
+        "visible_rows": 3,
+        "request_present": true,
+        "revision": 3,
+        "tick": 2
+      }
+    },
+    "before_reader_rollback_reopen_exactly_equal": true,
+    "tentative_good_repeat_exactly_equal": true,
+    "native_calls_including_first_aborted_attempt": 2,
+    "original_fault_receipt_sha256": "62205551abaf0d5918981c709762f9107c4dd0d20d986f1ae8b29813173175b4",
+    "original_fault_database_sha256": "f0858ad704c211b84d669327f1b37a0c3fcc5bf396d52d4091eda033ecf070e6",
+    "original_fault_transport_sha256": "75fac5a43b606146b337af6c64abced598df47353c9fbe4c070bd1dbf85fa734",
+    "original_fault_process_sha256": "bc57fd0e1895ccb7f2019d77036cd13f88c78a7942ef29c1442463de635bcde0"
+  },
+  "first_q_resource_receipt": {
+    "exit": 0,
+    "no_retry": true,
+    "source_read_only": true,
+    "stage_exit_status": [
+      {
+        "mode": "selfcheck",
+        "returncode": 0,
+        "wall_s": 0.7081429329700768,
+        "sample_count": 45,
+        "evidence_sha256": "0f87a08f4b412d6b36d24d7ff9e5649961dd64f03cc8f27933684f848de4ec4e"
+      },
+      {
+        "mode": "score",
+        "returncode": 0,
+        "wall_s": 0.14750083000399172,
+        "sample_count": 10,
+        "evidence_sha256": "c0eea3646ebdd766acfe7bf484395b6c40551ef3024630fd4433ff8fdf7982e9"
+      }
+    ],
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "wall_s_before_final_receipt": 0.8565673850243911,
+    "outer_cpu_s": 0.10184399999999999,
+    "child_cpu_s": 0.254851,
+    "peak_sampled_tree_count_including_monitor": 2,
+    "peak_sampled_tree_rss_bytes": 32567296,
+    "conservative_whole_tree_rss_upper_bound_bytes": 112308224,
+    "limit_rss_bytes": 1073741824,
+    "limit_wall_s": 600,
+    "limit_new_bytes": 67108864,
+    "final_logical_bytes_excluding_directory_entries": 178896,
+    "final_allocated_bytes_including_root_and_child_directories": 212992,
+    "launcher_reported_final_allocated_bytes": 200704,
+    "lease_id": "R15-A0-Q1-20261223",
+    "lease_digest_as_delivered_by_root": "337c8cdbe31bf9f3cf4ea8cea83f4225e82817408e75736fd0e9ca5f453b4a0b"
+  },
+  "limitations": [
+    "A fixed hand-written policy on 20 public fixtures in one one-dimensional family. Not a learned world model, persistent-person identity, proof that a covert OS channel is impossible, novel-task transfer, M2, perception quality or formal release.",
+    "The numerical zeroes are for these dyadic states and SI quantities only. They are not external error bounds for other simulators, solvers or future states.",
+    "The rollback challenge demonstrates persistence isolation as observed by SQLite. The first tentative transaction did invoke the stateless policy process; no guarantee is made about arbitrary external side effects.",
+    "Control32 and fault1 never inflate the 243 original row denominator; multiple trace rows from one synthetic world are not independent statistical subjects."
+  ]
+}
