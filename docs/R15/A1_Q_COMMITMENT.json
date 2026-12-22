@@ -1,0 +1,88 @@
+{
+  "authority": {
+    "A2": "NOT_AUTHORIZED",
+    "design_only": true,
+    "formal_P1F_slots": 0,
+    "model_training": 0,
+    "native_policy_processes": 0,
+    "physics_or_fixture_execution": 0
+  },
+  "independent_expected_commitment_digest_only": {
+    "bytes": 128435,
+    "never_actor_input": true,
+    "not_in_git": true,
+    "schema": "R15_A1_Q_PRERUN_STATUS_TREE_V1",
+    "whole_file_sha256": "087c2918968d77163c95ca0da56bf0decc60c567c5b85b50b17f3f426328915c"
+  },
+  "neutral_input": {
+    "bytes": 107005,
+    "opaque_ids": 168,
+    "schema": "R15_A1_CASES_V1",
+    "whole_file_sha256": "c51d9d63258c700791d66e08d676764f79e596714a8a0e2fdc39f8c2998aecb0"
+  },
+  "pre_freeze_superseded_static_draft": {
+    "changes": {
+      "changed_cases_or_scores": 0,
+      "changed_physical_commands": 0,
+      "changed_public_fields": 2,
+      "field": "preferred_probe_sign",
+      "reason": "Both matched H, nominal B6 free coast followed by authorized zero. Set preference to minus to provide a complete visible same-preference free-control mate for each negative preferred-direction B7 coupon. Plus preferred already has free-coast mates. All before any native outcome. Original drafts retained locally."
+    },
+    "custodial_bytes": 128253,
+    "custodial_sha256": "18622c26e2a37be07f3ea0113931880446957b7334ac92f511257b3c130d3d14",
+    "public_bytes": 107003,
+    "public_sha256": "38fccf011aee24834ab6fce889d4637388d42bbedac1a1403863db9d3b5acdbe"
+  },
+  "prospective_denominators": {
+    "B1": 36,
+    "B2": 18,
+    "B3": 12,
+    "B4": 32,
+    "B5": 36,
+    "B5_policy_stage_invocations_if_complete": 108,
+    "B6": 30,
+    "B6_actually_registered_physical_paths": 30,
+    "B7": 4,
+    "actual_policy_process_invocations_if_complete": 504,
+    "counterfactual_physical_choices_per_latent_state": 15,
+    "goals_are_not_additional_independent_trials": true,
+    "initial_states_if_complete": 168,
+    "other_control_worlds": 132,
+    "physical_steps_if_complete": 840,
+    "physical_worlds": 168,
+    "regular_on_policy_economic_worlds": 36,
+    "total_committed_snapshots_if_complete": 1008
+  },
+  "public_native_contract_git": "d77a49bcf8c27f37b33b222c47864ad68fc7df94",
+  "public_native_original_design_git": "27d72ebea54fff801d136dcbe311eddff9df9055",
+  "q_design_git": "c215f20e541266e043f95dca02c01c58dbceed23",
+  "schema": "R15_A1_Q_DESIGN_COMMITMENT_V1",
+  "scope": "prospective static physical input and private adjudication commitment only",
+  "starting_research_git": "4bb708862d97ca0c8a8ad093af25942c2d135a51",
+  "strict_resource_reservations_not_leases": {
+    "N": {
+      "new_bytes": 134217728,
+      "peak_rss_bytes": 2147483648,
+      "wall_s": 1200
+    },
+    "Q": {
+      "new_bytes": 67108864,
+      "peak_rss_bytes": 1073741824,
+      "wall_s": 600
+    },
+    "all_serial": true,
+    "initial_remaining_after_A0": {
+      "new_bytes": 467996419,
+      "shared_peak_rss_bytes": 4294967296,
+      "simultaneous_cpu": 2,
+      "wall_s": 3278.3834326149754
+    },
+    "no_release": true,
+    "root": {
+      "new_bytes": 67108864,
+      "peak_rss_bytes": 2147483648,
+      "wall_s": 300
+    },
+    "static_bytes_also_count": true
+  }
+}

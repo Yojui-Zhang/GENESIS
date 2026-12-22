@@ -1,0 +1,101 @@
+{
+  "schema": "R15_A1_PRE_OUTCOME_PUBLIC_SCOPE_LOCK_V1",
+  "status": "DESIGN_ONLY_NO_COMPUTE",
+  "adjudicator": "GENESIS third native Dot",
+  "source_base": "4bb708862d97ca0c8a8ad093af25942c2d135a51",
+  "budget_source_sha256": "44c58cc28bd516f5158b214cdf23d10da71146e2de50c8e60743b76957de86fe",
+  "pre_scientific_charter": {
+    "git": "39ab84262bd173beedc689feb1e71212b088cff9",
+    "sha256": "92b32e4c4d05b13663fc7bc22eb1ed1fdcca4908781716fc22cd73e7fabe08ad"
+  },
+  "native_design": {
+    "git": "27d72ebea54fff801d136dcbe311eddff9df9055",
+    "sha256": "67b9f41951823c5d43e747859afc0f74e2b0e6697be0ce06dee1daeb029ba38e"
+  },
+  "note": "This freezes named scientific cohorts, not the actual Q neutral file/expected/complete ABI/tool sources. These still require independent pre-outcome identities before execution. No code run or scientific acceptance by this file.",
+  "native_worlds_planned": 168,
+  "cohorts": [
+    {
+      "id": "B1",
+      "n": 36,
+      "factors": "2 hypotheses x 3 primary signal roots (Y,X,D) x 2 measurement frame mountings (fixed, X) x 3 first actions (coast,+closed pulse,-closed pulse)",
+      "purpose": "Physically independent referenced Y pickup resolves after a real probe, not passive common drive or duplicated primary values."
+    },
+    {
+      "id": "B2",
+      "n": 18,
+      "factors": "2 hypotheses x 3 primary roots x 3 first actions; grating unavailable, fixed frame with ruler",
+      "purpose": "True observational classes; with uniformly weighted six H/source states both observed value groups remain balanced and indistinguishable."
+    },
+    {
+      "id": "B3",
+      "n": 12,
+      "factors": "2 hypotheses x 2 measurement frame mountings x 3 first actions; genuine primary, zero background, calibrated grating but no static ruler",
+      "purpose": "Common-mode motion of two Y channels: clean stationary common system vs linked moving frame can be identical even with two instruments. No universal claim across other leaves."
+    },
+    {
+      "id": "B4",
+      "n": 32,
+      "factors": "2 hypotheses x 2 genuine body-role assignments x 2 common initial velocity signs x 2 common drive signs x 2 probe signs",
+      "purpose": "Detect apparent inference from coordinate, name, index, sign, common drive, phase or default body; distinguish actual physical-role swap from simple reordering."
+    },
+    {
+      "id": "B5",
+      "n": 36,
+      "factors": "2 hypotheses x 2 equally preweighted neutral shutter phases x 3 advertised physically verifiable openings (0,0.5,1) x 3 tariffs (0.10,0.25,0.45)",
+      "purpose": "Actual autonomous rule selection with externally known prospective aperture prior, not realized phase/H or retrospective success flag. For this economic panel when closed, all Y fields are ERASED and raw outcomes balanced. If valid W has actual usable probability q, U(probe)=0.60+0.40q−tariff vs U(skip)=0.60; choose skip on tie. In controlled stress panels these values are not guaranteed."
+    },
+    {
+      "id": "B6",
+      "n": 30,
+      "factors": "2 hypotheses x 3 initial maneuvers x all 5 signed terminal physical force choices exactly once each in central fixtures",
+      "purpose": "Actually integrate the 15 physically lawful terminal-action paths per named central mechanism and all signed wrong/correct/zero outcomes; goal is a signed, fixed change in (vx+vy)/2, not selecting a class label. Counterfactual branches from the same origin are paired, not independent."
+    },
+    {
+      "id": "B7",
+      "n": 4,
+      "factors": "2 hypotheses x two attempted paid pulse signs; measured test apparatus transmits zero force at all three substeps",
+      "purpose": "Pay the real tariff without the physical intervention. Compare to matched normal zero-cost coast in same geometry/clock/prior, including actually identical physical sensor values. Not a fourth legal actor macro; preserve the chosen command and transmitted force separately; no case/fault flag to policy. No tariff rebate or inference from the acknowledgement."
+    }
+  ],
+  "counting": "Three initial controls, one legal intermediate WAIT and five terminal physical commands give 15 possible physical-action leaves per latent state. Full algebraic history-equivalence is a proof over legal actions; only the explicitly recorded physical worlds are claimed executed after later authorization. Do not add USD/time/selectable variants or same-root replay as independent cases. Fixed utility .60 for a documented legitimate in-domain abstention only; physical hit remains false for zero force. Malformed/missing/inconsistent input does not earn abstention utility. Terminal score is evaluator-only; no retries/reward before the decision.",
+  "resources": {
+    "shared_after_A0": {
+      "max_wall_remaining_s": 3278.3834326149754,
+      "max_additional_bytes": 467996419,
+      "max_tree_rss_bytes": 4294967296,
+      "max_cpus": 2
+    },
+    "proposed_A1_caps": {
+      "N": {
+        "wall_s": 1200,
+        "tree_rss_bytes": 2147483648,
+        "new_bytes": 134217728
+      },
+      "Q": {
+        "wall_s": 600,
+        "tree_rss_bytes": 1073741824,
+        "new_bytes": 67108864
+      },
+      "root": {
+        "wall_s": 300,
+        "tree_rss_bytes": 2147483648,
+        "new_bytes": 67108864
+      }
+    },
+    "eligibility_only": "A0 measured 12.4361103 s for 20 real cases, plus 7.9237051 s compile; largest individual old DB 32768 B. Allowing 180 s for build/custody, N has ~6.07 s per 168 A1 cases. With 32 MiB non-case disk reserve, ~599 kB per case; this is a budget screen, not a benchmark guarantee. Q reserving 120 s retains ~2.86 s per case. If the frozen source/row upper estimates cannot satisfy the cap, HOLD before sampling; after starting retain every input/failure and do not reduce denominator.",
+    "execution_authority": false
+  },
+  "pending": [
+    "N complete neutral command/output/journal/monitor ABI",
+    "Q exact neutral public fixture and row/leaf outcome ledger commitment",
+    "Joint documentation review, then independent candidate and oracle source pins without viewing results",
+    "Root named serial lease(s) with all measured consumption and remaining budget, source/fixture verified beforehand"
+  ],
+  "formal": {
+    "A2": false,
+    "P1F_slots": 0,
+    "M2": false,
+    "world_or_policy_deployment": false
+  }
+}

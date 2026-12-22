@@ -1,0 +1,73 @@
+{
+  "canonical_ordered_sha256_list_digest": "b158cf9771c89e2ab1c3eb5aa9ccac2f838c7b10f8e190fa4e810c7d20e8b042",
+  "decision": "AUTHORIZED_ISOLATED_IMPLEMENTATION_ONLY",
+  "expected_file_count": 9,
+  "files": [
+    {
+      "bytes": 107005,
+      "mode": "100644",
+      "path": "configs/r15_a1_public_cases.json",
+      "sha256": "c51d9d63258c700791d66e08d676764f79e596714a8a0e2fdc39f8c2998aecb0",
+      "source_git": "1e387adad3b5da727693089db6d700bbfbe927ea"
+    },
+    {
+      "bytes": 8662,
+      "mode": "100644",
+      "path": "docs/R15/A1_C1_DECISION.md",
+      "sha256": "09355aa9bd958820f50acb12a9fe1f026268368027fb69fda9590b4ddd6836e6",
+      "source_git": "3c4db146aa4d420160cf9c2694eb904289237535"
+    },
+    {
+      "bytes": 33376,
+      "mode": "100644",
+      "path": "docs/R15/A1_NATIVE_DESIGN.md",
+      "sha256": "fc4ff4f0097565c51d949a061c342c7432e253fdebbb48c6514e51818bdc9390",
+      "source_git": "4cab4609702c384910a8d8c62ac724835feeb1b5"
+    },
+    {
+      "bytes": 8410,
+      "mode": "100644",
+      "path": "docs/R15/A1_PRE_ADJUDICATION.md",
+      "sha256": "92b32e4c4d05b13663fc7bc22eb1ed1fdcca4908781716fc22cd73e7fabe08ad",
+      "source_git": "3c4db146aa4d420160cf9c2694eb904289237535"
+    },
+    {
+      "bytes": 6316,
+      "mode": "100644",
+      "path": "docs/R15/A1_PUBLIC_SCOPE_LOCK.json",
+      "sha256": "731e558f3533b47c6df61944bb78b0e8cc1beb421cbad1b5298a64bb1b4b45fa",
+      "source_git": "3c4db146aa4d420160cf9c2694eb904289237535"
+    },
+    {
+      "bytes": 3158,
+      "mode": "100644",
+      "path": "docs/R15/A1_Q_COMMITMENT.json",
+      "sha256": "e33957c99bdf24724adef07dcac92bf3a7454189cdcbbbb0722fe3f5c112be15",
+      "source_git": "1e387adad3b5da727693089db6d700bbfbe927ea"
+    },
+    {
+      "bytes": 9732,
+      "mode": "100644",
+      "path": "docs/R15/A1_Q_FIXTURE_ABI.md",
+      "sha256": "4def8bddde618323cdd571979fa96e863729798d0d52e859931c888023ce2118",
+      "source_git": "1e387adad3b5da727693089db6d700bbfbe927ea"
+    },
+    {
+      "bytes": 22211,
+      "mode": "100644",
+      "path": "docs/R15/A1_Q_IDENTIFIABILITY_DESIGN.md",
+      "sha256": "db2d9fec96c0d8d9859075ea38084233d9354a027e095f85589bbc3f5f0f3bd7",
+      "source_git": "1e387adad3b5da727693089db6d700bbfbe927ea"
+    },
+    {
+      "bytes": 6531,
+      "mode": "100644",
+      "path": "docs/R15/A1_SCOPE_CLARIFICATION.md",
+      "sha256": "e4671a7badae8273e10d0d6819daebef1f2a7b59838399e7dd97794bb2dbbc29",
+      "source_git": "3c4db146aa4d420160cf9c2694eb904289237535"
+    }
+  ],
+  "listed_file_bytes": 205401,
+  "schema": "R15_A1_C1_PUBLIC_FINAL_TREE_V1",
+  "scope": "Exact nine public final-tree files. Read only the blobs listed, not source branch histories, sensitive custody records, private expectations, actual experiment results, raw transport/host paths, or credentials. This manifest itself is a tenth optional public file and is not self-hashed. No remote or runtime action is authorized by this list."
+}
