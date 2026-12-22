@@ -1,12 +1,14 @@
-# GENESIS 新對話交接 · WF2-L1 單機核對完成
+# GENESIS 新對話交接 · R6 同件造物與世界重播
 
 先讀 [工作規範](AGENTS.md)、[AL-1.3 §5–6](docs/ARCHITECTURE_LOCK.md)、[需求](docs/REQUIREMENTS.md)、[計畫首表](PROJECT_PLAN.md)、[R0–R1 實驗](docs/REUSE.md) 與 [驗證規範](CONTRIBUTING.md)。本文件為進度索引，架構以 AL-1.3 方案 G 為準。
 
 ## 目前位置
 
+主控台已決定以 main 整合至 `2e54879` 的研究紀錄，原暫停推送安排結束。[當前里程碑與否決條件](PROJECT_PLAN.md#主線決策--r6-第一個整合里程碑) 管近期順序。**下一步先完成第 1 項盤點與預登記**，從 `native/studio/phase3.hpp` 的固定測件、`native/world/bore.hpp` 的 E4b 索引及 `native/world/history.hpp` 的綁定開始。先列新舊收據與兩種物理後端可比較欄位，再進入候選驗證。原 Demo 用 `bash scripts/studio.sh --phase3`，尚未完成新件移交。
+
 [WF2-L1 結果](docs/WF2_DISK_HISTORY_RESULTS.md) · 協議 610dd1c、程式 14e9a1b。已核對原機 36,000 筆實檔提交與外部回執，四項限定通過。保留原庫與副本，不重開正式樣本。第二機預檢缺開發標頭，零正式寫入。後續先盤點跨後端回放的可比較狀態，未啟動新試驗。
 
-**Phase 3 三個分項已由發起人委託的原生 Dot 實機審查通過**：[原規格](docs/OWNER_REVIEW.md)、[新 GUI 畫面、原始收據及獨立裁決](docs/PHASE3_DOT_REVIEW_RESULTS.md)。只終止原 Demo 待審，不能把拒絕／未知改稱通過。[B41a 固定軸](docs/G2_B41A_RESULTS.md)、[B41b 子樹整段盒](docs/G2_B41B_RESULTS.md)均有真局部證；B41b 的 27 個合成控制在兩機重現，但原機 3/3 兩端合格列仍缺全程結論。[B41c 靜態原面覆核](docs/G2_B41C_RESULTS.md)另證同件衣物的兩個不同端點嚴格淨空，原六項紀錄是兩幀各重複三次；沒有新的全程結果，第二機缺依賴未驗。B41 HOLD；不開 B42，不推送。
+**Phase 3 三個分項已由發起人委託的原生 Dot 實機審查通過**：[原規格](docs/OWNER_REVIEW.md)、[新 GUI 畫面、原始收據及獨立裁決](docs/PHASE3_DOT_REVIEW_RESULTS.md)。只終止原 Demo 待審，不能把拒絕／未知改稱通過。[B41a 固定軸](docs/G2_B41A_RESULTS.md)、[B41b 子樹整段盒](docs/G2_B41B_RESULTS.md)均有真局部證；B41b 的 27 個合成控制在兩機重現，但原機 3/3 兩端合格列仍缺全程結論。[B41c 靜態原面覆核](docs/G2_B41C_RESULTS.md)另證同件衣物的兩個不同端點嚴格淨空，原六項紀錄是兩幀各重複三次；沒有新的全程結果，第二機缺依賴未驗。B41 HOLD，不開 B42。
 
 AL-1.3 §5.7 新增個體發育與定義來源，延續 §5.6。R4x–R4z 已在兩台主機依各自協議獨立核對；R4z 仍有一格未達標及共同漂移誤修，未升級，下一步見研發計畫 R4，外部年齡標籤不得直接影響能力。接續先核對 git status -sb、git log -4 --oneline、git diff --stat 及 git ls-remote origin refs/heads/main。保護本機 workspace/reuse 下的來源及不可覆寫結果。
 
