@@ -1,0 +1,21 @@
+{
+  "exit_code": 0,
+  "isolation": "private_stdlib_venv_no_pip",
+  "max_rss_kib": 11612,
+  "module_sha256": "f9742e1967e9aec69593bcc23b8eb98daaf7a91c6a718343f86340094b16d73d",
+  "package_init_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "protocol_commit": "bbe63825bcaba874196024a683a830b6ce0f8004",
+  "protocol_sha256": "bc82319c3db0e2ef011fba9ffa4855b5ab408d163cef48d43fb8d4e8e2753553",
+  "python_version": "3.8.10",
+  "report_sha256": "611cf4386bdb00cfae772a31eaf6bc39677ff21b8b19a585fb04251e29113a70",
+  "schema": "r5d.outer.v1",
+  "shared_module_sha256": "c603acc361adcc4bb92b86cbfb41cc1a6d3ca9426f6fe50216efc68a405a1826",
+  "single_threaded_stdlib": true,
+  "sources_verified_before_after": true,
+  "stderr_bytes": 0,
+  "stdout_bytes": 515,
+  "timer_receipt_sha256": "b61184eed0588f8bc45e2955b22d98f05fbf41e631fffeca5e7215e22073e82b",
+  "wall_seconds": 0.02,
+  "within_budget": true,
+  "wrapper_exit_code": 0
+}
