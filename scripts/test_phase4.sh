@@ -46,6 +46,8 @@ elif [[ $# == 1 && $1 == --receipt-window ]]; then
     study=study_receipt_window
 elif [[ $# == 1 && $1 == --receipt-allocation ]]; then
     study=study_receipt_allocation
+elif [[ $# == 1 && $1 == --receipt-bias ]]; then
+    study=study_receipt_bias
 elif (( $# )); then
     exit 2
 fi
@@ -55,7 +57,7 @@ mkdir -p "$root"
 out=$(mktemp -d "$root/dense-XXXXXXXX")
 echo "$out"
 g++ -std=c++17 -O2 -Wall -Wextra -Wno-deprecated-copy -fPIC -Inative/world -Inative/runtime tests/world_tracks.cpp -o "$out/tracks"
-if [[ $study == study_active_view || $study == study_receipts || $study == study_receipt_stream || $study == study_receipt_window || $study == study_receipt_allocation ]]; then
+if [[ $study == study_active_view || $study == study_receipts || $study == study_receipt_* ]]; then
     g++ -std=c++17 -O2 -Wall -Wextra -fPIC -Inative/world tests/active_history.cpp -o "$out/history" $(pkg-config --cflags --libs Qt5Core sqlite3)
 fi
 "${GENESIS_PYTHON:-.venv/bin/python}" -B -m "scripts.$study" "$out" "${options[@]}"
