@@ -35,6 +35,6 @@ AL-1.3 §5.7 新增個體發育與定義來源，延續 §5.6。R4x 已雙機核
 - [R4v](docs/R4V.md) 雙批確認未過正常側保護，保留 91011 右側斷訊負例。
 - [R4w](docs/R4W.md) 正常側獲益但恢復側受損，停止固定份額增幅。
 - [R4x](docs/R4X.md) 獨立校準有效，共同偏差 48 批全誤修。此問題已依 C9 在下輪數值案例補驗。
-- [R4y 結果](docs/R4Y_RESULTS.md) 本機等預算：單路污染時 48/48 暫緩、0 錯修；兩路隱藏共偏仍 48/48 錯修。原生軌跡上只驗離線固定估計器，不升級。下步先做授權工作站同協議複驗；沒有額外可見證據時保留不可歸因。[Worker 用法與成本](docs/WORKER.md)，小任務不預設委派。
+- [R4y 結果](docs/R4Y_RESULTS.md) 本機等預算：單路污染時 48/48 暫緩、0 錯修；兩路隱藏共偏仍 48/48 錯修。原生軌跡上只驗離線固定估計器，不升級。[收據比對器](scripts/compare_receipt_cross_calibration.py) 已完成本機自比對，待授權工作站獨立執行；沒有額外可見證據時保留不可歸因。[Worker 用法與成本](docs/WORKER.md)，小任務不預設委派。
 - 本機 GTX 1080 Ti，R4a 採 CPU FP64。沙箱內 Starlette TestClient 卡在 asyncio，另用主機 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 bash scripts/test_cuda.sh 完整回歸 434 passed、9 warnings。CUDA 測試通過不等於本輪模型已做 GPU 品質驗收。
 - 已授權工作站的 RTX PRO 6000 通過 CUDA 核心、PyTorch FP32、BF16 與權重還原小測。2080 Ti 啟動報供電不足、Xid 140，雙卡未通過。工作站研究只用驗明的 PRO GPU，透過指定專案根目錄下 bin/cuda 執行。遠端檔案、環境、暫存與結果均留指定目錄，不修改 base，不公開登入資訊。單卡煙霧測試不替代專案驗收。
