@@ -4,7 +4,7 @@
 
 ## 目前位置
 
-**已委託原生 Dot 實機審查**：[Phase 3 三頁證據規格、B41 未知／失敗與本地回檔點](docs/OWNER_REVIEW.md)。`13efca4` 的人工等待由最新委任取代；此處只登記角色及流程，實際結果另記。沒有推送，不自動開啟 B42。
+**Phase 3 三個分項已由發起人委託的原生 Dot 實機審查通過**：[原規格](docs/OWNER_REVIEW.md)、[新 GUI 畫面、原始收據及獨立裁決](docs/PHASE3_DOT_REVIEW_RESULTS.md)。只終止原 Demo 待審，不能把拒絕／未知改稱通過。B41 仍 HOLD，只可另外預登記診斷；不開 B42，不推送。
 
 AL-1.3 §5.7 新增個體發育與定義來源，延續 §5.6。R4x、R4y 已在兩台主機依各自協議獨立核對；R4y 重現隱藏共因誤修、未升級，下一步見研發計畫 R4，外部年齡標籤不得直接影響能力。接續先核對 git status -sb、git log -4 --oneline、git diff --stat 及 git ls-remote origin refs/heads/main。保護本機 workspace/reuse 下的來源及不可覆寫結果。
 

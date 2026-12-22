@@ -174,3 +174,5 @@ timeout 600 env PYTHONPATH=. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/
 - 同窗預設 A 與 B 均通過。B 直接保留原件，96 邊量規，套筒與 WF2 網格 SHA-256 同為 `c77c9d5a2cfeed49c8e7ea48184ec14f2122f58da4fbbcf740d1e48830a1c15a`。A 不同。WF2 重開複本核對 T90 原分支 0.025 m、改重力分支 0.11875 m，原庫摘要不變。WF3a 三策略兩噪聲、留出、再設計與 605 狀態回看檢查通過。
 - 本機 workspace/studio/phase3-oqo8vcpk/index.json 摘要 `33a732309721837c4a0289b03abe8d5949416b4e3ffe01c0d7d06fc3f21cb86b`，含九張畫面與分項檔案雜湊。可用 `bash scripts/studio.sh --world 29-flat-0 workspace/studio/phase3-oqo8vcpk` 回看，保留原庫時勿新增分支或續跑。
 - 僅套筒網格相符。WF2 未換銷，WF3a 未傳遞物性，WF3b-5 仍 HOLD。未證明整件物性閉環、共享收益或未知物件泛化。待發起人實機評閱，未推進階段 4。可退回 --review、--world、--axial 三個原入口。
+
+後續：發起人另委託原生 Dot 作實際評閱；[本機新視窗三頁裁決及原圖](PHASE3_DOT_REVIEW_RESULTS.md)。此連結不改上述歷史機器回歸與原限制。
