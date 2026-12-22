@@ -1,0 +1,1 @@
+{"schema":"r5c.resource_probe.v1","scope":"visible_only","cpu":{"status":"partial","reason":"hybrid_unverified","affinity_count":12,"visible_capacity_num":12,"visible_capacity_den":1},"ram":{"status":"partial","reason":"hybrid_unverified","proc_available_bytes":24032768000,"visible_headroom_bytes":null,"advisory_bytes":null}}

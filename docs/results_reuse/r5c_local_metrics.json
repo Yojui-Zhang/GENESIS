@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "isolation": "existing_project_environment",
+  "max_rss_kib": 12488,
+  "module_sha256": "c603acc361adcc4bb92b86cbfb41cc1a6d3ca9426f6fe50216efc68a405a1826",
+  "package_init_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "protocol_commit": "c1a347d5f9ae5bbc88058a773a85f744973f5e66",
+  "protocol_sha256": "8a56e531faec614ef65534553d89872bcafe4650d4eb3566828b090743c41845",
+  "python_version": "3.12.2",
+  "report_sha256": "d5c113a56eba9608c486908af20cb8c59adbc520258d3394b0d1ae195ad765cd",
+  "schema": "r5c.outer.v1",
+  "stdout_bytes": 328,
+  "timer_receipt_sha256": "492f9cb8d8e130324ee9eb77575a95a6254955c325197ad5c5d4545281e4ee4b",
+  "wall_seconds": 0.04
+}

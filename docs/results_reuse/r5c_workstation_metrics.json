@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "isolation": "private_stdlib_venv_no_pip",
+  "max_rss_kib": 10952,
+  "module_sha256": "c603acc361adcc4bb92b86cbfb41cc1a6d3ca9426f6fe50216efc68a405a1826",
+  "package_init_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "protocol_commit": "c1a347d5f9ae5bbc88058a773a85f744973f5e66",
+  "protocol_sha256": "8a56e531faec614ef65534553d89872bcafe4650d4eb3566828b090743c41845",
+  "python_version": "3.8.10",
+  "report_sha256": "10c907ed93a4223edf547411c6b3fca17cfbe9dfdb28c5181bcdd149f1ccda52",
+  "schema": "r5c.outer.v1",
+  "stdout_bytes": 326,
+  "timer_receipt_sha256": "63b5368e95bcd8489c284ec4bcba26f84b9226ae2eb681f8f765cb3d39104782",
+  "wall_seconds": 0.01
+}
