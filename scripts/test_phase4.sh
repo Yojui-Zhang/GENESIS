@@ -50,6 +50,8 @@ elif [[ $# == 1 && $1 == --receipt-bias ]]; then
     study=study_receipt_bias
 elif [[ $# == 1 && $1 == --receipt-cross-calibration ]]; then
     study=study_receipt_cross_calibration
+elif [[ $# == 1 && $1 == --receipt-position-anchor ]]; then
+    study=study_receipt_position_anchor
 elif (( $# )); then
     exit 2
 fi
@@ -59,7 +61,9 @@ mkdir -p "$root"
 out=$(mktemp -d "$root/dense-XXXXXXXX")
 echo "$out"
 g++ -std=c++17 -O2 -Wall -Wextra -Wno-deprecated-copy -fPIC -Inative/world -Inative/runtime tests/world_tracks.cpp -o "$out/tracks"
-if [[ $study == study_active_view || $study == study_receipts || $study == study_receipt_* ]]; then
+if [[ $study == study_receipt_position_anchor ]]; then
+    :  # R4z uses tracks only: no clean History reader or Qt/SQLite.
+elif [[ $study == study_active_view || $study == study_receipts || $study == study_receipt_* ]]; then
     g++ -std=c++17 -O2 -Wall -Wextra -fPIC -Inative/world tests/active_history.cpp -o "$out/history" $(pkg-config --cflags --libs Qt5Core sqlite3)
 fi
 "${GENESIS_PYTHON:-.venv/bin/python}" -B -m "scripts.$study" "$out" "${options[@]}"

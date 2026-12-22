@@ -36,6 +36,7 @@ AL-1.3 §5.7 新增個體發育與定義來源，延續 §5.6。R4x、R4y 已在
 - [R4w](docs/R4W.md) 正常側獲益但恢復側受損，停止固定份額增幅。
 - [R4x](docs/R4X.md) 獨立校準有效，共同偏差 48 批全誤修。此問題已依 C9 在下輪數值案例補驗。
 - [R4y 結果](docs/R4Y_RESULTS.md) 雙機等預算：單路污染時 48/48 暫緩、0 錯修；兩路隱藏共偏仍 48/48 錯修。原生軌跡上只驗離線固定估計器，不升級。[收據比對器](scripts/compare_receipt_cross_calibration.py) 核對獨立工作站 54 組，22,680 個浮點值最大差 0；沒有額外可見證據時保留不可歸因。[Worker 用法與成本](docs/WORKER.md)，小任務不預設委派。
+- [R4z 位置收據](docs/R4Z_RESULTS.md) 本機正世界逐格 11/12 過，96011 左側晚讀 4/8 正修低於 5；共漂 0 正、37 錯、11 棄，隱藏錯綁不影響平均。停止拿舊收據調參；第二機相容私有環境待定位，尚未複驗。
 - [WP-D／R5a](docs/R5A_RESULTS.md) 單機 CPU：三個種子、兩種粒度的 6 個配對都重組出相同 `last.pt`，原訓練器續跑下一步與對照完全一致。僅 epoch 邊界單檔恢復；`best.pt` 是另件，整代、斷電、跨裝置及整個 R5 未驗。
 - [WP-D／R5b](docs/R5B_RESULTS.md) 三個自然初始化及一個人工較早最佳控制，靜止 `last.pt`＋`best.pt` 雙件都可原樣還原，真下游 loader 等值；只還原 last 在已達 horizon 的四例都缺 best。未測異權重歷史最佳、活源、掉電或跨機。
 - [WP-D／R5c](docs/R5C_RESULTS.md) Linux 程序資源探針，42 項合成控制通過；兩機真實混合 cgroup 均只回 `partial`、不給 RAM 建議。純 v2 的有限父子正例仍只在夾具；不可拿 12/8 的 affinity 上界或整機 MemAvailable 做資源預留。
