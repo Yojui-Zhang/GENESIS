@@ -130,6 +130,7 @@ void evaluate(Models& model,Field solid,const Spec& spec,const Gauge& gauge,cons
             result["reason"]="inconsistent axial clearance";
             return;
         }
+        if(spec.halfDepth && !measureDepth(mesh,spec,minimum,result)) return;
         auto folder=dir/"gauge";
         check(fs::create_directory(folder),"cannot create gauge folder");
         JsonV meta;

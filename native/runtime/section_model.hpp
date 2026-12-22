@@ -22,7 +22,7 @@ inline Pair pair(const Json::Value& v,double lo,double hi) {
 struct Spec {
     int seed, tests=80000000;
     std::string profile, detail="coarse";
-    double height=0;
+    double height=0, halfDepth=0;
     bool flat=false;
     Pair axes{}, center{};
     Json::Value wall;
@@ -68,7 +68,14 @@ struct Spec {
                   "original_first requires adaptive pin and wall checks");
         if(req.isMember("wall")){
             wall=req["wall"];
-            check(profile=="scaled" && wall.isObject() && wall.size()==3 && wall["guide"].isBool(),
+#ifdef GENESIS_DEPTH_STUDY
+            if(wall.isObject() && wall.isMember("half_depth")){
+                check(req.isMember("original_first"),"depth requires adaptive pin checks");
+                halfDepth=bounded(wall["half_depth"],.125,1.5);
+            }
+#endif
+            check(profile=="scaled" && wall.isObject() && wall.size()==(halfDepth?4u:3u) &&
+                  wall.isMember("minimum") && wall.isMember("allowance") && wall["guide"].isBool(),
                   "expected wall minimum, allowance and guide on a scaled section");
         }
     }

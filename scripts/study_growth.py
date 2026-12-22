@@ -52,12 +52,12 @@ def inspect_mesh(folder, r):
                           for angle in (0., math.pi/48, math.pi/96)])
 
 
-def evaluate(root, seed, radius, arm, *, make_request=request):
+def evaluate(root, seed, radius, arm, *, make_request=request, binary=BIN):
     req = make_request(seed, radius, arm)
     folder = root/f"{seed}-{radius}-{arm}"
     path = root/(folder.name+".json")
     path.write_text(json.dumps(req))
-    p = subprocess.run([BIN, MODEL, R6["manifest"], path, folder, "--receipt"],
+    p = subprocess.run([binary, MODEL, R6["manifest"], path, folder, "--receipt"],
                        capture_output=True, text=True, timeout=20)
     if p.returncode not in (0, 2, 3):
         raise RuntimeError(p.stderr)

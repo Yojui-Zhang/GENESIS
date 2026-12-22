@@ -118,3 +118,8 @@ target_compile_definitions(genesis-sharing-probe PRIVATE GENESIS_SHARING_PROBE)
 target_compile_features(genesis-sharing-probe PRIVATE cxx_std_17)
 target_include_directories(genesis-sharing-probe PRIVATE "${ORT_ROOT}/include" "${VTK_HEADERS}")
 target_link_libraries(genesis-sharing-probe PRIVATE ${runtime_libs} genesis-contact)
+
+option(GENESIS_DEPTH_STUDY "Enable experimental sampled wall depth requests" OFF)
+if(GENESIS_DEPTH_STUDY)
+  target_compile_definitions(genesis-sections PRIVATE GENESIS_DEPTH_STUDY)
+endif()
