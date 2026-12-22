@@ -42,3 +42,22 @@ def test_bias_cost_and_high_confidence_withdrawal():
 def test_invalid_replies(ids, answers):
     with pytest.raises(ValueError):
         update(np.full((2,3), 1/3), ids, answers)
+
+
+def test_c12_single_reply_limit_for_frozen_six_bit_model():
+    """Post-study diagnostic over all possible traces, independent of test labels."""
+    from itertools import product
+    from genesis_lite.world.attribution import fit_rates, recall
+    from scripts.study_attribution import samples
+
+    x, _, labels = samples(83000, 2048)
+    rates = fit_rates(x[:, 1:], labels)
+    traces = np.array(list(product((0, 1), repeat=6)))
+    p = recall(rates, [("original", traces)])
+    high = p[p.max(axis=1) >= .9]
+    assert len(high) == 33
+    alternatives = []
+    for k in range(3):
+        q = update(high, np.arange(len(high)), np.full(len(high), k))
+        alternatives.extend(q[high.argmax(axis=1) != k, k])
+    assert max(alternatives) == pytest.approx(.61335895989)
