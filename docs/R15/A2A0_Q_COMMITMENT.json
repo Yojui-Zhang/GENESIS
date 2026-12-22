@@ -1,0 +1,17 @@
+{
+  "schema": "R15_A2A0_Q_PAPER_COMMITMENT_V1",
+  "state": "PAPER_PREREG_ONLY",
+  "adjudication_git": "656f4e2a8bcccae6bd5a487bcafebd479fcfc04a",
+  "fixture": "configs/r15_a2_public_cases.json",
+  "public_fixture_sha256": "e5b23374fadb167f252c926aa462a06110a74a2170f83fd79c279239d44996e9",
+  "public_fixture_bytes": 25181,
+  "public_fixture_git": "935957c73a24cfa06531c8b26c9355a9b63afcac",
+  "native_paper_git": "80e15b0db7918dfa4287f4e9fb87713624831d1e",
+  "native_paper_sha256": "c162f9fe679667193724f6b205497d1bc2e3819a673769bbfa6437e4b4935bcd",
+  "private_seal_opening": "Original raw expectations and local location withheld; root separately holds original whole-file digest only.",
+  "public_binding_recipe": "SHA256(ASCII domain, LF, lowercase-hex whole-file digest, LF); domain R15-A2A0-Q-PAPER-v1.",
+  "public_binding_sha256": "54ebb47bfb522b28453234b5c924834f61d60e06e0a4d18e4cf045dfe7090ca1",
+  "scheduled_counts_not_measurements": {"core_parents":16,"reverse_parents":4,"subject_histories":40,"true_probes":80,"root_pump_steps":160,"core_direction_branches":64,"core_span_branches":32,"lifecycle_branches":32,"forced_instrument_branches":8,"all_direction_branches":90,"all_span_branches":46,"all_terminal_steps":274,"all_pump_steps":434,"all_states_including_initial":454,"denied_requests":32,"idempotent_replay":4,"viewer_off":4,"viewer_reads":8,"original_science_files":67,"original_relay_files":3,"semantic_round_trips":376,"semantic_bytes":33088,"child_processes":176},
+  "actually_executed": {"candidate":0,"fixture_runs":0,"compiler":0,"oracle":0,"training":0},
+  "resource_cap_not_lease": {"global_cpu":2,"global_wall_s":1800,"global_rss_bytes":4294967296,"global_new_bytes":335544320,"q_wall_s":360,"q_rss_bytes":1073741824,"q_new_bytes":67108864}
+}
