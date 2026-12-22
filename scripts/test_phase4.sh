@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 unset PYTHONPATH
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 study=study_scale
+options=()
 if [[ $# == 1 && $1 == --budgets ]]; then
     study=study_budgets
 elif [[ $# == 1 && $1 == --timing ]]; then
@@ -28,6 +29,9 @@ elif [[ $# == 1 && $1 == --reliability ]]; then
     study=study_reliability
 elif [[ $# == 1 && $1 == --beliefs ]]; then
     study=study_beliefs
+elif [[ $# == 1 && $1 == --beliefs-replication ]]; then
+    study=study_beliefs
+    options=(--replicate)
 elif (( $# )); then
     exit 2
 fi
@@ -37,4 +41,4 @@ mkdir -p "$root"
 out=$(mktemp -d "$root/dense-XXXXXXXX")
 echo "$out"
 g++ -std=c++17 -O2 -Wall -Wextra -Wno-deprecated-copy -fPIC -Inative/world -Inative/runtime tests/world_tracks.cpp -o "$out/tracks"
-"${GENESIS_PYTHON:-.venv/bin/python}" -B -m "scripts.$study" "$out"
+"${GENESIS_PYTHON:-.venv/bin/python}" -B -m "scripts.$study" "$out" "${options[@]}"

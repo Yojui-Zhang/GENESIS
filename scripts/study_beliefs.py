@@ -78,9 +78,9 @@ def qualifies(groups, swap):
             and swap["unknown"]["0.2"]["answered"] == 0 and swap["updated"]["0.2"]["loss"] < .15)
 
 
-def trial(folder, seed):
+def trial(folder, seed, n=2048):
     rng = np.random.default_rng(seed)
-    z = trajectories(folder, rng, 2048)
+    z = trajectories(folder, rng, n)
     x, truth, cue = observe(z, rng)
     motion = location_odds(x, SIGMA, mode="motion")
     neutral = location_odds(x, SIGMA, mode="unknown")
@@ -106,14 +106,15 @@ def trial(folder, seed):
     return dict(seed=seed, groups=groups, updates=updates, swap=swap, passed=qualifies(groups, swap))
 
 
-def run(folder):
+def run(folder, replicate=False):
     start = perf_counter()
     if {p.name for p in folder.iterdir()} != {"tracks"}:
         raise ValueError("fresh tracks directory required")
-    rows = [trial(folder, s) for s in SEEDS]
+    seeds, n, protocol = ((80001, 80011, 80021), 4096, "679afc9") if replicate else (SEEDS, 2048, "501b4dc")
+    rows = [trial(folder, s, n) for s in seeds]
     paths = ("scripts/test_phase4.sh", "tests/world_tracks.cpp", "native/world/gravity.hpp",
              "scripts/study_beliefs.py", "genesis_lite/world/identity_belief.py", "genesis_lite/io.py")
-    report = dict(protocol="501b4dc", sources={p: digest(Path(p)) for p in paths},
+    report = dict(protocol=protocol, sources={p: digest(Path(p)) for p in paths},
                   rows=rows, passed=all(r["passed"] for r in rows), tracks=digest(folder/"tracks"),
                   numpy=np.__version__, seconds=perf_counter()-start, rss_kib=resource.getrusage(0).ru_maxrss)
     publish(folder/"report.json", report)
@@ -121,4 +122,6 @@ def run(folder):
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]))
+    if sys.argv[2:] not in ([], ["--replicate"]):
+        raise SystemExit("expected folder [--replicate]")
+    run(Path(sys.argv[1]), bool(sys.argv[2:]))

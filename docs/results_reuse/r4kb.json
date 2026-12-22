@@ -1,0 +1,1788 @@
+{
+  "numpy": "2.1.3",
+  "passed": true,
+  "protocol": "679afc9",
+  "rows": [
+    {
+      "groups": {
+        "all": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 4096,
+              "loss": 0.101318359375,
+              "wrong": 415
+            },
+            "0.4": {
+              "answered": 4096,
+              "loss": 0.101318359375,
+              "wrong": 415
+            },
+            "brier": 0.09105468750000001,
+            "ece": 0.0013183593750001165,
+            "high": 4096,
+            "high_wrong": 415,
+            "n": 4096
+          },
+          "fused": {
+            "0.05": {
+              "answered": 3888,
+              "loss": 0.003759765625,
+              "wrong": 5
+            },
+            "0.2": {
+              "answered": 4052,
+              "loss": 0.008984375,
+              "wrong": 28
+            },
+            "0.4": {
+              "answered": 4088,
+              "loss": 0.01103515625,
+              "wrong": 42
+            },
+            "brier": 0.008643683641021789,
+            "ece": 0.004347429300317252,
+            "high": 3976,
+            "high_wrong": 13,
+            "n": 4096
+          },
+          "last": {
+            "0.05": {
+              "answered": 3785,
+              "loss": 0.07777099609375,
+              "wrong": 303
+            },
+            "0.2": {
+              "answered": 3913,
+              "loss": 0.098046875,
+              "wrong": 365
+            },
+            "0.4": {
+              "answered": 4026,
+              "loss": 0.110595703125,
+              "wrong": 425
+            },
+            "brier": 0.09848696594305162,
+            "ece": 0.09298731473733512,
+            "high": 3840,
+            "high_wrong": 332,
+            "n": 4096
+          },
+          "motion": {
+            "0.05": {
+              "answered": 3752,
+              "loss": 0.0056640625,
+              "wrong": 6
+            },
+            "0.2": {
+              "answered": 3879,
+              "loss": 0.015234375000000001,
+              "wrong": 19
+            },
+            "0.4": {
+              "answered": 3990,
+              "loss": 0.022802734375,
+              "wrong": 51
+            },
+            "brier": 0.016288642152130717,
+            "ece": 0.003765945133004716,
+            "high": 3806,
+            "high_wrong": 10,
+            "n": 4096
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.010498046875,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 4096
+          }
+        },
+        "cross": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 455,
+              "loss": 0.11648351648351649,
+              "wrong": 53
+            },
+            "0.4": {
+              "answered": 455,
+              "loss": 0.11648351648351649,
+              "wrong": 53
+            },
+            "brier": 0.10318681318681318,
+            "ece": 0.03186813186813198,
+            "high": 455,
+            "high_wrong": 53,
+            "n": 455
+          },
+          "fused": {
+            "0.05": {
+              "answered": 364,
+              "loss": 0.012197802197802197,
+              "wrong": 1
+            },
+            "0.2": {
+              "answered": 443,
+              "loss": 0.03604395604395604,
+              "wrong": 14
+            },
+            "0.4": {
+              "answered": 452,
+              "loss": 0.0334065934065934,
+              "wrong": 14
+            },
+            "brier": 0.02924145374325974,
+            "ece": 0.021049653312466072,
+            "high": 398,
+            "high_wrong": 4,
+            "n": 455
+          },
+          "last": {
+            "0.05": {
+              "answered": 304,
+              "loss": 0.6627472527472528,
+              "wrong": 294
+            },
+            "0.2": {
+              "answered": 368,
+              "loss": 0.8008791208791208,
+              "wrong": 347
+            },
+            "0.4": {
+              "answered": 424,
+              "loss": 0.8778021978021977,
+              "wrong": 387
+            },
+            "brier": 0.7993474650961672,
+            "ece": 0.8048986113311821,
+            "high": 329,
+            "high_wrong": 316,
+            "n": 455
+          },
+          "motion": {
+            "0.05": {
+              "answered": 318,
+              "loss": 0.019450549450549453,
+              "wrong": 2
+            },
+            "0.2": {
+              "answered": 354,
+              "loss": 0.05538461538461539,
+              "wrong": 5
+            },
+            "0.4": {
+              "answered": 402,
+              "loss": 0.09714285714285716,
+              "wrong": 23
+            },
+            "brier": 0.0640135466467181,
+            "ece": 0.0219634512233926,
+            "high": 331,
+            "high_wrong": 2,
+            "n": 455
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.00989010989010989,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 455
+          }
+        },
+        "misleading": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 415,
+              "loss": 1.0,
+              "wrong": 415
+            },
+            "0.4": {
+              "answered": 415,
+              "loss": 1.0,
+              "wrong": 415
+            },
+            "brier": 0.8100000000000004,
+            "ece": 0.9000000000000032,
+            "high": 415,
+            "high_wrong": 415,
+            "n": 415
+          },
+          "fused": {
+            "0.05": {
+              "answered": 372,
+              "loss": 0.017228915662650602,
+              "wrong": 5
+            },
+            "0.2": {
+              "answered": 398,
+              "loss": 0.06843373493975903,
+              "wrong": 25
+            },
+            "0.4": {
+              "answered": 411,
+              "loss": 0.08819277108433736,
+              "wrong": 35
+            },
+            "brier": 0.06464231753179497,
+            "ece": 0.06763376666073295,
+            "high": 382,
+            "high_wrong": 12,
+            "n": 415
+          },
+          "last": {
+            "0.05": {
+              "answered": 383,
+              "loss": 0.1002409638554217,
+              "wrong": 40
+            },
+            "0.2": {
+              "answered": 396,
+              "loss": 0.11759036144578312,
+              "wrong": 45
+            },
+            "0.4": {
+              "answered": 410,
+              "loss": 0.13253012048192772,
+              "wrong": 53
+            },
+            "brier": 0.11905975988502104,
+            "ece": 0.12080651663650928,
+            "high": 389,
+            "high_wrong": 43,
+            "n": 415
+          },
+          "motion": {
+            "0.05": {
+              "answered": 375,
+              "loss": 0.004819277108433735,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 387,
+              "loss": 0.018313253012048194,
+              "wrong": 2
+            },
+            "0.4": {
+              "answered": 399,
+              "loss": 0.03228915662650603,
+              "wrong": 7
+            },
+            "brier": 0.020307360129946644,
+            "ece": 0.0203091180355849,
+            "high": 378,
+            "high_wrong": 0,
+            "n": 415
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.018072289156626505,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 415
+          }
+        },
+        "separate": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 3641,
+              "loss": 0.099423235374897,
+              "wrong": 362
+            },
+            "0.4": {
+              "answered": 3641,
+              "loss": 0.099423235374897,
+              "wrong": 362
+            },
+            "brier": 0.0895385882999176,
+            "ece": 0.004916231804449354,
+            "high": 3641,
+            "high_wrong": 362,
+            "n": 3641
+          },
+          "fused": {
+            "0.05": {
+              "answered": 3524,
+              "loss": 0.002705300741554518,
+              "wrong": 4
+            },
+            "0.2": {
+              "answered": 3609,
+              "loss": 0.005602856358143367,
+              "wrong": 14
+            },
+            "0.4": {
+              "answered": 3636,
+              "loss": 0.008239494644328481,
+              "wrong": 28
+            },
+            "brier": 0.00606966952497722,
+            "ece": 0.004064964462195058,
+            "high": 3578,
+            "high_wrong": 9,
+            "n": 3641
+          },
+          "last": {
+            "0.05": {
+              "answered": 3481,
+              "loss": 0.004669046965119473,
+              "wrong": 9
+            },
+            "0.2": {
+              "answered": 3545,
+              "loss": 0.010216973358967317,
+              "wrong": 18
+            },
+            "0.4": {
+              "answered": 3602,
+              "loss": 0.01472123043120022,
+              "wrong": 38
+            },
+            "brier": 0.010903464950283815,
+            "ece": 0.007158771977369632,
+            "high": 3511,
+            "high_wrong": 16,
+            "n": 3641
+          },
+          "motion": {
+            "0.05": {
+              "answered": 3434,
+              "loss": 0.003941224938203791,
+              "wrong": 4
+            },
+            "0.2": {
+              "answered": 3525,
+              "loss": 0.010216973358967317,
+              "wrong": 14
+            },
+            "0.4": {
+              "answered": 3588,
+              "loss": 0.01351277121669871,
+              "wrong": 28
+            },
+            "brier": 0.010324667544869727,
+            "ece": 0.003958579235048169,
+            "high": 3475,
+            "high_wrong": 8,
+            "n": 3641
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.010574018126888218,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 3641
+          }
+        }
+      },
+      "passed": true,
+      "seed": 80001,
+      "swap": {
+        "assumed_fused": {
+          "0.05": {
+            "answered": 7597,
+            "loss": 0.453094482421875,
+            "wrong": 3682
+          },
+          "0.2": {
+            "answered": 7973,
+            "loss": 0.4665283203125,
+            "wrong": 3778
+          },
+          "0.4": {
+            "answered": 8131,
+            "loss": 0.4730712890625,
+            "wrong": 3851
+          },
+          "brier": 0.4657696986214086,
+          "ece": 0.45947147009654477,
+          "high": 7779,
+          "high_wrong": 3728,
+          "n": 8192
+        },
+        "assumed_motion": {
+          "0.05": {
+            "answered": 7504,
+            "loss": 0.46220703125,
+            "wrong": 3752
+          },
+          "0.2": {
+            "answered": 7758,
+            "loss": 0.4841064453125,
+            "wrong": 3879
+          },
+          "0.4": {
+            "answered": 7980,
+            "loss": 0.497412109375,
+            "wrong": 3990
+          },
+          "brier": 0.484189805032032,
+          "ece": 0.47551523592635425,
+          "high": 7612,
+          "high_wrong": 3806,
+          "n": 8192
+        },
+        "unknown": {
+          "0.05": {
+            "answered": 0,
+            "loss": 0.05,
+            "wrong": 0
+          },
+          "0.2": {
+            "answered": 0,
+            "loss": 0.2,
+            "wrong": 0
+          },
+          "0.4": {
+            "answered": 0,
+            "loss": 0.4,
+            "wrong": 0
+          },
+          "brier": 0.25,
+          "ece": 0.0,
+          "high": 0,
+          "high_wrong": 0,
+          "n": 8192
+        },
+        "updated": {
+          "0.05": {
+            "answered": 0,
+            "loss": 0.05,
+            "wrong": 0
+          },
+          "0.2": {
+            "answered": 8192,
+            "loss": 0.101318359375,
+            "wrong": 830
+          },
+          "0.4": {
+            "answered": 8192,
+            "loss": 0.101318359375,
+            "wrong": 830
+          },
+          "brier": 0.09105468750000001,
+          "ece": 0.001318359375000157,
+          "high": 8192,
+          "high_wrong": 830,
+          "n": 8192
+        }
+      },
+      "updates": {
+        "all": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 4096,
+          "right_before": 3860,
+          "right_to_unknown": 12,
+          "unknown_to_right": 176,
+          "unknown_to_wrong": 23,
+          "wrong_before": 19,
+          "wrong_to_unknown": 14
+        },
+        "cross": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 455,
+          "right_before": 349,
+          "right_to_unknown": 3,
+          "unknown_to_right": 83,
+          "unknown_to_wrong": 12,
+          "wrong_before": 5,
+          "wrong_to_unknown": 3
+        },
+        "misleading": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 415,
+          "right_before": 385,
+          "right_to_unknown": 12,
+          "unknown_to_right": 0,
+          "unknown_to_wrong": 23,
+          "wrong_before": 2,
+          "wrong_to_unknown": 0
+        },
+        "separate": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 3641,
+          "right_before": 3511,
+          "right_to_unknown": 9,
+          "unknown_to_right": 93,
+          "unknown_to_wrong": 11,
+          "wrong_before": 14,
+          "wrong_to_unknown": 11
+        }
+      }
+    },
+    {
+      "groups": {
+        "all": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 4096,
+              "loss": 0.0947265625,
+              "wrong": 388
+            },
+            "0.4": {
+              "answered": 4096,
+              "loss": 0.0947265625,
+              "wrong": 388
+            },
+            "brier": 0.08578125,
+            "ece": 0.005273437500000059,
+            "high": 4096,
+            "high_wrong": 388,
+            "n": 4096
+          },
+          "fused": {
+            "0.05": {
+              "answered": 3839,
+              "loss": 0.00411376953125,
+              "wrong": 4
+            },
+            "0.2": {
+              "answered": 4043,
+              "loss": 0.01015625,
+              "wrong": 31
+            },
+            "0.4": {
+              "answered": 4085,
+              "loss": 0.01083984375,
+              "wrong": 40
+            },
+            "brier": 0.00892200726367888,
+            "ece": 0.003913001563025069,
+            "high": 3962,
+            "high_wrong": 16,
+            "n": 4096
+          },
+          "last": {
+            "0.05": {
+              "answered": 3696,
+              "loss": 0.07470703125,
+              "wrong": 286
+            },
+            "0.2": {
+              "answered": 3875,
+              "loss": 0.1013671875,
+              "wrong": 371
+            },
+            "0.4": {
+              "answered": 4014,
+              "loss": 0.1125,
+              "wrong": 428
+            },
+            "brier": 0.09933757398387427,
+            "ece": 0.09003006483253237,
+            "high": 3778,
+            "high_wrong": 318,
+            "n": 4096
+          },
+          "motion": {
+            "0.05": {
+              "answered": 3698,
+              "loss": 0.0063232421875000005,
+              "wrong": 6
+            },
+            "0.2": {
+              "answered": 3829,
+              "loss": 0.0171875,
+              "wrong": 17
+            },
+            "0.4": {
+              "answered": 3954,
+              "loss": 0.026074218750000003,
+              "wrong": 50
+            },
+            "brier": 0.018912818106368974,
+            "ece": 0.007121425530127626,
+            "high": 3756,
+            "high_wrong": 8,
+            "n": 4096
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.00537109375,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 4096
+          }
+        },
+        "cross": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 467,
+              "loss": 0.11777301927194861,
+              "wrong": 55
+            },
+            "0.4": {
+              "answered": 467,
+              "loss": 0.11777301927194861,
+              "wrong": 55
+            },
+            "brier": 0.10421841541755889,
+            "ece": 0.017773019271948687,
+            "high": 467,
+            "high_wrong": 55,
+            "n": 467
+          },
+          "fused": {
+            "0.05": {
+              "answered": 344,
+              "loss": 0.017451820128479657,
+              "wrong": 2
+            },
+            "0.2": {
+              "answered": 442,
+              "loss": 0.04068522483940043,
+              "wrong": 14
+            },
+            "0.4": {
+              "answered": 459,
+              "loss": 0.043254817987152035,
+              "wrong": 17
+            },
+            "brier": 0.036417923817400354,
+            "ece": 0.016486700395945533,
+            "high": 402,
+            "high_wrong": 9,
+            "n": 467
+          },
+          "last": {
+            "0.05": {
+              "answered": 281,
+              "loss": 0.608779443254818,
+              "wrong": 275
+            },
+            "0.2": {
+              "answered": 364,
+              "loss": 0.774304068522484,
+              "wrong": 341
+            },
+            "0.4": {
+              "answered": 426,
+              "loss": 0.8552462526766594,
+              "wrong": 383
+            },
+            "brier": 0.7650665468670855,
+            "ece": 0.7726102512855977,
+            "high": 307,
+            "high_wrong": 297,
+            "n": 467
+          },
+          "motion": {
+            "0.05": {
+              "answered": 289,
+              "loss": 0.025481798715203428,
+              "wrong": 3
+            },
+            "0.2": {
+              "answered": 344,
+              "loss": 0.06980728051391863,
+              "wrong": 8
+            },
+            "0.4": {
+              "answered": 393,
+              "loss": 0.11905781584582441,
+              "wrong": 26
+            },
+            "brier": 0.08247254648019742,
+            "ece": 0.036679472450527356,
+            "high": 314,
+            "high_wrong": 4,
+            "n": 467
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.0053533190578158455,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 467
+          }
+        },
+        "misleading": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 388,
+              "loss": 1.0,
+              "wrong": 388
+            },
+            "0.4": {
+              "answered": 388,
+              "loss": 1.0,
+              "wrong": 388
+            },
+            "brier": 0.8100000000000004,
+            "ece": 0.9000000000000032,
+            "high": 388,
+            "high_wrong": 388,
+            "n": 388
+          },
+          "fused": {
+            "0.05": {
+              "answered": 338,
+              "loss": 0.01675257731958763,
+              "wrong": 4
+            },
+            "0.2": {
+              "answered": 366,
+              "loss": 0.08092783505154638,
+              "wrong": 27
+            },
+            "0.4": {
+              "answered": 381,
+              "loss": 0.08969072164948452,
+              "wrong": 32
+            },
+            "brier": 0.0697575300723215,
+            "ece": 0.07039448123817212,
+            "high": 350,
+            "high_wrong": 14,
+            "n": 388
+          },
+          "last": {
+            "0.05": {
+              "answered": 338,
+              "loss": 0.09407216494845361,
+              "wrong": 34
+            },
+            "0.2": {
+              "answered": 361,
+              "loss": 0.1324742268041237,
+              "wrong": 46
+            },
+            "0.4": {
+              "answered": 377,
+              "loss": 0.15051546391752577,
+              "wrong": 54
+            },
+            "brier": 0.12973703071026813,
+            "ece": 0.13003702711834852,
+            "high": 346,
+            "high_wrong": 36,
+            "n": 388
+          },
+          "motion": {
+            "0.05": {
+              "answered": 345,
+              "loss": 0.005541237113402061,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 358,
+              "loss": 0.015463917525773196,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 372,
+              "loss": 0.029381443298969072,
+              "wrong": 5
+            },
+            "brier": 0.0212905872575937,
+            "ece": 0.018710964405715326,
+            "high": 354,
+            "high_wrong": 0,
+            "n": 388
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.023195876288659795,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 388
+          }
+        },
+        "separate": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 3629,
+              "loss": 0.09176081565169468,
+              "wrong": 333
+            },
+            "0.4": {
+              "answered": 3629,
+              "loss": 0.09176081565169468,
+              "wrong": 333
+            },
+            "brier": 0.08340865252135575,
+            "ece": 0.008239184348305433,
+            "high": 3629,
+            "high_wrong": 333,
+            "n": 3629
+          },
+          "fused": {
+            "0.05": {
+              "answered": 3495,
+              "loss": 0.0023973546431523833,
+              "wrong": 2
+            },
+            "0.2": {
+              "answered": 3601,
+              "loss": 0.006227610912096997,
+              "wrong": 17
+            },
+            "0.4": {
+              "answered": 3626,
+              "loss": 0.006668503720033067,
+              "wrong": 23
+            },
+            "brier": 0.005383679065666224,
+            "ece": 0.003252622721104402,
+            "high": 3560,
+            "high_wrong": 7,
+            "n": 3629
+          },
+          "last": {
+            "0.05": {
+              "answered": 3415,
+              "loss": 0.005979608707632957,
+              "wrong": 11
+            },
+            "0.2": {
+              "answered": 3511,
+              "loss": 0.014769909065858363,
+              "wrong": 30
+            },
+            "0.4": {
+              "answered": 3588,
+              "loss": 0.016919261504546708,
+              "wrong": 45
+            },
+            "brier": 0.01366784944916509,
+            "ece": 0.007751780928354384,
+            "high": 3471,
+            "high_wrong": 21,
+            "n": 3629
+          },
+          "motion": {
+            "0.05": {
+              "answered": 3409,
+              "loss": 0.0038578120694406173,
+              "wrong": 3
+            },
+            "0.2": {
+              "answered": 3485,
+              "loss": 0.010416092587489666,
+              "wrong": 9
+            },
+            "0.4": {
+              "answered": 3561,
+              "loss": 0.014108569853954258,
+              "wrong": 24
+            },
+            "brier": 0.010733597067356056,
+            "ece": 0.004437429521949718,
+            "high": 3442,
+            "high_wrong": 4,
+            "n": 3629
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.00537338109672086,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 3629
+          }
+        }
+      },
+      "passed": true,
+      "seed": 80011,
+      "swap": {
+        "assumed_fused": {
+          "0.05": {
+            "answered": 7497,
+            "loss": 0.446868896484375,
+            "wrong": 3626
+          },
+          "0.2": {
+            "answered": 7963,
+            "loss": 0.461767578125,
+            "wrong": 3737
+          },
+          "0.4": {
+            "answered": 8126,
+            "loss": 0.4667236328125,
+            "wrong": 3797
+          },
+          "brier": 0.46029158259093594,
+          "ece": 0.45120684276437717,
+          "high": 7730,
+          "high_wrong": 3686,
+          "n": 8192
+        },
+        "assumed_motion": {
+          "0.05": {
+            "answered": 7396,
+            "loss": 0.4562744140625,
+            "wrong": 3698
+          },
+          "0.2": {
+            "answered": 7658,
+            "loss": 0.4804443359375,
+            "wrong": 3829
+          },
+          "0.4": {
+            "answered": 7908,
+            "loss": 0.496533203125,
+            "wrong": 3954
+          },
+          "brier": 0.4813808805269168,
+          "ece": 0.47058279362831323,
+          "high": 7512,
+          "high_wrong": 3756,
+          "n": 8192
+        },
+        "unknown": {
+          "0.05": {
+            "answered": 0,
+            "loss": 0.05,
+            "wrong": 0
+          },
+          "0.2": {
+            "answered": 0,
+            "loss": 0.2,
+            "wrong": 0
+          },
+          "0.4": {
+            "answered": 0,
+            "loss": 0.4,
+            "wrong": 0
+          },
+          "brier": 0.25,
+          "ece": 0.0,
+          "high": 0,
+          "high_wrong": 0,
+          "n": 8192
+        },
+        "updated": {
+          "0.05": {
+            "answered": 0,
+            "loss": 0.05,
+            "wrong": 0
+          },
+          "0.2": {
+            "answered": 8192,
+            "loss": 0.0947265625,
+            "wrong": 776
+          },
+          "0.4": {
+            "answered": 8192,
+            "loss": 0.0947265625,
+            "wrong": 776
+          },
+          "brier": 0.08578125,
+          "ece": 0.005273437500000328,
+          "high": 8192,
+          "high_wrong": 776,
+          "n": 8192
+        }
+      },
+      "updates": {
+        "all": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 4096,
+          "right_before": 3812,
+          "right_to_unknown": 19,
+          "unknown_to_right": 219,
+          "unknown_to_wrong": 27,
+          "wrong_before": 17,
+          "wrong_to_unknown": 13
+        },
+        "cross": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 467,
+          "right_before": 336,
+          "right_to_unknown": 8,
+          "unknown_to_right": 100,
+          "unknown_to_wrong": 12,
+          "wrong_before": 8,
+          "wrong_to_unknown": 6
+        },
+        "misleading": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 388,
+          "right_before": 358,
+          "right_to_unknown": 19,
+          "unknown_to_right": 0,
+          "unknown_to_wrong": 27,
+          "wrong_before": 0,
+          "wrong_to_unknown": 0
+        },
+        "separate": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 3629,
+          "right_before": 3476,
+          "right_to_unknown": 11,
+          "unknown_to_right": 119,
+          "unknown_to_wrong": 15,
+          "wrong_before": 9,
+          "wrong_to_unknown": 7
+        }
+      }
+    },
+    {
+      "groups": {
+        "all": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 4096,
+              "loss": 0.0927734375,
+              "wrong": 380
+            },
+            "0.4": {
+              "answered": 4096,
+              "loss": 0.0927734375,
+              "wrong": 380
+            },
+            "brier": 0.08421875,
+            "ece": 0.007226562499999848,
+            "high": 4096,
+            "high_wrong": 380,
+            "n": 4096
+          },
+          "fused": {
+            "0.05": {
+              "answered": 3882,
+              "loss": 0.0028564453125000003,
+              "wrong": 1
+            },
+            "0.2": {
+              "answered": 4051,
+              "loss": 0.006591796875,
+              "wrong": 18
+            },
+            "0.4": {
+              "answered": 4087,
+              "loss": 0.006982421875,
+              "wrong": 25
+            },
+            "brier": 0.005915479862986193,
+            "ece": 0.002585181837974025,
+            "high": 3979,
+            "high_wrong": 8,
+            "n": 4096
+          },
+          "last": {
+            "0.05": {
+              "answered": 3758,
+              "loss": 0.0788330078125,
+              "wrong": 306
+            },
+            "0.2": {
+              "answered": 3898,
+              "loss": 0.09951171875,
+              "wrong": 368
+            },
+            "0.4": {
+              "answered": 4029,
+              "loss": 0.110546875,
+              "wrong": 426
+            },
+            "brier": 0.09889949855225456,
+            "ece": 0.09059459868772325,
+            "high": 3825,
+            "high_wrong": 333,
+            "n": 4096
+          },
+          "motion": {
+            "0.05": {
+              "answered": 3766,
+              "loss": 0.0045166015625,
+              "wrong": 2
+            },
+            "0.2": {
+              "answered": 3870,
+              "loss": 0.014453125,
+              "wrong": 14
+            },
+            "0.4": {
+              "answered": 3987,
+              "loss": 0.022607421875,
+              "wrong": 49
+            },
+            "brier": 0.015487409032491862,
+            "ece": 0.004495671472081766,
+            "high": 3804,
+            "high_wrong": 4,
+            "n": 4096
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.00341796875,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 4096
+          }
+        },
+        "cross": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 456,
+              "loss": 0.10307017543859649,
+              "wrong": 47
+            },
+            "0.4": {
+              "answered": 456,
+              "loss": 0.10307017543859649,
+              "wrong": 47
+            },
+            "brier": 0.09245614035087718,
+            "ece": 0.017105263157894766,
+            "high": 456,
+            "high_wrong": 47,
+            "n": 456
+          },
+          "fused": {
+            "0.05": {
+              "answered": 366,
+              "loss": 0.009868421052631578,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 436,
+              "loss": 0.03508771929824561,
+              "wrong": 12
+            },
+            "0.4": {
+              "answered": 451,
+              "loss": 0.03508771929824561,
+              "wrong": 14
+            },
+            "brier": 0.029231724598770426,
+            "ece": 0.014754751504827392,
+            "high": 407,
+            "high_wrong": 6,
+            "n": 456
+          },
+          "last": {
+            "0.05": {
+              "answered": 304,
+              "loss": 0.6701754385964913,
+              "wrong": 298
+            },
+            "0.2": {
+              "answered": 367,
+              "loss": 0.8087719298245615,
+              "wrong": 351
+            },
+            "0.4": {
+              "answered": 418,
+              "loss": 0.8842105263157894,
+              "wrong": 388
+            },
+            "brier": 0.8048916694170389,
+            "ece": 0.8054728454234098,
+            "high": 330,
+            "high_wrong": 322,
+            "n": 456
+          },
+          "motion": {
+            "0.05": {
+              "answered": 327,
+              "loss": 0.016337719298245613,
+              "wrong": 1
+            },
+            "0.2": {
+              "answered": 367,
+              "loss": 0.054385964912280704,
+              "wrong": 7
+            },
+            "0.4": {
+              "answered": 411,
+              "loss": 0.07894736842105263,
+              "wrong": 18
+            },
+            "brier": 0.057142716657142996,
+            "ece": 0.023641420194170443,
+            "high": 343,
+            "high_wrong": 2,
+            "n": 456
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.02412280701754386,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 456
+          }
+        },
+        "misleading": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 380,
+              "loss": 1.0,
+              "wrong": 380
+            },
+            "0.4": {
+              "answered": 380,
+              "loss": 1.0,
+              "wrong": 380
+            },
+            "brier": 0.8100000000000005,
+            "ece": 0.9000000000000031,
+            "high": 380,
+            "high_wrong": 380,
+            "n": 380
+          },
+          "fused": {
+            "0.05": {
+              "answered": 341,
+              "loss": 0.0077631578947368425,
+              "wrong": 1
+            },
+            "0.2": {
+              "answered": 363,
+              "loss": 0.053684210526315786,
+              "wrong": 17
+            },
+            "0.4": {
+              "answered": 375,
+              "loss": 0.06315789473684211,
+              "wrong": 22
+            },
+            "brier": 0.04788278004553079,
+            "ece": 0.04530473858424548,
+            "high": 349,
+            "high_wrong": 8,
+            "n": 380
+          },
+          "last": {
+            "0.05": {
+              "answered": 357,
+              "loss": 0.08197368421052631,
+              "wrong": 30
+            },
+            "0.2": {
+              "answered": 367,
+              "loss": 0.09894736842105263,
+              "wrong": 35
+            },
+            "0.4": {
+              "answered": 374,
+              "loss": 0.10631578947368421,
+              "wrong": 38
+            },
+            "brier": 0.09759807701564677,
+            "ece": 0.09490264845214572,
+            "high": 359,
+            "high_wrong": 31,
+            "n": 380
+          },
+          "motion": {
+            "0.05": {
+              "answered": 351,
+              "loss": 0.003815789473684211,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 360,
+              "loss": 0.010526315789473684,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 369,
+              "loss": 0.019473684210526317,
+              "wrong": 3
+            },
+            "brier": 0.012537085265879063,
+            "ece": 0.013115464848997047,
+            "high": 355,
+            "high_wrong": 0,
+            "n": 380
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.002631578947368421,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 380
+          }
+        },
+        "separate": {
+          "cue": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 3640,
+              "loss": 0.09148351648351648,
+              "wrong": 333
+            },
+            "0.4": {
+              "answered": 3640,
+              "loss": 0.09148351648351648,
+              "wrong": 333
+            },
+            "brier": 0.08318681318681319,
+            "ece": 0.008516483516483368,
+            "high": 3640,
+            "high_wrong": 333,
+            "n": 3640
+          },
+          "fused": {
+            "0.05": {
+              "answered": 3516,
+              "loss": 0.001978021978021978,
+              "wrong": 1
+            },
+            "0.2": {
+              "answered": 3615,
+              "loss": 0.003021978021978022,
+              "wrong": 6
+            },
+            "0.4": {
+              "answered": 3636,
+              "loss": 0.0034615384615384616,
+              "wrong": 11
+            },
+            "brier": 0.0029945437092725635,
+            "ece": 0.003844315061615123,
+            "high": 3572,
+            "high_wrong": 2,
+            "n": 3640
+          },
+          "last": {
+            "0.05": {
+              "answered": 3454,
+              "loss": 0.004752747252747253,
+              "wrong": 8
+            },
+            "0.2": {
+              "answered": 3531,
+              "loss": 0.010659340659340658,
+              "wrong": 17
+            },
+            "0.4": {
+              "answered": 3611,
+              "loss": 0.013626373626373627,
+              "wrong": 38
+            },
+            "brier": 0.010456523301061785,
+            "ece": 0.005821837936997739,
+            "high": 3495,
+            "high_wrong": 11,
+            "n": 3640
+          },
+          "motion": {
+            "0.05": {
+              "answered": 3439,
+              "loss": 0.003035714285714286,
+              "wrong": 1
+            },
+            "0.2": {
+              "answered": 3503,
+              "loss": 0.009450549450549453,
+              "wrong": 7
+            },
+            "0.4": {
+              "answered": 3576,
+              "loss": 0.01554945054945055,
+              "wrong": 31
+            },
+            "brier": 0.010269051813579523,
+            "ece": 0.004679913986421511,
+            "high": 3461,
+            "high_wrong": 2,
+            "n": 3640
+          },
+          "unknown": {
+            "0.05": {
+              "answered": 0,
+              "loss": 0.05,
+              "wrong": 0
+            },
+            "0.2": {
+              "answered": 0,
+              "loss": 0.2,
+              "wrong": 0
+            },
+            "0.4": {
+              "answered": 0,
+              "loss": 0.4,
+              "wrong": 0
+            },
+            "brier": 0.25,
+            "ece": 0.006868131868131868,
+            "high": 0,
+            "high_wrong": 0,
+            "n": 3640
+          }
+        }
+      },
+      "passed": true,
+      "seed": 80021,
+      "swap": {
+        "assumed_fused": {
+          "0.05": {
+            "answered": 7591,
+            "loss": 0.452764892578125,
+            "wrong": 3679
+          },
+          "0.2": {
+            "answered": 7995,
+            "loss": 0.4662353515625,
+            "wrong": 3780
+          },
+          "0.4": {
+            "answered": 8137,
+            "loss": 0.47021484375,
+            "wrong": 3830
+          },
+          "brier": 0.4645496340183693,
+          "ece": 0.45803672518190375,
+          "high": 7782,
+          "high_wrong": 3725,
+          "n": 8192
+        },
+        "assumed_motion": {
+          "0.05": {
+            "answered": 7532,
+            "loss": 0.4637451171875,
+            "wrong": 3766
+          },
+          "0.2": {
+            "answered": 7740,
+            "loss": 0.483447265625,
+            "wrong": 3870
+          },
+          "0.4": {
+            "answered": 7974,
+            "loss": 0.4973388671875,
+            "wrong": 3987
+          },
+          "brier": 0.4841912520469024,
+          "ece": 0.47542966115929985,
+          "high": 7608,
+          "high_wrong": 3804,
+          "n": 8192
+        },
+        "unknown": {
+          "0.05": {
+            "answered": 0,
+            "loss": 0.05,
+            "wrong": 0
+          },
+          "0.2": {
+            "answered": 0,
+            "loss": 0.2,
+            "wrong": 0
+          },
+          "0.4": {
+            "answered": 0,
+            "loss": 0.4,
+            "wrong": 0
+          },
+          "brier": 0.25,
+          "ece": 0.0,
+          "high": 0,
+          "high_wrong": 0,
+          "n": 8192
+        },
+        "updated": {
+          "0.05": {
+            "answered": 0,
+            "loss": 0.05,
+            "wrong": 0
+          },
+          "0.2": {
+            "answered": 8192,
+            "loss": 0.0927734375,
+            "wrong": 760
+          },
+          "0.4": {
+            "answered": 8192,
+            "loss": 0.0927734375,
+            "wrong": 760
+          },
+          "brier": 0.08421875,
+          "ece": 0.007226562500000363,
+          "high": 8192,
+          "high_wrong": 760,
+          "n": 8192
+        }
+      },
+      "updates": {
+        "all": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 4096,
+          "right_before": 3856,
+          "right_to_unknown": 14,
+          "unknown_to_right": 191,
+          "unknown_to_wrong": 17,
+          "wrong_before": 14,
+          "wrong_to_unknown": 13
+        },
+        "cross": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 456,
+          "right_before": 360,
+          "right_to_unknown": 7,
+          "unknown_to_right": 71,
+          "unknown_to_wrong": 11,
+          "wrong_before": 7,
+          "wrong_to_unknown": 6
+        },
+        "misleading": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 380,
+          "right_before": 360,
+          "right_to_unknown": 14,
+          "unknown_to_right": 0,
+          "unknown_to_wrong": 17,
+          "wrong_before": 0,
+          "wrong_to_unknown": 0
+        },
+        "separate": {
+          "corrected": 0,
+          "misled": 0,
+          "n": 3640,
+          "right_before": 3496,
+          "right_to_unknown": 7,
+          "unknown_to_right": 120,
+          "unknown_to_wrong": 6,
+          "wrong_before": 7,
+          "wrong_to_unknown": 7
+        }
+      }
+    }
+  ],
+  "rss_kib": 44976,
+  "seconds": 0.49749459500890225,
+  "sources": {
+    "genesis_lite/io.py": "a1c38e8a9f27ec3753d24e5bafcce8128265f41979ddfa8acd1a9f1b3c049a87",
+    "genesis_lite/world/identity_belief.py": "820811c8a64a7c59812b8a80761c10e282800eccfe3ed548e5aa7bb6d91f692a",
+    "native/world/gravity.hpp": "fcd0fafeb25298598ba9c21febacebaf9e131e63b7cc9395f09ef400f5d55c81",
+    "scripts/study_beliefs.py": "a272d30c46b31062a9ba6f06411e6446ab34b26fdece8168083eb655d1c08718",
+    "scripts/test_phase4.sh": "e12357eed7df388ba494828380181ca6e2326fe43e6a0fbc70d437d3445e6367",
+    "tests/world_tracks.cpp": "1ae5171f33912c9e08dd36610ecdcc10eab2f12ad920a33eb077b1278b76b7ce"
+  },
+  "tracks": "8032f5e8536c8accc03e4643cafb492ff946d1a089f3fd3d8c241a7e85c5b033"
+}
