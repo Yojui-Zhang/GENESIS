@@ -1,0 +1,41 @@
+{
+  "A3_authority": "PAPER_DESIGN_ONLY_300S_32MIB_NO_COMPUTE",
+  "A3_execution_authorized": false,
+  "A4_execution_authorized": false,
+  "P1F_formal_slots_used": 0,
+  "charged_allocated_bytes": 140644352,
+  "charged_wall_s": 761.121905,
+  "conservative_charges": {
+    "design_bytes": 33554432,
+    "design_wall_s": 240,
+    "notes": "Reservations not measured execution; design includes 100s anonymous AGY timeout (no usable review), static sources and prereg, root review/integration/public copies. Q static already in design and excluded from extra charge. N full allocation may overlap static but is conservatively retained; no RSS sum across serial leases. No carry to A3.",
+    "root_bytes": 100663296,
+    "root_wall_s": 300
+  },
+  "limits": {
+    "cpu": 2,
+    "new_bytes": 335544320,
+    "peak_tree_rss_bytes": 4294967296,
+    "wall_s": 1800
+  },
+  "measured": {
+    "N_final_alloc_including_source_token_bytes": 6176768,
+    "N_outer_wall_s": 220.231905,
+    "N_tree_peak_sampled_plus_kernel_bytes": 273920000,
+    "Q_additional_allocated_bytes": 249856,
+    "Q_all_retained_allocated_bytes_including_static": 462848,
+    "Q_conservative_upper_rss_bytes": 45879296,
+    "Q_outer_shell_wall_s": 0.89,
+    "Q_outer_wall_s_before_final_receipt": 0.7288905630121008,
+    "Q_peak_sampled_bytes": 45871104,
+    "Q_static_included_in_design_reserve_bytes": 212992
+  },
+  "no_prior_package_carry": true,
+  "proposed_budget_sha256": "8dcd3f795d33bf3f191059fb6fe584cd3b505f22f67b6c34de5f521b797ac6fe",
+  "root_Q_close_sha256": "1a8898a00670fffaf212b53e9a8af5bfd75f8f3679246e0960e21c1a250ff651",
+  "schema": "GENESIS_R15_A2A0_PACKAGE_CLOSED_V1",
+  "scope": "finite public A2A0 engineering only",
+  "status": "CLOSED_ENGINEERING_ONLY",
+  "unused_bytes_not_carried": 194899968,
+  "unused_wall_s_not_carried": 1038.878095
+}
