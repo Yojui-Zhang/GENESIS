@@ -1,0 +1,104 @@
+{
+  "schema": "R15_A0_C1_NAMED_DECISION_V1",
+  "date_taiwan": "2026-12-23",
+  "base": "9ceca449a5ad2d340f31c3dd21f8ec78435b81c6",
+  "adjudicator": "GENESIS third native Dot (technical adjudicator)",
+  "decision": "ACCEPT DESIGN FOR A0 IMPLEMENTATION ONLY",
+  "authority": "Root alone may issue a serial lease after independent source freezes and cost provenance; no execution, M2/G5 or A1 release here",
+  "pre_outcome": true,
+  "pins": {
+    "pre_design": {
+      "git": "7ef60ec816399aa297347bc7bb8c14a9a2b98a82",
+      "file": "docs/R15/A0_ADJUDICATION_CHARTER.md",
+      "sha256": "9e1dfbea6f2f9c4bb4fb5c30e72a411c09cd5324aed09a2dfed77e074e2c53e1"
+    },
+    "shared_budget": {
+      "git": "c1d5e3e0dd3d2ad4a0310bbda771e02960f15821",
+      "file": "docs/R15/A0_RESOURCE_PLAN.json",
+      "sha256": "0337871f121af333c8d83f5f2e89f89a65ea3cde0e716b1f3ecc4372c9a4e6c6"
+    },
+    "native_common_abi": {
+      "git": "5a37b0c46833c18c9392b7c1dc294dcab5eeb3f3",
+      "file": "docs/R15/A0_NATIVE_PROTOCOL.md",
+      "sha256": "39a59e1e1c5b79adc27442fd86e8eb2c0f0d4ebd76f674e7bc27dddcec830916"
+    },
+    "q_core": {
+      "git": "862869bccac7457225412f6b421d851d32fdc9f6",
+      "file": "docs/R15/A0_Q_PROTOCOL.md",
+      "sha256": "d308f5e4d7ee8e8bc2d1cd2deba9572f3b2def18cbe473d0eded43fb504450e1"
+    },
+    "q_matrix_and_abi": {
+      "git": "d6a4ca56f3e7e42eb97d1f35a504509b8ba095ec",
+      "file": "docs/R15/A0_Q_FIXTURE_PROTOCOL.md",
+      "sha256": "b86fd1bd4a2b06631df2c1bd92cfe3f3661c911fecaacfe88cf601aa8dbd82b0"
+    },
+    "unique_input": {
+      "git": "cc28a4bb007b093fd3e9884e6bdb7a50de593cce",
+      "file": "configs/r15_a0_public_cases.json",
+      "bytes": 30390,
+      "sha256": "8376a7f2498e824c837c22f23c419a43e5a1b04db8befc2756ad86ba5cf270a9"
+    },
+    "q_row_type_commitment_only": {
+      "bytes": 11240,
+      "sha256": "53fabcdd67c72750d7eec63d5da6ddcbf974396184e278fef99a71b335bde7da",
+      "rows": 243,
+      "not_read_by_adjudicator_or_producer": true
+    },
+    "old_gravity_binding": {
+      "file": "native/world/history.hpp",
+      "sha256": "16ac09c1df180d3bc9f9d9c3f8db23170c007dd0edc3668287c730f1050e504d"
+    },
+    "anonymous_adversarial_review_sha256": "c4698fb189db482c4609d52cb5ae4a7835a10b49a141433e0062dd28efedad6b"
+  },
+  "static_count": {
+    "observed_without_running_fixture": true,
+    "unique_case_count": 20,
+    "init": 20,
+    "step_operations": 132,
+    "reopen": 20,
+    "replay": 20,
+    "read": 37,
+    "sense": 14,
+    "ops": 223,
+    "rows": 243,
+    "labels": "operation requests, not counts of successful actions; rejected and idempotent outcomes remain in denominator"
+  },
+  "mandatory_probes": [
+    "M1/M2 names in the project remain HARD goals, not these internal mass fixtures; hidden mass pair first wire/action equal and second received ranges drive opposite actual actions; third command applied to tick 6",
+    "Same exact private wires and fixed ticks under hidden physical variation; translated frame changes x, not local inputs/actions; no earlier privilege or timing leakage; no assertion about all possible microarchitectural channels",
+    "Signed actual projected coordinate u=sign(view)*(body_x-beacon_x) for nonzero range; no-view vs front/rear vs reversed readers: same causal/private roots across matched requests. This is a presentation diagnostic without pictures, not photorealistic rendering",
+    "read-only sensor from committed revision, separate actual stdin/stdout 16→4 captured; private receipt and full logical clocks; no case names/UID truths/files to policy; wrong custody unavailable to policy",
+    "Every expected named row, original DB/trace linkage and repeat/invalid side effects verified; no replacement examples"
+  ],
+  "numeric_gate": {
+    "absolute_SI_max": 1e-12,
+    "units": [
+      "position m",
+      "velocity m/s",
+      "signed and absolute accumulated impulse N*s",
+      "work and kinetic energy J"
+    ],
+    "identity_time_input_and_wire": "exact matches for fixed input m, F, dt; integral values, funding/time schedule, IDs, counts, exact projected wire encodings and matched digests. Local range_mm is floor(1000*distance+0.5). Decimal beacon inputs 1.35 and 1.349 are not generally exact IEEE values; these are 1350/1349 mm away from rounding ties and are not excuses to loosen per-row tolerance.",
+    "third_action": "decision tick 5 applied through tick 6, not optional."
+  },
+  "supplementary_self_control": {
+    "id": "A0-TXN-FAULT1",
+    "reason": "Validate the already preregistered failure after tentative SQL write; invalid-input rejection alone does not exercise rollback.",
+    "scope": "Separate fresh N synthetic self-test, outside the 243 public rows and independent of Q expected rows, same frozen normal authority path and N budget. Never alter the positive fixture, disclose case labels to the policy, enable an injection option on normal actor requests or touch historic worlds.",
+    "experiment": "Record original head/current canonical event, private history, effort, request and row counts; abort after the real tentative event insert and before commit; reopen same database. Verify exact original head/rows/private/effort/request remains unconsumed. Submit same legitimate request normally once and verify exactly one success and no double effect. Include returned status/rc and indexed artifacts allowing root read-only verification.",
+    "failure_or_omission": "HOLD. Do not use a successful pre-validation reject nor historical gravity tests in its place."
+  },
+  "resource_and_provenance": [
+    "N 1200s/2GiB/128MiB, Q 600s/1GiB/64MiB, A0 root 300s/2GiB/64MiB, serial; entire A0/A1 3600s/4GiB/512MiB/2 CPU, A1 remains held.",
+    "Before first build/run: named ROOT exclusive lease, prior cumulative actuals, 2-CPU affinity, restricted numerical threads/no GPU; exact prerecorded fixture/ABI & different source tool pins. Measure monotonic wall, process-tree RSS, all generated bytes with retention incl failed outputs; no unlimited retries.",
+    "Before Q scoring: root seals original candidate binaries/sources, exact actual trace/run.json, all 20 original db and raw captures, monitor/exit/cost as immutable inputs. Q opens read-only/immutable, reports original rehash before/after and all rows/negative checks. No expected bytes enter N's working tree.",
+    "For scoring declare first miss, UNKNOWN, extra/duplicate, malformed, failed/no-run separately; never silently exclude. If first execution fails, preserve its products & denominator; root must explicitly adjudicate next step, cannot hide/relabel failure. No automatic A1, no formal P1F, no main/push."
+  ],
+  "status_as_of_signoff": {
+    "data_runs": 0,
+    "science_outcome": "NOT_TESTED",
+    "can_compile": false,
+    "can_run": false,
+    "next": "N/Q independently implement and submit frozen source; root reviews supplemental fault protocol before actuals and issues explicit bounded nonoverlapping leases. Only then may measured activities proceed."
+  }
+}

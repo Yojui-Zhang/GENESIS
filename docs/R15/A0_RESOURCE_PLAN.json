@@ -1,0 +1,65 @@
+{
+  "schema": "R15_A0_A1_RESOURCE_PLAN_V1",
+  "scope": "public-research-engineering-only",
+  "parent": "9ceca449a5ad2d340f31c3dd21f8ec78435b81c6",
+  "status": "PLANNED_NOT_RUN",
+  "lease_authority": "root Dot, exclusive pre-issued serial lease",
+  "aggregate": {
+    "cpu_limit": 2,
+    "work_wall_limit_s": 3600,
+    "peak_tree_rss_bytes": 4294967296,
+    "new_output_bytes": 536870912,
+    "gpu": 0
+  },
+  "stage_local_caps": [
+    {
+      "id": "A0_NATIVE",
+      "maximum_work_wall_s": 1200,
+      "peak_tree_rss_bytes": 2147483648,
+      "new_output_bytes": 134217728
+    },
+    {
+      "id": "A0_Q",
+      "maximum_work_wall_s": 600,
+      "peak_tree_rss_bytes": 1073741824,
+      "new_output_bytes": 67108864
+    },
+    {
+      "id": "A0_ROOT_VERIFY",
+      "maximum_work_wall_s": 300,
+      "peak_tree_rss_bytes": 2147483648,
+      "new_output_bytes": 67108864
+    }
+  ],
+  "next_stage": "A1 not authorized; separate preregistration, measured remaining budget and named release required",
+  "charge": "sum actually observed sequential wall, retain all produced byte charges including failed residue and copies, peak across serialized process tree, 2 CPU affinity cap; no unmeasured science input",
+  "record_before": [
+    "lease",
+    "stage",
+    "start_mono",
+    "previous_usage_sha256",
+    "protocol_sha256",
+    "input_sha256",
+    "tool_commit",
+    "command_evidence",
+    "environment_policy",
+    "cpu_ids",
+    "caps"
+  ],
+  "record_after": [
+    "lease",
+    "exit_code",
+    "end_mono",
+    "wall_s",
+    "peak_tree_rss_bytes",
+    "new_bytes_charged",
+    "cumulative_wall_s",
+    "cumulative_new_bytes",
+    "monitor_sha256",
+    "product_hashes_or_failure",
+    "overlap",
+    "complete"
+  ],
+  "observed_leases": [],
+  "interpretation": "empty at preregistration, not evidence that execution took place or costs were measured; root owns separate append-only receipts"
+}
