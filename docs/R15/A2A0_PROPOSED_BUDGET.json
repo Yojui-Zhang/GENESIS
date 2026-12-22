@@ -1,0 +1,35 @@
+{
+  "schema": "GENESIS_R15_A2A0_PACKAGE_LIMITS_V1",
+  "base_git": "1436622a5fe786b1611ebc60573197d08664a36b",
+  "status": "C0_PAPER_PREREGISTRATION_AND_STATIC_NEUTRAL_FIXTURE_ONLY",
+  "previous_package": {"closed_receipt": "docs/R15/A1_SHARED_BUDGET_CLOSE.json", "sha256": "43f53f9460965d581b68c2aede126974c32e41ad25f2d7108cefb0515640b7b1", "carry_seconds": 0, "carry_bytes": 0},
+  "budget": {"cpu_max": 2, "peak_tree_rss_max_bytes": 4294967296, "wall_max_seconds": 1800, "total_new_max_bytes": 335544320, "overlap": false, "includes_sources_originals_sidecars_copies_and_directories": true},
+  "envelopes": {
+    "native": {"wall_max_seconds": 900, "peak_tree_rss_max_bytes": 2147483648, "total_new_max_bytes": 134217728},
+    "independent_oracle": {"wall_max_seconds": 360, "peak_tree_rss_max_bytes": 1073741824, "total_new_max_bytes": 67108864},
+    "root": {"wall_max_seconds": 300, "peak_tree_rss_max_bytes": 2147483648, "total_new_max_bytes": 100663296},
+    "design_and_custody_reserve": {"wall_max_seconds": 240, "peak_tree_rss_max_bytes": 2147483648, "total_new_max_bytes": 33554432, "include_external_review_deadline_seconds": 100, "external_review_result": "DEADLINE_EXCEEDED_NO_COMPLETE_REPLY_NOT_TRIAL"}
+  },
+  "study_design_not_results": {
+    "independent_physical_family_count_in_public_core": 1,
+    "core_shared_parents": 16,
+    "separate_reverse_acquisition_parents": 4,
+    "people_per_parent": 2,
+    "acquisition_pump_steps_per_parent": 8,
+    "core_directional_terminal_branches": 64,
+    "core_span_terminal_branches": 32,
+    "separate_lifecycle_terminal_branches": {"restart_same_and_legal_ancestor": 8, "restart_skin_only": 8, "full_forget": 8, "partial_forget": 8},
+    "evaluator_only_nonzero_terminal_branches": {"wrong_direction": 4, "same_span_dose": 4},
+    "total_terminal_branches": 136,
+    "all_terminal_directional_branches": 90,
+    "all_terminal_span_branches": 46,
+    "physical_commits_including_accepted_zero": {"acquisition": 160, "terminal": 274, "total": 434},
+    "no_write_denials": 32,
+    "legal_idempotent_replay_checks": 4,
+    "spectator_off_conditions": 4,
+    "spectator_distinct_view_reads": 8,
+    "additional_physical_trials_from_shadow_or_reference_tables": 0
+  },
+  "release": {"sole_lease_issuer": "root", "candidate_or_oracle_implementation": false, "fixture_generator_or_sampling": false, "compilation": false, "scientific_compute": false, "claims_consumed": 0, "gpu_or_new_dependencies": false, "training": false, "A3_A4": false, "R14_P1F": false, "official_acceptance": false},
+  "stop": "Missing original custody, unidentifiable target named as unique, loss of same-present or lawful-online memory, physical/endpoint inconsistency, untracked cost, inability to meet envelope, unavailable/failed source or post-hoc change => HOLD; retain all denominators and failures. No transfer of unused time or automatic new trial."
+}
