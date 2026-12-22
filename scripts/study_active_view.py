@@ -73,7 +73,10 @@ def packet(action, early, late, channel, coin):
     if channel == "replay":
         # All queried packets reference the original T15 sample; suppress duplicates.
         return value, len(i)
-    if channel == "biased":
+    if channel == "independent":
+        keep = coin[i] < .5
+        i, j = i[keep], j[keep]
+    elif channel == "biased":
         keep = (np.abs(early[i, j]-late[i, j]) <= .15) | (coin[i] < .1)
         i, j = i[keep], j[keep]
     elif channel != "full":
