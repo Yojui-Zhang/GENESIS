@@ -2,6 +2,10 @@
 
 以下保留 9ebb52c 的歷史記錄，含當時的指令、排序與預算，均不構成現行派工。回到[唯一執行排程](PROJECT_PLAN.md)。
 
+## 新增復原點 · R18-G2-D 未入場
+
+[主控回條](docs/R18/DIAGNOSTIC_REVIEW.md) · [首封 b4fcfaf](https://github.com/Yojui-Zhang/GENESIS/blob/b4fcfaf7a859a0ec7a6b6f591ad3f80f897700e8/docs/R18/D/PLAN.md) · [追加靜態修訂 67b405b](https://github.com/Yojui-Zhang/GENESIS/blob/67b405bdeec40368fce3b66c03506060849555ec/docs/R18/D/STATIC_RETURN.md)。預約、exec、完成皆 0/2，沒有數值／硬限預檢或額外付費。判定是「部署不准入，粗體積未知」，不是科學否決、修復或全計畫完結。唯一狀態等待部署／真正新來源；第二站只能先查隔離環境與另案核准。
+
 ## 新增復原點 · R18-G2-P 接納有限定位
 
 [原紙面預登記](https://github.com/Yojui-Zhang/GENESIS/blob/194ce553a4e216ea63ef5a8e486c2c659f9c962a/docs/R18/G2_ENTRY.md) → [三處歸因記錄、Gemini 反例與主控裁決](docs/R18/CONTROL_REVIEW.md)。同件 A/C 在支撐分流之後的粗形已有據不同；B/C 最終粗、細輸出各自同位元。粗場是否已超出體積差 5% 未知，R12 細面 7.294% 未修復；R13 選回 A 不改生成分母。本次無新數值試驗。[R18-G2-D](docs/R18/DIAGNOSTIC_ENTRY.md)僅另行預登記兩臂一次的受限診斷，守門不可靠即停止。
