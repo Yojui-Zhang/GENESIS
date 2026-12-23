@@ -3,6 +3,7 @@
 #include "mounted_linear_body.hpp"
 #include <functional>
 #include "continuous_individual.hpp"
+#include "commitment_individual.hpp"
 namespace fork_world {
 using namespace world_epoch;using mount_world::Geometry;using mount_world::real;using mount_world::pack;using mount_world::view;
 inline const B rule="I2O09.single-native-branch.v1",body=mount_world::bodyid,world="O09-one-world";
@@ -12,10 +13,28 @@ struct Ticket{B worldId,actor,bod,sessionId,root,parentDigest,tag;int branch,gen
 inline B bbytes(const individual::BState&s){return B(reinterpret_cast<const char*>(s.data()),40);}
 inline individual::BState bstate(const B&v){require(v.size()==40,"bad bounded B bytes");individual::BState s{};std::memcpy(s.data(),v.constData(),40);require(individual::valid(s),"bad B state");return s;}
 struct VProfile{
-    B instance,bodyId,material;int density;
-    B owner()const{return "V01-person/"+instance;} B session()const{return "V01-private/"+instance;}
-    B binding()const{return H({"I2V01.single-native-bounded.v1",instance,bodyId,material,number(density),mount_world::roleSHA,mount_world::shapeSHA,"96/1m/world-z/Gravity60.v1"});}
+    B instance,bodyId,material;int density;int version=1;
+    B domain()const{return version==2?B("V02"):B("V01");}
+    B protocol()const{return version==2?B("I2V02.two-commitments.v1"):B("I2V01.single-native-bounded.v1");}
+    B owner()const{return domain()+"-person/"+instance;} B session()const{return domain()+"-private/"+instance;}
+    B binding()const{return H({protocol(),instance,bodyId,material,number(density),mount_world::roleSHA,mount_world::shapeSHA,"96/1m/world-z/Gravity60.v1"});}
 };
+inline B b2bytes(const commitment::BState&s){return B(reinterpret_cast<const char*>(s.data()),96);}
+inline commitment::BState b2state(const B&v){require(v.size()==96,"bad V02 bounded B bytes");commitment::BState s{};std::memcpy(s.data(),v.constData(),96);require(commitment::valid(s),"bad V02 B state");return s;}
+inline int teacherID(const B&b,int at){return (int(uint8_t(b[at]))<<8)|uint8_t(b[at+1]);}
+inline auto teacherOrder(const B&b,int at){
+    auto p=reinterpret_cast<const individual::U*>(b.constData())+at;
+    return std::make_tuple(individual::i16(p+4),individual::i16(p+2),individual::i16(p+6),teacherID(b,at));
+}
+inline B canonicalTeacher(B a){
+    require(a.size()==18&&teacherID(a,0)>0&&teacherID(a,8)>0&&teacherID(a,0)!=teacherID(a,8),"invalid commitment identities");
+    for(int at:{0,8}){auto p=reinterpret_cast<const individual::U*>(a.constData())+at;
+        require(commitment::legalGoal({individual::i16(p+2),individual::i16(p+4),individual::i16(p+6)}),"invalid typed commitment");}
+    int quota=individual::i16(reinterpret_cast<const individual::U*>(a.constData())+16);
+    require(quota==400||quota==800,"invalid typed target quota");
+    if(teacherOrder(a,8)<teacherOrder(a,0))a=a.mid(8,8)+a.left(8)+a.mid(16,2);
+    return a;
+}
 struct VBelief{int rev=0,ee=1,ge=0;B raw,tag,peak;};
 struct VRequest{Ticket t;char op;int value;B key,principal,source;}; // C clocks, R read, T teach, X withdraw, P propose.
 struct VPrepared{VRequest request;B frame,candidate;bool historical=false;};
@@ -30,9 +49,11 @@ class World{
     QString path;const Geometry&geometry;History&legacy;Connection c;B asset,epoch;const VProfile* vprofile;
     sqlite3*d()const{return c.db();}
     B cfg()const{
-        if(vprofile)return pack({"I2V01.single-native-bounded.v1",vprofile->binding(),asset,legacy.read(1).digest,mount_world::roleSHA,mount_world::shapeSHA,vprofile->material,real(geometry.mass),vprofile->bodyId,number(96),"fixed-pose/wf1-gravity60-v1/plane-z1m"});
+        if(vprofile)return pack({vprofile->protocol(),vprofile->binding(),asset,legacy.read(1).digest,mount_world::roleSHA,mount_world::shapeSHA,vprofile->material,real(geometry.mass),vprofile->bodyId,number(96),"fixed-pose/wf1-gravity60-v1/plane-z1m"});
         return pack({rule,world,asset,legacy.read(1).digest,mount_world::roleSHA,mount_world::shapeSHA,mount_world::matSHA,real(geometry.mass),body,number(96),"fixed-pose/wf1-gravity60-v1/plane-z1m"});}
     int limit()const{return vprofile?32:10;}
+    bool v2()const{return vprofile&&vprofile->version==2;}
+    B domain()const{return vprofile->domain();}
     B who(int b)const{if(!vprofile)return peer(b);require(b==1,"V01 private branch");return vprofile->owner();}
     B sid(int b)const{if(!vprofile)return session(b);require(b==1,"V01 private session");return vprofile->session();}
     B wid()const{return vprofile?vprofile->instance:world;}
@@ -40,15 +61,15 @@ class World{
     B rawW(int id)const{if(id==1)return legacy.read(1).digest;Query q(d(),"SELECT digest FROM o9_events WHERE id=?");q.bind(1,id);require(q.row(),"missing W digest");return q.blob(0);}
     VBelief belief(int rev)const{
         require(vprofile&&rev>=0&&rev<=64,"invalid private revision");
-        if(!rev){B raw=bbytes(individual::initial());return {0,1,0,raw,H({epoch,"V01.B0",raw}),{}};}
-        Query q(d(),"SELECT ee,ge,raw,bd,peak FROM v01_commit WHERE nb=? AND nb>ob");q.bind(1,rev);require(q.row(),"missing private revision");VBelief b{rev,int(q.number(0)),int(q.number(1)),q.blob(2),q.blob(3),q.blob(4)};require(!q.row(),"ambiguous private revision");bstate(b.raw);return b;
+        if(!rev){B raw=v2()?b2bytes(commitment::initial()):bbytes(individual::initial());return {0,1,0,raw,H({epoch,domain()+".B0",raw}),{}};}
+        Query q(d(),"SELECT ee,ge,raw,bd,peak FROM v01_commit WHERE nb=? AND nb>ob");q.bind(1,rev);require(q.row(),"missing private revision");VBelief b{rev,int(q.number(0)),int(q.number(1)),q.blob(2),q.blob(3),q.blob(4)};require(!q.row(),"ambiguous private revision");if(v2())b2state(b.raw);else bstate(b.raw);return b;
     }
     VBelief liveB()const{return belief(int(scalar(d(),"SELECT coalesce(max(nb),0) FROM v01_commit")));}
     VRecord record(Query&q)const{return {int(q.number(0)),int(q.number(1)),int(q.number(2)),int(q.number(3)),int(q.number(4)),int(q.number(5)),int(q.number(6)),q.blob(7),q.blob(8),q.blob(9),q.blob(10),q.blob(11),q.blob(12),q.blob(13),q.blob(14),q.blob(15),q.blob(16),q.blob(17),int(q.number(18))};}
     VRecord forW(int id)const{Query q(d(),"SELECT * FROM v01_commit WHERE nw=? AND nw>ow");q.bind(1,id);require(q.row(),"missing composite physical receipt");auto r=record(q);require(!q.row(),"ambiguous composite W");return r;}
-    B combinedHead()const{Query q(d(),"SELECT digest FROM v01_commit ORDER BY seq DESC LIMIT 1");return q.row()?q.blob(0):H({epoch,"V01.commit-root"});}
+    B combinedHead()const{Query q(d(),"SELECT digest FROM v01_commit ORDER BY seq DESC LIMIT 1");return q.row()?q.blob(0):H({epoch,domain()+".commit-root"});}
     B intent(const VRequest&r)const{return pack({ticketMaterial(r.t),r.t.tag,B(1,r.op),number(r.value),r.principal,r.source,r.key});}
-    B vPayload(const VRecord&r)const{return pack({"V01.physical-intent",r.intent,sandbox::hash(r.candidate),sandbox::hash(r.raw),number(r.nb),r.op});}
+    B vPayload(const VRecord&r)const{return pack({domain()+".physical-intent",r.intent,sandbox::hash(r.candidate),sandbox::hash(r.raw),number(r.nb),r.op});}
     B newBTag(const VRecord&r,const VBelief&b)const{return H({epoch,b.tag,r.raw,rawW(r.ow),rawW(r.nw),r.key,r.op,r.source,r.peak,number(r.nb),number(r.ee),number(r.ge)});}
     B vReceipt(const VRecord&r,const B&wReceipt)const{return H({epoch,r.parent,number(r.seq),r.key,r.intent,sandbox::hash(r.candidate),rawW(r.ow),rawW(r.nw),wReceipt,number(r.ob),number(r.nb),r.bd,number(r.ee),number(r.ge),r.peak});}
 
@@ -92,7 +113,7 @@ class World{
     bool vACL(const VRequest&r)const{
         if(!vprofile||r.t.branch!=1||!auth(r.t,1,vprofile->owner())||r.key.isEmpty()||r.key.size()>64||r.key=="root")return false;
         if(r.op=='C')return r.principal=="clock"&&r.source.isEmpty();
-        if(r.op=='T')return r.principal=="teacher/"+vprofile->instance&&r.source.isEmpty();
+        if(r.op=='T')return r.principal=="teacher/"+vprofile->instance&&(v2()?!r.source.isEmpty():r.source.isEmpty());
         if(r.op=='X')return r.principal=="steward/"+vprofile->instance&&!r.source.isEmpty();
         if(r.op=='P')return r.principal==vprofile->owner()&&r.source.isEmpty()&&r.value==0;
         return r.op=='R'&&r.principal==vprofile->owner()&&!r.source.isEmpty()&&r.value==0;
@@ -104,12 +125,41 @@ class World{
     static int shortAt(const B& x,int at){require(x.size()>=at+2,"short proposal cell");return individual::i16(reinterpret_cast<const individual::U*>(x.constData())+at);}
     B frame(const VRequest&r)const{
         if(r.op=='C'||r.op=='X')return {};
-        if(r.op=='P')return "P"+small(r.t.tick);
-        if(r.op=='T'){require(r.value>=0&&r.value<=2000,"invalid typed goal");return "T"+small(r.value);}
-        require(r.op=='R'&&r.t.tick>=1,"invalid sense tick");B src;auto p=projection(r.t,&src);require(src==r.source&&p[0]==char(world_observer::OK),"wrong/unknown legal sample");return "R"+p+small(r.t.tick);
+        if(r.op=='P'){
+            if(v2()){auto s=b2state(belief(r.t.brev).raw);auto a=commitment::warm(s);
+                if(!s[commitment::PH])require(a[1]==1||a[1]==4||((a[1]==2||a[1]==5)&&individual::get(a,individual::DEADLINE)==r.t.tick),"V02 calibration proposal not ready");
+                else require((s[commitment::PH]==2&&r.t.tick==commitment::get(s,commitment::BRAKE))||
+                    (s[commitment::PH]==1&&(s[commitment::NS]>0||r.t.tick==commitment::get(s,commitment::REST))),"V02 service proposal not ready");}
+            return "P"+small(r.t.tick);}
+        if(r.op=='T'){
+            if(v2()){B raw=B::fromHex(r.source);require(raw.toHex()==r.source&&canonicalTeacher(raw)==raw&&shortAt(raw,16)==r.value,"invalid canonical commitment material");B sem=raw.mid(2,6)+raw.mid(10,6)+raw.mid(16,2);auto s=b2state(belief(r.t.brev).raw);
+                require(commitment::teach(s,reinterpret_cast<const individual::U*>(sem.constData()),r.t.tick),"V02 teacher not in legal context");
+                return "T"+sem;}
+            require(r.value>=0&&r.value<=2000,"invalid typed goal");return "T"+small(r.value);}
+        require(r.op=='R'&&r.t.tick>=1,"invalid sense tick");B src;auto p=projection(r.t,&src);require(src==r.source&&p[0]==char(world_observer::OK),"wrong/unknown legal sample");
+        if(v2()){auto s=b2state(belief(r.t.brev).raw);auto w=read(r.t.head);auto prior=read(int(w.r.parent));auto a=commitment::warm(s);
+            require(std::abs(w.r.state.v)<1e-12&&std::abs(prior.r.state.v)<1e-12&&
+                (!(a[1]==3||a[1]==6||s[commitment::PH]==3)||(prior.kind=="J"&&prior.impulse!=0))&&
+                commitment::sense(s,shortAt(p,1),r.t.tick),"V02 sample not legal in current stopped context");}
+        return "R"+p+small(r.t.tick);
     }
     struct Change{B raw,peak;int ee,ge;char kind=0;int value=0;};
+    Change transitionV2(const VRequest&r,const VBelief&b,const B&f,const B&candidate)const{
+        auto s=b2state(b.raw);Change z{{},b.peak,b.ee,b.ge};
+        if(r.op=='C'){require(candidate.isEmpty()&&r.value>r.t.tick&&r.value<=300&&commitment::clockAllowed(s,r.value),"clock crossed private brake/read horizon");z.kind='C';z.value=r.value;return z;}
+        if(r.op=='R'){auto w=read(r.t.head);auto source=read(int(w.r.parent));require(std::abs(w.r.state.v)<1e-12&&std::abs(source.r.state.v)<1e-12,"not a true stopped local reading");
+            auto a=commitment::warm(s);
+            if(a[1]==3||a[1]==6||s[commitment::PH]==3)require(source.kind=="J"&&source.impulse!=0,"not actual post-brake revision");
+            require(commitment::sense(s,shortAt(f,2),r.t.tick)&&candidate==b2bytes(s),"private V02 sample mismatch");
+            if(a[1]==3)z.peak=r.source;}
+        else if(r.op=='T'){require(b.ge==0&&f.size()==15&&std::abs(read(r.t.head).r.state.v)<1e-12&&commitment::teach(s,reinterpret_cast<const individual::U*>(f.constData())+1,r.t.tick)&&candidate==b2bytes(s),"not legal two-commitment teaching");++z.ge;}
+        else if(r.op=='X'){require(r.source==b.peak&&!b.peak.isEmpty()&&candidate.isEmpty()&&commitment::revoke(s),"wrong V02 withdrawn source scope");z.peak.clear();++z.ee;}
+        else{individual::Proposal p;auto before=s[commitment::PH];require(r.op=='P'&&commitment::propose(s,r.t.tick,p)&&candidate==B(1,char(p.kind))+small(p.j)+small(p.dwell)+b2bytes(s),"bad private V02 candidate");
+            if(p.kind){require(p.j==200||p.j==-200,"zero/outside typed J");if(before==1)require(std::abs(read(r.t.head).r.state.v)<1e-12,"not a stopped service start");z.kind='J';z.value=p.j;}}
+        z.raw=b2bytes(s);return z;
+    }
     Change transition(const VRequest&r,const VBelief&b,const B&f,const B&candidate)const{
+        if(v2())return transitionV2(r,b,f,candidate);
         auto s=bstate(b.raw);Change z{{},b.peak,b.ee,b.ge};
         if(r.op=='C'){require(candidate.isEmpty()&&r.value>r.t.tick&&r.value<=300&&(!individual::get(s,individual::PENDING)||r.value<=individual::get(s,individual::DEADLINE)),"clock crossed private brake horizon");
             z.kind='C';z.value=r.value;return z;}
@@ -148,7 +198,7 @@ public:
     }
     static B binding(){return H({rule,world,mount_world::roleSHA,mount_world::shapeSHA,mount_world::matSHA,body,"96/1m/world-z/Gravity60.v1"});}
     World(QString p,const Geometry&g,History&h,const VProfile* vp=nullptr):path(std::move(p)),geometry(g),legacy(h),c(path,false),vprofile(vp){
-        require(g2_mass::canon(g.mesh)==mount_world::shapeSHA&&g.mass==(vprofile?vprofile->density:400)*sandbox::integrate(g.mesh,1.,1.).volume&&(!vprofile||(vprofile->density==400||vprofile->density==800)),"not the licensed authored derivative");
+        require(g2_mass::canon(g.mesh)==mount_world::shapeSHA&&g.mass==(vprofile?vprofile->density:400)*sandbox::integrate(g.mesh,1.,1.).volume&&(!vprofile||((vprofile->density==400||vprofile->density==800)&&(vprofile->version==1||vprofile->version==2))),"not the licensed authored derivative");
         Query q(d(),"SELECT payload FROM history WHERE id=1");require(q.row(),"missing original native root");asset=q.blob(0);
         require(asset==sandbox::hash(sandbox::Gravity60::prefix()+(vprofile?vprofile->binding():binding())+State{0,2.,0.,0.}.bytes()),"wrong registered root");epoch=H({cfg()});if(vprofile){sql(d(),"PRAGMA max_page_count=64");require(scalar(d(),"PRAGMA page_size")<=4096&&scalar(d(),"PRAGMA max_page_count")==64,"V01 database bound");}}
     void activate(){Tx tx(d());require(legacy.head()==1&&scalar(d(),"SELECT count(*) FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")==1,"not fresh world");
@@ -200,7 +250,7 @@ public:
     VBelief currentBelief()const{require(vprofile,"not the V01 profile");return liveB();}
     void verifyV()const{
         require(vprofile,"not V01 profile");active();
-        int w=1,b=0,seq=0;B prev=H({epoch,"V01.commit-root"});
+        int w=1,b=0,seq=0;B prev=H({epoch,domain()+".commit-root"});
         Query q(d(),"SELECT * FROM v01_commit ORDER BY seq");while(q.row()){
             auto r=record(q);require(r.seq==++seq,"receipt sequence");verifyRecord(r,prev,w,b);w=r.nw;b=r.nb;prev=r.digest;}
         require(w==generation()&&b==liveB().rev&&prev==combinedHead(),"inconsistent current W/B heads");

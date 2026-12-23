@@ -41,17 +41,19 @@ def bdecode(b):
     return dict(phase=b[1],peak_valid=b[2],q0=q[0],peak=q[1],rest=q[2],fresh=q[3],terminal=q[4],goal=q[5],pending=q[6],dwell=q[7],deadline=q[8],beta=(lo,hi))
 def initial_b():
     return bytes((1,0,0,0))+struct.pack('>9h',-1,-1,-1,-1,-1,-1,0,0,0)+b'\0\0'+f(.25)+f(1.)
-def ticket(epoch,instance,body,root,w,st,b,bd,ee,ge):
-    material=canon(epoch,instance,b'V01-person/'+instance,body,b'V01-private/'+instance,root,st[1],n(1),n(w),n(w),n(st[0]),n(b),bd,n(ee),n(ge))
+def ticket(epoch,instance,body,root,w,st,b,bd,ee,ge,version=1):
+    domain=b'V02' if version==2 else b'V01'
+    material=canon(epoch,instance,domain+b'-person/'+instance,body,domain+b'-private/'+instance,root,st[1],n(1),n(w),n(w),n(st[0]),n(b),bd,n(ee),n(ge))
     return material,H(material)
 def raw_state(b):return struct.unpack('>iddd',b)
-def read_db(p,instance,density):
+def read_db(p,instance,density,version=1):
+    rule=b'I2V02.two-commitments.v1' if version==2 else RULE
     with closing(readonly(p)) as db:
         yes(db.execute('pragma integrity_check').fetchall()==[('ok',)] and db.execute('pragma page_size').fetchone()[0]<=4096 and db.execute('pragma page_count').fetchone()[0]<=64,'world db bound')
         r=db.execute('SELECT * FROM history').fetchall();con=db.execute('SELECT * FROM o9_contract').fetchall();w=db.execute('SELECT * FROM o9_events ORDER BY id').fetchall();j=db.execute('SELECT * FROM v01_commit ORDER BY seq').fetchall()
     yes(len(r)==len(con)==1 and r[0][:3]==(1,0,1),'single original rooted authority')
     inst=instance.encode();body=f'V01-authored-short-pin-rho{density}'.encode();mat=MATERIAL_HASH.encode()
-    bind=H(RULE,inst,body,mat,n(density),ROLE,SHAPE,b'96/1m/world-z/Gravity60.v1')
+    bind=H(rule,inst,body,mat,n(density),ROLE,SHAPE,b'96/1m/world-z/Gravity60.v1')
     s0=snap(0,2.,0.,0.);asset=hx(b'wf1-gravity60-v1/'+bind+s0).encode()
     root=hx(asset+b'1/0/1'+s0+hx(b'root').encode()+hx(asset).encode()).encode()
     yes(r[0][3:]==(s0,b'root',asset,root),'original Gravity60 root hash')
@@ -61,7 +63,7 @@ def read_db(p,instance,density):
         k=struct.unpack_from('>I',cfg,p0)[0];p0+=4;fields.append(cfg[p0:p0+k]);p0+=k
     mass=struct.unpack('>d',fields[7])[0]
     close(mass,density*.003830215854575,4e-12)
-    yes(cfg==canon(RULE,bind,asset,root,ROLE,SHAPE,mat,f(mass),body,n(96),b'fixed-pose/wf1-gravity60-v1/plane-z1m') and con[0][2]==H(cfg),'native material/profile contract')
+    yes(cfg==canon(rule,bind,asset,root,ROLE,SHAPE,mat,f(mass),body,n(96),b'fixed-pose/wf1-gravity60-v1/plane-z1m') and con[0][2]==H(cfg),'native material/profile contract')
     epoch=con[0][2];states={1:(s0,root)};byid={}
     impulse=0;positive=0.;negative=0.;coasts=0;cost={k:{"J":0,"abs_impulse_Ns":0.,"positive_work_J":0.,"negative_work_J":0.} for k in ("calibration","target")};physical=[]
     for row in w:
