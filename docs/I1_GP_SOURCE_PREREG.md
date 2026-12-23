@@ -12,7 +12,7 @@ L07只是真閉環同設備兩步觀測預測，S01未產生真參數共享結�
 
 MPI作者研究資料：[DOI 10.17617/3.ZT6K7P](https://doi.org/10.17617/3.ZT6K7P)，公開CC0；採原作者 [paper](https://is.mpg.de/uploads/publication_attachment/attachment/589/ICRA20_1157_FI.pdf) 及 [transferable_dynamics_dataset 官方程式/README](https://github.com/rr-learning/transferable_dynamics_dataset) 的資料文件命名、分割。以來源署名及DOI保留，外部程式只作來源説明／對照，不安裝或執行。主控已在正常官方公開下載入口獨立取得 exact selected six GP files，實 bytes hash/官方MD5已逐件核；這六個獨立檔是 NPZ，外ZIP只是一次官方download transport，不把外包裝當第七個獨立物理run。
 
-主控已核公共raw transport `Edmond_GP_selected6_official.zip` 大小92,230,575B、SHA-256 `871bb864ace3782ed3e590f38770b5ba20a79fd4cb9e5d892384f7fbf5c56ad0`；合法 Library 跨環境檔案目前**只在已取得／封存之雲端與Library側，尚未materialize此研究主機**。不在Git保存raw或另找來源。Library搬運核離線hash；原件識別由主控保管，無本機私史一起移送。外包裝 exact path/dir/CRC需由主控既有原包中央目錄**另先封 transport manifest**，本紙不臆造。若正常來源 transport 不是已封six member mapping、出現額外檔或未被事前明確許可的dir/alias，拒絕而非臨時改 allowlist；不能轉抓其他檔補分。
+主控已核公共raw transport `Edmond_GP_selected6_official.zip` 大小92,230,575B、SHA-256 `871bb864ace3782ed3e590f38770b5ba20a79fd4cb9e5d892384f7fbf5c56ad0`；合法 Library 跨環境檔案目前**只在已取得／封存之雲端與Library側，尚未materialize此研究主機**。不在Git保存raw或另找來源。Library搬運核離線hash；原件識別由主控保管，無本機私史一起移送。主控再獨立核已封雲端原包的真中央目錄（0 NPY open）後，將預期整包及6roots manifest明文固定於 [I1_GP_SOURCE_MANIFEST.json](I1_GP_SOURCE_MANIFEST.json)，SHA `394f5f965c6076baa6ed273f8c37618968420ea121ce96e0b820e05c20696e06`。外 transport 平面 exact 六個上述NPZ名稱＋`MANIFEST.TXT`（388B、壓縮118B、CRC e732c331），後者僅中央目錄確認，**禁止打開**。外各7 entry method8、flags2056、system0、external_attr0，名稱及各size/compressed/CRC由該JSON逐筆硬pin；不接受任意dir/extra或其他包裝，不臨時調allowlist或轉抓資料。
 
 固定整 source 身份與用途／官方原file ID：以下完整SHA為主控以官源實得文件逐件核的值，不是從本機未讀資料偽造；官方MD5輔助一致性，SHA-256亦硬pin。順序固定如下；source split 訓練／驗證／持出從作者命名先定，不以內容改組。
 
@@ -40,11 +40,22 @@ MPI作者研究資料：[DOI 10.17617/3.ZT6K7P](https://doi.org/10.17617/3.ZT6K7
 | `measured_angles.npy` | 12768128 | 1008128 | 3024128 |
 | `desired_torques.npy` | 12768128 | 1008128 | 3024128 |
 
-實 per-root五leaf CRC清單尚未由主控摘要封給本研究writer，**不虛構CRC，也不許未來正式reader自行從同次待驗檔填自己的期望**。主控從其已封雲端原件獨立 metadata-only 取五leaf精確原 `filename/file_size/compress_size/CRC`、regular type/flag/compression與容器hash，按上述各root id/MD5/SHA、外ZIP原path mapping封JSON及 SHA（九至十欄足核驗；JSON duplicate keys拒）。本地reader與另一獨立審核只讀該預定manifest，exact source MD5/SHA/bytes+逐leaf central metadata相符才可收；不以雲端metadata推測NPY型狀或label。
+主控獨立重核雲端exact原件的中央目錄，依上表固定leaf順序各root CRC為：
+
+| root | velocities | constrained | measured torques | measured angles | desired torques |
+|---|---|---|---|---|---|
+| training | 07eb7a0e | adf2f66b | 41a278e8 | 7e815567 | 702f80a3 |
+| validation | 9d28fec5 | 2da326fe | 9481175c | b6a7ac38 | fe3ed22b |
+| iid | e0413c02 | f5611bb3 | edab049a | 5f504bd1 | f3eb9a3b |
+| transfer_1 | 6f368fda | 44b6d854 | 9437786f | 0accdc1b | 767aa9a5 |
+| transfer_2 | c8fc5d9b | a353285c | d7caa67d | cfd29520 | 0aa4481e |
+| transfer_3 | eff86f69 | b0666f69 | 963453a4 | bf5cebdc | 0ae49dd6 |
+
+每個內部真entry method=0 STORE、system=3、external_attr hex01800000（permission-only POSIX 0600，type0在本具名flat格式明定regular、無dir/symlink）、flags=0、rawname=name、comp=size。全部在 [固定來源manifest](I1_GP_SOURCE_MANIFEST.json) SHA `394f5f965c6076baa6ed273f8c37618968420ea121ce96e0b820e05c20696e06` 先封，JSON原bytes hash及 duplicate keys拒，**不允以未來candidate同次讀取自報期望值**。本地reader與另一獨立審核只讀預定schema/metadata，exact source MD5/SHA/bytes+逐leaf中央目錄&format六欄相符才收；不由CRC、檔案bytes推NPY型狀或label。
 
 此來源事實允選用窄域專屬現有 stdlib `zipfile`／hashlib：**不是使用未收件SRC-G01或改S01 reader，不另開通用巢狀工程**。只處理已確認這六官方個別平面 NPZ（及事前人工fixture）；不自動推廣到任意zip、容許任何dir或支持任意深度。讀前及未來真正授權的逐member解碼都用同一凍版reader/同一manifest與相同exact checker（不是兩份相異set guard）。
 
-- 外 transport 只作受託搬運：先核外ZIP exact bytes/hash及主控獨立固定目錄manifest；全entry path／type／duplicate／alias／CRC元資料；只允那六個明示regular NPZ會員，按階段批准 stream `.open()` 六個外ZIP member bytes 至專屬新受限目錄，以已授官方exact相對名寫檔，never `extractall`、不取任意nested data；逐root bounded length+1／EOF、outer CRC及真MD5/SHA/bytes完整對應，缺件／多件或metadata不符整phase停止，保原件。如果外 wrapper 原metadata另含非資料entry，必在第一份manifest明確列出及獨立審核，不能在執行遇錯後新允目錄；本階段不猜其形態。wrapper開 root NPZ 檔位元只是驗 transport，不等於任何 inner NPY 解碼。
+- 外 transport 只作受託搬運：先核外ZIP exact bytes/hash及主控獨立固定目錄manifest；全entry path／type／duplicate／alias／CRC元資料；只允那六個明示傳輸NPZ會員，另`MANIFEST.TXT`必須中央目錄存在且精確但never open，按階段批准 stream `.open()` 六個外ZIP member bytes 至專屬新受限目錄，以已授官方exact相對名寫檔，never `extractall`、不取任意nested data；逐root bounded length+1／EOF、outer CRC及真MD5/SHA/bytes完整對應，缺件／多件或metadata不符整phase停止，保原件。外7項其他metadata與格式逐一 exact，`MANIFEST.TXT`沒有打開、沒有目錄，不可在執行遇錯後新允項。wrapper開 root NPZ 檔位元只是驗 transport，不等於任何 inner NPY 解碼。
 - 平面 NPZ checker：在每個實file只讀該file raw bytes做SHA/MD5元資料（包含壓縮member仍是 raw，不解析NPY）；`ZipFile.infolist()`只取中央目錄，每 root exact5 `regular`，**全部禁止 directory entries（即使0B）、child/nesting、額外regular／缺少、絕對或有`/`或`\\`/drive、dot/traversal/device alias、Unicode/NUL截斷、大小寫alias、重名、symlink/special/矛盾DOS/POSIX flags、加密、非STORE、任何raw path非固定5個ascii名稱**。每 entry原/壓縮尺寸exact正值、CRC exact匹配獨立manifest；根量 cap先驗；期望manifest 6檔30leaf唯一、source pin映射完備及JSON原bytes SHA。所有true root metadata 6/6吻合，raw source before/after SHA原樣；`ZipFile.open` instrumentation監護平面NPZ **NPY open calls=0**，正負皆0；任何scan失敗保拒原件，不讀任何member救錯，不宣稱完整讀取CRC（central CRC值只是metadata；真payload CRC另需bounded read）。不自動放寬類型或路徑以接受其他NPZ。
 - 後續合法資格階段在根source及metadata checker完整、兩獨立終審+主控另授權後，才以同一個凍版reader先再核 root／manifest/central，逐指定train/validation member bounded read：限預登 header bytes／合法NPY magic version、shape正與dtype非object且無pickle／非惡意／消乘法溢出、exact expected payload+header byte count、真read EOF/CRC／source SHA；先判單元／actual segmentation/time relation／可見意圖範圍才作有限資料診斷。未來明確授權什麼member及資料行、數值/分組/飽和/品質標準，另具source-only子協議；本次不提供 NPZ loader讀 NPY 實作。不得以`np.load(allow_pickle=True)`、讓archive執行任何內容，不能把header解析成功當真值/時序。由於 root official 原leaf均約固定大小，若stage later需真正資料讀取，逐leaf bounded stream/array 不用把所有來源資料同時載RAM，保留來源完整而非人工裁切。
 
@@ -53,10 +64,10 @@ MPI作者研究資料：[DOI 10.17617/3.ZT6K7P](https://doi.org/10.17617/3.ZT6K7
 | 依序 | 允許工作／真資料範圍 | 硬停止、交付 |
 |---|---|---|
 | P0（本紙面） | 讀已有公開來源metadata／原收據、預封身份用途與授權；**0本機materialize、0真檔讀、0模型/reader code** | 紙面提交、兩獨立審查及主控下一批允許。 |
-| P1（另准 transport＋獨立 expected manifest） | 主控先只用其已封雲端原件中央目錄封六個flat NPZ exact leaf CRC/size/type、outer mapping、root official pins及原bytes hash，**0 NPY open**；僅該公用原ZIP透Library合法傳入本機gitignored源區，stream六root archive原bytes，0 inner member讀；過程保 transport 往返 source hashes。 | 不讀任何 inner NPY；若 Library／hash/CRC/命名/size/資源不符直接HOLD，不換data、不重新下載。交通包裝不是model input。真source metadata preflight另 gate。 |
-| P2（另准實作/人工、小真metadata） | 狹義flat reader 資格用不相交小NPZ artificial，5固定合法regular名字；完整工況包含多/少、extra zero-dir、duplicate/casefold/alias、symlink/DOS、加密/非STORE、wrongCRC/byte、archive pin/manifest重複、cap等。所有 artificial test `NPY open count=0`，正確明拒／exact scope，固定一套工程才可凍reader。經雙審及主控再許可，**同checker**對真六 NPZ逐root中央目錄及 raw pins metadata-only dry-run，先於任何NPY；無科學行數申報，實核6 roots/30 metadata leaves、0NPY/0rows。 | 人工範圍不合或真metadata不合皆停止、不就真root例外調reader或manifest。真metadata合格收receipt、checker+source+manifest hashes與資源，獨立 double-check raw admission；尚0NPY decode。 |
+| P1（另准 transport＋獨立 expected manifest） | 主控先只用其已封雲端原件中央目錄封六個flat NPZ exact leaf CRC/size/type、outer mapping、root official pins及原bytes hash，**0 NPY open**（此獨立雲端metadata現已明定JSON、尚未在本地開source）；僅該公用原ZIP透Library合法傳入本機gitignored源區，stream六root archive原bytes，0 inner member讀；過程保 transport 往返 source hashes。 | 不讀任何 inner NPY；若 Library／hash/CRC/命名/size/資源不符直接HOLD，不換data、不重新下載。交通包裝不是model input。真source metadata preflight另 gate。 |
+| P2（另准實作/人工、小真metadata） | 狹義flat reader 資格用不相交小NPZ artificial，5固定合法regular名字；完整工況包含多/少、extra zero-dir、duplicate/casefold/alias、symlink/DOS、加密/非STORE、wrongCRC/byte、archive pin/manifest重複、cap等。所有 artificial test `NPY open count=0`，正確明拒／exact scope，先顯式列全部case id及完整分母，不以截字串或猜family計；fixture獨立簡查真正故障層及期望差，在任何整矩陣前若人工fixture不成立，停止，不能誤啟整輪。用stdlib writestr造可直接表達的拒例；若有真synthetic central flag patch只能先獨立定位EOCD唯一有效根中央目錄及核當前entry確切名、對固定offset寫入，前後差驗，禁止搜尋`PK` magic。固定一套工程才可凍reader。經雙審及主控再許可，**同checker**對真六 NPZ逐root中央目錄及 raw pins metadata-only dry-run，先於任何NPY；無科學行數申報，實核6 roots/30 metadata leaves、0NPY/0rows。 | 人工範圍不合或真metadata不合皆停止、不就真root例外調reader或manifest。真metadata合格收receipt、checker+source+manifest hashes與資源，獨立 double-check raw admission；尚0NPY decode。 |
 | P3（另准 source qualification） | 精確指定 training/validation 若干真member做bounded header/dtype/shape/payload CRC與source診斷（由主控逐門明示）；保持IID/transfer四root不開，真序列分割及命令可用時間要核。 | 源資格/缺失/時序/作者差異照實，不選模型或看test；僅另行可反駁科學紙預登，不能自動訓練。 |
-| 未授後續 | 新的有限多步意圖→實觀測後果預測，合法資料和同資訊強比較另定；完整GP意圖是否在一開始可用是必要前置。不以真正執行後才知的constrained/measured torque序列或未來角度當意圖；只在heldout合法後果對照，不能由描述性dataset造因果干預或主動控制。 | 科學 prereg、雙審、凍模型、獨立父門及test許可是另外階段。未過停損、無改名復活。 |
+| 未授後續 | 新的有限多步意圖→實觀測後果預測，合法資料和同資訊強比較另定；完整GP意圖是否在一開始可用是必要前置；若將來選.1/.5s同封多步outcome，短horizon只允該短窗合法已知意圖，不偷較遠已執行命令；強物理kinematic/action-conditioned ARX/直接端點預測另議，本資料階段不預登候選模型。不以真正執行後才知的constrained/measured torque序列或未來角度當意圖；只在heldout合法後果對照，不能由描述性dataset造因果干預或主動控制。 | 科學 prereg、雙審、凍模型、獨立父門及test許可是另外階段。未過停損、無改名復活。 |
 
 ## 5. 預算與資料保管（此紙面尚0實支出）
 

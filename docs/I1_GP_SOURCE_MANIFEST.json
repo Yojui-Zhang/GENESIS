@@ -1,0 +1,495 @@
+{
+  "doi": "10.17617/3.ZT6K7P",
+  "license": "CC0",
+  "metadata_provenance": "Root independently rechecked exact sealed official cloud source: wrapper full SHA, six raw NPZ bytes SHA and official MD5, transport and inner central directory records only; no NPY header or payload opened; no local materialization",
+  "roots": [
+    {
+      "bytes": 63841350,
+      "filename": "GPs_training.npz",
+      "leaves": [
+        {
+          "bytes": 12768128,
+          "compressed_bytes": 12768128,
+          "compression_method": 0,
+          "crc32": "07eb7a0e",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_velocities.npy",
+          "rawname": "measured_velocities.npy",
+          "system": 3
+        },
+        {
+          "bytes": 12768128,
+          "compressed_bytes": 12768128,
+          "compression_method": 0,
+          "crc32": "adf2f66b",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "constrained_torques.npy",
+          "rawname": "constrained_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 12768128,
+          "compressed_bytes": 12768128,
+          "compression_method": 0,
+          "crc32": "41a278e8",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_torques.npy",
+          "rawname": "measured_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 12768128,
+          "compressed_bytes": 12768128,
+          "compression_method": 0,
+          "crc32": "7e815567",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_angles.npy",
+          "rawname": "measured_angles.npy",
+          "system": 3
+        },
+        {
+          "bytes": 12768128,
+          "compressed_bytes": 12768128,
+          "compression_method": 0,
+          "crc32": "702f80a3",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "desired_torques.npy",
+          "rawname": "desired_torques.npy",
+          "system": 3
+        }
+      ],
+      "nominal_trajectories": 38,
+      "official_file_id": 194545,
+      "official_md5": "cbaaaa13646f4f57c74c0860be82c4a8",
+      "sha256": "431fd3f581b89b7487c2d01327385408e8287e7d2e2eb0780ba433cb4939fec5",
+      "split": "train"
+    },
+    {
+      "bytes": 5041350,
+      "filename": "GPs_validation.npz",
+      "leaves": [
+        {
+          "bytes": 1008128,
+          "compressed_bytes": 1008128,
+          "compression_method": 0,
+          "crc32": "9d28fec5",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_velocities.npy",
+          "rawname": "measured_velocities.npy",
+          "system": 3
+        },
+        {
+          "bytes": 1008128,
+          "compressed_bytes": 1008128,
+          "compression_method": 0,
+          "crc32": "2da326fe",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "constrained_torques.npy",
+          "rawname": "constrained_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 1008128,
+          "compressed_bytes": 1008128,
+          "compression_method": 0,
+          "crc32": "9481175c",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_torques.npy",
+          "rawname": "measured_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 1008128,
+          "compressed_bytes": 1008128,
+          "compression_method": 0,
+          "crc32": "b6a7ac38",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_angles.npy",
+          "rawname": "measured_angles.npy",
+          "system": 3
+        },
+        {
+          "bytes": 1008128,
+          "compressed_bytes": 1008128,
+          "compression_method": 0,
+          "crc32": "fe3ed22b",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "desired_torques.npy",
+          "rawname": "desired_torques.npy",
+          "system": 3
+        }
+      ],
+      "nominal_trajectories": 3,
+      "official_file_id": 194544,
+      "official_md5": "a823cc5dd2dec54debe30e006225ec7c",
+      "sha256": "b3c32a95b7e11b0aad9074a1a3f5fca74a5471e3b6cce25572782938631528db",
+      "split": "validation"
+    },
+    {
+      "bytes": 15121350,
+      "filename": "GPs_test_iid.npz",
+      "leaves": [
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "e0413c02",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_velocities.npy",
+          "rawname": "measured_velocities.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "f5611bb3",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "constrained_torques.npy",
+          "rawname": "constrained_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "edab049a",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_torques.npy",
+          "rawname": "measured_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "5f504bd1",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_angles.npy",
+          "rawname": "measured_angles.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "f3eb9a3b",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "desired_torques.npy",
+          "rawname": "desired_torques.npy",
+          "system": 3
+        }
+      ],
+      "nominal_trajectories": 9,
+      "official_file_id": 194551,
+      "official_md5": "b6e276717c17b3ded833cb182ef918d1",
+      "sha256": "6f71ef897e1d24e18ef9c033bbb9452382b08e2f1cff5b6cc20a1834e27af81b",
+      "split": "test_iid"
+    },
+    {
+      "bytes": 15121350,
+      "filename": "GPs_test_transfer_1.npz",
+      "leaves": [
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "6f368fda",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_velocities.npy",
+          "rawname": "measured_velocities.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "44b6d854",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "constrained_torques.npy",
+          "rawname": "constrained_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "9437786f",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_torques.npy",
+          "rawname": "measured_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "0accdc1b",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_angles.npy",
+          "rawname": "measured_angles.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "767aa9a5",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "desired_torques.npy",
+          "rawname": "desired_torques.npy",
+          "system": 3
+        }
+      ],
+      "nominal_trajectories": 9,
+      "official_file_id": 194557,
+      "official_md5": "240ec2eae23b9fb1a45a3c2a84ad924a",
+      "sha256": "9b1de7a69f6dbb4792441415c3d69755ec80535a392fd64fce556cc7270f286a",
+      "split": "test_transfer_1"
+    },
+    {
+      "bytes": 15121350,
+      "filename": "GPs_test_transfer_2.npz",
+      "leaves": [
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "c8fc5d9b",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_velocities.npy",
+          "rawname": "measured_velocities.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "a353285c",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "constrained_torques.npy",
+          "rawname": "constrained_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "d7caa67d",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_torques.npy",
+          "rawname": "measured_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "cfd29520",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_angles.npy",
+          "rawname": "measured_angles.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "0aa4481e",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "desired_torques.npy",
+          "rawname": "desired_torques.npy",
+          "system": 3
+        }
+      ],
+      "nominal_trajectories": 9,
+      "official_file_id": 194542,
+      "official_md5": "d9aa845a7f03f2843a65a7279d39364d",
+      "sha256": "726efa43d2965f9334f410a096b064de746cff9c840bfa5239fbbfcff16bcc32",
+      "split": "test_transfer_2"
+    },
+    {
+      "bytes": 15121350,
+      "filename": "GPs_test_transfer_3.npz",
+      "leaves": [
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "eff86f69",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_velocities.npy",
+          "rawname": "measured_velocities.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "b0666f69",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "constrained_torques.npy",
+          "rawname": "constrained_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "963453a4",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_torques.npy",
+          "rawname": "measured_torques.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "bf5cebdc",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "measured_angles.npy",
+          "rawname": "measured_angles.npy",
+          "system": 3
+        },
+        {
+          "bytes": 3024128,
+          "compressed_bytes": 3024128,
+          "compression_method": 0,
+          "crc32": "0ae49dd6",
+          "external_attr_hex": "01800000",
+          "flags": 0,
+          "name": "desired_torques.npy",
+          "rawname": "desired_torques.npy",
+          "system": 3
+        }
+      ],
+      "nominal_trajectories": 9,
+      "official_file_id": 194558,
+      "official_md5": "11a7a1e6555f5ed1d63b4335e7ac9163",
+      "sha256": "2b03e0f2326d389c2c96d99c38b8e9e553df5c13fd7468430f87b1023e3470c6",
+      "split": "test_transfer_3"
+    }
+  ],
+  "schema": "GENESIS.gp-selected6.source-metadata.v1",
+  "transport": {
+    "bytes": 92230575,
+    "entries": [
+      {
+        "bytes": 15121350,
+        "compressed_bytes": 9439464,
+        "compression_method": 8,
+        "crc32": "7fea8bfd",
+        "external_attr_hex": "00000000",
+        "flags": 2056,
+        "name": "GPs_test_transfer_2.npz",
+        "rawname": "GPs_test_transfer_2.npz",
+        "read_scope": "opaque_npz_transport_only",
+        "system": 0
+      },
+      {
+        "bytes": 5041350,
+        "compressed_bytes": 3477601,
+        "compression_method": 8,
+        "crc32": "63edebdb",
+        "external_attr_hex": "00000000",
+        "flags": 2056,
+        "name": "GPs_validation.npz",
+        "rawname": "GPs_validation.npz",
+        "read_scope": "opaque_npz_transport_only",
+        "system": 0
+      },
+      {
+        "bytes": 15121350,
+        "compressed_bytes": 12153944,
+        "compression_method": 8,
+        "crc32": "d995e744",
+        "external_attr_hex": "00000000",
+        "flags": 2056,
+        "name": "GPs_test_transfer_3.npz",
+        "rawname": "GPs_test_transfer_3.npz",
+        "read_scope": "opaque_npz_transport_only",
+        "system": 0
+      },
+      {
+        "bytes": 15121350,
+        "compressed_bytes": 12645028,
+        "compression_method": 8,
+        "crc32": "1f3c5ea5",
+        "external_attr_hex": "00000000",
+        "flags": 2056,
+        "name": "GPs_test_transfer_1.npz",
+        "rawname": "GPs_test_transfer_1.npz",
+        "read_scope": "opaque_npz_transport_only",
+        "system": 0
+      },
+      {
+        "bytes": 63841350,
+        "compressed_bytes": 44356354,
+        "compression_method": 8,
+        "crc32": "e24338b5",
+        "external_attr_hex": "00000000",
+        "flags": 2056,
+        "name": "GPs_training.npz",
+        "rawname": "GPs_training.npz",
+        "read_scope": "opaque_npz_transport_only",
+        "system": 0
+      },
+      {
+        "bytes": 15121350,
+        "compressed_bytes": 10157138,
+        "compression_method": 8,
+        "crc32": "c2df5d64",
+        "external_attr_hex": "00000000",
+        "flags": 2056,
+        "name": "GPs_test_iid.npz",
+        "rawname": "GPs_test_iid.npz",
+        "read_scope": "opaque_npz_transport_only",
+        "system": 0
+      },
+      {
+        "bytes": 388,
+        "compressed_bytes": 118,
+        "compression_method": 8,
+        "crc32": "e732c331",
+        "external_attr_hex": "00000000",
+        "flags": 2056,
+        "name": "MANIFEST.TXT",
+        "rawname": "MANIFEST.TXT",
+        "read_scope": "metadata_only_never_open",
+        "system": 0
+      }
+    ],
+    "filename": "Edmond_GP_selected6_official.zip",
+    "sha256": "871bb864ace3782ed3e590f38770b5ba20a79fd4cb9e5d892384f7fbf5c56ad0"
+  }
+}
