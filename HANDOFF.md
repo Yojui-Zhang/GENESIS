@@ -1,11 +1,15 @@
 # GENESIS 主控交接
 
-**Dot 當班，M05 至 R01、E01 至 E03 及 L01/L02 有有限收據；L03 主評完成但唯一重播未完成，停損不部署；I2-O01 現行權威受限觀測及 O02 單一版本接管的coast、O03 具名研究身體衝量與O04私有經驗跨PID改變查證均已驗。O05真G2短銷幾何受閉庫前置門阻斷，無正式量測；O06原短銷質量與作用不授；O07另具名的均勻衍生體已驗固定掛點可改變一次真選擇，點加偏移完全追平；O08雙正式完成但SKIP事件契約否決；O09同庫真兩枝與受限延遲私尺、重開工程收件；L04有限量程下真主動資料選取及凍結效果預測過門，強同資訊解析等價、不升方法；L05真外授目標與來源幅度的有限雙重控制收件，強解析成本更低，不升方法；L06真L04→L05來源用途撤回後的限域資格與本人合法後果重建收件，強同資訊解析等價；I2-V01真四條生命線各在同一W/B權威、真校準／目標／離屏新PID／作用恢復之有限整合通過，仍不授完整I2。** 先讀[唯一排程](PROJECT_PLAN.md)、[主控覆核](docs/R16/FINAL_REVIEW.md)及[原暫停交接](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/HANDOFF_PAUSE_20261223.md)。正式規格仍是 [AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md)。
+**Dot 當班，M05 至 R01、E01 至 E03 及 L01/L02 有有限收據；L03 主評完成但唯一重播未完成，停損不部署；I2-O01 現行權威受限觀測及 O02 單一版本接管的coast、O03 具名研究身體衝量與O04私有經驗跨PID改變查證均已驗。O05真G2短銷幾何受閉庫前置門阻斷，無正式量測；O06原短銷質量與作用不授；O07另具名的均勻衍生體已驗固定掛點可改變一次真選擇，點加偏移完全追平；O08雙正式完成但SKIP事件契約否決；O09同庫真兩枝與受限延遲私尺、重開工程收件；L04有限量程下真主動資料選取及凍結效果預測過門，強同資訊解析等價、不升方法；L05真外授目標與來源幅度的有限雙重控制收件，強解析成本更低，不升方法；L06真L04→L05來源用途撤回後的限域資格與本人合法後果重建收件，強同資訊解析等價；I2-V01真四條生命線各在同一W/B權威、真校準／目標／離屏新PID／作用恢復之有限整合通過，仍不授完整I2；I1-L07唯一真train與8真heldout主／重播完成，有限觀測適應有據，NL候選HOLD，不換部署。** 先讀[唯一排程](PROJECT_PLAN.md)、[主控覆核](docs/R16/FINAL_REVIEW.md)及[原暫停交接](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/HANDOFF_PAUSE_20261223.md)。正式規格仍是 [AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md)。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
 - 僅就 R18-D，在發起人明示恢復後審查新增證據。必須符合 [P01 原限制](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R18/deployment/P01.md)，禁止以重開預檢、改名、換機或自動重試繞過。恢復審查與准許執行是兩次不同裁決。
 - [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。原 A4、P1F、B42、正式 G5 升級及大型訓練未放行。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
 - main 只同步可公開的提交。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
+
+## 當班檢查點：I1-L07（HOLD_METHOD；有限真實觀測適應收件）
+
+[正式結案／全部反例、成本及來源](docs/I1_L07_CLOSE.md)；[真父來源](docs/I1_L07_TRAIN_RECEIPT.md)；[雙報逐位元相同完整14法公報](docs/I1_L07_RESULTS.json)。一個確定性459,000行train父、八個完整人類既有泵控閉環heldout run、每輪244,768 origins/239,656合法真目標/5,112缺標。NL .955677 ADC vs同父FA1.034036改善7.578%不達10%；比最強E18 .894041多.061636 ADC，Passive超+.1；HOLD_METHOD。R18/E18同父適應門10.0113/13.5387%有限通過，不能改發贏家或宣稱新機制與真控制。1主＋唯一重播64卷/8state完全同；全部私原件封存。不重跑／調參或開相似L08救分。V01未注入此觀測模型，全原HOLD及正式里程碑保持；下一題待三位Dot獨立依賴比較與新預登。
 
 ## 當班檢查點：I2-V01（真同一個體生命線整合）
 
