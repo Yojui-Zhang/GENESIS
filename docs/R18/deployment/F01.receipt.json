@@ -1,0 +1,109 @@
+{
+  "schema": "genesis.deployment.sanitized-result.v1",
+  "kind": "transcription of observed values; not a copy of the private raw status",
+  "station_alias": "WS2",
+  "fixture": "F01",
+  "unit": "genesis-r18d-f01-20261223-a1.service",
+  "result": "NO_GO_AT_MOUNT_WHITELIST",
+  "claim": "trusted wait observed; exclusive writable set not proven; no payload marker written",
+  "attempts": {
+    "resumed_or_retried": 0,
+    "single_use_reservation_consumed": 1,
+    "StartTransientUnit_submitted": 1,
+    "StartTransientUnit_rc": 0,
+    "trusted_wait_worker_started": 1,
+    "GO_sent": 0,
+    "marker_probe_executed": 0,
+    "ACK_sent": 0
+  },
+  "administrative_artifacts": {
+    "staging_created": true,
+    "owner": "privileged deployment authority",
+    "retained_bytes": 2373393,
+    "not_a_formal_job_budget_measurement": true,
+    "sha256": {
+      "staging_manifest": "a804f2d2fbb753c75c432ee364510a1b85c1c3a59ecb2bb7fbb23a05e1fa1b74",
+      "one_use_reservation": "94782ff44337a3b399b92f117c1e23251536e198374d91afbd3e0f956fd3dccd",
+      "raw_status": "c800ddbf52b3a893ad7c91bae656b3fe985d614dbb06ba5acf4cb2ca38e85816",
+      "sealed_worker": "f849aec34c2aa5cde7d68401d84c43ea90bd352fce9a81a3236ecfc41710c28f",
+      "sealed_observer": "d1f3c5ad13f0ac900f26b638fd5181824355f772555ce369763e57245d0739c2"
+    }
+  },
+  "waiting_worker_observation": {
+    "threads": 1,
+    "affinity_cpu": 0,
+    "TasksMax": 1,
+    "v1_memory_limit_bytes": 536870912,
+    "v1_memory_and_memsw_reported_waiting_peak_bytes": 1187840,
+    "initial_v1_memsw_limit_bytes_as_exact_decimal_string": "9223372036854771712",
+    "memsw_512MiB_write_reached": false,
+    "memory_plus_swap_512MiB_verified": false,
+    "zero_swap_verified": false
+  },
+  "mount_gate": {
+    "criterion": "exactly one rw mount: /out",
+    "result": "rejected",
+    "GO_and_ACK_FIFO_mounts_readonly": true,
+    "host_writable_receipt_slot_bound": false,
+    "out_flags_observed": [
+      "rw",
+      "nodev",
+      "nosuid",
+      "noexec"
+    ],
+    "out_fstatvfs_reached": false,
+    "out_capacity_and_inode_cap_verified": false,
+    "extra_mounts_reported_rw_at_mount_and_superblock": [
+      "/dev/pts",
+      "/dev/shm",
+      "/dev/mqueue",
+      "/dev/hugepages",
+      "/proc",
+      "/sys",
+      "/sys/kernel/security",
+      "/sys/fs/pstore",
+      "/sys/firmware/efi/efivars",
+      "/sys/fs/bpf",
+      "/sys/kernel/debug",
+      "/sys/kernel/tracing",
+      "/sys/fs/fuse/connections",
+      "/sys/kernel/config",
+      "/tmp",
+      "/var/tmp"
+    ],
+    "mount_id_coverage_reachability_proven": false,
+    "writability_exercised": false,
+    "interpretation": "not proven writable by the payload, but not evidence of a false positive; gate remains closed"
+  },
+  "exit_and_collection": {
+    "wait_read": "EOF",
+    "worker_exit_status": 71,
+    "unit_Result": "exit-code",
+    "unit_ExecMainCode": 1,
+    "stop_rc": 0,
+    "no_members": true,
+    "afterward_unit": "not-found",
+    "afterward_checked_cgroups_and_transient_entry": "not-found",
+    "persistent_unit_found": false
+  },
+  "observed_monotonic_offsets_ms": {
+    "manager_accepted": "38.51",
+    "observer_rejected": "68.40",
+    "finalize": "84.97",
+    "post_receipt_print": "94.79"
+  },
+  "formal_scope": {
+    "geometric_arms_started": 0,
+    "geometric_arms_authorized_by_this_fixture": 0,
+    "R18_D_total_possible_arms": 2,
+    "R18_D_scientific_status": "UNKNOWN",
+    "30s_full_handoff_certificate": false,
+    "8MiB_all_artifact_certificate": false
+  },
+  "no_shared_changes": [
+    "no daemon-reload or enable",
+    "no swap change",
+    "no CUDA/driver or other service change",
+    "no second attempt"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "genesis.deployment.fixture-profile.v1",
+  "record_kind": "approved_design_not_execution_evidence",
+  "scope": "WS2, project-owned non-geometric environment fixture only",
+  "unit": "genesis-r18d-f01-20261223-a1.service",
+  "manager": "systemd system manager, 245.4; cgroup v1 memory and memsw",
+  "mode": "transient, one authorized attempt, no restart or automatic activation",
+  "payload_identity": "unprivileged DynamicUser, not the login account",
+  "readonly_root": ["pinned dash", "its loader and libc", "fixed fixture body"],
+  "observer_owned": ["staging manifest", "single-use ledger", "GO and ACK controls", "bounded evidence"],
+  "worker_scratch": {"mount": "/out", "filesystem": "tmpfs", "max_bytes": 65536, "max_inodes": 16},
+  "resources": {"cpu_affinity_count": 1, "memory_limit_bytes": 536870912, "tasks_max_at_most": 2, "payload_may_fork": false, "service_runtime_limit_s": 8},
+  "worker_isolation": ["readonly root", "no home", "hide proc/sys/tmp", "private network", "private devices", "no capabilities", "read-only control FIFOs"],
+  "sequence": ["pre-registered identity and one-use ledger", "start approved transient unit; worker waits", "observer verifies exact invocation and cgroup leaf", "observer sets memory+swap limit on that leaf to 536870912 bytes and reads it back", "GO only after positive evidence", "worker writes fixed 12-byte marker", "independent observer reads marker then ACKs", "confirm exit, collection, cleanup and retrievable receipt"],
+  "claims_excluded": ["pre-GO memsw guarantee", "zero swap", "all R18-D resource bounds", "application/library/asset equivalence", "admission for a geometric arm"],
+  "no_actions": ["no persistent system unit or daemon-reload/enable", "no shared settings, package, CUDA, driver or network configuration change", "no geometry, training, input transfer, retry or R18-D guard"]
+}
