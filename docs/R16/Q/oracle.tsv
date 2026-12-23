@@ -1,0 +1,13 @@
+case_id	exact_lower_nm	exact_upper_nm	exact_status	basis
+q01	1040	1110	PASS	every_feasible_profile_passes
+q02	930	1000	FAIL	every_feasible_profile_fails
+q03	970	1040	UNKNOWN	both_extremal_profiles_feasible
+q04	1000	1070	UNKNOWN	both_extremal_profiles_feasible
+q05	-	-	UNKNOWN	no_cover_certificate
+q06	-	-	REJECT	impossible_or_malformed
+q07	-	-	REJECT	impossible_or_malformed
+q08	2037/2	1056	PASS	every_feasible_profile_passes
+q09	964	987	FAIL	every_feasible_profile_fails
+q10	1035	1055	PASS	every_feasible_profile_passes
+q11	-	-	REJECT	impossible_or_malformed
+q12	0	12	UNKNOWN	both_extremal_profiles_feasible

@@ -1,6 +1,7 @@
 """Independent R16 public engineering oracle; stdlib only, never a runtime input."""
 import argparse
 import json
+import re
 import sys
 from decimal import Decimal
 from fractions import Fraction as F
@@ -55,14 +56,103 @@ def print_r6(source):
         print(*row, sep="\t")
 
 
+class BatchError(ValueError):
+    """An unpairable batch has no usable output."""
+
+
+def read_cases(stream):
+    records, ids = [], set()
+    while True:
+        line = stream.readline(1026)  # at most 1024 payload bytes plus LF
+        if line == b"":
+            break
+        raw = line.removesuffix(b"\n")
+        if len(records) == 64 or len(raw) > 1024:
+            raise BatchError("batch limit")
+        tokens = [t for t in raw.split(b" ") if t]
+        if not tokens or not re.fullmatch(rb"[a-z0-9_]{1,32}", tokens[0]):
+            raise BatchError("missing or invalid id")
+        ident = tokens[0].decode("ascii")
+        if ident in ids:
+            raise BatchError("duplicate id")
+        ids.add(ident)
+        info = None
+        if len(tokens) >= 7 and all(t.isdigit() for t in tokens[1:]):
+            n, step, err, radius, gap, cover, *y = map(int, tokens[1:])
+            if (2 <= n == len(y) <= 33 and 0 < step <= 10**9 and step % 2 == 0
+                and 0 < radius <= 10**9 and err <= 10**9 and gap <= 10**9
+                and cover in (0, 1) and max(y) <= 10**9
+                and all(abs(y[i] - y[j]) <= step * (j - i) + 2 * err
+                        for i in range(n) for j in range(i+1, n))):
+                info = (step, err, radius, gap, cover, tuple(y))
+        records.append((ident, info))
+    return records
+
+
+def exact(step, err, y):
+    """Extrema of the profile minimum, in nm. Fractions preserve half-nm intersections."""
+    floors = []
+    for k in range(len(y)-1):
+        # x relative to left sample k; all left cones are a-x, right cones b+x.
+        a = max(y[i]-err-(k-i)*step for i in range(k+1))
+        b = max(y[j]-err-(j-k)*step for j in range(k+1, len(y)))
+        x = min(F(step), max(F(0), F(a-b, 2)))
+        floors.append(max(F(0), a-x, b+x))
+    return min(floors), F(min(y)+err)
+
+
+def decide(lower, upper, target):
+    # Exact half-nm extrema; preserve 0.1 nm tolerance even on the exact side.
+    threshold = target + F(1, 10)
+    return "PASS" if lower > threshold else "FAIL" if upper <= threshold else "UNKNOWN"
+
+
+def derive(info):
+    if info is None:
+        return ("REJECT", "-", "-", "INVALID"), ("-", "-", "REJECT", "impossible_or_malformed")
+    step, err, radius, gap, cover, y = info
+    if not cover:
+        return ("UNKNOWN", "-", "-", "UNCOVERED"), ("-", "-", "UNKNOWN", "no_cover_certificate")
+    low, high = exact(step, err, y)
+    L, U = max(0, min(y)-err-step//2), min(y)+err
+    target = radius + gap
+    status, exact_status = decide(L, U, target), decide(low, high, target)
+    reasons = {"PASS": "LOWER", "FAIL": "UPPER", "UNKNOWN": "OVERLAP"}
+    evidence = {"PASS": "every_feasible_profile_passes", "FAIL": "every_feasible_profile_fails",
+                "UNKNOWN": "both_extremal_profiles_feasible"}
+    if not (L <= low <= high <= U) or (status != "UNKNOWN" and status != exact_status):
+        raise RuntimeError("unsound contract decision")
+    return (status, str(L), str(U), reasons[status]), (str(low), str(high), exact_status, evidence[exact_status])
+
+
+def judge(stream, output_mode):
+    records = read_cases(stream)   # validate all batch identities before emitting any row
+    outputs = [(ident, *derive(info)) for ident, info in records]
+    if output_mode == "expected":
+        return [" ".join((i, *contract)) for i, contract, _ in outputs]
+    return ["case_id\texact_lower_nm\texact_upper_nm\texact_status\tbasis"] + [
+        "\t".join((i, *envelope)) for i, _, envelope in outputs]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     subs = p.add_subparsers(dest="mode", required=True)
     r6 = subs.add_parser("r6")
     r6.add_argument("--source", type=Path, default=DEFAULT_R6)
+    for mode in ("expected", "oracle"):
+        case_parser = subs.add_parser(mode)
+        case_parser.add_argument("--input", type=Path, help="measurement batch; defaults to stdin")
     args = p.parse_args()
     try:
-        print_r6(args.source)
+        if args.mode == "r6":
+            print_r6(args.source)
+        elif args.input:
+            with args.input.open("rb") as stream:
+                for line in judge(stream, args.mode):
+                    print(line)
+        else:
+            for line in judge(sys.stdin.buffer, args.mode):
+                print(line)
     except (KeyError, ValueError, OSError) as exc:
         print(f"invalid evidence: {exc}", file=sys.stderr)
         return 2
