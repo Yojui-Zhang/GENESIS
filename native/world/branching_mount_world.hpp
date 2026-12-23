@@ -10,6 +10,8 @@ inline B session(int b){return "registered-port-v1/"+peer(b);}
 struct Ticket{B worldId,actor,bod,sessionId,root,parentDigest,tag;int branch,generation,head,tick;};
 struct Row{Revision r;B kind,key,payload,receipt;int impulse=0;};
 struct Fault{std::array<int,8> witness{};};
+// A short consistent read snapshot, never held while an actor subprocess is running.
+struct ReadSnap{sqlite3*d;explicit ReadSnap(sqlite3*db):d(db){sql(d,"BEGIN");}~ReadSnap(){sqlite3_exec(d,"ROLLBACK",nullptr,nullptr,nullptr);}};
 class World{
     QString path;const Geometry&geometry;History&legacy;Connection c;B asset,epoch;
     sqlite3*d()const{return c.db();}
@@ -62,7 +64,7 @@ public:
         auto t=create(p,id-1);int k=kind=="C"?state.tick:kind=="F"?0:j;
         auto expected=next(p,id,br,kind[0],k);Row e{{id,pa,br,state,q.blob(7)},kind,q.blob(5),q.blob(6),q.blob(8),j};
         require((kind=="J"?j!=0:j==0)&&state.bytes()==expected.bytes()&&e.payload==content(t,kind[0],k,e.key)&&e.r.digest==eTag(e,p)&&e.receipt==receipt(e,p),"typed state, receipt or ancestry replay mismatch");return e;}
-    Ticket ticket(int b,const B&principal)const{require(principal==peer(b),"unregistered actor port");auto gen=generation(),id=head(b);require(id>0,"unborn branch");return create(read(id).r,gen);}
+    Ticket ticket(int b,const B&principal)const{ReadSnap snapshot(d());require(principal==peer(b),"unregistered actor port");auto gen=generation(),id=head(b);require(id>0,"unborn branch");return create(read(id).r,gen);}
     int submit(int port,const B&principal,const Ticket&t,char kind,int change,const B&key,const std::function<int(int)>&actor,Fault*fail=nullptr){
         const B pay=content(t,kind,change,key);
         // Authorize before receipt lookup. Generate the bounded external proposal outside the writer lock.
@@ -84,7 +86,7 @@ public:
             require(fail->witness==std::array<int,8>{5,5,4,4,3,4,1,0}&&scalar(ro.db(),"SELECT count(*) FROM o9_events WHERE kind=X'4a'")==0,"uncommitted authority split");throw std::runtime_error("injected branch action before commit");}
         tx.commit();return id;}
     B observe(int port,const B&principal,const Ticket&t,int&count,B*source=nullptr)const{
-        if(!auth(t,port,principal)||t.generation!=generation()||t.head!=head(port)||port==1||t.tick!=77)return world_observer::packet(world_observer::DENY);
+        ReadSnap snapshot(d());if(!auth(t,port,principal)||t.generation!=generation()||t.head!=head(port)||port==1||t.tick!=77)return world_observer::packet(world_observer::DENY);
         auto here=read(t.head),p=read(int(here.r.parent));require(here.kind=="C"&&p.r.branch==port&&p.r.state.tick==76,"invalid branch-specific exact source");
         ++count;auto r=view(geometry.distance(p.r.state,96,'M'));if(source)*source=H({epoch,t.tag,p.r.digest,here.r.digest,number(76),number(77),r});return r;}
 };
