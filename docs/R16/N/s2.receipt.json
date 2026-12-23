@@ -1,0 +1,20 @@
+{
+  "cpu": 0,
+  "fork_probe": "EAGAIN",
+  "max_build_allocated_bytes": 122880,
+  "phase": "s2",
+  "synthetic": true,
+  "tables": {
+    "binding.tsv": {
+      "checks": 10,
+      "reused_interval": 3
+    },
+    "binding_extra.tsv": {
+      "checks": 5,
+      "reused_interval": 0
+    }
+  },
+  "tree_as_hard_mib": 896,
+  "tree_peak_rss_upper_kib": 117320,
+  "wall_seconds": 0.7532
+}
