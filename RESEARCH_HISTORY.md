@@ -2,6 +2,10 @@
 
 以下保留 9ebb52c 的歷史記錄，含當時的指令、排序與預算，均不構成現行派工。回到[唯一執行排程](PROJECT_PLAN.md)。
 
+## 新增復原點 · R18-D 兩站部署差集，未搬件
+
+[兩站逐項清單、三方異議與主控決議](docs/R18/deployment/SOURCE_DIFF.md)。來源43角色／37種內容，目標10個庫檔位元相同；授權定點未見33角色／27種內容（16,274,997 B）。[F01 負例](https://github.com/Yojui-Zhang/GENESIS/blob/14fea64bc71eced86d691a4ad1fcb43bf3a4576b/docs/R18/deployment/F01.md)及[F02 正控](https://github.com/Yojui-Zhang/GENESIS/blob/6d16d1143a5f3fab58845502482408cc5f6bd7ef/docs/R18/deployment/F02.md)各自封存。只續目標相依與資源邊界靜態審查；沒有搬運、安裝、預約或數值，A/C 仍 0/2。
+
 ## 新增復原點 · R18-G2-D 未入場
 
 [主控回條](docs/R18/DIAGNOSTIC_REVIEW.md) · [首封 b4fcfaf](https://github.com/Yojui-Zhang/GENESIS/blob/b4fcfaf7a859a0ec7a6b6f591ad3f80f897700e8/docs/R18/D/PLAN.md) · [追加靜態修訂 67b405b](https://github.com/Yojui-Zhang/GENESIS/blob/67b405bdeec40368fce3b66c03506060849555ec/docs/R18/D/STATIC_RETURN.md)。預約、exec、完成皆 0/2，沒有數值／硬限預檢或額外付費。判定是「部署不准入，粗體積未知」，不是科學否決、修復或全計畫完結。唯一狀態等待部署／真正新來源；第二站只能先查隔離環境與另案核准。

@@ -1,0 +1,512 @@
+{
+  "schema": "genesis.deployment.readonly-byte-inventory.v1",
+  "description": "Two-station read-only inventory of sealed roles; not an installer, loader trace, authorization to transfer, or admission for science. Paths denote source-revision logical roles or standard system SONAME locations, not any private staging roots.",
+  "approved_station_labels": [
+    "source",
+    "target"
+  ],
+  "scientific_arms_started": 0,
+  "transfer_of_inputs_or_tools_bytes": 0,
+  "original_package": {
+    "commit": "67b405bdeec40368fce3b66c03506060849555ec",
+    "case": "https://github.com/Yojui-Zhang/GENESIS/blob/67b405bdeec40368fce3b66c03506060849555ec/scripts/r18d/case.py",
+    "native_library_pins": "https://github.com/Yojui-Zhang/GENESIS/blob/67b405bdeec40368fce3b66c03506060849555ec/scripts/r18d/elf_pins.json",
+    "source_seal": "https://github.com/Yojui-Zhang/GENESIS/blob/67b405bdeec40368fce3b66c03506060849555ec/scripts/r18d/source_seal.json",
+    "source_seal_sha256": "1c8c063ec5df4d39f67aabd2468b9f8e7975e764551511c61efebe18cb864e16",
+    "entry": "old guard unconditionally exits, version preserved"
+  },
+  "interpretation": {
+    "logical": "One path/role; divide by SHA only for immutable content storage, never to remove logical roles or skip reserved identity checks.",
+    "current_inodes": "At the source these 43 roles resolve to 43 distinct regular-file inodes. ABI/SONAME aliases are not separate payloads.",
+    "target_search": "Matched regular-file bytes or NOT FOUND only at authorized named destinations/system locations; not a whole-machine search.",
+    "source_rights": "Project-owned ignored fixtures/builds remain private; modes show current local access, not immutable-source proof, redistribution authority or transfer approval.",
+    "physical_allocation": "Per-content 4 KiB ceilings below are design assumptions, not filesystem, metadata, total page-cache, or whole-job proof."
+  },
+  "totals": {
+    "logical_roles": 43,
+    "logical_bytes": 23243831,
+    "unique_digests": 37,
+    "unique_bytes": 22651605,
+    "target_exact_roles": 10,
+    "target_exact_bytes": 6376608,
+    "not_found_logical_roles": 33,
+    "not_found_logical_bytes": 16867223,
+    "not_found_unique_digests": 27,
+    "not_found_unique_bytes": 16274997,
+    "not_found_unique_4KiB_data_blocks_bytes": 16326656
+  },
+  "items": [
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-A/report.json",
+      "usage": "existing report / coarse thresholds",
+      "bytes": 13756,
+      "sha256": "d02e528eb5a3aef8503acbea7560a75b11c98b13da6da7951bc8d6d1e2ecd102",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-A/coarse.f32",
+      "usage": "raw coarse operand",
+      "bytes": 55296,
+      "sha256": "2190190c12a8c36a50a502a8b958b23b4b0271ca56c79bd5c4d9d57baf3ecf93",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-A/mesh.obj",
+      "usage": "sealed fine positive",
+      "bytes": 308551,
+      "sha256": "d8ce197d2c475bb0f142f473f8642f3698a2d777bc28ab01d49168282cc142e7",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-A/gauge/mesh.obj",
+      "usage": "identity only",
+      "bytes": 8332,
+      "sha256": "ca78aab0d502be97f367d8843a6b0ba7f74a212c2dfe3a1c4b490e957a389368",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-B/report.json",
+      "usage": "identity only",
+      "bytes": 13866,
+      "sha256": "8f932eaf10bcaaa2168641a1fbee6e97c9f2b5dca7e81726216dc46d311fb115",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-B/coarse.f32",
+      "usage": "identity only",
+      "bytes": 55296,
+      "sha256": "f15fd083f148e51f7b4f2452e722e0571255ff8c295841ccb44d745de874c33a",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-B/mesh.obj",
+      "usage": "identity only",
+      "bytes": 294802,
+      "sha256": "c55a09eba6e26850bcf2b6ed16838070c8246e9510b045d86cc1457ff98d446d",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-B/gauge/mesh.obj",
+      "usage": "identity only",
+      "bytes": 8332,
+      "sha256": "ca78aab0d502be97f367d8843a6b0ba7f74a212c2dfe3a1c4b490e957a389368",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-C/report.json",
+      "usage": "existing report / coarse thresholds",
+      "bytes": 20237,
+      "sha256": "eae47ec63cabedf4cf70d850bec61ce3888db1e20c127d987869d4d66bd67bc2",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-C/coarse.f32",
+      "usage": "raw coarse operand",
+      "bytes": 55296,
+      "sha256": "f15fd083f148e51f7b4f2452e722e0571255ff8c295841ccb44d745de874c33a",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-C/mesh.obj",
+      "usage": "sealed fine positive",
+      "bytes": 294802,
+      "sha256": "c55a09eba6e26850bcf2b6ed16838070c8246e9510b045d86cc1457ff98d446d",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "R12",
+      "role": "/r18/inputs/29-1.26-south-C/gauge/mesh.obj",
+      "usage": "identity only",
+      "bytes": 8332,
+      "sha256": "ca78aab0d502be97f367d8843a6b0ba7f74a212c2dfe3a1c4b490e957a389368",
+      "authority": "case.py:H or GAUGE",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "G2_build",
+      "role": "/r18/build/runtime/bin/genesis-inspect",
+      "usage": "execute",
+      "bytes": 91552,
+      "sha256": "dea74f0c5ca889c3b18f9aedd6acc62b6d8aaa2732570c388fa137a12768294a",
+      "authority": "case.py:TOOL",
+      "source_mode": "0755",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "G2_build",
+      "role": "/r18/build/runtime/bin/genesis-check",
+      "usage": "execute",
+      "bytes": 219944,
+      "sha256": "c543a58dead2cb3ae907a40a50029fb2b6a95b8e7683ab15383ac388759d8c9f",
+      "authority": "case.py:TOOL",
+      "source_mode": "0755",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "G2_build",
+      "role": "/r18/build/r12/runtime/genesis-sections",
+      "usage": "provenance only, never execute",
+      "bytes": 289928,
+      "sha256": "c44f2dbba5ef6c940cf6e2eeeb7b712f9907a9e337647fc5b80943c7e524a0f0",
+      "authority": "case.py:TOOL",
+      "source_mode": "0775",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "G2_build",
+      "role": "/r18/build/r12/runtime/libgenesis-contact.a",
+      "usage": "provenance only, never execute",
+      "bytes": 171672,
+      "sha256": "1aad6d897dab996141d564598f0d087bb03ed06463732a980ed5f6195ac5978d",
+      "authority": "case.py:TOOL",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "G2_build",
+      "role": "/r18/build/native/runtime/libgenesis-contact.a",
+      "usage": "provenance only, never execute",
+      "bytes": 171672,
+      "sha256": "1aad6d897dab996141d564598f0d087bb03ed06463732a980ed5f6195ac5978d",
+      "authority": "case.py:TOOL",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "G2_build",
+      "role": "/r18/build/native/runtime/CMakeFiles/genesis-inspect.dir/surface.cpp.o",
+      "usage": "provenance only, never execute",
+      "bytes": 53792,
+      "sha256": "871bba02a13858c065af697a3f44fd738524558838e4eedb4810287127b258cc",
+      "authority": "case.py:TOOL",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "G2_build",
+      "role": "/r18/build/r12/runtime/CMakeFiles/genesis-sections.dir/surface.cpp.o",
+      "usage": "provenance only, never execute",
+      "bytes": 53792,
+      "sha256": "871bba02a13858c065af697a3f44fd738524558838e4eedb4810287127b258cc",
+      "authority": "case.py:TOOL",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "source",
+      "role": "scripts/r18d/case.py",
+      "usage": "sealed source / old guard is permanently stopped",
+      "bytes": 8283,
+      "sha256": "d6dd959e19e5c0419b189918914a3bec4ea0b66bef66a9edf7454173b9c6820e",
+      "authority": "source_seal.json",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "source",
+      "role": "scripts/r18d/elf_pins.json",
+      "usage": "sealed source / old guard is permanently stopped",
+      "bytes": 2741,
+      "sha256": "40a40b3969928e9410478443b9b313d99d1aceb000547d2247f731b8585c1124",
+      "authority": "source_seal.json",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "source",
+      "role": "scripts/r18d/guard.py",
+      "usage": "sealed source / old guard is permanently stopped",
+      "bytes": 18596,
+      "sha256": "2fa53e2e6f76dbd41612f622fefbc72b8db813022c4eb8d67c0b974d8958c53c",
+      "authority": "source_seal.json",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "source",
+      "role": "scripts/r18d/measure.py",
+      "usage": "sealed source / old guard is permanently stopped",
+      "bytes": 4256,
+      "sha256": "3e5688c36dc3cf6f0d61f8cf4b35445495f9e614250aa087d2f30c63ca776de6",
+      "authority": "source_seal.json",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "source",
+      "role": "scripts/r18d/source_seal.json",
+      "usage": "sealed source / old guard is permanently stopped",
+      "bytes": 337,
+      "sha256": "1c8c063ec5df4d39f67aabd2468b9f8e7975e764551511c61efebe18cb864e16",
+      "authority": "STATIC_RETURN.md:source_seal.json digest",
+      "source_mode": "0664",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib64/ld-linux-x86-64.so.2",
+      "usage": "both",
+      "bytes": 191504,
+      "sha256": "cfd44e4341767033532d1483c8250d200ad4cdf535d0abc19064ae34cdc51ca0",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0755",
+      "target_status": "MATCHED_BYTES_AT_NAMED_LOCATION"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libc.so.6",
+      "usage": "both",
+      "bytes": 2029592,
+      "sha256": "53b909551f8e581120ddc2d24cfb5df76c52e3c2e2a5dac0d202b25638b3e902",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0755",
+      "target_status": "MATCHED_BYTES_AT_NAMED_LOCATION"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libdl.so.2",
+      "usage": "inspect",
+      "bytes": 18848,
+      "sha256": "e0d0cace80b627e50ca3f7b621b64917677c27c74077080854d57cf4e548edc6",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "MATCHED_BYTES_AT_NAMED_LOCATION"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "usage": "both",
+      "bytes": 104984,
+      "sha256": "489803ded8a4d803e2c792763a2767c12185f5764b7bba080742d14ef2452b27",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "MATCHED_BYTES_AT_NAMED_LOCATION"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libjsoncpp.so.1",
+      "usage": "both",
+      "bytes": 215840,
+      "sha256": "7f755907061b58e0aa031604ce362cddea06bedfc2888d38c947c0674b7bbbac",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "MATCHED_BYTES_AT_NAMED_LOCATION"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libm.so.6",
+      "usage": "both",
+      "bytes": 1369384,
+      "sha256": "a0e70f48f02a399e8dd37f861a99e226c285a9daf50a25d19fff7ccf18b97f9c",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "MATCHED_BYTES_AT_NAMED_LOCATION"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libpng16.so.16",
+      "usage": "inspect",
+      "bytes": 223304,
+      "sha256": "4a697b98b4ff6426cf533e038e798ed3e674e24b1797876fbd1471341f3702cc",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "MATCHED_BYTES_AT_NAMED_LOCATION"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libpthread.so.0",
+      "usage": "inspect",
+      "bytes": 157224,
+      "sha256": "af27ed906f6185e0143b9c0d0da287788efa7eb6b2639e44d48fb2939415fdc5",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0755",
+      "target_status": "MATCHED_BYTES_AT_NAMED_LOCATION"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "usage": "both",
+      "bytes": 1956992,
+      "sha256": "26916e7389a561537a0510661fc75538cea236139346f3dbe21bc64ba65605bf",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "MATCHED_BYTES_AT_NAMED_LOCATION"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libvtkCommonCore-7.1.so.7.1p",
+      "usage": "inspect",
+      "bytes": 3448384,
+      "sha256": "4e6d28a7c2d800ef093353a23fee8d05e2363224ae3712de5f7228ed108f3bab",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libvtkCommonDataModel-7.1.so.7.1p",
+      "usage": "inspect",
+      "bytes": 4025280,
+      "sha256": "ebf3ee49a1b13649341ccfad44ef553c647c197b128c035652610083e2a83890",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libvtkCommonExecutionModel-7.1.so.7.1p",
+      "usage": "inspect",
+      "bytes": 819696,
+      "sha256": "7eec13eb2dc2ec8fd1d1e0f890c49a22bfef60a3abb123c0b543c9347ae6d024",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libvtkCommonMath-7.1.so.7.1p",
+      "usage": "inspect",
+      "bytes": 155392,
+      "sha256": "28a545ff20ad73912e464d415a840e82284a7e9ff6ef3dce09244a9de602c51f",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libvtkCommonMisc-7.1.so.7.1p",
+      "usage": "inspect",
+      "bytes": 118688,
+      "sha256": "9552dca20a323327887a8e22f28916d44256cce61c2ec04e236725da1a2fc98b",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libvtkCommonSystem-7.1.so.7.1p",
+      "usage": "inspect",
+      "bytes": 89728,
+      "sha256": "6fa8b1adff8560e42162331a106b5d0302e9ee15dda186ab556baab2a127d442",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libvtkCommonTransforms-7.1.so.7.1p",
+      "usage": "inspect",
+      "bytes": 208552,
+      "sha256": "e9c3286f9321681e7fa409ba74b368fda172ee43ad693db3dc1c8944ad1297e1",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libvtkFiltersCore-7.1.so.7.1p",
+      "usage": "inspect",
+      "bytes": 5473344,
+      "sha256": "fc067604a58e789a9e14d69ec41c5c1dd538dc801e85174afe01105286144038",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libvtksys-7.1.so.7.1p",
+      "usage": "inspect",
+      "bytes": 304696,
+      "sha256": "24289139f1bbe82138caa691d40aff50d7efee301290f55d04fe536999c76b14",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "NOT_FOUND_AT_NAMED_LOCATIONS"
+    },
+    {
+      "group": "pinned_ELF",
+      "role": "/lib/x86_64-linux-gnu/libz.so.1",
+      "usage": "inspect",
+      "bytes": 108936,
+      "sha256": "ccfda8d7e0d2f77c8a4feb2febbae057edab668d7d7ee6410e2c517724c056c8",
+      "authority": "elf_pins.json:genesis-inspect; six names also in genesis-check",
+      "source_mode": "0644",
+      "target_status": "MATCHED_BYTES_AT_NAMED_LOCATION"
+    }
+  ],
+  "unsealed_admin_comparison": {
+    "purpose": "Separate from the 43 original case/ELF/source roles. These are read-only live file identities, not the historical geometry pins or a complete interpreter/controller image.",
+    "items": [
+      {
+        "role": "python interpreter",
+        "standard_name": "/usr/bin/python3",
+        "source_bytes": 5490456,
+        "source_sha256": "298a9e830ed52f36c299427565485d717d1ce0179c0597cc16560513eb780b06",
+        "target_bytes": 5494584,
+        "target_sha256": "de35a85b2458c22044088f27cfbd7278664f3c8a0ce13524a377cd720ff60537",
+        "target_status": "DIFFERENT_CONTENT"
+      },
+      {
+        "role": "legacy manager client",
+        "standard_name": "/bin/systemctl",
+        "source_bytes": 996584,
+        "source_sha256": "ec3c1aa59f5047dacfdd00a90504e02557032bf4016f0d28799d95792e9005b1",
+        "target_bytes": 996584,
+        "target_sha256": "013fb92b27df9cec7ab5cc4a10a967e08201a04991446181b7b1d06118ff46a8",
+        "target_status": "DIFFERENT_CONTENT"
+      },
+      {
+        "role": "explicit dlopen",
+        "standard_name": "/lib/x86_64-linux-gnu/librt.so.1",
+        "source_bytes": 35960,
+        "source_sha256": "fd90f6cc09dda34e0fefeaba5bc60533773c4240f9e7ef672c508b1d610c425e",
+        "target_bytes": 35960,
+        "target_sha256": "fd90f6cc09dda34e0fefeaba5bc60533773c4240f9e7ef672c508b1d610c425e",
+        "target_status": "MATCHED"
+      },
+      {
+        "role": "explicit dlopen",
+        "standard_name": "/lib/x86_64-linux-gnu/libseccomp.so.2",
+        "source_bytes": 133568,
+        "source_sha256": "3cfdba390c07a1cdb4723838d70f8bab86bc1aad7be59277bbd02ec20177a28d",
+        "target_bytes": 133568,
+        "target_sha256": "3cfdba390c07a1cdb4723838d70f8bab86bc1aad7be59277bbd02ec20177a28d",
+        "target_status": "MATCHED"
+      }
+    ],
+    "limits": "No Python version/loader/geometry execution on the target; file length alone does not show equivalence. An independently pinned, reviewed target-native management stack is a possible new design."
+  }
+}
