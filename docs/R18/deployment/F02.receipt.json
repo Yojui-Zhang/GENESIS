@@ -1,0 +1,144 @@
+{
+  "schema": "genesis.deployment.sanitized-result.v1",
+  "kind": "public transcription, not the original private status or mountinfo",
+  "station_alias": "WS2",
+  "fixture": "F02",
+  "unit": "genesis-r18d-f02-20261223-a1.service",
+  "invocation_id": "414e55b811a444e3b7a6c76714b363bd",
+  "result": "F02_POSITIVE",
+  "claim": "the single fixed non-geometric worker, its private write boundary, read-only handshake and observed teardown passed; no numerical arm admitted",
+  "scope": {
+    "reservations_consumed": 1,
+    "submissions": 1,
+    "GO": 1,
+    "independent_probe_verified": 1,
+    "ACK": 1,
+    "retries": 0,
+    "geometry_arms_started": 0,
+    "geometry_arms_total": 2
+  },
+  "observed_worker": {
+    "cpu_affinity": [
+      0
+    ],
+    "threads": 1,
+    "TasksMax": 1,
+    "capabilities": "zero",
+    "NoNewPrivs": 1,
+    "seccomp_mode": 2,
+    "device_allowlist": [
+      "c 1:3 rw"
+    ],
+    "uid_gid": "both nonzero"
+  },
+  "mounts": {
+    "lines_in_complete_graph": 12,
+    "only_entry_with_rw_at_mount_and_superblock": "/out",
+    "out": {
+      "filesystem": "tmpfs",
+      "bytes": 65536,
+      "inodes": 16,
+      "flags": [
+        "rw",
+        "nodev",
+        "nosuid",
+        "noexec"
+      ]
+    },
+    "masked_empty_dirs": {
+      "paths": [
+        "/proc",
+        "/sys",
+        "/dev",
+        "/tmp",
+        "/var/tmp",
+        "/home",
+        "/root",
+        "/run/user"
+      ],
+      "mode": "000",
+      "mount_readonly": true,
+      "children_mounted": false,
+      "owner": "root"
+    },
+    "go_fifo": "read-only mount; reader descriptor matched its inode",
+    "ack_fifo": "read-only mount; reader descriptor matched its inode",
+    "entries_with_propagation_optional_fields": 0
+  },
+  "memory": {
+    "v1_memory_limit_bytes_in_wait": 536870912,
+    "initial_memsw_limit": "not limited to the job budget",
+    "after_exact_leaf_update_and_readback": {
+      "memory_limit_bytes": 536870912,
+      "memsw_limit_bytes": 536870912
+    },
+    "observed_peak_bytes": 655360,
+    "zero_swap_proven": false,
+    "pre_GO_bound_from_job_origin_proven": false,
+    "initial_memsw_limit_bytes_as_exact_decimal_string": "9223372036854771712"
+  },
+  "probe": {
+    "bytes": 12,
+    "mode": "0600",
+    "sha256": "db6970ddbacd0601f24212818347a6983596a570977a804902957b55f5ae8a3f",
+    "nlink": 1,
+    "same_device_as_out": true,
+    "inode_number_recorded": false
+  },
+  "recovery": {
+    "worker_exit_status": 0,
+    "stop_rc": 0,
+    "postcheck_unit": "not-found, inactive",
+    "cgroup_leaves_gone": [
+      "cpu",
+      "devices",
+      "memory",
+      "pids"
+    ],
+    "static_unit": false,
+    "transient_unit_remaining": false
+  },
+  "observed_offsets_ms": {
+    "GO": "151.32",
+    "ACK": "171.78",
+    "observer_receipt": "206.84",
+    "outer_total_including_staging_and_postcheck": "402.32"
+  },
+  "administrative_records": {
+    "retained_bytes": 2392384,
+    "not_all_job_output_8MiB_proof": true,
+    "sha256": {
+      "staging_manifest": "6d629d4df7c6402b4172591f9bcf3acd7771223fd35f52243deeb3dd53c483bf",
+      "one_use_reservation": "35fa65dd54fe62d61f9f1da3efff869727701172f3ee9c43c3d4a7dcb86ddc2c",
+      "raw_status": "456a19278fe10968d2c1291947076aa57e97405a07cf040732b54323f47db924",
+      "raw_mountinfo": "fc4ea0f0a528107643ea5968711646e5362d584069217f75c1bb54ecc3a8ec57",
+      "sealed_profile": "2eec3d6e9883f38a03d64cd1aa32df5e52f23f18bc89d29b52ff9ea84f49e79b",
+      "sealed_observer": "9a8cd7fb7837619c5765a0ec57c581da5826d07b5dec6cf985b34f081ca5377b",
+      "sealed_fixture": "ff270d725263310c502fb39719f0ee9b314581005d726ff437f465dac8c1eca6",
+      "sealed_bootstrap": "ef468a91eacc2ae28e9fdc47b0ea593234d29a8321f296721c3c7d603f000cd1"
+    },
+    "private_mount_observation": {
+      "status_keys": [
+        "mount_graph_raw_read_sha256",
+        "mount_graph",
+        "mount_graph_complete"
+      ],
+      "mount_graph_complete": true,
+      "rows": 12,
+      "raw_mountinfo_text_persisted": false,
+      "statement": "The SHA commits bytes read from the worker's proc mountinfo. The raw text was not retained as a file; reserializing the stored structured graph does not reproduce those bytes."
+    }
+  },
+  "F01_raw_status_before_and_after": "c800ddbf52b3a893ad7c91bae656b3fe985d614dbb06ba5acf4cb2ca38e85816",
+  "formal_admission": {
+    "R18_D": "NO-GO; scientific status UNKNOWN; 0/2 arms",
+    "full_batch_30s": false,
+    "all_writes_8MiB": false,
+    "same_original_assets_and_complete_VTK": false,
+    "reviewed_open_r18d_guard": false
+  },
+  "no_actions": [
+    "no F03 or replay of F01",
+    "no geometry, training, migration, swap reconfiguration, packages, CUDA, drivers or other services"
+  ]
+}

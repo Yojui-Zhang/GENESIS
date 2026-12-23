@@ -1,0 +1,119 @@
+{
+  "schema": "genesis.deployment.anonymized-argv.v1",
+  "scope": "Historical F02 non-geometric fixture only. This is an anonymized parameter profile, not an installer, authorization to rerun, or the original argv hash preimage.",
+  "aliases": {
+    "<S>": "private root-owned project staging root",
+    "<U>": "the unique consumed F02 unit name recorded in the receipt",
+    "<D>": "the project's transient DynamicUser name, not a login account"
+  },
+  "unit_argv_template": {
+    "prefix": [
+      "/usr/bin/systemd-run",
+      "--unit=<U>",
+      "--slice=system.slice",
+      "--service-type=exec",
+      "--no-block",
+      "--remain-after-exit"
+    ],
+    "property_encoding": "Append '-p' and the complete corresponding string as two argv entries per property, in the exact order below. Do not split a value with spaces.",
+    "properties": [
+      "RootDirectory=<S>/rootfs",
+      "DynamicUser=yes",
+      "User=<D>",
+      "Nice=19",
+      "CPUAccounting=yes",
+      "CPUAffinity=0",
+      "MemoryAccounting=yes",
+      "MemoryLimit=536870912",
+      "TasksAccounting=yes",
+      "TasksMax=1",
+      "LimitCORE=0",
+      "LimitFSIZE=8192",
+      "Restart=no",
+      "RuntimeMaxSec=8s",
+      "TimeoutStartSec=3s",
+      "TimeoutStopSec=2s",
+      "KillMode=control-group",
+      "KillSignal=SIGKILL",
+      "SendSIGKILL=yes",
+      "PrivateNetwork=yes",
+      "MountAPIVFS=no",
+      "PrivateDevices=no",
+      "ProtectKernelTunables=no",
+      "DevicePolicy=strict",
+      "DeviceAllow=/dev/null rw",
+      "MountFlags=private",
+      "NoNewPrivileges=yes",
+      "CapabilityBoundingSet=",
+      "ProtectSystem=strict",
+      "ProtectHome=yes",
+      "ProtectControlGroups=no",
+      "RestrictNamespaces=yes",
+      "SystemCallArchitectures=native",
+      "SystemCallFilter=~@network-io @mount @raw-io mknod mknodat fork vfork clone clone3",
+      "TemporaryFileSystem=/out:rw,nodev,nosuid,noexec,size=64K,nr_inodes=16,mode=1777",
+      "BindReadOnlyPaths=<S>/control/go:/control/go <S>/control/ack:/control/ack",
+      "InaccessiblePaths=+/proc +/sys +/dev +/tmp +/var/tmp",
+      "StandardInput=null",
+      "StandardOutput=null",
+      "StandardError=null"
+    ],
+    "suffix": [
+      "/bin/dash",
+      "/job/fixture.sh"
+    ]
+  },
+  "properties_not_passed": [
+    "ReadWritePaths",
+    "ExecStartPre",
+    "Environment",
+    "PassEnvironment",
+    "WorkingDirectory"
+  ],
+  "observer": {
+    "identity": "privileged observer outside the unit",
+    "interpreter": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-S"
+    ],
+    "process_environment": {
+      "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+      "LC_ALL": "C",
+      "LANG": "C",
+      "HOME": "/",
+      "SYSTEMD_PAGER": "cat"
+    },
+    "manager_subprocess_environment_keys": [
+      "PATH",
+      "LC_ALL",
+      "LANG",
+      "HOME"
+    ],
+    "not_the_worker_environment": true
+  },
+  "private_profile_commitment": {
+    "private_source": "audit/status.json:argv; audit/status.json:argv_sha256 and audit/manifest.json:profile_argv_sha256; no separate private profile file",
+    "sha256": "2eec3d6e9883f38a03d64cd1aa32df5e52f23f18bc89d29b52ff9ea84f49e79b",
+    "encoder": "SHA256(json.dumps(argv, separators=(',', ':')).encode('ascii')); no trailing newline; actual private values must be used",
+    "public_template_is_not_hash_preimage": true
+  },
+  "invariants": [
+    "Do not pass a second writable binding for the tmpfs target.",
+    "Use root-relative masks and verify actual access modes, mount graph/propagation, device filter, descriptors, and cgroup leaf before GO.",
+    "The bootstrap and observer are privileged outsiders; ambient host swap and administrative writes are not bounded by the worker tmpfs or its post-wait limits."
+  ],
+  "mode_map": {
+    "privileged_stage_admin_audit_control": "0700",
+    "isolated_root_hierarchy": "0755",
+    "pinned_dash_loader_libc": "0555",
+    "bootstrap_and_observer": "0400",
+    "fixture_and_two_FIFOs": "0444"
+  },
+  "handshake": {
+    "worker": "fd0 switches from the GO reader to the ACK reader; fd1/2/11 refer to stock null, fd10 to the sealed read-only fixture",
+    "outer_writer": "opens each FIFO O_WRONLY|O_NONBLOCK, not O_RDWR; matches mount ID, inode, reader and flags",
+    "outer_probe": "opens relative to the verified /out directory fd using O_NOFOLLOW, checks owner, regular file, mode 0600, nlink=1, same device and length on that fd, then reads and hashes the same fd; no probe inode number is claimed to be retained"
+  }
+}
