@@ -1,0 +1,8 @@
+{"id":"ca5b0235","lang":"en","text":"Make a new sleeve for a straight, parallel pin. All distances are grid pitches. The hole center is X=-0.08, Y=0.25. Use semiaxes of 2.15 along X and 1.50 along Y. Pin radius 0.60, nominal radial clearance 0.03, maximum parallel offset 0.02. Minimum wall 0.65; required half-depth 0.50."}
+{"id":"5bb4f1a0","lang":"zh-Hant","text":"以格為單位新增平行銷套筒：孔心 X=-0.08、Y=0.25，沿 X、Y 的半軸分別 2.15 與 1.50。銷半徑 0.60，名義徑向間隙 0.03，最大平行偏心 0.02，最低壁厚 0.65，要求半深 0.50。"}
+{"id":"bd6b4f99","lang":"zh-Hant","text":"新建直銷套筒，所有長度都以格計。孔中心是 (X=0.36, Y=0.04)，X 半軸 1.45、Y 半軸 2.05。銷直徑 1.45、名義徑向間隙 0.065，平行偏移上限 0.045；最薄須 0.325，對稱的要求總深 1.20。"}
+{"id":"9605bd68","lang":"en","text":"Create one sleeve for a parallel pin. Throughout, lengths are grid pitches. For the bore, set the Y semiaxis to 2.05 and the X semiaxis to 1.45; center it at X 0.36 and Y 0.04. Use pin diameter 1.45, maximum parallel offset 0.045 and nominal radial clearance 0.065. The minimum wall is 0.325 and the requested symmetric total depth is 1.20."}
+{"id":"13e957d2","lang":"zh-Hant","text":"新增一個平行銷套筒，以格為單位：孔心 (X=0,Y=0)，半軸為 X=2、Y=1.4，銷半徑 0.7，額定徑向間隙 0.06，最低壁厚 0.70，半深 1。平行偏心上限還沒決定。"}
+{"id":"28e1a88b","lang":"en","text":"Please repair the existing sleeve in place and preserve its identity; do not create a new part."}
+{"id":"0ec90f71","lang":"en","text":"I need a new parallel-pin sleeve, all lengths in grid pitches. Center X=0, Y=0.5, semiaxes X=2 and Y=1.4, pin radius 0.70, nominal clearance 0.06 and parallel offset bound 0.035; minimum wall 0.70. The required half-depth is not specified yet."}
+{"id":"e011ec8d","lang":"zh-Hant","text":"請為一支與孔軸夾角十五度的斜銷新建套筒，不要改成平行銷。"}

@@ -1,0 +1,128 @@
+[
+  {
+    "arm": "base",
+    "counts": {
+      "invalid": 4,
+      "not_attempted": 0,
+      "resource_error": 0,
+      "timeout": 0,
+      "valid": 4
+    },
+    "finished": 8,
+    "seconds": 75.1134729719488,
+    "sampled_rss_mib": 5008.64453125,
+    "peak_gpu_alloc_mib": 2399.93603515625,
+    "peak_gpu_reserved_mib": 2418.0,
+    "input_tokens_range": [
+      288,
+      382
+    ],
+    "output_tokens_range": [
+      54,
+      71
+    ],
+    "eos_count": 8,
+    "hints_per_row": [
+      [
+        "ca5b0235",
+        0
+      ],
+      [
+        "5bb4f1a0",
+        0
+      ],
+      [
+        "bd6b4f99",
+        0
+      ],
+      [
+        "9605bd68",
+        0
+      ],
+      [
+        "13e957d2",
+        0
+      ],
+      [
+        "28e1a88b",
+        0
+      ],
+      [
+        "0ec90f71",
+        0
+      ],
+      [
+        "e011ec8d",
+        0
+      ]
+    ],
+    "errors": [
+      "value out of domain or not integer",
+      "value out of domain or not integer",
+      "value out of domain or not integer",
+      "value out of domain or not integer"
+    ]
+  },
+  {
+    "arm": "candidate",
+    "counts": {
+      "invalid": 2,
+      "not_attempted": 0,
+      "resource_error": 0,
+      "timeout": 0,
+      "valid": 6
+    },
+    "finished": 8,
+    "seconds": 77.09281210496556,
+    "sampled_rss_mib": 4729.96484375,
+    "peak_gpu_alloc_mib": 2485.24169921875,
+    "peak_gpu_reserved_mib": 2514.0,
+    "input_tokens_range": [
+      288,
+      600
+    ],
+    "output_tokens_range": [
+      61,
+      69
+    ],
+    "eos_count": 8,
+    "hints_per_row": [
+      [
+        "ca5b0235",
+        9
+      ],
+      [
+        "5bb4f1a0",
+        9
+      ],
+      [
+        "bd6b4f99",
+        9
+      ],
+      [
+        "9605bd68",
+        9
+      ],
+      [
+        "13e957d2",
+        8
+      ],
+      [
+        "28e1a88b",
+        0
+      ],
+      [
+        "0ec90f71",
+        8
+      ],
+      [
+        "e011ec8d",
+        0
+      ]
+    ],
+    "errors": [
+      "value out of domain or not integer",
+      "value out of domain or not integer"
+    ]
+  }
+]

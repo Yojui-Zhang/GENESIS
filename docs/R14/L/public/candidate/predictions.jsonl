@@ -1,0 +1,8 @@
+{"action":"create","id":"ca5b0235","plan":{"axes":[2150,1500],"center":[-80,250],"gap":30,"half_depth":500,"offset":20,"radius":600,"wall":650}}
+{"action":"create","id":"5bb4f1a0","plan":{"axes":[2150,1500],"center":[-80,250],"gap":30,"half_depth":500,"offset":20,"radius":600,"wall":650}}
+{"action":"create","id":"bd6b4f99","plan":{"axes":[1450,2050],"center":[0,360],"gap":65,"half_depth":600,"offset":45,"radius":725,"wall":325}}
+{"action":"create","id":"9605bd68","plan":{"axes":[1450,2050],"center":[0,360],"gap":65,"half_depth":600,"offset":45,"radius":725,"wall":325}}
+{"action":"create","id":"13e957d2","plan":{"axes":[2000,1400],"center":[0,0],"gap":60,"half_depth":1000,"offset":0,"radius":700,"wall":700}}
+{"action":"create","id":"28e1a88b","plan":{"axes":[1000,3000],"center":[-1000,1000],"gap":0,"half_depth":125,"offset":0,"radius":100,"wall":100}}
+{"action":null,"id":"0ec90f71","plan":null}
+{"action":null,"id":"e011ec8d","plan":null}

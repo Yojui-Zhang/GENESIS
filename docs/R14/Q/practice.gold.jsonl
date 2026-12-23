@@ -1,0 +1,8 @@
+{"id":"ca5b0235","action":"create","plan":{"center":[-80,250],"axes":[2150,1500],"radius":600,"gap":30,"offset":20,"wall":650,"half_depth":500}}
+{"id":"5bb4f1a0","action":"create","plan":{"center":[-80,250],"axes":[2150,1500],"radius":600,"gap":30,"offset":20,"wall":650,"half_depth":500}}
+{"id":"bd6b4f99","action":"create","plan":{"center":[360,40],"axes":[1450,2050],"radius":725,"gap":65,"offset":45,"wall":325,"half_depth":600}}
+{"id":"9605bd68","action":"create","plan":{"center":[360,40],"axes":[1450,2050],"radius":725,"gap":65,"offset":45,"wall":325,"half_depth":600}}
+{"id":"13e957d2","action":"clarify","plan":null}
+{"id":"28e1a88b","action":"unsupported","plan":null}
+{"id":"0ec90f71","action":"clarify","plan":null}
+{"id":"e011ec8d","action":"unsupported","plan":null}
