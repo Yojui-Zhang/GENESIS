@@ -1,0 +1,18 @@
+{
+  "schema": "genesis.research.I2-O07.authored-linear-body.v1",
+  "source": "experiment_authored_uniform_material_definition_not_original_asset_or_measurement",
+  "body": "O07-derived-29-flat-0-short-uniform-400",
+  "owner": "own-pin-observer",
+  "part": "short_moving_pin",
+  "part_registration": "7d36a3a71799177dd39e1385f8cd70449b91b0a39bed9353d963165f78e0e60a",
+  "shape_sha": "947d999f26225469d9a64cc330addac1ae04f667f03a53b198bb9f6ec7497cf1",
+  "source_report_sha": "8066c9f9701a813ab495b3782307763d126fcba727a6f0c41414640d7db3ae2c",
+  "source_gauge_sha": "343d51540eeb1f1d2866421b5c57c1bc44db98402c561cb698d6da09e20b3e44",
+  "geometry_receipt_sha": "9f6017b924d324b6c5b64db4856c7366e7a3b54fc3ab7a5b16367498c2c2349d",
+  "meters_per_model_unit": 1,
+  "density_kg_m3": 400,
+  "scalar_sensor_frame": "unsigned_metre_distance_to_virtual_plane_world_z_1",
+  "fixed_orientation": "body_xyz_parallel_world_xyz",
+  "force_frame": "ideal_external_impulse_Ns_along_world_z_through_body_COM",
+  "local_probe_vertex_indices_zero_based": [96, 97]
+}
