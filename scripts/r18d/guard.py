@@ -1,18 +1,33 @@
-"""One-shot offline R18-D admission. This is not a container provisioner; bare host is refused."""
+"""Static review only. NO admitted provider, NO active R18-D experiment in this revision."""
+# This unconditional stop precedes even local imports, clocks, output, manager IPC or data reads.
+# No command-line option, environment variable, self-reported digest or marker can open it.
+# An independent authority must bind the immutable image and limits BEFORE Python starts.
+raise SystemExit(3)
 import os, sys, time
 from pathlib import Path
 from signal import SIGKILL
 import ctypes as C, json, resource as R, re, stat, subprocess
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE))
-from measure import Stop,need
-from case import OUT,TOOLS,verify,run_case,digest,load
+OUT=Path('/r18-out');TOOLS=Path('/r18/build')
+class Stop(Exception):pass
+def need(ok,what):
+    if not ok:raise Stop(what)
+def digest(p,limit):
+    import hashlib
+    need(p.is_file() and not p.is_symlink() and p.stat().st_size<=limit,'attestation file')
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        for b in iter(lambda:f.read(65536),b''):h.update(b)
+    return h.hexdigest()
+def load(p):
+    need(p.is_file() and not p.is_symlink() and p.stat().st_size<=65536,'attestation JSON')
+    return json.loads(p.read_bytes())
 
 M=1<<20
 UNIT='genesis-r18-d.service'
 ELF_MANIFEST='40a40b3969928e9410478443b9b313d99d1aceb000547d2247f731b8585c1124'
 STAGE='launch'
-LEDGER={'status':'UNKNOWN','attempts':{'A':0,'C':0},'coarse':{},'new_generations':0,
+LEDGER={'status':'UNKNOWN','arms':{a:{'reservation_consumed':False,'exec_witness':'NOT_RESERVED','completion':'NOT_RESERVED'} for a in 'AC'},'coarse':{},'new_generations':0,
         'deliveries':0,'attempted_requests':1,'commands':[]}
 ADMITTED_FS=False
 RESERVED=False
@@ -85,6 +100,7 @@ def capsule():
     need(rw==[str(OUT)] and not list(OUT.iterdir()),'empty exclusive quota mount')
     v=os.statvfs(OUT)
     need(0<v.f_blocks*v.f_frsize<=3*M and 0<v.f_files<=32 and v.f_frsize<=4096,'tmpfs blocks/inodes')
+    need(v.f_favail>=26 and v.f_bavail*v.f_frsize>=2*24576,'no reserved receipt/inode headroom')
     need(not ({p.name for p in Path('/dev').iterdir()}-{'null','zero','random','urandom'}),
          'unexpected device or device alias')
     # In addition to the nodev writable mount, the pre-reviewed service exposes ONLY these
@@ -102,37 +118,54 @@ def live_group():
         if p.endswith('/'+UNIT) and (d/'memory.max').is_file():
             s=(d/'memory.max').read_text().strip();swap=(d/'memory.swap.max').read_text().strip()
             ids=(d/'cgroup.procs').read_text().split()
-            agg=s.isdigit() and int(s)<=512*M and swap=='0' and ids==[str(os.getpid())]
-    elif 'memory' in groups:
+            agg=s.isdigit() and 0<int(s)<=512*M and swap=='0' and ids==[str(os.getpid())]
+    if not agg and 'memory' in groups:  # hybrid: a unified membership need not carry memory
         p=groups['memory'];d=Path('/sys/fs/cgroup/memory')/p.lstrip('/')
         if p.endswith('/'+UNIT) and (d/'memory.memsw.limit_in_bytes').is_file():
             lim=int((d/'memory.limit_in_bytes').read_text())
             comb=int((d/'memory.memsw.limit_in_bytes').read_text())
-            agg=(lim<=512*M and comb<=512*M and (d/'memory.use_hierarchy').read_text().strip()=='1'
+            agg=(0<lim<=512*M and 0<comb<=512*M and (d/'memory.use_hierarchy').read_text().strip()=='1'
                  and (d/'cgroup.procs').read_text().split()==[str(os.getpid())])
     # Conservative fallback never assumes a 64-MiB-hard parent can give a child 384 MiB.
     # Both inherit <=64 MiB in this branch. Loading VTK may then fail: no retry.
     _,hard=R.getrlimit(R.RLIMIT_AS)
-    need(agg or 0<hard<=64*M,'no kernel whole-tree memory bound')
+    need(agg or 0<hard<=64*M,'no kernel candidate for whole-tree memory bound')
+    # Neither the AS fallback nor a naked controller file establishes kernel/cache/swap,
+    # full ancestry or exclusive charging. This revision's external-proof fuse stays closed.
     if agg:
         # aggregate remains the hard authority; retain child headroom, soft-cap trusted supervisor
         soft,hard=R.getrlimit(R.RLIMIT_AS);R.setrlimit(R.RLIMIT_AS,(min(64*M,hard) if hard>0 else 64*M,hard))
     LEDGER['memory_guard']='kernel cgroup' if agg else 'inherited hard AS <=64MiB on both'
     return paths
+SLOT_BYTES=24576
+def prepare_slots():
+    for n in (0,1):
+        path=OUT/('receipt.slot%d'%n)
+        with path.open('xb') as f:
+            os.posix_fallocate(f.fileno(),0,SLOT_BYTES)
+            need(os.fstat(f.fileno()).st_blocks*512>=SLOT_BYTES,'receipt space not reserved')
+def stage(name):
+    global STAGE
+    STAGE=name;LEDGER['stage']=name;flush()
 def flush():
     global RECEIPT_WRITES,RECEIPT_BYTES
     if not RESERVED:return
-    need(RECEIPT_WRITES<9,'receipt write count')
-    LEDGER['receipt_bytes_before_this_write']=RECEIPT_BYTES
-    LEDGER['receipt_writes_including_this']=RECEIPT_WRITES+1
-    b=(json.dumps(LEDGER,sort_keys=True,separators=(',',':'))+'\n').encode()
-    need(len(b)<=24576,'receipt bound')
-    p=OUT/'receipt.tmp'
-    with p.open('wb') as f:f.write(b)
-    os.replace(p,OUT/'receipt.json'); RECEIPT_WRITES+=1; RECEIPT_BYTES+=len(b)
+    import hashlib
+    need(RECEIPT_WRITES<64,'receipt write count')
+    seq=RECEIPT_WRITES+1;LEDGER['snapshot_seq']=seq
+    LEDGER['elapsed_to_snapshot_ns']=time.monotonic_ns()-T0
+    LEDGER['prior_receipt_bytes_written']=RECEIPT_BYTES
+    data=(json.dumps(LEDGER,sort_keys=True,separators=(',',':'))+'\n').encode()
+    header=('%d %d %s\n'%(seq,len(data),hashlib.sha256(data).hexdigest())).encode()
+    need(len(data)+len(header)<=SLOT_BYTES,'receipt bound')
+    block=(header+data).ljust(SLOT_BYTES,b' ')
+    # No truncate, fresh inode or out-of-quota copy. Earlier valid slot remains intact.
+    with (OUT/('receipt.slot%d'%(seq%2))).open('r+b',buffering=0) as f:
+        need(os.pwrite(f.fileno(),block,0)==SLOT_BYTES,'partial receipt');os.fsync(f.fileno())
+    RECEIPT_WRITES=seq;RECEIPT_BYTES+=SLOT_BYTES
 def run(tag,argv, *,manager=None):
     global STAGE
-    STAGE=tag;checktime();parent=os.getpid()
+    STAGE=tag;LEDGER['stage']=tag;checktime();parent=os.getpid()
     op=OUT/(tag+'.out');err=OUT/(tag+'.err')
     env=dict(PATH='/usr/bin:/bin',LC_ALL='C',LANG='C',HOME='/nonexistent',TMPDIR=str(OUT),
              CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',
@@ -145,14 +178,42 @@ def run(tag,argv, *,manager=None):
         minlimit(R.RLIMIT_AS,384*M);minlimit(R.RLIMIT_NPROC,0);minlimit(R.RLIMIT_CORE,0)
         minlimit(R.RLIMIT_FSIZE,4*M)
     t=time.monotonic_ns()
-    with op.open('xb') as out,err.open('xb') as e:
-        proc=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=out,stderr=e,env=env,
-                              cwd=OUT,close_fds=True,preexec_fn=protect)
-        try:code=proc.wait(timeout=max(.001, (T0+23*10**9-time.monotonic_ns())/10**9))
-        except subprocess.TimeoutExpired:
-            proc.kill();proc.wait();raise Stop('command deadline: '+tag)
-    LEDGER['commands'].append([tag,code,time.monotonic_ns()-t,op.stat().st_size,err.stat().st_size])
-    need(code==0 and err.stat().st_size==0, 'command integrity: '+tag);checktime()
+    rec={'tag':tag,'start_request_ns':t-T0,'exec_witness':'UNCONFIRMED','completion':'UNKNOWN',
+         'returncode':None,'elapsed_ns':None,'stdout_bytes':None,'stderr_bytes':None}
+    LEDGER['commands'].append(rec);flush()
+    arm=tag[-1] if tag in ('extract-A','extract-C') else None
+    proc=None;code=None
+    try:
+        with op.open('xb') as out,err.open('xb') as e:
+            proc=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=out,stderr=e,env=env,
+                                  cwd=OUT,close_fds=True,preexec_fn=protect)
+            rec['created_pid']=proc.pid  # Popen returning is NOT an exec witness.
+            try:
+                st=os.stat('/proc/%d/exe'%proc.pid); wanted=os.stat(argv[0])
+                if (st.st_dev,st.st_ino)==(wanted.st_dev,wanted.st_ino):
+                    rec['exec_witness']='observed matching executable inode'
+                    if arm:LEDGER['arms'][arm]['exec_witness']=rec['exec_witness']
+            except (FileNotFoundError,PermissionError,ProcessLookupError):pass
+            flush()
+            try:code=proc.wait(timeout=max(.001,(T0+23*10**9-time.monotonic_ns())/10**9))
+            except subprocess.TimeoutExpired:
+                rec['timeout']=True
+                try:proc.kill()
+                except ProcessLookupError:pass
+                remaining=min(.15,max(0,(T0+25*10**9-time.monotonic_ns())/10**9))
+                if remaining>0:
+                    try:code=proc.wait(timeout=remaining)
+                    except subprocess.TimeoutExpired:pass
+                raise Stop('command timeout; outer verified reclaim required: '+tag)
+        need(code==0 and err.stat().st_size==0,'command integrity: '+tag);checktime()
+    finally:
+        rec['returncode']=code;rec['completion']='REAPED' if code is not None else 'UNCONFIRMED'
+        rec['elapsed_ns']=time.monotonic_ns()-t
+        for k,p in (('stdout_bytes',op),('stderr_bytes',err)):
+            if p.exists():rec[k]=p.stat().st_size
+        if arm:LEDGER['arms'][arm]['child_completion']=rec['completion']
+        flush()
+    if err.stat().st_size==0:err.unlink()   # accounted; keep space for failure receipts
     return op
 def dur(s):
     if s=='0':return 0
@@ -171,10 +232,13 @@ def service(mode,paths):
          and vals['SendSIGKILL']=='yes' and vals['Restart']=='no' and vals['PrivateNetwork']=='yes'
          and vals['StandardOutput']==vals['StandardError']=='null','service containment')
     need(all(k in vals and not vals[k] for k in ('ExecStartPre','ExecStartPost','ExecStop','ExecStopPost')),'extra service commands')
-    need(dur(vals['RuntimeRandomizedExtraUSec'])==0,'runtime extension or unsupported schema')
+    # An absent property (including older 245.x managers) is not 0. Accepting such a
+    # manager requires independently verified exact manager build/schema + whole-job bound.
+    need('RuntimeRandomizedExtraUSec' in vals and dur(vals['RuntimeRandomizedExtraUSec'])==0,
+         'no independently attested compatible manager deadline schema')
     a,b,c=(dur(vals[k]) for k in ('TimeoutStartUSec','RuntimeMaxUSec','TimeoutStopUSec'))
     need(0<a<=2000000 and 0<b<=24000000 and 0<c<=2000000 and a+b+c<=28000000,'unit wall envelope')
-    LEDGER['whole_batch_us']=[a,b,c];LEDGER['single_cpu']=list(os.sched_getaffinity(0))
+    LEDGER['reported_service_limits_us']=[a,b,c];LEDGER['single_cpu']=list(os.sched_getaffinity(0));p.unlink()
 def libs():
     manifest=HERE/'elf_pins.json';need(digest(manifest,32768)==ELF_MANIFEST,'ELF manifest seal')
     pins=load(manifest);loader=Path('/lib64/ld-linux-x86-64.so.2')
@@ -193,30 +257,31 @@ def libs():
                 path=m[1];son=os.path.basename(path)
             need(son not in found and son in pins[tool],'unexpected library')
             found[son]=digest(Path(path).resolve(),128*M)
-        need(found==pins[tool],'resolved ELF library identity')
+        need(found==pins[tool],'resolved ELF library identity');result.unlink()
     LEDGER['elf_manifest']=ELF_MANIFEST
 def main():
     global RESERVED,STAGE
     need(len(sys.argv)==3 and re.fullmatch('[0-9a-f]{64}',sys.argv[2]) and sys.argv[1] in ('--approved-system','--approved-user'),'controller approval mode')
     mode=sys.argv[1].split('-')[-1]
-    wall();capsule();paths=live_group();checktime()
-    os.umask(0o077)
-    # Single invocation in this capsule, with a nonrenewable external controller reservation.
-    with (OUT/'attempt.lock').open('xb') as f:f.write(b'R18-D-01\n')
-    RESERVED=True;flush()
-    service(mode,paths);filter_sockets();checktime()
     proof=HERE/'source_seal.json';need(digest(proof,4096)==sys.argv[2],'reviewed source seal')
     pins=load(proof);need(set(pins)=={'guard.py','case.py','measure.py','elf_pins.json'},'source seal paths')
     for k,v in pins.items():need(digest(HERE/k,131072)==v,'sealed source: '+k)
     LEDGER['source_seal']=sys.argv[2]
-    STAGE='sealed inputs';original=verify(checktime);libs();checktime()
-    result=run_case(run,checktime,LEDGER,flush,original)
+    # Secondary consistency check only. It cannot authenticate this interpreter/guard.
+    sys.path.insert(0,str(HERE))
+    from case import verify,run_case
+    wall();capsule();paths=live_group();checktime()
+    os.umask(0o077)
+    # Single invocation in this capsule, with a nonrenewable external controller reservation.
+    with (OUT/'attempt.lock').open('xb') as f:f.write(b'R18-D-01\n')
+    prepare_slots();RESERVED=True;flush()
+    service(mode,paths);filter_sockets();checktime()
+    stage('sealed-inputs');original=verify(checktime);stage('ELF-libraries');libs();checktime()
+    result=run_case(run,checktime,LEDGER,flush,stage,original)
     # No unaccounted cleanup process: remove only bounded transient stdout/stderr, retain two
     # arms, proofs and receipt in the quota mount. No copy to another filesystem.
-    for tag,code,ns,stdout_bytes,stderr_bytes in LEDGER['commands']:
-        if not tag.startswith('audit-'):(OUT/(tag+'.out')).unlink()
-        (OUT/(tag+'.err')).unlink()
-    checktime();LEDGER.update(status=result,stage='finished',elapsed_ns=time.monotonic_ns()-T0)
+    stage('local-result-not-outer-handoff');checktime()
+    LEDGER.update(status='PENDING_OUTER_HANDOFF',local_result=result)
     v=os.statvfs(OUT);LEDGER['filesystem_capacity']=v.f_blocks*v.f_frsize
     LEDGER['allocated_before_final_receipt']=(v.f_blocks-v.f_bfree)*v.f_frsize
     LEDGER['self_peak_RSS_KiB']=R.getrusage(R.RUSAGE_SELF).ru_maxrss
@@ -225,13 +290,14 @@ def main():
     LEDGER['retained_bytes_before_final_receipt']={str(p.relative_to(OUT)):p.stat().st_size
          for p in OUT.rglob('*') if p.is_file()}
     flush()
-    return 0 if result!='UNKNOWN' else 3
+    return 3  # never certify complete retention/reclamation from inside a tree
 if __name__=='__main__':
     try:sys.exit(main())
     except Exception as e:
         # Nonadmitted invocations must not open/write files, start tools or read case data.
         if RESERVED:
             try:
-                LEDGER.update(status='UNKNOWN',stage=STAGE,reason=str(e)[:200],elapsed_ns=time.monotonic_ns()-T0);flush()
-            except Exception:pass
+                LEDGER.update(status='UNKNOWN',stage=STAGE,reason=str(e)[:200]);flush()
+            except Exception:
+                sys.exit(4)  # no verified last receipt: outer witness must report it
         sys.exit(3)

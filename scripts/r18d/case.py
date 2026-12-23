@@ -75,22 +75,29 @@ def verify(checktime):
         need(r['samples_per_axis']==70 and c['components']==[0] and s['status']=='PASS'
              and s['self_intersecting_links']==s['unverified']==0 and s['max_tests']==TESTS[arm],'frozen coarse check')
     return original
-def run_case(run, checktime, ledger, flush, original):
+def run_case(run, checktime, ledger, flush, stage, original):
     from sys import byteorder
     import struct
     need(byteorder=='little' and struct.calcsize('f')==4, 'sealed native float ABI')
     f={}
     for arm in 'AC':
-        checktime()
+        stage('fine-meter-'+arm);checktime()
         with (SRC/('29-1.26-south-'+arm)/'mesh.obj').open('rb') as inp: f[arm]=readmesh(inp)
-    positive(f); ledger['fine']={a:as_receipt(f[a]) for a in 'AC'}; flush()
+    stage('fine-positive-control');flo,fhi=positive(f)
+    ledger['fine']={a:as_receipt(f[a]) for a in 'AC'}
+    ledger['fine_ratio']=[str(flo),str(fhi)];ledger['fine_control']='sealed numbers covered; upper < .95'
+    flush()  # retain fine ratio before reserving either arm
     g={}
     for arm in 'AC':
-        checktime(); target=OUT/arm
-        need(not target.exists() and ledger['attempts'][arm]==0,'one attempt only')
-        ledger['attempts'][arm]=1; flush()
-        run('extract-'+arm,[str(TOOLS/'runtime/bin/genesis-inspect'),'field',
+        stage('reserve-'+arm);checktime();target=OUT/arm
+        slot=ledger['arms'][arm]
+        need(not target.exists() and not slot['reservation_consumed'],'one nonrenewable reservation only')
+        slot.update(reservation_consumed=True,exec_witness='UNCONFIRMED',completion='UNKNOWN')
+        flush()
+        output=run('extract-'+arm,[str(TOOLS/'runtime/bin/genesis-inspect'),'field',
               str(SRC/('29-1.26-south-'+arm)/'coarse.f32'),str(target),'24'])
+        stage('coarse-artifacts-'+arm);need(output.stat().st_size==0,'unexpected extract stdout')
+        output.unlink()  # counted in the command ledger even after removal
         names={'mesh.obj','report.json',*('view_%04d.png'%i for i in range(4))}
         need({p.name for p in target.iterdir()}==names,'unexpected or missing artifact')
         meta=load(target/'report.json')
@@ -100,19 +107,26 @@ def run_case(run, checktime, ledger, flush, original):
         native=run('audit-'+arm,[str(TOOLS/'runtime/bin/genesis-check'),str(target),
             '--max-depth','12','--max-probes','4096','--max-tests',str(TESTS[arm]),
             '--max-contact-samples','128','--clearance','0'])
-        s=load(native)
+        stage('coarse-static-receipt-'+arm);s=load(native)
         need(s['motion']=='static' and s['status']=='PASS' and s['self_intersecting_links']==s['unverified']==0
              and s['self']==[{'id':'object','status':'PASS'}] and s['clearance']==0 and
              s['max_tests']==TESTS[arm] and s['max_contact_samples']==128 and s['max_depth']==12
              and s['max_probes']==4096,'static audit failed')
+        stage('coarse-meter-'+arm)
         with (target/'mesh.obj').open('rb') as inp: g[arm]=readmesh(inp)
         m=g[arm]; need((meta['faces'],meta['vertices'])==(m['F'],m['vertices']),'serialized counts')
-        tol=2*Q(5,10**12)*Q(23,2)+Q(1,10**13)
+        stage('coarse-span-'+arm);tol=2*Q(5,10**12)*Q(23,2)+Q(1,10**13)
         need(all(abs(a-b)<=tol for a,b in zip(m['span'],original[arm]['coarse_check']['span']))
              and len(original[arm]['coarse_check']['span'])==3,'sealed coarse span')
         ledger['coarse'][arm]={'volume':as_receipt(m),'files':{n:digest(target/n,4<<20) for n in sorted(names)},
                                'static_sha256':digest(native,65536),'static':'PASS','unverified':0,'self_intersections':0}
+        # Under an independently established exclusive writer, a complete, newly-created
+        # sealed-native result + successful command report can witness a short-lived exec.
+        rec=next(r for r in ledger['commands'] if r['tag']=='extract-'+arm)
+        if rec['exec_witness']=='UNCONFIRMED':
+            rec['exec_witness']='validated native outputs from sole allowed writer'
+        slot.update(exec_witness=rec['exec_witness'],completion='VALIDATED')
         flush()
-    lo,hi=ratio(g['A'],g['C'])
+    stage('paired-coarse-ratio');lo,hi=ratio(g['A'],g['C'])
     ledger['coarse_ratio']=[str(lo),str(hi)];ledger['fine_ratio']=[str(x) for x in ratio(f['A'],f['C'])]
     return label(lo,hi)

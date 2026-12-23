@@ -25,7 +25,11 @@ def readmesh(stream):
             for k in t[1:]:
                 need(len(k) <= 49 and dec.fullmatch(k), "coordinate grammar")
                 x = Q(k.decode("ascii")) * scale
-                need(x.denominator == 1 and abs(x) <= scale, "domain/exact scale")
+                need(x.denominator == 1, "coordinate not exactly representable")
+                # A printed coordinate is not a certificate for its pre-rounding source.
+                # Reject ambiguous edges on both fine and coarse, including printed +/-1.
+                need(abs(x) < scale and abs(x)+Q(5,10**12)*scale <= scale,
+                     "original coordinate domain not certified by full rounding cell")
                 xyz.append(x.numerator)
             parent.append(len(verts)); verts.append(tuple(xyz))
             continue
@@ -77,9 +81,10 @@ def positive(fine):
     for result,ref in ((fine["A"],va),(fine["C"],vc)):
         need(result["lo"]<=ref<=result["hi"] and result["V"]/result["V"]-1==0, "sealed fine identity/volume")
     lo,hi=ratio(fine["A"],fine["C"])
-    need(lo<=vc/va<=hi and lo<=1-d<=hi and hi<1, "sealed fine ratio/control")
+    need(lo<=vc/va<=hi and lo<=1-d<=hi and hi<Q(95,100), "sealed fine over-threshold ratio/control")
+    return lo,hi
 
 def as_receipt(x):
     return {"faces":x["F"],"vertices":x["vertices"],"span_grid":[str(q) for q in x["span"]],
             "signed":str(x["V"]),"bounds":[str(x["lo"]),str(x["hi"])],
-            "self_difference_exact":str(x["V"]/x["V"]-1)}
+            "same_operand_identity_not_precision_test":str(x["V"]/x["V"]-1)}
