@@ -155,6 +155,44 @@ def review(meta, blobs):
     return {"gate":"CONDITIONAL_ROW_MATCH" if safe else "DO_NOT_ACCEPT","count":len(x),"tally":tally,"bad_ids":sorted(bad),
             "scope":"ROW_CHECK_ONLY; not an attestation of provenance, exact geometry, binding, or release"}
 
+def baselines(x, native, expected, possible, touch_witnesses):
+    """possible: independently justified feasible truth set or None (no exact evidence).
+    touch_witnesses: separate positive/negative observed contact and paired truth; no default."""
+    fields,n,q=table_rows(x,native,expected)
+    join_ids(fields,possible,"EXACT")
+    stats={name:{"raw_witness_matches":0,"witnessed":0,"supported_pass":0,"supported_fail":0,
+                 "missed_determinate":0,"untested":0,"unknown":0,"reject":0}
+           for name in ("touch","abstain","interval","exact_ceiling")}
+    for key,row in fields.items():
+        kind=prescribed(row)[0]
+        truth=possible[key]
+        require(truth is None or isinstance(truth,(set,frozenset)) and truth and truth<= {"PASS","FAIL"},"EXACT_DOMAIN")
+        wg=touch_witnesses.get(key)
+        if wg is not None:
+            require(type(wg)==tuple and len(wg)==2 and type(wg[0])==bool and wg[1] in ("PASS","FAIL") and truth and wg[1] in truth,"WITNESS_DOMAIN")
+        exact=next(iter(truth)) if truth is not None and len(truth)==1 else None
+        for name,s in stats.items():
+            if kind=="REJECT": s["reject"]+=1; continue
+            justified=False
+            if name=="touch":
+                if wg is None: s["untested"]+=1; continue
+                # Contact excludes a strict positive clearance; lack of contact
+                # does NOT imply the requested gap. Raw heuristic is separate.
+                pred="FAIL" if wg[0] else "PASS"; justified=wg[0] and wg[1]=="FAIL"
+            elif name=="abstain": pred="UNKNOWN"
+            elif name=="interval":
+                pred=n[key][0]; justified=pred in ("PASS","FAIL") and n[key]==q[key]==prescribed(row)
+            else:
+                if truth is None: s["untested"]+=1; continue
+                pred=exact or "UNKNOWN"; justified=exact is not None
+            if wg is not None:
+                s["witnessed"]+=1; s["raw_witness_matches"]+=pred==wg[1]
+            if pred=="UNKNOWN": s["unknown"]+=1
+            if justified: s["supported_"+pred.lower()]+=1
+            if exact and not (pred==exact and justified): s["missed_determinate"]+=1
+    require(not(set(touch_witnesses)-set(fields)),"EXTRA_WITNESS")
+    return stats
+
 def cli(args=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("metadata",type=Path); p.add_argument("cases",type=Path); p.add_argument("native",type=Path); p.add_argument("expected",type=Path)

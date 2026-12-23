@@ -1,0 +1,42 @@
+{
+  "abstain": {
+    "missed_determinate": 3,
+    "raw_witness_matches": 0,
+    "reject": 2,
+    "supported_fail": 0,
+    "supported_pass": 0,
+    "unknown": 6,
+    "untested": 0,
+    "witnessed": 2
+  },
+  "exact_ceiling": {
+    "missed_determinate": 0,
+    "raw_witness_matches": 2,
+    "reject": 2,
+    "supported_fail": 1,
+    "supported_pass": 2,
+    "unknown": 2,
+    "untested": 1,
+    "witnessed": 2
+  },
+  "interval": {
+    "missed_determinate": 1,
+    "raw_witness_matches": 2,
+    "reject": 2,
+    "supported_fail": 1,
+    "supported_pass": 1,
+    "unknown": 4,
+    "untested": 0,
+    "witnessed": 2
+  },
+  "touch": {
+    "missed_determinate": 2,
+    "raw_witness_matches": 1,
+    "reject": 2,
+    "supported_fail": 0,
+    "supported_pass": 0,
+    "unknown": 0,
+    "untested": 4,
+    "witnessed": 2
+  }
+}

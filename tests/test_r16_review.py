@@ -52,4 +52,34 @@ class Schema(unittest.TestCase):
         with self.assertRaises(v.Invalid):assess(x=b"",n=b"",q=b"")
         with self.assertRaises(v.Invalid):v.load_unique('{"version":"R16","version":"R15"}')
 
+class Baseline(unittest.TestCase):
+    def test_definites_need_actual_bounds_including_equality(self):
+        # Equal L at the threshold is NOT PASS.
+        for key,old,new in ((b"amb",b"UNKNOWN 970 1040 OVERLAP",b"PASS 970 1040 LOWER"),
+                             (b"eq",b"UNKNOWN 1000 1070 OVERLAP",b"PASS 1000 1070 LOWER"),
+                             (b"hi",b"PASS 1040 1110 LOWER",b"PASS 1041 1110 LOWER"),
+                             (b"broken",b"REJECT - - INVALID",b"UNKNOWN - - UNCOVERED")):
+            mutated=A.replace(key+b" "+old,key+b" "+new,1)
+            r=assess(n=mutated);self.assertEqual(r["gate"],"DO_NOT_ACCEPT");self.assertIn(key.decode(),r["bad_ids"])
+    def test_abstain_and_false_pass_do_not_advance(self):
+        z=A.replace(b"PASS 1040 1110 LOWER",b"UNKNOWN 1040 1110 OVERLAP").replace(b"FAIL 930 1000 UPPER",b"UNKNOWN 930 1000 OVERLAP")
+        r=assess(n=z); self.assertEqual(r["gate"],"DO_NOT_ACCEPT");self.assertEqual(r["tally"]["missed_prescribed"],2)
+        z=A.replace(b"UNKNOWN 970 1040 OVERLAP",b"PASS 970 1040 LOWER")
+        r=assess(n=z,q=z); self.assertEqual(r["gate"],"DO_NOT_ACCEPT");self.assertEqual(r["tally"]["unsafe_definite"],1)
+    def test_exact_side_information_and_lower_opportunity(self):
+        t={"hi":{"PASS"},"lo":{"FAIL"},"amb":{"PASS","FAIL"},"eq":{"PASS","FAIL"},
+           "open":None,"broken":None,"short":None,"slope":{"PASS"}}
+        stats=v.baselines(X,A,A,t,{"hi":(False,"PASS"),"lo":(False,"FAIL")})
+        self.assertEqual((stats["touch"]["raw_witness_matches"],stats["touch"]["witnessed"]),(1,2))
+        self.assertEqual(stats["touch"]["supported_pass"],0)
+        self.assertEqual(stats["abstain"]["supported_pass"]+stats["abstain"]["supported_fail"],0)
+        self.assertEqual((stats["interval"]["supported_pass"],stats["interval"]["supported_fail"],stats["interval"]["missed_determinate"]),(1,1,1))
+        self.assertEqual((stats["exact_ceiling"]["supported_pass"],stats["exact_ceiling"]["supported_fail"]),(2,1))
+        self.assertEqual(stats["interval"]["unknown"],4)
+        self.assertEqual(stats["touch"]["untested"],4)
+    def test_invalid_probe_or_unavailable_truth_is_not_claimed(self):
+        p={k:None for k in v.cases(X)}
+        self.assertEqual(v.baselines(X,A,A,p,{})["exact_ceiling"]["untested"],6)
+        with self.assertRaises(v.Invalid):v.baselines(X,A,A,p,{"hi":(False,"PASS")})
+
 if __name__=="__main__":unittest.main()
