@@ -2,6 +2,8 @@
 
 2026-12-24 · **方案 I 專屬研究分支：M05 至 R01 已有限收件；I2-E01 真重啟、E02 定量校準及 E03 離屏恢復已驗；I1-L01 有限在線學習已驗，L02技能回復聯合門未過，L03唯一重播中斷、停止控制部署；I2-O01 既有權威私有讀界面、O02 可選版本單一寫權交接、O03具名研究身體衝量及O04本人私有經驗跨重啟改變下一次查證已驗；O05閉庫預檢不確定，無CAD射線量測；O06原短銷質量仍未知；O07新作者均勻衍生體上，固定掛點的私尺改變一次真作用，點＋正確偏移完全追平。** 首要問題是有限私有記憶如何改善持續學習。[既有覆核](docs/R16/FINAL_REVIEW.md)與[舊排程](https://github.com/Yojui-Zhang/GENESIS/blob/9fdc2d2/PROJECT_PLAN.md)只供追溯。R18-D、A3 原准入條件維持，均未重開。
 
+**SRC-G01 一般來源metadata工程 INCOMPLETE_ENGINEERING / HOLD。** [完整停損／人工分母／原件](docs/SOURCE_METADATA_GUARD_CLOSE.md)：初凍harness family-count於0case前失敗；唯一授權的單行索引更正後50/54人工子檢，49匹配、N25b未達預定child CRC gate而更早父CRC metadata拒，4未執；3child容器真open、0leaf。完整工程門未過，不再修改或跑、更不准用于真來源；工具及兩失敗保留，未形成任何新科學證據。S01停止點及原架構驗收原樣，下一題等雙審與主控。
+
 **I1-S01 SOURCE_PREFLIGHT_INCOMPLETE / HOLD（未執行共同參數科學）。** [正式停止收據、失敗定位及原件](docs/I1_S01_CLOSE.md)：唯一真train prep因原內ZIP合法0B自身明示目錄 vs凍集合guard於首個XLSX前exit1，.12s/35,440KiB；原九file資料metadata精確、不缺檔，0新增XLSX、0labels／更新／父／持出。人工及兩道獨立審查漏來源包裝形式，不能稱共享方法敗。保持S01原凍版與停止點，不改名補跑、不換源救分。下一僅允一般metadata-only來源guard事前預登、獨立異根驗及凍前實中央目錄准入，不取資料row或再啟S01；所有科學新題待另裁。
 
 **I2-V02 已有限收件：同一具名個體的兩外授承諾、真截止交付與可核服務quota。** [匿名正式結案／全分母及各真成本](docs/I2_V02_CLOSE.md)／[可信操作入口](docs/I2_V02.md)。6真根、6/12件、10/18外授值；低.8Ns按真本人合法尺序A→第二冷B，高、低quota各擇B，兩撤無保證服務腿及未履，已達兩件的真新停止R不施力。88W=32非零J+56C、74 B/130複合、雙正式完全一致。強同資訊完整解析等價，不升方法、欲望生成、I3、完整I2／First Mind／First Genesis；保持L07/HOLD及全部正式條件。O系列與V系列同構工程止，下一題依新關鍵依賴由三方另議，不開V03重驗。

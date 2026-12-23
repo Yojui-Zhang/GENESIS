@@ -7,6 +7,10 @@
 - [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。原 A4、P1F、B42、正式 G5 升級及大型訓練未放行。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
 - main 只同步可公開的提交。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
 
+## 一般來源工程 SRC-G01 停止（INCOMPLETE_ENGINEERING / HOLD）
+
+[SRC-G01人工矩陣停止收據](docs/SOURCE_METADATA_GUARD_CLOSE.md)。初凍fixture family索引錯誤0case；唯一主控允許的單行索引更正後50/54子例實呼叫、49符合、N25b於父CRC metadata先拒而未到預定child CRC read拒，4未執；6正family/24負family完整符合而非整題通過。真3child open/0leaf，無實來源；固定checker未改，兩原始失敗原件皆保留，不再修不再跑、不准用該guard於真源。原S01 HOLD不動。下一方向由主控和兩獨立審查另裁。
+
 ## 當班檢查點：I1-S01（SOURCE_PREFLIGHT_INCOMPLETE / HOLD；未執行科學）
 
 [唯一正式訓練準備中止結案](docs/I1_S01_CLOSE.md) · [原真來源資格](docs/I1_DGLTPS_SOURCE_REVIEW.md) · [封存原紙案與人工凍版](docs/I1_S01_ENGINEERING.md)。合法原三 inner ZIP 各有一筆自身0B目錄項；凍版以全entry集合比純file集合，原九真檔案metadata全部吻合仍停止。人工fixture與兩獨立審查漏該已知包裝形式；真TRAIN .12s exit1、0/4新增XLSX、0真labels、0更新、0/18父、test/replay均0且禁。保留全部原件、無共享優劣或負遷移科學結果，不改凍版、不補跑或換名重啟。下一僅評獨立通用metadata來源准入（凍前唯讀目錄dry-run／真dir及壞例）；須另預登及雙審，**即使通過亦不恢復S01**。全部原HOLD與AL正式門不動。
