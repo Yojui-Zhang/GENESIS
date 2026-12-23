@@ -1,0 +1,9 @@
+# I S1 first seal
+Frozen implementation: 74cb6f86c4a442bd28a2f61d3d34ddf7077db08f
+Preregistered commands, inputs/outputs and results: S0.md, S1.md at the above ref. Raw SHA-256:
+6527cb9c43674f73327163b6d820cb068f9a235ca0faced38d57cdcc698db6fe  scripts/r16_review.py
+44ef669b703f0bf682e14de752606ae095df20e94e75dc9fe495050879f9c11b  tests/test_r16_review.py
+73be33c6f768298fadf5fd10029b48dc79f8154c2fead3685e7022acaadca52b  docs/R16/I/hand_baselines.json
+a9d892d76815e07f5b7f44cb28c8c659c0555f7a76e2fc86206e7efe3d3e3e6c  docs/R16/I/hand_cases.txt
+8b394be6d8161f42680433192445c8d0093e1e63ab76102e4836555e6218b81b  docs/R16/I/hand_expected.txt
+d62242cc178dc4c96704ed7cfa684e034e14bfc2212005f1b28a8ab018825ddf  docs/R16/I/hand_metadata.json
