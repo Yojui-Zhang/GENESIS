@@ -1,0 +1,97 @@
+{
+  "digests": {
+    "N": {
+      "docs/R16/N/binding.tsv": "0f812ca27b256e76e190a607ce26c223027d8c6420d81383595ff24c22eb4bb5",
+      "docs/R16/N/binding_extra.tsv": "e1298d37f18b1aefd7320b3761fc5d661bacc166708aa38377afb5b11252c32e",
+      "docs/R16/N/s2.receipt.json": "421a1bfd5be8dca5cfd24bd94f1d096213774c32ec56a9ec7838f5af9281467a"
+    },
+    "Q": {
+      "docs/R16/Q/binding.tsv": "8d15fcb6117bddf5c10338184da054312a683147f978f263fd4c640c86f37362",
+      "docs/R16/Q/binding_check.py": "205dc2402805e89ab3514adc88c6546ccf5dd8398b93ebabe9cb900cd456b708",
+      "docs/R16/Q/s2_checks.txt": "784f427dbeb6dfed8f402c7ee12894ad99b705f8e5ff46ebe6025770403cb5f0"
+    }
+  },
+  "limit": "no same-endpoint interoperability implied: N uses through inclusive, Q until exclusive",
+  "n_extra_rows": 5,
+  "negatives_rejected": {
+    "expired_reuse": true,
+    "missing_peer": true,
+    "over_cpu": true,
+    "over_new_bytes": true,
+    "over_tree_rss_bytes": true,
+    "over_wall_s": true,
+    "tamper_bytes": true,
+    "wrong_binding": true,
+    "wrong_reader_reuse": true
+  },
+  "pins": {
+    "N": [
+      "cace864b93fdb7b8dbd7a118e87fe79b7be972c9",
+      "c4b570585974bbdb9f978cae1bbfe7e8f6c74fba",
+      "88ea780c276fae36d14fd0189813eb1fa4a197b7"
+    ],
+    "Q": [
+      "2f851c82885a8dc897cc17abe9b2a0fbbfd9604e",
+      "5d46a57bc835a55c24f16c6b0c909c26dd5c5761",
+      "c0d587312f78c793401a3885f010ae26b9b7c45c"
+    ]
+  },
+  "q_additional_checks": [
+    "binding_rows=10/10",
+    "reusable_interval_fresh_replay=3/3 (PASS PASS FAIL)",
+    "invalidated_future_uses=6/6",
+    "unauthorized_reads_denied=1/1",
+    "additional_object_foredate_denied_reader_controls=3/3",
+    "widened_error_comparisons=24/24 (contract+exact)",
+    "unsound_reuse=0",
+    "uncovered_hidden_notch=UNKNOWN",
+    "physical_sensor_certification=NOT_TESTED"
+  ],
+  "replay_exact": true,
+  "rows": {
+    "axis": [
+      "INVALIDATE",
+      "0"
+    ],
+    "calibration": [
+      "INVALIDATE",
+      "0"
+    ],
+    "coverage": [
+      "INVALIDATE",
+      "0"
+    ],
+    "expired": [
+      "INVALIDATE",
+      "0"
+    ],
+    "goal": [
+      "RECOMPUTE",
+      "1"
+    ],
+    "mesh": [
+      "INVALIDATE",
+      "0"
+    ],
+    "reader": [
+      "DENY",
+      "0"
+    ],
+    "same": [
+      "REUSE",
+      "1"
+    ],
+    "scale": [
+      "INVALIDATE",
+      "0"
+    ],
+    "view": [
+      "REUSE",
+      "1"
+    ]
+  },
+  "sampled_upper_tree_RSS_bytes": 126812160,
+  "synthetic_only": true,
+  "temp_alloc_upper_B": 204800,
+  "wall_s": 1.117542607942596
+}

@@ -1,0 +1,128 @@
+{
+  "base": "d6e7b59e67e9f8a1984792f391bbfd8f99fddef1",
+  "baselines": {
+    "abstain": {
+      "missed_determinate": 5,
+      "raw_witness_matches": 0,
+      "reject": 3,
+      "supported_fail": 0,
+      "supported_pass": 0,
+      "unknown": 9,
+      "untested": 0,
+      "witnessed": 0
+    },
+    "exact_ceiling": {
+      "missed_determinate": 0,
+      "raw_witness_matches": 0,
+      "reject": 3,
+      "supported_fail": 2,
+      "supported_pass": 3,
+      "unknown": 3,
+      "untested": 1,
+      "witnessed": 0
+    },
+    "interval": {
+      "missed_determinate": 1,
+      "raw_witness_matches": 0,
+      "reject": 3,
+      "supported_fail": 2,
+      "supported_pass": 2,
+      "unknown": 5,
+      "untested": 0,
+      "witnessed": 0
+    },
+    "touch": {
+      "missed_determinate": 0,
+      "raw_witness_matches": 0,
+      "reject": 3,
+      "supported_fail": 0,
+      "supported_pass": 0,
+      "unknown": 0,
+      "untested": 9,
+      "witnessed": 0
+    }
+  },
+  "cases_cross": [
+    "q01 PASS 1040 1110 LOWER",
+    "q02 FAIL 930 1000 UPPER",
+    "q03 UNKNOWN 970 1040 OVERLAP",
+    "q04 UNKNOWN 1000 1070 OVERLAP",
+    "q05 UNKNOWN - - UNCOVERED",
+    "q06 REJECT - - INVALID",
+    "q07 REJECT - - INVALID",
+    "q08 PASS 1014 1056 LOWER",
+    "q09 FAIL 955 987 UPPER",
+    "q10 UNKNOWN 985 1055 OVERLAP",
+    "q11 REJECT - - INVALID",
+    "q12 UNKNOWN 0 12 OVERLAP"
+  ],
+  "elapsed_s": 1.2494644209509715,
+  "envelope": {
+    "case_sha256": "5b1e8a36c9016d2f279fdb55cc354d79898d199e172faf60d51f508ade7927e0",
+    "cost": {
+      "cpu": 1,
+      "new_bytes": 42344448,
+      "tree_rss_bytes": 129892352,
+      "wall_s": 161.23796126595698
+    },
+    "n_ref": "fdcbf125eed12a11029c0cd9a1e5fec2096114f7",
+    "n_sha256": "41251fa6ca12f982f581dd8ff431102efd36986075e46cafd1b0015f4f534905",
+    "q_ref": "2d16a8a76cfa3a2ac51c000e78f933ecd22cdb37",
+    "q_sha256": "41251fa6ca12f982f581dd8ff431102efd36986075e46cafd1b0015f4f534905",
+    "unit": "nm",
+    "version": "R16"
+  },
+  "frozen_outputs_equal": true,
+  "hashed": {
+    "N": {
+      "docs/R16/N/run_native.py": "0678ca48eed97f62fde7c26249f4a2bf8bd9bad63e4eebbc0bcabb1241f8cba3",
+      "docs/R16/N/s1.actual": "aec1797f5815254e851af5c874c19b6fad7b51e00734b471fb19fb39f3b67a65",
+      "docs/R16/N/s1.expected": "aec1797f5815254e851af5c874c19b6fad7b51e00734b471fb19fb39f3b67a65",
+      "docs/R16/N/s1.receipt.json": "2c2e8e35fc65acf146a0bc7eefe34d7fb70698cd7d62865dc58fbd0381c255aa",
+      "docs/R16/N/s1.txt": "11ec9efb99ac2593a651e5c0e4da76ad3d47bcf25f8033e4cd5b6722582dc1c5",
+      "docs/R16/N/s1_checks.py": "d49be794691fb6aa62c84746a98c106b06aac2b1f7250bb23bb73feba214b32e",
+      "native/runtime/r16_clearance.hpp": "60bee0f6e50b4c764e84d9a5886b8df5c9b12c5ff7d290e21f7c5ecfdf89d4d0",
+      "tests/r16_native.cpp": "ce50c66fccb74c492589591257c0db49c4cb740b3d5f2cbe38d8c318b5c0de1f"
+    },
+    "Q": {
+      "docs/R16/Q/PLAN.md": "acd286a71efb1a79781c450333a160369d8098be2942b77ff379f34938e6ef4a",
+      "docs/R16/Q/PROOF.md": "b98167fe56c339169a2136389980d59f168d26e34216215397cf9115e9e55ad2",
+      "docs/R16/Q/cases.txt": "5b1e8a36c9016d2f279fdb55cc354d79898d199e172faf60d51f508ade7927e0",
+      "docs/R16/Q/expected.txt": "41251fa6ca12f982f581dd8ff431102efd36986075e46cafd1b0015f4f534905",
+      "docs/R16/Q/oracle.tsv": "615bd94c325947e1774eb97b49675dcbe4856a5ae64d746cbdc3bfd55579e41a",
+      "docs/R16/Q/r6.tsv": "b2b2a3f9d52c56c8b50872b65239de344753286b01905b20a95ef97e22c575a9",
+      "docs/results_reuse/r6_live.json": "81e3a88cdc3bf05ce91b00c58db38d72f3886d680078a6cfe07faf1fdcafedd7",
+      "scripts/r16_oracle.py": "28254d552165cc2a9d9cb27960e2c5f74de384ec957b96d1716350c88e2d50a2",
+      "tests/test_r16_oracle.py": "8c32cfdaf53ab5d9c51c2c2d313097662cf69dfd851b831941ec551c32622d4c"
+    }
+  },
+  "max_disposable_allocated_bytes_upper": 323584,
+  "n_own_rows": 17,
+  "q_r6_fixed_rows_separate": 6,
+  "readback": {
+    "bad_ids": [],
+    "count": 12,
+    "gate": "CONDITIONAL_ROW_MATCH",
+    "scope": "ROW_CHECK_ONLY; not an attestation of provenance, exact geometry, binding, or release",
+    "tally": {
+      "invalid_accept": 0,
+      "missed_prescribed": 0,
+      "q_disagreement": 0,
+      "raw_q_matches": 12,
+      "reject": 3,
+      "row_disagreement": 0,
+      "supported_fail": 2,
+      "supported_pass": 2,
+      "unknown": 5,
+      "unsafe_definite": 0
+    }
+  },
+  "resource_bound": "inspected serial supervisor + one no-fork child <= 896 MiB total hard AS, fixed single CPU",
+  "s1": {
+    "I": "74cb6f86c4a442bd28a2f61d3d34ddf7077db08f",
+    "N": "fdcbf125eed12a11029c0cd9a1e5fec2096114f7",
+    "N_receipt": "cace864b93fdb7b8dbd7a118e87fe79b7be972c9",
+    "Q": "2d16a8a76cfa3a2ac51c000e78f933ecd22cdb37",
+    "Q_receipt": "2f851c82885a8dc897cc17abe9b2a0fbbfd9604e"
+  }
+}
