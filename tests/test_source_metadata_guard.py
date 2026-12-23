@@ -107,7 +107,7 @@ def fixture_cases():
     corrupt=archive([file('child.zip',b'not-a-zip')]);bad=node(corrupt,children=[child('child.zip',b'not-a-zip',sub)]);case('N27',corrupt,bad,'child_bad_zip',opens=['child.zip'])
     bad=copy.deepcopy(n);bad['children'][0]['path']='not-there.zip';case('N28a',outer,bad,'manifest_child_path')
     mid=archive([file('lower.zip',child_implicit)]);outer3=archive([file('mid.zip',mid)]);midnode=node(mid,children=[child('lower.zip',child_implicit,sub2)]);bad=node(outer3,children=[child('mid.zip',mid,midnode)]);case('N28b',outer3,bad,'depth_cap')
-    assert len({q[0][:3] for q in result if q[0][0]=='N'})==28 and len([q for q in result if q[0][0]=='P'])==6
+    assert len({q[0].rstrip('abcdefghijklmnopqrstuvwxyz') for q in result if q[0][0]=='N'})==28 and len([q for q in result if q[0][0]=='P'])==6
     return result
 
 
