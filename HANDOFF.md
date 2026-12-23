@@ -2,17 +2,11 @@
 
 先讀 [工作指引](AGENTS.md) → [唯一執行排程](PROJECT_PLAN.md) → [AL-1.3](docs/ARCHITECTURE_LOCK.md) → [審查裁決](docs/RESEARCH_DECISION.md)。本頁只描述當前交件，完成後回主控，不另立路線。
 
-## 本批直接派工 · R16
+## 本批直接派工 · R17-P 僅紙面
 
-[共同規格、接續規則、停損與回條](docs/R16/DISPATCH.md)。三個研發處各領一支，在獨立工作樹操作。先核分支是否已有進度，不重跑他處，不動舊 A3 分支。主控只於三段結束或提前停損後收總回條，不逐步等候核准。
+在 `dot/r16-control-20261223` 讀[主控裁決／三處固定 SHA](docs/R16/CONTROL_REVIEW.md)，再依[單一紙面入口](docs/R17/PAPER_ENTRY.md)。N 候選量測介面追溯、Q 獨立反例、I 時間／權限／輸入域草案，由主控合收。若沒有獨立量測來源，交可定位的缺口，不補造資料。只可更新研究文件，不改執行碼或既有回條。
 
-以下各行可直接交給對應研發處。
-
-- **N／原生研發處**　領取 `r16/native`，遵循 docs/R16/DISPATCH.md。完成 S0 原生介面、S1 保守間隙判定、S2 綁定失效與重用。只改 N 範圍，先封版後跨處核對，交分支、SHA 與回條。
-- **Q／獨立驗證處**　領取 `r16/oracle`，遵循 docs/R16/DISPATCH.md。完成 S0 六件重建、S1 剖面可辨識性與反例、S2 矛盾與錯綁測試。禁止先看 N 實作，交分支、SHA 與回條。
-- **I／整合審查處**　領取 `r16/integration`，遵循 docs/R16/DISPATCH.md。完成 S0 輸入及收據攔截、S1 失敗對照、S2 兩處封版交叉回歸。等不到交件按缺件路徑完成，交分支、SHA 與回條，不自行合併。
-
-首次領取可在乾淨 clone 執行 `git fetch origin`，再按分支執行對應的 `git switch --track origin/r16/native`、`git switch --track origin/r16/oracle` 或 `git switch --track origin/r16/integration`。已有本機分支時直接核對該分支及對應工作樹，不強制切換或重建。
+R16 原始[工控派工](docs/R16/DISPATCH.md)已終止於三處總回條，不重新領件、不重跑、不改封。現實感測、跨套件期限互通、A3/A4、P1F、B42、訓練與 M1/M2 均未放行。
 
 ## A3 暫停點 · 非本批派工
 
@@ -31,5 +25,7 @@
 [原始入場約束](https://github.com/Yojui-Zhang/GENESIS/blob/8d5d46f2caf3d9cd58cb5b74278ea7ed26eda713/docs/R15/A3_TRANSFER_DESIGN_ENTRY.md) · [兩族數學反證](https://github.com/Yojui-Zhang/GENESIS/blob/8d5d46f2caf3d9cd58cb5b74278ea7ed26eda713/docs/R15/A3_FEASIBILITY.md) · [R14 復原表](docs/R14/RETURN.md) · [歷史索引](RESEARCH_HISTORY.md) · [舊交接的逐件證據及硬體記錄](https://github.com/Yojui-Zhang/GENESIS/blob/9ebb52cb2aa366b89a66b884840f30bcc1f3bbe0/HANDOFF.md)
 
 ## 版本與合併
+
+本次控制決議只在從已公開 rollup `717c131` 起建的研究分支 `dot/r16-control-20261223`。部門程式與結果留在各原始 SHA；此處只用永久檔案連結，不合併部門歷史。不得推 main 或本機限定控制分支。
 
 main 承載共同計畫與已接納內容。研究原件留在 dot/research-rollup-20261223；dot/cognition-first-20261223 已在其歷史內，不重複合入。dot/continuous-research-20261223 含本機限定歷史，禁止整支推送。正式主線只接收可公開且可核對的最小變更。保留 main 原基準 9ebb52c、R14 本機 131655c、研究審查基準 8d5d46f。文件回退以反向提交保留歷史，不能用回退重置試驗或預算。
