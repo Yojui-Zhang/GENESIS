@@ -1,0 +1,156 @@
+{
+  "entry": "scripts.study_intervention_choice",
+  "full_confirmation_runs_permitted": 1,
+  "implementation": "bfd5a33424ac1deb7c1e1eae680c7cc9fc105558",
+  "limits": {
+    "conservative_working_files_per_run_MiB": 40,
+    "each_file_bytes": 1048576,
+    "each_process_virtual_MiB": 512,
+    "rss_scope": "largest individual process, not aggregate tree; memory high-water for temporary files not measured",
+    "temporary_MiB": 64,
+    "whole_run_wall_s": 60,
+    "world_subprocess_wall_s": 12
+  },
+  "main": {
+    "full_parent_cohorts": 18,
+    "fully_validated_databases": 1188,
+    "lossless_source_archive_index": {
+      "bytes": 120634,
+      "file": "private-index.jsonl",
+      "sha256": "a2e5ea0577c02fa97f684850c3f57b2a2ab761e6574de301d17981926b6d5c54"
+    },
+    "offline_counterfactual_leaves": 90,
+    "packs": [
+      {
+        "bytes": 899753,
+        "file": "worlds-00.zlibpack",
+        "sha256": "bd04fbcf11a4b35d23304408381669c99dd9725f216408ba8bdf86fce6aad280"
+      },
+      {
+        "bytes": 237855,
+        "file": "worlds-01.zlibpack",
+        "sha256": "1832ab4c06f51a8e93deb90a0b3b842b43dd4f8edc546bba7568bc67617c3ecd"
+      }
+    ],
+    "private_physical_parents": 18,
+    "public_output": {
+      "bytes": 132985,
+      "file": "main.json",
+      "sha256": "726e0db53e8716c1b3a393c4883b69a68dc0879d010476ef04dd328ad07f33e0"
+    },
+    "real_policy_leaves": 1080,
+    "recorded_actor_plus_writer_pids": 36,
+    "timing": [
+      "elapsed=15.02 user=4.38 system=0.97 maxrss_KiB=21352 exit=0"
+    ]
+  },
+  "preregistered": "1ed1cc042165310504b19d67c2509b6514586425",
+  "replay": {
+    "complete_replay_output": false,
+    "cross_run_PID_intersection": 0,
+    "cross_run_decoded_DB_SHA_equal": 858,
+    "failed_root": {
+      "beacon_side": -1,
+      "credit": false,
+      "index": 13,
+      "loose_files_preserved": [
+        {
+          "bytes": 61440,
+          "file": "parent.sqlite",
+          "sha256": "bdd8241f6ebdb866e8c17dacd9424baaf0a40e52c00aed4cb3978823396f3f96"
+        },
+        {
+          "bytes": 61440,
+          "file": "s0_0_0.sqlite",
+          "sha256": "b2d4f6aac6ebab3929da10fe92f5d8e23eb6ebe04c3a724e3135e1caed185847"
+        },
+        {
+          "bytes": 61440,
+          "file": "s0_1_1.sqlite",
+          "sha256": "fb4a9bff6446307fbfc7f0200e0a7b3ebf2af64162d1a802870c71a4804109fa"
+        },
+        {
+          "bytes": 61440,
+          "file": "s0_2_0.sqlite",
+          "sha256": "00aad3daff41a3f483462fadd037fc7f0785016cbcab6941c5614d578d4a01cf"
+        },
+        {
+          "bytes": 61440,
+          "file": "s0_2_1.sqlite",
+          "sha256": "9888726d8bfe3564c6d0913246046cd8c85ad677103ee94e022a02793164f594"
+        },
+        {
+          "bytes": 61440,
+          "file": "s0_3_0.sqlite",
+          "sha256": "773500cfc6f9a95f4e754b3e360269f5dcf0a0a1e0c8c148f277839b49314640"
+        },
+        {
+          "bytes": 61440,
+          "file": "s0_3_1.sqlite",
+          "sha256": "0dcfb72893cbd79f7e5d662ede9251a3d306ff9c8f6d5b9b758f67444d3f9571"
+        },
+        {
+          "bytes": 61440,
+          "file": "s0_4_0.sqlite",
+          "sha256": "602247af0edc8bef6fe20a7ad4a0d480897502deab56a5040fd23cecc74f38ce"
+        },
+        {
+          "bytes": 61440,
+          "file": "s0_4_1.sqlite",
+          "sha256": "ba6e4b2ffe326b34f632b147fc442df4195a92d930039ce8cfb1f83551746832"
+        },
+        {
+          "bytes": 61440,
+          "file": "s0_5_1.sqlite",
+          "sha256": "be0113a57f879b88bb3bcd725b5240dbaa0b187ed808db05e84b7007a64c874a"
+        },
+        {
+          "bytes": 61440,
+          "file": "s0_6_0.sqlite",
+          "sha256": "bdd8241f6ebdb866e8c17dacd9424baaf0a40e52c00aed4cb3978823396f3f96"
+        },
+        {
+          "bytes": 16928,
+          "file": "s0_6_0.sqlite-journal",
+          "sha256": "676ddf09a85cd07c9e82f96529df12794af3c690997b586749d4bd7d2d88a4cd"
+        }
+      ],
+      "mass_kg": 0.91,
+      "seed": 7307
+    },
+    "failure": "The runner emitted subprocess.TimeoutExpired: the native world child exceeded its 12-second subprocess timeout in episode index 13. This is not the 60-second global watchdog. No further root cause measured.",
+    "full_parent_cohorts": 13,
+    "fully_validated_databases": 858,
+    "lossless_source_archive_index": {
+      "bytes": 86997,
+      "file": "private-index.jsonl",
+      "sha256": "2a6442edb68c9fed5a338aa937d041891349abcdd32c1e814d255723f5a461d2"
+    },
+    "offline_counterfactual_leaves": 65,
+    "packs": [
+      {
+        "bytes": 821493,
+        "file": "worlds-00.zlibpack",
+        "sha256": "3d87663aebb8f6355800182b4cdc6c69af28f39dcc4fd1430b91ea28c620f362"
+      }
+    ],
+    "private_physical_parents": 13,
+    "public_output": {
+      "bytes": 0,
+      "file": "replay.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "real_policy_leaves": 780,
+    "recorded_actor_plus_writer_pids": 26,
+    "timing": [
+      "Command exited with non-zero status 1",
+      "elapsed=22.66 user=3.31 system=0.70 maxrss_KiB=21588 exit=1"
+    ],
+    "unstarted_root_count": 4
+  },
+  "replays_permitted": 1,
+  "retry_performed": false,
+  "schema": "I1L03.CUSTODY_PARTIAL.v1",
+  "single_cpu": true,
+  "status": "HOLD_REPLAY_INCOMPLETE"
+}
