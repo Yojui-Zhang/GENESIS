@@ -32,7 +32,7 @@
 
 ## 3. 只 source diagnostics（全38、三joint；禁止模型或用後果挑lag）
 
-僅若五葉全部過shape/CRC/finite/identity硬門，在原完整training 38次記錄進以下**預註冊診斷**。各值真標來源固定；報每段/每joint與全38合計，不把異常剔除、不據數值選網路或調門。聚合均為所指定原SI量綱；浮點 RMS、MAE、mean、max/min、nearest-rank p95 `sort(|x|)[ceil(.95*n)−1]` 等描述不代表真硬體精度、因果法則或參數已學得。前置結果不能授真test、不能展臂或生成model父。
+僅若五葉全部過shape/CRC/finite/identity硬門，在原完整training 38次記錄進以下**預註冊診斷**。各值真標來源固定；報每段/每joint與全38合計，不把異常剔除、不據數值選網路或調門。聚合均為所指定原SI量綱；浮點 RMS、MAE、mean、max/min、nearest-rank p95 `sort(|x|)[ceil(.95*n)−1]` 等描述不代表真硬體精度、因果法則或參數已學得。前置結果不能授真test、不能展臂或生成model父。所有派生diff/乘除/RMS/mean/SVD/統計以finite檢查、溢位／invalid或非finite即fail closed（唯一預定INF零分母以status與JSON null表示，不以NaN/Infinity序列化），無clip/重尺度救overflow。
 
 ### (a) 量級與輸入支撐
 
@@ -59,11 +59,11 @@
 | P01/P02/P03（3允） | P01 exact合法 little-endian f64 C-order NPY header+payload；P02 exact合法 big-endian f64 C-order（不同byte order同可解值／CRC）；P03五小葉二episode完整窗口，故意已知不同intent/response、固定手算10ms積分/torque差及rank/duplicates描述，完整監護只允五次。來源資格為工程fixture非真科學結果。 |
 | N01–N05 | magic錯、unsupported version、header length>4096、非literal/call header（不執行）、header duplicate key（未能覆蓋），各格式拒。 |
 | N06–N10 | object dtype、float32、native `=f8`未明endianness、錯shape、non-C-order (`fortran_order=True`)，各拒；真C-order bool型別必exact。 |
-| N11–N13 | payload/header byte count short、payload extra（宣告exact但實不符）、真CRC read不符（獨立artificial中央故障且已對應expectation，不可提前因錯root manifest拒而冒稱測過CRC）。 |
+| N11–N13 | N11合法header但實payload短、N12合法header但實尾extra：人工ZIP中央member及root pins皆如實依當事bytes封，真正到**header+payload exact length accounting**門拒；不是宣稱已看到ZIP reader實體尾或short EOF。N13真CRC read不符（由獨立人工唯一EOCD根中央精確entry修改CRC，人工root bytes/SHA/MD5及中央期望同改、header／size原樣；不提前因錯root manifest拒而冒稱測過CRC）。 |
 | N14–N15 | 完整合法格式但一數非finite（source HOLD）、兩完全相同五葉整episode（duplicate identity HOLD），不能刪其一繼續。 |
 | N16–N18 | 錯 training source SHA（metadata先拒，0 NPY open）、未授validation/別member scope（真open前拒）、完全合法shape但pooled desired rank/變化條件失敗（支撐HOLD，非資料不真）。 |
 
-另P03人工內以明示手算對照驗相同desired plan不同response不冒獨立且不誤判全rollout dup，以及梯形比率通／不通之純數值規則可在相同人工程序的有限解析負控確認，無額外真run。所有21 case均按預定具名期望、actual source open/CRC/fault對照；任何人工建構不成立，不進完整矩陣；任一完整工程case未過即停，不為後來真NPY放寬shape。人工一CPU≤30s、256MiB AS、fixture≤2MiB、小證據≤8MiB、各檔≤1MiB，原件留存。
+另P03 primary五葉全部真讀，附三個純memory解析子控（不額外ZIP開檔）：M1 完整相同desired plan而response不同的兩真artificial rollout辨別（identity distinct=2、plan distinct=1，非全dup）；M2固定10ms q/v一致手算及零運動ratio狀態；M3固定10ms q/v不一致ratio門不過而資料finite仍合法。其分母獨立列3/3解析子控，不能當21主cases之外的真資料。所有21 case均按預定具名期望、actual source open/CRC/fault對照；任何人工建構不成立，不進完整矩陣；任一完整工程case未過即停，不為後來真NPY放寬shape。在真正人工前（不讀資料）先驗現有同Python/NumPy是否import可用、版本/hash、thread=1環境及AS/單CPU（不安裝新的依賴；實源程式是否可用須此門），不當P3試產物或科學證據。人工一CPU≤30s、256MiB AS、fixture≤2MiB、小證據≤8MiB、各檔≤1MiB，原件留存。
 
 若雙審與主控批准真資格，另**唯一**官方training P3程式一CPU≤120s、384MiB AS、每leaf bounded≤13MiB、五leaf原合63,840,640B（含headers只讀入記憶／逐流，**不另extract/duplicatedisk原payload**）；小診斷/原header/receipt/monitor私證≤8MiB、每檔≤1MiB，source原raw保留，逐leaf read count/true CRC/實bytes/endianness/version/header sizes/shape、statistics完整分母/cap/time/RSS/member log hash及源前後sha。固定5已准member讀實payload一次，後續in-memory只作上述診斷，不再解NPY或擬合。任安全/源/形狀/資料身份/非有限/資源/激勵硬門不合保失敗原件和停止位置，不追加訓練、補樣、再篩或改parser重跑。梯形耦合描述門與資料source資格分判，如需純直接預測另由主控和雙審裁定。原真payload、NPY原行、全部私人軌跡與任何計畫模型不上Git，公表aggregate與引用、來源及記名雙審。
 
