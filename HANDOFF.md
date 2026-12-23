@@ -1,11 +1,15 @@
 # GENESIS 主控交接
 
-**Dot 當班，M05、M06、C01、R01 及 I2-E01 隔離橋已有限收件。** 先讀[唯一排程](PROJECT_PLAN.md)、[主控覆核](docs/R16/FINAL_REVIEW.md)及[原暫停交接](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/HANDOFF_PAUSE_20261223.md)。正式規格仍是 [AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md)。
+**Dot 當班，M05、M06、C01、R01 及 I2-E01/E02 隔離工程已有限收件。** 先讀[唯一排程](PROJECT_PLAN.md)、[主控覆核](docs/R16/FINAL_REVIEW.md)及[原暫停交接](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/HANDOFF_PAUSE_20261223.md)。正式規格仍是 [AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md)。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
 - 僅就 R18-D，在發起人明示恢復後審查新增證據。必須符合 [P01 原限制](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R18/deployment/P01.md)，禁止以重開預檢、改名、換機或自動重試繞過。恢復審查與准許執行是兩次不同裁決。
 - [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。原 A4、P1F、B42、正式 G5 升級及大型訓練未放行。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
 - main 只同步可公開的提交。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
+
+## 當班檢查點：I2-E02
+
+[E02 原件與負例](docs/I2_E02.md) 已完成單 CPU 主評與一次相同重播。62 前綴、302 次晚授目標、544 真末端。名義非零目標定量 24/24、方向控制 0/24；同資訊 minimax 含零 30/30 與候選相同。保留漂移飽和、感測別名、付費無益及全部實際終端資料庫。這是個體在同一既知力學族中重用一次自己的校準，不是學會新定律或完成 First Mind／First Genesis。不要再驗質量格；下一單題 E03：未告知背景外力與離線後多步恢復／維持一次所教的目標，以同資訊強控制和實際世界軌跡衡量，不重開 A3。
 
 ## 當班檢查點：I2-E01
 
