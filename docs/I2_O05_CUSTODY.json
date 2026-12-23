@@ -1,0 +1,56 @@
+{
+  "expected_or_measured": {
+    "archived_wrong_binding_test_executed": false,
+    "native_processes_started": 0,
+    "planned_real_measurements": 8,
+    "preflight_loaded_assets": 6,
+    "real_measurements": 0,
+    "recipient_requests_observed": 0,
+    "recipient_requests_planned": 20,
+    "source_copies_created": 0
+  },
+  "formal_main": {
+    "bounded_scope_read_before_failure": "six registered source files verified / triangle arrays prepared; no real-case rays or study queries",
+    "decision": "HOLD_CLOSED_SOURCE_PREFLIGHT_UNVERIFIED; no retry, no ray conclusions",
+    "defined_gate": "fuser returns 1 AND empty stdout AND empty stderr",
+    "formal_replay_started": false,
+    "last_error": "ValueError: visible current user / unavailable fuser: decline the source",
+    "main_time": [
+      "Command exited with non-zero status 1",
+      "elapsed=0.09 user=0.07 system=0.01 maxrss_KiB=22076 exit=1"
+    ],
+    "phase": "First primary source preflight (before privatecopy, no native dispatch, no numerical geometry outcome)",
+    "position_pairs_evaluated": 0,
+    "primary_custody_items": 0,
+    "published_report_bytes": 0,
+    "source": "Captured live formal supervisor exception; the exact fuser subprocess tuple was not recorded by the frozen runner, so no observation of a specific holder or cause is asserted."
+  },
+  "implementation": "d3dd839",
+  "main_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "preregistration": [
+    "cddd395",
+    "e374cd4"
+  ],
+  "replay": "not started; no replacement run",
+  "separate_reproduction_on_unrelated_private_marker": {
+    "alternate_syntax_not_used_for_formal_source": {
+      "busy_listed_own_test_process": true,
+      "busy_returncode": 0,
+      "idle_returncode": 1,
+      "nonempty_stderr_in_both": true
+    },
+    "frozen_syntax_on_idle_marker": {
+      "exit": 1,
+      "separate_captured_first_line": "No process specification given",
+      "stderr_bytes": 1256,
+      "stdout_bytes": 0
+    },
+    "scope": "Only an independently created marker, not either registered gate/DB; this diagnoses the executable, not whether a formal database had a holder."
+  },
+  "source_access": "No writable original, no changed source, and no candidate ray on the registered 8 poses. The exact formal fuser output was not logged.",
+  "status": "HOLD_CLOSED_SOURCE_PREFLIGHT_UNVERIFIED",
+  "unit_tests": {
+    "count": 3,
+    "scope": "disjoint synthetic triangles only"
+  }
+}
