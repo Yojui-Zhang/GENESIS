@@ -64,13 +64,18 @@ public:
         require((kind=="J"?j!=0:j==0)&&state.bytes()==expected.bytes()&&e.payload==content(t,kind[0],k,e.key)&&e.r.digest==eTag(e,p)&&e.receipt==receipt(e,p),"typed state, receipt or ancestry replay mismatch");return e;}
     Ticket ticket(int b,const B&principal)const{require(principal==peer(b),"unregistered actor port");auto gen=generation(),id=head(b);require(id>0,"unborn branch");return create(read(id).r,gen);}
     int submit(int port,const B&principal,const Ticket&t,char kind,int change,const B&key,const std::function<int(int)>&actor,Fault*fail=nullptr){
-        Tx tx(d());active();require(auth(t,port,principal)&&!key.isEmpty()&&key.size()<=64&&key!="root","wrong branch/owner/body/source grant");
-        require((kind=='C'||kind=='F'||kind=='J')&&(kind!='J'||change==200||change==-200),"unknown kind or zero typed impulse");
-        B pay=content(t,kind,change,key);
-        {Query q(d(),"SELECT id,payload FROM o9_events WHERE request=?");q.bind(1,key);if(q.row()){require(q.blob(1)==pay,"duplicate changed material");auto id=int(q.number(0));read(id);tx.commit();return id;}}
-        const int gen=generation(),id=gen+1;require(t.generation==gen&&t.head==head(port)&&id<=10,"stale global or branch cursor");auto p=read(t.head).r;
-        int br=kind=='F'?id:port;auto state=next(p,id,br,kind,change);
+        const B pay=content(t,kind,change,key);
+        // Authorize before receipt lookup. Generate the bounded external proposal outside the writer lock.
+        auto check=[&](){
+            active();require(auth(t,port,principal)&&!key.isEmpty()&&key.size()<=64&&key!="root","wrong branch/owner/body/source grant");
+            require((kind=='C'||kind=='F'||kind=='J')&&(kind!='J'||change==200||change==-200),"unknown kind or zero typed impulse");
+            Query q(d(),"SELECT id,payload FROM o9_events WHERE request=?");q.bind(1,key);if(q.row()){require(q.blob(1)==pay,"duplicate changed material");int n=int(q.number(0));read(n);return n;}
+            int gen=generation();require(t.generation==gen&&t.head==head(port)&&gen<10,"stale global or branch cursor");
+            auto p=read(t.head).r;next(p,gen+1,kind=='F'?gen+1:port,kind,change);return 0;};
+        if(int old=check())return old;
         int j=kind=='J'?actor(change):0;require(kind!='J'||j==change,"actor proposal differs from approved external cue");
+        Tx tx(d());if(int old=check()){tx.commit();return old;}
+        const int gen=generation(),id=gen+1;auto p=read(t.head).r;int br=kind=='F'?id:port;auto state=next(p,id,br,kind,change);
         Row e{{id,p.id,br,state,{}},B(1,kind),key,pay,{},j};e.r.digest=eTag(e,p);e.receipt=receipt(e,p);
         Query q(d(),"INSERT INTO o9_events VALUES(?,?,?,?,?,?,?,?,?,?)");q.bind(1,id);q.bind(2,p.id);q.bind(3,br);q.bind(4,e.kind);q.bind(5,j);q.bind(6,state.bytes());q.bind(7,key);q.bind(8,pay);q.bind(9,e.r.digest);q.bind(10,e.receipt);q.row();read(id);
         if(fail){Connection ro(path,true);auto getGen=[](sqlite3*p){return int(scalar(p,"SELECT coalesce(max(id),1) FROM o9_events"));};int outer=getGen(ro.db());
