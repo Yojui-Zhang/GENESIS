@@ -1,0 +1,209 @@
+{
+  "archive": "Dataset_v2.zip",
+  "archive_bytes": 35517324,
+  "doi": "10.5281/zenodo.23529910",
+  "license": "CC-BY-4.0",
+  "md5": "3a70e0b3b9d14b4c0520110963c3d33e",
+  "members": [
+    {
+      "bytes": 3392,
+      "compressed_bytes": 1620,
+      "crc32": "7051d224",
+      "path": "Dataset/CHANGELOG.md",
+      "split": "metadata-only"
+    },
+    {
+      "bytes": 6596,
+      "compressed_bytes": 3116,
+      "crc32": "ba7a5d9f",
+      "path": "Dataset/README.txt",
+      "split": "metadata-only"
+    },
+    {
+      "bytes": 4481734,
+      "compressed_bytes": 1396399,
+      "crc32": "05892c36",
+      "path": "Dataset/Baseline/Baseline_100pct.csv",
+      "split": "test"
+    },
+    {
+      "bytes": 4506796,
+      "compressed_bytes": 1394905,
+      "crc32": "21348e2d",
+      "path": "Dataset/Baseline/Baseline_10pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4502987,
+      "compressed_bytes": 1392204,
+      "crc32": "942b8f52",
+      "path": "Dataset/Baseline/Baseline_20pct.csv",
+      "split": "test"
+    },
+    {
+      "bytes": 4508376,
+      "compressed_bytes": 1393290,
+      "crc32": "9cada4f7",
+      "path": "Dataset/Baseline/Baseline_30pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4498541,
+      "compressed_bytes": 1388858,
+      "crc32": "0d25ac57",
+      "path": "Dataset/Baseline/Baseline_40pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4492142,
+      "compressed_bytes": 1390361,
+      "crc32": "55f1d683",
+      "path": "Dataset/Baseline/Baseline_50pct.csv",
+      "split": "dev"
+    },
+    {
+      "bytes": 4485323,
+      "compressed_bytes": 1390748,
+      "crc32": "df29a23b",
+      "path": "Dataset/Baseline/Baseline_60pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4483111,
+      "compressed_bytes": 1398230,
+      "crc32": "16822152",
+      "path": "Dataset/Baseline/Baseline_70pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4485081,
+      "compressed_bytes": 1397434,
+      "crc32": "d6925226",
+      "path": "Dataset/Baseline/Baseline_80pct.csv",
+      "split": "test"
+    },
+    {
+      "bytes": 4488018,
+      "compressed_bytes": 1401799,
+      "crc32": "30258c18",
+      "path": "Dataset/Baseline/Baseline_90pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4531688,
+      "compressed_bytes": 1517046,
+      "crc32": "717e76c5",
+      "path": "Dataset/Disturbance/Disturbance_HighOutflow_100pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4489531,
+      "compressed_bytes": 1486440,
+      "crc32": "6aaf9572",
+      "path": "Dataset/Disturbance/Disturbance_HighOutflow_10pct.csv",
+      "split": "test"
+    },
+    {
+      "bytes": 4550543,
+      "compressed_bytes": 1462247,
+      "crc32": "1b6b0b0d",
+      "path": "Dataset/Disturbance/Disturbance_LowOutflow_40pct.csv",
+      "split": "test"
+    },
+    {
+      "bytes": 4554395,
+      "compressed_bytes": 1467318,
+      "crc32": "4d403243",
+      "path": "Dataset/Disturbance/Disturbance_LowOutflow_50pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4467730,
+      "compressed_bytes": 1518542,
+      "crc32": "6f82e6c6",
+      "path": "Dataset/PassiveOutflow/PassiveOutflow_0pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4245005,
+      "compressed_bytes": 1363360,
+      "crc32": "f8cf822e",
+      "path": "Dataset/PassiveOutflow/PassiveOutflow_100pct.csv",
+      "split": "test"
+    },
+    {
+      "bytes": 4446170,
+      "compressed_bytes": 1495184,
+      "crc32": "0acd71b3",
+      "path": "Dataset/PassiveOutflow/PassiveOutflow_10pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4417370,
+      "compressed_bytes": 1467749,
+      "crc32": "52cf6076",
+      "path": "Dataset/PassiveOutflow/PassiveOutflow_20pct.csv",
+      "split": "test"
+    },
+    {
+      "bytes": 4379920,
+      "compressed_bytes": 1432441,
+      "crc32": "00a99058",
+      "path": "Dataset/PassiveOutflow/PassiveOutflow_30pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4345595,
+      "compressed_bytes": 1417308,
+      "crc32": "8c18c264",
+      "path": "Dataset/PassiveOutflow/PassiveOutflow_40pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4353867,
+      "compressed_bytes": 1408668,
+      "crc32": "d8a9e747",
+      "path": "Dataset/PassiveOutflow/PassiveOutflow_50pct.csv",
+      "split": "dev"
+    },
+    {
+      "bytes": 4334150,
+      "compressed_bytes": 1403461,
+      "crc32": "41c6469f",
+      "path": "Dataset/PassiveOutflow/PassiveOutflow_60pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4323825,
+      "compressed_bytes": 1390412,
+      "crc32": "0843583a",
+      "path": "Dataset/PassiveOutflow/PassiveOutflow_70pct.csv",
+      "split": "train"
+    },
+    {
+      "bytes": 4306258,
+      "compressed_bytes": 1375334,
+      "crc32": "2a832df6",
+      "path": "Dataset/PassiveOutflow/PassiveOutflow_80pct.csv",
+      "split": "test"
+    },
+    {
+      "bytes": 4268645,
+      "compressed_bytes": 1358542,
+      "crc32": "475d2a02",
+      "path": "Dataset/PassiveOutflow/PassiveOutflow_90pct.csv",
+      "split": "train"
+    }
+  ],
+  "schema": "GENESIS.public-source-split.v1",
+  "sha256": "e31b41da2376d885774891606d346b26926d93db8483d9d7ac6bfcc23e24128e",
+  "source": "Two-Tank Water System Dataset v2.0",
+  "split_basis": "ZIP member paths only; complete individual run; no CSV or bundled metadata contents read before freeze. Baseline and passive 50pct development; 20/80/100pct held out within each; one high- and one low-disturbance held out, entire LowOutflow_40pct test. No windows crossing runs; no public-blind claim.",
+  "split_counts": {
+    "dev": 2,
+    "metadata-only": 2,
+    "test": 8,
+    "train": 15
+  },
+  "url": "https://zenodo.org/records/23529910"
+}
