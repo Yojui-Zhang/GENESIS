@@ -1,10 +1,10 @@
-# GENESIS 新對話交接 · R14 分支派工與主控台匯總
+# GENESIS 新對話交接 · R15 跨來源檢視與 R14 暫停點
 
 先讀 [工作規範](AGENTS.md)、[AL-1.3 §5–6](docs/ARCHITECTURE_LOCK.md)、[需求](docs/REQUIREMENTS.md)、[計畫首表](PROJECT_PLAN.md)、[R0–R1 實驗](docs/REUSE.md) 與 [驗證規範](CONTRIBUTING.md)。本文件為進度索引，架構以 AL-1.3 方案 G 為準。
 
 ## 主控台目前位置
 
-先看 [R14 分派總表](docs/R14/README.md)及[收件表](docs/R14/RETURN.md)。各處自行建分支，依凍結 SHA 交回。此處負責核對、整合及最終判定。未收到分支或回條前不假設已開工。收到「繼續」先核對實際遠端進度與依賴，避免與分支重複實驗。
+先看[主控裁決與分支交件](docs/R15/CONTROL_REVIEW.md)及[R14 收件表](docs/R14/RETURN.md)。以 f0e518c 為 A3 三處共同設計基準，先核對新提交。只收來源與可辨識性證明，未開執行。公開整合線 dot/research-rollup-20261223；本機 continuous-research 含非公開歷史，禁止整支推送。
 
 ## 已完成的研究切片
 
