@@ -29,10 +29,12 @@ CPU/GPU 時間、峰值 RAM/VRAM、磁碟、重試次數
 
 |包|分支|凍結 SHA|狀態|效果|整合裁決|
 |---|---|---|---|---|---|
-|Q|r14/qa|—|待分派|未測|未決|
-|L|r14/semantic|—|待分派|未測|未決|
-|N|r14/native|—|待分派|未測|未決|
-|P|r14/mechanics|—|待分派|未測|未決|
+|Q|r14/qa|cfa00a8|正式中止|語言未評|公開練習及中止紀錄，舊組退役|
+|L|r14/semantic|3b9027d|練習已收|錯放增加|工具可用，不換基線|
+|N|r14/native|503778f|工程已收|仍有失敗|研究限定|
+|P|r14/mechanics|131655c（本機主控暫停點）|HOLD|P1F 0/4|不開正式求解|
+
+本機 SHA 供保管端追溯，公開研究分支只含選件，main 只同步裁決。見[主控裁決與驗證範圍](https://github.com/Yojui-Zhang/GENESIS/blob/8d5d46f2caf3d9cd58cb5b74278ea7ed26eda713/docs/R15/CONTROL_REVIEW.md)。
 
 ## 主控台審查順序
 
