@@ -1,0 +1,19 @@
+{
+  "actual": [
+    "p PASS 1040 1110 LOWER",
+    "f FAIL 930 1000 UPPER",
+    "equ UNKNOWN 1000 1070 OVERLAP",
+    "amb UNKNOWN 970 1040 OVERLAP",
+    "mask UNKNOWN - - UNCOVERED",
+    "bad REJECT - - INVALID"
+  ],
+  "checks": {},
+  "cpu": 0,
+  "fork_probe": "EAGAIN",
+  "max_build_allocated_bytes": 212992,
+  "phase": "s0",
+  "rows": 6,
+  "tree_as_hard_mib": 896,
+  "tree_peak_rss_upper_kib": 119436,
+  "wall_seconds": 1.285
+}
