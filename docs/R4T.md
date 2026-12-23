@@ -10,7 +10,7 @@
 
 ## 雙機結果
 
-[逐種子紀錄](results_reuse/r4t.json) 由 cc9d20a 的 `bash scripts/test_phase4.sh --receipts` 產生，環境同 [R4s](R4S.md)。本機 dense-xqwW2um2、工作站 dense-vS9eTHoi，兩端協議、來源、分組計數及判定一致，分數差 ≤1e−10。含編譯 19.55、13.24 秒，Python RSS 65120、63500 KiB，產物各 148 KiB。Qt5 編譯仍有 deprecated-copy 警告。90 項回歸通過。無正式推理、世界寫入或造型與材質驗收。
+[逐種子紀錄](https://github.com/Yojui-Zhang/GENESIS/blob/01b9a78042f589e6f6c670e18693bbf95e049ae7/docs/results_reuse/r4t.json) 由 cc9d20a 的 `bash scripts/test_phase4.sh --receipts` 產生，環境同 [R4s](R4S.md)。本機 dense-xqwW2um2、工作站 dense-vS9eTHoi，兩端協議、來源、分組計數及判定一致，分數差 ≤1e−10。含編譯 19.55、13.24 秒，Python RSS 65120、63500 KiB，產物各 148 KiB。Qt5 編譯仍有 deprecated-copy 警告。90 項回歸通過。無正式推理、世界寫入或造型與材質驗收。
 
 每情境共 12288 對，重用相同軌跡。表內為平均含費代價 m²，皆不查為 .224640。「可用」為逐種子不劣於不查，「增益」須逐種子勝過預登記的全部基準。
 

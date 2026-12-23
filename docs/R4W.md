@@ -10,7 +10,7 @@
 
 ## 結果 · 未通過，停止固定份額增幅研究
 
-預登記 b520ebe，實作與[逐種子報告](results_reuse/r4w.json) 4105060。沿用 [R4s](R4S.md) 環境，執行 `bash scripts/test_phase4.sh --receipt-allocation`。本機 dense-U9Q5Jrf0、工作站 dense-dqOi3nz7 含編譯 23.55、15.85 秒，Python RSS 62064、59720 KiB，各 508 KiB。雙機來源、協議、計數與判定一致，浮點差 ≤1e−10。105 項相關回歸通過，Qt5 deprecated-copy 警告仍在。未更新權重、正式世界或架構。
+預登記 b520ebe，實作與[逐種子報告](https://github.com/Yojui-Zhang/GENESIS/blob/01b9a78042f589e6f6c670e18693bbf95e049ae7/docs/results_reuse/r4w.json) 4105060。沿用 [R4s](R4S.md) 環境，執行 `bash scripts/test_phase4.sh --receipt-allocation`。本機 dense-U9Q5Jrf0、工作站 dense-dqOi3nz7 含編譯 23.55、15.85 秒，Python RSS 62064、59720 KiB，各 508 KiB。雙機來源、協議、計數與判定一致，浮點差 ≤1e−10。105 項相關回歸通過，Qt5 deprecated-copy 警告仍在。未更新權重、正式世界或架構。
 
 每對目標全期平方誤差和加費用，越低越好。三種子各測左右，六設定配對平均。隨機欄保留對應策略逐批每側實付量，打散非探測列。
 

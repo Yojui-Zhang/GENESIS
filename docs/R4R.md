@@ -11,7 +11,7 @@
 
 ## 雙機結果
 
-[係數、所有動作與分支代價](results_reuse/r4r.json) 由 9c3b4e2 產生。本機 c15-3YyM37aC、工作站 c15-BMbISNzH。來源、協議、計數、逐批動作及判定一致，係數和分數差 ≤1e−10。Python RSS 39632、38148 KiB，運算約 1.60、1.03 秒，各 488 KiB。68 項相關測試通過。無正式世界寫入，造型、材質、物理安全與原生推理不在本輪測試範圍。
+[係數、所有動作與分支代價](https://github.com/Yojui-Zhang/GENESIS/blob/01b9a78042f589e6f6c670e18693bbf95e049ae7/docs/results_reuse/r4r.json) 由 9c3b4e2 產生。本機 c15-3YyM37aC、工作站 c15-BMbISNzH。來源、協議、計數、逐批動作及判定一致，係數和分數差 ≤1e−10。Python RSS 39632、38148 KiB，運算約 1.60、1.03 秒，各 488 KiB。68 項相關測試通過。無正式世界寫入，造型、材質、物理安全與原生推理不在本輪測試範圍。
 
 ```bash
 mkdir -p workspace/phase4

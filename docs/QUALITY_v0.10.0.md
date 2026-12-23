@@ -22,4 +22,4 @@
 - 本次 69 pass / 3 skip，沒有新 GPU、正式光追或真實教師測試；影像為灰模參考預覽、無法與 Seedance/MiniMax H3 競爭。所有正式目標維持 MAB-1.1，不以「研究可發 paper」或小模型參數設上限。
 - G2 下一個工作優先：合法真實 mesh/TRELLIS.2 輸出教師，拓撲獨立與跨類別切分，多尺度 sparse 3D 表示（解決 dense cubic 成本）、multi-view/mesh supervision、學習修正與多目標 critic ranking/校準，局部拓撲新增部位、rig/visual/physics 對齊與高頻幾何。以真實資產/教師、灰模盲測、未見形態與同參數/算力曲線比較。若既有技術卡住，按 R15 自研；保留直接 hull 或成熟 3D backend 作對照。
 
-原始數據：`results_v0.10/`，含第一次失敗、改前改後、完整每個 case、未挑選的五類雙視角灰模。程式 `scripts/geometry_condition_benchmark.py` 及 `scripts/geometry_contact_sheet.py` 可重跑。參考圖各欄固定相同光與相機，均是 CPU 實際渲染，不是模型宣傳圖片。
+[已封存的原始數據](https://github.com/Yojui-Zhang/GENESIS/tree/01b9a78042f589e6f6c670e18693bbf95e049ae7/docs/results_v0.10)，含第一次失敗、改前改後、完整每個 case、未挑選的五類雙視角灰模。程式 `scripts/geometry_condition_benchmark.py` 及 `scripts/geometry_contact_sheet.py` 可重跑。參考圖各欄固定相同光與相機，均是 CPU 實際渲染，不是模型宣傳圖片。

@@ -11,7 +11,7 @@
 
 ## 結果 · 獨立校準條件通過，共同偏差診斷失敗
 
-預登記 2f6e3d，實作與[逐批估計及分段成本](results_reuse/r4x.json) 515d868。沿用 [R4s](R4S.md) 環境，執行 `bash scripts/test_phase4.sh --receipt-bias`。本機 dense-nN20sI6i、工作站 dense-7StC00ZM 含編譯 20.75、14.08 秒，Python RSS 58852、58128 KiB，各 360 KiB。協議、來源、計數與判定一致，浮點差 ≤1e−10。110 項相關回歸通過，Qt5 deprecated-copy 警告仍在。
+預登記 2f6e3d，實作與[逐批估計及分段成本](https://github.com/Yojui-Zhang/GENESIS/blob/01b9a78042f589e6f6c670e18693bbf95e049ae7/docs/results_reuse/r4x.json) 515d868。沿用 [R4s](R4S.md) 環境，執行 `bash scripts/test_phase4.sh --receipt-bias`。本機 dense-nN20sI6i、工作站 dense-7StC00ZM 含編譯 20.75、14.08 秒，Python RSS 58852、58128 KiB，各 360 KiB。協議、來源、計數與判定一致，浮點差 ≤1e−10。110 項相關回歸通過，Qt5 deprecated-copy 警告仍在。
 
 第 13–20 批平均每對平方誤差和加費用 .125，越低越好。無校準只報分歧與不修正有相同預測。末欄另比全期含校準成本與免買校準的不修正成本（每對費用 .10）。三種子各測左右，分支共用資料，非獨立抽樣。
 

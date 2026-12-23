@@ -11,7 +11,7 @@
 
 ## 結果 · 未通過
 
-預登記 fa5ca6f，實作與[逐批結果](results_reuse/r4v.json) 07d0ca0。沿用 [R4s](R4S.md) 環境，執行 `bash scripts/test_phase4.sh --receipt-window`。本機 dense-uur4eH5C 與工作站 dense-P9meHnAd 含編譯 22.22、14.92 秒，Python RSS 60140、59188 KiB，各 420 KiB。協議、來源、計數和判定一致，浮點差 ≤1e−10。Qt5 deprecated-copy 編譯警告仍在。100 項相關回歸通過。
+預登記 fa5ca6f，實作與[逐批結果](https://github.com/Yojui-Zhang/GENESIS/blob/01b9a78042f589e6f6c670e18693bbf95e049ae7/docs/results_reuse/r4v.json) 07d0ca0。沿用 [R4s](R4S.md) 環境，執行 `bash scripts/test_phase4.sh --receipt-window`。本機 dense-uur4eH5C 與工作站 dense-P9meHnAd 含編譯 22.22、14.92 秒，Python RSS 60140、59188 KiB，各 420 KiB。協議、來源、計數和判定一致，浮點差 ≤1e−10。Qt5 deprecated-copy 編譯警告仍在。100 項相關回歸通過。
 
 全期每對目標平方誤差和加費用，越低越好。三種子各測左右，六設定配對平均，共用軌跡，完整支左右僅交換評分角色。不查均為 .453094。勝數為雙批成本嚴格低於 R4u 的設定數。
 

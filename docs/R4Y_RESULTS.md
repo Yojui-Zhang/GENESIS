@@ -54,7 +54,7 @@
 |Python（秒）／峰值 RSS（KiB）|16.68／59,512|13.00／59,236|
 |全部落盤（bytes）|1,460,555|1,460,557|
 
-[第二機原始報告](results_reuse/r4y_workstation.json) SHA-256 `4636c0963b54d63f900beefdd2a71d34e9303c6cbcbda6f19bac839ad35decd7`；[整次資源收據](results_reuse/r4y_workstation_metrics.json)及[兩機逐欄彙總](results_reuse/r4y_cross_machine_comparison.json)均為新件，第一機原件不變。54 個配對設定、32,988 個欄值（含 22,680 個浮點）中，所有計數／裁決相同，最大科學數值絕對差 **0**（門檻 1e−10）。不同執行時間、套件版本、原始 JSON 摘要不算科學差異，也不是效能優勢的證明。
+[第二機原始報告](https://github.com/Yojui-Zhang/GENESIS/blob/01b9a78042f589e6f6c670e18693bbf95e049ae7/docs/results_reuse/r4y_workstation.json) SHA-256 `4636c0963b54d63f900beefdd2a71d34e9303c6cbcbda6f19bac839ad35decd7`；[整次資源收據](results_reuse/r4y_workstation_metrics.json)及[兩機逐欄彙總](results_reuse/r4y_cross_machine_comparison.json)均為新件，第一機原件不變。54 個配對設定、32,988 個欄值（含 22,680 個浮點）中，所有計數／裁決相同，最大科學數值絕對差 **0**（門檻 1e−10）。不同執行時間、套件版本、原始 JSON 摘要不算科學差異，也不是效能優勢的證明。
 
 兩機各自重現已知單源污染時 48/48 暫緩、隱藏共因仍 48/48 錯修。這是**同三個種子的配對複驗**，不把同一批次、兩側或兩個環境累加成更多獨立樣本；不證其他平台、現實來源獨立性或因果歸因。
 

@@ -11,7 +11,7 @@
 
 ## 結果與重現
 
-[逐批私有預報與分段成績](results_reuse/r4q.json) 由 3eceb57 產生。本機 c14-QQEY0pyc 與工作站 c14-ig1Z3dDB 的來源、協議、判定及計數一致，分數絕對差 ≤1e−10。Python RSS 38868、37240 KiB，運算約 .80、.50 秒，各 328 KiB。63 項相關回歸通過。完整回饋 3/3，偏選 0/3，整體未升級。
+[逐批私有預報與分段成績](https://github.com/Yojui-Zhang/GENESIS/blob/01b9a78042f589e6f6c670e18693bbf95e049ae7/docs/results_reuse/r4q.json) 由 3eceb57 產生。本機 c14-QQEY0pyc 與工作站 c14-ig1Z3dDB 的來源、協議、判定及計數一致，分數絕對差 ≤1e−10。Python RSS 38868、37240 KiB，運算約 .80、.50 秒，各 328 KiB。63 項相關回歸通過。完整回饋 3/3，偏選 0/3，整體未升級。
 
 ```bash
 mkdir -p workspace/phase4

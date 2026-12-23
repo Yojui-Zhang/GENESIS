@@ -11,7 +11,7 @@
 
 ## 結果與重現
 
-[逐種子與分組結果](results_reuse/r4s.json) 來自 abf9ce5。Linux、C++17、pkg-config、Qt5Core、SQLite3 開發檔及 NumPy，執行 `bash scripts/test_phase4.sh --active-view`。本機 dense-ngCRingK、工作站 dense-qymturGC。工作站缺少開發檔，使用專案隔離解包的 Ubuntu 套件，初次連結選到靜態 SQLite 失敗，最後以局部 sqlite3.pc 指向系統 libsqlite3.so.0。編譯有 Qt5 deprecated-copy 警告。兩機各完成一次，協議、源碼、各組計數與裁決一致，收益表及分數差 ≤1e−10。含編譯約 17.27、11.65 秒，Python RSS 56800、56324 KiB，產物各 392 KiB。76 項相關回歸通過。
+[逐種子與分組結果](https://github.com/Yojui-Zhang/GENESIS/blob/01b9a78042f589e6f6c670e18693bbf95e049ae7/docs/results_reuse/r4s.json) 來自 abf9ce5。Linux、C++17、pkg-config、Qt5Core、SQLite3 開發檔及 NumPy，執行 `bash scripts/test_phase4.sh --active-view`。本機 dense-ngCRingK、工作站 dense-qymturGC。工作站缺少開發檔，使用專案隔離解包的 Ubuntu 套件，初次連結選到靜態 SQLite 失敗，最後以局部 sqlite3.pc 指向系統 libsqlite3.so.0。編譯有 Qt5 deprecated-copy 警告。兩機各完成一次，協議、源碼、各組計數與裁決一致，收益表及分數差 ≤1e−10。含編譯約 17.27、11.65 秒，Python RSS 56800、56324 KiB，產物各 392 KiB。76 項相關回歸通過。
 
 訓練 4096 對，留出 6144 對，交叉八種品質共 49152 個配對情境。每軌使用獨立記憶體 History，非持久化多物件場景。重複與亂序讀取、未來拒絕、版本摘要不變及解析高度核對通過。成本單位 m²，兩目標平方誤差和加每次 .10。三種子平均如下。
 

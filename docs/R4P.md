@@ -11,7 +11,7 @@
 
 ## 結果與重現
 
-[逐種子、歷史與對照](results_reuse/r4p.json) 由 8affcae 產生。本機 c13-ewgNtyT4 與工作站 c13-3FCSs6R2 的協議、來源、計數、判定一致，分數差 ≤1e−10。Python RSS 本機 40424、工作站 39064 KiB，運算約 3.46、2.19 秒，各 1.2 MiB。56 項相關回歸通過。整體未升級。
+[逐種子、歷史與對照](https://github.com/Yojui-Zhang/GENESIS/blob/01b9a78042f589e6f6c670e18693bbf95e049ae7/docs/results_reuse/r4p.json) 由 8affcae 產生。本機 c13-ewgNtyT4 與工作站 c13-3FCSs6R2 的協議、來源、計數、判定一致，分數差 ≤1e−10。Python RSS 本機 40424、工作站 39064 KiB，運算約 3.46、2.19 秒，各 1.2 MiB。56 項相關回歸通過。整體未升級。
 
 ```bash
 path=$(mktemp -d workspace/phase4/c13-XXXXXXXX)
