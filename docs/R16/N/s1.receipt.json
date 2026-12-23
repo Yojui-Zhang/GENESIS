@@ -1,0 +1,36 @@
+{
+  "actual": [
+    "pass_flat PASS 1040 1110 LOWER",
+    "fail_flat FAIL 930 1000 UPPER",
+    "overlap_flat UNKNOWN 970 1040 OVERLAP",
+    "lower_eq UNKNOWN 1000 1070 OVERLAP",
+    "pass_nonflat PASS 1040 1110 LOWER",
+    "fail_nonflat FAIL 915 985 UPPER",
+    "pass_wide UNKNOWN 960 1190 OVERLAP",
+    "fail_wide UNKNOWN 900 1030 OVERLAP",
+    "uncovered UNKNOWN - - UNCOVERED",
+    "count_bad REJECT - - INVALID",
+    "ends_bad REJECT - - INVALID",
+    "uncovered_bad REJECT - - INVALID",
+    "slope_eq UNKNOWN 0 10 OVERLAP",
+    "zero_upper FAIL 0 0 UPPER",
+    "max_bounds FAIL 0 1000000000 UPPER",
+    "narrow PASS 4 5 LOWER",
+    "odd_step REJECT - - INVALID"
+  ],
+  "checks": {
+    "atomic_batch_rejections": 8,
+    "error_widening_transitions": 18,
+    "explicit_acceptance_checks": 7,
+    "id_and_order_invariant_rows": 17,
+    "malformed_rows_rejected": 16
+  },
+  "cpu": 0,
+  "fork_probe": "EAGAIN",
+  "max_build_allocated_bytes": 212992,
+  "phase": "s1",
+  "rows": 17,
+  "tree_as_hard_mib": 896,
+  "tree_peak_rss_upper_kib": 119776,
+  "wall_seconds": 1.0863
+}
