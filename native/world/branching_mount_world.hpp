@@ -129,7 +129,8 @@ class World{
             if(v2()){auto s=b2state(belief(r.t.brev).raw);auto a=commitment::warm(s);
                 if(!s[commitment::PH])require(a[1]==1||a[1]==4||((a[1]==2||a[1]==5)&&individual::get(a,individual::DEADLINE)==r.t.tick),"V02 calibration proposal not ready");
                 else require((s[commitment::PH]==2&&r.t.tick==commitment::get(s,commitment::BRAKE))||
-                    (s[commitment::PH]==1&&(s[commitment::NS]>0||r.t.tick==commitment::get(s,commitment::REST))),"V02 service proposal not ready");}
+                    (s[commitment::PH]==1&&(s[commitment::NS]>0||r.t.tick==commitment::get(s,commitment::REST))),"V02 service proposal not ready");
+                require(!commitment::needsFresh(s,r.t.tick),"fresh post-teaching R required for already-at-goal commitment");}
             return "P"+small(r.t.tick);}
         if(r.op=='T'){
             if(v2()){B raw=B::fromHex(r.source);require(raw.toHex()==r.source&&canonicalTeacher(raw)==raw&&shortAt(raw,16)==r.value,"invalid canonical commitment material");B sem=raw.mid(2,6)+raw.mid(10,6)+raw.mid(16,2);auto s=b2state(belief(r.t.brev).raw);

@@ -75,9 +75,14 @@ inline std::pair<Rat,Rat> extent(const std::vector<Vertex>&s,int D0){
     auto r=[&](const Vertex&v){return Rat{3*v.r+10*D0*v.b,3*v.d};};
     Rat lo=r(s.front()),hi=lo;for(const auto&v:s){auto x=r(v);if(lt(x,lo))lo=x;if(lt(hi,x))hi=x;}return {lo,hi};
 }
-inline int rounded(Rat x){return int((2*x.n+x.d)/(2*x.d));} // positive bounded mm, half-up; conservative upper edge
+// Closed half-millimetre cells: at an exact half boundary keep both neighbours.
+inline int lowerBucket(Rat x){return int((2*x.n+x.d-1)/(2*x.d));} // ceil(lo-.5), positive mm
+inline int upperBucket(Rat x){return int((2*x.n+x.d)/(2*x.d));} // floor(hi+.5)
 inline int mark(const BState&s,int mask,int mm,int now){
     for(int i=0;i<2;i++){auto g=goal(s,i);if(now<=g.deadline&&std::abs(mm-g.mm)<=3)mask|=1<<i;}return mask;
+}
+inline bool needsFresh(const BState&s,int now){
+    return s[PH]==1&&!s[NS]&&mark(s,s[DONE],individual::get(warm(s),individual::RETURN),now)!=s[DONE];
 }
 struct Option{int dir=0,d=0,mask=0,end=0,lo=0,hi=0;};
 inline std::vector<Option> options(const BState&s,const std::vector<Vertex>&v,int net,int now,int done,int legs){
@@ -87,7 +92,7 @@ inline std::vector<Option> options(const BState&s,const std::vector<Vertex>&v,in
         int end=now+d+1;if(end>300)continue;auto ex=extent(v,net+sign*d);
         int mask=done;
         for(int i=0;i<2;i++)if(!(done&(1<<i))){auto g=goal(s,i);if(end<=g.deadline&&lt(Rat{2*g.mm-7,2},ex.first)&&lt(ex.second,Rat{2*g.mm+7,2}))mask|=1<<i;}
-        if(mask!=done)ret.push_back({sign,d,mask,end,rounded(ex.first),rounded(ex.second)});
+        if(mask!=done)ret.push_back({sign,d,mask,end,lowerBucket(ex.first),upperBucket(ex.second)});
     }
     return ret;
 }
@@ -151,7 +156,7 @@ inline bool propose(BState&s,int now,Proposal&p){
         if(now!=get(s,BRAKE))return false;
         int j=get(s,J),dur=get(s,DWELL);p={1,-j,0};set(s,D,get(s,D)+(j>0?dur:-dur));set(s,J,0);set(s,DWELL,0);
         set(s,SPENT,get(s,SPENT)+200);s[PH]=3;return valid(s);}
-    if(s[PH]!=1||(!s[NS]&&now!=get(s,REST)))return false;
+    if(s[PH]!=1||(!s[NS]&&now!=get(s,REST))||needsFresh(s,now))return false;
     auto plan=choose(s,now);if(!s[LEGS])set(s,G,plan.value);
     if(plan.dir){p={1,plan.dir*200,plan.dwell};++s[LEGS];s[PH]=2;set(s,J,p.j);set(s,DWELL,p.dwell);set(s,BRAKE,now+p.dwell);set(s,SPENT,get(s,SPENT)+200);}
     else{s[PH]=4;s[REASON]=s[DONE]==3?1:(get(s,QUOTA)-get(s,SPENT)<400?2:3);}

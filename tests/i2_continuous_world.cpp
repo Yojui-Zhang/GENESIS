@@ -11,6 +11,14 @@ QString st(const B&x){return QString::fromLatin1(x);}
 B word(const J&q,const char*k){return q[k].toString().toLatin1();}
 B short2(int x){B b(2,0);b[0]=char(unsigned(x)>>8);b[1]=char(x);return b;}
 B Hmat="674ee20bcbafeb6d44b83b661a9f7c87e7abf34ab127a47255f567108da15e0d";
+B teacherPacket(const J&cmd){
+    require(cmd["goals"].isArray()&&cmd["goals"].toArray().size()==2,"typed V02 commitments");
+    auto exact=[&](const J&v,const char*field,int lo,int hi){auto x=v[field];require(x.isDouble()&&x.toDouble()==x.toInt()&&x.toInt()>=lo&&x.toInt()<=hi,"invalid typed commitment value");return x.toInt();};
+    B payload;for(auto item:cmd["goals"].toArray()){require(item.isObject(),"invalid commitment object");auto g=item.toObject();
+        payload+=short2(exact(g,"id",1,65535))+short2(exact(g,"goal",600,1200))+short2(exact(g,"deadline",1,300))+short2(exact(g,"value",1,1000));}
+    payload+=short2(exact(cmd,"quota",400,800));canonicalTeacher(payload);return payload;
+}
+
 bool tracing=false;int attempts=0,fences=0;
 int trace(unsigned k,void*,void*,void*x){if(tracing&&k==SQLITE_TRACE_STMT&&x){B s(static_cast<char*>(x));if(s.startsWith("INSERT INTO history VALUES"))++attempts;if(s.startsWith("-- TRIGGER o9_fence"))++fences;}return 0;}
 int regTrace(sqlite3*d,char**,const sqlite3_api_routines*){sqlite3_trace_v2(d,SQLITE_TRACE_STMT,trace,nullptr);return SQLITE_OK;}
@@ -72,11 +80,17 @@ J run(const QString&db,const QString&assetRoot,const QString&oldMat,const QStrin
         require(++processed<=100,"bounded typed batch operations");J cmd=queue.front();queue.pop_front();B k=word(cmd,"op"),key=word(cmd,"key");J result{{"op",st(k)},{"key",st(key)},{"before",snapshot(w,vp)},{"success",true}};
         try{
             require(!mustStop||k=="stop"||(k=="submit-prepared"&&staged.has_value()),"revoked resident must exit/rebind");
+            if(k=="serve-next"||k=="fault-serve-next"){
+                require(v2&&person&&!staged,"V02 serve-next requires resident ready person");
+                auto b=b2state(w.currentBelief().raw);
+                require(b[commitment::PH]==1&&!commitment::pending(b),"V02 serve-next requires ready service phase");
+            }
             if(k=="boot"){require(!person&&!staged,"individual already resident");person=std::make_unique<Actor>(exe,wires,v2?QStringList{"v02"}:QStringList{});require(person->call("B"+w.currentBelief().raw,1)==B(1,1),"bad private resume");result["born_pid"]=person->pid();}
             else if(k=="stop"){require(person&&!staged,"unresolved private candidate");result["exited_pid"]=person->pid();person->close();person.reset();mustStop=false;}
             else if(k=="inspect"){w.verifyV();}
             else if(k=="finish-service"){
-                require(v2&&person,"V02 finish-service requires resident individual");auto b=b2state(w.currentBelief().raw);
+                require(v2&&person&&!staged,"V02 finish-service requires resident individual");auto b=b2state(w.currentBelief().raw);
+                require(b[commitment::PH]==4||(b[commitment::PH]==1&&b[commitment::LEGS]>0&&commitment::get(b,commitment::G)>0),"V02 finish-service requires closed state or completed service leg");
                 int end=cmd["tick"].toInt();require(cmd["tick"].isDouble()&&cmd["tick"].toDouble()==end&&end<=300&&end>=w.ticket(1,vp.owner()).tick,"invalid service closure horizon");
                 if(b[commitment::PH]==4){nextOps({J{{"op","clock-until"},{"key",st(key+"-end")},{"tick",end}}});result["more"]=false;}
                 else if(b[commitment::PH]==1&&commitment::reward(b,b[commitment::DONE])>=commitment::get(b,commitment::G)){
@@ -93,6 +107,15 @@ J run(const QString&db,const QString&assetRoot,const QString&oldMat,const QStrin
                 auto other=vp;other.version=v2?1:2;
                 bool rejected=false;try{preflight(db,other.binding(),true);}catch(const std::runtime_error&e){require(B(e.what())=="wrong root profile","unexpected cross-profile preflight failure");rejected=true;}
                 require(rejected,"cross-profile accepted");throw std::runtime_error("incompatible private profile refused");}
+            else if(k=="conflict-commitments"){
+                require(v2&&cmd["token"].isObject(),"typed historical V02 conflict");
+                auto r=parseToken(cmd["token"].toObject());require(r.op=='T',"historical teacher required");
+                const auto old=r.source;auto packet=canonicalTeacher(teacherPacket(cmd));r.source=packet.toHex();
+                r.value=individual::i16(reinterpret_cast<const individual::U*>(packet.constData())+16);
+                require(old!=r.source,"must change lawful teacher material");result["request_token"]=token(r);
+                auto p=w.prepare(r,[&](const B&)->B{throw std::runtime_error("conflict produced actor");});w.submit(p);
+                throw std::runtime_error("changed teacher material was accepted");
+            }
             else if(k=="duplicate"||k=="conflict"||k=="replay-exact"){
                 VRequest r;if(k=="replay-exact")r=parseToken(cmd["token"].toObject());else{require(prior.count(word(cmd,"of")),"unknown prior request");r=prior.at(word(cmd,"of"));}if(k=="conflict")++r.value;
                 auto p=w.prepare(r,[&](const B&)->B{throw std::runtime_error("duplicate produced actor");});auto z=w.submit(p);
@@ -118,11 +141,8 @@ J run(const QString&db,const QString&assetRoot,const QString&oldMat,const QStrin
                     if(k=="wrong-source")r.source=B(64,'0');
 #endif
                 }else if(k=="teach-commitments"){
-                    require(v2&&person&&cmd["goals"].isArray()&&cmd["goals"].toArray().size()==2,"typed V02 teacher");
-                    auto exact=[&](const J&v,const char*field,int lo,int hi){auto x=v[field];require(x.isDouble()&&x.toDouble()==x.toInt()&&x.toInt()>=lo&&x.toInt()<=hi,"invalid typed commitment value");return x.toInt();};
-                    B payload;for(auto item:cmd["goals"].toArray()){require(item.isObject(),"invalid commitment object");auto g=item.toObject();
-                        payload+=short2(exact(g,"id",1,65535))+short2(exact(g,"goal",600,1200))+short2(exact(g,"deadline",1,300))+short2(exact(g,"value",1,1000));}
-                    payload+=short2(exact(cmd,"quota",400,800));canonicalTeacher(payload); // validate before asking teacher
+                    require(v2&&person,"typed V02 teacher");
+                    B payload=teacherPacket(cmd);
                     Actor teacher(exe,wires,{"teacher2"});B supplied=teacher.call(payload,18);result["teacher_pid"]=teacher.pid();teacher.close();
                     require(supplied==payload,"external teacher did not supply its terms");
                     B canonical=canonicalTeacher(supplied);r.op='T';r.principal="teacher/"+vp.instance;

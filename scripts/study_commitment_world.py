@@ -58,7 +58,7 @@ def options(s,pts,net,now,mask,legs):
             for i in range(2):
                 g,dl,_=goal(s,i)
                 if t<=dl and lo>g-F(7,2) and hi<g+F(7,2):m|=1<<i
-            if m!=mask:res.append((sign,duration,m,t,math.floor(lo+F(1,2)),math.floor(hi+F(1,2))))
+            if m!=mask:res.append((sign,duration,m,t,math.ceil(lo-F(1,2)),math.floor(hi+F(1,2))))
     return res
 # strongest comparator enumerates all permitted contingent second actions and
 # chooses minimum resource/time for globally guaranteed value, not local greed.
@@ -100,7 +100,7 @@ def expected_proposal(raw,t):
         j,d=get(s,52),get(s,54);yes(get(s,56)==t and abs(j)==200,'service brake timing')
         put(s,50,get(s,50)+(d if j>0 else -d));put(s,52,0);put(s,54,0);put(s,48,get(s,48)+200);s[41]=3
         return (1,-j,0),bytes(s),None
-    yes(svc==1 and (s[45] or t==get(s,58)),'noncurrent/no-sample service proposal')
+    yes(svc==1 and (s[45] or (t==get(s,58) and mark(s,s[42],warm['rest'],t)==s[42])),'noncurrent/no-sample service proposal or needs fresh credit')
     # Prevent repeated verification from inflating scientific trial count: memoized
     # pure algebra, never returns result to actual policy.
     plan=planner(bytes(s),t);G,cost,end,first,sign,d=plan
@@ -190,7 +190,7 @@ def audit_composite(a):
     return dict(W=oldw,B=oldb,counts=dict(counts),reads=reads,decisions=decisions,credits=credits,final_B=rawB.hex(),wire_expect=wire_expect)
 
 def audit_wires(batches,audit):
-    expected=audit['wire_expect'];seen=set();counts=Counter();teachers=Counter()
+    expected=audit['wire_expect'];seen=set();counts=Counter();teachers=Counter();teacher_tokens={}
     for batch in batches:
         wires=batch['wires'];ix=0;pid=None;staged=None;prev=batch['initial']
         def take(who,frame,out):
@@ -213,7 +213,7 @@ def audit_wires(batches,audit):
                     quote=wires[ix];teacher=o['teacher_pid'];full=bytes.fromhex(o['request_token']['source'])
                     raw=bytes.fromhex(quote['in']);canonical,sem=canonical_teacher(raw)
                     yes(canonical==full and b'T'+sem==frame,'teacher did not supply same goal terms')
-                    take(teacher,raw,raw);teachers[teacher]+=1;counts['teachers']+=1
+                    take(teacher,raw,raw);teachers[teacher]+=1;counts['teachers']+=1;teacher_tokens[o['request_token']['key']]=o['request_token']
                 if frame:
                     take(pid,frame,resp);take(pid,b'\1',b'');counts['ack']+=1
                     counts[{b'P':'P',b'R':'R',b'T':'T'}[frame[:1]]]+=1
@@ -235,10 +235,21 @@ def audit_wires(batches,audit):
                 take(pid,b'\0',b'');counts['ack']+=1;counts['stale']+=1;staged=None
             elif k in ('replay-exact','duplicate'):
                 yes(o['success'] and o['historical'] and old==new,'historical returned new permission')
+            elif k=='conflict-commitments':
+                yes(not o['success'] and old==new and o['rejected']=='duplicate changed private material','wrong historical changed teacher rejection')
+                changed=o['request_token'];original=teacher_tokens[changed['key']]
+                full,sem=canonical_teacher(bytes.fromhex(changed['source']))
+                oldfull,oldsem=canonical_teacher(bytes.fromhex(original['source']))
+                yes(full.hex()==changed['source'] and get(sem,12)==changed['value'] and all(get(sem,j)>=changed['tick'] for j in (2,8)) and oldfull!=full and oldsem!=sem and
+                    {k:v for k,v in changed.items() if k not in ('source','value')}=={k:v for k,v in original.items() if k not in ('source','value')},'not same historical K and another lawful semantic teacher material')
             elif k in ('bad-scope','conflict','legacy-fence','legacy-profile','other-profile'):
                 yes(not o['success'] and old==new,'invalid scope changed state')
                 if k=='legacy-fence':yes(o['legacy_insert_attempts']==o['legacy_trigger_hits']==1 and o['rejected']=='retired legacy writer fenced','old SQL fence not actually exercised')
                 if k=='other-profile':yes(o['rejected']=='incompatible private profile refused','wrong cross profile rejection')
+            elif k in ('serve-next','fault-serve-next','finish-service','propose') and not o['success']:
+                yes(old==new and o['rejected'] in ('V02 serve-next requires ready service phase',
+                    'V02 finish-service requires closed state or completed service leg',
+                    'fresh post-teaching R required for already-at-goal commitment'),'preflight rejection altered authority or wrong reason')
             elif k in ('finish-service','inspect') or o.get('already_at_tick'):
                 yes(o['success'] and old==new,'trusted macro altered authority itself')
             else:raise ValueError(f'unmatched command {k} {key}')
@@ -299,7 +310,8 @@ def run(binary,assets,out):
         batch('warm',warm)
         if ix==0:
             old=next(o for o in native[0]['ops'] if o['op']=='teach-commitments')
-            cold=[cmd('replay-exact','historic-teacher',token=old['request_token'])]+cold
+            cold=[cmd('replay-exact','historic-teacher',token=old['request_token']),
+                  cmd('conflict-commitments','altered-historic-teacher',token=old['request_token'],goals=[dict(goals[0],value=3),goals[1]],quota=quota)]+cold
         r=batch('cold',cold);more=next(o for o in r['ops'] if o['op']=='finish-service')['more']
         if more:
             r=batch('second',second)
