@@ -7,6 +7,10 @@
 - [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。原 A4、P1F、B42、正式 G5 升級及大型訓練未放行。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
 - main 只同步可公開的提交。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
 
+## 當班接續：I2 可操作切片收束
+
+[研究操作入口、逐能力來源、限制與未達門](docs/I2_PROTOTYPE_MATRIX.md)：O系列同構工程停止，不開O10。各版本不能相加成同一持續個體；O05、O08、L03均維持HOLD。下一唯一科學方向先做I1主動選訓練資料的機制可行性，只在有來源的同史可分辨及歷史特定激勵證據成立後才預登記。不新增執行、不動原正式門。
+
 ## 當班檢查點：I2-O09
 
 [真單庫雙分支與可信操作入口](docs/I2_O09.md)；global10、branches[2,9,10]，同已提交父2→A3/B4；兩真相反J、分離326.352364mm、A998／B672延遲私尺，舊票/錯枝不寫、已交同文返原。唯一故障回滾沒有新gen或receipt。僅具名分支工程，不稱多體、學習或任意跨庫認證。
