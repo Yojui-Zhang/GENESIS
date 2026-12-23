@@ -14,6 +14,8 @@
 
 *Studio 研究畫面。左側是生成件，右側是合成拉伸試驗的位移，放大 5,000 倍。顏色代表位移量。此案例需要本機研究產物。*
 
+現階段優先研究個體如何在有限記憶下持續學習。微型世界與自主個體仍在研發，高擬真生成保留為長期目標。
+
 ### 目前能做什麼？
 
 - **可直接試用**　原生 C++ 測件可比較彈性回復與永久伸長，並重播載入歷史。
@@ -37,7 +39,7 @@ bash scripts/test_world_axial.sh
 | 想做的事 | 入口 |
 |---|---|
 | 操作介面與案例 | [Studio 操作、截圖與所需產物](docs/STUDIO.md) · [單軸測件](docs/WF3A.md) · [世界回放與分支](docs/WORLD_REVIEW.md) |
-| 理解專案 | [需求與終局目標](docs/REQUIREMENTS.md) · [架構 AL-1.3](docs/ARCHITECTURE_LOCK.md) · [研發計畫](PROJECT_PLAN.md) |
+| 理解專案 | [需求與終局目標](docs/REQUIREMENTS.md) · [架構 AL-1.4](docs/ARCHITECTURE_LOCK.md) · [研發計畫](PROJECT_PLAN.md) |
 | 世界學習 | [模型規模與合成觀測反推實驗](docs/PHASE1.md) |
 | 訓練與部署 | [環境及資料準備](TRAINING.md) · [四域訓練與原生部署](docs/NATIVE_TRAINING.md) · [設定](configs/) |
 | 三維造物 | [真實掃描](docs/P0_SURFACE.md) · [深度重建](docs/P0_DEPTH.md) · [造型實驗](docs/G2_ED.md) · [條件式幾何](docs/G2_SECTIONS.md) |
@@ -57,6 +59,8 @@ bash scripts/test_world_axial.sh
 ## English
 
 **GENESIS is an early-stage research project on generative world models.** The goal is to create editable 3D objects from text, drawings or functional requirements, let them change over time, and revisit the same event from different viewpoints.
+
+Current research focuses on continual learning with bounded private memory in a minimal interactive world. Photorealistic generation remains a long-term goal.
 
 How does the opening in a hollow part change under load? Can its shape after unloading tell us what material it is made of? We use questions like these to test how geometry generation, physical simulation and observation can inform one another.
 

@@ -1,11 +1,11 @@
 # GENESIS 主控交接
 
-**暫停研究與自動派工。** 本次只審查已交回的資料。先讀[唯一排程](PROJECT_PLAN.md)、[主控覆核](docs/R16/FINAL_REVIEW.md)及[原暫停交接](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/HANDOFF_PAUSE_20261223.md)。正式規格仍是 [AL-1.3](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md)。
+**方案 I 由 Codex 開發。** 先讀[唯一排程](PROJECT_PLAN.md)、[主控覆核](docs/R16/FINAL_REVIEW.md)及[原暫停交接](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/HANDOFF_PAUSE_20261223.md)。正式規格仍是 [AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md)。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
-- 只在發起人明示恢復後審查新增證據。必須符合 [P01 原限制](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R18/deployment/P01.md)，禁止以重開預檢、改名、換機或自動重試繞過。恢復審查與准許執行是兩次不同裁決。
-- [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。無 A4、P1F、B42、G5 或訓練授權。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
-- main 只同步審查結論及入口。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
+- 僅就 R18-D，在發起人明示恢復後審查新增證據。必須符合 [P01 原限制](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R18/deployment/P01.md)，禁止以重開預檢、改名、換機或自動重試繞過。恢復審查與准許執行是兩次不同裁決。
+- [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。原 A4、P1F、B42、正式 G5 升級及大型訓練未放行。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
+- main 只同步可公開的提交。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
 
 ## 接手與分工
 
@@ -20,14 +20,12 @@ G1 意圖與功能 → G2 部件與幾何 → G3 物質與外觀
    └→ Studio / Cinema 純觀測只讀
 ```
 
-這是責任圖，完成度以各項證據為準。世界學習可讀觀測及來源，個體信念、研究假設均不可直寫事實。C++ 正式運行，Python 離線訓練評測，共享計算或權重仍受 AL-1.3 約束。
+這是責任圖，完成度以各項證據為準。世界學習可讀觀測及來源，個體信念、研究假設均不可直寫事實。C++ 正式運行，Python 離線訓練評測，共享計算或權重仍受 AL-1.4 約束。
 
-| 資源 | 目前分配 | 恢復後的權責 |
-|---|---|---|
-| 主控 Codex／主機 | 維護、覆核，無正式試驗 | 管排程與 main。一次只開一個可改變決策的問題，先定對照、門檻、預算及停損。覆核差異、負例與必要回歸後決定合併、限用或退回 |
-| 子研發處 Dot | 已交回，沒有新派工 | 從指定公開 SHA 開獨立分支，只改指定路徑。先找既有反例，達標、超額、缺證或發現重複就停。不得自行續題、改門檻或合併 main |
-| 第二主機 | 未分配，未查即時負載 | 只給需要異機驗證或有明確分工的工作。主控指定唯一操作者，操作者先查占用、版本、隔離與容量，未知即停。使用獨立輸出目錄，結束核對程序回收與產物摘要後釋放 |
+## 非同步交接
 
-只在 [PROJECT_PLAN](PROJECT_PLAN.md) 當期項下記一行有效派工，列問題、負責人、base、分支、寫入範圍、主機、CPU/GPU/RAM/磁碟/時間上限、驗收及停止條件。無派工即不占用。交回用同一筆附 SHA、命令、來源與切分、結果與反例、未測、實耗及回退點。避免兩人改同一路徑或兩台重跑同一題。跨機只傳授權清單內的輸入與摘要，不提交憑證、私有路徑或大型產物。
+目前 Codex 單獨開發、覆核、整合與維護 main。Dot 無待辦，第二主機未分配。發起人通知 Dot 即將上工時，才依最新結果共同決定下一步。既有派工及舊角色均不自動恢復。
 
-下一個決策仍是 R18-D 能否安全取得同量尺粗面 A/C。細面差 7.29356% 已超過 5%，粗面未知。F02 只驗隔離正控，第二主機不自動取得 P01 資格。若無新增合格證據，維持停止，不產生另一輪同內容預檢或報告。
+交班時停止修改交接範圍，核對工作樹、公開 SHA、未提交內容、進程及資源。只交一筆摘要，列問題、證據與反例、重現命令、未知、回退點、下一決策。接班後再登記唯一操作者、分支、路徑、主機、上限與停損。異機先查占用與隔離，不傳私有歷史。回收後核對原件和資源，不因交班重跑同一題。
+
+封存問題為 R18-D 能否安全取得同量尺粗面 A/C。細面差 7.29356% 已超過 5%，粗面未知。F02 只驗隔離正控，第二主機不自動取得 P01 資格。若無新增合格證據，維持停止，不產生另一輪同內容預檢或報告。

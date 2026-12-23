@@ -22,3 +22,9 @@
 1. 先用別名、資料集、作者或 DOI 搜尋，例如 `git grep -inE 'FlyWire|Effectome' -- docs '*.md'`。舊索引與封存原件見[歷史](../RESEARCH_HISTORY.md)。
 2. 同來源同問題更新原列。新決策只記來源連結及版本、權利範圍、問題、採用或否決理由、負例、重查條件及證據 SHA。若原協議已有明細，只連回原文。
 3. 沒有可改變決策的缺口就停。未核實保留未知；新證據推翻舊決策時保留舊 SHA。不另存論文副本、搜尋輸出、憑證或重複逐筆報告。
+
+## 方案 I 的研究依據
+
+- [腦內在活動](https://pmc.ncbi.nlm.nih.gov/articles/PMC4387513/)與[神經能耗模型](https://pmc.ncbi.nlm.nih.gov/articles/PMC3390818/)提示需計入背景成本。思考慢或分層本身不能證明節能，待 C 用整機對照。
+- [預測編碼評述](https://pubmed.ncbi.nlm.nih.gov/38030100/)與[動物記憶監控](https://pubmed.ncbi.nlm.nih.gov/11274360/)支持研究預測與查證，不能據此推論意識或人類獨有。
+- [LongMemEval](https://arxiv.org/abs/2410.10813)借時間、更新與棄答維度，不拿問答替代主動學習。[推理自修正](https://deepmind.google/research/publications/48252/)作反例；R 比較有無新證據及等成本非語言規劃。以上僅引研究，不引入資料、權重或程式。
