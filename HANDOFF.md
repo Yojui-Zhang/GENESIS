@@ -7,9 +7,9 @@
 - [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。原 A4、P1F、B42、正式 G5 升級及大型訓練未放行。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
 - main 只同步可公開的提交。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
 
-## GP 獨立機械資料來源 P1/P2（真純metadata准入，P2雙審待）
+## GP 獨立機械資料來源 P1/P2（雙審ACCEPT_METADATA_ONLY）
 
-[P1/P2真收據及停止線](docs/I1_GP_SOURCE_P1P2_RECEIPT.md) · [原來源紙案](docs/I1_GP_SOURCE_PREREG.md)。37人工0 leaf全過；真P1官源外ZIP/六opaque NPZ全MD5/SHA/CRC一致、原bytes221,598,675，實6外member open、0MANIFEST/NPY。真P2同凍checker只中央metadata，六根SHA/MD5/size before/after和30×9=270欄全exact、0 member open attempts。仍0 NPY header/值、0真row/模型/訓練，P2獨立終審待；P3 training-only資格須單獨預登/審/批准，validation及四test不可開。不宣稱新學習/控制；S01/G01原HOLD不變。
+[P1/P2真收據及停止線](docs/I1_GP_SOURCE_P1P2_RECEIPT.md) · [原來源紙案](docs/I1_GP_SOURCE_PREREG.md)。37人工0 leaf全過；真P1官源外ZIP/六opaque NPZ全MD5/SHA/CRC一致、原bytes221,598,675，實6外member open、0MANIFEST/NPY。真P2同凍checker只中央metadata，六根SHA/MD5/size before/after和30×9=270欄全exact、0 member open attempts。仍0 NPY header/值、0真row/模型/訓練，P2雙獨立終審均僅metadata收件；P3 training-only資格須單獨預登/審/批准，validation及四test不可開。不宣稱新學習/控制；S01/G01原HOLD不變。
 
 ## 一般來源工程 SRC-G01 停止（INCOMPLETE_ENGINEERING / HOLD）
 

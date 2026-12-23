@@ -1,6 +1,6 @@
 # GP 獨立來源 P1/P2｜真 transport 與真中央目錄收據（非資料／科學驗證）
 
-[紙案](I1_GP_SOURCE_PREREG.md) `cb7c3bd`／[真來源期望 manifest](I1_GP_SOURCE_MANIFEST.json) `394f5f965c6076baa6ed273f8c37618968420ea121ce96e0b820e05c20696e06`／[37/37獨立人工工程收據](I1_GP_SOURCE_ENGINEERING.md)。人工兩獨立終審GO，P1已獨立終審GO；P2唯一真metadata程序工程結果完整，**雙獨立終審尚在進行，未自行授P3**。兩次真程序僅依法串流官源opaque檔案及中央metadata，沒有開一個 NPY member（包括 training、validation 及四個test的 header/values），0資料列、0模型、0訓練及0科學。原 S01 frozen source gate 與SRC-G01工程HOLD仍原樣，不修改或重試。
+[紙案](I1_GP_SOURCE_PREREG.md) `cb7c3bd`／[真來源期望 manifest](I1_GP_SOURCE_MANIFEST.json) `394f5f965c6076baa6ed273f8c37618968420ea121ce96e0b820e05c20696e06`／[37/37獨立人工工程收據](I1_GP_SOURCE_ENGINEERING.md)。人工兩獨立終審GO，P1已獨立終審GO；P2雙獨立終審及主控均 **ACCEPT_METADATA_ONLY**（六根／30葉／270欄，未自行授P3）。兩次真程序僅依法串流官源opaque檔案及中央metadata，沒有開一個 NPY member（包括 training、validation 及四個test的 header/values），0資料列、0模型、0訓練及0科學。原 S01 frozen source gate 與SRC-G01工程HOLD仍原樣，不修改或重試。
 
 ## P1 唯一真 transport
 
@@ -31,4 +31,4 @@
 
 真 metadata receipt 13,604B SHA `fe0646ea7e0ef245778e8b0a80ee4bc1dadd9a658e832ae1060da398bf694717`；open audit `28aeb5f32c7b9c20ac0c846dfdd2566b03dd3f049f8d5f3b6d5f2ab3ca6121a9`、summary `05c8b8bdee026bd856332789ef179fb073cb78f47fe50f3fcdcfdc049b05cf1c`；post metadata 全欄比較（只讀收據和預封manifest，未重開任何NPZ） `1f5bb0bc4409ddbec1659a40e787dc4b462e798a27683f7cf050bbda78de0d2d`。8小件20,810B，逐 SHA驗私清冊 `ec4936fa18f31f5d4f7e69af52e56c92a703bd8bed8b26c38bbe3824970d8a7b`。P1及P2小證據合16件34,121B（不含兩最終清冊）；全部原source目錄總221,632,796B含小原件，6個原NPZ與真wrapper保持不變；均小於限制。time maxRSS是各程序最大，不宣稱整機資源峰。完整 P1/P2 各一次，不將成功重跑。
 
-**停止線：** P2真metadata結果供兩位獨立終審，只有另明確裁決與新P3事前協議可准 official training-only NPY member header/payload資格；本文件不授其寫碼、真header或真數值，validation與四test仍不得開。沒有資料模型、science驗收、原權威或個體能力新證據。S01/G01等HOLD原樣；不改原freeze或main。
+**停止線：** P2真metadata結果兩位獨立終審同意僅metadata准入，只有另明確裁決與新P3事前協議可准 official training-only NPY member header/payload資格；本文件不授其寫碼、真header或真數值，validation與四test仍不得開。沒有資料模型、science驗收、原權威或個體能力新證據。S01/G01等HOLD原樣；不改原freeze或main。
