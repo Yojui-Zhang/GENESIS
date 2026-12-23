@@ -1,6 +1,6 @@
 # GENESIS 研發計畫
 
-2026-12-23 · **唯一第 0 列：等待 [R18-D 可核的既存部署證據，或事前另裁管理方案](docs/R18/deployment/P01.md)。** P01 在第一次建立請求前停止：不能證明 systemd 不會連帶調整共享群。沒有建立空父群；兩臂 0/2、粗體積 UNKNOWN。暫停自動派工，不換名重查、不重排其他試驗。
+2026-12-23 · **依發起人指示暫停研究及自動派工，現行工作均不自動恢復。** [完整暫停交接](docs/HANDOFF_PAUSE_20261223.md)。唯一第 0 列只保留技術阻塞：[P01 未建立](docs/R18/deployment/P01.md)，A/C 0/2、粗體積 UNKNOWN。先有發起人明確恢復指示，再依既有門檻核證或重裁；其他各列均未放行。
 
 [原始目標 MAB-1.1](docs/REQUIREMENTS.md) 定義成功，[唯一架構 AL-1.3 方案 G](docs/ARCHITECTURE_LOCK.md) 定義契約及正式升級順序。本頁依 §5、§6、§9–10 管執行先後、收件和停損。舊排程、分支回條、Dot 與 Gemini 建議均為證據，不另行派工。[雙方審查與取捨](docs/RESEARCH_DECISION.md) · [交接](HANDOFF.md) · [歷史實驗與恢復點](RESEARCH_HISTORY.md)
 
