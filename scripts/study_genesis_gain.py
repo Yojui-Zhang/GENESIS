@@ -11,6 +11,7 @@ import sqlite3
 import struct
 import subprocess
 import sys
+import zlib
 from .study_genesis_bridge import clone, config, physical, readonly
 
 G=(-2000,2000); GRID=tuple(range(G[0],G[1]+1,50)); GOALS=(1439,1463,1500,1537,1561)
@@ -112,7 +113,7 @@ def run(tmp,bin,settings):
     p,t,e=(tmp/(n+'.sqlite') for n in ('parent','teach','end'))
     pid=set(); rows=[]; totals=Counter(); measures=Counter(); calhist={};guard=0.; aliases=defaultdict(list); memdup={}
     # Keep custody digest per terminal instead of retaining all disposable duplicate DBs. Any failed DB stays.
-    custody=open(tmp/'verified-terminals.jsonl','x');prefix_log=open(tmp/'verified-prefixes.jsonl','x');latest=0
+    custody=open(tmp/'verified-terminals.jsonl','x');prefix_log=open(tmp/'verified-prefixes.jsonl','x');latest=0;chunk=0;offset=0
     for ix,(series,m,s,v,mask,price,buyer,goals,methods) in enumerate(settings):
         c=newconf(m,s,v,mask);req={'phase':'acquire','config':c,'price':price,'buyer':buyer}
         pre=call(bin,p,req,pid);base=snap(p);sensors=[];records=[frame(a) for a in pre['actor_calls']]
@@ -160,7 +161,7 @@ def run(tmp,bin,settings):
                 # Physical oracle for the realized parent only; never sent to native actor.
                 options={f:abs(1000*abs(c['beacon_x_m']-(xx+.5*vv+.125*(f/1000)/m))-g) for f in GRID}
                 opt,oe=best(options);joined=series=='nom' and price==10 and buyer==0
-                step=dict(p=ix,arm=NAMES[method],g=g,f=force,status=status,ae=round(ae,8),best=opt,
+                step=dict(p=ix,arm=NAMES[method],g=g,f=force,status=status,x_m=round(x,12),range_mm=round(distance,9),ae=round(ae,8),best=opt,
                           oe=round(oe,8),hit=int(ae<=8+1e-9),util=round((ae<=8+1e-9)-paid,2),
                           impulse=round(impulse,8),Wp=round(wp,9),Wn=round(wn,9),
                           v=round(z,9),momentum=round(m*z,9))
@@ -169,7 +170,17 @@ def run(tmp,bin,settings):
                     measures[NAMES[method]+'_hits']+=step['hit'];measures[NAMES[method]+'_error']+=ae
                 if series in ('alias','quant'):
                     aliases[series,g,method].append((cal,force,status,opt,ae,tuple(f for f,y in options.items() if y<=8+1e-9)))
-                line=[ix,g,method,pre['pid'],tr['pid'],end['pid'],end['actor_calls'][0]['pid'],sha256(bytes.fromhex(end['actor_calls'][0]['wire'])).hexdigest(),str(final[0][-1][11],'ascii')]
+                # Preserve every byte of the actual terminal DB (including every scientific miss)
+                # before recycling a scratch name. Self-created files only; restore+hash is checked.
+                rawdb=e.read_bytes();packed=zlib.compress(rawdb);dbhash=sha256(rawdb).hexdigest()
+                if offset+len(packed)>900000:chunk+=1;offset=0
+                yes(chunk<32 and len(packed)<900000,'private custody budget')
+                arc=tmp/f'terminal-{chunk:02d}.zlibpack'
+                with arc.open('ab') as f:yes(f.write(packed)==len(packed),'local archive write')
+                with arc.open('rb') as f:
+                    f.seek(offset);yes(zlib.decompress(f.read(len(packed)))==rawdb,'lossless original verification')
+                loc=[chunk,offset,len(packed),dbhash];offset+=len(packed)
+                line=[loc,ix,g,method,pre['pid'],tr['pid'],end['pid'],end['actor_calls'][0]['pid'],sha256(bytes.fromhex(end['actor_calls'][0]['wire'])).hexdigest(),str(final[0][-1][11],'ascii')]
                 custody.write(json.dumps(line,separators=(',',':'))+'\n');latest=max(latest,e.stat().st_size)
                 e.unlink()
             yes(snap(t)==middle,'sibling mutated teaching copy');t.unlink()
@@ -225,7 +236,7 @@ def summarize(settings,raw):
         parents=parents,rows=rows,summary=stat,process_counts=dict(tot),verified_unique_writer_actor_pids=pids,
         physics_max_abs_error=guard,largest_single_closed_fixture_db_bytes=largest,
         aliases=al,attribution='finite fixed synthetic numeric targets on one A0 force law only',
-        scratch_conservative_upper_MiB=10,registered_nonzero_low={'n':24,'finite_hits':int(measures['finite_hits']),
+        scratch_conservative_upper_MiB=42,registered_nonzero_low={'n':24,'finite_hits':int(measures['finite_hits']),
             'onebit_hits':int(measures['onebit_hits']),'finite_MAE_mm':round(measures['finite_error']/24,9),
             'onebit_MAE_mm':round(measures['onebit_error']/24,9),'MAE_advantage_mm':round(gap(),9),
             'same_direction_and_goal_nonzero_magnitude_varies':variation,'passes':nstruct},
@@ -236,8 +247,9 @@ def main(args):
     settings=list(envs()); data=summarize(settings,run(dst,bin,settings))
     out=json.dumps(data,separators=(',',':'),sort_keys=True,allow_nan=False)
     yes(len(out.encode())<1024**2,'public output budget')
-    # At most 3 fresh DBs, their 3 DELETE journals, 2 local custody logs, the public stdout and a timing record.
+    # At most 32 lossless DB archive chunks, 3 fresh DBs plus their 3 DELETE journals, 2 private logs, public stdout and time.
     # Per-file hard RLIMIT 1MiB; all SQLite temporary sorts in memory/transactions on one writer.
-    yes(set(p.name for p in dst.iterdir())=={'verified-terminals.jsonl','verified-prefixes.jsonl'},'unexpected scratch file')
+    names={p.name for p in dst.iterdir()};logs={'verified-terminals.jsonl','verified-prefixes.jsonl'}
+    yes(logs<names and names-logs<=set(f'terminal-{i:02d}.zlibpack' for i in range(32)),'unexpected scratch file')
     print(out)
 if __name__=='__main__':main(sys.argv[1:])
