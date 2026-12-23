@@ -24,6 +24,10 @@
 
 [原始入場約束](https://github.com/Yojui-Zhang/GENESIS/blob/8d5d46f2caf3d9cd58cb5b74278ea7ed26eda713/docs/R15/A3_TRANSFER_DESIGN_ENTRY.md) · [兩族數學反證](https://github.com/Yojui-Zhang/GENESIS/blob/8d5d46f2caf3d9cd58cb5b74278ea7ed26eda713/docs/R15/A3_FEASIBILITY.md) · [R14 復原表](docs/R14/RETURN.md) · [歷史索引](RESEARCH_HISTORY.md) · [舊交接的逐件證據及硬體記錄](https://github.com/Yojui-Zhang/GENESIS/blob/9ebb52cb2aa366b89a66b884840f30bcc1f3bbe0/HANDOFF.md)
 
+## G5 候選存查 · 非本批派工
+
+[個體如何在運行中學到新約定](docs/G5_RUNTIME_SYMBOL_REVIEW.md)僅作未驗假設與設計裁決，不改 G1／G4／G5 門檻、R18-D 第 0 列或 A3 狀態；不解封、不實驗、不移轉額度。
+
 ## 版本與合併
 
 本次控制決議只在從已公開 rollup `717c131` 起建的研究分支 `dot/r16-control-20261223`。部門程式與結果留在各原始 SHA；此處只用永久檔案連結，不合併部門歷史。不得推 main 或本機限定控制分支。
