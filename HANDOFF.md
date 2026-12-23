@@ -1,6 +1,6 @@
 # GENESIS 新對話交接 · R15 跨來源檢視與 R14 暫停點
 
-> [最新排程與 A3 紙面反證](docs/R15/A3_FEASIBILITY.md) · R14 Q1–Q3 暫緩，保留來源隔離與評分否決。A3 先查先前經驗是否含可遷移資訊，未開執行。
+> [G1–G3 優先序與 A3 審查](docs/R15/A3_FEASIBILITY.md) · 先驗有限認知遷移，保留語意、功能身體、感測；高階品質延後。A3 僅紙面，R14 沿原裁決。
 
 先讀 [工作規範](AGENTS.md)、[AL-1.3 §5–6](docs/ARCHITECTURE_LOCK.md)、[需求](docs/REQUIREMENTS.md)、[計畫首表](PROJECT_PLAN.md)、[R0–R1 實驗](docs/REUSE.md) 與 [驗證規範](CONTRIBUTING.md)。本文件為進度索引，架構以 AL-1.3 方案 G 為準。
 

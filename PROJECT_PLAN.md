@@ -1,6 +1,6 @@
 # GENESIS 研發計畫
 
-> [最新排程與 A3 紙面反證](docs/R15/A3_FEASIBILITY.md) · R14 Q1–Q3 暫緩，保留來源隔離與評分否決。A3 先查先前經驗是否含可遷移資訊，未開執行。
+> [G1–G3 優先序與 A3 審查](docs/R15/A3_FEASIBILITY.md) · 先驗有限認知遷移，保留語意、功能身體、感測；高階品質延後。A3 僅紙面，R14 沿原裁決。
 
 [AL-1.3 · 方案 G](docs/ARCHITECTURE_LOCK.md) 是唯一架構。§10 定義世界學習，§5 管容量與早期共享研究，§6 管正式升級。[MAB-1.1](docs/REQUIREMENTS.md) 的 M1、M2、G1–G5、R01–R15 不變。下表管理研究順序，不新增正式 Gate。
 
