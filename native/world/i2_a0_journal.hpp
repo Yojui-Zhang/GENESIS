@@ -4,7 +4,11 @@
 #include "r15_a0_native_io.hpp"
 
 namespace a0 {
-template<class Endpoint> class I2Journal {
+struct EarlyA0Schedule {
+    static bool sample(int t){return t==0||t==2||t==4;}
+    static bool policy(int t){return t==1||t==3||t==5;}
+};
+template<class Endpoint,class Schedule=EarlyA0Schedule> class I2Journal {
     Config c;fs::path path;Endpoint& channel;std::unique_ptr<sqlite3,decltype(&sqlite3_close)> writer{nullptr,sqlite3_close},reader{nullptr,sqlite3_close};
     struct Sample{int rev,mm;};std::map<int,Sample> pending;
     void open(bool create){
@@ -18,14 +22,14 @@ template<class Endpoint> class I2Journal {
         }catch(...){sql(d,"ROLLBACK");throw;}}
         {Query q(d,"SELECT v FROM meta WHERE k='initial'");require(q.row()&&q.blob(0)==c.material,"initial binding mismatch");}
         channel.verify(d,c,head(d));
-        d=nullptr;rc=sqlite3_open_v2(path.c_str(),&d,SQLITE_OPEN_READONLY,nullptr);reader.reset(d);require(rc==SQLITE_OK&&sqlite3_db_readonly(d,"main")==1,"independent read-only handle");sql(d,"PRAGMA query_only=ON; PRAGMA temp_store=MEMORY");pending.clear();for(int t:{0,2,4})if(t<=head(d).tick)capture(t);
+        d=nullptr;rc=sqlite3_open_v2(path.c_str(),&d,SQLITE_OPEN_READONLY,nullptr);reader.reset(d);require(rc==SQLITE_OK&&sqlite3_db_readonly(d,"main")==1,"independent read-only handle");sql(d,"PRAGMA query_only=ON; PRAGMA temp_store=MEMORY");pending.clear();int last=head(d).tick;for(int t=0;t<=last;++t)if(Schedule::sample(t))capture(t);
     }
-    void capture(int t){if(t!=0&&t!=2&&t!=4)return;
+    void capture(int t){if(!Schedule::sample(t))return;
         auto e=byTick(reader.get(),t);double range=std::abs(c.beacon-e.x);
         int mm=(c.masked.count(t)||range>3.)?-1:int(std::floor(1000.*range+.5));
         require(pending.emplace(t,Sample{e.rev,mm}).second,"duplicate derived sample");
     }
-    J sensor(int at,int now) const {gate(at>=0,"BAD_OP");gate(at<=now,"FUTURE_READ");gate(at==0||at==2||at==4,"UNSCHEDULED_SAMPLE");
+    J sensor(int at,int now) const {gate(at>=0,"BAD_OP");gate(at<=now,"FUTURE_READ");gate(Schedule::sample(at),"UNSCHEDULED_SAMPLE");
         auto it=pending.find(at);require(it!=pending.end(),"missing derived sample");int mm=(now<at+1)?-2:it->second.mm;
         B wire=u32(at)+u32(at+1)+u32(uint32_t(mm))+u32(0);
         J j;j["source_revision"]=it->second.rev;j["acquired_tick"]=at;j["available_tick"]=at+1;
@@ -46,7 +50,7 @@ template<class Endpoint> class I2Journal {
             auto prev=head(w);gate(expected==prev.rev,"STALE_PARENT");gate(prev.tick<32,"BUDGET_EXCEEDED");
             B input,output;
             if(mode=="policy"){
-                gate(prev.tick==1||prev.tick==3||prev.tick==5,"BAD_POLICY_TICK");
+                gate(Schedule::policy(prev.tick),"BAD_POLICY_TICK");
                 J acquired=sensor(prev.tick-1,prev.tick);input=B::fromHex(bytes(acquired["wire_hex"].asString()));
                 output=channel.invoke(w,c,prev,input,op["i2_intent"]);f=i32(output.constData());require(f>=-2000&&f<=2000,"out-of-contract policy action");out["receipt"]=acquired;
                 J policy;policy["input_hex"]=str(input.toHex());policy["output_hex"]=str(output.toHex());policy["exit_code"]=0;out["policy"]=policy;
@@ -68,7 +72,7 @@ template<class Endpoint> class I2Journal {
             if(t){J p=parse(actual.payload);require(p["op"].asString()=="step"&&p["parent"].asInt()==prev.rev&&bytes(p["request_id"].asString())==actual.request,"accepted operation mismatch");
                 c.binding(p);auto mode=p["mode"].asString();
                 int f=0;if(mode=="control"){require(actual.wi.isEmpty()&&actual.wo.isEmpty(),"control private wire");f=p["force_mN"].asInt();}
-                else if(mode=="policy"){require((prev.tick==1||prev.tick==3||prev.tick==5)&&actual.wi==bytes(sensor(prev.tick-1,prev.tick)["wire_hex"].asString())&&actual.wo.size()==8,"recorded policy or measurement mismatch");
+                else if(mode=="policy"){require(Schedule::policy(prev.tick)&&actual.wi==bytes(sensor(prev.tick-1,prev.tick)["wire_hex"].asString())&&actual.wo.size()==8,"recorded policy or measurement mismatch");
                     auto op=B::fromHex(actual.wo);require(op.size()==4,"recorded action length");f=i32(op.constData());}
                 else require(mode=="coast"&&actual.wi.isEmpty()&&actual.wo.isEmpty(),"coast operation");
                 require(f>=-2000&&f<=2000&&prev.spent+std::abs(f)<=16000,"replay force/budget");
