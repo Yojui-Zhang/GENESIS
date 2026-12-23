@@ -108,7 +108,7 @@ def inspect(path,src,req,r):
     for e in events:
         xx,vv,_=struct.unpack('>ddd',e[5]);yes(abs(c['beacon_x_m'])>abs(xx),'unexpected signal crossing');maxdeparture=max(maxdeparture,abs(c['beacon_x_m']-xx)*1000.-abs(c['beacon_x_m'])*1000.)
     return dict(method=method,source=src['name'],source_sha=src['sha'],source_origin=src['origin'],cap=g.hex(),true_m=m,true_side=side,true_distance0_mm=d,goal_mm=goal,legal_mm=qs,wires=wires,
-        actor_initial_hex=priv[0][3].hex(),actual_forces_mN=forces,direction_status=statuses,information_purpose=priv[0][5][53],first_action_kind=priv[0][5][54],
+        actor_initial_hex=priv[0][3].hex(),actual_forces_mN=forces,direction_status=statuses,initial_information_need=priv[0][5][53],first_action_kind=priv[0][5][54],
         physical_prefix_t2=[z[5].hex() for z in events[:3]],terminal_true_mm=terminal,terminal_v_m_s=v,terminal_error_mm=err,terminal_hit=err<=4 and abs(v)<1e-12,
         max_distance_increase_mm=maxdeparture,abs_impulse_Ns=imp,positive_work_J=sum(max(0,z['signed_work_J']) for z in works),negative_work_J=sum(min(0,z['signed_work_J']) for z in works),sha=hx(path.read_bytes()))
 def vertices(lo,hi,p,q,side):
@@ -135,7 +135,7 @@ def optimal_second(lo,hi,p,q,goal):
     u=min(cand,key=score);cost,err,_=score(u)
     yes(err<=4+1e-8,'invalid oracle vertex solution');return 'feasible',(u,cost/2000.)
 def oracle(src,goal,e):
-    lo,hi=src['lo'],src['hi'];best=math.inf;first=[];feasible=0;fixed={};low_probe=[]
+    lo,hi=src['lo'],src['hi'];best=math.inf;first=[];geometric=0;budget=0;fixed={};low_probe=[]
     for p in range(-128,129):
         worst=0.;valid=True;has=False
         for q in range(math.floor(1599.5-abs(p)*hi/8+.5)-1,math.ceil(1600.5+abs(p)*hi/8+.5)+2):
@@ -145,9 +145,11 @@ def oracle(src,goal,e):
             if status!='feasible':valid=False;break
             worst=max(worst,result[1])
         if has and valid:
-            feasible+=1
-            if worst<best-1e-12:best=worst;first=[p]
-            elif abs(worst-best)<=1e-12:first.append(p)
+            geometric+=1
+            if worst<=.125+1e-12:
+                budget+=1
+                if worst<best-1e-12:best=worst;first=[p]
+                elif abs(worst-best)<=1e-12:first.append(p)
     for s in (1,-1):
         for d in (1600-e,1600+e):
             q=math.floor(d-s*9/(8*src['m'])+.5);status,u=optimal_second(lo,hi,9,q,goal);yes(status=='feasible','F9 robust oracle unexpectedly infeasible')
@@ -156,7 +158,7 @@ def oracle(src,goal,e):
             q5=math.floor(d-s*5/(8*src['m'])+.5);guess=1 if q5<=1600 else -1;v2=roundaway(2*(guess*(1600-goal)/((lo+hi)/2)-5));v3=-5-v2
             err=abs(d-s*(5+v2/2)/src['m']-goal)
             low_probe.append(dict(hypothetical_side=s,initial_distance_mm=d,q2=q5,selected_mN=[5,v2,v3],abs_impulse_Ns=(5+abs(v2)+abs(v3))/2000.,terminal_error_mm=err,hit=err<=4))
-    return dict(optimal_first_grid_mN=first,worst_abs_impulse_Ns=best,number_feasible_first=feasible,fixed9_oracle_total_on_paper_roots=sum(fixed.values()),fixed5_paper_only=low_probe)
+    return dict(optimal_first_grid_mN=first,worst_abs_impulse_Ns=best,geometric_feasible_first_count=geometric,budget_feasible_first_count=budget,fixed9_oracle_total_on_paper_roots=sum(fixed.values()),fixed5_paper_only=low_probe)
 def run(bin,out):
     yes(len(os.sched_getaffinity(0))==1 and resource.getrlimit(resource.RLIMIT_AS)==(536870912,536870912) and resource.getrlimit(resource.RLIMIT_FSIZE)==(1048576,1048576),'locked computation/storage budget')
     yes(all(hx((ROOT/p).read_bytes())==sha for p,sha in PINS.items()),'modified prior A0 physics source');srcs=load_sources();out.mkdir(mode=0o700,exist_ok=False);ids=set();cases=[];dbhash={};seq=0
@@ -193,14 +195,15 @@ def run(bin,out):
                 yes(find(g,s,p,'primary','N')['direction_status'][1]==0,'zero first action learned direction')
                 z=find(g,s,p,'already','A');e=find(g,s,p,'already','E')
                 yes(z['abs_impulse_Ns']==0 and e['abs_impulse_Ns']>0 and abs(z['terminal_true_mm']-e['terminal_true_mm'])<1e-9,'unnecessary exploratory cost did not dominate')
-                yes(find(g,s,p,'known','S')['information_purpose']==0 and find(g,s,p,'known','S')['direction_status'][0]==(1 if s==1 else 2),'known prior was not respected')
+                yes(find(g,s,p,'known','S')['initial_information_need']==0 and find(g,s,p,'known','S')['direction_status'][0]==(1 if s==1 else 2),'known prior was not respected')
     summaries={}
     for cat,methods in (('primary','AFMNO'),('already','AE'),('known','S')):
         summaries[cat]={}
         for a in methods:
             rr=[c for c in cases if c['category']==cat and c['method']==a];hit=sum(c['terminal_hit'] for c in rr);expect=6 if cat=='primary' and a in 'MNO' else 12
             yes(hit==expect,'registered success or equal-history hard gate')
-            summaries[cat][a]=dict(hits=hit,denominator=len(rr),total_abs_impulse_Ns=sum(c['abs_impulse_Ns'] for c in rr),positive_work_J=sum(c['positive_work_J'] for c in rr),
+            summaries[cat][a]=dict(hits=hit,denominator=len(rr),initial_information_need_count=sum(c['initial_information_need'] for c in rr),
+                first_action_kind_counts={str(k):sum(c['first_action_kind']==k for c in rr) for k in range(4)},total_abs_impulse_Ns=sum(c['abs_impulse_Ns'] for c in rr),positive_work_J=sum(c['positive_work_J'] for c in rr),
                 negative_work_J=sum(c['negative_work_J'] for c in rr),worst_error_mm=max(c['terminal_error_mm'] for c in rr),mean_error_mm=sum(c['terminal_error_mm'] for c in rr)/len(rr),
                 max_abs_v_m_s=max(abs(c['terminal_v_m_s']) for c in rr),max_abs_impulse_Ns=max(c['abs_impulse_Ns'] for c in rr))
     yes(summaries['known']['S']['total_abs_impulse_Ns']<summaries['primary']['A']['total_abs_impulse_Ns'],'known signed direct cost gate')
@@ -211,6 +214,6 @@ def run(bin,out):
     low=[r for x in references.values() for r in x['fixed5_paper_only']];yes(sum(r['hit'] for r in low)==11 and abs(sum(r['abs_impulse_Ns'] for r in low)-1.183)<1e-9,'fixed5 paper counterexample drift')
     return dict(schema='I1-L05.1',status='ACCEPT_BOUNDED_GOAL_CONDITIONED_DUAL_CONTROL_ONLY',original_receipt=REPORT_SHA,sources=srcs,frozen_A0_sources=PINS,
        cases=cases,summary=summaries,reference_oracle=references,closed_db_hashes=dbhash,wrong_source_no_world=True,
-       accounting=dict(normal_worlds=96,actual_writer_pids=97,actual_actor_pids=96,actual_physics_steps=672,local_delivery_opportunities=384,private_wire_bytes=35520,mode_argv_bytes=96,
+       first_action_kind_legend={'0':'zero force/coast','1':'information-directed probe','2':'direct goal action or fixed open-loop guess','3':'unnecessary forced probe control'},accounting=dict(normal_worlds=96,actual_writer_pids=97,actual_actor_pids=96,actual_physics_steps=672,local_delivery_opportunities=384,private_wire_bytes=35520,mode_argv_bytes=96,
        conservative_scratch_mib=45),scope='Known fixed A0 physics with genuine prior gain, local direction unknown after declared remount, explicit taught numeric distance and terminal speed. No learnt controller/motive; same-source A/M identifies the information difference, signed S is a different valid prior.')
 if __name__=='__main__':print(jdump(run(*(Path(v).resolve() for v in sys.argv[1:]))))
