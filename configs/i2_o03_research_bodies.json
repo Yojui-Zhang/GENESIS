@@ -1,0 +1,13 @@
+{
+  "schema": "I2-O03-research-inertial-body-v1",
+  "source": "experiment_designer_declared_parameter_not_measurement",
+  "scope": "new synthetic point body; not the G2 Studio pin, bore, or product asset",
+  "frame": "Gravity60.world.z_positive_up_m",
+  "actuator": "ideal_external_short_impulse",
+  "unit_mass": "g",
+  "unit_impulse": "mN.s",
+  "bodies": [
+    {"body_id": "O03PointOne", "owner": "ResearchPilot", "mass_g": 1000},
+    {"body_id": "O03PointTwo", "owner": "ResearchPilot", "mass_g": 2000}
+  ]
+}
