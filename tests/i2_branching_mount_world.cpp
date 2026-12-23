@@ -35,6 +35,7 @@ J run(const QString&path,const QString&root,const QString&mat,const QString&geom
             out["actor_pid"]=r.pid;out["packet"]=st(data.toHex());out["ack"]=st(r.bytes.toHex());out["actual_projections"]=count;out["source"]=st(source);out["success"]=count==1;}
         else{char kind=op=="act"||op=="fault-act"?'J':op=="fork"?'F':op=="coast"||op=="checkpoint"?'C':'?';require(kind!='?',"unknown command");
             auto t=parse(q["ticket"].toObject());int arg=q["value"].toInt();bool fail=op=="fault-act";
+            require((op=="checkpoint"&&port==1&&arg==1)||(op=="coast"&&(port==3||port==4)&&(arg==76||arg==77))||(op=="fork"&&port==1&&arg==0)||(kind=='J'&&(port==3||port==4)),"wrong named operator command/branch/window");
             int i=w.submit(port,principal,t,kind,arg,b(q,"key"),cue,fail?&fault:nullptr);require(!fail,"injected write unexpectedly committed");out["revision"]=i;out["receipt"]=st(w.read(i).receipt);}
     }catch(const std::runtime_error&e){out["success"]=false;out["rejected"]=QString::fromLatin1(e.what());if(op=="fault-act"){A z;for(int x:fault.witness)z.append(x);out["atomic_visibility"]=z;}}
     int gen=w.generation();out["generation"]=gen;out["heads"]=A{w.head(1),w.head(3),w.head(4)};
