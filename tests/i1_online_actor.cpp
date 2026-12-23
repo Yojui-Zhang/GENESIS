@@ -1,9 +1,15 @@
 // One fixed-size, externally paced record per invocation of the inner update. Nothing is read ahead.
+#ifdef GENESIS_RECALL_PROFILE
+#include "recall_forecast.hpp"
+namespace engine=recall;
+#else
 #include "online_forecast.hpp"
+namespace engine=forecast;
+#endif
 #include <cstdio>
 #include <cstdlib>
 #include <dirent.h>
-int main(){using namespace forecast;DIR*d=opendir("/proc/self/fd");if(!d)return 2;
+int main(){using namespace engine;DIR*d=opendir("/proc/self/fd");if(!d)return 2;
     while(auto*e=readdir(d)){char*z=nullptr;long fd=strtol(e->d_name,&z,10);if(z!=e->d_name&&!*z&&fd>2&&fd!=dirfd(d)){closedir(d);return 2;}}
     closedir(d);std::array<U,W+20> pkt{};
     for(;;){auto n=fread(pkt.data(),1,pkt.size(),stdin);if(n==0)return ferror(stdin)?2:0;

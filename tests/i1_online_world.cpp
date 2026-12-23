@@ -1,10 +1,23 @@
 #include "i2_a0_journal.hpp"
+#ifdef GENESIS_RECALL_PROFILE
+#include "recall_forecast.hpp"
+namespace engine=recall;
+#else
 #include "online_forecast.hpp"
+namespace engine=forecast;
+#endif
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <iostream>
 namespace {
 using namespace a0;
+#ifdef GENESIS_RECALL_PROFILE
+constexpr int max_kind=10,weight_bytes=64,flags_at=312,pred_at=272;
+constexpr auto schema_scope="I1L02.private.v1.delay";constexpr auto schema_motor="I1L02.fixed.motor.v1";
+#else
+constexpr int max_kind=4,weight_bytes=32,flags_at=208,pred_at=192;
+constexpr auto schema_scope="I1L01.private.v1.delay";constexpr auto schema_motor="I1L01.fixed.motor.v1";
+#endif
 struct Schedule{static bool sample(int t){return t>=0&&t<=30&&t%2==0;}
     static bool policy(int t){return t>=1&&t<=29&&t%2==1;}};
 struct Profile{std::string name;int kind;bool learn;B origin;std::unique_ptr<QProcess>child;J trace{Json::arrayValue};int pid=0;};
@@ -13,20 +26,20 @@ struct Port{
     int action=0,barriers=0;
     Port(const char* path,const J& specs):file(fs::canonical(path)),runtime(sandbox::hash(load(file,8U<<20))){
         require(specs.isArray()&&specs.size()>0&&specs.size()<=14,"predictor limit");std::set<std::string> seen;
-        for(const J&s:specs){auto name=word(s,"name");int k=integer(s,"kind");require(idok(name)&&seen.insert(name).second&&k>=0&&k<=4&&s["learn"].isBool(),"profile");
+        for(const J&s:specs){auto name=word(s,"name");int k=integer(s,"kind");require(idok(name)&&seen.insert(name).second&&k>=0&&k<=max_kind&&s["learn"].isBool(),"profile");
             const J&w=s["w"];require(w.isArray()&&w.size()==4,"weight dimension");std::array<double,4>a;
             for(int j=0;j<4;++j){require(w[j].isNumeric()&&std::isfinite(w[j].asDouble()),"finite transferred weight");a[j]=w[j].asDouble();}
-            auto caps=forecast::init(a,k);B initial(reinterpret_cast<const char*>(caps.data()),forecast::W);
+            auto caps=engine::init(a,k);B initial(reinterpret_cast<const char*>(caps.data()),engine::W);
             Profile p{name,k,s["learn"].asBool(),initial,std::make_unique<QProcess>()};
             p.child->setProgram(QString::fromStdString(file.string()));p.child->setWorkingDirectory("/");
             QProcessEnvironment env;env.insert("LC_ALL","C");p.child->setProcessEnvironment(env);p.child->start();
             require(p.child->waitForStarted(3000),"start isolated predictor");p.pid=int(p.child->processId());
             require(p.pid>0&&p.pid!=getpid(),"isolated PID");pids.append(p.pid);arms.push_back(std::move(p));}
     }
-    B scope(const Config&c,size_t a)const{return H({"I1L01.private.v1.delay",c.material,runtime,bytes(arms[a].name),u32(arms[a].kind),
+    B scope(const Config&c,size_t a)const{return H({schema_scope,c.material,runtime,bytes(arms[a].name),u32(arms[a].kind),
             u32(arms[a].learn),arms[a].origin});}
     void write(sqlite3*d,const Config&c,const Event&e,size_t a,const B&prior,const B&cap,const B&raw,int u,const B&seal_input){
-        B wtag=sandbox::hash(cap.left(32));
+        B wtag=sandbox::hash(cap.left(weight_bytes));
         B tag=H({scope(c,a),e.chain,u32(e.rev),prior,raw,u32(uint32_t(u)),seal_input,cap,wtag});
         Query q(d,"INSERT INTO e04_seals VALUES(?,?,?,?,?,?,?,?,?,?,?)");q.bind(1,qint64(e.rev));q.bind(2,qint64(a));q.bind(3,scope(c,a));
         q.bind(4,e.chain);q.bind(5,prior);q.bind(6,raw);q.bind(7,qint64(u));q.bind(8,seal_input);
@@ -34,8 +47,8 @@ struct Port{
     std::pair<B,B> get(sqlite3*d,const Config&c,const Event&e,size_t a){
         Query q(d,"SELECT scope,physical,prior,raw,motor,input,cap,wtag,seal FROM e04_seals WHERE rev=? AND arm=?");
         q.bind(1,qint64(e.rev));q.bind(2,qint64(a));require(q.row(),"missing earlier predictor state");
-        B cap=q.blob(6),tag=q.blob(8),sp=scope(c,a);require(cap.size()==forecast::W&&q.blob(0)==sp&&q.blob(1)==e.chain&&
-            sandbox::hash(cap.left(32))==q.blob(7)&&tag==H({sp,e.chain,u32(e.rev),q.blob(2),q.blob(3),
+        B cap=q.blob(6),tag=q.blob(8),sp=scope(c,a);require(cap.size()==engine::W&&q.blob(0)==sp&&q.blob(1)==e.chain&&
+            sandbox::hash(cap.left(weight_bytes))==q.blob(7)&&tag==H({sp,e.chain,u32(e.rev),q.blob(2),q.blob(3),
                 u32(uint32_t(q.number(4))),q.blob(5),cap,q.blob(7)}),"bound predictor checkpoint");return {cap,tag};}
     void start(sqlite3*d,const Config&c,const Event&e){
         sql(d,"CREATE TABLE e04_seals(rev INTEGER NOT NULL,arm INTEGER NOT NULL,scope BLOB NOT NULL,physical BLOB NOT NULL,prior BLOB NOT NULL,raw BLOB NOT NULL,motor INTEGER NOT NULL,input BLOB NOT NULL,cap BLOB NOT NULL,wtag BLOB NOT NULL,seal BLOB NOT NULL,PRIMARY KEY(rev,arm))");
@@ -47,16 +60,21 @@ struct Port{
         for(size_t i=0;i<arms.size();++i){auto&r=arms[i];auto [old,tag]=get(d,c,last,i);
             B pkt=B(1,char(r.kind))+B(1,char(r.learn))+B(1,char(unsigned(u)>>8))+B(1,char(u))+old+raw;
             require(r.child->write(pkt)==pkt.size()&&r.child->waitForBytesWritten(2500),"single current feature frame");
-            B cap;while(cap.size()<forecast::W){if(r.child->bytesAvailable()==0)require(r.child->waitForReadyRead(2500),"timed private prediction");
+            B cap;while(cap.size()<engine::W){if(r.child->bytesAvailable()==0)require(r.child->waitForReadyRead(2500),"timed private prediction");
                 cap+=r.child->readAllStandardOutput();}
-            require(cap.size()==forecast::W,"fixed learner state");write(d,c,e,i,tag,cap,raw,u,sandbox::hash(pkt));
-            const auto*cc=reinterpret_cast<const forecast::U*>(cap.constData());J rr(Json::arrayValue);rr.append((cc[208]&1)?J(forecast::real(cc+192)):J());
-            rr.append(int(cc[210]));rr.append(int(cc[211]));rr.append(int(cc[212]));rr.append(int(cc[208]));r.trace.append(rr);}
+            require(cap.size()==engine::W,"fixed learner state");write(d,c,e,i,tag,cap,raw,u,sandbox::hash(pkt));
+            const auto*cc=reinterpret_cast<const engine::U*>(cap.constData());J rr(Json::arrayValue);rr.append((cc[flags_at]&1)?J(engine::real(cc+pred_at)):J());
+#ifdef GENESIS_RECALL_PROFILE
+            rr.append(int(cc[314])+int(cc[315]));rr.append(int(cc[316])+int(cc[317]));rr.append(int(cc[318]));
+#else
+            rr.append(int(cc[210]));rr.append(int(cc[211]));rr.append(int(cc[212]));
+#endif
+            rr.append(int(cc[flags_at]));r.trace.append(rr);}
     }
-    J intent(const Config&c)const{J j;j["schema"]="I1L01.fixed.motor.v1";j["owner"]=c.initial["actor_id"];j["parent"]=str(parent);j["motor_mN"]=action;return j;}
+    J intent(const Config&c)const{J j;j["schema"]=schema_motor;j["owner"]=c.initial["actor_id"];j["parent"]=str(parent);j["motor_mN"]=action;return j;}
     B invoke(sqlite3*d,const Config&c,const Event&e,const B&raw,const J&o){
         fields(o,{"schema","owner","parent","motor_mN"});int u=integer(o,"motor_mN");
-        gate(word(o,"schema")=="I1L01.fixed.motor.v1"&&o["owner"]==c.initial["actor_id"]&&bytes(word(o,"parent"))==e.chain,"BAD_FORECAST_BINDING");
+        gate(word(o,"schema")==schema_motor&&o["owner"]==c.initial["actor_id"]&&bytes(word(o,"parent"))==e.chain,"BAD_FORECAST_BINDING");
         // An independent readonly connection sees the forecast already committed, no target event at this point.
         sqlite3* db=nullptr;int ok=sqlite3_open_v2(sqlite3_db_filename(d,"main"),&db,SQLITE_OPEN_READONLY,nullptr);
         std::unique_ptr<sqlite3,decltype(&sqlite3_close)> ro(db,sqlite3_close);
