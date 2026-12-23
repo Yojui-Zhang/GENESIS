@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+[[ $# == 1 && ! -e $1 && ! -L $1 ]] || { echo 'usage: build_mounted_linear_body.sh NEW_DIR' >&2; exit 2; }
+mkdir -- "$1"
+dst=$(cd "$1" && pwd -P)
+cd "$(dirname "$0")/.."
+read -ra raw <<< "$(pkg-config --cflags Qt5Core sqlite3 jsoncpp)"
+read -ra libs <<< "$(pkg-config --libs Qt5Core sqlite3 jsoncpp)"
+flags=()
+for x in "${raw[@]}"; do
+  if [[ $x == -I* ]]; then flags+=(-isystem "${x#-I}"); else flags+=("$x"); fi
+done
+g++ -std=c++17 -O2 -Wall -Wextra -Werror tests/i2_mount_policy.cpp -o "$dst/actor"
+g++ -std=c++17 -O2 -Wall -Wextra -Werror -fPIC -Inative/world -Inative/runtime "${flags[@]}" tests/i2_mounted_linear_body.cpp -o "$dst/world" "${libs[@]}"
