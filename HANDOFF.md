@@ -7,6 +7,10 @@
 - [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。原 A4、P1F、B42、正式 G5 升級及大型訓練未放行。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
 - main 只同步可公開的提交。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
 
+## GP 獨立機械資料來源 P1/P2（真純metadata准入，P2雙審待）
+
+[P1/P2真收據及停止線](docs/I1_GP_SOURCE_P1P2_RECEIPT.md) · [原來源紙案](docs/I1_GP_SOURCE_PREREG.md)。37人工0 leaf全過；真P1官源外ZIP/六opaque NPZ全MD5/SHA/CRC一致、原bytes221,598,675，實6外member open、0MANIFEST/NPY。真P2同凍checker只中央metadata，六根SHA/MD5/size before/after和30×9=270欄全exact、0 member open attempts。仍0 NPY header/值、0真row/模型/訓練，P2獨立終審待；P3 training-only資格須單獨預登/審/批准，validation及四test不可開。不宣稱新學習/控制；S01/G01原HOLD不變。
+
 ## 一般來源工程 SRC-G01 停止（INCOMPLETE_ENGINEERING / HOLD）
 
 [SRC-G01人工矩陣停止收據](docs/SOURCE_METADATA_GUARD_CLOSE.md)。初凍fixture family索引錯誤0case；唯一主控允許的單行索引更正後50/54子例實呼叫、49符合、N25b於父CRC metadata先拒而未到預定child CRC read拒，4未執；6正family/24負family完整符合而非整題通過。真3child open/0leaf，無實來源；固定checker未改，兩原始失敗原件皆保留，不再修不再跑、不准用該guard於真源。原S01 HOLD不動。下一方向由主控和兩獨立審查另裁。
