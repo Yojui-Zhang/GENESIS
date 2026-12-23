@@ -4,6 +4,7 @@ from pathlib import Path
 from .study_mounted_linear_body import MAT,GEO
 
 def invoke(binary,asset_root,db,request):
+    if Path(db).is_symlink():raise ValueError("branch authority requires a direct research database path")
     return subprocess.run([str((Path(binary)/'world').resolve()),str(Path(db).resolve()),str(Path(asset_root).resolve()),str(MAT),str(GEO),str((Path(binary)/'actor').resolve())],
         input=json.dumps(request,separators=(',',':')).encode(),capture_output=True,timeout=12)
 def main():

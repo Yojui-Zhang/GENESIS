@@ -22,6 +22,11 @@ Wire child(const char*exe,const char*mode,const B&in){
     auto r=p.readAllStandardOutput();require(r==in,"private endpoint mismatch");return {pid,r};}
 J run(const QString&path,const QString&root,const QString&mat,const QString&geom,const char*exe,const J&q){
     B op=b(q,"command");bool create=op=="init";require((create&&!QFileInfo::exists(path))||(!create&&QFileInfo(path).isFile()&&!QFileInfo(path).isSymLink()),"wrong closed world path");
+    if(!create){Connection ro(path,true);auto rd=ro.db();require(scalar(rd,"SELECT count(*) FROM sqlite_master WHERE type='table' AND name IN('history','o9_contract','o9_events')")==3,"foreign or empty research database");
+        const auto init=State{0,2.,0.,0.}.bytes();B asset=sandbox::hash(sandbox::Gravity60::prefix()+World::binding()+init);
+        Query a(rd,"SELECT parent,branch,state,request,payload,digest FROM history WHERE id=1");
+        require(scalar(rd,"SELECT count(*) FROM history")==1&&a.row()&&a.number(0)==0&&a.number(1)==1&&a.blob(2)==init&&a.blob(3)=="root"&&a.blob(4)==asset&&
+          a.blob(5)==sandbox::hash(asset+"1/0/1"+init+sandbox::hash("root")+sandbox::hash(asset))&&scalar(rd,"SELECT count(*) FROM o9_contract")==1,"unbound original root or research epoch");}
     const auto g=Geometry::load(root,mat,geom,mount_world::roleSHA,mount_world::matSHA);History h(path,World::binding(),State{0,2.,0.,0.});World w(path,g,h);
     if(create){w.activate();}
     J out{{"writer_pid",int(getpid())},{"mass_kg",g.mass},{"min_local_z",g.minLocal},{"sleeve_zmax",g.sleeveTop},{"root",st(h.read(1).digest)},{"success",true}};
