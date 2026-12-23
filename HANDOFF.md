@@ -1,11 +1,15 @@
 # GENESIS 主控交接
 
-**Dot 當班，M05 至 R01、E01 至 E03 及 L01/L02 有有限收據；L03 主評完成但唯一重播未完成，停損不部署；I2-O01 現行權威受限觀測及 O02 單一版本接管的coast、O03 具名研究身體衝量與O04私有經驗跨PID改變查證均已驗。O05真G2短銷幾何受閉庫前置門阻斷，無正式量測；O06原短銷質量與作用不授；O07另具名的均勻衍生體已驗固定掛點可改變一次真選擇，點加偏移完全追平；O08雙正式完成但SKIP事件契約否決；O09同庫真兩枝與受限延遲私尺、重開工程收件；L04有限量程下真主動資料選取及凍結效果預測過門，強同資訊解析等價、不升方法；L05真外授目標與來源幅度的有限雙重控制收件，強解析成本更低，不升方法；L06真L04→L05來源用途撤回後的限域資格與本人合法後果重建收件，強同資訊解析等價。** 先讀[唯一排程](PROJECT_PLAN.md)、[主控覆核](docs/R16/FINAL_REVIEW.md)及[原暫停交接](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/HANDOFF_PAUSE_20261223.md)。正式規格仍是 [AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md)。
+**Dot 當班，M05 至 R01、E01 至 E03 及 L01/L02 有有限收據；L03 主評完成但唯一重播未完成，停損不部署；I2-O01 現行權威受限觀測及 O02 單一版本接管的coast、O03 具名研究身體衝量與O04私有經驗跨PID改變查證均已驗。O05真G2短銷幾何受閉庫前置門阻斷，無正式量測；O06原短銷質量與作用不授；O07另具名的均勻衍生體已驗固定掛點可改變一次真選擇，點加偏移完全追平；O08雙正式完成但SKIP事件契約否決；O09同庫真兩枝與受限延遲私尺、重開工程收件；L04有限量程下真主動資料選取及凍結效果預測過門，強同資訊解析等價、不升方法；L05真外授目標與來源幅度的有限雙重控制收件，強解析成本更低，不升方法；L06真L04→L05來源用途撤回後的限域資格與本人合法後果重建收件，強同資訊解析等價；I2-V01真四條生命線各在同一W/B權威、真校準／目標／離屏新PID／作用恢復之有限整合通過，仍不授完整I2。** 先讀[唯一排程](PROJECT_PLAN.md)、[主控覆核](docs/R16/FINAL_REVIEW.md)及[原暫停交接](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/HANDOFF_PAUSE_20261223.md)。正式規格仍是 [AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md)。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
 - 僅就 R18-D，在發起人明示恢復後審查新增證據。必須符合 [P01 原限制](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R18/deployment/P01.md)，禁止以重開預檢、改名、換機或自動重試繞過。恢復審查與准許執行是兩次不同裁決。
 - [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。原 A4、P1F、B42、正式 G5 升級及大型訓練未放行。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
 - main 只同步可公開的提交。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
+
+## 當班檢查點：I2-V01（真同一個體生命線整合）
+
+[完整證據與可信CLI入口](docs/I2_V01.md)：四個獨立具名合成身體／life-line各在同一共用原生World W/B權威，已驗真合法局部校準、一次外授goal、真退出／6tick離屏、同身份新PID及本人真選作用。低/高保留37/75tick到915.500/916.588mm，兩撤peak的cold合法B/packet全同、ABSTAIN後835未達，v0全。57W步（20真J/37C）、28B-only、85複合、真fault及W不動舊B候選拒；強同資訊解析追平。只有限原生整合，不升學得控制、新動機、活Studio、完整I2／First Mind。原HOLD（尤其O08 SKIP）均不變。下一題先評真正缺口，不重跑。
 
 ## 當班檢查點：I1-L06（限域來源撤回及重建）
 
