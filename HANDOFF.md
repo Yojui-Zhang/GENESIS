@@ -7,6 +7,10 @@
 - [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。原 A4、P1F、B42、正式 G5 升級及大型訓練未放行。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
 - main 只同步可公開的提交。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
 
+## 當班檢查點：I1-S01（SOURCE_PREFLIGHT_INCOMPLETE / HOLD；未執行科學）
+
+[唯一正式訓練準備中止結案](docs/I1_S01_CLOSE.md) · [原真來源資格](docs/I1_DGLTPS_SOURCE_REVIEW.md) · [封存原紙案與人工凍版](docs/I1_S01_ENGINEERING.md)。合法原三 inner ZIP 各有一筆自身0B目錄項；凍版以全entry集合比純file集合，原九真檔案metadata全部吻合仍停止。人工fixture與兩獨立審查漏該已知包裝形式；真TRAIN .12s exit1、0/4新增XLSX、0真labels、0更新、0/18父、test/replay均0且禁。保留全部原件、無共享優劣或負遷移科學結果，不改凍版、不補跑或換名重啟。下一僅評獨立通用metadata來源准入（凍前唯讀目錄dry-run／真dir及壞例）；須另預登及雙審，**即使通過亦不恢復S01**。全部原HOLD與AL正式門不動。
+
 ## 當班檢查點：I2-V02（有限兩外授承諾服務）
 
 [完整匿名公開結案](docs/I2_V02_CLOSE.md) · [事前協議與可操作CLI](docs/I2_V02.md)。唯一主與重播6真庫逐byte一致，兩份原報/全部94私原件已封、不推原private B/wire。全12件真承諾履6件、值10/18；低.8Ns本人+36／真第二冷−73按期限交A/B，其他高/低quota各取高值B，兩撤當期合法B等史無可保服務腿、未履，已達同次新合法停止R認可兩件且0服務J。88W/74B/130複合、真source/原子回滾/舊權拒、強同資訊完整有理規劃追平。雙獨立終審 ACCEPT_BOUNDED_TWO_EXTERNAL_COMMITMENT_SERVICE_ONLY；保持原物理及V01舊profile，非學得需求、I3或完整First Mind/Genesis。停止同構V系列，不開V03。下一題待主控及雙審依賴比較，不先實作。
