@@ -35,3 +35,49 @@
 若有合法資料，再核來源欄的實際單位、time/tick真一致及缺測/飽和、stepper command與氣液兩真壓時序；計固定設計因果輸入rank、condition及兩壓是否為複製/代數同一label。這只是物理資料資格，若共線、無法證時序或實際樣本不足，原題停損；若清楚可用也僅再提可否證的有限共享表徵方案，需預登、雙審及主控正式批准，不聲稱因果定律、真控制、跨裝置遷移或First Mind。L07及所有舊HOLD保持。
 
 資源：小來源取得預算僅2MiB、單CPU、總程式時間上限120s；單次實原件取得0.08s失敗、不借剩餘資源重試。只保管成功metadata、初錯metadata、公開HTML及首次HTTP403/time原始收據，共4件134,044B、源ZIP/README合0B。Git忽略私有source清冊SHA `4b6460c8ec6e1f34235a6a5b02224cdce60d957fa9b8530d72b66c12d8dddae8`，失敗原time SHA `e8299f60a90c7785d021153564bb3e05dbdef622ea23aa161bbd7e0a2eefa944`。未讀ZIP目錄、未讀1列、0模型／0實驗；**SOURCE_ACCESS_HOLD而非科學NO-GO**。任何再取原件須為正常公開官方路徑及主控決定，未取得不啟下一題。
+
+## 後續正版公開Download All成功，精確split先封（來源前置已完成，仍無訓練授權）
+
+上方SOURCE_ACCESS_HOLD是當時個別file URL之真403歷史，原件不改。主控在正常公開網站的JS介面看到、實際成功點擊原生[Download All v2](https://data.mendeley.com/public-api/zip/r92bsc5ksw/download/2)，未登入或處理CAPTCHA；獲其明示批准後，本機僅一次同一已證正式連結GET成功 (2.92s/time maxRSS14,824KiB)，outer ZIP 529,843B，兩不同正常環境所得外層完整SHA相同 `4de1ae9b344b69e7a6b52efbf006c9c9ed95ab1b4747f3d22a152dc1bf011f36`。這是官方正常下載入口，不是重試推測、偽標頭或繞過個別file 403。外層實際有固定正常包裝目錄 `Experimental dataset for system identification of/`，首次預期無prefix的中央目錄檢查在讀之前停；其後從中央目錄明核正常固定prefix，不需更動原ZIP或任何讀值。逐4內檔原尺寸、真CRC及完整SHA均等於上方官方metadata，外與內皆保留。對外ZIP4件及內三ZIP各3成員檢查相對path無父層/絕對/反斜線、無同名／加密／symlink，逐檔size受控。九個內部XLSX實際檔名為三各自具名資料夾內的 `Multi_step.xlsx`、`Sawtooth.xlsx`、`Sine_wave.xlsx`。9成員中央目錄真原件1,539B SHA `4e6b3c1995a20013b6597395ff0e89228d8e310f6fdf865891444bf8631a2c9b`。
+
+**先凍exact整run split**： [I1_DGLTPS_SOURCE_SPLIT.json](I1_DGLTPS_SOURCE_SPLIT.json)獨立commit `469e1d458469dda9c55cd73d51ef3f298750f6e7` SHA `ad03a002ba84258b02301a431db295cb42e7dced2a568d4e6a755498679d3ab6`，含官方內4檔SHA、真九個member byte/CRC/路徑、精確4train/5test；在該commit前真9個XLSX全部未解/未讀。固定沿最初intended split，low/medium的sine/saw共四train、高全三＋低中Multi_step五test。其後只按主控許可開原README及low `Sawtooth.xlsx` `Sine_wave.xlsx` 兩個指定train成員；餘兩medium train及五test**七件XLSX一律未open/未解/未讀**，未將其當調參dev。
+
+原README SHA `2f7f4d24521e74306b2013fac11f42872fde25fb1e85b9cd8c76a592f8ec9731`，明確說1Hz、三種baseline泵設定0.45/0.9/1.35 L/h、兩stepper命令百分比（100%=6,400 pulses/一圈，非實測閥位/流量）、兩實測壓力transmitter PT1氣側上游及PT2液側下游（bar gauge，量程驗標0..3.5bar、作者殘差不確定性<0.5%FS）。作者寫13-bit整數reg但又列0..27648工業映射，後者非13-bit字的可能全域，不能據此偷偷設定更精確ADC真格/解析度；壓力已由作者轉成工程單位，不當真未測物理值。兩壓為同步PLC讀，README不提供足以核實同tick u/y先後或實際stepper到位延遲的時序證據，不把同步data列的控制命令當事先精確干預。未用表格內任意sheet名稱（例如Sine實sheet內部命名）當模型環境的phase/先驗。
+
+### 實源差異如實留存（不裁末筆）
+
+| 已合法開列的兩個low training XLSX | 來源原件 bytes／SHA | 真有值header、行數／Time_s |
+|---|---|---|
+| 1_Low_Flowrate/Sawtooth.xlsx | 71477／`592bb3224b84d8037f2db94f7786215a48cdbb6431c5533f1ec8e0da1adf7501` | 五欄、1201真數值列，0..1200每1s |
+| 1_Low_Flowrate/Sine_wave.xlsx | 73748／`14d4f9642aed2d5881e151aa438f778af1efc976d15184e68a6b5fc308d8aaa8` | 五欄、1201真數值列，0..1200每1s |
+
+五欄為原 `Time (s)`, `Pos_Gas (%)`, `Pos_Water (%)`, `Gas_Pressure (bar)`, `Water_Pressure (bar)`。兩者都只有一sheet；無非有限值、缺欄／重複時間、公式／macro或external link。既有本機Python與專案venv均無openpyxl，**純stdlib安全ZIP/XML parser**處理這兩個原件，限定小內部成員與總展開2MiB、先檢路徑與無DTD/entity、禁止formula和外連，不安裝軟體、未執行不可信內容。兩份真XLSX原始檔完整私存，兩個train合法取得合2402實數列，times均1s單調且各唯一；u全部0..100，真壓數值均在0..3.5bar已說明校準範圍。
+
+**README與原數據真差異**：文件稱各1200資料列、t0..1199；兩實檔均1201、t0..1200，真1200值存在且不刪尾，不灌造共10,800或10,809全資料列總數。另文件第三波形名 `Ascending_ramp.xlsx`，官方實際中央目錄名 `Multi_step.xlsx`；本split以實檔名固定持出，不從持出行推測是否實為ascending ramp或multistep。若後續真准開正式train/test，每run真實行數、初末ticks、合法窗口與暖身/尾成熟須據事前公開時序規則按實資料全留、不以README把合法行裁到1200。本輪不查其餘七件去補文件差異。
+
+### 有限可辨識資格（不擬合、不選模型或目標）
+
+只以兩合法源run的本地兩輸入u（%）及兩實壓y（bar）做有限代數rank/condition診斷：all paired rows同時、中心化SVD（秩容差 eps*max(N,d)*最大奇異值），**非以future target選inputs／擬合物理或預測模型**，其數字只說本觀察場的非冗餘。兩資料各1201行，不是假獨立自然1201次實驗；兩run形態不同。以下數字無任何持出標籤：
+
+| 指標 | Sawtooth low | Sine low |
+|---|---:|---:|
+| 兩u centered rank | 2/2 | 2/2 |
+| 兩u corr | −.00844342 | +.02984744 |
+| 兩u centered condition（原%刻度） | 2.398960 | 2.501140 |
+| gas/water真壓同值列 | 0 | 0 |
+| 兩y centered rank | 2/2 | 2/2 |
+| 兩y corr | .08487121 | .21502267 |
+| 兩y centered condition | 3.213426 | 4.366401 |
+| 兩y最弱正交axis RMS bar（s_min / √N） | .09665266 | .09759966 |
+| causal input Hankel [1,u_g(k−1)/100,u_w(k−1)/100,u_g(k−2)/100,u_w(k−2)/100] | 1199×5 rank5, cond263.570645 | 1199×5 rank5, cond95.014518 |
+| causal Hankel 四u欄各自中心及尺度化（僅資格診斷） | rank4 cond50.876052 | rank4 cond8.072244 |
+| causal設計加兩壓各兩過去lag/3.5 | 1199×9 rank9, cond649.375923 | 1199×9 rank9, cond147.382706 |
+| 全run合法已達壓力範圍gas／water bar | .7230084..1.711547／.8431142..1.407564 | .5343837..1.695565／.8491274..1.490483 |
+
+兩個嚴格過去input設計不跨run地堆疊2398×5 rank5、cond115.605994；不是full excitation或因果唯一可辨證明。近lag時間關聯明顯（特別saw的cond263/649），不可用rank=full偷宣稱良好conditioning，更高order未知。兩個真壓在這兩run並非相同、固定比例或精確仿射同一列（中心rank2，相關低），且在**假定作者校準量程3.5bar等於FS**的條件下，作者0.5%FS為.0175bar，兩壓最弱axis實變化約.097bar，超該估計量級。仍不是兩個sensor誤差統計獨立或壓力來源因果獨立的證明；沒有額外真精密獨立校準、同時擾動counterfactual。合法有限前置支持兩非冗餘時序目標的共享/獨立表示之後續可否證比較，不是說共享一定優、不把兩物理輸入的相異性稱為已辨全部動力學。未有模型參數、真target score、軌跡分桶調參或選rate；下一預登任何forecast必避同tick內命令/量測先後的不確定性，**最低保守可用以嚴格過去u/y，從當時合法資訊先封未來觀測**；依據若要使用同tick實u需另證順序。不能宣稱主動控制能力或外部施力。
+
+### 保管、准入限界
+
+真官方正常download 2.92s；兩限定low XML初覽與源數值資格各.16s（maxRSS35,432/38,284KiB，前置程序，不是train）。初始個檔403及metadata失敗仍保留；只先讀學術public metadata、不索求登入。不因工具互動自然時鐘而稱整段wall≤120s；正常程序在源預算內。真源所有4內件、outer與已固定split；私當前18件1,353,010B（不含本清冊），≤2MiB，最終清冊 SHA `0582fb037e628da6d2f416a5340ca9f7a616b9b89d897cbb3fc82105a1fa162b`，保留舊403清冊 `4b6460c8...`；原兩低XLSX真SHA如上，來源header receipt734B SHA `ce135e32fd2bda460be7d1be1523cde47e07f1705ec59b4f8197799a930d7886`，資格診斷7,892B SHA `a5fa7b4e13701bbdb72e718cf1689665612ed188f20e54221a6de61e642c82fc`。源ZIP與低檔原始碼、metadata/diagnostics皆Git忽略，公開只允來源及資格數字，不推原rows。嚴格兩allowed members已opened、其餘2train+5test members 0open，無訓無test、0模型fit、0真因果干預或預測成績。
+
+**現階段結果：SOURCE_PREFLIGHT_AVAILABLE_WITH_DOCUMENTED_DISCREPANCIES。** 403時點已由原正規Download All得到同官方hash真正解除，本低兩來源無空欄、上述有限兩路非退化/秩資格成立；README時界/第三波形與同tick排序/近共線風險明列。可由雙獨立審查及主控另裁是否用相連真兩輸入/兩壓的狹義共享/獨立表徵對照，**本收據不授實作、訓練、開剩餘train或持出**，不判共享優勢、因果學習、主動控制、跨設備、正式First Mind/Genesis。V02只工程、L07方法HOLD、全部原停止點維持，不反覆開新相近資料救分。
