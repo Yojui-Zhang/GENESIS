@@ -1,6 +1,6 @@
 # GENESIS
 
-[繁體中文](#zh) · [English](#en) · [Studio](docs/STUDIO.md) · [Roadmap](PROJECT_PLAN.md) · [License](#license)
+[繁體中文](#zh) · [English](#en) · [Studio](docs/STUDIO.md) · [Roadmap](PROJECT_PLAN.md) · [Sources / 研究取捨](docs/SOURCES.md) · [Handover / 交接](HANDOFF.md) · [License](#license)
 
 <a id="zh"></a>
 

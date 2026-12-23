@@ -1,0 +1,24 @@
+# 研究來源與取捨
+
+依倉庫中可追溯的研究紀錄整理。連結指向含原始出處、版本或試驗的決策文件。僅有提案或未留下紀錄的搜尋不算查證。下表是用途限制與再查條件，不授權新試驗、訓練或散布。
+
+| 來源與原判斷 | 採用範圍與理由 | 何時值得再查 |
+|---|---|---|
+| [Qwen3 Embedding](REUSE.md)、[Qwen4、llama.cpp](../TRAINING.md) | 前者限檢索候選，語意近似不足以決定相反操作。後者查離線教師流程，不綁正式運行 | 有未見指令、反向編輯與同成本基線 |
+| [DINOv2 / Transformers、Diffusers](REUSE.md) | R1a 局部重用前饋結構，不能推論整網收益。Diffusers 僅供條件及材質元件比較 | 跨域增益、負遷移或部署成本可實測 |
+| [TRELLIS.2、Household](R1B.md)、[Hunyuan3D、Objaverse](GEOMETRY_TEACHERS.md) | 稀疏結構與條件傳遞有固定來源。教師輸出有污染未知，客製授權或逐件來源不明不得直接混訓 | 有可核准的版本、授權和乾淨切分 |
+| [3DShape2VecSet、SparseFlex、Filigree3D、AnySurf、O-Voxel、VGGT](G2_DECISIONS.md)、[FaithC](ARCHITECTURE_LOCK.md) | 吸收稀疏、有向及局部求解思路。薄壁、斷件與開放面仍需獨立驗證，不整體替換 | 同量尺重現失效且新表示能隔離成因 |
+| [GSO](P0_DEPTH.md)、[GarmentCodeData](GARMENT_DATA.md)、[穿模](CONTACT.md) | 分用途驗深度、薄片、接觸。剛體水密不證明衣物合法 | 新拓撲、動姿或授權範圍改變 |
+| [glTF FlightHelmet、MikkTSpace](R2.md)、[LaFiTe](G2_DECISIONS.md) | 借材質與切線對照。R2a 否決貼圖格作唯一身份，分層材質仍須重打光驗證 | 跨姿勢身份或材質失配 |
+| [MuJoCo](REUSE.md)、[CoACD、UniRig](G2_DECISIONS.md)、[TetGen](WF3B_6B_PROTOCOL.md) | 求解、代理、綁骨和體網格各有適用域。不可取代精確接觸與提交閘門 | 有同場景代理誤差、尺度與授權證據 |
+| [Processes 1702、Materials 2740、Silverbox、Cascaded Tanks](A3_SOURCE_REVIEW.md) | 保留比較，缺目標跨環境配對或失效證據。R6 接觸也不能補足 | 取得獨立、可追蹤的跨環境正反例 |
+| [FlyWire、Effectome、Shiu LIF、FlyGym](COGNITION.md) | 借干預設計。連線不足以指定動態，資料權利有別，不納入受限圖與衍生權重 | 有獨立行為測量與明確權利 |
+| [Neural Episodic Control、DNC、DreamerV3](COGNITION.md)、[V-JEPA 2](REUSE.md)、[Alchemy 等反例](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R15/DECISION.md) | 作記憶、預測和因果介入對照。不能用腳本高分或全域真值證明自主性 | 私有感知下跨機制遷移能辨識差異 |
+| [誤導與評分](R4K.md)、[雙任務優先序](R4W.md)、[校準](R4Z_RESULTS.md) | 借錯誤修正與競爭任務設計，不把人類現象當代理達標理由 | 等預算下新增可否證的副任務或分布移轉 |
+| [Linux 資源](R5D_PROTOCOL.md)、[異機恢復](R5E_PROTOCOL.md)、[部署反例](R16/FINAL_REVIEW.md) | 分開看資源可見、隔離生效與重播一致。讀到容量不足以證明首動已受限 | 新隔離證據能改變原裁決 |
+
+## 維護方式
+
+1. 先用別名、資料集、作者或 DOI 搜尋，例如 `git grep -inE 'FlyWire|Effectome' -- docs '*.md'`。舊索引與封存原件見[歷史](../RESEARCH_HISTORY.md)。
+2. 同來源同問題更新原列。新決策只記來源連結及版本、權利範圍、問題、採用或否決理由、負例、重查條件及證據 SHA。若原協議已有明細，只連回原文。
+3. 沒有可改變決策的缺口就停。未核實保留未知；新證據推翻舊決策時保留舊 SHA。不另存論文副本、搜尋輸出、憑證或重複逐筆報告。

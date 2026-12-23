@@ -4,6 +4,8 @@
 
 [原始目標 MAB-1.1](docs/REQUIREMENTS.md) 定義成功，[唯一架構 AL-1.3 方案 G](docs/ARCHITECTURE_LOCK.md) 定義契約及正式升級順序。本頁依 §5、§6、§9–10 管執行先後、收件和停損。舊排程、分支回條、Dot 與 Gemini 建議均為證據，不另行派工。[雙方審查與取捨](docs/RESEARCH_DECISION.md) · [交接](HANDOFF.md) · [歷史實驗與恢復點](RESEARCH_HISTORY.md)
 
+**資源分配**　主控負責維護，Dot 與第二主機均未派工。恢復時依[交接分工](HANDOFF.md)在此登記單一工作項，先核對[來源與取捨](docs/SOURCES.md)。
+
 ## 一套世界，兩個必達終點
 
 - **M1** 在同題、同輸出與可比較成本下，盲評照片及影片的擬真度、細節、可控性、時間一致、重打光和多視角。競爭對象依需求版本化，工程預覽不能替代。
