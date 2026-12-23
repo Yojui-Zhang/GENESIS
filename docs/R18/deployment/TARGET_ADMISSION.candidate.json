@@ -1,0 +1,490 @@
+{
+  "schema": "genesis.static-pre-admission-design.v1",
+  "record_class": "static design and metadata only, no executable entry",
+  "outcome": "BLOCKED_BEFORE_RESERVATION",
+  "base_control": "8ecd358072fc9b24debb40570c4d7d832a2fd50a",
+  "unchanged_sealed_guard": "67b405bdeec40368fce3b66c03506060849555ec",
+  "real_geometry_attempts": {
+    "A": 0,
+    "C": 0
+  },
+  "data_transfer_bytes": 0,
+  "target_new_service_executions": 0,
+  "source_python_comparison": {
+    "distro_package_list_fingerprints": {
+      "libpython3.8-minimal:amd64": {
+        "version": "3.8.10-0ubuntu1~20.04.18",
+        "dpkg_list_sha256": "7f08502e7130fef49680514f050fc5ade6ca802b4e1e44df14079b33dafd33a3"
+      },
+      "libpython3.8-stdlib:amd64": {
+        "version": "3.8.10-0ubuntu1~20.04.18",
+        "dpkg_list_sha256": "d228c80cc7cbfae31cad405c90b195118a6b7f8b8727b1f9866c77f2fd36272b"
+      }
+    },
+    "scope": "Local source station only, not target authority. Only package-owned regular root-owned non-group/non-world-writable .py within /usr/lib/python3.8; no private paths or source code in the TSV.",
+    "source_envelope": {
+      "file": "SOURCE_PY38_ENVELOPE.tsv",
+      "sha256": "e859cf89ce73d09b966316ac3ac19f7fdbae96d5e0f7e9257eca93d2e19b1965",
+      "bytes": 67601,
+      "regular_python_files": 500,
+      "size_of_listed_files_bytes": 9753221,
+      "lexical_candidate_files": 251,
+      "lexical_candidate_bytes": 6406418,
+      "envelope_only_files": 249,
+      "envelope_only_bytes": 3346803,
+      "seed_modules": [
+        "encodings",
+        "encodings.ascii",
+        "encodings.aliases",
+        "encodings.utf_8",
+        "codecs",
+        "io",
+        "abc",
+        "_bootlocale",
+        "os",
+        "stat",
+        "posixpath",
+        "re",
+        "fractions",
+        "decimal",
+        "json",
+        "struct",
+        "hashlib",
+        "pathlib"
+      ],
+      "excluded_named_symlinks": [
+        "sitecustomize.py",
+        "_sysconfigdata__linux_x86_64-linux-gnu.py"
+      ],
+      "package_list_dynload_names_seen": 44,
+      "lexical_top_level_names_resolving_to_no_regular_package_source": 86,
+      "selection": "Parse only ast.Import/ast.ImportFrom anywhere in the registered sources; add package parents and package child modules if a named source exists. No module imports, dynamic loader or target execution. Conditional, platform and dead paths are over-counted; dynamic names, startup hooks and native extensions are not solved by this traversal.",
+      "serialization": "ASCII TSV, LF (including final newline); columns scope<TAB>package<TAB>path_relative_to_usr_lib_python3.8<TAB>unsigned_decimal_bytes<TAB>lowercase_sha256; regular paths sorted by case-sensitive codepoint. This commits source metadata not an identical target installation."
+    },
+    "selected_elf_evidence": [
+      {
+        "role": "interpreter_candidate",
+        "standard_name": "/usr/bin/python3",
+        "source_bytes": 5490456,
+        "source_sha256": "298a9e830ed52f36c299427565485d717d1ce0179c0597cc16560513eb780b06",
+        "direct_NEEDED": [
+          "libc.so.6",
+          "libpthread.so.0",
+          "libdl.so.2",
+          "libutil.so.1",
+          "libm.so.6",
+          "libexpat.so.1",
+          "libz.so.1"
+        ],
+        "interpreter": [
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "source_only": true
+      },
+      {
+        "role": "external_manager_client_candidate",
+        "standard_name": "/bin/systemctl",
+        "source_bytes": 996584,
+        "source_sha256": "ec3c1aa59f5047dacfdd00a90504e02557032bf4016f0d28799d95792e9005b1",
+        "direct_NEEDED": [
+          "libc.so.6",
+          "libselinux.so.1",
+          "liblzma.so.5",
+          "liblz4.so.1",
+          "libblkid.so.1",
+          "libgcrypt.so.20",
+          "libpthread.so.0",
+          "ld-linux-x86-64.so.2"
+        ],
+        "interpreter": [
+          "/lib64/ld-linux-x86-64.so.2"
+        ],
+        "source_only": true
+      },
+      {
+        "role": "external_only_timer_if_selected",
+        "standard_name": "/lib/x86_64-linux-gnu/librt.so.1",
+        "source_bytes": 35960,
+        "source_sha256": "fd90f6cc09dda34e0fefeaba5bc60533773c4240f9e7ef672c508b1d610c425e",
+        "direct_NEEDED": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "interpreter": [],
+        "source_only": true
+      },
+      {
+        "role": "external_only_filter_if_selected",
+        "standard_name": "/lib/x86_64-linux-gnu/libseccomp.so.2",
+        "source_bytes": 133568,
+        "source_sha256": "3cfdba390c07a1cdb4723838d70f8bab86bc1aad7be59277bbd02ec20177a28d",
+        "direct_NEEDED": [
+          "libc.so.6"
+        ],
+        "interpreter": [],
+        "source_only": true
+      },
+      {
+        "role": "external_witness_only_if_selected",
+        "standard_name": "/usr/lib/python3.8/lib-dynload/resource.cpython-38-x86_64-linux-gnu.so",
+        "source_bytes": 19360,
+        "source_sha256": "bc28a6c1b48b16809649843b2b8284745926f4251e44959bdd2ac61f38ba5b23",
+        "direct_NEEDED": [
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "interpreter": [],
+        "source_only": true
+      },
+      {
+        "role": "external_witness_only_if_selected",
+        "standard_name": "/usr/lib/python3.8/lib-dynload/_ctypes.cpython-38-x86_64-linux-gnu.so",
+        "source_bytes": 140592,
+        "source_sha256": "5a3d778a73935ee7308070b075edebc37a4b92e001bf7763189948f6a5c0a929",
+        "direct_NEEDED": [
+          "libffi.so.7",
+          "libdl.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "interpreter": [],
+        "source_only": true
+      },
+      {
+        "role": "science_extension_candidate",
+        "standard_name": "/usr/lib/python3.8/lib-dynload/_json.cpython-38-x86_64-linux-gnu.so",
+        "source_bytes": 78088,
+        "source_sha256": "ce55c5c4d54ec8b57b21ecb629a3e413c5a9f36a5892ef7bb9af19f995437d09",
+        "direct_NEEDED": [],
+        "interpreter": [],
+        "source_only": true
+      },
+      {
+        "role": "science_extension_candidate",
+        "standard_name": "/usr/lib/python3.8/lib-dynload/_hashlib.cpython-38-x86_64-linux-gnu.so",
+        "source_bytes": 41544,
+        "source_sha256": "23ad74970b21ea1bb1d9ff5c9ac16febe25337788135f2734416ac923508a5a5",
+        "direct_NEEDED": [
+          "libcrypto.so.1.1",
+          "libc.so.6"
+        ],
+        "interpreter": [],
+        "source_only": true
+      },
+      {
+        "role": "science_extension_candidate",
+        "standard_name": "/usr/lib/python3.8/lib-dynload/_decimal.cpython-38-x86_64-linux-gnu.so",
+        "source_bytes": 180568,
+        "source_sha256": "5084f03874f231292f7418df36739d0bd1acf0fb3534c5c0afc6ccb45fffdcad",
+        "direct_NEEDED": [
+          "libmpdec.so.2",
+          "libpthread.so.0",
+          "libc.so.6"
+        ],
+        "interpreter": [],
+        "source_only": true
+      }
+    ]
+  },
+  "current_target_baseline": {
+    "interpreter": {
+      "name": "/usr/bin/python3",
+      "bytes": 5494584,
+      "sha256": "de35a85b2458c22044088f27cfbd7278664f3c8a0ce13524a377cd720ff60537"
+    },
+    "manager_cli": {
+      "name": "/bin/systemctl",
+      "bytes": 996584,
+      "sha256": "013fb92b27df9cec7ab5cc4a10a967e08201a04991446181b7b1d06118ff46a8"
+    },
+    "source_of_existing_observation": "https://github.com/Yojui-Zhang/GENESIS/blob/8ecd358072fc9b24debb40570c4d7d832a2fd50a/docs/R18/deployment/SOURCE_DIFF.inventory.json",
+    "not_an_admission": true,
+    "extended_static_inventory": {
+      "status": "read-only scoped target metadata collected without invoking Python, manager payload, loader or science; no new fixture",
+      "package_version": "libpython3.8-minimal:amd64 and libpython3.8-stdlib:amd64 both 3.8.10-0ubuntu1~20.04.6",
+      "inventory_method": "Bytewise sorted logical relative path within /usr/lib/python3.8, TAB, decimal byte length, TAB, lowercase content SHA256, LF. Only the package-owned internal sysconfigdata alias is counted as a second logical name; no reading the external sitecustomize link, user sites, homes or pyc. Verify this normalization before comparing.",
+      "source_same_normalization": {
+        "pure": {
+          "n": 501,
+          "content_bytes": 9779055,
+          "index_sha256": "3270dcc7b97d71d97cc0da1e6568c43598a20f41fc5b4da90989e2e1b6af384c"
+        },
+        "encodings": {
+          "n": 123,
+          "content_bytes": 1428307,
+          "index_sha256": "10f74710809e068a005074d2257bf69b76610330650773241a0442366b099667"
+        },
+        "dso": {
+          "n": 44,
+          "content_bytes": 2748656,
+          "index_sha256": "09fb0132cc82b86da1ec10a8b0597e365de2ef4b217190c2d5364e0f34bb64c3"
+        },
+        "alias_count": 1,
+        "alias_role": "_sysconfigdata__linux_x86_64-linux-gnu.py",
+        "alias_target": "_sysconfigdata__x86_64-linux-gnu.py",
+        "alias_content_bytes": 25834,
+        "excluded": [
+          "sitecustomize.py"
+        ]
+      },
+      "target_same_normalization": {
+        "pure": {
+          "n": 501,
+          "content_bytes": 9762067,
+          "index_sha256": "2e17e7a9881fab965ccd349dce1884da1e941abce67f02b4ef9285024704b04c"
+        },
+        "encodings": {
+          "n": 123,
+          "content_bytes": 1428307,
+          "index_sha256": "10f74710809e068a005074d2257bf69b76610330650773241a0442366b099667"
+        },
+        "dso_envelope_not_allowlist": {
+          "n": 44,
+          "content_bytes": 2748592,
+          "index_sha256": "6258de412c2bf095c61ceb988bae198d48742155a57b2adf80e3fc7a252d7b7f"
+        }
+      },
+      "target_extensions": [
+        {
+          "name": "_ctypes",
+          "bytes": 140592,
+          "sha256": "04e8429c02192b580bb093e2ac58266dfde31e76e16fb99daf10ec79a3222099",
+          "meaning": "observer only if selected; libffi"
+        },
+        {
+          "name": "_json",
+          "bytes": 78088,
+          "sha256": "ee2b5ea83b4175ff9fdebcde0f732ba4366eb84f3ba461e22d872663e241d10b",
+          "meaning": "candidate optional accelerator, no DT_NEEDED"
+        },
+        {
+          "name": "_decimal",
+          "bytes": 180568,
+          "sha256": "0619d6652a27056be2adb181c5c054dc52c3f23aa2eaba5bdf31e020a4a7f387",
+          "meaning": "candidate science arithmetic; libmpdec"
+        },
+        {
+          "name": "_hashlib",
+          "bytes": 41544,
+          "sha256": "c172e1598fac905065e44c2427d17529e781983e5f0cfa6443ca1e61b4ddf503",
+          "meaning": "candidate SHA-256 provider; libcrypto"
+        },
+        {
+          "name": "resource",
+          "bytes": 19360,
+          "sha256": "5546a3f0c7c3000d0da1b0c6c3a09a43559e03bd86c2fc4314c52e3d7e350cca",
+          "meaning": "observer only if selected; pthread/libc"
+        }
+      ],
+      "target_elf_groups": {
+        "method": "Resolve PT_INTERP + transitive DT_NEEDED at named standard destinations, use authorized cache as a location hint, no loader/ldd/plugins execution. Hash lines using resolved standard realpath, TAB, decimal length, TAB, content SHA, LF, bytewise sorted; root groups overlap.",
+        "groups": [
+          {
+            "role": "Python",
+            "files": 9,
+            "content_bytes": 9567512,
+            "index_sha256": "9fff57c8dadffba6a83786797923549392a028640feea493e25646878f3cf83d"
+          },
+          {
+            "role": "Python plus _json,_decimal,_hashlib",
+            "files": 14,
+            "content_bytes": 13049896,
+            "index_sha256": "b93b16498a31ecd819d9e4614cf1f374eaab743d3a6c745770e3862229e2a5ee"
+          },
+          {
+            "role": "observer Python plus five extensions + rt/seccomp",
+            "files": 19,
+            "content_bytes": 13422792,
+            "index_sha256": "ebf48a86e4dcb5525e9cc5b89eb1230e9eb86c7d156ef76a9451a86695a3fa63"
+          },
+          {
+            "role": "systemctl",
+            "files": 12,
+            "content_bytes": 6093944,
+            "index_sha256": "ae5ddfd560bc7edd6cc39cb0680bf191e7709a8e0747ea1fa4ba92029828e216"
+          },
+          {
+            "role": "installed system manager on disk (not PID1 witness)",
+            "files": 36,
+            "content_bytes": 18338904,
+            "index_sha256": "8efb52b5e9f5526ed299252cbe09bfa8696f8482d2f2abe515f1a59dfcb31b30"
+          },
+          {
+            "role": "union, not sum",
+            "files": 48,
+            "content_bytes": 25864024,
+            "index_sha256": "7939edf094482710233c1046826d6125fbc8c07f29c3bdb7a382bf0df4539884"
+          }
+        ]
+      },
+      "manager_disk_only": {
+        "reported_version": "245.4-4ubuntu3.20",
+        "files": [
+          {
+            "name": "systemd",
+            "bytes": 1620224,
+            "sha256": "365b809a30b5d6b7efa338af2fc856e0beb190a4badbbe49fb91330335ea6e2c"
+          },
+          {
+            "name": "libsystemd-shared-245.so",
+            "bytes": 2454472,
+            "sha256": "5319785aa3864629134be2a726df1b706a2823b7a6cd4f14cad38156841af241"
+          }
+        ],
+        "live_confirmed": false,
+        "reason": "Ordinary target account could not read /proc/1/exe. A matching filename or disk package cannot bind the executing manager."
+      },
+      "pending": [
+        "actual worker wrapper and independent source review",
+        "immutable origins including namespace/resolution and allowed runtime conditional paths",
+        "live manager build/schema, complete external attribution, pre-t0 parent controls",
+        "real aggregate 30s reclaim and 8MiB full/cumulative writes"
+      ],
+      "target_cgroup_negative": {
+        "reported_kernel": "5.15.0-67",
+        "kernel_config_sha256": "236d1bf241129bc341a3a935d9bc6560aa680182a87b9bff298281eaf0e592af",
+        "observed_config": {
+          "CONFIG_MEMCG": "y",
+          "CONFIG_MEMCG_KMEM": "y",
+          "CONFIG_MEMCG_SWAP": "y"
+        },
+        "queried_ancestors": {
+          "aliases": [
+            "memory controller root",
+            "system.slice"
+          ],
+          "use_hierarchy": 1,
+          "memory_limit_bytes_as_decimal": "9223372036854771712",
+          "memsw_limit_bytes_as_decimal": "9223372036854771712",
+          "kmem_limit_bytes_as_decimal": "9223372036854771712",
+          "kmem_current_and_peak_nonzero": true,
+          "move_charge_at_immigrate": 0
+        },
+        "system_slice_manager": {
+          "Delegate": "no",
+          "Memory": "infinity",
+          "Swap": "infinity",
+          "TasksMax": "infinity"
+        },
+        "proposed_named_project_parent": {
+          "memory_cpu_pids_paths_and_named_unit": "not found at the authorized specific locations",
+          "not_a_system_wide_absence_claim": true
+        },
+        "conclusion": "Kernel support and non-zero kmem charging are not evidence of complete job attribution or a prelimited private parent. No service was started; do not change shared ancestors."
+      }
+    }
+  },
+  "required_runtime_allowlist": {
+    "primary_worker_sources": [
+      "fixed future data-only dispatcher (not present)",
+      "immutable reviewed measure.py",
+      "explicitly retained case.py scientific functions/thresholds"
+    ],
+    "direct_scientific_modules": [
+      "sys",
+      "os",
+      "pathlib",
+      "hashlib",
+      "json",
+      "struct",
+      "zlib",
+      "fractions",
+      "re"
+    ],
+    "startup": "Explicit x86_64 CPython binary and loader, LC_ALL/LANG=C with explicit UTF-8 policy, -I -B -S, exact stdlib/lib-dynload/script roots; pin UTF-8 and legal JSON codec family paths; pin or explicitly exclude PY38 zip, site customization, namespace package discovery, preloaded .pyc and frozen bootstrap ABI.",
+    "native": "Only preregistered role-specific builtins, extensions and full static plus conditional transitive ELFs by name, byte length, SHA, mode and resolution. Source station .so hashes are comparisons only; package ownership/DT_NEEDED alone does not prove actual target loads.",
+    "ambient_forbidden": [
+      "site/user site, sitecustomize/usercustomize, .pth, unsealed .pyc or .zip",
+      "ambient PYTHON*, LD_*, dynamic DLL search in cwd, user plugins or package installers",
+      "unlisted native extensions/ELFs, mutable outside mounts, private homes/venvs",
+      "manager socket, cgroups, /proc, unrestricted devices/network or child creation for the pure meter worker"
+    ],
+    "unresolved": "A missing mandatory import, conditional fallback, alias, feature or correct output causes STOP/UNKNOWN; never fix by widening mounts on demand."
+  },
+  "control_contract": {
+    "states": [
+      "preexisting_generic_provision_only",
+      "t0_first_case_specific_action_and_nonrenewable_reservation",
+      "external_attestation_precedes_start_of_any_candidate_code",
+      "material_identity_and_ELF_resolution",
+      "fine_positive_must_be_persisted",
+      "A_reserve_exec_native_validate_or_stop",
+      "C_reserve_exec_native_validate_or_stop",
+      "final_interval_and_full_receipt",
+      "reap_and_make_receipt_retrievable_before_deadline"
+    ],
+    "single_arm_policy": "B identity only; independent exec evidence, completion and validation are separate; no retry or switch of mode; pre-reservation denial leaves A/C 0/2.",
+    "formal_limits": {
+      "cpu_count": 1,
+      "work_threads_per_process": 1,
+      "whole_tree_bytes": 536870912,
+      "total_new_artifacts_bytes": 8388608,
+      "whole_batch_monotonic_seconds": 30,
+      "threshold_percent": 5
+    },
+    "admission_object_check": "TARGET_ADMISSION.schema.json; even a syntactically valid fully populated manifest is not authorization. Q/I and controller adjudicate its evidence.",
+    "candidate_partitions": {
+      "original_AS": {
+        "supervisor_AS_MiB": 64,
+        "at_most_one_serial_child_AS_MiB": 384,
+        "all_residual_job_specific_bytes_at_most_MiB": 64,
+        "verified": false
+      },
+      "alternative_v1": {
+        "prelimited_ancestor_memory_and_memsw_each_MiB": 384,
+        "job_file_page_overflow_MiB": 64,
+        "other_attributable_outside_MiB": 64,
+        "prior_43_roles_4KiB_pages_per_inode_bytes": 23326720,
+        "remaining_second_partition_bytes": 43782144,
+        "illustrative_page_table_bytes_if_additional_assumptions": 11833344,
+        "assumptions": "Only the stated Q example: 3 address spaces, 384 MiB, q<=128; architecture, mapping fragmentation and kernel subtotal not established at this target.",
+        "verified": false
+      },
+      "write_MiB": {
+        "fixed_native_output_and_temp": 3,
+        "cumulative_local_receipt_slots": 1.5,
+        "independent_retrievable_receipt": 0.5,
+        "all_other_metadata_and_logs": 3,
+        "verified": false
+      },
+      "time_wording": "Controlled platform and explicit fault model, a priori monotonic watchdog/early abort and provable containment of normal cleanup/receipt. No universal arbitrary-power-failure WCET claim; actual deadline miss, incomplete receipt or unreaped workload is failure, not retry."
+    }
+  },
+  "unlocked_actions": [],
+  "decision": "No target science wrapper or administrative provider with a proven complete boundary has been deployed; do not transfer the 27 missing objects, run F03, or start an arm.",
+  "independent_review": {
+    "model": "AGY Gemini Neon (Low)",
+    "terms": "OAuth, plan/sandbox/strict, empty directory, extra credits disabled, no API key, abstract public question only",
+    "model_turns": 1,
+    "status": "SUCCESS",
+    "cli_receipt_elapsed_s": "16.662515829",
+    "outer_elapsed_s": "19.0919",
+    "scientific_evidence": false
+  },
+  "only_next_step": {
+    "name": "Static official v245/target-build review for a dedicated EMPTY parent, before any administrative reservation",
+    "no_present_activation": true,
+    "prerequisites": [
+      "Official v245 and the actual target build support the chosen truly zero-payload transient slice interface; no implicit executable, reload, enable or host-global controller changes.",
+      "Authority and cgroup identity tie the empty private subtree to this project; empty member and descendant lists, root limits for memory+memsw/use_hierarchy, effective CPU/tasks controls and scoped rollback can be verified, with no change to any ancestor.",
+      "A fresh one-use administrative record and independent time/space/cleanup ceilings are reviewed first; case and previous fixture budgets do not apply."
+    ],
+    "stop_if_missing": "Unsupported or ambiguous empty-slice semantics, lazy cgroup materialization requiring a payload, unverified live manager, unproven effective restriction, permission failure, any global or parent side effect, inability to prebound the administrative attempt or reclaim -> stop without provisioning.",
+    "only_after_separate_approval": "One project-only empty parent configuration and independent readback/recovery; no payload, numerical arm, guard, F03, or asset transfer.",
+    "scope_of_future_receipt": "one partial first-birth precondition only, not proof of total memory/writes/deadline/runtime or scientific admission",
+    "official_v245": {
+      "method": "StartTransientUnit, new single-label project .slice child of existing root, fail job mode, no auxiliary units or payload",
+      "collision_check": "Actual manager state, all applicable real hierarchies, references, jobs, members and descendants must be checked first. unit_is_pristine and fail mode do not guarantee a fresh name.",
+      "side_effect_stop": "Legacy root/sibling controller masks must already be realized; if absence of sibling/ancestor changes cannot be proven, NO-CREATE. No sharing-private-file inspection or host-global writes.",
+      "readback": "start can ignore realize errors: inspect actual controllers. On v1 the manager memory setting does not itself prove memsw. Only a separately approved single empty project leaf may be set/read by an entitled party. CPU quota is not affinity.",
+      "recovery": "Only StopUnit on the verified empty project invocation, check all real cgroups and transient/runtime artifacts gone. An unexpected member or object means do not stop someone else's unit.",
+      "references": [
+        "https://github.com/systemd/systemd/blob/v245/src/core/slice.c#L205-L231",
+        "https://github.com/systemd/systemd/blob/v245/src/core/dbus-manager.c#L784-L902",
+        "https://github.com/systemd/systemd/blob/v245/src/core/cgroup.c#L1172-L1210",
+        "https://github.com/systemd/systemd/blob/v245/src/core/cgroup.c#L2122-L2184",
+        "https://github.com/systemd/systemd/blob/v245/src/core/unit.c#L4660-L4673"
+      ]
+    }
+  }
+}

@@ -2,6 +2,10 @@
 
 以下保留 9ebb52c 的歷史記錄，含當時的指令、排序與預算，均不構成現行派工。回到[唯一執行排程](PROJECT_PLAN.md)。
 
+## 新增復原點 · R18-D 目標套件靜態範圍，空父界待查
+
+[套件與分工、資源邊界及空父界唯一交接](docs/R18/deployment/TARGET_ADMISSION.md)。兩站各有 501 個 Python 純檔邏輯角色，只有 123 個 encodings 的整份清單已證相同；不能由此推論其餘全不同或已啟動。目標 48 個靜態 ELF 聯集不等於實際載入。未見目標具名預設有限父群；正式 R18-D 0/2。只准先按 v245 核對無 payload、無共享副作用的空父群機制，有權、可回復且獨立行政上限另准才做一次。
+
 ## 新增復原點 · R18-D 兩站部署差集，未搬件
 
 [兩站逐項清單、三方異議與主控決議](docs/R18/deployment/SOURCE_DIFF.md)。來源43角色／37種內容，目標10個庫檔位元相同；授權定點未見33角色／27種內容（16,274,997 B）。[F01 負例](https://github.com/Yojui-Zhang/GENESIS/blob/14fea64bc71eced86d691a4ad1fcb43bf3a4576b/docs/R18/deployment/F01.md)及[F02 正控](https://github.com/Yojui-Zhang/GENESIS/blob/6d16d1143a5f3fab58845502482408cc5f6bd7ef/docs/R18/deployment/F02.md)各自封存。只續目標相依與資源邊界靜態審查；沒有搬運、安裝、預約或數值，A/C 仍 0/2。

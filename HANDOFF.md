@@ -2,11 +2,11 @@
 
 先讀 [工作指引](AGENTS.md) → [唯一執行排程](PROJECT_PLAN.md) → [AL-1.3](docs/ARCHITECTURE_LOCK.md) → [審查裁決](docs/RESEARCH_DECISION.md)。本頁只描述當前交件，完成後回主控，不另立路線。
 
-## 目前交接：R18-G2-D 第 0 列「目標部署靜態審查」
+## 目前交接：R18-D 只先核可回復的空父群
 
-先讀[兩站差集與主控回條](docs/R18/deployment/SOURCE_DIFF.md)、[原數值不入場裁決](docs/R18/DIAGNOSTIC_REVIEW.md)與[單次非幾何 F02 見證](https://github.com/Yojui-Zhang/GENESIS/blob/6d16d1143a5f3fab58845502482408cc5f6bd7ef/docs/R18/deployment/F02.md)。原件43個角色中，10個目標定點位元相符；其餘差33個角色、27種內容。另有 Python 和 systemctl 內容不相同。環境查證不是實驗，沒有搬件或重發 F02，A/C 均未預約／啟動，粗體積 UNKNOWN。
+[兩站差集](docs/R18/deployment/SOURCE_DIFF.md)與[目標部署靜態草案、來源／目標閉包、三方反駁](docs/R18/deployment/TARGET_ADMISSION.md)已記。Python 套件來源上界、目標原生庫的靜態關係、科學與管理責任分界可供審查；還不是可執行的完整環境。原 guard 保持封閉，無傳檔，A/C 各未預約、未執行，粗體積 UNKNOWN。
 
-**可做的唯一下一步：** 用目標已有版本列清最小解譯器／標準庫／原生擴充／動態載入／管理器依賴與唯讀來源，事前審查已受限的父群和獨立外證如何涵蓋啟動、共享／cache、正式預檢、所有寫點、收據交接與全部回收。全樹 512 MiB（v1 可另審 RAM+swap 合計，並非零交換）、1 CPU／1 緒、整批 30 秒、全部新產物 8 MiB 和原 5% 判準不動。封版 guard 保持關閉。只有具體入場路徑、權限及獨立管理預算均可證，才把27種差件另交主控審是否私有部署；此時不搬檔、不改共享系統，無數值／F03。A3 有實質獨立新來源才另裁，不派其他列。
+**唯一下一步**是核對目標 systemd 245 的官方實作／已裝建置和有權介面：能否不帶 payload，在本專案專屬且空的 subtree 設定、獨立讀回 memory+memsw／hierarchy／CPU／tasks，並復原。若需改祖先、共享控制器、swap、其他服務、永久 unit 或 daemon-reload，或不能證實管理器身分、零工作程序、獨立行政時空上限及清理，就停止且不建置。只有主控另核上述機制、權限及獨立額度，才容許一次空父群的設定／讀回／回收。不啟任何 worker 或探針，不是 F03；不搬 27 份原件。即使得到空父界證據，亦僅補起點前界，不解除全樹歸屬、8 MiB 全寫入、30 秒含收據清理、原 43 角色及其他科學門檻。
 
 ## A3 暫停點 · 非本批派工
 

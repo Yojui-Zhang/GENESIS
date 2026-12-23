@@ -1,0 +1,721 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "R18 target administrative evidence candidate, NOT a launch or approval",
+  "description": "Public record shape for a future separate reviewed deployment. Null/missing proof must remain BLOCKED; cross-field inequalities, valid ownership, provenance and semantics require independent review. No credentials belong in this record. A valid memory-partition field can use the v1 parent, the original supervisor/child AS alternative or an independently proven equivalent. Admission reviewers still check the disjoint partition sum, first-action coverage, CPU execution policy, cumulative artifact sum, and deadline; JSON Schema validation alone cannot do so.",
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "sealed-file",
+            "signed-provider-statement",
+            "trusted-static-record",
+            "independent-derivation",
+            "observed-counterexample"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "issuer_role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "coverage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "kind",
+        "sha256",
+        "issuer_role",
+        "subject",
+        "coverage"
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "MISSING",
+            "CONTRADICTED",
+            "EVIDENCE_PRESENT"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 640
+        }
+      },
+      "required": [
+        "state",
+        "evidence",
+        "reason"
+      ]
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "phase": {
+          "enum": [
+            "worker",
+            "native-A-or-C",
+            "observer",
+            "manager",
+            "kernel-interface",
+            "immutable-reference"
+          ]
+        },
+        "virtual_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "mode": {
+          "type": "string",
+          "pattern": "^0[0-7]{3}$"
+        },
+        "alias_resolution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "mutability_evidence": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_authority": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "may_execute": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "role",
+        "phase",
+        "virtual_path",
+        "sha256",
+        "byte_length",
+        "origin",
+        "mode",
+        "alias_resolution",
+        "mutability_evidence",
+        "source_authority",
+        "may_execute"
+      ]
+    },
+    "amount": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "max_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "proof_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "role",
+        "max_bytes",
+        "proof_sha256"
+      ]
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "clock_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "t0_definition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "hard_stop_and_reap_bound_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "receipt_retrievable_bound_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "timeout_evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "clock_id",
+        "t0_definition",
+        "hard_stop_and_reap_bound_ns",
+        "receipt_retrievable_bound_ns",
+        "timeout_evidence_sha256"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "record": {
+      "const": "R18-target-pre-admission"
+    },
+    "disposition": {
+      "enum": [
+        "BLOCKED",
+        "ELIGIBLE_FOR_INDEPENDENT_REVIEW_ONLY"
+      ]
+    },
+    "immutable_base": {
+      "const": "67b405bdeec40368fce3b66c03506060849555ec"
+    },
+    "candidate_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "provider_build": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "case_profile": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "arm_scope": {
+      "const": "original A and C at most once; B identity only"
+    },
+    "authorization_to_execute": {
+      "const": false
+    },
+    "runtime_files": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8192,
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "module_and_soname_graph_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "proofs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reservationAuthority": {
+          "$ref": "#/$defs/check"
+        },
+        "immutableSourceAndRoleSeal": {
+          "$ref": "#/$defs/check"
+        },
+        "pythonStartupAndImports": {
+          "$ref": "#/$defs/check"
+        },
+        "nativeResolutionAndNoHiddenLoads": {
+          "$ref": "#/$defs/check"
+        },
+        "managerBuildAnd245Schema": {
+          "$ref": "#/$defs/check"
+        },
+        "payloadReadWriteAndDeviceFence": {
+          "$ref": "#/$defs/check"
+        },
+        "allTaskMemoryAndOutsideAttribution": {
+          "$ref": "#/$defs/check"
+        },
+        "oneCpuAndNoParallelWorkers": {
+          "$ref": "#/$defs/check"
+        },
+        "completeAllWriteLedger": {
+          "$ref": "#/$defs/check"
+        },
+        "clockDeadlineAndIrrevocableReclaim": {
+          "$ref": "#/$defs/check"
+        },
+        "retrievableReceiptWithinDeadline": {
+          "$ref": "#/$defs/check"
+        },
+        "unchangedScientificOrderingAndThreshold": {
+          "$ref": "#/$defs/check"
+        },
+        "independentAuthorityAndReview": {
+          "$ref": "#/$defs/check"
+        },
+        "memoryBoundaryFromFirstAction": {
+          "$ref": "#/$defs/check"
+        }
+      },
+      "required": [
+        "reservationAuthority",
+        "immutableSourceAndRoleSeal",
+        "pythonStartupAndImports",
+        "nativeResolutionAndNoHiddenLoads",
+        "managerBuildAnd245Schema",
+        "payloadReadWriteAndDeviceFence",
+        "allTaskMemoryAndOutsideAttribution",
+        "oneCpuAndNoParallelWorkers",
+        "completeAllWriteLedger",
+        "clockDeadlineAndIrrevocableReclaim",
+        "retrievableReceiptWithinDeadline",
+        "unchangedScientificOrderingAndThreshold",
+        "independentAuthorityAndReview",
+        "memoryBoundaryFromFirstAction"
+      ]
+    },
+    "memory_partition": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strategy",
+            "effective_ancestor_memory_bytes",
+            "effective_ancestor_memsw_bytes",
+            "hierarchy",
+            "birth_inside_ancestor_evidence",
+            "external_disjoint_components",
+            "charge_boundary_sha256"
+          ],
+          "properties": {
+            "strategy": {
+              "const": "v1_parent_and_disjoint_outside"
+            },
+            "effective_ancestor_memory_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 536870912
+            },
+            "effective_ancestor_memsw_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 536870912
+            },
+            "hierarchy": {
+              "const": 1
+            },
+            "birth_inside_ancestor_evidence": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "external_disjoint_components": {
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "$ref": "#/$defs/amount"
+              }
+            },
+            "charge_boundary_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strategy",
+            "supervisor_hard_AS_max_bytes",
+            "single_child_hard_AS_max_bytes",
+            "simultaneously_active_children_max",
+            "further_children_or_threads",
+            "before_birth_and_nonraise_proof_sha256",
+            "external_disjoint_components",
+            "charge_boundary_sha256"
+          ],
+          "properties": {
+            "strategy": {
+              "const": "supervisor_AS_plus_one_serial_child_and_residual"
+            },
+            "supervisor_hard_AS_max_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 67108864
+            },
+            "single_child_hard_AS_max_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 402653184
+            },
+            "simultaneously_active_children_max": {
+              "const": 1
+            },
+            "further_children_or_threads": {
+              "const": false
+            },
+            "before_birth_and_nonraise_proof_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "external_disjoint_components": {
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "$ref": "#/$defs/amount"
+              }
+            },
+            "charge_boundary_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strategy",
+            "mechanism",
+            "demonstrated_whole_job_upper_bytes",
+            "independent_coverage_and_prebirth_proof_sha256",
+            "external_disjoint_components",
+            "charge_boundary_sha256"
+          ],
+          "properties": {
+            "strategy": {
+              "const": "independently_proved_equivalent"
+            },
+            "mechanism": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "demonstrated_whole_job_upper_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 536870912
+            },
+            "independent_coverage_and_prebirth_proof_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "external_disjoint_components": {
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "$ref": "#/$defs/amount"
+              }
+            },
+            "charge_boundary_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      ]
+    },
+    "write_partition": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cumulative_worker_and_scratch": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "$ref": "#/$defs/amount"
+              }
+            },
+            "cumulative_admin_log_meta_and_receipt": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 256,
+              "items": {
+                "$ref": "#/$defs/amount"
+              }
+            },
+            "allocation_boundary_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "cumulative_worker_and_scratch",
+            "cumulative_admin_log_meta_and_receipt",
+            "allocation_boundary_sha256"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clock": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/clock"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "validation_order": {
+      "const": "preflight; durable fine control; reserve A; certify A; reserve C; certify C; recover and hand off"
+    },
+    "result": {
+      "const": "not a scientific result"
+    }
+  },
+  "required": [
+    "record",
+    "disposition",
+    "immutable_base",
+    "candidate_revision",
+    "provider_build",
+    "case_profile",
+    "arm_scope",
+    "authorization_to_execute",
+    "runtime_files",
+    "module_and_soname_graph_sha256",
+    "proofs",
+    "memory_partition",
+    "write_partition",
+    "clock",
+    "validation_order",
+    "result"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "ELIGIBLE_FOR_INDEPENDENT_REVIEW_ONLY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "runtime_files": {
+            "minItems": 1
+          },
+          "module_and_soname_graph_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "memory_partition": {
+            "type": "object"
+          },
+          "write_partition": {
+            "type": "object"
+          },
+          "clock": {
+            "type": "object"
+          },
+          "proofs": {
+            "properties": {
+              "reservationAuthority": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "immutableSourceAndRoleSeal": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "pythonStartupAndImports": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "nativeResolutionAndNoHiddenLoads": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "managerBuildAnd245Schema": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "payloadReadWriteAndDeviceFence": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "allTaskMemoryAndOutsideAttribution": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "oneCpuAndNoParallelWorkers": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "completeAllWriteLedger": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "clockDeadlineAndIrrevocableReclaim": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "retrievableReceiptWithinDeadline": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "unchangedScientificOrderingAndThreshold": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "independentAuthorityAndReview": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "memoryBoundaryFromFirstAction": {
+                "properties": {
+                  "state": {
+                    "const": "EVIDENCE_PRESENT"
+                  },
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
