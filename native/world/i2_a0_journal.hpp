@@ -92,6 +92,20 @@ public:
         require(!fs::is_symlink(path) && (resume ? fs::is_regular_file(path) : !fs::exists(path)),"invalid DB mode");
         open(!resume);if(resume)replay();
     }
+    // E04: commit private prequential forecasts at a closed physical parent BEFORE the
+    // separate step that executes their committed motor command and could create the target.
+    void sealForecast(int now,int motor,bool deliver) {
+        sqlite3* d=writer.get();sql(d,"BEGIN IMMEDIATE");
+        try {
+            auto e=head(d);int count_before=count(d);
+            gate(e.tick==now&&now>0&&now%2&&now<=31&&Schedule::sample(now-1),"BAD_FORECAST_PARENT");
+            auto wire=B::fromHex(bytes(word(sensor(now-1,now),"wire_hex")));
+            if(!deliver)wire.replace(8,4,u32(uint32_t(-1)));
+            channel.forecast(d,c,e,wire,motor);
+            require(head(d).chain==e.chain&&count(d)==count_before,"forecast moved physics");
+            sql(d,"COMMIT");
+        }catch(...){if(!sqlite3_get_autocommit(d))sql(d,"ROLLBACK");throw;}
+    }
     // E02: immutable private-only append at the exact existing physical head. No new clock tick.
     // seal uses the same scheduled A0 sensor that ordinary read-only sense exposes to its owner.
     // No full-state object, arbitrary history or database is passed to the research actor.
