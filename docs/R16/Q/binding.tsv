@@ -1,0 +1,11 @@
+case_id	expected	actual	reused	reason
+same	REUSE	REUSE	1	same_valid_interval
+view	REUSE	REUSE	1	same_valid_interval
+goal	RECOMPUTE	RECOMPUTE	1	recompute_new_target_from_interval
+mesh	INVALIDATE	INVALIDATE	0	changed_mesh
+axis	INVALIDATE	INVALIDATE	0	changed_axis
+scale	INVALIDATE	INVALIDATE	0	changed_scale
+coverage	INVALIDATE	INVALIDATE	0	changed_cover
+calibration	INVALIDATE	INVALIDATE	0	changed_calibration
+expired	INVALIDATE	INVALIDATE	0	outside_valid_period
+reader	DENY	DENY	0	no_read_authority

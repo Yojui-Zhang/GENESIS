@@ -1,0 +1,9 @@
+binding_rows=10/10
+reusable_interval_fresh_replay=3/3 (PASS PASS FAIL)
+invalidated_future_uses=6/6
+unauthorized_reads_denied=1/1
+additional_object_foredate_denied_reader_controls=3/3
+widened_error_comparisons=24/24 (contract+exact)
+unsound_reuse=0
+uncovered_hidden_notch=UNKNOWN
+physical_sensor_certification=NOT_TESTED
