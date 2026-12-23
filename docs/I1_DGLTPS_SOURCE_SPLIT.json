@@ -1,0 +1,127 @@
+{
+  "doi": "10.17632/r92bsc5ksw.2",
+  "download_all_url": "https://data.mendeley.com/public-api/zip/r92bsc5ksw/download/2",
+  "files": [
+    {
+      "bytes": 188963,
+      "filename": "1_Low_Flowrate.zip",
+      "official_sha256": "e4092706ff4f233597e95ba5644e1f02f15bf19224f660746dc83d9fffaaeabe",
+      "source_file_id": "3edebdd6-c081-4cac-89fe-79f811745b5a"
+    },
+    {
+      "bytes": 171976,
+      "filename": "2_Medium_Flowrate.zip",
+      "official_sha256": "9e5dbcd0f29f9fc828916559217e5da420674122984f796113de1712a7247c78",
+      "source_file_id": "48125783-6775-4efd-899d-ac5354fde272"
+    },
+    {
+      "bytes": 167198,
+      "filename": "3_High_Flowrate.zip",
+      "official_sha256": "d714a3abaa07555b35c5ae3cf7220925176302de766beb1346215a040b86dd0f",
+      "source_file_id": "529975dd-57ed-401f-a8bb-c0e545e5d180"
+    },
+    {
+      "bytes": 2413,
+      "filename": "README.txt",
+      "official_sha256": "2f7f4d24521e74306b2013fac11f42872fde25fb1e85b9cd8c76a592f8ec9731",
+      "source_file_id": "b645d3c1-1d0d-4781-b3c4-4f8fd9cb4919"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "members": [
+    {
+      "archive": "1_Low_Flowrate.zip",
+      "bytes": 51353,
+      "compressed_bytes": 48752,
+      "crc32": "280202b5",
+      "member": "1_Low_Flowrate/Multi_step.xlsx",
+      "preflight_allowed": false,
+      "split": "test"
+    },
+    {
+      "archive": "1_Low_Flowrate.zip",
+      "bytes": 71477,
+      "compressed_bytes": 68629,
+      "crc32": "ba0a593c",
+      "member": "1_Low_Flowrate/Sawtooth.xlsx",
+      "preflight_allowed": true,
+      "split": "train"
+    },
+    {
+      "archive": "1_Low_Flowrate.zip",
+      "bytes": 73748,
+      "compressed_bytes": 70780,
+      "crc32": "9c9155b5",
+      "member": "1_Low_Flowrate/Sine_wave.xlsx",
+      "preflight_allowed": true,
+      "split": "train"
+    },
+    {
+      "archive": "2_Medium_Flowrate.zip",
+      "bytes": 51903,
+      "compressed_bytes": 49278,
+      "crc32": "3e9d85c7",
+      "member": "2_Medium_Flowrate/Multi_step.xlsx",
+      "preflight_allowed": false,
+      "split": "test"
+    },
+    {
+      "archive": "2_Medium_Flowrate.zip",
+      "bytes": 77876,
+      "compressed_bytes": 71436,
+      "crc32": "f58dcaf5",
+      "member": "2_Medium_Flowrate/Sawtooth.xlsx",
+      "preflight_allowed": false,
+      "split": "train"
+    },
+    {
+      "archive": "2_Medium_Flowrate.zip",
+      "bytes": 53269,
+      "compressed_bytes": 50436,
+      "crc32": "d64640f1",
+      "member": "2_Medium_Flowrate/Sine_wave.xlsx",
+      "preflight_allowed": false,
+      "split": "train"
+    },
+    {
+      "archive": "3_High_Flowrate.zip",
+      "bytes": 53650,
+      "compressed_bytes": 50532,
+      "crc32": "6a5152d7",
+      "member": "3_High_Flowrate/Multi_step.xlsx",
+      "preflight_allowed": false,
+      "split": "test"
+    },
+    {
+      "archive": "3_High_Flowrate.zip",
+      "bytes": 69899,
+      "compressed_bytes": 67381,
+      "crc32": "81ba3700",
+      "member": "3_High_Flowrate/Sawtooth.xlsx",
+      "preflight_allowed": false,
+      "split": "test"
+    },
+    {
+      "archive": "3_High_Flowrate.zip",
+      "bytes": 50944,
+      "compressed_bytes": 48475,
+      "crc32": "9878b386",
+      "member": "3_High_Flowrate/Sine_wave.xlsx",
+      "preflight_allowed": false,
+      "split": "test"
+    }
+  ],
+  "official_metadata_sha256": "a04d09bb3138f5529508f6d412e2bfad069d105700765fff733a12b9a23fcdb3",
+  "outer_zip_bytes": 529843,
+  "outer_zip_sha256": "4de1ae9b344b69e7a6b52efbf006c9c9ed95ab1b4747f3d22a152dc1bf011f36",
+  "schema": "GENESIS.dgltps-v2.split.v1",
+  "source": "DGLTPS experimental system identification v2",
+  "split_basis": "Previously intended run-level split committed before any ZIP member access. Exact actual nested ZIP central paths only; all nine XLSX unopen prior to this freeze. No training or test data. Only the two low-flow designated training members allowed source preflight.",
+  "split_counts": {
+    "members_opened_before_split": 0,
+    "test": 5,
+    "train": 4,
+    "train_preflight_allowed": 2
+  },
+  "url": "https://data.mendeley.com/datasets/r92bsc5ksw/2"
+}
