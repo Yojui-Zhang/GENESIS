@@ -88,6 +88,30 @@ public:
         require(!fs::is_symlink(path) && (resume ? fs::is_regular_file(path) : !fs::exists(path)),"invalid DB mode");
         open(!resume);if(resume)replay();
     }
+    // E02: immutable private-only append at the exact existing physical head. No new clock tick.
+    // seal uses the same scheduled A0 sensor that ordinary read-only sense exposes to its owner.
+    // No full-state object, arbitrary history or database is passed to the research actor.
+    void privateAppend(const J& request) {
+        sqlite3* d=writer.get();sql(d,"BEGIN IMMEDIATE");
+        try {
+            const Event before=head(d);const int n=count(d);
+            c.binding(request);gate(before.tick==5&&integer(request,"parent")==before.rev&&
+                bytes(word(request,"parent_chain"))==before.chain,"BAD_PRIVATE_PARENT");
+            const auto phase=word(request,"phase");
+            B raw;
+            if(phase=="seal"){
+                fields(request,{"phase","actor_id","asset_id","body_id","sensor_id","parent","parent_chain"});
+                J rec=sensor(4,before.tick);gate(rec["available_tick"].asInt()==5,"PRIVATE_NOT_READY");
+                raw=B::fromHex(bytes(word(rec,"wire_hex")));
+            }else {
+                gate(phase=="teach","BAD_PRIVATE_PHASE");
+                fields(request,{"phase","actor_id","asset_id","body_id","sensor_id","parent","parent_chain","goal_mm"});
+            }
+            channel.privateAppend(d,c,before,request,raw);
+            require(n==count(d)&&head(d).chain==before.chain,"private append changed physics");
+            sql(d,"COMMIT");
+        }catch(...){if(!sqlite3_get_autocommit(d))sql(d,"ROLLBACK");throw;}
+    }
     J initialRow(const std::string& cid) const {J j=base(cid,-1,"init");j["after"]=head(reader.get()).view();j["returned_revision"]=1;return j;}
     J execute(const std::string& cid,int idx,const J& op){
         std::string type=op.isObject()&&op["op"].isString()?op["op"].asString():"INVALID";
