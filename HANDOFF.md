@@ -1,11 +1,15 @@
 # GENESIS 主控交接
 
-**Dot 當班，M05、M06、C01、R01 已結案，接續持久世界介面審查。** 先讀[唯一排程](PROJECT_PLAN.md)、[主控覆核](docs/R16/FINAL_REVIEW.md)及[原暫停交接](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/HANDOFF_PAUSE_20261223.md)。正式規格仍是 [AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md)。
+**Dot 當班，M05、M06、C01、R01 及 I2-E01 隔離橋已有限收件。** 先讀[唯一排程](PROJECT_PLAN.md)、[主控覆核](docs/R16/FINAL_REVIEW.md)及[原暫停交接](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/HANDOFF_PAUSE_20261223.md)。正式規格仍是 [AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md)。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
 - 僅就 R18-D，在發起人明示恢復後審查新增證據。必須符合 [P01 原限制](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R18/deployment/P01.md)，禁止以重開預檢、改名、換機或自動重試繞過。恢復審查與准許執行是兩次不同裁決。
 - [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。原 A4、P1F、B42、正式 G5 升級及大型訓練未放行。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
 - main 只同步可公開的提交。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
+
+## 當班檢查點：I2-E01
+
+[E01](docs/I2_E01.md) 不重跑。2 個閉庫父前綴、12 個真正新程序後繼；相同撤回 tick 0，在同樣當下缺測下得到 −2 或 +2 N，先前 6 世界＋6 個私有列不變。同一 SQLite 交易的回滾、錯綁、重送均有負控。保留 2 B 私有歷史/合法作用橋，不是完整 First Mind／First Genesis。下一個假說先核實同一持久世界是否容許有成本、可識別且不洩漏真值的主動干預與未見機制驗證；不重做撤回或用先前腳本當自主學習。
 
 ## 當班檢查點：I1-R01
 
