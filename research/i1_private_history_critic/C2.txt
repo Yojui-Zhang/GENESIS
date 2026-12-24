@@ -1,0 +1,16 @@
+t=49/8: V correct | dispute=23/24; masked disputed hit=1/2
+  no E (hit/V count/net utility): 3/4 0 3/4
+  buy E, optimal follow-up (hit/V count/net): 59/64 3/8 107/128 delta 11/128 worst-H hit 59/64
+t=55/8: V correct | dispute=17/24; masked disputed hit=1/2
+  no E (hit/V count/net utility): 3/4 0 3/4
+  buy E, optimal follow-up (hit/V count/net): 53/64 3/8 95/128 delta -1/128 worst-H hit 53/64
+Shared complete no-label tape probabilities (E,C,V):
+-1 -1 -1 7/32
+-1 -1 1 3/32
+-1 1 -1 3/32
+-1 1 1 3/32
+1 -1 -1 3/32
+1 -1 1 3/32
+1 1 -1 3/32
+1 1 1 7/32
+Optimal ex ante purchase: A=buy, B=skip.
