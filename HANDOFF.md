@@ -2,7 +2,7 @@
 
 **Codex 已接回，Dot 已停班。** 先讀 [AGENTS](AGENTS.md)、[當期主線](PROJECT_PLAN.md)、[主控收件](RESEARCH_HISTORY.md#i1-evidence)。[AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md) 不變。前一班的派工與分支建立步驟已失效。
 
-**恢復點**　公開主線交班 a72a268，Dot [287037b](https://github.com/Yojui-Zhang/GENESIS/tree/287037baa0a84a286c5c09a779128df4da5e5ab9) 留作工程證據與相容研究基準。不要在已交回分支續寫。正式 I1 未通過，第一步先處理原生提交與派送相容性。舊 Dot 分支 87a959d 及原 HOLD 均保留。
+**恢復點**　公開主線交班 a72a268，Dot [287037b](https://github.com/Yojui-Zhang/GENESIS/tree/287037baa0a84a286c5c09a779128df4da5e5ab9) 留作工程證據與相容研究基準。不要在已交回分支續寫。正式 I1 未通過，[P0 隔離驗證](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md) 已收件，下一步依 main 排程覆核 P1 授權，不重跑 P0。舊 Dot 分支 87a959d 及原 HOLD 均保留。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
 - 僅就 R18-D，在發起人明示恢復後審查新增證據。必須符合 [P01 原限制](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R18/deployment/P01.md)，禁止以重開預檢、改名、換機或自動重試繞過。恢復審查與准許執行是兩次不同裁決。
@@ -26,6 +26,6 @@ G1 意圖與功能 → G2 部件與幾何 → G3 物質與外觀
 
 ## 非同步交接
 
-主控維護公開 main。Dot 不預派工。隔離研究使用乾淨工作樹，從 287037b 衍生時只取相應工程上下文，排程與裁決依公開 main。交班先核對遠端、占用、未提交修改與原件，交回時列基準、執行與未執行、負例、分母、成本、回退點及下一決策。歷史分支不得整支推入 main。
+主控維護公開 main。Dot 不預派工。隔離研究使用乾淨工作樹，從 console/i1-projection 的 d9e6f14 衍生時只取相應工程上下文，排程與裁決依公開 main。交班先核對遠端、占用、未提交修改與原件，交回時列基準、執行與未執行、負例、分母、成本、回退點及下一決策。歷史分支不得整支推入 main。
 
 封存問題為 R18-D 能否安全取得同量尺粗面 A/C。細面差 7.29356% 已超過 5%，粗面未知。F02 只驗隔離正控，第二主機不自動取得 P01 資格。若無新增合格證據，維持停止，不產生另一輪同內容預檢或報告。

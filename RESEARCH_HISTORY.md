@@ -65,3 +65,7 @@ Codex 接回 · a72a268 → [287037b](https://github.com/Yojui-Zhang/GENESIS/tre
 **覆核方法**　在交回工作樹依兩份 CUSTODY.json 核對 34 份本機檔案長度與 SHA-256。用 SQLite mode=ro、immutable=1 讀取 10+4 個接觸庫，排除專測舊格式的 fresh-legacy.db。按 id 核 parent、空 history，以 Qt 大端長度前綴重建 manifest、id、parent、前摘要、state、request、event 的 SHA-256 鏈（根前摘要為 null），43+24 列全符。另按 AB、C、D1、D2 日誌核 seq、來源列摘要、tick 與 grant，以 A 位置重算 7 個入列封包，按 session 與來源配對 5 個派送幀，逐位核對 probe PID、輸入及 echo。這是原件一致性核查，未重新求解所有物理軌跡。
 
 **為何只先抽取相容介面**　World::submit 在交易內依 request key 去重；同鍵重試已有保護。Broker::apply 卻在提交後才檢查部分排程及 pending 條件，例如果無待派資料時撤權，World 可先提交 R，Broker 隨後才因要求 pending 而拋錯。此為程式靜態反例，並未在封存紀錄中實測。新版必須區分已提交與派送結果，不能把異常當成授權以新鍵補做。Probe 目前固定回 J 並 echo，沒有證據顯示它理解讀數。下一步見[唯一排程](PROJECT_PLAN.md)。
+
+## I1 projection
+
+Codex · 287037b → [1033d4a 事前約定](https://github.com/Yojui-Zhang/GENESIS/blob/1033d4a/docs/I1_PROJECTION.md) → [d9e6f14 工程結果](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md)。只讀 24 列投影、5 幀一致。五個新根涵蓋撤權、重啟、錯票、回滾、提交後稽核故障、錯 ACK 及同鍵去重。第二輪驗證器重複解碼失敗，修正後第三輪通過，停止採集。保留 console/i1-projection，不整支合併；main 無新執行期依賴。舊版一次作用限制不變，未驗跨程序持久授權或再次施力。恢復至 287037b 只需切換研究基準，不改原始庫。
