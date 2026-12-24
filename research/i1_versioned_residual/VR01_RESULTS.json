@@ -1,0 +1,791 @@
+{
+  "cases": {
+    "changed": {
+      "isolated": {
+        "applied": 2,
+        "issued": 4,
+        "missing": 2,
+        "rows": [
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 0,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 1,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "1/2",
+            "exact_scored": "1/4",
+            "feedback": "Applied",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "0.5",
+            "scored_prediction": "0.25",
+            "t": 2,
+            "version_due": 0,
+            "version_issued": 1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 3,
+            "version_due": 0,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": "63/101",
+            "exact_scored": "1/2",
+            "feedback": "Applied",
+            "native_updates": [
+              1,
+              1
+            ],
+            "prediction": "0.62376237623762376",
+            "scored_prediction": "0.5",
+            "t": 4,
+            "version_due": 1,
+            "version_issued": 1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              1,
+              1
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 5,
+            "version_due": -1,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              1,
+              1
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 6,
+            "version_due": 1,
+            "version_issued": -1
+          }
+        ],
+        "total_abs_error": 0.375,
+        "uncertain": 0
+      },
+      "mixed": {
+        "applied": 2,
+        "issued": 4,
+        "missing": 2,
+        "rows": [
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 0,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 1,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "151/202",
+            "exact_scored": "1/4",
+            "feedback": "Applied",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "0.74752475247524752",
+            "scored_prediction": "0.25",
+            "t": 2,
+            "version_due": 0,
+            "version_issued": 1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 3,
+            "version_due": 0,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": "18662793341/27245118464",
+            "exact_scored": "151/202",
+            "feedback": "Applied",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "0.68499585955773512",
+            "scored_prediction": "0.74752475247524752",
+            "t": 4,
+            "version_due": 1,
+            "version_issued": 1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 5,
+            "version_due": -1,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 6,
+            "version_due": 1,
+            "version_issued": -1
+          }
+        ],
+        "total_abs_error": 0.3725247524752475,
+        "uncertain": 0
+      }
+    },
+    "equivalent": {
+      "isolated": {
+        "applied": 2,
+        "issued": 4,
+        "missing": 2,
+        "rows": [
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 0,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 1,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": "1/4",
+            "feedback": "Applied",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "0.25",
+            "t": 2,
+            "version_due": 0,
+            "version_issued": 1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 3,
+            "version_due": 0,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": "251/404",
+            "exact_scored": "1/4",
+            "feedback": "Applied",
+            "native_updates": [
+              1,
+              1
+            ],
+            "prediction": "0.62128712871287139",
+            "scored_prediction": "0.25",
+            "t": 4,
+            "version_due": 1,
+            "version_issued": 1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              1,
+              1
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 5,
+            "version_due": -1,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              1,
+              1
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 6,
+            "version_due": 1,
+            "version_issued": -1
+          }
+        ],
+        "total_abs_error": 0.625,
+        "uncertain": 0
+      },
+      "mixed": {
+        "applied": 2,
+        "issued": 4,
+        "missing": 2,
+        "rows": [
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 0,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 1,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "201/404",
+            "exact_scored": "1/4",
+            "feedback": "Applied",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "0.49752475247524758",
+            "scored_prediction": "0.25",
+            "t": 2,
+            "version_due": 0,
+            "version_issued": 1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 3,
+            "version_due": 0,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": "15369865275/27245118464",
+            "exact_scored": "201/404",
+            "feedback": "Applied",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "0.56413281136247517",
+            "scored_prediction": "0.49752475247524758",
+            "t": 4,
+            "version_due": 1,
+            "version_issued": 1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 5,
+            "version_due": -1,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 6,
+            "version_due": 1,
+            "version_issued": -1
+          }
+        ],
+        "total_abs_error": 0.3774752475247525,
+        "uncertain": 0
+      }
+    },
+    "overlap": {
+      "isolated": {
+        "applied": 2,
+        "issued": 2,
+        "missing": 0,
+        "rows": [
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 0,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 1,
+            "version_due": -1,
+            "version_issued": 1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": "1/4",
+            "feedback": "Applied",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "0.25",
+            "t": 2,
+            "version_due": 0,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": "1/4",
+            "feedback": "Applied",
+            "native_updates": [
+              1,
+              1
+            ],
+            "prediction": "-",
+            "scored_prediction": "0.25",
+            "t": 3,
+            "version_due": 1,
+            "version_issued": -1
+          }
+        ],
+        "total_abs_error": 0.5,
+        "uncertain": 0
+      },
+      "mixed": {
+        "applied": 1,
+        "issued": 2,
+        "missing": 0,
+        "rows": [
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 0,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 1,
+            "version_due": -1,
+            "version_issued": 1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": "1/4",
+            "feedback": "Applied",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "0.25",
+            "t": 2,
+            "version_due": 0,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Uncertain",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 3,
+            "version_due": 1,
+            "version_issued": -1
+          }
+        ],
+        "total_abs_error": 0.25,
+        "uncertain": 1
+      }
+    },
+    "same": {
+      "isolated": {
+        "applied": 2,
+        "issued": 4,
+        "missing": 2,
+        "rows": [
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 0,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 1,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "201/404",
+            "exact_scored": "1/4",
+            "feedback": "Applied",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "0.49752475247524758",
+            "scored_prediction": "0.25",
+            "t": 2,
+            "version_due": 0,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 3,
+            "version_due": 0,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": "15369865275/27245118464",
+            "exact_scored": "201/404",
+            "feedback": "Applied",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "0.56413281136247517",
+            "scored_prediction": "0.49752475247524758",
+            "t": 4,
+            "version_due": 0,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 5,
+            "version_due": -1,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 6,
+            "version_due": 0,
+            "version_issued": -1
+          }
+        ],
+        "total_abs_error": 0.3774752475247525,
+        "uncertain": 0
+      },
+      "mixed": {
+        "applied": 2,
+        "issued": 4,
+        "missing": 2,
+        "rows": [
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 0,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "1/4",
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              0,
+              0
+            ],
+            "prediction": "0.25",
+            "scored_prediction": "-",
+            "t": 1,
+            "version_due": -1,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": "201/404",
+            "exact_scored": "1/4",
+            "feedback": "Applied",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "0.49752475247524758",
+            "scored_prediction": "0.25",
+            "t": 2,
+            "version_due": 0,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              1,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 3,
+            "version_due": 0,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": "15369865275/27245118464",
+            "exact_scored": "201/404",
+            "feedback": "Applied",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "0.56413281136247517",
+            "scored_prediction": "0.49752475247524758",
+            "t": 4,
+            "version_due": 0,
+            "version_issued": 0
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "NoOrigin",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 5,
+            "version_due": -1,
+            "version_issued": -1
+          },
+          {
+            "exact_prediction": null,
+            "exact_scored": null,
+            "feedback": "Missing",
+            "native_updates": [
+              2,
+              0
+            ],
+            "prediction": "-",
+            "scored_prediction": "-",
+            "t": 6,
+            "version_due": 0,
+            "version_issued": -1
+          }
+        ],
+        "total_abs_error": 0.3774752475247525,
+        "uncertain": 0
+      }
+    }
+  },
+  "max_native_abs_error": 1.1102230246251565e-16,
+  "rows": 50,
+  "sizeof_single_pair_three_body": [
+    2104,
+    4208,
+    6312
+  ]
+}
