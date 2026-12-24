@@ -1,0 +1,19 @@
+--- a/genesis_lite/world/timeline.py
++++ b/genesis_lite/world/timeline.py
+@@ -139,8 +139,15 @@
+         for row in data['keyframes']:
+             core={k:row[k] for k in ('head','tick','world')}
+             if row['hash']!=digest(core) or row['tick']<0:raise ValueError('keyframe hash mismatch')
+-            t.path(row['head']);w=World.model_validate(row['world'])
++            path=t.path(row['head']);w=World.model_validate(row['world'])
+             if w.dt!=t.initial.dt:raise ValueError('keyframe dt mismatch')
++            # A tick-zero cached state has no physics transition to reproduce.
++            # Its world must derive from the already verified events on this head.
++            if row['tick']==0:
++                expected=t.initial.model_copy(deep=True)
++                for e in path:
++                    if e.tick==0:expected=apply(expected,e.patch)
++                if w!=expected:raise ValueError('tick-zero keyframe diverges from events')
+             t.snapshots[(row['head'],row['tick'])]=w
+         t.branches=dict(data['branches']);t.branch_ticks=dict(data.get('branch_ticks',{}));[t.path(h) for h in t.branches.values()]
+         if set(t.branch_ticks)!=set(t.branches) or any(not isinstance(x,int) or x<0 for x in t.branch_ticks.values()):raise ValueError('invalid branch cursor')
