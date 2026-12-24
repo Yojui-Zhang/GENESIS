@@ -1,0 +1,40 @@
+--- a/genesis_lite/world/mujoco_backend.py
++++ b/genesis_lite/world/mujoco_backend.py
+@@ -77,7 +77,7 @@
+         w=world.model_copy(deep=True);mj=self.mj;xml,mapping=compile_mjcf(w,self.substeps)
+         if xml!=self._xml:
+             self._model=mj.MjModel.from_xml_string(xml);self._data=mj.MjData(self._model);self._xml=xml
+-        m,d=self._model,self._data;mj.mj_resetData(m,d);d.time=time-w.dt;indices={};initial={o.id:o.position for o in w.objects}
++        m,d=self._model,self._data;mj.mj_resetData(m,d);d.time=time-w.dt;indices={}
+         for o in w.objects:
+             if not o.dynamic:continue
+             mp=mapping[o.id];j=mj.mj_name2id(m,mj.mjtObj.mjOBJ_JOINT,mp['root']);q=int(m.jnt_qposadr[j]);v=int(m.jnt_dofadr[j]);joints={}
+@@ -87,6 +87,10 @@
+                 o.motors[joint.id]=motor;d.qpos[a]=motor.angle;d.qvel[b]=motor.speed;joints[joint.id]=(a,b)
+             indices[o.id]=(q,v,joints)
+         mj.mj_forward(m,d)
++        # Research candidate only: accrue the observed XY polyline proxy at
++        # every substep boundary, before the next decide. Not actuator work.
++        previous={o.id:tuple(d.qpos[indices[o.id][0]:indices[o.id][0]+3])
++                  for o in w.objects if o.dynamic and o.agent is not None}
+         for sub in range(self.substeps):
+             d.qfrc_applied[:]=0
+             for o in w.objects:
+@@ -107,6 +111,11 @@
+                 if desired is not None:
+                     n=len(desired);a=(desired-d.qvel[v:v+n])/(w.dt/self.substeps);a*=min(1.,o.drive_acceleration/max(np.linalg.norm(a),1e-12));d.qfrc_applied[v:v+n]=a*o.mass
+             mj.mj_step(m,d)
++            for o in w.objects:
++                if o.id not in previous:continue
++                q=indices[o.id][0];current=tuple(d.qpos[q:q+3])
++                account(o.agent,previous[o.id],current)
++                previous[o.id]=current
+         self.contacts=[]
+         for i in range(d.ncon):
+             force=np.zeros(6);mj.mj_contactForce(m,d,i,force);self.contacts.append({'geom1':int(d.contact[i].geom1),'geom2':int(d.contact[i].geom2),'force':force.tolist()})
+@@ -115,5 +124,4 @@
+             q,v,js=indices[o.id];o.position=tuple(d.qpos[q:q+3]);o.rotation=angles(d.qpos[q+3:q+7]);o.velocity=tuple(d.qvel[v:v+3]);o.angular_velocity=tuple(d.qvel[v+3:v+6]);definition=w.definitions[o.kind]
+             for j in definition.joints:
+                 a,b=js[j.id];o.motors[j.id]=Motor(angle=float(np.clip(d.qpos[a],*j.limits)),speed=float(d.qvel[b]),target=o.motors[j.id].target)
+-            if o.agent is not None:account(o.agent,initial[o.id],o.position)
+         return World.model_validate(w.model_dump())
