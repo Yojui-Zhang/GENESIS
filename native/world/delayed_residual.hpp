@@ -11,7 +11,10 @@
 // (EW<18> and Test::row). A caller supplies the causal 16 features and
 // frozen parent offset, never a future outcome. One instance per stream.
 namespace genesis::research {
-class DelayedResidual {
+// Direct forecasts. Each horizon needs its own parent prediction and stream.
+template<std::size_t Horizon>
+class HorizonResidual {
+    static_assert(Horizon > 0);
 public:
     using Features = std::array<double, 16>;
     struct Origin {
@@ -42,16 +45,22 @@ public:
     };
 
 private:
-    std::optional<Time> last_cut;
+    std::optional<Time> last_cut, last_applied_latest;
     static constexpr double ridge = .01, decay = .995;
     using Vector = std::array<double, 18>;
-    using Matrix = std::array<Vector, 18>;
+    struct Matrix {
+        // Only the lower triangle is used by the factorization.
+        std::array<double, 18*19/2> data{};
+        double& operator()(std::size_t row, std::size_t col) {
+            return data[row*(row+1)/2 + col];
+        }
+    };
     struct Pending {
         Vector x{};
         double anchor{}, offset{};
         Time cut{};
     };
-    std::array<std::optional<Pending>, 2> pending{};
+    std::array<std::optional<Pending>, Horizon> pending{};
     Matrix gram{};
     Vector rhs{}, weights{};
     double fast{}, slow{};
@@ -78,33 +87,33 @@ private:
         for (std::size_t i = 0; i < rhs.size(); ++i) {
             rhs[i] = finite(decay*rhs[i] + p.x[i]*residual);
             for (std::size_t j = 0; j <= i; ++j) {
-                gram[i][j] = finite(decay*gram[i][j] + (i == j ? (1-decay)*ridge : 0.)
+                gram(i, j) = finite(decay*gram(i, j) + (i == j ? (1-decay)*ridge : 0.)
                                     + p.x[i]*p.x[j]);
-                double v = gram[i][j];
-                for (std::size_t k = 0; k < j; ++k) v -= lower[i][k]*lower[j][k];
+                double v = gram(i, j);
+                for (std::size_t k = 0; k < j; ++k) v -= lower(i, k)*lower(j, k);
                 if (i == j && !(v > 0)) throw std::domain_error("invalid Gram matrix");
-                lower[i][j] = finite(i == j ? std::sqrt(v) : v/lower[j][j]);
+                lower(i, j) = finite(i == j ? std::sqrt(v) : v/lower(j, j));
             }
             double v = rhs[i];
-            for (std::size_t j = 0; j < i; ++j) v -= lower[i][j]*z[j];
-            z[i] = finite(v/lower[i][i]);
+            for (std::size_t j = 0; j < i; ++j) v -= lower(i, j)*z[j];
+            z[i] = finite(v/lower(i, i));
         }
         for (std::size_t i = weights.size(); i-- > 0;) {
             double v = z[i];
-            for (std::size_t j = i+1; j < weights.size(); ++j) v -= lower[j][i]*weights[j];
-            weights[i] = finite(v/lower[i][i]);
+            for (std::size_t j = i+1; j < weights.size(); ++j) v -= lower(j, i)*weights[j];
+            weights[i] = finite(v/lower(i, i));
         }
         ++updates;
     }
 
 public:
-    DelayedResidual() {
-        for (std::size_t i = 0; i < gram.size(); ++i) gram[i][i] = ridge;
+    HorizonResidual() {
+        for (std::size_t i = 0; i < rhs.size(); ++i) gram(i, i) = ridge;
     }
 
     std::uint64_t learned() const { return updates; }
 
-    // Reading at t can resolve only t-2. A missing reading expires that
+    // Reading at t can resolve only t-Horizon. A missing reading expires that
     // prediction. No origin means warmup, no legal features, or draining.
     std::optional<double> advance(std::uint64_t t, std::optional<double> reading,
                                   const std::optional<Origin>& origin) {
@@ -120,7 +129,7 @@ public:
             throw std::invalid_argument("inconsistent clock");
         if (origin && origin->available_by > cut)
             throw std::invalid_argument("future features");
-        const auto& due = pending[t % 2];
+        const auto& due = pending[t % Horizon];
         Feedback feedback = due ? Feedback::Missing : Feedback::NoOrigin;
         std::optional<double> eligible;
         if (reading) {
@@ -129,7 +138,10 @@ public:
             if (b && (b->earliest > b->latest || b->latest > b->available_by))
                 throw std::invalid_argument("invalid measurement interval");
             if (due) {
-                if (!b || b->earliest <= due->cut) feedback = Feedback::Uncertain;
+                // A new log tick need not imply a new sensor acquisition.
+                if (!b || b->earliest <= due->cut ||
+                    (last_applied_latest && b->earliest <= *last_applied_latest))
+                    feedback = Feedback::Uncertain;
                 else if (b->available_by > cut) feedback = Feedback::Late;
                 else {
                     feedback = Feedback::Applied;
@@ -139,7 +151,9 @@ public:
         }
         std::optional<Origin> features;
         if (origin) features = origin->value;
-        return {advance_impl(t, eligible, features, cut), feedback};
+        auto prediction = advance_impl(t, eligible, features, cut);
+        if (eligible) last_applied_latest = reading->bounds->latest;
+        return {prediction, feedback};
     }
 
 private:
@@ -150,7 +164,7 @@ private:
             throw std::invalid_argument("out of sequence");
         if (reading) normalized(*reading);
         auto next = *this; // fail atomically, including failures after learning
-        auto& due = next.pending[t % 2];
+        auto& due = next.pending[t % Horizon];
         if (due && reading) next.learn(*due, *reading);
         due.reset();
         std::optional<double> prediction;
@@ -179,5 +193,7 @@ private:
         return prediction;
     }
 };
+using DelayedResidual = HorizonResidual<2>;
+static_assert(sizeof(HorizonResidual<10>) <= 4096);
 static_assert(sizeof(DelayedResidual) <= 4096);
 } // namespace genesis::research

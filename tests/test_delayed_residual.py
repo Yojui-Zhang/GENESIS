@@ -6,10 +6,10 @@ import numpy as np
 import pytest
 
 
-@pytest.fixture(scope="module")
-def binary(tmp_path_factory):
+def compile_control(tmp_path_factory, horizon):
     binary = tmp_path_factory.mktemp('delay')/'control'
     subprocess.run(['g++', '-std=c++17', '-O2', '-Wall', '-Wextra', '-Werror', '-Inative/world',
+                    *([] if horizon == 2 else [f'-DTEST_HORIZON={horizon}']),
                     'tests/delayed_residual.cpp', '-o', str(binary)], check=True,
                    cwd=Path(__file__).resolve().parents[1])
     return binary
@@ -22,14 +22,16 @@ def run(binary, lines):
     return [row.split() for row in output.splitlines()]
 
 
-def test_against_batch_refit(binary):
+@pytest.mark.parametrize('horizon', [1, 2, 10])
+def test_against_batch_refit(tmp_path_factory, horizon):
+    binary = compile_control(tmp_path_factory, horizon)
     random = np.random.default_rng(1224)
     lines, expected, samples, targets, pending = [], [], [], [], {}
     fast = slow = 0.
     for t in range(128):
         y = -1 if t % 11 in (4, 5) else random.random()
-        if t-2 in pending and y >= 0:
-            x, anchor, offset = pending[t-2]
+        if t-horizon in pending and y >= 0:
+            x, anchor, offset = pending[t-horizon]
             samples.append(x)
             targets.append(y - (anchor + offset))
             error = y - np.clip(anchor + offset, 0, 1)
@@ -57,7 +59,8 @@ def test_against_batch_refit(binary):
     np.testing.assert_array_equal(got[:, 1], np.asarray(expected)[:, 1])
 
 
-def test_reject_without_consuming_pending(binary):
+def test_reject_without_consuming_pending(tmp_path_factory):
+    binary = compile_control(tmp_path_factory, 2)
     features = '1 ' + '0 '*15
     start = ['0 0 1 0.2 0 '+features, '1 1 0']
     bad = ['3 0 0', '1 0 0', '2 1.1 0', '2 0 2 0 0 '+features, '2 0 1 -1 0 '+features,

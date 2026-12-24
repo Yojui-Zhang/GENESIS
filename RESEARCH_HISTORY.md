@@ -42,3 +42,7 @@ git show archive/pre-cleanup-01b9a78:docs/results_reuse/r4p.json | less
 **主控工程收件**　[DelayedResidual](native/world/delayed_residual.hpp) 抽取自 [E18](https://github.com/Yojui-Zhang/GENESIS/blob/87a959db24014b1d8c3824930cd9634ce737d6e7/tests/i1_l07_predictor.cpp)。每個私有流各一實例，呼叫者須提供合法時序的 16 維有界特徵、正規化錨與固定父偏移。當拍讀數只修正兩拍前的預測，缺測即過期；兩種誤差平均與加權嶺迴歸只在有效回報時更新。未載入父權重、原始量測或凍結執行檔。不是部署或原始成績重現。
 
 獨立人工測試 128 拍，以所有可用歷史逐拍批次最小平方重算，容許絕對差 1e−10，更新數須相同。另驗重複、跳步、非有限及越界輸入拒絕後可接續。物件靜態上限 4096 bytes，不計暫存、外部特徵及父模型。96 項相關測試通過。重現用 `OPENBLAS_NUM_THREADS=1 bash scripts/test.sh tests/test_delayed_residual.py tests/test_local_recheck.py tests/test_attribute_memory.py tests/test_bounded_votes.py tests/test_vote_budget.py tests/test_world_history_durability.py tests/test_cross_calibration.py`。回退只需撤回此元件提交，保留文獻與收件裁決。
+
+**多速率回饋**　c761e7d 以兩拍前切點判定，採樣區間 [15,15] 可同時晚於切點 0、10，在 20、30 兩次報到竟更新兩次。現按單流、單預測跨度保存上次採用的採樣時間上界，僅嚴格晚於上界才再學。原例更新一次。時間界限重疊即使實為新樣本也會跳過，須另計覆蓋率。偽造或以記錄時間取代採樣時間仍無法識別。固定跨度直接預測需要各自的父預測，不能據此推論已學會多步行動選擇。
+
+重現沿用上列七檔，99 項通過。種子 1224，1、2、10 拍各 128 步與批次解一致（絕對容差 1e−10），含缺測。另驗回報重複、重疊、倒序、同值新樣本及失敗後重試。下三角緊密儲存後，本機兩拍物件 3280 → 2072 bytes，十拍 3480 bytes，各實例分計，不含工作區。未使用真實資料或變更正式驗收。

@@ -55,4 +55,39 @@ int main() {
         assert(after.prediction == missing.advance_timed(3, 130, next, input).prediction);
         assert(candidate.learned() == 1);
     }
+
+    // Sample-and-hold: one acquisition can appear at several ticks.
+    Model held;
+    const O origin{{{1.}, .5, 0.}, 0};
+    held.advance_timed(0, 0, none, origin);
+    held.advance_timed(1, 10, none, origin);
+    auto invalid = origin;
+    invalid.value.anchor = -1;
+    const M sample{2,.4,B{15,15,16}};
+    try {
+        held.advance_timed(2, 20, sample, invalid);
+        assert(false);
+    } catch (const std::domain_error&) {}
+    assert(held.advance_timed(2, 20, sample, origin).feedback == F::Applied);
+    auto baseline = held;
+    const auto expected = baseline.advance_timed(3, 30, none, origin);
+    for (auto bounds : {B{15,15,16}, B{11,14,16}, B{14,17,18}, B{15,19,20}}) {
+        auto copy = held;
+        auto result = copy.advance_timed(3, 30, M{3,.4,bounds}, origin);
+        assert(result.feedback == F::Uncertain && copy.learned() == 1);
+        assert(result.prediction == expected.prediction);
+        assert(copy.advance_timed(4, 40, M{4,.4,B{35,35,36}}, origin).feedback == F::Applied);
+        assert(copy.learned() == 2);
+    }
+
+    using Long = genesis::research::HorizonResidual<10>;
+    Long slow;
+    for (unsigned t = 0; t < 16; ++t) {
+        auto result = slow.advance_timed(t, 10*t,
+            t < 10 ? none : std::optional<Long::Measurement>{{t,.4,Long::Bounds{91,95,99}}},
+            Long::TimedOrigin{{{1.}, .5, 0.}, 0});
+        assert(result.feedback == (t < 10 ? Long::Feedback::NoOrigin :
+            t == 10 ? Long::Feedback::Applied : Long::Feedback::Uncertain));
+    }
+    assert(slow.learned() == 1);
 }

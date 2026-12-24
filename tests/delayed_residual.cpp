@@ -1,7 +1,11 @@
 #include "delayed_residual.hpp"
 #include <iomanip>
 #include <iostream>
+#ifdef TEST_HORIZON
+using Model = genesis::research::HorizonResidual<TEST_HORIZON>;
+#else
 using Model = genesis::research::DelayedResidual;
+#endif
 
 int main() {
     Model model;
