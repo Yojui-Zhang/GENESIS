@@ -50,3 +50,18 @@ git show archive/pre-cleanup-01b9a78:docs/results_reuse/r4p.json | less
 **目標時間與到達時間**　ce82574 的十拍負例在切點 0 發出，100 收到 [1,1]、最晚可用 100，舊版學一次。現於發出時指定 [91,100]，該例更新零次。研究介面 TimedOrigin 必填同時基 Window，原切點 < first ≤ last。採樣區間須整段落在閉窗內；OutsideTarget 如缺測過期，不改權重。Result.prediction 是當拍新預測，scored_prediction 僅於 Applied 提供過去實際發出的預測，避免用已學到答案的權重回算成績。窗口寬度須事前依任務決定，仍須獨立證明時基及採樣界限。比較策略須同步報告涵蓋率及共同可評樣本，不能靠挑窗提升分數。
 
 同七檔重現 99 項通過。另在時序測試內對 1、2、10 拍各 128 步，每三拍一次讓量測下界提早一單位越窗，逐拍預測、更新數與直接省去該回報的對照一致，原預測核對一致。兩拍物件 2104 bytes、十拍 3640 bytes，增加 16 bytes／待配對槽。不涉及真實資料及主評。回退此變更時同步撤回新版時序測試，保留舊版錯配負例。
+
+## I1 evidence
+
+Codex 接回 · a72a268 → [287037b](https://github.com/Yojui-Zhang/GENESIS/tree/287037baa0a84a286c5c09a779128df4da5e5ab9) 共 8 提交、21 檔。**保留研究分支，主線收裁決，不整併。** 舊交班指示已過期，兩組專用工程試件尚無通用授權契約，無需把凍版試件變成部署依賴。後續只移入通過相容驗證且有使用端的最小實作。回退以原 main a72a268 與兩份凍版為準。未啟動舊實驗、物理重播、學習或持出。
+
+|交回項|主控核查與處置|
+|---|---|
+|[准入 c5db2b8](https://github.com/Yojui-Zhang/GENESIS/blob/c5db2b8/docs/I1_EVIDENCE_ADMISSION.md)|採納 EVTEC 與 R6 暫停。時基、指令可知性與私有後果仍不足。|
+|[接觸 fa285ed](https://github.com/Yojui-Zhang/GENESIS/blob/fa285ed/docs/I1_NATIVE_CONTACT_RETURN.md)|收限定兩體工程證據。19 檔 512753 B，107 次命令，98 零退出及 9 預期非零，含注入回滾、越權、重複衝突和舊格式拒絕。歷史讀取不算感測送達。|
+|[派送 6a5c93b](https://github.com/Yojui-Zhang/GENESIS/blob/6a5c93b/docs/I1_PRIVATE_OBSERVATION_RETURN.md)|收可信監督程序下的限定派送。15 檔 306584 B，4 階段、106 筆紀錄。8 個來源中 1 滿列丟棄，7 入列中 5 送達、1 撤權失效、1 重啟遺失。另有 1 跳過採樣。未證敵對環境隔離、B 的私史或自主決策。|
+|[再次作用 287037b](https://github.com/Yojui-Zhang/GENESIS/blob/287037b/docs/I1_REPEAT_ACTUATION_FEASIBILITY.md)|確認 MAB §9.1 後續行動缺口。以有理數獨算 tick 25，無第二作用的 A 位置 43/240 m、動能 5/16 J；有第二作用的 A 位置 169/480 m、動能 65/64 J。均為紙上預期，非實測。|
+
+**覆核方法**　在交回工作樹依兩份 CUSTODY.json 核對 34 份本機檔案長度與 SHA-256。用 SQLite mode=ro、immutable=1 讀取 10+4 個接觸庫，排除專測舊格式的 fresh-legacy.db。按 id 核 parent、空 history，以 Qt 大端長度前綴重建 manifest、id、parent、前摘要、state、request、event 的 SHA-256 鏈（根前摘要為 null），43+24 列全符。另按 AB、C、D1、D2 日誌核 seq、來源列摘要、tick 與 grant，以 A 位置重算 7 個入列封包，按 session 與來源配對 5 個派送幀，逐位核對 probe PID、輸入及 echo。這是原件一致性核查，未重新求解所有物理軌跡。
+
+**為何只先抽取相容介面**　World::submit 在交易內依 request key 去重；同鍵重試已有保護。Broker::apply 卻在提交後才檢查部分排程及 pending 條件，例如果無待派資料時撤權，World 可先提交 R，Broker 隨後才因要求 pending 而拋錯。此為程式靜態反例，並未在封存紀錄中實測。新版必須區分已提交與派送結果，不能把異常當成授權以新鍵補做。Probe 目前固定回 J 並 echo，沒有證據顯示它理解讀數。下一步見[唯一排程](PROJECT_PLAN.md)。

@@ -1,8 +1,8 @@
 # GENESIS 主控交接
 
-**交給 Dot · 等發起人轉交後接班。** 先讀 [AGENTS](AGENTS.md)、[唯一排程的 Dot 本班](PROJECT_PLAN.md#dot-本班--i1-私有記憶的增量價值)、[AL-1.4](docs/ARCHITECTURE_LOCK.md) §5–6、§9–10 和 [MAB-1.1](docs/REQUIREMENTS.md)。工程交付依 [CONTRIBUTING](CONTRIBUTING.md)。
+**Codex 已接回，Dot 已停班。** 先讀 [AGENTS](AGENTS.md)、[當期主線](PROJECT_PLAN.md)、[主控收件](RESEARCH_HISTORY.md#i1-evidence)。[AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md) 不變。前一班的派工與分支建立步驟已失效。
 
-**起點**　公開研究基準 `2a9e683`，交接文件另有提交。I1 尚未通過。E18 已抽出作有界對照，已驗防重複與預測目標時窗。[喚醒成本](docs/WAKE_COST.md)只證單流成本，[工況重疊](docs/HYDRAULIC_SPLIT.md)只證切分差異，[EVTEC](docs/EV_SOURCE.md)只見索引，未准入主評。舊 Dot 分支 `dot/i1-first-mind` 保留在 `87a959d`，詳見[收件裁決](RESEARCH_HISTORY.md)。不要續接舊分支或把舊交班指示當成當期工作。
+**恢復點**　公開主線交班 a72a268，Dot [287037b](https://github.com/Yojui-Zhang/GENESIS/tree/287037baa0a84a286c5c09a779128df4da5e5ab9) 留作工程證據與相容研究基準。不要在已交回分支續寫。正式 I1 未通過，第一步先處理原生提交與派送相容性。舊 Dot 分支 87a959d 及原 HOLD 均保留。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
 - 僅就 R18-D，在發起人明示恢復後審查新增證據。必須符合 [P01 原限制](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R18/deployment/P01.md)，禁止以重開預檢、改名、換機或自動重試繞過。恢復審查與准許執行是兩次不同裁決。
@@ -26,19 +26,6 @@ G1 意圖與功能 → G2 部件與幾何 → G3 物質與外觀
 
 ## 非同步交接
 
-從公開遠端建立隔離工作樹。先確認 origin 指向 Yojui-Zhang/GENESIS，檢查 `git worktree list`，若已有接班工作樹則核對後沿用。以下只供首次接班，若分支已有進度須先核對差異，不重設。
-
-```sh
-git fetch origin main dot/i1-evidence
-git rev-parse origin/main origin/dot/i1-evidence
-git log -1 --oneline origin/dot/i1-evidence
-git worktree add --track -b dot/i1-evidence ../GENESIS-I1-EVIDENCE origin/dot/i1-evidence
-cd ../GENESIS-I1-EVIDENCE
-git status -sb
-```
-
-- 首次接班兩個遠端 SHA 應相同。若分歧，核對交接提交與後續差異，不自動合併。第一筆分支紀錄更新 PROJECT_PLAN 的當班狀態、基準 SHA、工作位置代稱、單機資源上限和停損。不要公開私有路徑、原始資料或憑證。
-- 只推 `git push origin HEAD:refs/heads/dot/i1-evidence`，以 `git ls-remote origin refs/heads/dot/i1-evidence` 核對。保留所有失敗紀錄，回退用新提交。禁止推 main、強推、整支搬入歷史或占用第二主機。主控不並行改動。
-- 交回時停止本班程序與寫入，核對工作樹、占用與遠端。用一份分支摘要交付「base → HEAD、實際執行與未執行、證據路徑與重現命令、全分母與負例、成本、未解風險、建議採納或拒絕的提交、回退點、下一個決策」。最終 SHA 於交班訊息列出。主控審核後才決定合併。
+主控維護公開 main。Dot 不預派工。隔離研究使用乾淨工作樹，從 287037b 衍生時只取相應工程上下文，排程與裁決依公開 main。交班先核對遠端、占用、未提交修改與原件，交回時列基準、執行與未執行、負例、分母、成本、回退點及下一決策。歷史分支不得整支推入 main。
 
 封存問題為 R18-D 能否安全取得同量尺粗面 A/C。細面差 7.29356% 已超過 5%，粗面未知。F02 只驗隔離正控，第二主機不自動取得 P01 資格。若無新增合格證據，維持停止，不產生另一輪同內容預檢或報告。
