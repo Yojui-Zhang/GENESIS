@@ -1,6 +1,6 @@
 #pragma once
 // Trusted child-R&D supervisor. Queue only current committed samples; never uses World::observe.
-#include "axial_contact.hpp"
+#include "committed_projection.hpp"
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QElapsedTimer>
@@ -39,59 +39,114 @@ public:
     ~Probe(){if(p.state()!=QProcess::NotRunning){p.kill();p.waitForFinished();}}
 };
 struct Sample {Ticket source;QByteArray packet;int acquired=0,ready=0;};
+// A committed world change must never be reported as an unexecuted action.
+struct CommittedFailure : std::runtime_error {
+    int revision;
+    explicit CommittedFailure(int id):std::runtime_error("committed; reconcile before resume"),revision(id){}
+};
+struct DispatchUnknown : std::runtime_error {
+    DispatchUnknown():std::runtime_error("delivery unconfirmed; session sealed"){}
+};
 class Broker {
-    QString path;World w;Recorder&r;QByteArray session,root,committedSHA;Row current;int grant=1;
+    QString path;AxialSource w;Recorder&r;QByteArray session,root,committedSHA;Projection current;int grant=1;
     std::set<int> eligible;std::optional<Sample>pending,inFlight;Probe probe;bool closed=false;
-    Ticket stable()const{return {w.config().world,root,session,actor,"A/body",{},1,grant,0};}
+    Ticket stable()const{return {w.name(),root,session,actor,"A/body",{},1,grant,0};}
     bool scope(const Ticket&t)const{auto s=stable();return t.world==s.world&&t.root==s.root&&t.session==s.session&&t.actorId==s.actorId&&t.body==s.body&&t.branch==s.branch&&t.grant==s.grant;}
-    QJsonObject context()const{return {{"world",str(w.config().world)},{"session",str(session)},{"head",current.id},{"tick",current.state.tick},{"world_sha",str(committedSHA)},{"probe_pid",probe.pid()}};}
+    QJsonObject context()const{return {{"world",str(w.name())},{"session",str(session)},{"head",current.id},{"tick",current.tick},{"world_sha",str(committedSHA)},{"probe_pid",probe.pid()}};}
     QByteArray witness()const{auto d=fileSHA(path);require(d==committedSHA,"external world mutation");return d;}
     void log(QJsonObject j,const char*kind,const char*status){auto c=context();for(auto it=j.begin();it!=j.end();++it)c[it.key()]=it.value();c["kind"]=kind;c["status"]=status;c["pending"]=bool(pending);c["inflight"]=bool(inFlight);r.add(c);}
-    static QByteArray encoder(const Row&row){
-        require(row.state.grant&&std::abs(row.state.a)<=2.,"unavailable own encoder");int t=row.state.tick;auto n=std::lround(row.state.a*1000.);require(n>=-2000&&n<=2000&&t<lastTick,"encoder range/ready");QByteArray body;QDataStream out(&body,QIODevice::WriteOnly);out<<qint16(n)<<quint16(t)<<quint16(t+1);return QByteArray(1,char(1))+body;
-    }
 public:
-    Broker(QString db,QByteArray sid,std::set<int> ticks,const QString&exe,Recorder&record):path(std::move(db)),w(path,false),r(record),session(std::move(sid)),eligible(std::move(ticks)),probe(exe,r,session){
-        require(safe(session)&&!eligible.empty()&&eligible.size()<=4,"unsupported session schedule");auto rows=w.verify();root=rows.front().digest;current=rows.back();grant=current.state.grant?1:2;committedSHA=fileSHA(path);log({{"scope",stable().json()}},"broker_boot","READY");
+    Broker(QString db,QByteArray sid,std::set<int> ticks,const QString&exe,Recorder&record):path(std::move(db)),w(path),r(record),session(std::move(sid)),eligible(std::move(ticks)),probe(exe,r,session){
+        require(safe(session)&&!eligible.empty()&&eligible.size()<=4&&*eligible.begin()>0&&*eligible.rbegin()<lastTick,"unsupported session schedule");root=w.root();current=w.head();grant=current.grant?1:2;committedSHA=fileSHA(path);log({{"scope",stable().json()}},"broker_boot","READY");
     }
     Ticket ticket()const{return pending?pending->source:stable();}
     int revision()const{return current.id;}
-    int tick()const{return current.state.tick;}
-    QByteArray requestIntent(){witness();auto x=probe.intent();witness();return x;}
+    int tick()const{return current.tick;}
+    QByteArray requestIntent(){require(!closed&&!inFlight,"unavailable broker");witness();auto x=probe.intent();witness();return x;}
     std::string apply(const Request&request,bool inject=false){
-        require(!closed,"closed broker");auto before=witness();auto prior=current;Row row;
+        require(!closed&&!inFlight,"unavailable broker");
+        auto before=witness();
+        const auto prior=current;
+        int miss=0;
+        if(request.kind=='C' && request.expect==prior.id) {
+            for(int e:eligible) if(prior.tick<e && e<request.value) ++miss;
+            require(miss<=1 && !(miss && prior.grant && eligible.count(request.value)),
+                    "unsupported capture schedule");
+        }
+        AxialSource::Receipt row;
         try{row=w.submit(request,inject);}catch(const std::exception&e){
             log({{"request",str(request.key)},{"reason",e.what()},{"before_sha",str(before)},{"after_sha",str(fileSHA(path))}},"commit",inject?"ROLLBACK_NO_CAPTURE":"ERROR");
             require(inject&&std::string(e.what())=="injected before contact commit"&&witness()==before,"unexpected commit error");return "ROLLBACK_NO_CAPTURE";
         }
         if(row.id<=prior.id){require(witness()==before,"historical replay changed world");log({{"request",str(request.key)},{"returned_revision",row.id}},"commit","HISTORICAL");return "HISTORICAL";}
-        auto post=w.verify().back();require(row.id==prior.id+1&&row.parent==prior.id&&post.id==row.id&&post.digest==row.digest,"not a newly committed head");
-        current=row;committedSHA=fileSHA(path);log({{"request",str(request.key)},{"source_digest",str(row.digest)},{"event_kind",QString(QChar(request.kind))},{"before_sha",str(before)}},"commit","SUCCESS");
-        if(prior.state.grant&&!row.state.grant){require(request.kind=='R'&&grant==1&&pending&&!inFlight,"revocation control invariant");grant=2;auto old=pending->source;pending.reset();log({{"source",old.json()}},"capture","REVOKE_LOST");witness();return "REVOKE_LOST";}
-        int miss=0;for(int e:eligible)if(prior.state.tick<e&&e<row.state.tick)++miss;
-        require(miss<=1,"unexpected skipped capture count");
-        if(request.kind=='C'&&eligible.count(row.state.tick)&&row.state.grant){
-            require(!miss&&!inFlight,"unexpected capture condition");auto t=stable();t.source=row.id;t.sourceDigest=row.digest;auto packet=encoder(row);int acquire=row.state.tick;
+        try {
+            current=w.head();
+            require(row.id==prior.id+1 && row.parent==prior.id && current.id==row.id &&
+                    current.digest==row.digest,"not a newly committed head");
+            committedSHA=fileSHA(path);
+            log({{"request",str(request.key)},{"source_digest",str(row.digest)},
+                 {"event_kind",QString(QChar(request.kind))},{"before_sha",str(before)}},"commit","SUCCESS");
+            if(prior.grant && !current.grant) {
+                require(request.kind=='R' && grant==1,"revocation control invariant");
+                grant=2;
+                if(!pending) {
+                    log({},"capture","REVOKED_EMPTY");
+                    witness();
+                    return "REVOKED_EMPTY";
+                }
+                auto old=pending->source;
+                pending.reset();
+                log({{"source",old.json()}},"capture","REVOKE_LOST");
+                witness();
+                return "REVOKE_LOST";
+            }
+            return capture(request,prior,miss);
+        } catch(...) {
+            closed=true;
+            std::throw_with_nested(CommittedFailure(row.id));
+        }
+    }
+private:
+    std::string capture(const Request& request,const Projection& prior,int miss) {
+        const auto& row=current;
+        if(request.kind=='C'&&eligible.count(row.tick)&&row.grant){
+            require(!miss&&!inFlight,"unexpected capture condition");auto t=stable();t.source=row.id;t.sourceDigest=row.digest;auto packet=row.packet();int acquire=row.tick;
             if(pending){log({{"source",t.json()},{"acquired",acquire},{"ready",acquire+1},{"packet_sha",str(hash(packet))}},"capture","DROP_FULL");witness();return "DROP_FULL";}
             pending=Sample{t,packet,acquire,acquire+1};log({{"source",t.json()},{"acquired",acquire},{"ready",acquire+1},{"packet_hex",str(packet.toHex())}},"capture","CAPTURE");witness();return "CAPTURE";
         }
-        if(miss){log({{"from",prior.state.tick},{"to",row.state.tick},{"missed_count",miss}},"capture","MISS_TICK");witness();return "MISS_TICK";}
+        if(miss){log({{"from",prior.tick},{"to",row.tick},{"missed_count",miss}},"capture","MISS_TICK");witness();return "MISS_TICK";}
         log({},"capture","NONE");witness();return "NONE";
     }
+public:
     std::string poll(const Ticket&t,bool wake=true){
         require(!closed&&!inFlight,"unavailable broker");auto before=witness();
         auto ret=[&](const char*status){require(witness()==before,"poll wrote world");log({{"presented",t.json()},{"wake",wake},{"input_bytes",0}},"poll",status);return std::string(status);};
         if(!scope(t))return ret("DENY_SCOPE");
-        if(!current.state.grant)return ret("DENY_REVOKED");
+        if(!current.grant)return ret("DENY_REVOKED");
         if(!pending)return ret("EMPTY");
         if(t.source!=pending->source.source||t.sourceDigest!=pending->source.sourceDigest)return ret("DENY_SOURCE");
-        if(current.state.tick<pending->ready)return ret("EARLY");
+        if(current.tick<pending->ready)return ret("EARLY");
         if(!wake)return ret("SKIP_NO_WAKE");
-        inFlight=pending;pending.reset();auto sample=*inFlight;int actual=current.state.tick;QByteArray tail;QDataStream out(&tail,QIODevice::WriteOnly);out<<quint16(actual);
-        QByteArray frame="D"+sample.packet+tail;require(frame.size()==10&&sample.ready<=actual,"invalid dispatch frame");
-        log({{"source",sample.source.json()},{"acquired",sample.acquired},{"ready",sample.ready},{"dispatch",actual},{"frame_hex",str(frame.toHex())}},"dispatch","SENDING");
-        try{probe.deliver(frame);}catch(const std::exception&e){log({{"source",sample.source.json()},{"reason",e.what()}},"dispatch","UNKNOWN");throw;}
-        inFlight.reset();require(witness()==before,"dispatch wrote world");log({{"presented",t.json()},{"acquired",sample.acquired},{"ready",sample.ready},{"dispatch",actual},{"frame_hex",str(frame.toHex())},{"input_bytes",10}},"poll","DELIVER");return "DELIVER";
+        const auto sample=*pending;
+        const int actual=current.tick;
+        const auto frame=deliveryFrame(sample.packet,sample.ready,actual);
+        inFlight=pending;
+        pending.reset();
+        try {
+            log({{"source",sample.source.json()},{"acquired",sample.acquired},{"ready",sample.ready},
+                 {"dispatch",actual},{"frame_hex",str(frame.toHex())}},"dispatch","SENDING");
+            probe.deliver(frame);
+            inFlight.reset();
+            require(witness()==before,"dispatch wrote world");
+            log({{"presented",t.json()},{"acquired",sample.acquired},{"ready",sample.ready},
+                 {"dispatch",actual},{"frame_hex",str(frame.toHex())},{"input_bytes",10}},"poll","DELIVER");
+            return "DELIVER";
+        } catch(...) {
+            closed=true;
+            try { log({{"source",sample.source.json()}},"dispatch","UNKNOWN"); }
+            catch(...) {} // Even a failed audit sink cannot turn this into a retry.
+            std::throw_with_nested(DispatchUnknown());
+        }
     }
     void close(bool restart=false){witness();require(!closed&&!inFlight,"unexpected broker lifecycle");if(pending){require(restart,"unexpected pending at close");auto old=pending->source;pending.reset();log({{"source",old.json()}},"capture","RESTART_LOST");}else require(!restart,"restart lost packet required");probe.close();closed=true;witness();log({},"broker_close","CLOSED");}
 };
