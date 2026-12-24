@@ -1,0 +1,29 @@
+core_bytes=32 core_plus_paid_bytes=33 paid_counter_bytes=1 full-domain-base=128/128
+no_buy baseline=3/1/0 terminal=2 fee=0
+complete step=0 D scene=0 receipt=+ paid=1 used=1 margins=1/0/0/0 P scene=0 receipt=+ paid=1 used=1 margins=1/0/0/0
+complete step=1 D scene=1 receipt=- paid=2 used=2 margins=1/-1/0/0 P scene=1 receipt=- paid=2 used=2 margins=1/-1/0/0
+complete step=2 D scene=2 receipt=+ paid=3 used=3 margins=1/-1/1/0 P scene=2 receipt=+ paid=3 used=3 margins=1/-1/1/0
+complete step=3 D scene=3 receipt=+ paid=4 used=4 margins=1/-1/1/1 P scene=3 receipt=+ paid=4 used=4 margins=1/-1/1/1
+complete step=4 D scene=0 receipt=+ paid=5 used=5 margins=2/-1/1/1 P scene=0 receipt=+ paid=5 used=5 margins=2/-1/1/1
+complete step=5 D scene=1 receipt=- paid=6 used=6 margins=2/-2/1/1 P scene=1 receipt=- paid=6 used=6 margins=2/-2/1/1
+complete step=6 D scene=2 receipt=+ paid=7 used=7 margins=2/-2/2/1 P scene=2 receipt=+ paid=7 used=7 margins=2/-2/2/1
+complete step=7 D scene=3 receipt=+ paid=8 used=8 margins=2/-2/2/2 P scene=3 receipt=+ paid=8 used=8 margins=2/-2/2/2
+complete step=8 D scene=0 receipt=+ paid=9 used=9 margins=3/-2/2/2 P scene=0 receipt=+ paid=9 used=9 margins=3/-2/2/2
+complete step=9 D scene=1 receipt=- paid=10 used=10 margins=3/-3/2/2 P scene=1 receipt=- paid=10 used=10 margins=3/-3/2/2
+complete step=10 D scene=2 receipt=+ paid=11 used=11 margins=3/-3/3/2 P scene=2 receipt=+ paid=11 used=11 margins=3/-3/3/2
+complete step=11 D scene=3 receipt=+ paid=12 used=12 margins=3/-3/3/3 P scene=3 receipt=+ paid=12 used=12 margins=3/-3/3/3
+complete final D paid=12 used=12 spent_by_scene=3/3/3/3 received=3/3/3/3 missing=0/0/0/0 outcome=4/0/0 terminal=4 P paid=12 used=12 spent_by_scene=3/3/3/3 received=3/3/3/3 missing=0/0/0/0 outcome=4/0/0 terminal=4 13th_paid_denied=2/2 native_D_next=denied same_core_each_step=12/12
+dead0 step=0 D scene=0 receipt=absent paid=1 used=0 margins=0/0/0/0 P scene=0 receipt=absent paid=1 used=0 margins=0/0/0/0
+dead0 step=1 D scene=0 receipt=absent paid=2 used=0 margins=0/0/0/0 P scene=1 receipt=- paid=2 used=1 margins=0/-1/0/0
+dead0 step=2 D scene=0 receipt=absent paid=3 used=0 margins=0/0/0/0 P scene=2 receipt=+ paid=3 used=2 margins=0/-1/1/0
+dead0 step=3 D scene=0 receipt=absent paid=4 used=0 margins=0/0/0/0 P scene=3 receipt=+ paid=4 used=3 margins=0/-1/1/1
+dead0 step=4 D scene=0 receipt=absent paid=5 used=0 margins=0/0/0/0 P scene=0 receipt=absent paid=5 used=3 margins=0/-1/1/1
+dead0 step=5 D scene=0 receipt=absent paid=6 used=0 margins=0/0/0/0 P scene=1 receipt=- paid=6 used=4 margins=0/-2/1/1
+dead0 step=6 D scene=0 receipt=absent paid=7 used=0 margins=0/0/0/0 P scene=2 receipt=+ paid=7 used=5 margins=0/-2/2/1
+dead0 step=7 D scene=0 receipt=absent paid=8 used=0 margins=0/0/0/0 P scene=3 receipt=+ paid=8 used=6 margins=0/-2/2/2
+dead0 step=8 D scene=0 receipt=absent paid=9 used=0 margins=0/0/0/0 P scene=0 receipt=absent paid=9 used=6 margins=0/-2/2/2
+dead0 step=9 D scene=0 receipt=absent paid=10 used=0 margins=0/0/0/0 P scene=1 receipt=- paid=10 used=7 margins=0/-3/2/2
+dead0 step=10 D scene=0 receipt=absent paid=11 used=0 margins=0/0/0/0 P scene=2 receipt=+ paid=11 used=8 margins=0/-3/3/2
+dead0 step=11 D scene=0 receipt=absent paid=12 used=0 margins=0/0/0/0 P scene=3 receipt=+ paid=12 used=9 margins=0/-3/3/3
+dead0 final D paid=12 used=0 spent_by_scene=12/0/0/0 received=0/0/0/0 missing=12/0/0/0 outcome=3/1/0 terminal=2 P paid=12 used=9 spent_by_scene=3/3/3/3 received=0/3/3/3 missing=3/0/0/0 outcome=4/0/0 terminal=4 13th_paid_denied=2/2 native_D_next=0 (not authority)
+illegal_imputation paid=2 real_receipts=0 safe=used0 margin0=0 pred0=1 fake=used2 margin0=-2 pred0=-1 (not an authorized receipt)
