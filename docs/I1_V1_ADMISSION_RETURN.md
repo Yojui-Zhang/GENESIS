@@ -140,3 +140,13 @@ mkdir "$dir/tmp"; export TMPDIR="$dir/tmp"
 **停止／回退**：任一不具可信目錄／實例／checked transaction、讀權未定、非法提交／原資料被開、未授權 disclosure、cursor/receipt mismatch、異常 raw storage/type 未確定、SQLite mode 或 byte/file custody 不明、資源/鎖超限、意圖回合被重建，立即停止，保存結果（含 UNKNOWN、未跑、拒及完整分母），不重試原回合、不清 hot journal 或回寫舊檔、不自動換根重跑。若允許新根 fail 後保留隔離產物，仍不從舊根還原或重開 writer；分支回退以 `cca0cac`、第一片之前 `ee028bc`、第二片之前 `eec0b26` 的提交選擇，不需改 main。三次工程修正上限與本班止線不變。
 
 **已驗總分母／成本**：2 組單核純語法編譯 2/2，12+8=20 條 type assertion（不是獨立根/學習樣本）；原 Qt 警告兩次保留。實際 compiler wall 3.23 s，峰值 RSS max245440 KiB，tmp 每組152343/159713 B、兩目錄合計312056 B，兩組0修正。兩個身份時序、同快照跨讀、raw hash/故障等是約束與靜態反例，不充作實測分母；0 DB open/create/select、0真根、0列、0 IPC、0施力、0 true fault/lock、0訓練。上表 A–F 全部未執行，沒有通過真實戶的案例或持久性證明。權威/格式/source 檔及 AL/MAB、HOLD 不動，只在研究支提交。主控下一步需明示是否接受兩片限定變更及補齊真正窄入口後的另案准入，非本次已同意開庫。
+
+## 5 獨立續研後收束：活回合 wrapper 重建不等於一次性生命週期
+
+反方從 `cca0cac/native/world/intent_wire.hpp:8–11,46–55,61–64,76–81` 與 `private_observation_broker.hpp:26–40,66,122–149` 找到新的靜態決策缺口，非本班 v1 無 IPC 試驗重複驗證。`IntentWire` 已禁 copy，但 `sealed` 與 `lastDispatch` 屬**該 wrapper**，`IntentWire(Probe&)` 公開。用同一仍活 Probe P，新建 wire W1 並送完一輪 D(tick11→12) 後 lastDispatch=12（同 wire 較舊 acquired 不會通過）；或 W1 在傳輸/稽核失敗 sealed=true。只要 P 仍活，受信 caller 卻能構造 W2(P)，本地條件重置 lastDispatch=-1、sealed=false，前 D 在其 acquired>lastDispatch 與時間檢查可重新符合，繞過 **wrapper 本地**的一次性拒絕。原 `Probe::deliver(frame)` 也能直接送 D。原回合通訊測件只有限同 wrapper 重報/負控，未證全活會話不可能造第二 wrapper 或走 legacy path；真正子程序會不會接受第二 D／副作用是否成立、是否能重送有效 ACK/K，均未知，不能稱已驗 replay/攻擊。傳輸 return 或 onProposal 的 round bytes 可複製，不是作用能力或真觀測依據。
+
+最小真接入前提：同受信 supervisor／Probe 活世代只能擁有唯一 wire，私有構造/限定擁有者（或一次性 lease 同 Probe session 內永久登記），不將借用 Probe 可供任意 caller 重建 wire；禁止同新 profile 再呼 legacy poll/requestIntent/Probe::deliver。當整輪傳輸完成、audit 與合法來源 witness 都確認且時計仍有效，由真 supervisor 內部 move-only 單次提案綁原實例 pin/來源/head/角色/權限/本次回合，回呼只移交，不在回呼或鎖內 IPC 提交；進既有唯一 write Tx 前先取走提案（任何結果不可歸還），獲鎖後再次重驗；明確放棄或故障先銷毀**整個活會話**與未用提案、不得重新 wrapper 或 D，世界既有已提交事實保持，成功新提案也不表示直接可作用。多輪 transport 本身可支援不同來源，但不由 wrapper 計數擴一個 P1 作用額度；缺真正可用 scope/統一權威接點則停止。此不需通用 router、第二 writer 或持久側錄活授權；本班無真正新 caller、無權開真 v1/P1，故結案 **條件式 NO-GO**，不開任何 actor/IPC、不重跑 D/Q/F/K 既有 3/60 輪矩陣、不新增第三片。靜態路徑正/負推導各一類，0 動態事例、0 額外編譯或 tmp、未驗截止/回合會話/撤權／真正作用；回退 `0f0e0f2`。要求主控於後續合法新 profile 接入時先鎖一次性會話權利及銷毀點，並另設同 wrapper 與跨 wrapper/legacy path 的正負對照，不在本班放行。
+
+## 交回索引
+
+基準 `cca0cac`、預登 `ee028bc`；priority1 freeze `b4e1e80`／收據 `09ba7a3`；priority2 `98672db`；priority3 `eec0b26`；read view 預登 `486f7ac`、freeze `ca2bf4a`／收據 `d0f6513`；合併裁決 `0f0e0f2`；本節為最終收束。交付唯一紀錄及兩組未啟用 patch/compile-only/log，不修改正式文件（除指定新回條）、正式 source 或 main。暫緩；沒有合法實庫/真 supervisor caller 可進下一真研究，停止本班，不新增同類合成矩陣。下一次須主控閱讀本回條並獨立裁定 patch 採用範圍、trusted root、窄 C/R 入口與 fault outcome 及另行放行，而非 Dot 自行 re-run。
