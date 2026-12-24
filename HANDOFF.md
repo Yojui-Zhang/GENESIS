@@ -1,14 +1,8 @@
 # GENESIS 主控交接
 
-**Dot 本班已交回：I1 沒有可准入的新實驗。** [來源、原生介面、反例與最小解除條件](docs/I1_EVIDENCE_ADMISSION.md)。`dot/i1-evidence` 保留本班獨立紀錄；無新的真實依賴不要依下方歷史接班步驟重開，也不回到 M05。 先讀 [AGENTS](AGENTS.md)、[唯一排程的 Dot 本班](PROJECT_PLAN.md#dot-本班--i1-私有記憶的增量價值)、[AL-1.4](docs/ARCHITECTURE_LOCK.md) §5–6、§9–10 和 [MAB-1.1](docs/REQUIREMENTS.md)。工程交付依 [CONTRIBUTING](CONTRIBUTING.md)。
+**[Dot 下一班](#dot) 接手 P1 准入前審查，Codex 保留主線與放行裁決。** 先讀 [AGENTS](AGENTS.md)、[當期主線](PROJECT_PLAN.md)、[分支、實驗與資料索引](docs/BRANCH_MAP.md) · [主控收件](RESEARCH_HISTORY.md#i1-evidence)。[AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md) 不變。前一班的派工與分支建立步驟已失效。
 
-**子研發處有限前置回條（2026-12-24）**　[單權威雙體接觸工程](docs/I1_NATIVE_CONTACT_RETURN.md) 附原生實作、一次限定工程收據與停損。物理結果與可信 CLI 純歷史投影封包已驗；實際感測取得／派送及真正 actor 私有／跨世界權限不全，維持 PRIVATE_AUTHORITY_HOLD，I1/I2 正式狀態不變。子研發處不是上級統整中控，本回條未批准正式採納、合併、持出或推進下一階段。
-
-**子研發處私尺真送達回條（2026-12-24）**　[受信 commit-triggered 私尺取得與送達](docs/I1_PRIVATE_OBSERVATION_RETURN.md) 一次有界工程矩陣完整；真正捕獲、派送、可見時序、有限隊列及錯票已限定驗證，惡意 OS 隔離、私有 B、學習與 I1/I2 未驗。無下一個正式主評准入；紙上下一合法本人作用／再接觸候選交上級統整中控，不自簽正式採納、不再啟動試驗。
-
-**子研發處第二次作用紙面裁決（2026-12-24）**　[同一個體後續真作用可行性與阻斷](docs/I1_REPEAT_ACTUATION_FEASIBILITY.md)。MAB §9.1 的真後續作用需求及紙上數值均經雙審，但現有 World/codec 與 Broker 無版本中立的薄介面，判 `HOLD_ADAPTER_COMPATIBILITY`。上級統整中控需選有限共享權威/typed row capture interface 抽取及獨立相容驗證（另行授權），或延後。不複製、不繞舊 gate、不開第三工程，保留接觸與派送兩已交回證據；正式 I1/I2 狀態不變。
-
-**起點**　公開研究基準 `2a9e683`，交接文件另有提交。I1 尚未通過。E18 已抽出作有界對照，已驗防重複與預測目標時窗。[喚醒成本](docs/WAKE_COST.md)只證單流成本，[工況重疊](docs/HYDRAULIC_SPLIT.md)只證切分差異，[EVTEC](docs/EV_SOURCE.md)只見索引，未准入主評。舊 Dot 分支 `dot/i1-first-mind` 保留在 `87a959d`，詳見[收件裁決](RESEARCH_HISTORY.md)。不要續接舊分支或把舊交班指示當成當期工作。
+**恢復點**　舊輪交班 a72a268，Dot [287037b](https://github.com/Yojui-Zhang/GENESIS/tree/287037baa0a84a286c5c09a779128df4da5e5ab9) 留作工程證據與相容研究基準。不要在已交回分支續寫。正式 I1 未通過，[P0 隔離驗證](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md) 已收件，[P1](docs/I1_AUTHORITY.md) 已有兩項設計反方意見，隔離分支 console/i1-intent-wire 的 e560207 僅驗終止式回合。隔離分支 console/i1-live-round 的 3120237 已驗有限[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)。已查舊請求，請求層已限定收件，不重跑 P0，不執行 J2。舊 Dot 分支 87a959d 及原 HOLD 均保留。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
 - 僅就 R18-D，在發起人明示恢復後審查新增證據。必須符合 [P01 原限制](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R18/deployment/P01.md)，禁止以重開預檢、改名、換機或自動重試繞過。恢復審查與准許執行是兩次不同裁決。
@@ -30,21 +24,31 @@ G1 意圖與功能 → G2 部件與幾何 → G3 物質與外觀
 
 這是責任圖，完成度以各項證據為準。世界學習可讀觀測及來源，個體信念、研究假設均不可直寫事實。C++ 正式運行，Python 離線訓練評測，共享計算或權重仍受 AL-1.4 約束。
 
-## 非同步交接
+<a id="dot"></a>
 
-從公開遠端建立隔離工作樹。先確認 origin 指向 Yojui-Zhang/GENESIS，檢查 `git worktree list`，若已有接班工作樹則核對後沿用。以下只供首次接班，若分支已有進度須先核對差異，不重設。
+## Dot 本班交接 · P1 v1 實庫准入前審查
 
-```sh
-git fetch origin main dot/i1-evidence
-git rev-parse origin/main origin/dot/i1-evidence
-git log -1 --oneline origin/dot/i1-evidence
-git worktree add --track -b dot/i1-evidence ../GENESIS-I1-EVIDENCE origin/dot/i1-evidence
-cd ../GENESIS-I1-EVIDENCE
-git status -sb
-```
+**本班只回答一個決策問題。** 能否在不複製交易核心、不更改 v1 格式、不接觸舊庫的前提下，安全提出一次隔離新根試驗？交回「建議准入」或「暫緩及最小阻礙」均可結案。主控另行決定能否執行。本文件不授權開庫。
 
-- 首次接班兩個遠端 SHA 應相同。若分歧，核對交接提交與後續差異，不自動合併。第一筆分支紀錄更新 PROJECT_PLAN 的當班狀態、基準 SHA、工作位置代稱、單機資源上限和停損。不要公開私有路徑、原始資料或憑證。
-- 只推 `git push origin HEAD:refs/heads/dot/i1-evidence`，以 `git ls-remote origin refs/heads/dot/i1-evidence` 核對。保留所有失敗紀錄，回退用新提交。禁止推 main、強推、整支搬入歷史或占用第二主機。主控不並行改動。
-- 交回時停止本班程序與寫入，核對工作樹、占用與遠端。用一份分支摘要交付「base → HEAD、實際執行與未執行、證據路徑與重現命令、全分母與負例、成本、未解風險、建議採納或拒絕的提交、回退點、下一個決策」。最終 SHA 於交班訊息列出。主控審核後才決定合併。
+### 起點與範圍
+
+- 先核對遠端 main 的本頁、[P1 裁決](docs/I1_AUTHORITY.md#p1-版本分派與反方)及 [來源](docs/SOURCES.md)。使用 [dot/i1-v1-admission-01](https://github.com/Yojui-Zhang/GENESIS/tree/dot/i1-v1-admission-01) 的獨立工作樹。該支從 [712e458](https://github.com/Yojui-Zhang/GENESIS/blob/712e4584df990bafc8f4f7413909407c9efdf0c8/docs/I1_ROW_PATH.md) 帶入本輪治理文件。核對 712e458 是祖先，記錄開始 SHA、現有提交、未提交修改和資源占用。同名分支已有工作先讀進度，勿重設或覆蓋。只推自己的研究分支。
+- 712e458 已驗四根、八筆 C/R 及 50 個拒絕，未驗實庫或施力。[上一輪 Dot 研究](RESEARCH_HISTORY.md#i1-dot-return)已收件。不重跑 P0、不增列同類合成矩陣。AGENTS、正式計畫、架構、主控工作樹、模型、舊紀錄及放行權由主控保留。
+- 可讀原始碼、已公開證據與官方技術資料，可在研究分支編寫未啟用的最小 C++ 候選差異、編譯及測試不開庫的純函式。禁止開啟或建立任何專案 SQLite 庫，含記憶體庫、暫存新庫及舊庫副本。不得跑會自動建庫的 CLI、測試或全套腳本，不得執行 J2、改舊 solver、另建 writer、下載資料、使用第二主機或自簽放行。每組單 CPU、90 秒、暫存 8 MiB，預登對照與退出條件，工程修正最多三次。
+
+### 工作順序與驗收
+
+| 優先 | 要查的接點 | 交付與否決條件 |
+|---|---|---|
+| 1 新建身分 | `native/world/axial_contact.hpp` 的 Db、World::create、建構式，及 `committed_projection.hpp` 的 AxialSource | 畫出保留路徑、關閉、重新開啟、建立 manifest、交給監督端的實際順序。至少給一個會誤認實例的時序，對比最小修正。禁止只用同名、內容摘要、保留 fd 或協作鎖推論同一連線。說明可信目錄假設及哪些證據只能實測。 |
+| 2 唯讀一致性 | 同一 World 的 policy、verifiedRows、verify 與 `reconcile.hpp` 的 Inquiry | 標出讀取權、實例、manifest、頭、原鍵及額度必須共用的快照邊界。給出跨快照混讀的反例及最小修正。查無、撤權或無法確認不能重送，對帳不能進 submit。 |
+| 3 故障與退出 | Tx、World::submit、Broker::apply、IntentWire::exchange | 一張表列等鎖後換頭／撤權、忙鎖、追加前後失敗、回滾結果未知、提交後回覆或稽核失敗。逐項列能確認的列數、未知時處置、禁止重試與回退證據。確認鎖內無 IPC。不得以例外推斷已回滾。 |
+| 4 合併判斷 | 將上述結果合成一條可審查路徑 | 交最小候選差異或具體阻斷證據，以及尚未執行的 v1 試驗計畫。寫明全新隔離根、資源上限、失敗注入、預期列數與摘要、唯讀對帳、停止及回退方法。若必須複製權威、改舊格式或無法隔離舊庫，建議暫緩。 |
+
+### 自主續研與交回
+
+每項完成即提交、推送並核對遠端，不必等主控逐項回覆。前項受阻時仍可做獨立項，標明依賴。提早完成可另開 `dot/i1-v1-*` 子分支，優先檢查活回合一次性移交與失敗銷毀，或用既有公開證據反駁擬議方案。也可提出其他 I1 問題，先說明哪一項結果會改變准入或學習判斷。沿用相同權限，不得以切分支繞過限制。相同假設三組不同對照無益即停。沒有可改變決策的獨立問題時交回，不為填滿工時增加工具或重複報告。
+
+在研究分支只維護一份 `docs/I1_V1_ADMISSION_RETURN.md`。逐項記錄基準、分支、依賴、程式位置、判斷、反例、命令、成本、已驗／失敗／未驗與回退點。交回訊息附最終遠端 SHA、可單獨採納的最小差異、尚需主控裁決的項目。若涉及外部來源，在同份紀錄列原始連結、取捨與重查條件，由主控決定是否更新來源表。禁止自行合併 main。
 
 封存問題為 R18-D 能否安全取得同量尺粗面 A/C。細面差 7.29356% 已超過 5%，粗面未知。F02 只驗隔離正控，第二主機不自動取得 P01 資格。若無新增合格證據，維持停止，不產生另一輪同內容預檢或報告。
