@@ -1,8 +1,8 @@
 # GENESIS 主控交接
 
-**Codex 與 [Dot](#dot) 可並行研發。** 先讀 [AGENTS](AGENTS.md)、[當期主線](PROJECT_PLAN.md)、[主控收件](RESEARCH_HISTORY.md#i1-evidence)。[AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md) 不變。前一班的派工與分支建立步驟已失效。
+**Codex 已接回，[Dot](#dot) 本輪已交回。** 先讀 [AGENTS](AGENTS.md)、[當期主線](PROJECT_PLAN.md)、[主控收件](RESEARCH_HISTORY.md#i1-evidence)。[AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md) 不變。前一班的派工與分支建立步驟已失效。
 
-**恢復點**　公開主線交班 a72a268，Dot [287037b](https://github.com/Yojui-Zhang/GENESIS/tree/287037baa0a84a286c5c09a779128df4da5e5ab9) 留作工程證據與相容研究基準。不要在已交回分支續寫。正式 I1 未通過，[P0 隔離驗證](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md) 已收件，[P1](docs/I1_AUTHORITY.md) 已有兩項設計反方意見，隔離分支 console/i1-intent-wire 的 e560207 僅驗終止式回合。隔離分支 console/i1-live-round 的 3120237 已驗有限[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)。接續唯讀核對請求鍵、一次性額度及版本隔離，不重跑 P0，不執行 J2。舊 Dot 分支 87a959d 及原 HOLD 均保留。
+**恢復點**　公開主線交班 a72a268，Dot [287037b](https://github.com/Yojui-Zhang/GENESIS/tree/287037baa0a84a286c5c09a779128df4da5e5ab9) 留作工程證據與相容研究基準。不要在已交回分支續寫。正式 I1 未通過，[P0 隔離驗證](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md) 已收件，[P1](docs/I1_AUTHORITY.md) 已有兩項設計反方意見，隔離分支 console/i1-intent-wire 的 e560207 僅驗終止式回合。隔離分支 console/i1-live-round 的 3120237 已驗有限[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)。已查舊請求，接續唯讀驗候選鍵、一次性額度及版本隔離，不重跑 P0，不執行 J2。舊 Dot 分支 87a959d 及原 HOLD 均保留。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
 - 僅就 R18-D，在發起人明示恢復後審查新增證據。必須符合 [P01 原限制](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R18/deployment/P01.md)，禁止以重開預檢、改名、換機或自動重試繞過。恢復審查與准許執行是兩次不同裁決。
@@ -26,26 +26,10 @@ G1 意圖與功能 → G2 部件與幾何 → G3 物質與外觀
 
 <a id="dot"></a>
 
-## Dot 並行研發交接
+## Dot 收件與主控恢復點
 
-**可直接開工。** 主控續查 P1 授權、版本相容與唯一提交者。Dot 負責一個可獨立回答的問題。在 P1 本人感測限制下，哪一段合法私史會讓下一個選擇更有用？目標是替未來閉環篩掉無法證明學習的題目。無須取得 J2 結果或等待主控回覆。
+[Dot 封版索引](https://github.com/Yojui-Zhang/GENESIS/blob/f8068ac6bf024050fa9d3cc67c905bcc08aaec0e/research/i1_review_index/README.md) 共 15 分支、19 項。[裁決](RESEARCH_HISTORY.md#i1-dot-return)僅採研究限制與反例，不整支合併。原[並行任務與自主續研方式](https://github.com/Yojui-Zhang/GENESIS/blob/37b0410/HANDOFF.md#dot)保留，舊題已結束，不重領。下次可開獨立分支先查新依賴，完成後不等合併即可改做有決策價值的獨立問題，只有主控能正式採納。
 
-### 開工與隔離
-
-- 先查遠端 main、現有分支、工作樹與未提交變更。從含本交接的 `origin/main` 建立獨立工作樹和唯一分支，例如 `dot/i1-private-history-01`。已有同名工作先查進度，勿重建或覆寫。不得從本機限定歷史分支衍生。以 [P1](docs/I1_AUTHORITY.md) 與 [3120237 的訊息格式](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/native/world/intent_wire.hpp) 為唯讀參考。
-- 在 `research/i1_private_history/` 放最小離線試件、測試與一份滾動紀錄。可自開其他研究分支和獨立子目錄。每次標明基準 SHA 及依賴。只推自己可公開的研究提交。不同假設盡量從公開基準分開，沿用待審結果須標明條件，主控否決後只停受影響的後續。
-- 不修改治理檔、主控工作樹、正式 Runtime、世界、授權、舊 codec、權重或封存評測。不執行 J2、不開正式持出、不重跑 P0 或舊矩陣。同機避開主控 CPU，先查占用，獨立輸出。首題離線試件每組限單核 90 秒、暫存 8 MiB，超限先縮成可手算的反例。資源衝突先做離線推導與審查。
-
-### 先驗證問題，再比較方法
-
-1. 查[既有負例](RESEARCH_HISTORY.md) M05、M06、M03、M04。列出決策時真正可見的欄位。先查 tick 11 捕獲、12 派送前是否真有較早合法私史。若只有一筆，不得捏造前史。給出不可辨理由及最小新增觀測需求，再用明示假設的合成案例探索。
-2. 先固定目標、可選行動、成本和評分。構造一對當前輸入相同、較早私史不同、最佳選擇相反的案例，另有整段可見史相同、答案相反的平衡負控。只用離線解析或合成資料，隱藏機制只供評分。驗證時間戳、順序、識別碼及固定相位不能洩題。相同完整輸入配對使用相同隨機狀態，兩選一強制決策的平衡負控應恰為 50%，棄答另報覆蓋。偏離先查洩漏。
-3. 有可辨案例才比較同策略清空、固定響應、同資訊解析基準與最小有界記憶。預登記根與切分、收益門檻、成本上限及停止條件。按根先預測後更新，報最差根、全分母與退步。若解析上私史無增益，直接保留反例，轉查感測時機或任務設計。不可把固定策略勝出稱作自主學習。
-
-### 做完即接續，不等待合併
-
-- 有增益就先換機制或感測條件查遷移，再查等成本的記憶壓縮或主動查證。若失敗，先分辨資訊不足、策略錯誤與費用抵銷，選最能改變裁決的一項反例。若被權限或依賴阻擋，封存該項，改做互不依賴的問題。
-- 上述方向用盡，可自行提出並執行其他 I1 假設。開題只需在同一紀錄寫明要改變的決策、與舊證據的差異、最小對照、預算和否決條件。沒有決策價值就不做。同假設三組實質不同對照無益即停，不得改名加跑。無安全且有價值的獨立問題時才結束並列出具體阻礙。
-- 每題完成即按[交付規範](CONTRIBUTING.md)提交、推送並核對遠端。回報分支、基準與結果 SHA、重現命令、正負例與未測項、分母、成本、限制、建議及下一題。以可回退提交標示待審，繼續下一題。僅主控能決定合併、採用或退回，研究結果不自動授權正式實驗。
+主控從 console/i1-request-review 的 d2fe441 接續。[舊請求反例](https://github.com/Yojui-Zhang/GENESIS/blob/d2fe441/docs/I1_REQUEST_REVIEW.md)中末尾換行未拒，保留 v1。下一題只做記憶體內新舊格式互拒與同根同序號換鍵判別。無世界寫入、無 J2、不作學習主張。
 
 封存問題為 R18-D 能否安全取得同量尺粗面 A/C。細面差 7.29356% 已超過 5%，粗面未知。F02 只驗隔離正控，第二主機不自動取得 P01 資格。若無新增合格證據，維持停止，不產生另一輪同內容預檢或報告。

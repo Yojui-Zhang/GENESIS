@@ -69,3 +69,18 @@ Codex 接回 · a72a268 → [287037b](https://github.com/Yojui-Zhang/GENESIS/tre
 ## I1 projection
 
 Codex · 287037b → [1033d4a 事前約定](https://github.com/Yojui-Zhang/GENESIS/blob/1033d4a/docs/I1_PROJECTION.md) → [d9e6f14 工程結果](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md)。只讀 24 列投影、5 幀一致。五個新根涵蓋撤權、重啟、錯票、回滾、提交後稽核故障、錯 ACK 及同鍵去重。第二輪驗證器重複解碼失敗，修正後第三輪通過，停止採集。保留 console/i1-projection，不整支合併；main 無新執行期依賴。舊版一次作用限制不變，未驗跨程序持久授權或再次施力。恢復至 287037b 只需切換研究基準，不改原始庫。
+
+## I1 Dot return
+
+[Dot 封版索引](https://github.com/Yojui-Zhang/GENESIS/blob/f8068ac6bf024050fa9d3cc67c905bcc08aaec0e/research/i1_review_index/README.md)。主控核對 15 個遠端 SHA、共同基準 37b0410 及差異均限 research/。19 項並非獨立樣本。僅重跑 H01 與 PE2，其餘按收據分類，未複驗，不整支合併。原件與負例保留於索引的固定提交。
+
+- H01/H02、T01/T02、C1/C2 採可辨性檢查。P1 只規定 11→12 一筆，無更早本人派送。合成 H01 延續 6/6、清空 3/6，解析同分，同史負控 6/12。先證明不同私史有用，不能借別根或用合成通訊充當經驗。
+- PE1/PE2 採缺測界。PE2 兩機制可見日誌相同，作用後缺一半，真收益分別 +1/8 和 −1/8。界跨門檻留未知，不能只報有結果者。
+- SM、VR、VC、VG、ET 保留原發版本與跨版誤歸反例。缺可信採集身分及交易證據，不接通用路由。QC、BV、LB、LC 保留已付與已收分帳，32 B 壓縮只列候選，尚缺實際呼叫端與淨收益。SRC 兩案見[來源](docs/SOURCES.md)。不重開 M04、資料准入或正式持出。
+- 抽查命令如下，兩份標準輸出逐位元相符。[舊請求反例](https://github.com/Yojui-Zhang/GENESIS/blob/d2fe441/docs/I1_REQUEST_REVIEW.md)為主控獨立檢查，未開庫，未驗正式雙向隔離。
+
+```bash
+set -eo pipefail
+git show 38e9bdc:research/i1_private_history/h01.py | timeout 30 taskset -c 0 python3 -IB - | cmp - <(git show 38e9bdc:research/i1_private_history/H01_RESULTS.json)
+git show 512ca96:research/i1_policy_evaluation/pe2.py | timeout 30 taskset -c 0 python3 -IB - | cmp - <(git show 512ca96:research/i1_policy_evaluation/PE2.txt)
+```

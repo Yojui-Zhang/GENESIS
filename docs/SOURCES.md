@@ -4,6 +4,7 @@
 
 | 來源與原判斷 | 採用範圍與理由 | 何時值得再查 |
 |---|---|---|
+| [Dot 封版索引](https://github.com/Yojui-Zhang/GENESIS/blob/f8068ac6bf024050fa9d3cc67c905bcc08aaec0e/research/i1_review_index/README.md) SRC-N01、SRC-A02 | 六個來源依 Dot 元資料審查均未准入，未下載。優先保留 PACE、Bath 線索 | PACE 有事件清單、原始時鐘和失敗分母，或 Bath 釐清 5／6 路徑及張力與形態可用時序後，另審元資料。其餘四案見索引，不重試受限介面 |
 | [Qwen3 Embedding](REUSE.md)、[Qwen4、llama.cpp](../TRAINING.md) | 前者限檢索候選，語意近似不足以決定相反操作。後者查離線教師流程，不綁正式運行 | 有未見指令、反向編輯與同成本基線 |
 | [DINOv2 / Transformers、Diffusers](REUSE.md) | R1a 局部重用前饋結構，不能推論整網收益。Diffusers 僅供條件及材質元件比較 | 跨域增益、負遷移或部署成本可實測 |
 | [TRELLIS.2、Household](R1B.md)、[Hunyuan3D、Objaverse](GEOMETRY_TEACHERS.md) | 稀疏結構與條件傳遞有固定來源。教師輸出有污染未知，客製授權或逐件來源不明不得直接混訓 | 有可核准的版本、授權和乾淨切分 |

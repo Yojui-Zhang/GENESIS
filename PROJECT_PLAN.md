@@ -1,10 +1,10 @@
 # GENESIS 研發計畫
 
-2026-12-24 · **方案 I · Codex 主控與 Dot 分支並行。** 首要問題是有限私有記憶如何改善持續學習。[既有覆核](docs/R16/FINAL_REVIEW.md)與[舊排程](https://github.com/Yojui-Zhang/GENESIS/blob/9fdc2d2/PROJECT_PLAN.md)只供追溯。R18-D、A3 原准入條件維持，均未重開。
+2026-12-24 · **方案 I · Dot 本輪交回，Codex 主控續研。** 首要問題是有限私有記憶如何改善持續學習。[既有覆核](docs/R16/FINAL_REVIEW.md)與[舊排程](https://github.com/Yojui-Zhang/GENESIS/blob/9fdc2d2/PROJECT_PLAN.md)只供追溯。R18-D、A3 原准入條件維持，均未重開。
 
 [原始目標 MAB-1.1](docs/REQUIREMENTS.md) 定義成功，[唯一架構 AL-1.4 方案 I](docs/ARCHITECTURE_LOCK.md) 定義契約及正式升級順序。本頁依 §5、§6、§9–10 管執行先後、收件和停損。舊排程、分支回條、Dot 與 Gemini 建議均供參考，當期分工以下表與交接為準。[雙方審查與取捨](docs/RESEARCH_DECISION.md) · [交接](HANDOFF.md) · [歷史實驗與恢復點](RESEARCH_HISTORY.md)
 
-**資源**　Codex 持有 main、P1 授權與整合裁決。Dot 自公開 main 另開 `dot/i1-private-history-*`，同步研究私史有無決策價值，依[交接與自主續研條件](HANDOFF.md#dot)自行接續。同機各用獨立單 CPU 與暫存目錄，第二主機與 GPU 未分配。[來源與取捨](docs/SOURCES.md)。
+**資源**　Codex 單核續查 P1。Dot 已交回，無待派工作。第二主機與 GPU 未分配。[交接](HANDOFF.md#dot) · [來源](docs/SOURCES.md)。
 
 ## 近期唯一排程
 
@@ -27,14 +27,14 @@
 
 ## 當期主線 · I1 私有觀測後的再次行動
 
-[主控收件與風險裁決](RESEARCH_HISTORY.md#i1-evidence) · [原任務書](https://github.com/Yojui-Zhang/GENESIS/blob/a72a268/PROJECT_PLAN.md)。接觸與派送僅限定工程收件。保留 AL-1.4、MAB-1.1、First Mind 全部門檻。**P1 [授權規約與反例](docs/I1_AUTHORITY.md)已取得科學與技術摘要反方意見。[終止式通訊](https://github.com/Yojui-Zhang/GENESIS/blob/e560207/docs/I1_INTENT_WIRE.md)限定通過。[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)已驗 3 與 60 輪、14 個負控。下一步核對請求鍵、規範內容、一次性額度及版本隔離，未放行第二次作用實驗。** 暫停 EV 資料搜尋與額外成本工具。
+[主控收件與風險裁決](RESEARCH_HISTORY.md#i1-evidence) · [原任務書](https://github.com/Yojui-Zhang/GENESIS/blob/a72a268/PROJECT_PLAN.md)。接觸與派送僅限定工程收件。保留 AL-1.4、MAB-1.1、First Mind 全部門檻。**P1 [授權規約與反例](docs/I1_AUTHORITY.md)已取得科學與技術摘要反方意見。[終止式通訊](https://github.com/Yojui-Zhang/GENESIS/blob/e560207/docs/I1_INTENT_WIRE.md)限定通過。[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)已驗 3 與 60 輪、14 個負控。[舊請求反例](https://github.com/Yojui-Zhang/GENESIS/blob/d2fe441/docs/I1_REQUEST_REVIEW.md)否決直接沿用 v1 鍵。下一步只驗候選格式雙向互拒、同鍵異文、換鍵及換會話不刷新同根額度，未放行第二次作用實驗。** 暫停 EV 資料搜尋與額外成本工具。
 
 1. **P0 工程收件**　[隔離分支 d9e6f14](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md)。24 列投影、5 幀及五個新根通過。提交後失敗與未確認派送各自封閉，禁止原會話重試。保留舊 solver 與 codec，尚未驗新 writer，不整併。詳見[覆核](RESEARCH_HISTORY.md#i1-projection)。
 2. **P1 先裁決權限**　依 287037b 紙案與 d9e6f14 新證據，先核對本人成功送達、會話、來源摘要、當前版本、授權代次與新意圖如何在唯一提交者綁定。明確一次性授權消耗、逾期、舊票、重啟與撤權失效，以及新鍵不得繞過同一動作額度。不能僅靠 echo 或外部旗標授權。若須複製交易核心、改舊 codec、以新 writer 開舊庫或另建可寫權威，停止。
 3. **再裁決主動閉環**　相容通過且經獨立科學與技術覆核後，另案凍結真送達後本人合法再作用與不作用對照。ACK 只證實通訊，另驗當前授權、本人新意圖與資源。逐項核算作用、動量、外功、耗散與後果；拒絕或不再接觸也留分母。固定意圖只驗機制。舊方案與封存主評不開。
 4. **回到學習問題**　須另證同當前可見資訊、不同合法私史可導致不同的有益行動，且同史不可辨負控不能被猜中當成已知。比較同策略清空、同資訊強解析、固定響應及在線候選，按獨立根先預測再學，報全分母、覆蓋、最差根、校準、退化與成本。若可完全由當前量尺或固定相位解題，不升 I1。正式持出仍待獨立審查與明確放行。
 
-**並行研究的收斂條件**　Dot 可提前以離線反例檢查第 4 項的可辨性，回報哪些條件值得帶入將來的主動閉環。不得據此跨越第 2、3 項。防止過度工程化，能用一對反例裁決就不擴矩陣。已有結論僅在出現新失敗、不同機制或足以改變裁決的證據時重開。
+**[本輪並行裁決](RESEARCH_HISTORY.md#i1-dot-return)**　現規約只有一筆本人讀數，暫不擴充合成矩陣。第 4 項需同一個體合法較早感測與獨立後果，缺測須列全分母及收益界。不得據此跨越第 2、3 項。防止過度工程化，能用一對反例裁決就不擴矩陣。已有結論僅在出現新失敗、不同機制或足以改變裁決的證據時重開。
 
 ## 主控收件與既有證據
 
