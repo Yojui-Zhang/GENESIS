@@ -48,6 +48,26 @@ mkdir "$dir/tmp"; export TMPDIR="$dir/tmp"
 
 官方 SQLite 來源：[How To Corrupt An SQLite Database File](https://www.sqlite.org/howtocorrupt.html)（已開檔移除／重名與共用 journal 的風險）；[Atomic Commit](https://sqlite.org/atomiccommit.html)（原子性依賴檔案、journal、鎖、檔案系統）；[open flags](https://sqlite.org/c3ref/open.html)（SQLite 的 EXCLUSIVE 不能當 POSIX O_EXCL，READWRITE 可能降為只讀）。須限定真實新根實驗才可檢查 `sqlite3_db_readonly`、`PRAGMA journal_mode` 回傳值和同一連線持續性，不以 exec 成功值作驗證。技術反審核對 move-only 封裝，只接受上述有限前提。
 
-## 2–4 待獨立反審及合併判斷
+## 2 唯讀一致性（技術反審，靜態收件）
+
+基準 `axial_contact.hpp:179,186–209,210–221`，`history.hpp:48–68`，`reconcile.hpp:8–36`，`request_scope.hpp:8–12,27–75` 及 `instance_scope.hpp:6–30`。`policy()` 的 manifest Query 於函式返回時 finalize，`verify()` 在呼叫 `verifiedRows(policy())` 前後未宣告 read transaction；後者按 meta count、legacy fence、ordered rows 三個 SELECT 取得證據。單 SELECT 可自洽，不能由多個 SELECT 推論同一快照（活 statement 的隱式交易也不可當 API 契約）。合法現在 v1 manifest 不會隨 C/R 變更，合法 append 被讀成較新完整頭未必是不一致，不能稱已在合法運作觀察到 bug；若另連線越權改 registry/fence、前讀舊 manifest、後讀不同版本的 rows，現在的「驗證」不構成同一組事實。真正 v1 `submit` 已在 `BEGIN IMMEDIATE` 後取得 policy、驗鏈、查鍵、頭與追加，**不可再包第二個 Tx**；歷史同鍵也走寫交易，不能借作對帳入口。
+
+`Inquiry` 捕獲原 request bytes，不讓詢問者改鍵；但 Reader 是模板呼叫，文件要求共同 view，程式自己沒有保證。最小跨快照反例（目前僅規約／合成 reader，不是實庫已見）：A 時點有效 pin、原鍵相關權限為真，`permits` 後放開讀快照；合法撤權 R 或查詢許可失效；B 讀到原已執行收據且 lookup world/root/content 一致；`inspect` 可返回 `ReceiptOnly`，`check` 回 `Confirmed`，把前權限與後讀結果拼接。注意 v1 `State.grant` 是 A encoder sensor grant，R 不是通用收據 ACL，也不是全 action grant；C/R 的 admin 診斷權須另由受信監督上下文給定。舊 `Inquiry` request 是 J2 v2 prefix、帶 world/root/session/round/來源與 head 摘要/授權代次；v1 canonical principal/key/kind/expect/value 沒有這些欄位，**不可把 v1 receipt 改包成 v2、填空或當作有同根作用額度**。沒有實庫中的 P1 請求授權／額度來源，維持未知。此是不同於 14/14 人工 Inquiry 的真使用端約束，非重新驗舊判別矩陣。
+
+最小待整合路徑（尚未實作／編譯）：在同一可信活 World/Db、單監督無重入、無活 statement/WRITE/poison 的邊界上，檢查無交易（autocommit flag 不是完整證據；舊 reopen ctor 仍有 manifest Query 活在作用域，不可巢 BEGIN；新入口避舊 reopen），`BEGIN DEFERRED` 後第一 SELECT 錨定同一 snapshot。在該讀交易內依序取得並核定同一 pin、實例及 trusted read scope，manifest → policy → legacy fence/history/完整 verifiedRows → 當前 head/授權／期限／額度（v1 只核 row cap、v1狀態；P1 v2 欄位未知）→ 從**原先封存的 canonical request**取原鍵、同文、與完整已驗鏈匹配的 receipt。依內部可信實例 pin 比對，不從 receipt、名稱、路徑復原 pin。所有 statement finalize 後以可判成功的 read finish/COMMIT 結束；發出結果需同一受信監督序列化權限與 publication，不在 SQL read/writer lock 裡執行 IPC、audit callback 或不受信外部程式。SQLite snapshot A 先於外部 R，交易只證 A 當時合法，不證結果發布時仍合法；若外部變動無法在監督端序列化，僅允內部 as-of 診斷或 `Unknown`，不向 peer 披露、不賦新權。SQLite 本身不能證現實身份、外部 permission 或當前能力。
+
+| 唯讀輸入情形 | 允許診斷，不允許執行 |
+|---|---|
+| 原活 pin 在、受信查詢許可、同已驗快照原鍵／全 canonical bytes 與收據吻合 | Confirmed （v1 只證該已提交 C/R 列；不是新授權） |
+| 同原鍵異文 | Conflict，不披露未授權 payload；不重送 |
+| 異鍵既存 | 不可僅憑他鍵推斷本次已用；P1 OtherKey 需同根作用序號/額度已耗的已核證據，v1 無此 P1 欄位 |
+| 查無／失去活實例 pin／reading/finish 錯／無法穩定快照 | Unknown；無原收據不等於可補做、非零行之保證 |
+| 權限失效、錯 scope | Denied（必要時保守 Unknown），不 lookup 或外發 |
+
+另有實際靜態完整性限制：`verifiedRows:197` 把 `q.number` 的 SQLite int64 直接轉 `int`，`history.hpp:65` 用 column_int64，非 INTEGER 也可被轉型。被污染的 id 4294967297 在本機典型 32-bit int 可縮成 1；parent REAL 1.5 可被轉為 1，比對 row digest 前已失去原 DB 值。這不是合法 writer 的可達 id（cap 256），也未建庫驗證，不擴污染矩陣。若未來聲稱異常庫可驗完整性，要在**原同一 SELECT/既有驗鏈**先核 raw 64-bit id/parent 及實際 storage type（`typeof(parent)='integer'`；id PK 保整型），界限 1..256、0..id−1 後才縮窄，不能另造 validator/writer 或回寫舊格式。缺此不得把損壞/外來非規範行當已驗合法，失去可信連續性仍封閉。
+
+官方 [SQLite Transactions §2](https://www.sqlite.org/lang_transaction.html)、[Isolation](https://www.sqlite.org/isolation.html)（同一 read transaction 的持續視圖；同連線活 SELECT 中寫入的可見性不能推定），[get_autocommit](https://sqlite.org/c3ref/get_autocommit.html)、[txn_state](https://sqlite.org/c3ref/txn_state.html)（如採用須核既有 SQLite 版本／編譯相容，非本輪引入依賴），[column value conversion](https://sqlite.org/c3ref/column_blob.html)（轉換前核原 type）。來源只用於界定契約。獨立技術反方支持同一 read boundary，否決混用 v1/v2、跨 read/publication 撤權或僅依 autocommit。成本：唯讀原始碼與上述已公開文件，無執行/額外暫存實驗、0 DB 讀取、0 新根；正例與負例是規約推導、0 實庫案例。不改 `reconcile.hpp`/正式 runtime；缺實作與故障證據是准入阻斷，不是已修。回退同 `cca0cac`；priority1 patch可單獨審查但不解本項。
+
+## 3–4 待故障反審及合併判斷
 
 尚未完成；任何預登與編譯通過均非實庫准入。
