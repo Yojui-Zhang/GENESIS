@@ -38,3 +38,7 @@ git show archive/pre-cleanup-01b9a78:docs/results_reuse/r4p.json | less
 | S01、G01、GP、K01 | S01 前置止、G01 50/54 執行、GP P3 7/21 人工執行且未讀真 NPY。K01 只證名義座標與歧義，不擴成 K02 |
 
 **獨立核算範圍**　依 [14 臂順序](https://github.com/Yojui-Zhang/GENESIS/blob/87a959db24014b1d8c3824930cd9634ce737d6e7/scripts/l07_tank_study.py#L29) 對[公開摘要](https://github.com/Yojui-Zhang/GENESIS/blob/87a959db24014b1d8c3824930cd9634ce737d6e7/docs/I1_L07_RESULTS.json)各 run 的 metrics_ADC.all.mae 等權平均。8 個不同 run，239656 有標、5112 缺標。FA 1.034036、E18 0.894041、NL 0.955677 ADC，Passive 三 run 的 NL−E18 為 0.10011305，超過 0.1。核對原 predictor 與凍版 688cc32 相同。其餘為文件與程式抽查，未接觸原始持出、未驗私有收據、未重跑封存實驗。
+
+**主控工程收件**　[DelayedResidual](native/world/delayed_residual.hpp) 抽取自 [E18](https://github.com/Yojui-Zhang/GENESIS/blob/87a959db24014b1d8c3824930cd9634ce737d6e7/tests/i1_l07_predictor.cpp)。每個私有流各一實例，呼叫者須提供合法時序的 16 維有界特徵、正規化錨與固定父偏移。當拍讀數只修正兩拍前的預測，缺測即過期；兩種誤差平均與加權嶺迴歸只在有效回報時更新。未載入父權重、原始量測或凍結執行檔。不是部署或原始成績重現。
+
+獨立人工測試 128 拍，以所有可用歷史逐拍批次最小平方重算，容許絕對差 1e−10，更新數須相同。另驗重複、跳步、非有限及越界輸入拒絕後可接續。物件靜態上限 4096 bytes，不計暫存、外部特徵及父模型。96 項相關測試通過。重現用 `OPENBLAS_NUM_THREADS=1 bash scripts/test.sh tests/test_delayed_residual.py tests/test_local_recheck.py tests/test_attribute_memory.py tests/test_bounded_votes.py tests/test_vote_budget.py tests/test_world_history_durability.py tests/test_cross_calibration.py`。回退只需撤回此元件提交，保留文獻與收件裁決。
