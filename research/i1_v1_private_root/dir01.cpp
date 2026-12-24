@@ -91,16 +91,20 @@ class Lease {
         return fd;
     }
 public:
-    enum class Finding {Accepted,AncestorLost,DirectoryLost,LeafPresent,LeafUnknown,Sealed};
+    enum class Finding {Accepted,AncestorUnavailable,DirectoryLost,DirectoryMissing,DirectoryUnknown,LeafPresent,LeafUnknown,Sealed};
     explicit Lease(const Ancestor& a):base(a),name(randomName()),held(create(a,name)),original(info(held.get())){}
     Lease(const Lease&)=delete; Lease& operator=(const Lease&)=delete;
     Finding checkFresh() noexcept {
         if(sealed)return Finding::Sealed;
         const auto reject=[this](Finding f){sealed=true;return f;};
-        if(!base.valid())return reject(Finding::AncestorLost);
+        if(!base.valid())return reject(Finding::AncestorUnavailable);
         struct stat open{},path{},entry{};
-        if(::fstat(held.get(),&open)!=0||::fstatat(base.parent(),name.c_str(),&path,AT_SYMLINK_NOFOLLOW)!=0||
-           !same(open,original)||!same(open,path)||open.st_dev!=base.device()||
+        // A syscall failure cannot count as the predetermined mode/inode loss.
+        if(::fstat(held.get(),&open)!=0)return reject(Finding::DirectoryUnknown);
+        if(::fstatat(base.parent(),name.c_str(),&path,AT_SYMLINK_NOFOLLOW)!=0){
+            return reject(errno==ENOENT?Finding::DirectoryMissing:Finding::DirectoryUnknown);
+        }
+        if(!same(open,original)||!same(open,path)||open.st_dev!=base.device()||
            !privateMode(open,base.owner())||!privateMode(path,base.owner()))return reject(Finding::DirectoryLost);
         if(::fstatat(held.get(),leaf,&entry,AT_SYMLINK_NOFOLLOW)==0)return reject(Finding::LeafPresent);
         if(errno!=ENOENT)return reject(Finding::LeafUnknown);
@@ -109,8 +113,9 @@ public:
 };
 const char* label(Lease::Finding f){
     using F=Lease::Finding;
-    switch(f){case F::Accepted:return "Accepted";case F::AncestorLost:return "AncestorLost";
-        case F::DirectoryLost:return "DirectoryLost";case F::LeafPresent:return "LeafPresent";
+    switch(f){case F::Accepted:return "Accepted";case F::AncestorUnavailable:return "AncestorUnavailable";
+        case F::DirectoryLost:return "DirectoryLost";case F::DirectoryMissing:return "DirectoryMissing";
+        case F::DirectoryUnknown:return "DirectoryUnknown";case F::LeafPresent:return "LeafPresent";
         case F::LeafUnknown:return "LeafUnknown";case F::Sealed:return "Sealed";}
     return "Invalid";
 }
@@ -214,4 +219,4 @@ struct Fixture {
     }
 };
 }
-int main(){try{dir01::Fixture fixture;fixture.run();return 0;}catch(const std::exception& e){std::cerr<<"STOP "<<e.what()<<"; no recursive cleanup or retry; uncertain scratch retained\n";return 2;}}
+int main(){try{dir01::Fixture fixture;fixture.run();return 0;}catch(const std::exception& e){std::cerr<<"STOP "<<e.what()<<"; no recursive cleanup or retry; possible scratch remains (count unverified)\n";return 2;}}
