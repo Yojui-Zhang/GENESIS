@@ -1,0 +1,19 @@
+freeze=f470d1800189c510bef7ffdbfb5e1a1e747fe32c
+header_sha256=0d29b9d93961cae77785f28880831eb0578e78fdd236f2ffd57f0cddd0df3bec
+owner_tu_sha256=23401e50489edbf0bb1941509bc28de004b72ccc96e7e1c8adfff89b3b386464
+supervisor_tu_sha256=a2ea9aa7a65d686ceecaca4db4c15c213a0d1e2252a62df004190d7c1a56cd86
+compiler=g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+compiler_flags=-std=c++17 -fPIC -Wall -Wextra -Wno-deprecated-copy -fsyntax-only -Inative/world
+pkg_cflags=-DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/x86_64-linux-gnu/qt5
+translation_units=tests/i1_v1_owner_compile.cpp,native/world/axial_contact_cli.cpp,tests/private_observation_supervisor.cpp,research/i1_v1_supervisor_candidate/v1_control_supervisor.cpp
+cpu=11
+wall_limit_s=90
+temp_cap_bytes=8388608
+static_assert_statements=37
+syntax_exit=0
+measured_scratch_bytes_before_receipt=4135
+link=not_performed
+execute=not_performed
+wall_s=6.69 peak_rss_KiB=259332 exit=0
+compiler.txt bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+time.txt bytes=39 sha256=42b1c083ede4faa8e7c03dfaceb1314114414618f3d1f8531ae84bf870d43353

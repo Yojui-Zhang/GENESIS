@@ -1,0 +1,7 @@
+**Strongest trust/authority mistake:** Self-attestation across a TOCTOU gap. Having the supervisor emit census, pin, and receipt witnesses for its own "verified read snapshot" mistakes code restraint for runtime integrity; since SQLite opens by path and same-UID isolation is unproven, the supervisor cannot prove continuous root/leaf identity or non-interference.
+
+**Minimum safe design constraint:** Separate execution from attestation. Verify the binary digest, frozen gate table (A–C), and fresh roots outside the supervisor; treat in-process receipts as untrusted logs, not authority or inode proof.
+
+**One owner authorization vs. independent verification:**
+- *Authorization* covers policy only: bounded read scope and launching one exact binary, table, and fresh target (DB stays HOLD; unapproved).
+- *Independent verification* checks facts: digest match, pre/post empty roots, preexisting-leaf rejection, and terminal close disposition.

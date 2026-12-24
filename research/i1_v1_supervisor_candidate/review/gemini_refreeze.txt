@@ -1,0 +1,8 @@
+**Remaining logical blockers:**
+1. **Snapshot claim:** After `ROLLBACK` reaches idle, SQLite holds no snapshot; the follow-up read starts a new transaction, checking post-rollback visible state rather than the failed write's snapshot.
+2. **Unwind atomicity:** Handle capture and `open`/`close` recording must be pre-allocated, `noexcept`, and precede any throwing step, or close-rc loss or `std::terminate` recurs.
+
+**Receipt vs. proof:**
+Rollback and close traces are *failure receipts* (local error-path records), not *runtime proof* of non-commit, leak-free teardown, or verified binary and trust premises.
+
+**Verdict:** **Blocked (paper-only).** Fail-stop containment is coherent, but snapshot semantics, `noexcept` trace atomicity, and outer verification remain unproven.
