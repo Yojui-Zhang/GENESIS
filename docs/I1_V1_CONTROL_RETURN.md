@@ -22,3 +22,36 @@
 同一原 Tx 在既有 `policy/verifiedRows/owner->checkWrite` 範圍失敗（任何例外無法核可信 integrity）只對管理 owner 模式永久 `db.poison()` 再 throw；保留原 cleanup，未加入第二 Tx/validator、舊合法序列不變。stale／已存鍵拒／append 或 write 結果不明另行保留既有處理，若原 handle 未 poison 且已有可信 scope，方可只讀對本原鍵；不偷用該事實稱已 rollback。明確 `CommittedNewRow`（native 成功回傳，不證外部收到）與 `ConfirmedOriginalRecord`（原鍵同文歷史列存在，**不證本次新列 Δ1**）。Frame/外部 reply loss 即使本地 writeReady=true，仍需要真正受信 supervisor 封閉本會話，現無此來源，D/E未具申請條件。先前 C02-01 根 mode 回讀在新根 COMMIT 後；管理模式同原建例流程以 actual readwrite、PRAGMA DELETE/FULL 核對移至建 schema/root Tx 前（舊 legacy 不變），管理 `createOwned` 的 verify 同時要求**恰一 root**，缺任一 fail closed，保留可能已 reserve 的隔離檔、不清除、不重試、不重開。有 nonce/身分 mint/後續驗證錯亦封閉，不把 path或相同摘要當有效根。這只修具體反方安全缺口，不改 codec、schema、solver、行公式或另跑舊矩陣。不實作真 permission supervisor 或檔案目錄證明。原 Request::from L60 已強制 `r.bytes()==b`，replay非root再查原 raw key，root exact "root"，故 legacy key 字符尾換行並非 raw canonical bytes 不同的豁免；不改合法舊 key 或 trim，不重驗既有矩陣。A 兩 pin/根的真獨立查核、管理 scope/發布、B最後一筆原鍵（C須先query再R；歷史衝突後封寫，缺鍵對照不能再買新鍵）、C排隊stale與D/E/F真故障均未具實際執行前提。
 
 重驗僅原3 TU同一命令/29條（含命名若需要小型額外靜態 trait，不加運行矩陣）、單CPU11/90s/8MiB。任何編譯/安全語義不符保留負結果及停止；本輪第1修正，回退 `606d6fd` 或起始 `62703fd`，仍未執行 SQLite、IPC、作用、舊P0。
+
+### 修正後實際候選及編譯回條
+
+修正凍碼 `2e2e70e7427a0fbd07d5ec4c7e959d2bf70d5fd6`，axial_contact.hpp SHA-256 `d753528a52c5be3e10aa9ce6d3af3339d0dade3b32e82b8a26da02e30d0f6d1b`、`tests/i1_v1_owner_compile.cpp` 原同 SHA `02fad35d6ef9fcdd53c13c0f382635c86ff00ff08f0201ba2033202b721087d8`。唯一第二輪三 TU exit0，29條 static_assert（未執行任何 main），5.21s／peak RSS 254928 KiB／tmp 4135 bytes；log SHA-256 `be3d9ce48f3679d67b6fb30fddf7a9b72782e3d4a017140088241707132bd0ad`，原單行 `wall_s=5.21 peak_rss_KiB=254928 exit=0\n`。兩輪完整收據如上（因只有單行，原文同置唯一回條，不產生額外報表），0 warning/error，第一次是語法 pass 但靜態反例否決，第二次是1項工程修正組。每組暫存4,135B，未超90s/8MiB，總 compiler wall 10.18s、peak max254928KiB；兩輪29項同型別對照（58次 assertion，不是58獨立案例），3 TU ×2，0 連結、0 runtime、0 卡/真DB/SQLite open或query、0 IPC/P0/J/GPU。重現只允執行以下**編譯**，禁止連結或啟動：
+
+```bash
+# 在指定研究 branch 的隔離 checkout，未初始化 DB
+export TMPDIR=$(mktemp -d /tmp/genesis-v1-control-compile-XXXXXX)
+(ulimit -f 8192; /usr/bin/time -f 'wall_s=%e peak_rss_KiB=%M exit=%x' \\
+ timeout 90 taskset -c 11 g++ -std=c++17 -fPIC -Wall -Wextra -Wno-deprecated-copy \\
+ -fsyntax-only -Inative/world $(pkg-config --cflags Qt5Core sqlite3) \\
+ tests/i1_v1_owner_compile.cpp native/world/axial_contact_cli.cpp tests/private_observation_supervisor.cpp) >"$TMPDIR/log" 2>&1
+rc=$?; cat "$TMPDIR/log"; du -sb "$TMPDIR"; sha256sum "$TMPDIR/log"; exit $rc
+```
+
+**程式核對（靜態、非真庫結果）**：[axial_contact.hpp](../native/world/axial_contact.hpp) `ManagementPermit` 私有造、move消耗、path+manifest 綁定、`createFresh` 缺permit在任何 open 前拒，true authorized supervisor 並未實作；舊 `create` 只共用私有 createOwned，保留 legacy API、禁止新 profile 調用。新管理實際 readwrite／DELETE/FULL checks 在原 World root Tx 之前（statement先 finalize），新建同一 connection，verify要求恰一root才mint；nonce/模式/驗證失敗保留隔離原件、不補做，非原檔案 identity 證明。管理 read grant 不借 sensor `State.grant`，receipt中的新自有命令回條非歷史查詢 permission。Fresh 只有 C/R/原鍵詢問/撤管理讀/封閉，原 World/Db/permit scope/pin/完整rows均私有。每次新 C/R 先 consume 再進原唯一 `BEGIN IMMEDIATE`，同鎖內核 manifest/raw列/chain/scope/pin/C/R-only 前綴，已存鍵拒絕不走 legacy return，舊 submit仍可 idempotent；驗鏈、可信實例或scope不明永久poison，再乾淨cleanup也不能查對，原stale/duplicate/append錯不以字串判分類。原 Transition、Event、V1Rows、Schema、Append、Tx/Db 本身不改；唯一 submit flow僅加owner模式與 read gate。raw SQLite storage type 和64-bit界先核、canonical key unique、原 `Request::from`/replay/manifest+digest檢查，不改格式；有更嚴格讀校驗但**舊實庫相容未驗**，不能因CLI語法通過冒稱已讀舊archive。
+
+`inquireOriginal()` 對最後一次封存合法 original bytes 只讀；獨立管理query scope關閉時不查、R後是否可讀全看管理 scope；可信單主管序列化必要且尚無真外部權利，無 publication/ACL實測。原持有者+pin+完整鏈在同 read Tx 核對，再只比同一已驗 snapshot中的原key與原文，`ConfirmedOriginalRecord`僅表示原規範列存在（可能是歷史同文、不是該次新追加/Δ1），`Conflict`/`Denied`/`Unknown`都不提供其他row內容。查無不能宣告未提交。`CommittedNewRow`只限正常內部函式回來，若主管未收到，不允記成已成功或已失敗、更不允直接新鍵接續；真正 supervisor 必須對未確認交付封閉，現未實作；對外失敗回條、rollback持久證據及 checked close依舊欠缺。poison從未復活，且新實例不支援舊根重開；無liveDB fileSHA。raw identity篡改/實例連續性中斷等是真靜態反例，**未觀察實庫損毀**。
+
+### A–F 申請資格裁決（本班六項全部未執行）
+
+按上一班 `857cfda` 的固定計畫 A–F：沿用已封存 `pending` C/R 3行、`idle` R 2行之 logical digests，不取任何舊SQLite。主控可審查本最小 diff；**A–C 全部仍不具實際申請資格**，因真可信主管／permit 發行不存在，不是本班允許實庫；不可由此補簽。分項如下。
+
+| 組 | 已具靜態條件 | 欠缺／裁決 |
+|---|---|---|
+| A 新根、相同內容不同實體 | Opaque permit與 path+cfg 拒錯、同一 ownership沒第二open、管理模式前檢且只1root、內部隨機pin。compile-only 不能構造假permit、不能向legacy Broker/World轉接 | 無可信新目錄/ACL/owner同一實例/兩個真pin鑑別證據；尚無主管mint及安全的真 A/B證據出口；實際 `sqlite3*`-inode連續性/ownership未驗，close未檢；HOLD。 |
+| B 合法 C→R、原鍵詢問 | 窄簽名C/R、read選擇與R相互獨立，同一verified snapshot、精確bytes/歷史同鍵拒write、新命令回條與舊原鍵讀命名區別 | 無具真主管/查詢scope/輸出序列化；只存最近original，必在R前查C；歷史衝突嘗試會封寫，後續不能換鍵補做，不能同根把所有負例列當獨立試次（真缺鍵應用新預登根，不重做舊B分母）。0 真列、0 acl；HOLD。 |
+| C stale／撤感測權 | 原鎖後檢 head、既有 C/R → read；stale拒時本次呼叫只說 Unknown（無原回條），不依錯字串推Δ0。若原連線安全、scope可信再核原鍵與完整前綴，只證當時記錄 | 真 stage/rollback證明及原鍵缺之同view／固定前綴未驗；排隊stale不能當真wait、R只sensor，不是通用管理權撤除；未建根與可信權限，HOLD。 |
+| D 追加前／後 fail | 原Tx、不明例外封寫，明確 integrity/owner seal；無 raw fileSHA 或 retry path | 沒有原rc/stage持久回條（rollbackNoThrow rc OK 不證已rollback/零列）、監督端故障注入未接；不做/需真正故障回條另審。 |
+| E COMMIT後回覆／稽核遺失 | `CommittedNewRow`只內部commit return；`ConfirmedOriginalRecord`只原鍵已存在，Unknown不可補做 | 真外部回覆不明時需 supervisor 先封整個write會話，現在尚未接；即使 locally正常 return，不能據此斷主管收到了。缺同實例的合法只讀故障回條/checked close；另審、不做。 |
+| F 真忙鎖、競爭、rollback 不明 | 保留原 BEGIN IMMEDIATE、lock後 scope/頭、無 IPC/重跑 | 真測試鎖 holder/實際等待、COMMIT_BUSY 或 rollback 各路證據需在全新可信根另行准入；禁止注入假旗冒稱持久性/互斥。未執行、HOLD。 |
+
+**合併裁決：條件式編譯候選收件；C02-01 HOLD 實庫准入和 J2。** 一組工程修正後兩反方靜態評估，保留第一輪語法pass／安全否決與修正，不重跑 P0、Inquiry或真庫。下一真正接點必須是獨立主控分派的、已驗可信目錄與 ACL/permit 的窄主管、同原先連線持有的真pin及原根證據、checked transaction/故障回條/close。沒有真正 supervisor 即沒有合法新 Fresh 构造，故不得開庫。此候選不可合併 main；回退 `62703fd`（起點）或 `606d6fd` 僅追溯首輪失效，均不採作實庫。依本班 HANDOFF 可另從本支已推節點開獨立 session ownership 研究支，無通訊執行，不混入管理入口或真正 C/R。
