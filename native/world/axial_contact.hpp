@@ -10,6 +10,8 @@
 #include <limits>
 #include <vector>
 #include <algorithm>
+#include <set>
+#include <sys/random.h>
 
 namespace axial_contact {
 using sandbox::require;
@@ -195,6 +197,9 @@ public:
     }
     ~Tx(){if(!committed)(void)d.rollbackNoThrow();}
 };
+// The actual authorized management supervisor is deliberately NOT defined on
+// this branch. No public mint; friendship is a trusted-code boundary, not ACL.
+class V1ControlSupervisor;
 class World {
     Db db;Config cfg;bool ro;
     void append(const Row&row,const QByteArray&key){Query q(db.get(),"INSERT INTO contact_events VALUES(?,?,?,?,?,?,?)");q.bind(1,row.id);q.bind(2,row.parent);q.bind(3,key);q.bind(4,row.request);q.bind(5,row.state.bytes());q.bind(6,row.event);q.bind(7,row.digest);q.row();}
@@ -212,57 +217,173 @@ class World {
             Query m(db.get(),"INSERT INTO contact_contract VALUES(1,?)");m.bind(1,cfg.bytes());m.row();auto root=V1Rows(cfg,cfg.bytes()).root();append(root,"root");t.commit();
         }else{{Query q(db.get(),"SELECT manifest FROM contact_contract WHERE id=1");require(q.row(),"not a contact authority");cfg=Config::from(q.blob(0));}verify();if(!ro)db.sql("PRAGMA synchronous=FULL");}
     }
-public:
-    World(const QString&path,bool readOnly):World(path,readOnly,nullptr){}
-    // Admission candidate only: caller must own a fresh, stable, private directory
-    // for the ENTIRE lifetime. O_EXCL does not bind sqlite3_open_v2 to the inode.
-    // Fresh cannot be reconstructed from an existing World, a path, or a digest.
-    class Fresh {
-        friend class World;
-        std::unique_ptr<World> owned;
-        explicit Fresh(std::unique_ptr<World> w):owned(std::move(w)){}
-    public:
-        // Intentionally no path, handle, submit or Broker conversion.
-        Fresh(Fresh&&)=default;
-        Fresh(const Fresh&)=delete;
-        Fresh& operator=(Fresh&&)=delete;
-        Fresh& operator=(const Fresh&)=delete;
-    };
-    static Fresh createFresh(const QString&path,Config cfg){
+    // The same creation path serves the legacy creator and the strictly new
+    // management factory. Caller must own a fresh stable private directory for
+    // the entire lifetime. O_EXCL does not bind SQLite to an inode.
+    static std::unique_ptr<World> createOwned(const QString&path,Config cfg,QByteArray* root){
         cfg.check();
         int fd=::open(path.toUtf8().constData(),O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600);
         require(fd>=0,"new unique contact DB required");
         require(::close(fd)==0,"reservation close failed");
         std::unique_ptr<World> w(new World(path,false,&cfg));
-        w->verify();
-        return Fresh(std::move(w));
+        const auto rows=w->verify();
+        if(root)*root=rows.front().digest;
+        return w;
     }
-    // Legacy entry retained; never use this route for the admission experiment.
-    static void create(const QString&path,Config cfg){auto created=createFresh(path,cfg);}
+public:
+    World(const QString&path,bool readOnly):World(path,readOnly,nullptr){}
+    class ManagementPermit {
+        friend class World;
+        friend class V1ControlSupervisor;
+        QString path;
+        QByteArray manifest;
+        bool query=false,live=true;
+        // Only a separately authorized trusted supervisor may mint this, after
+        // validating the directory, scope and real external permission. None exists yet.
+        ManagementPermit(QString p,const Config& cfg,bool read):path(std::move(p)),manifest(cfg.bytes()),query(read){}
+    public:
+        ManagementPermit(ManagementPermit&& other) noexcept
+            :path(std::move(other.path)),manifest(std::move(other.manifest)),query(other.query),live(other.live){other.live=false;}
+        ManagementPermit(const ManagementPermit&)=delete;
+        ManagementPermit& operator=(const ManagementPermit&)=delete;
+        ManagementPermit& operator=(ManagementPermit&&)=delete;
+    };
+    class Fresh {
+        friend class World;
+        std::unique_ptr<World> owned;
+        QByteArray rootDigest,creation,pin,original;
+        bool writeReady=true,queryAllowed=false,inFlight=false;
+        static QByteArray binding(const World& w,const QByteArray& root,const QByteArray& nonce){
+            return hash(blob({"genesis.i1.instance.v1",w.cfg.world,root,nonce}));
+        }
+        Fresh(std::unique_ptr<World> w,QByteArray root,bool read)
+            :owned(std::move(w)),rootDigest(std::move(root)),creation(16,'\0'),queryAllowed(read){
+            require(::getrandom(creation.data(),16,GRND_NONBLOCK)==16,"creation entropy unavailable");
+            pin=binding(*owned,rootDigest,creation);
+        }
+        void checkBound(const World& w,const std::vector<Row>& rows)const{
+            require(owned.get()==&w && creation.size()==16 && !pin.isEmpty() &&
+                    !rows.empty() && rows.front().digest==rootDigest && pin==binding(w,rows.front().digest,creation),
+                    "management instance unavailable");
+            // Fresh is only a C/R management profile, not a legacy J writer.
+            for(const auto& row:rows)if(row.id>1){
+                const auto r=Request::from(row.request);
+                require(r.principal==admin && (r.kind=='C'||r.kind=='R'),"foreign management history");
+            }
+        }
+        void checkWrite(const World& w,const std::vector<Row>& rows,const Request& r)const{
+            checkBound(w,rows);
+            require(inFlight && !writeReady && original==r.bytes() && r.principal==admin &&
+                    (r.kind=='C'||(r.kind=='R'&&r.value==0)),"unbound management command");
+        }
+        void checkRead(const World& w,const std::vector<Row>& rows)const{
+            checkBound(w,rows);
+            require(queryAllowed && !inFlight && !original.isEmpty(),"management query unavailable");
+            const auto r=Request::from(original);
+            require(r.principal==admin && (r.kind=='C'||(r.kind=='R'&&r.value==0)),"foreign management query");
+        }
+    public:
+        enum class Finding {Committed,Confirmed,Denied,Conflict,Unknown};
+        struct Receipt {Finding finding;int id=0,parent=0;QByteArray digest{};};
+        Fresh(Fresh&&)=default;
+        Fresh(const Fresh&)=delete;
+        Fresh& operator=(Fresh&&)=delete;
+        Fresh& operator=(const Fresh&)=delete;
+        Receipt advance(const QByteArray& key,int expected,int tick){return command(key,'C',expected,tick);}
+        Receipt revokeSensor(const QByteArray& key,int expected){return command(key,'R',expected,0);}
+        void disableManagementRead() noexcept {queryAllowed=false;}
+        // Explicit loss of trusted continuity invalidates both permissions.
+        // No reopen, unpoison, or recovery by reconstructing a pin.
+        void seal(){writeReady=false;queryAllowed=false;inFlight=false;creation.clear();pin.clear();original.clear();}
+        // Trusted supervisor only. No caller-chosen key or bytes. An as-of
+        // result of one fully verified read view, not a new action permission.
+        Receipt inquireOriginal(){
+            if(!owned || pin.isEmpty())return {Finding::Unknown};
+            if(!queryAllowed)return {Finding::Denied};
+            if(inFlight || original.isEmpty())return {Finding::Unknown};
+            try {
+                const auto rows=owned->verifyBound(this);
+                const auto wanted=Request::from(original);
+                for(const auto& row:rows)if(row.id>1 && Request::from(row.request).key==wanted.key){
+                    if(row.request!=original)return {Finding::Conflict};
+                    return {Finding::Confirmed,row.id,row.parent,row.digest};
+                }
+                return {Finding::Unknown}; // absence is not evidence of no commit
+            } catch(...) {writeReady=false;queryAllowed=false;return {Finding::Unknown};}
+        }
+    private:
+        Receipt command(const QByteArray& key,char kind,int expected,int value){
+            if(!owned || pin.isEmpty())return {Finding::Unknown};
+            if(!writeReady || inFlight)return {Finding::Denied};
+            writeReady=false; // consume before any attempted operation
+            inFlight=true;
+            try {
+                original.clear();
+                const Request r{admin,key,kind,expected,value};
+                if(!safe(key)||key=="root"||expected<1||expected>=256||
+                   !((kind=='C'&&value>0&&value<=lastTick)||(kind=='R'&&value==0))){
+                    inFlight=false;return {Finding::Denied};
+                }
+                r.validate();original=r.bytes();
+                const auto row=owned->submitImpl(r,false,this);
+                const Receipt receipt{Finding::Committed,row.id,row.parent,row.digest};
+                inFlight=false;writeReady=true; // only a new command may follow a normal return
+                return receipt;
+            } catch(...) {
+                inFlight=false;writeReady=false;
+                // No claim about commit/rollback from an exception. Only a
+                // trusted original-key read, if still permitted and safe.
+                return {Finding::Unknown};
+            }
+        }
+    };
+    static Fresh createFresh(const QString&path,Config cfg,std::optional<ManagementPermit> permit=std::nullopt){
+        // No real supervisor/permit source exists on this branch. Reject before
+        // any POSIX/SQLite open when not separately authorized. This does not
+        // establish path custody or authenticate same-process code.
+        require(permit && permit->live,"trusted new-root management permit required");
+        require(permit->path==path && permit->manifest==cfg.bytes() && QDir::isAbsolutePath(path) &&
+                QDir::cleanPath(path)==path && !path.contains(QChar('\0')),"management creation scope mismatch");
+        const bool read=permit->query;permit->live=false;
+        QByteArray root;
+        auto world=createOwned(path,cfg,&root);
+        require(sqlite3_db_readonly(world->db.get(),"main")==0,"management root not writable");
+        {Query q(world->db.get(),"PRAGMA journal_mode");require(q.row()&&q.blob(0)=="delete","management journal mode");}
+        {Query q(world->db.get(),"PRAGMA synchronous");require(q.row()&&q.number(0)==2,"management sync mode");}
+        return Fresh(std::move(world),std::move(root),read);
+    }
+    // Legacy entry retained; never used by the new management profile.
+    static void create(const QString&path,Config cfg){auto created=createOwned(path,cfg,nullptr);}
     const Config&config()const{return cfg;}
 private:
     V1Rows policy()const{
-        Query q(db.get(),"SELECT manifest FROM contact_contract WHERE id=1");
-        require(q.row(),"not a contact authority");
-        return V1Rows(cfg,q.blob(0));
+        Query q(db.get(),"SELECT id,manifest,typeof(id),typeof(manifest) FROM contact_contract");
+        require(q.row()&&q.blob(2)=="integer"&&q.blob(3)=="blob"&&q.number(0)==1,"not a contact authority");
+        V1Rows version(cfg,q.blob(1));
+        require(!q.row(),"multiple contact manifests");return version;
     }
     std::vector<Row> verifiedRows(const V1Rows& version)const{
         Query meta(db.get(),"SELECT count(*) FROM history");require(meta.row()&&meta.number(0)==0,"parallel legacy writer");
-        Query fence(db.get(),"SELECT sql FROM sqlite_master WHERE name='reject_legacy_writer'");require(fence.row()&&fence.blob(0)=="CREATE TRIGGER reject_legacy_writer BEFORE INSERT ON history BEGIN SELECT RAISE(ABORT,'contact codec only'); END","legacy fence missing");
-        Query q(db.get(),"SELECT id,parent,request_id,request,state,event,digest FROM contact_events ORDER BY id");std::vector<Row> rows;
+        Query fence(db.get(),"SELECT sql,typeof(sql) FROM sqlite_master WHERE name='reject_legacy_writer'");require(fence.row()&&fence.blob(1)=="text"&&fence.blob(0)=="CREATE TRIGGER reject_legacy_writer BEFORE INSERT ON history BEGIN SELECT RAISE(ABORT,'contact codec only'); END","legacy fence missing");
+        Query q(db.get(),"SELECT id,parent,request_id,request,state,event,digest,typeof(id),typeof(parent),typeof(request_id),typeof(request),typeof(state),typeof(event),typeof(digest) FROM contact_events ORDER BY id");
+        std::vector<Row> rows;std::set<QByteArray> keys;
         while(q.row()){
             require(rows.size()<256,"contact event resource cap");
-            Row r;r.id=int(q.number(0));r.parent=int(q.number(1));QByteArray key=q.blob(2);r.request=q.blob(3);r.event=q.blob(5);r.digest=q.blob(6);
+            require(q.blob(7)=="integer"&&q.blob(8)=="integer","noninteger contact revision");
+            for(int i=9;i<=13;++i)require(q.blob(i)=="blob","nonblob contact column");
+            const qint64 id=q.number(0),parent=q.number(1);
+            require(id>=1&&id<=256&&parent>=0&&parent<id,"contact revision range");
+            Row r;r.id=int(id);r.parent=int(parent);QByteArray key=q.blob(2);r.request=q.blob(3);r.event=q.blob(5);r.digest=q.blob(6);
+            require(keys.insert(key).second,"duplicate canonical contact key");
             rows.push_back(version.replay(rows.empty()?nullptr:&rows.back(),key,r,q.blob(4)));
         }
         require(!rows.empty(),"missing contact root");return rows;
     }
-public:
     // One bounded read view on the original, idle, supervisor-owned connection.
     // No reentry, concurrent thread use, caller callback or IPC under this view.
     // The caller must establish read permission/instance binding separately;
     // this is a logical view, not an authority token or permission to disclose.
-    std::vector<Row> verify()const{
+    std::vector<Row> verifyBound(const Fresh* owner)const{
         sqlite3* p=db.get();
         if(!sqlite3_get_autocommit(p) || sqlite3_next_stmt(p,nullptr)){
             db.poison();require(false,"contact read entry not idle");
@@ -273,6 +394,7 @@ public:
         }
         try {
             auto rows=verifiedRows(policy()); // Original manifest and chain, same snapshot.
+            if(owner)owner->checkRead(*this,rows);
             require(!sqlite3_get_autocommit(p) && !sqlite3_next_stmt(p,nullptr),"contact read boundary lost");
             const int done=sqlite3_exec(p,"COMMIT",nullptr,nullptr,nullptr);
             require(done==SQLITE_OK && sqlite3_get_autocommit(p),"contact read finish failed");
@@ -281,12 +403,16 @@ public:
             db.poison();(void)db.rollbackNoThrow();throw;
         }
     }
-    Row submit(const Request&r,bool inject=false){require(!ro,"readonly contact authority");r.validate();Tx t(db);auto version=policy();auto rows=verifiedRows(version);auto&head=rows.back();
-        for(const auto&row:rows)if(row.id>1&&version.keyOf(row)==r.key){require(row.request==r.bytes(),"duplicate conflict");t.commit();return row;}
+    Row submitImpl(const Request&r,bool inject,const Fresh* owner){require(!ro,"readonly contact authority");r.validate();Tx t(db);auto version=policy();auto rows=verifiedRows(version);auto&head=rows.back();
+        if(owner)owner->checkWrite(*this,rows,r);
+        for(const auto&row:rows)if(row.id>1&&version.keyOf(row)==r.key){require(!owner,"management key already recorded; read original only");require(row.request==r.bytes(),"duplicate conflict");t.commit();return row;}
         require(r.expect==head.id&&rows.size()<256,"stale contact head or event budget");auto next=version.next(head,r);append(next,r.key);
         if(inject)throw std::runtime_error("injected before contact commit");
         t.commit();return next;
     }
+public:
+    std::vector<Row> verify()const{return verifyBound(nullptr);}
+    Row submit(const Request&r,bool inject=false){return submitImpl(r,inject,nullptr);}
     QByteArray observe(const QByteArray&principal,int current,int source)const{
         // Pure read: return only scoped encoder sample packet. No contact receipt, true velocity, flags, world identifiers or learning.
         if(principal!=actor)return QByteArray(1,char(3));
