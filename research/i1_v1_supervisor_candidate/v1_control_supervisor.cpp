@@ -82,7 +82,8 @@ public:
     }
     QString path()const{return QString::fromLatin1(("/tmp/"+name+"/"+leaf).c_str());}
     void fresh()const{directory();require(absent(dir.get(),leaf),"admission expected absent new leaf");auxClean();}
-    void remember(){directory();file=regular();auxClean();std::cout<<"LOCAL_LEAF dev="<<file->st_dev<<" ino="<<file->st_ino<<" size="<<file->st_size<<std::endl;}
+    void remember(){directory();file=regular();auxClean();std::cout<<"LOCAL_LEAF dev="<<file->st_dev<<" ino="<<file->st_ino<<" size="<<file->st_size<<std::endl;
+        require(std::cout.good(),"private leaf receipt failed");}
     off_t liveCut()const{directory();const auto s=regular();require(file&&same(*file,s),"admission leaf identity changed");auxClean();require(s.st_size>=0&&s.st_size<=8388608,"admission leaf size beyond cap");
         std::cout<<"LOCAL_CUT same_leaf=1 dev="<<s.st_dev<<" ino="<<s.st_ino<<" size="<<s.st_size<<std::endl;
         require(std::cout.good(),"private file receipt failed");return s.st_size;}
