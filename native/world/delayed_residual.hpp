@@ -26,9 +26,16 @@ public:
     // Bounds must come from the caller in one monotonic clock domain.
     // The availability bound covers all upstream transformations as well.
     using Time = std::int64_t;
+    // Physical acquisition window, inclusive, chosen before seeing the outcome.
+    struct Window {
+        Time first, last;
+    };
     struct TimedOrigin {
         Origin value;
         Time available_by;
+        Window target;
+        TimedOrigin(Origin input, Time ready, Window window)
+            : value(input), available_by(ready), target(window) {}
     };
     struct Bounds {
         Time earliest, latest, available_by;
@@ -38,10 +45,12 @@ public:
         double value;
         std::optional<Bounds> bounds;
     };
-    enum class Feedback { NoOrigin, Missing, Uncertain, Late, Applied };
+    enum class Feedback { NoOrigin, Missing, Uncertain, Late, OutsideTarget, Applied };
     struct Result {
         std::optional<double> prediction;
         Feedback feedback;
+        // Issued forecast, never recomputed with the new weights. Score only Applied.
+        std::optional<double> scored_prediction;
     };
 
 private:
@@ -58,7 +67,8 @@ private:
     struct Pending {
         Vector x{};
         double anchor{}, offset{};
-        Time cut{};
+        Window target{};
+        double issued{};
     };
     std::array<std::optional<Pending>, Horizon> pending{};
     Matrix gram{};
@@ -129,6 +139,8 @@ public:
             throw std::invalid_argument("inconsistent clock");
         if (origin && origin->available_by > cut)
             throw std::invalid_argument("future features");
+        if (origin && (origin->target.first <= cut || origin->target.last < origin->target.first))
+            throw std::invalid_argument("invalid forecast window");
         const auto& due = pending[t % Horizon];
         Feedback feedback = due ? Feedback::Missing : Feedback::NoOrigin;
         std::optional<double> eligible;
@@ -139,10 +151,12 @@ public:
                 throw std::invalid_argument("invalid measurement interval");
             if (due) {
                 // A new log tick need not imply a new sensor acquisition.
-                if (!b || b->earliest <= due->cut ||
+                if (!b ||
                     (last_applied_latest && b->earliest <= *last_applied_latest))
                     feedback = Feedback::Uncertain;
                 else if (b->available_by > cut) feedback = Feedback::Late;
+                else if (b->earliest < due->target.first || b->latest > due->target.last)
+                    feedback = Feedback::OutsideTarget;
                 else {
                     feedback = Feedback::Applied;
                     eligible = reading->value;
@@ -151,15 +165,17 @@ public:
         }
         std::optional<Origin> features;
         if (origin) features = origin->value;
-        auto prediction = advance_impl(t, eligible, features, cut);
+        std::optional<double> scored;
+        if (eligible) scored = due->issued;
+        auto prediction = advance_impl(t, eligible, features, cut, origin ? origin->target : Window{});
         if (eligible) last_applied_latest = reading->bounds->latest;
-        return {prediction, feedback};
+        return {prediction, feedback, scored};
     }
 
 private:
     std::optional<double> advance_impl(std::uint64_t t, std::optional<double> reading,
                                        const std::optional<Origin>& origin,
-                                       std::optional<Time> cut) {
+                                       std::optional<Time> cut, Window target = {}) {
         if (t != tick || t == std::numeric_limits<std::uint64_t>::max())
             throw std::invalid_argument("out of sequence");
         if (reading) normalized(*reading);
@@ -172,7 +188,7 @@ private:
             normalized(origin->anchor);
             const double base = finite(origin->anchor + origin->offset);
             Pending p;
-            p.cut = cut.value_or(0);
+            p.target = target;
             p.anchor = origin->anchor;
             p.offset = origin->offset;
             std::copy(origin->features.begin(), origin->features.end(), p.x.begin());
@@ -185,6 +201,7 @@ private:
                 correction += next.weights[i] * p.x[i];
             }
             prediction = std::clamp(finite(base + correction), 0., 1.);
+            p.issued = *prediction;
             due = p;
         }
         next.last_cut = cut;
