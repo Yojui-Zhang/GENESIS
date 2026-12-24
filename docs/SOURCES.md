@@ -39,3 +39,4 @@
 - [RMPD 結構與方法審查](RMPD_REVIEW.md)保留控制器和雷射分流，待可用時間、對齊誤差及事前軌跡證據。未取 28 GB 主庫。
 - [Duke 2D 分散式定位](https://zenodo.org/records/6399688)（Nedeljkovic 等，CC BY 4.0）30 組雙軸量測只列一對共同參考訊號，適合重複性，不足以留出新指令族。[集中式定位](https://zenodo.org/records/5514351)僅據說明無法確認控制意圖與後果完整分流。均只查 metadata，有獨立命令族及可用時序再查。
 - [Mini Wheelbot，Hose 等，CC BY 4.0](https://zenodo.org/records/18260659)暫緩。[論文表 II](https://arxiv.org/html/2601.11394v1)機載紀錄 1 kHz，加速度 200 Hz、驅動命令 167 Hz。不能將每列視為新量測。PRBS 參考與回授控制命令須分開，命令也不能當實測扭矩。未證明未來參考在預測前可知、各通道採樣與可用界限，或可按獨立程式族與地面條件切分並包含失敗。僅查論文與 metadata，未取 data.zip。
+- [APMonitor TCLab ARX Step Test](https://www.apmonitor.com/dde/index.php/Main/AutoRegressive) 教學程式可事前排定 Q1、Q2，卻將迴圈序號存作時間，兩路讀取後再 sleep。只能借鑑命令排程，不能推定附件採用相同程式、每輪精確一秒或兩路同步。未取得資料授權、獨立程序族及實際採樣界限證據，未下載附件。Silverbox [原站](https://www.nonlinearbenchmark.org/benchmarks/silverbox)的 V1 輸入紀錄亦不直接證明事前可見的命令表，暫緩。
