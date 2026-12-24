@@ -1,0 +1,8 @@
+t0 old NoOrigin predicted=0.125 learned_old=0 learned_new=0
+t1 new NoOrigin predicted=0.625 learned_old=0 learned_new=0
+t2 old Applied scored=0.125 learned_old=1 learned_new=0
+t2 new invalid domain_error learned_old=1 learned_new=0
+t2 old replay invalid_argument learned_old=1 learned_new=0
+t2 corrected new NoOrigin predicted=0.625 learned_old=1 learned_new=0
+t3 old NoOrigin learned_old=1 learned_new=0
+t3 new Applied scored=0.625 learned_old=1 learned_new=1
