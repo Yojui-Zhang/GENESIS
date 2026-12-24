@@ -1,0 +1,63 @@
+base=29 bytes=3 compact=32 reference=33 decoded_state=24 magnitudes=16 reading=8
+codec magnitude=1820 signed=16641 counters=139139 negative_zero_rejected=12479 unused_rank_rejected=228 fixed_raw_rejected=5 fixed_encode_rejected=5
+complete paid=1 used=1 site=0 receipt=+ latest=0 margin=1/0/0/0
+complete paid=2 used=2 site=1 receipt=- latest=0 margin=1/-1/0/0
+complete paid=3 used=3 site=2 receipt=+ latest=0 margin=1/-1/1/0
+complete paid=4 used=4 site=3 receipt=+ latest=0 margin=1/-1/1/1
+complete paid=5 used=5 site=0 receipt=+ latest=0 margin=2/-1/1/1
+complete paid=6 used=6 site=1 receipt=- latest=0 margin=2/-2/1/1
+complete paid=7 used=7 site=2 receipt=+ latest=0 margin=2/-2/2/1
+complete paid=8 used=8 site=3 receipt=+ latest=0 margin=2/-2/2/2
+complete paid=9 used=9 site=0 receipt=+ latest=0 margin=3/-2/2/2
+complete paid=10 used=10 site=1 receipt=- latest=0 margin=3/-3/2/2
+complete paid=11 used=11 site=2 receipt=+ latest=0 margin=3/-3/3/2
+complete paid=12 used=12 site=3 receipt=+ latest=0 margin=3/-3/3/3
+complete full paid=12 used=12 missing=0 terminal=4/0/0 13th pre-read/reject=2/2
+dead0 paid=1 used=0 site=0 receipt=missing latest=0 margin=0/0/0/0
+dead0 paid=2 used=1 site=1 receipt=- latest=0 margin=0/-1/0/0
+dead0 paid=3 used=2 site=2 receipt=+ latest=0 margin=0/-1/1/0
+dead0 paid=4 used=3 site=3 receipt=+ latest=0 margin=0/-1/1/1
+dead0 paid=5 used=3 site=0 receipt=missing latest=0 margin=0/-1/1/1
+dead0 paid=6 used=4 site=1 receipt=- latest=0 margin=0/-2/1/1
+dead0 paid=7 used=5 site=2 receipt=+ latest=0 margin=0/-2/2/1
+dead0 paid=8 used=6 site=3 receipt=+ latest=0 margin=0/-2/2/2
+dead0 paid=9 used=6 site=0 receipt=missing latest=0 margin=0/-2/2/2
+dead0 paid=10 used=7 site=1 receipt=- latest=0 margin=0/-3/2/2
+dead0 paid=11 used=8 site=2 receipt=+ latest=0 margin=0/-3/3/2
+dead0 paid=12 used=9 site=3 receipt=+ latest=0 margin=0/-3/3/3
+dead0 full paid=12 used=9 missing=3 terminal=4/0/0 13th pre-read/reject=2/2
+max_plus paid=1 used=1 site=0 receipt=+ latest=0 margin=1/0/0/0
+max_plus paid=2 used=2 site=0 receipt=+ latest=0 margin=2/0/0/0
+max_plus paid=3 used=3 site=0 receipt=+ latest=0 margin=3/0/0/0
+max_plus paid=4 used=4 site=0 receipt=+ latest=0 margin=4/0/0/0
+max_plus paid=5 used=5 site=0 receipt=+ latest=0 margin=5/0/0/0
+max_plus paid=6 used=6 site=0 receipt=+ latest=0 margin=6/0/0/0
+max_plus paid=7 used=7 site=0 receipt=+ latest=0 margin=7/0/0/0
+max_plus paid=8 used=8 site=0 receipt=+ latest=0 margin=8/0/0/0
+max_plus paid=9 used=9 site=0 receipt=+ latest=0 margin=9/0/0/0
+max_plus paid=10 used=10 site=0 receipt=+ latest=0 margin=10/0/0/0
+max_plus paid=11 used=11 site=0 receipt=+ latest=0 margin=11/0/0/0
+max_plus paid=12 used=12 site=0 receipt=+ latest=0 margin=12/0/0/0
+max_minus paid=1 used=1 site=1 receipt=- latest=0 margin=0/-1/0/0
+max_minus paid=2 used=2 site=1 receipt=- latest=0 margin=0/-2/0/0
+max_minus paid=3 used=3 site=1 receipt=- latest=0 margin=0/-3/0/0
+max_minus paid=4 used=4 site=1 receipt=- latest=0 margin=0/-4/0/0
+max_minus paid=5 used=5 site=1 receipt=- latest=0 margin=0/-5/0/0
+max_minus paid=6 used=6 site=1 receipt=- latest=0 margin=0/-6/0/0
+max_minus paid=7 used=7 site=1 receipt=- latest=0 margin=0/-7/0/0
+max_minus paid=8 used=8 site=1 receipt=- latest=0 margin=0/-8/0/0
+max_minus paid=9 used=9 site=1 receipt=- latest=0 margin=0/-9/0/0
+max_minus paid=10 used=10 site=1 receipt=- latest=0 margin=0/-10/0/0
+max_minus paid=11 used=11 site=1 receipt=- latest=0 margin=0/-11/0/0
+max_minus paid=12 used=12 site=1 receipt=- latest=0 margin=0/-12/0/0
+replace paid=1 used=1 site=2 receipt=+ latest=0 margin=0/0/1/0
+replace paid=2 used=2 site=2 receipt=+ latest=0 margin=0/0/2/0
+replace paid=3 used=3 site=2 receipt=- latest=1 margin=0/0/-1/0
+replace paid=4 used=3 site=2 receipt=missing latest=1 margin=0/0/-1/0
+replace paid=5 used=4 site=2 receipt=+ latest=1 margin=0/0/1/0
+unknown paid=1 used=1 site=2 receipt=- latest=0 margin=0/0/0/0
+unknown paid=2 used=1 site=2 receipt=missing latest=1 margin=0/0/0/0
+unknown paid=3 used=2 site=2 receipt=+ latest=1 margin=0/0/0/0
+bad scene unpaid/uncalled; bad x already paid=1 used=0; no label
+new_paid paid=2 used=1 site=1 receipt=- latest=0 margin=0/-1/0/0
+native paired successful buys=57 full_view_equal=57/57 no true root or training sample expansion
