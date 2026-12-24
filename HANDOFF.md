@@ -30,6 +30,6 @@ G1 意圖與功能 → G2 部件與幾何 → G3 物質與外觀
 
 [Dot 封版索引](https://github.com/Yojui-Zhang/GENESIS/blob/f8068ac6bf024050fa9d3cc67c905bcc08aaec0e/research/i1_review_index/README.md) 共 15 分支、19 項。[裁決](RESEARCH_HISTORY.md#i1-dot-return)僅採研究限制與反例，不整支合併。原[並行任務與自主續研方式](https://github.com/Yojui-Zhang/GENESIS/blob/37b0410/HANDOFF.md#dot)保留，舊題已結束，不重領。下次可開獨立分支先查新依賴，完成後不等合併即可改做有決策價值的獨立問題，只有主控能正式採納。
 
-主控從 console/i1-request-scope 的 f2f3c94 接續。[記憶體判別](https://github.com/Yojui-Zhang/GENESIS/blob/f2f3c94/docs/I1_REQUEST_SCOPE.md)只驗請求層。先用相同配置重建的反例核對根身分，確認舊回合不能跨實例重用。見 [P1 裁決](docs/I1_AUTHORITY.md)。不開庫、不執行 J2。
+主控從 console/i1-instance-scope 的 e5de3b0 接續。[實例反例](https://github.com/Yojui-Zhang/GENESIS/blob/e5de3b0/docs/I1_INSTANCE_SCOPE.md)已收件。下一步在記憶體中驗提交不明後的原鍵唯讀對帳。保留可信實例綁定和查詢權才可核對，無法確認時不得重送。見 [P1 裁決](docs/I1_AUTHORITY.md)。不開庫、不執行 J2。
 
 封存問題為 R18-D 能否安全取得同量尺粗面 A/C。細面差 7.29356% 已超過 5%，粗面未知。F02 只驗隔離正控，第二主機不自動取得 P01 資格。若無新增合格證據，維持停止，不產生另一輪同內容預檢或報告。
