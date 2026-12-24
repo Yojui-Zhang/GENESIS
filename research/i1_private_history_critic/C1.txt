@@ -1,0 +1,15 @@
+fixed+             H- [0 1 0 0] H+ [1 0 0 0] pooled [1/2 1/2 0 0] worst-hit 0
+current-reset      H- [3/4 1/4 0 0] H+ [3/4 1/4 0 0] pooled [3/4 1/4 0 0] worst-hit 3/4
+two                H- [3/4 1/4 0 0] H+ [3/4 1/4 0 0] pooled [3/4 1/4 0 0] worst-hit 3/4
+selective          H- [27/32 5/32 0 3/8] H+ [27/32 5/32 0 3/8] pooled [27/32 5/32 0 3/8] worst-hit 27/32
+selective-masked   H- [3/4 1/4 0 3/8] H+ [3/4 1/4 0 3/8] pooled [3/4 1/4 0 3/8] worst-hit 3/4
+precommitted       H- [201/256 55/256 0 3/8] H+ [201/256 55/256 0 3/8] pooled [201/256 55/256 0 3/8] worst-hit 201/256
+abstain-dispute    H- [9/16 1/16 3/8 0] H+ [9/16 1/16 3/8 0] pooled [9/16 1/16 3/8 0] worst-hit 9/16
+masked disputed E,C -1 1 target joint masses 3/32 3/32 hit 1/2
+masked disputed E,C 1 -1 target joint masses 3/32 3/32 hit 1/2
+cost 1/16 selective gross 3/32 net if E sunk 9/128 net incl E 1/128
+cost 1/16 selective-masked gross 0 net if E sunk -3/128 net incl E -11/128
+cost 1/16 precommitted gross 9/256 net if E sunk 3/256 net incl E -13/256
+cost 1/8 selective gross 3/32 net if E sunk 3/64 net incl E -5/64
+cost 1/8 selective-masked gross 0 net if E sunk -3/64 net incl E -11/64
+cost 1/8 precommitted gross 9/256 net if E sunk -3/256 net incl E -35/256
