@@ -70,3 +70,17 @@ Codex · console/i1-authority，公開基準 88d622f，[P0 原生介面](https:/
 [原鍵唯讀對帳](https://github.com/Yojui-Zhang/GENESIS/blob/d230029/docs/I1_RECONCILE.md) 14/14，11 次查閱，三個失去綁定或權限的案例未查收據。沒有原鍵收據仍是未知，僅憑完整相符的已核收據才確認。沒有補做出口。查詢權、快照與失去活回合均由試件模擬，未證真正交易、競爭或故障恢復。
 
 **下一決策**　停止按單一欄位追加試件。沿既有 World::submit 與 verify 逐段核對活回合交付、交易內頭與權限重驗、同根額度、收據與狀態同列、重播、回滾和唯讀對帳。先寫出一條可落地的最小整合路徑及對應失敗點。若需複製交易核心、放寬 v1、另建可寫權威或無法隔離舊庫，停止。僅憑此輪通過不得啟用 writer 或 J2。
+
+## P1 單一交易整合裁決
+
+[單一 Probe 串接](https://github.com/Yojui-Zhang/GENESIS/blob/7d59c7b/docs/I1_LIVE_INQUIRY.md) 限定收件。確認後的回合碼可同步帶入候選請求與查詢。只收通訊接點。**否決直接包裝 World::submit 上線**。目前沒有可合法提交 J2 的入口。不能以另一個外層 Tx 包住 submit，因為它自己已開寫交易。選擇在原權威內共用交易流程，按新建世界固定版本分派解碼與狀態轉移。下表是待實作設計。
+
+| 路徑與現有缺口 | 最小變更與失敗處理 |
+|---|---|
+| [Broker::poll](https://github.com/Yojui-Zhang/GENESIS/blob/7d59c7b/native/world/private_observation_broker.hpp#L122-L150) 已送 D，若再呼叫 exchange 會送兩次 | 新版本只替換交付段，沿用 pending→inFlight。借用同一 Probe，一個會話只建一次 wire。ACK 後完成稽核和見證，K 後只產生內部不可複製的單次提案。放棄清空，異常封閉。保留舊 poll 的唯讀見證，不在其回呼中提交。先結束派送並核對世界未變，再交付唯一提交者。禁止外部直接提供提案或由檔案還原。 |
+| [AxialSource](https://github.com/Yojui-Zhang/GENESIS/blob/7d59c7b/native/world/committed_projection.hpp#L29-L56) 固定以可寫模式開路徑 | 新版只允新建獨占實例，沿用建立時的權威連線。版本由不可變 manifest 決定，不依來件切換。舊庫不交新版 writer。跨版拒絕必須驗到庫層，讀端不得呼叫可寫建構式。 |
+| [Tx、verify、submit](https://github.com/Yojui-Zhang/GENESIS/blob/7d59c7b/native/world/axial_contact.hpp#L106-L155) 先鎖再驗，但重播、找鍵及追加都綁定舊請求 | 共用唯一鎖、驗鏈及追加。入交易前取走單次提案，任何失敗不歸還。鎖內核實例、會話世代、本人與查詢／作用權限。重播時從已驗列導出鍵與作用序號，禁止同根重耗。歷史同鍵同文只可核收據，異文拒。新鍵重驗來源 11、當前 12、直接親子及雙摘要、授權代次、未撤權、J1 已用且 J2 未用、時限及資源。禁止鎖內等待 IPC。 |
+| [狀態與轉移](https://github.com/Yojui-Zhang/GENESIS/blob/7d59c7b/native/world/axial_contact.hpp#L50-L96) 僅允一次作用與接觸 | 舊版維持。新版需同一確定性轉移同時用於提交和重播，分開核算累積外力衝量、作用次數、碰撞次數、外功及耗散。規範請求、消耗序號、狀態、事件收據與摘要同列一次提交。重播不重建活權限。若必須複製 solver 或權威則停。 |
+| [提交後處理](https://github.com/Yojui-Zhang/GENESIS/blob/7d59c7b/native/world/private_observation_broker.hpp#L77-L109) 與 [Inquiry](https://github.com/Yojui-Zhang/GENESIS/blob/7d59c7b/native/world/reconcile.hpp) | 已提交後的日誌失敗不可報回滾。Tx 解構時未檢查 ROLLBACK 結果，僅憑拋錯不可宣告未生效。確認回滾則零新列，否則封閉並以單一唯讀快照核原鍵與收據。無可信身分或無法確認仍未知。無路徑自動再送。 |
+
+**下一次審查的最低證據**　先核對既有程式能否共用版本分派，並取得獨立技術反方對以上設計的意見。後續若獲准隔離交易實驗，只用新根，要求同根競爭最多一列、換頭或撤權零新增作用、提交前確定回滾零新增列、提交後丟回覆仍恰一列且唯讀核對、雙版本互拒及重播一致。這些均尚未執行。無法保住 v1、需另一 writer 或無法證明原子性時退回 d9e6f14。保留獨立科學與技術審查及物理放行條件。

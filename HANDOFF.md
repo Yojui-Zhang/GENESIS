@@ -30,6 +30,6 @@ G1 意圖與功能 → G2 部件與幾何 → G3 物質與外觀
 
 [Dot 封版索引](https://github.com/Yojui-Zhang/GENESIS/blob/f8068ac6bf024050fa9d3cc67c905bcc08aaec0e/research/i1_review_index/README.md) 共 15 分支、19 項。[裁決](RESEARCH_HISTORY.md#i1-dot-return)僅採研究限制與反例，不整支合併。原[並行任務與自主續研方式](https://github.com/Yojui-Zhang/GENESIS/blob/37b0410/HANDOFF.md#dot)保留，舊題已結束，不重領。下次可開獨立分支先查新依賴，完成後不等合併即可改做有決策價值的獨立問題，只有主控能正式採納。
 
-主控從 console/i1-reconcile 的 d230029 接續。[原鍵唯讀對帳](https://github.com/Yojui-Zhang/GENESIS/blob/d230029/docs/I1_RECONCILE.md)只驗查詢語義。依 [P1 裁決](docs/I1_AUTHORITY.md) 聚焦現有 World::submit、verify 與活回合交接。先判定單一路徑的最小必要變更和停止條件，不再擴展合成對帳矩陣。不開庫、不執行 J2。
+主控從 console/i1-live-inquiry 的 7d59c7b 接續。[單一交易整合裁決](docs/I1_AUTHORITY.md#p1-單一交易整合裁決)只收單一 Probe 通訊接點。下一步核對唯一交易的版本分派及獨立技術反方。不得直接包裝 submit、重送 D、另開 writer 或執行 J2。
 
 封存問題為 R18-D 能否安全取得同量尺粗面 A/C。細面差 7.29356% 已超過 5%，粗面未知。F02 只驗隔離正控，第二主機不自動取得 P01 資格。若無新增合格證據，維持停止，不產生另一輪同內容預檢或報告。
