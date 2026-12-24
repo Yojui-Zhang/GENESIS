@@ -25,3 +25,16 @@ git show archive/pre-cleanup-01b9a78:docs/results_reuse/r4p.json | less
 - [開發流程與任務範例](CONTRIBUTING.md) · [建置與操作](README.md) · [訓練環境](TRAINING.md)
 - [表面](docs/P0_SURFACE.md) · [深度](docs/P0_DEPTH.md) · [分層與文字](docs/P0_LAYERS_PROTOCOL.md) · [服裝資料](docs/GARMENT_DATA.md) · [穿模](docs/CONTACT.md) · [配件](docs/OUTFIT.md)
 - [歷史規劃](https://github.com/Yojui-Zhang/GENESIS/blob/ffa68a4/PROJECT_PLAN.md) 與 [v0.9 基線](BASELINE_AUDIT.md) 供追溯。
+
+## 2026-12-24 主控覆核 · Codex
+
+公開主線 082cc9a → [Dot 交回 87a959d](https://github.com/Yojui-Zhang/GENESIS/blob/87a959db24014b1d8c3824930cd9634ce737d6e7/docs/HANDOFF_PAUSE_20261224.md)，135 提交、227 檔。只有兩個既有文件改動，其餘是研究新增檔。整支留作不可變回查點，不併入主線：舊交班狀態衝突、凍結試件與大型逐筆資料沒有部署依賴。來源記錄見 [SOURCES](docs/SOURCES.md)。
+
+| 範圍 | 採納與拒絕 |
+|---|---|
+| M05、M06、C01、R01 | 保留可辨與不可辨配對、撤回、喚醒成本、反思負控。中央同史無法分辨，簡單對照可勝或打平，不升策略 |
+| L01–07 | 接受限定觀測適應與查證價值。L03 重播未完。L04–06 不證優於解析。L07 僅重用強對照數學，不採 NL |
+| E01–03、O01–09、V01–02 | 保留跨程序私史、唯一提交、分支及受限承諾工程證據。O05 未進量測、O08 SKIP 合約失敗。V02 六條生命線 6/12 履約、10/18 價值，外授目標不證自發目標 |
+| S01、G01、GP、K01 | S01 前置止、G01 50/54 執行、GP P3 7/21 人工執行且未讀真 NPY。K01 只證名義座標與歧義，不擴成 K02 |
+
+**獨立核算範圍**　依 [14 臂順序](https://github.com/Yojui-Zhang/GENESIS/blob/87a959db24014b1d8c3824930cd9634ce737d6e7/scripts/l07_tank_study.py#L29) 對[公開摘要](https://github.com/Yojui-Zhang/GENESIS/blob/87a959db24014b1d8c3824930cd9634ce737d6e7/docs/I1_L07_RESULTS.json)各 run 的 metrics_ADC.all.mae 等權平均。8 個不同 run，239656 有標、5112 缺標。FA 1.034036、E18 0.894041、NL 0.955677 ADC，Passive 三 run 的 NL−E18 為 0.10011305，超過 0.1。核對原 predictor 與凍版 688cc32 相同。其餘為文件與程式抽查，未接觸原始持出、未驗私有收據、未重跑封存實驗。

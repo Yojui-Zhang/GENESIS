@@ -28,3 +28,8 @@
 - [腦內在活動](https://pmc.ncbi.nlm.nih.gov/articles/PMC4387513/)與[神經能耗模型](https://pmc.ncbi.nlm.nih.gov/articles/PMC3390818/)提示需計入背景成本。思考慢或分層本身不能證明節能，待 C 用整機對照。
 - [預測編碼評述](https://pubmed.ncbi.nlm.nih.gov/38030100/)與[動物記憶監控](https://pubmed.ncbi.nlm.nih.gov/11274360/)支持研究預測與查證，不能據此推論意識或人類獨有。
 - [LongMemEval](https://arxiv.org/abs/2410.10813)借時間、更新與棄答維度，不拿問答替代主動學習。[推理自修正](https://deepmind.google/research/publications/48252/)作反例；R 比較有無新證據及等成本非語言規劃。以上僅引研究，不引入資料、權重或程式。
+
+## Dot 交回 · 2026-12-24
+
+- [Two-Tank v2.0 來源與署名](https://github.com/Yojui-Zhang/GENESIS/blob/87a959db24014b1d8c3824930cd9634ce737d6e7/docs/I1_L07_CLOSE.md)（CC BY 4.0）。只據公報核算，保留延遲對照；要證多步因果需獨立的命令、測量與實際後果證據。
+- [來源失敗及 ODRI FingerOne 出處](https://github.com/Yojui-Zhang/GENESIS/blob/87a959db24014b1d8c3824930cd9634ce737d6e7/docs/HANDOFF_PAUSE_20261224.md)見 §2.3。GP 僅封存 metadata，ODRI 名義鏈無動態真值；不移入第三方資產、不因相同問題重搜或重跑。
