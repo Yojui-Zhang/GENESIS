@@ -33,3 +33,8 @@
 
 - [Two-Tank v2.0 來源與署名](https://github.com/Yojui-Zhang/GENESIS/blob/87a959db24014b1d8c3824930cd9634ce737d6e7/docs/I1_L07_CLOSE.md)（CC BY 4.0）。只據公報核算，保留延遲對照；要證多步因果需獨立的命令、測量與實際後果證據。
 - [來源失敗及 ODRI FingerOne 出處](https://github.com/Yojui-Zhang/GENESIS/blob/87a959db24014b1d8c3824930cd9634ce737d6e7/docs/HANDOFF_PAUSE_20261224.md)見 §2.3。GP 僅封存 metadata，ODRI 名義鏈無動態真值；不移入第三方資產、不因相同問題重搜或重跑。
+
+## 多步意圖與實測後果
+
+- [RMPD 結構與方法審查](RMPD_REVIEW.md)保留控制器和雷射分流，待可用時間、對齊誤差及事前軌跡證據。未取 28 GB 主庫。
+- [Duke 2D 分散式定位](https://zenodo.org/records/6399688)（Nedeljkovic 等，CC BY 4.0）30 組雙軸量測只列一對共同參考訊號，適合重複性，不足以留出新指令族。[集中式定位](https://zenodo.org/records/5514351)僅據說明無法確認控制意圖與後果完整分流。均只查 metadata，有獨立命令族及可用時序再查。
