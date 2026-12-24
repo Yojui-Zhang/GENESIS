@@ -26,6 +26,7 @@ CAN_EXPR(HasCreateOwned,T::createOwned(QString{},Config{},nullptr));
 CAN_EXPR(HasPermitPath,std::declval<T&>().path);
 CAN_EXPR(HasPermitQuery,std::declval<T&>().query);
 CAN_EXPR(HasRawClose,std::declval<T&>().closeOriginalOnce(true));
+CAN_EXPR(HasAdmissionWitness,std::declval<T&>().admissionWitness(std::declval<const T&>(),std::initializer_list<const char*>{}));
 #undef CAN_EXPR
 
 static_assert(!std::is_default_constructible_v<F> && !std::is_copy_constructible_v<F>);
@@ -71,3 +72,7 @@ static_assert(CloseResult::OriginalHandleClosed!=CloseResult::OriginalHandleStil
               CloseResult::OriginalHandleStillOpen!=CloseResult::CloseUnknown &&
               CloseResult::OriginalHandleStillOpen!=CloseResult::NotAttempted &&
               CloseResult::CloseUnknown!=CloseResult::NotAttempted);
+
+// SUP01 witness and research permit fields remain private to the trusted TU.
+static_assert(!HasAdmissionWitness<F>::value);
+static_assert(!std::is_constructible_v<P,QString,const Config&,bool,bool,admission_detail::Creation*>);

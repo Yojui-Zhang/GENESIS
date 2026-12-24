@@ -8,6 +8,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <limits>
+#include <cerrno>
 #include <vector>
 #include <algorithm>
 #include <set>
@@ -149,11 +150,36 @@ public:
     }
 };
 
+// SUP01 observation data only; no credential, SQL, key or pointer authority.
+namespace admission_detail {
+struct Creation {
+    bool reserveCalled=false,reserved=false,reservationClosed=false;
+    std::optional<int> reserveErr,openRc;
+    unsigned opens=0;
+    bool readwrite=false,deleteJournal=false,fullSync=false,rootOnly=false;
+};
+struct Cleanup {
+    std::optional<int> rollbackRc; // engaged only for an actual ROLLBACK call
+    bool idle=false,noStatements=false,poisoned=false;
+};
+struct Attempt {
+    std::optional<int> beginRc;
+    bool entered=false,bound=false,newKey=false,existingKey=false,sameBytes=false;
+    int head=0,expected=0;
+    bool stale=false,appendReached=false;
+    Cleanup cleanup;
+};
+struct Foreign {bool boundMismatch=false;Cleanup cleanup;};
+}
+
 class Db {
     friend class World;
+    friend class Tx;
     std::unique_ptr<sqlite3,decltype(&sqlite3_close)> h{nullptr,sqlite3_close};
     mutable bool poisoned=false;
     bool finishConsumed=false;
+    sqlite3* admissionOpened=nullptr; // private comparison only; never returned or dereferenced
+    bool sameAdmissionHandle() const noexcept {return admissionOpened && admissionOpened==h.get();}
     // Terminal management decision only; never a transaction outcome. A
     // refusal seals without claiming a close; existing destructor cleanup on
     // a never-detached handle is best effort, never a receipt.
@@ -165,34 +191,53 @@ class Db {
         // Detach automatic deletion BEFORE the real call. BUSY leaves a live
         // connection, other errors may leave unknown resources: fail-stop,
         // never reinsert/use/close this pointer or infer directory release.
+        admissionOpened=nullptr;
         sqlite3* p=h.release();
         return sqlite3_close(p); // not close_v2 (which can leave a zombie)
     }
+    Db(const QString&path,bool readOnly,admission_detail::Creation* evidence){
+        sqlite3*p=nullptr;
+        const auto encoded=path.toUtf8();
+        if(evidence)++evidence->opens;
+        const int r=sqlite3_open_v2(encoded.constData(),&p,readOnly?SQLITE_OPEN_READONLY:SQLITE_OPEN_READWRITE,nullptr);
+        if(evidence)evidence->openRc=r;
+        h.reset(p);require(r==SQLITE_OK,"contact database open");
+        if(evidence)admissionOpened=p;
+        sqlite3_busy_timeout(p,1000);
+    }
+    // The original cleanup, preserving evaluation order. Record the actual
+    // ROLLBACK only when invoked; never label the default OK no-op a rollback.
+    int rollbackNoThrow(admission_detail::Cleanup* evidence) const noexcept {
+        if(evidence)*evidence={};
+        sqlite3* p=h.get();
+        if(!p){poison();if(evidence)evidence->poisoned=true;return SQLITE_MISUSE;}
+        int rc=SQLITE_OK;
+        if(!sqlite3_get_autocommit(p)){
+            rc=sqlite3_exec(p,"ROLLBACK",nullptr,nullptr,nullptr);
+            if(evidence)evidence->rollbackRc=rc;
+        }
+        bool idle=false,noStatements=false;
+        if(rc!=SQLITE_OK)poison();
+        else if(!(idle=sqlite3_get_autocommit(p)!=0))poison();
+        else if(!(noStatements=sqlite3_next_stmt(p,nullptr)==nullptr))poison();
+        if(evidence){evidence->idle=idle;evidence->noStatements=noStatements;evidence->poisoned=poisoned;}
+        return rc;
+    }
 public:
-    explicit Db(const QString&path,bool readOnly){sqlite3*p=nullptr;int r=sqlite3_open_v2(path.toUtf8(),&p,readOnly?SQLITE_OPEN_READONLY:SQLITE_OPEN_READWRITE,nullptr);h.reset(p);require(r==SQLITE_OK,"contact database open");sqlite3_busy_timeout(p,1000);}
+    explicit Db(const QString&path,bool readOnly):Db(path,readOnly,nullptr){}
     sqlite3*get()const{require(!poisoned,"contact connection sealed");return h.get();}
     void sql(const char*s){require(sqlite3_exec(get(),s,nullptr,nullptr,nullptr)==SQLITE_OK,"contact transaction failed");}
     void poison() const noexcept {poisoned=true;}
     // Cleanup only, on the original connection; never an outcome/receipt.
     // A raw handle is needed here because transaction cleanup must still work
     // when the connection has already been poisoned. No throw in cleanup.
-    int rollbackNoThrow() const noexcept {
-        sqlite3* p=h.get();
-        if(!p){poison();return SQLITE_MISUSE;}
-        int rc=SQLITE_OK;
-        if(!sqlite3_get_autocommit(p)) rc=sqlite3_exec(p,"ROLLBACK",nullptr,nullptr,nullptr);
-        if(rc!=SQLITE_OK || !sqlite3_get_autocommit(p) || sqlite3_next_stmt(p,nullptr)) poison();
-        return rc;
-    }
+    int rollbackNoThrow() const noexcept {return rollbackNoThrow(nullptr);}
 };
 class Tx {
+    friend class World;
     Db&d;bool committed=false;
-public:
-    Tx(const Tx&)=delete;
-    Tx& operator=(const Tx&)=delete;
-    Tx(Tx&&)=delete;
-    Tx& operator=(Tx&&)=delete;
-    explicit Tx(Db&db):d(db){
+    admission_detail::Attempt* evidence=nullptr;
+    explicit Tx(Db&db,admission_detail::Attempt* trace):d(db),evidence(trace){
         sqlite3* p=d.get();
         if(!sqlite3_get_autocommit(p) || sqlite3_next_stmt(p,nullptr)){
             d.poison();require(false,"contact write entry not idle");
@@ -200,10 +245,18 @@ public:
         // Constructor failure will not invoke ~Tx; handle possible BEGIN
         // side effects explicitly. Never retry automatically.
         const int rc=sqlite3_exec(p,"BEGIN IMMEDIATE",nullptr,nullptr,nullptr);
+        if(evidence)evidence->beginRc=rc;
         if(rc!=SQLITE_OK || sqlite3_get_autocommit(p)){
-            d.poison();(void)d.rollbackNoThrow();require(false,"contact write begin failed");
+            d.poison();(void)d.rollbackNoThrow(evidence?&evidence->cleanup:nullptr);require(false,"contact write begin failed");
         }
+        if(evidence)evidence->entered=true;
     }
+public:
+    Tx(const Tx&)=delete;
+    Tx& operator=(const Tx&)=delete;
+    Tx(Tx&&)=delete;
+    Tx& operator=(Tx&&)=delete;
+    explicit Tx(Db&db):Tx(db,nullptr){}
     void commit(){
         sqlite3* p=d.get();
         const int rc=sqlite3_exec(p,"COMMIT",nullptr,nullptr,nullptr);
@@ -211,23 +264,23 @@ public:
         committed=true; // SQLITE_OK: never claim rollback after later errors.
         if(!sqlite3_get_autocommit(p)){d.poison();require(false,"contact write state unconfirmed");}
     }
-    ~Tx(){if(!committed)(void)d.rollbackNoThrow();}
+    ~Tx(){if(!committed)(void)d.rollbackNoThrow(evidence?&evidence->cleanup:nullptr);}
 };
-// The actual authorized management supervisor is deliberately NOT defined on
-// this branch. No public mint; friendship is a trusted-code boundary, not ACL.
+// An isolated research TU defines the fixed supervisor. External approved
+// launch is still required. Friendship is a trusted-code boundary, not ACL.
 class V1ControlSupervisor;
 class World {
     Db db;Config cfg;bool ro;
     void append(const Row&row,const QByteArray&key){Query q(db.get(),"INSERT INTO contact_events VALUES(?,?,?,?,?,?,?)");q.bind(1,row.id);q.bind(2,row.parent);q.bind(3,key);q.bind(4,row.request);q.bind(5,row.state.bytes());q.bind(6,row.event);q.bind(7,row.digest);q.row();}
-    explicit World(const QString&path,bool readOnly,Config*newcfg,bool management=false):db(path,readOnly),ro(readOnly){
+    explicit World(const QString&path,bool readOnly,Config*newcfg,bool management=false,admission_detail::Creation* evidence=nullptr):db(path,readOnly,evidence),ro(readOnly){
         if(newcfg){require(!readOnly,"create readonly");cfg=*newcfg;cfg.check();
-            if(management)require(sqlite3_db_readonly(db.get(),"main")==0,"management root not writable");
+            if(management){require(sqlite3_db_readonly(db.get(),"main")==0,"management root not writable");if(evidence)evidence->readwrite=true;}
             db.sql("PRAGMA synchronous=FULL; PRAGMA journal_mode=DELETE");
             // The management profile verifies effective modes BEFORE writing
             // the root. These statements are scoped/finalized before BEGIN.
             if(management){
-                {Query q(db.get(),"PRAGMA journal_mode");require(q.row()&&q.blob(0)=="delete","management journal mode");}
-                {Query q(db.get(),"PRAGMA synchronous");require(q.row()&&q.number(0)==2,"management sync mode");}
+                {Query q(db.get(),"PRAGMA journal_mode");require(q.row()&&q.blob(0)=="delete","management journal mode");if(evidence)evidence->deleteJournal=true;}
+                {Query q(db.get(),"PRAGMA synchronous");require(q.row()&&q.number(0)==2,"management sync mode");if(evidence)evidence->fullSync=true;}
             }
             Tx t(db);
             db.sql("CREATE TABLE contact_contract(id INTEGER PRIMARY KEY CHECK(id=1), manifest BLOB NOT NULL);"
@@ -245,14 +298,18 @@ class World {
     // The same creation path serves the legacy creator and the strictly new
     // management factory. Caller must own a fresh stable private directory for
     // the entire lifetime. O_EXCL does not bind SQLite to an inode.
-    static std::unique_ptr<World> createOwned(const QString&path,Config cfg,QByteArray* root){
+    static std::unique_ptr<World> createOwned(const QString&path,Config cfg,QByteArray* root,admission_detail::Creation* evidence=nullptr){
         cfg.check();
-        int fd=::open(path.toUtf8().constData(),O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600);
+        const auto encoded=path.toUtf8();
+        if(evidence)evidence->reserveCalled=true;
+        int fd=::open(encoded.constData(),O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600);
+        if(evidence){if(fd<0)evidence->reserveErr=errno;else evidence->reserved=true;}
         require(fd>=0,"new unique contact DB required");
         require(::close(fd)==0,"reservation close failed");
-        std::unique_ptr<World> w(new World(path,false,&cfg,root!=nullptr));
+        if(evidence)evidence->reservationClosed=true;
+        std::unique_ptr<World> w(new World(path,false,&cfg,root!=nullptr,evidence));
         const auto rows=w->verify();
-        if(root){require(rows.size()==1,"management root must be newly created");*root=rows.front().digest;}
+        if(root){require(rows.size()==1,"management root must be newly created");if(evidence)evidence->rootOnly=true;*root=rows.front().digest;}
         return w;
     }
 public:
@@ -262,34 +319,38 @@ public:
         friend class V1ControlSupervisor;
         QString path;
         QByteArray manifest;
-        bool query=false,live=true;
-        // Only a separately authorized trusted supervisor may mint this, after
-        // validating the directory, scope and real external permission. None exists yet.
-        ManagementPermit(QString p,const Config& cfg,bool read):path(std::move(p)),manifest(cfg.bytes()),query(read){}
+        bool query=false,live=true,admission=false;
+        admission_detail::Creation* evidence=nullptr; // fixed research caller only
+        // Only a separately authorized trusted launch may use this scope.
+        ManagementPermit(QString p,const Config& cfg,bool read,bool census=false,admission_detail::Creation* trace=nullptr)
+            :path(std::move(p)),manifest(cfg.bytes()),query(read),admission(census),evidence(trace){}
     public:
         ManagementPermit(ManagementPermit&& other) noexcept
-            :path(std::move(other.path)),manifest(std::move(other.manifest)),query(other.query),live(other.live){other.live=false;}
+            :path(std::move(other.path)),manifest(std::move(other.manifest)),query(other.query),live(other.live),admission(other.admission),evidence(other.evidence){other.live=false;}
         ManagementPermit(const ManagementPermit&)=delete;
         ManagementPermit& operator=(const ManagementPermit&)=delete;
         ManagementPermit& operator=(ManagementPermit&&)=delete;
     };
     class Fresh {
         friend class World;
+        friend class V1ControlSupervisor; // fixed test TU; not a private-code security boundary
         std::unique_ptr<World> owned;
         QByteArray rootDigest,creation,pin,original;
-        bool writeReady=true,queryAllowed=false,inFlight=false;
+        bool writeReady=true,queryAllowed=false,inFlight=false,censusAllowed=false;
+        admission_detail::Attempt attempt;
         static QByteArray binding(const World& w,const QByteArray& root,const QByteArray& nonce){
             return hash(blob({"genesis.i1.instance.v1",w.cfg.world,root,nonce}));
         }
-        Fresh(std::unique_ptr<World> w,QByteArray root,bool read)
-            :owned(std::move(w)),rootDigest(std::move(root)),creation(16,'\0'),queryAllowed(read){
+        Fresh(std::unique_ptr<World> w,QByteArray root,bool read,bool census=false)
+            :owned(std::move(w)),rootDigest(std::move(root)),creation(16,'\0'),queryAllowed(read),censusAllowed(census){
             require(::getrandom(creation.data(),16,GRND_NONBLOCK)==16,"creation entropy unavailable");
             pin=binding(*owned,rootDigest,creation);
         }
-        void checkBound(const World& w,const std::vector<Row>& rows)const{
-            require(owned.get()==&w && creation.size()==16 && !pin.isEmpty() &&
-                    !rows.empty() && rows.front().digest==rootDigest && pin==binding(w,rows.front().digest,creation),
-                    "management instance unavailable");
+        void checkBound(const World& w,const std::vector<Row>& rows,admission_detail::Foreign* foreign=nullptr)const{
+            const bool bound=owned.get()==&w && creation.size()==16 && !pin.isEmpty() &&
+                    !rows.empty() && rows.front().digest==rootDigest && pin==binding(w,rows.front().digest,creation);
+            if(foreign&&!bound)foreign->boundMismatch=true;
+            require(bound,"management instance unavailable");
             // Fresh is only a C/R management profile, not a legacy J writer.
             for(const auto& row:rows)if(row.id>1){
                 const auto r=Request::from(row.request);
@@ -298,14 +359,18 @@ public:
         }
         void checkWrite(const World& w,const std::vector<Row>& rows,const Request& r)const{
             checkBound(w,rows);
+            if(censusAllowed)require(w.db.sameAdmissionHandle(),"admission original connection unavailable");
             require(inFlight && !writeReady && original==r.bytes() && r.principal==admin &&
                     (r.kind=='C'||(r.kind=='R'&&r.value==0)),"unbound management command");
         }
-        void checkRead(const World& w,const std::vector<Row>& rows)const{
-            checkBound(w,rows);
-            require(queryAllowed && !inFlight && !original.isEmpty(),"management query unavailable");
-            const auto r=Request::from(original);
-            require(r.principal==admin && (r.kind=='C'||(r.kind=='R'&&r.value==0)),"foreign management query");
+        void checkRead(const World& w,const std::vector<Row>& rows,bool admission=false,admission_detail::Foreign* foreign=nullptr)const{
+            checkBound(w,rows,foreign);
+            require(queryAllowed && !inFlight && (admission?censusAllowed:!original.isEmpty()),"management query unavailable");
+            if(admission)require(w.db.sameAdmissionHandle(),"admission original connection unavailable");
+            if(!original.isEmpty()){
+                const auto r=Request::from(original);
+                require(r.principal==admin && (r.kind=='C'||(r.kind=='R'&&r.value==0)),"foreign management query");
+            }
         }
     public:
         enum class Finding {CommittedNewRow,ConfirmedOriginalRecord,Denied,Conflict,Unknown};
@@ -318,11 +383,11 @@ public:
         Fresh& operator=(const Fresh&)=delete;
         Receipt advance(const QByteArray& key,int expected,int tick){return command(key,'C',expected,tick);}
         Receipt revokeSensor(const QByteArray& key,int expected){return command(key,'R',expected,0);}
-        void disableManagementRead() noexcept {queryAllowed=false;}
+        void disableManagementRead() noexcept {queryAllowed=false;censusAllowed=false;}
         // Explicit loss of trusted continuity invalidates both permissions.
         // No reopen, unpoison, or recovery by reconstructing a pin.
         // Revocation is not operation exit; only command's actual exit clears inFlight.
-        void seal(){writeReady=false;queryAllowed=false;creation.clear();pin.clear();original.clear();}
+        void seal(){writeReady=false;queryAllowed=false;censusAllowed=false;creation.clear();pin.clear();original.clear();}
         // A separately authorized single, serialized supervisor may terminate
         // the original handle. This neither authorizes nor accounts for C/R.
         // Preserve its own original operation evidence before this final close.
@@ -345,20 +410,67 @@ public:
             if(inFlight || original.isEmpty())return {Finding::Unknown};
             try {
                 const auto rows=owned->verifyBound(this);
-                const auto wanted=Request::from(original);
-                for(const auto& row:rows)if(row.id>1 && Request::from(row.request).key==wanted.key){
-                    if(row.request!=original)return {Finding::Conflict};
-                    return {Finding::ConfirmedOriginalRecord,row.id,row.parent,row.digest};
-                }
-                return {Finding::Unknown}; // absence is not evidence of no commit
-            } catch(...) {writeReady=false;queryAllowed=false;return {Finding::Unknown};}
+                return originalLookup(rows).first;
+            } catch(...) {writeReady=false;disableManagementRead();return {Finding::Unknown};}
         }
     private:
+        // Internal match on the exact sealed original; no supplied key.
+        std::pair<Receipt,bool> originalLookup(const std::vector<Row>& rows)const{
+            if(original.isEmpty())return {{Finding::Unknown},false};
+            const auto wanted=Request::from(original);
+            for(const auto& row:rows)if(row.id>1 && Request::from(row.request).key==wanted.key){
+                if(row.request!=original)return {{Finding::Conflict},true};
+                return {{Finding::ConfirmedOriginalRecord,row.id,row.parent,row.digest},true};
+            }
+            return {{Finding::Unknown},false}; // absence is not itself a transaction receipt
+        }
+        enum class AdmissionFinding {Verified,ForeignBindingRejected,Denied,Unknown};
+        struct AdmissionWitness {
+            AdmissionFinding finding=AdmissionFinding::Unknown;
+            bool prefix=false,hadOriginal=false,originalKeyPresent=false,pinsDistinct=false;
+            int rows=0,head=0,parent=0,tick=0;bool grant=false;
+            QByteArray rootDigest,headDigest;
+            Receipt originalRecord{Finding::Unknown};
+            admission_detail::Attempt write;
+        };
+        // Fixed supervisor only: no public getter/key/pin. Supplied scope is
+        // another actual Fresh, not a string or a credential. All evidence is
+        // data from one checked view. Never publish rejected-view rows.
+        AdmissionWitness admissionWitness(const Fresh& scope,std::initializer_list<const char*> prefix){
+            if(!owned||pin.isEmpty()||!scope.owned||scope.pin.isEmpty())return {};
+            if(!queryAllowed||!censusAllowed||inFlight||!scope.queryAllowed||!scope.censusAllowed||scope.inFlight){
+                AdmissionWitness w;w.finding=AdmissionFinding::Denied;return w;
+            }
+            const bool foreign=&scope!=this;
+            const bool pinsDistinct=foreign&&pin!=scope.pin;
+            admission_detail::Foreign rejection;
+            try {
+                const auto rows=owned->verifyBound(&scope,true,foreign?&rejection:nullptr);
+                if(foreign){seal();owned->db.poison();return {};}
+                AdmissionWitness w;w.finding=AdmissionFinding::Verified;
+                w.prefix=rows.size()==prefix.size();
+                auto it=prefix.begin();for(const auto& row:rows){if(it==prefix.end()||row.digest!=*it){w.prefix=false;break;}++it;}
+                w.rows=int(rows.size());w.head=rows.back().id;w.parent=rows.back().parent;
+                w.tick=rows.back().state.tick;w.grant=rows.back().state.grant;
+                w.rootDigest=rows.front().digest;w.headDigest=rows.back().digest;
+                w.hadOriginal=!original.isEmpty();const auto [receipt,present]=originalLookup(rows);
+                w.originalRecord=receipt;w.originalKeyPresent=present;w.write=attempt;
+                return w;
+            }catch(...){
+                seal();
+                const auto& c=rejection.cleanup;
+                if(foreign&&pinsDistinct&&rejection.boundMismatch&&c.rollbackRc==SQLITE_OK&&c.idle&&c.noStatements&&c.poisoned){
+                    AdmissionWitness w;w.finding=AdmissionFinding::ForeignBindingRejected;w.pinsDistinct=true;return w;
+                }
+                return {};
+            }
+        }
         Receipt command(const QByteArray& key,char kind,int expected,int value){
             if(!owned || pin.isEmpty())return {Finding::Unknown};
             if(!writeReady || inFlight)return {Finding::Denied};
             writeReady=false; // consume before any attempted operation
             inFlight=true;
+            if(censusAllowed)attempt={};
             try {
                 original.clear();
                 const Request r{admin,key,kind,expected,value};
@@ -380,16 +492,17 @@ public:
         }
     };
     static Fresh createFresh(const QString&path,Config cfg,std::optional<ManagementPermit> permit=std::nullopt){
-        // No real supervisor/permit source exists on this branch. Reject before
-        // any POSIX/SQLite open when not separately authorized. This does not
-        // establish path custody or authenticate same-process code.
+        // Fixed test caller must have separately approved external launch.
+        // This permit check does not authenticate same-process code.
         require(permit && permit->live,"trusted new-root management permit required");
         require(permit->path==path && permit->manifest==cfg.bytes() && QDir::isAbsolutePath(path) &&
                 QDir::cleanPath(path)==path && !path.contains(QChar('\0')),"management creation scope mismatch");
-        const bool read=permit->query;permit->live=false;
+        const bool read=permit->query,census=permit->admission;
+        require(!census || read,"admission census requires management read permission");
+        auto* evidence=permit->evidence;permit->live=false;
         QByteArray root;
-        auto world=createOwned(path,cfg,&root);
-        return Fresh(std::move(world),std::move(root),read);
+        auto world=createOwned(path,cfg,&root,evidence);
+        return Fresh(std::move(world),std::move(root),read,census);
     }
     // Legacy entry retained; never used by the new management profile.
     static void create(const QString&path,Config cfg){auto created=createOwned(path,cfg,nullptr);}
@@ -422,7 +535,7 @@ private:
     // No reentry, concurrent thread use, caller callback or IPC under this view.
     // The caller must establish read permission/instance binding separately;
     // this is a logical view, not an authority token or permission to disclose.
-    std::vector<Row> verifyBound(const Fresh* owner)const{
+    std::vector<Row> verifyBound(const Fresh* owner,bool admission=false,admission_detail::Foreign* foreign=nullptr)const{
         sqlite3* p=db.get();
         if(!sqlite3_get_autocommit(p) || sqlite3_next_stmt(p,nullptr)){
             db.poison();require(false,"contact read entry not idle");
@@ -433,20 +546,23 @@ private:
         }
         try {
             auto rows=verifiedRows(policy()); // Original manifest and chain, same snapshot.
-            if(owner)owner->checkRead(*this,rows);
+            if(owner)owner->checkRead(*this,rows,admission,foreign);
             require(!sqlite3_get_autocommit(p) && !sqlite3_next_stmt(p,nullptr),"contact read boundary lost");
             const int done=sqlite3_exec(p,"COMMIT",nullptr,nullptr,nullptr);
             require(done==SQLITE_OK && sqlite3_get_autocommit(p),"contact read finish failed");
             return rows; // No partial results on any failed boundary.
         } catch(...) {
-            db.poison();(void)db.rollbackNoThrow();throw;
+            db.poison();(void)db.rollbackNoThrow(foreign?&foreign->cleanup:nullptr);throw;
         }
     }
-    Row submitImpl(const Request&r,bool inject,const Fresh* owner){require(!ro,"readonly contact authority");r.validate();Tx t(db);
+    Row submitImpl(const Request&r,bool inject,Fresh* owner){require(!ro,"readonly contact authority");r.validate();
+        auto* evidence=owner&&owner->censusAllowed?&owner->attempt:nullptr;
+        Tx t(db,evidence);
         auto view=[&](){
             try {
                 auto version=policy();auto rows=verifiedRows(version);
                 if(owner)owner->checkWrite(*this,rows,r);
+                if(evidence)evidence->bound=true;
                 return std::make_pair(std::move(version),std::move(rows));
             } catch(...) {
                 // Observed loss of integrity/owner continuity is permanent;
@@ -457,8 +573,15 @@ private:
             }
         }();
         auto& version=view.first;auto& rows=view.second;auto& head=rows.back();
-        for(const auto&row:rows)if(row.id>1&&version.keyOf(row)==r.key){require(!owner,"management key already recorded; read original only");require(row.request==r.bytes(),"duplicate conflict");t.commit();return row;}
-        require(r.expect==head.id&&rows.size()<256,"stale contact head or event budget");auto next=version.next(head,r);append(next,r.key);
+        if(evidence){evidence->head=head.id;evidence->expected=r.expect;}
+        for(const auto&row:rows)if(row.id>1&&version.keyOf(row)==r.key){
+            if(evidence){evidence->sameBytes=row.request==r.bytes();evidence->existingKey=true;}
+            require(!owner,"management key already recorded; read original only");require(row.request==r.bytes(),"duplicate conflict");t.commit();return row;
+        }
+        if(evidence){evidence->newKey=true;evidence->stale=r.expect!=head.id;}
+        require(r.expect==head.id&&rows.size()<256,"stale contact head or event budget");auto next=version.next(head,r);
+        if(evidence)evidence->appendReached=true;
+        append(next,r.key);
         if(inject)throw std::runtime_error("injected before contact commit");
         t.commit();return next;
     }
