@@ -149,17 +149,51 @@ public:
 
 class Db {
     std::unique_ptr<sqlite3,decltype(&sqlite3_close)> h{nullptr,sqlite3_close};
+    mutable bool poisoned=false;
 public:
     explicit Db(const QString&path,bool readOnly){sqlite3*p=nullptr;int r=sqlite3_open_v2(path.toUtf8(),&p,readOnly?SQLITE_OPEN_READONLY:SQLITE_OPEN_READWRITE,nullptr);h.reset(p);require(r==SQLITE_OK,"contact database open");sqlite3_busy_timeout(p,1000);}
-    sqlite3*get()const{return h.get();}
+    sqlite3*get()const{require(!poisoned,"contact connection sealed");return h.get();}
     void sql(const char*s){require(sqlite3_exec(get(),s,nullptr,nullptr,nullptr)==SQLITE_OK,"contact transaction failed");}
+    void poison() const noexcept {poisoned=true;}
+    // Cleanup only, on the original connection; never an outcome/receipt.
+    // A raw handle is needed here because transaction cleanup must still work
+    // when the connection has already been poisoned. No throw in cleanup.
+    int rollbackNoThrow() const noexcept {
+        sqlite3* p=h.get();
+        if(!p){poison();return SQLITE_MISUSE;}
+        int rc=SQLITE_OK;
+        if(!sqlite3_get_autocommit(p)) rc=sqlite3_exec(p,"ROLLBACK",nullptr,nullptr,nullptr);
+        if(rc!=SQLITE_OK || !sqlite3_get_autocommit(p) || sqlite3_next_stmt(p,nullptr)) poison();
+        return rc;
+    }
 };
 class Tx {
     Db&d;bool committed=false;
 public:
-    explicit Tx(Db&db):d(db){d.sql("BEGIN IMMEDIATE");}
-    void commit(){d.sql("COMMIT");committed=true;}
-    ~Tx(){if(!committed)sqlite3_exec(d.get(),"ROLLBACK",nullptr,nullptr,nullptr);}
+    Tx(const Tx&)=delete;
+    Tx& operator=(const Tx&)=delete;
+    Tx(Tx&&)=delete;
+    Tx& operator=(Tx&&)=delete;
+    explicit Tx(Db&db):d(db){
+        sqlite3* p=d.get();
+        if(!sqlite3_get_autocommit(p) || sqlite3_next_stmt(p,nullptr)){
+            d.poison();require(false,"contact write entry not idle");
+        }
+        // Constructor failure will not invoke ~Tx; handle possible BEGIN
+        // side effects explicitly. Never retry automatically.
+        const int rc=sqlite3_exec(p,"BEGIN IMMEDIATE",nullptr,nullptr,nullptr);
+        if(rc!=SQLITE_OK || sqlite3_get_autocommit(p)){
+            d.poison();(void)d.rollbackNoThrow();require(false,"contact write begin failed");
+        }
+    }
+    void commit(){
+        sqlite3* p=d.get();
+        const int rc=sqlite3_exec(p,"COMMIT",nullptr,nullptr,nullptr);
+        if(rc!=SQLITE_OK){d.poison();require(false,"contact write commit unconfirmed");}
+        committed=true; // SQLITE_OK: never claim rollback after later errors.
+        if(!sqlite3_get_autocommit(p)){d.poison();require(false,"contact write state unconfirmed");}
+    }
+    ~Tx(){if(!committed)(void)d.rollbackNoThrow();}
 };
 class World {
     Db db;Config cfg;bool ro;
@@ -176,11 +210,35 @@ class World {
              "CREATE TABLE history(id INTEGER PRIMARY KEY,parent INTEGER,branch INTEGER,state BLOB,request BLOB UNIQUE,payload BLOB,digest BLOB);"
              "CREATE TRIGGER reject_legacy_writer BEFORE INSERT ON history BEGIN SELECT RAISE(ABORT,'contact codec only'); END;");
             Query m(db.get(),"INSERT INTO contact_contract VALUES(1,?)");m.bind(1,cfg.bytes());m.row();auto root=V1Rows(cfg,cfg.bytes()).root();append(root,"root");t.commit();
-        }else{Query q(db.get(),"SELECT manifest FROM contact_contract WHERE id=1");require(q.row(),"not a contact authority");cfg=Config::from(q.blob(0));verify();if(!ro)db.sql("PRAGMA synchronous=FULL");}
+        }else{{Query q(db.get(),"SELECT manifest FROM contact_contract WHERE id=1");require(q.row(),"not a contact authority");cfg=Config::from(q.blob(0));}verify();if(!ro)db.sql("PRAGMA synchronous=FULL");}
     }
 public:
     World(const QString&path,bool readOnly):World(path,readOnly,nullptr){}
-    static void create(const QString&path,Config cfg){cfg.check();int fd=::open(path.toUtf8().constData(),O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600);require(fd>=0,"new unique contact DB required");::close(fd);World w(path,false,&cfg);w.verify();}
+    // Admission candidate only: caller must own a fresh, stable, private directory
+    // for the ENTIRE lifetime. O_EXCL does not bind sqlite3_open_v2 to the inode.
+    // Fresh cannot be reconstructed from an existing World, a path, or a digest.
+    class Fresh {
+        friend class World;
+        std::unique_ptr<World> owned;
+        explicit Fresh(std::unique_ptr<World> w):owned(std::move(w)){}
+    public:
+        // Intentionally no path, handle, submit or Broker conversion.
+        Fresh(Fresh&&)=default;
+        Fresh(const Fresh&)=delete;
+        Fresh& operator=(Fresh&&)=delete;
+        Fresh& operator=(const Fresh&)=delete;
+    };
+    static Fresh createFresh(const QString&path,Config cfg){
+        cfg.check();
+        int fd=::open(path.toUtf8().constData(),O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600);
+        require(fd>=0,"new unique contact DB required");
+        require(::close(fd)==0,"reservation close failed");
+        std::unique_ptr<World> w(new World(path,false,&cfg));
+        w->verify();
+        return Fresh(std::move(w));
+    }
+    // Legacy entry retained; never use this route for the admission experiment.
+    static void create(const QString&path,Config cfg){auto created=createFresh(path,cfg);}
     const Config&config()const{return cfg;}
 private:
     V1Rows policy()const{
@@ -200,7 +258,29 @@ private:
         require(!rows.empty(),"missing contact root");return rows;
     }
 public:
-    std::vector<Row> verify()const{return verifiedRows(policy());}
+    // One bounded read view on the original, idle, supervisor-owned connection.
+    // No reentry, concurrent thread use, caller callback or IPC under this view.
+    // The caller must establish read permission/instance binding separately;
+    // this is a logical view, not an authority token or permission to disclose.
+    std::vector<Row> verify()const{
+        sqlite3* p=db.get();
+        if(!sqlite3_get_autocommit(p) || sqlite3_next_stmt(p,nullptr)){
+            db.poison();require(false,"contact read entry not idle");
+        }
+        const int rc=sqlite3_exec(p,"BEGIN DEFERRED",nullptr,nullptr,nullptr);
+        if(rc!=SQLITE_OK || sqlite3_get_autocommit(p)){
+            db.poison();(void)db.rollbackNoThrow();require(false,"contact read begin failed");
+        }
+        try {
+            auto rows=verifiedRows(policy()); // Original manifest and chain, same snapshot.
+            require(!sqlite3_get_autocommit(p) && !sqlite3_next_stmt(p,nullptr),"contact read boundary lost");
+            const int done=sqlite3_exec(p,"COMMIT",nullptr,nullptr,nullptr);
+            require(done==SQLITE_OK && sqlite3_get_autocommit(p),"contact read finish failed");
+            return rows; // No partial results on any failed boundary.
+        } catch(...) {
+            db.poison();(void)db.rollbackNoThrow();throw;
+        }
+    }
     Row submit(const Request&r,bool inject=false){require(!ro,"readonly contact authority");r.validate();Tx t(db);auto version=policy();auto rows=verifiedRows(version);auto&head=rows.back();
         for(const auto&row:rows)if(row.id>1&&version.keyOf(row)==r.key){require(row.request==r.bytes(),"duplicate conflict");t.commit();return row;}
         require(r.expect==head.id&&rows.size()<256,"stale contact head or event budget");auto next=version.next(head,r);append(next,r.key);
