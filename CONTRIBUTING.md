@@ -25,5 +25,5 @@
 ## 版本與資料
 
 - 開始時核對工作樹、分支及遠端。保留他人修改與既有成果。新增相依套件時同步更新重建方式。移除舊檔先確認遠端已有備份、該檔無未提交工作、引用已處理及測試通過。可用 `git show 提交:路徑` 查歷史。
-- 依持有人授權，已完成的獨立變更分段同步至 [Yojui-Zhang/GENESIS](https://github.com/Yojui-Zhang/GENESIS) 的 main。只暫存明確路徑，檢查 `git diff --cached --stat`、`git diff --cached --check` 及實際內容。模型、資料、私人輸入、憑證、含權杖連結、受限資產、建置和大型輸出留在本機。
-- 比對 `git rev-parse HEAD` 與 `git ls-remote origin refs/heads/main`。有差異先查明並安全整合，不強制推送或改寫已發布歷史。受阻時保存本機提交，註明未同步範圍。服務權限、公開範圍、授權與發版標籤另依持有人指示。
+- 依[並行分工](HANDOFF.md#dot)分段同步至 [Yojui-Zhang/GENESIS](https://github.com/Yojui-Zhang/GENESIS) 的本人研究分支。只有主控可更新 main。只暫存明確路徑，檢查 `git diff --cached --stat`、`git diff --cached --check` 及實際內容。模型、資料、私人輸入、憑證、含權杖連結、受限資產、建置和大型輸出留在本機。
+- 比對 `git rev-parse HEAD` 與 `git ls-remote origin "refs/heads/$(git branch --show-current)"`。有差異先查明並安全整合，不強制推送或改寫已發布歷史。受阻時保存本機提交，註明未同步範圍。服務權限、公開範圍、授權與發版標籤另依持有人指示。

@@ -4,6 +4,9 @@
 
 | 來源與原判斷 | 採用範圍與理由 | 何時值得再查 |
 |---|---|---|
+| [SQLite 檔案鎖 §2.2](https://www.sqlite.org/howtocorrupt.html) · [交易](https://www.sqlite.org/lang_transaction.html) · [Dot 857cfda](https://github.com/Yojui-Zhang/GENESIS/blob/857cfdad89a0faa0a67cbf05e31c64ad39ad94db/docs/I1_V1_ADMISSION_RETURN.md) | 不由 SQLite 之外另開、讀取及關閉活庫檔案。採單一連線的邏輯快照。這不證明既有試件曾損壞 | 實庫准入前查 VFS、讀取時點、原始欄位型別與失敗清理。其餘來源與限制見 Dot 原件 |
+| [P1 交易設計反方](I1_AUTHORITY.md#p1-版本分派與反方) · Gemini Neon Medium | 採用鎖內重驗、共用列函式與建庫身分風險。持有舊檔描述符不證明後續按路徑開啟的檔案相同 | 取得建庫與故障設計後再審，不以模型意見代替實測 |
+| [Dot 封版索引](https://github.com/Yojui-Zhang/GENESIS/blob/f8068ac6bf024050fa9d3cc67c905bcc08aaec0e/research/i1_review_index/README.md) SRC-N01、SRC-A02 | 六個來源依 Dot 元資料審查均未准入，未下載。優先保留 PACE、Bath 線索 | PACE 有事件清單、原始時鐘和失敗分母，或 Bath 釐清 5／6 路徑及張力與形態可用時序後，另審元資料。其餘四案見索引，不重試受限介面 |
 | [Qwen3 Embedding](REUSE.md)、[Qwen4、llama.cpp](../TRAINING.md) | 前者限檢索候選，語意近似不足以決定相反操作。後者查離線教師流程，不綁正式運行 | 有未見指令、反向編輯與同成本基線 |
 | [DINOv2 / Transformers、Diffusers](REUSE.md) | R1a 局部重用前饋結構，不能推論整網收益。Diffusers 僅供條件及材質元件比較 | 跨域增益、負遷移或部署成本可實測 |
 | [TRELLIS.2、Household](R1B.md)、[Hunyuan3D、Objaverse](GEOMETRY_TEACHERS.md) | 稀疏結構與條件傳遞有固定來源。教師輸出有污染未知，客製授權或逐件來源不明不得直接混訓 | 有可核准的版本、授權和乾淨切分 |
@@ -43,3 +46,4 @@
 - [Berman、Cohen，Robotic soft ball throwing v1](https://doi.org/10.17632/d75vv3tdkg.1) CC BY 4.0。β、h、R 是 DMP 終點設定，落點 r、α 由相機判定。適合討論整段動作對後果，五欄無逐步控制與時序。清單 PhysicalExperiment_Dataset.xlsx 11637 B，SHA-256 3777a4175009d6a7cd3a027bc9ee771066062742da20dc457a662bbcfc7a8a63。公開檔案 403，API 401，未讀任何工作簿。若取得合法原件按 08b8ba1 再審。
 - [UCI 447，Helwig、Pignanelli、Schütze，CC BY 4.0](https://doi.org/10.24432/C5CW21)。官方 ZIP 60 秒逾時，未解感測檔。僅對 [YoverCC 副本](https://github.com/YoverCC/Project-Data-hydraulicsystemuci/blob/39834e5ac31b3a437e50753992304ac294bbaffb/profile.txt)統計重疊，與官方原件一致性未知。[結果及重現](HYDRAULIC_SPLIT.md)。固定載荷下設備工況標籤只供分組，非代理可見的多步命令。
 - [Esser、Spina、Rehtanz，EV 充放電 v2.0.0](https://doi.org/10.5281/zenodo.14065331)，CC BY 4.0。[兩份原索引與可辨識性](EV_SOURCE.md)僅保留 EVTEC 作條件預測候選。無逐次事前計畫與可用時界，不取原始或事後合併 ZIP。Severson 等[循環壽命資料的作者說明](https://github.com/rdbraatz/data-driven-prediction-of-battery-cycle-life-before-capacity-degradation)區分程式和資料授權，未接受額外條款或取得資料。
+- [Dot 來源覆核及反例](https://github.com/Yojui-Zhang/GENESIS/blob/287037b/docs/I1_EVIDENCE_ADMISSION.md)補充 EVTEC 和 R6 停止依據。[接觸研究的外部取捨與自研理由](https://github.com/Yojui-Zhang/GENESIS/blob/fa285ed/docs/I1_NATIVE_CONTACT_RETURN.md)留在原件，無新證據不重搜。
