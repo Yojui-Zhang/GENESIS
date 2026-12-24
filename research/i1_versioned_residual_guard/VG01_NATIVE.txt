@@ -1,0 +1,10 @@
+sizeof model=2104 pair_raw=4208 receipt=128 pair_state=4360 live_plus_stage=8720 harness_two_live_plus_stage=13080
+commit t=0 count=0/0 upper=none old=NoOrigin p=0.125 score=none new=NoOrigin p=none score=none shared_uncertain=0
+commit t=1 count=0/0 upper=none old=NoOrigin p=none score=none new=NoOrigin p=0.625 score=none shared_uncertain=0
+rejected t=2 domain_error count=0/0 upper=none published=t1 full_receipt_unchanged=1 no_cut_result=1
+commit t=2 count=1/0 upper=15 old=Applied p=none score=0.125 new=NoOrigin p=0.625 score=none shared_uncertain=0
+commit t=3 count=1/0 upper=15 old=NoOrigin p=none score=none new=Missing p=none score=none shared_uncertain=1
+commit t=4 count=1/1 upper=35 old=NoOrigin p=none score=none new=Applied p=0.50123762376237624 score=0.625 shared_uncertain=0
+commit t=5 count=1/1 upper=35 old=NoOrigin p=none score=none new=NoOrigin p=none score=none shared_uncertain=0
+commit t=6 count=1/1 upper=35 old=NoOrigin p=none score=none new=Missing p=none score=none shared_uncertain=0
+clean_reference_all_7_cuts_equal=1 committed_cuts=7 failed_attempts=1 forecast_count=4 actual_scores=2 shared_uncertain=1 true_missing=1 distinct_applied_acquisitions=2
