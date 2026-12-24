@@ -92,3 +92,12 @@ mkdir "$dir/tmp"; export TMPDIR="$dir/tmp"
 ## 4 待合併判斷
 
 尚未完成；任何預登與編譯通過均非實庫准入。
+
+### priority 2/3 最小讀快照候選：事前固定（尚未執行）
+
+依主控要求只補獨立可採納的 `World::verify()` 真接點；依賴既有 priority1 fresh ownership patch（凍版 b4e1e80），只作 research patch 另存，未啟用。新的 v1 試件入口若有機會只需 `Fresh::take()` 取得唯一 World，不進 Broker。最小變更在 axial_contact.hpp：
+
+- 保留 `submit` 的 write Tx 和所有 SQL/列建構；`verify()` 進入時使用既有 Db 同一 handle，確認 `autocommit!=0` 且 `sqlite3_next_stmt()==nullptr`（保守無任何殘留 statement），不允許讀未提交自身列／嵌套 transaction；`BEGIN DEFERRED` → 既有 `verifiedRows(policy())` → 保證 statement 全 finalize → checked `COMMIT` 且回到 autocommit → 發出完整 rows。舊 reopen ctor 先結束讀 manifest 的 Query 作用域再 verify；legacy 接點仍不作准入入口。
+- 任一 entry/BEGIN/查詢/finish 失敗不回 rows，保守標記 Db poisoned，使 `get` 拒絕任何後續原生讀寫；僅在確認該 read txn 已由本操作開始或 entry idle 後 BEGIN 失敗可能啟動交易時，使用既有 raw handle 做 no-throw cleanup、檢查 ROLLBACK rc/auto 狀態，保留 poison。entry 已有交易時不越權回滾他人交易，只拒讀與 poison，持有 Tx 自行解構。原 Tx 解構沿同一 checked no-throw cleanup，以免 poisoned 狀態下 get 拋例外；**不從這個 cleanup 推知持久提交結果**，沒有做 `submit` 的原 rc/stage 持久回條或完整 failure close，同一實例的唯讀對帳尚未實作。
+- 不虛構 read scope、pin 或 query authority，不添 v2 API；本片回傳的 verified rows 只可在受信監督內部作 v1 as-of canonical key/matching 判別，禁止將 rows 外發 peer；尚未具體接入可信 pin、外部查詢權與發布的原子控制，不宣稱 Inquiry 永久權限或准入。因此優先權仍 HOLD。storage type/numeric 異常驗證、checked sqlite3_close、POSIX 活庫裸 hash 消除及真 busy/rollback 不在此片；只列必要門，不多造測試矩陣。
+- 只編譯一個含真原 World 的 TU，不連結、不執行、不開庫。凍版後複製基準 source headers，先套 fresh_owner.patch、再套 read_view.patch，`g++ -std=c++17 -fPIC -Wall -Wextra -fsyntax-only`，CPU11、timeout 90s、tmp 8 MiB；預期型別證據 `verify()` return 原 std::vector<Row>、`submit` 原 Row、checked cleanup noexcept、Fresh factory interface 不變。靜態正路徑舊 `submit` 不呼 `verify`，負路徑 active autocommit=false／prepared stmt／BEGIN/SELECT/COMMIT 錯先拒／poison 且不回未提交 row，不聲稱有任何 runtime case。若需複製 verify/Tx/solver、額外 SQL writer、改格式、另造 scope 或包住 submit 鎖進 callback，即停止。最多三次只修編譯，保留 failure；0 實庫/IPC/J。回退 eec0b26。
