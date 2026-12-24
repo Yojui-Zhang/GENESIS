@@ -105,3 +105,38 @@ mkdir "$dir/tmp"; export TMPDIR="$dir/tmp"
 具體否決／正常邊（靜態非執行）：`Db::get` 在 poison 上先拒；entry 非 idle 不讀（不擅自 rollback 別人的活交易），正常 BEGIN DEFERRED 後同一原 handle 的 policy/verifiedRows，在 statement 全釋放後才 COMMIT/回 rows；read exception 一律 poison 並僅原 handle checked rollback cleanup，不再允該連線 query/write。`Tx` constructor BEGIN 錯顯式 cleanup（未構造完成不會調 destructor），當 write COMMIT 返 SQLITE_OK 先標記 committed，不會因後來交易狀態/回覆/稽核 throw 而走錯回滾宣稱。write BEGIN/COMMIT 錯先 poison、析構以 noexcept raw cleanup 看到 rollback rc 及 autocommit/stmt 狀態；rc 本身未持久記錄給上層、仍無可信原鍵對帳或實際已執行/回滾分類，不能用目前 Tx bool/poison 當作已提交與否。既有 World::submit/append/solver/codec/row byte 全未改動。舊 `Db` 的 sqlite3_close deleter 丟回傳值（[SQLite close](https://sqlite.org/c3ref/close.html) 未 finalize statement/backup/BLOB 時可能 SQLITE_BUSY）；World 析構本身不證全連線關閉，候選不新增 fileSHA，將來若結案取 byte SHA 必先 checked close 及無存活連線＋journal 狀態明確，否則保存原件不讀。實庫未驗全部 read cut、busy/commit/rollback、環境文件、權限、原鍵與提交持久性，更未驗 J。
 
 **只收條件式編譯候選。** 本 patch 沒有具體讀權/實例 pin 的真 caller，因此不實作 `Inquiry` 的假 reader 或新增權限層；v1 預先封存原鍵的判別由受信原 live instance / 同一 verified logical view 所支持，但 release／ACL／故障回條仍須實際窄入口。完整 gate 尚未成立，HOLD 不變。若外來污染有 storage type 問題，SQLite BLOB affinity 未必拒 TEXT，Query::blob 自動轉型可能掩蓋原 storage class，等 bytes 不保證 UNIQUE 的 TEXT/BLOB 語意相同；未測異常 schema/原始列型別，禁止把污染當合法讀證據。可在同 SELECT 先核 manifest/request_id/request/state/event/digest BLOB、id/parent INTEGER、範圍與已驗 canonical key 唯一性後互拒，不另建 schema 或矩陣。回退 eec0b26，或僅採第一片 ownership，不啟用 Broker 新入口。
+
+## 4 合併裁決與未執行的 v1 隔離新根計畫
+
+**裁決：暫緩 / HOLD，不能依本輪候選直接開庫。** 已能用同一既有 World/Db 路徑回傳原所有權與設計一個同 snapshot read verify（兩片編譯性已驗，不用第二 writer、不改 v1 row/codec/solver）；但根目錄與 file identity 信任、活實例 pin 的唯一 mint 與可信 scope、讀取結果的發布邊和原鍵對帳、write 階段 rc/checked 回條與失敗後安全關閉未被合成一條可信真使用路徑。新增實際 blocker 是舊 Broker raw fileSHA 開／讀／關活 DB 的鎖風險，不能把 ownership patch 的 `Broker(Fresh&&)` 當可啟用驗證入口。第二片只保證候選語法與靜態 fail-closed；poison 或失去可信實例後不能為對帳復活。任何需複製權威、寫新 schema、開有存量舊 path 或以 raw hash 自證身份的方案均否決。兩位獨立 reviewer 覆核以上正負邊；未取得實人、真庫、可信 ACL 或學習證據。
+
+**主控可逐片審查的最小差異**：`fresh_owner.patch` 的 `World::createFresh` / `Fresh::take` 保原物件（不採 Broker overload 實庫入口）；`read_view.patch` 的原 World read verify / connection poison、原 Tx 最小 cleanup guard。兩片仍未啟用，無正式檔案差異。若另行准許研究實庫，先有一個本機可信小型 **C/R-only** supervisor 試件入口，只接受剛新建的 Fresh 並持有同一 World/Db，全期不建立 Probe/Broker/IntentWire、不走舊 path constructor/CLI、不接受外部 path 或內容。不做 J、J2、第二碰撞、舊庫或 v2 writer。須先實現一次性 trusted pin（既有 `Instance::fresh` 可候選，僅可信主管 mint，不在重開或重試 mint，兩根 pin 相異才繼續）；同 pin 綁定真原鍵、原 request canonical bytes、權限與單讀 view；row extent/type 核查若作異常資料完整性主張須滿足第2項。原 Tx/submit 唯一追加，前後階段可內部記錄而不把未提交 row 發出。write error 封回合並保存原 rc、階段、可核對回條、rollback/auto 狀態；無安全回條時保 UNKNOWN，不能以清除 poison 或重開新 writer補做。**待主控審查完此窄入口、具體預登、停止條件及另行授權後才可能執行。**
+
+### 將來試驗位置及程序（以下全部未執行）
+
+僅 es912 單 CPU（先再查占用）、每組總編譯＋執行 ≤90 s、暫存/輸出總 ≤8 MiB，沿用 256 row cap（本表 ≤3），不跨主機/GPU、不得調舊 solver/codec。擬由主控授權後在受信本機家目錄下選擇既有確定受控的 parent（例 `/home/es912/genesis-v1-admission-runs`，**目前未建立／未核資格**），每組 `mkdtemp` 產生全新隨機 0700 子目錄、固定單一 basename `world.sqlite`；先核所有者、無 untrusted ancestor rename/symlink／同 UID 非協作員／foreign mount，記 directory dev/inode、保留 fd 只作佐證，不假裝證 SQLite 連線；path/aux 檔全期不可替換。任何 preflight 不能證 此信任前提，停止而非換舊路徑。不得特意 unlink 已開 DB；可另在新子目錄放未開的無害非 DB placeholder 作 O_EXCL 拒絕，禁止打開任何已存在專案 SQLite。之後唯一建根入口證實 readwrite 與 synchronous=FULL、journal_mode=DELETE實際回傳、connection 生命期、同一原 `sqlite3*` ownership、無第二 writer，不使用活庫 raw fd；關閉時須 checked close（現 Db 未保證）或不做任何 byte hash，保留 journal/原件。每組一項固定問題，不能在同失敗根重送、修改鍵、重設 parent 或自簽授權。
+
+**精確 oracle（不用本次輸出作答案）**：沿 `cca0cac:tests/i1_row_path.cpp` 由先前封存 P0 receipt 固定的真 C/R 規範與摘要。不讀其資料庫或重跑 P0。兩相同 cfg 只重現 logical content，不視作同一實體。
+
+| 設定／列 | 事前固定 logical digest |
+|---|---|
+| `Config{"pending",1,1,100}` root id=1,parent=0,state tick0 grant true | `12e0e507ecd150d473ff4c9a4d74f511e9e7ee03f240be54255ab42dca7da004` |
+| `Request{admin,"acquire",'C',1,3}` id2,parent1, tick3 grant true | `27b5f5833c947db3936370b36586617de5d3e36882d05c722d0d93ab4d034f9c` |
+| `Request{admin,"revoke",'R',2,0}` id3,parent2, tick3 grant false | `0cd95f646675fe8af1a2038b7029ba31a16d1454a762fc7bfb22712cd128d11e` |
+| `Config{"idle",1,1,100}` root id1 | `a47198e72d9c08e4fa5573cd5b16842d91c6973fbe5a3797e4547fd2fefb1a2c` |
+| `Request{admin,"revoke",'R',1,0}` id2,parent1,tick0 grant false | `7c7b6e775630c7c6bd9209deb7ff765189c025e720d3b82faa78d4ae39c6ba4d` |
+
+以上只凍精確參數與先前 ledger hash；全部 C/R 所以外部 impulse/work、動能與耗散均 0，無碰撞或真感知 learning。v1 root schema 保留 legacy history=0/trigger fence。每組核整條規範 request/row state/event/digest、id/parent/key 與唯一作用與控制列數，而非 SQLite 物理 bytes 相等。reader 是可信監督的內部同一 view，查無仍 UNKNOWN，不能以 `submit` 查歷史，observer 不接完整 rows。需記建例 pin、同實例切點、權限失效、各階段 rc 與前綴（不漏異常；若無可信證據行數 unknown），不洩漏 actor 私史。
+
+| 固定待測組（各自全新隔離根；尚未運行） | 事前期望、反例及否決 |
+|---|---|
+| A 身分及新根路徑 | `pending` 各新根 1 root、history=0、manifest v1、PIN A/B 不同而 logical root digest 同。拒異 pin 及預先存在非 DB 路徑（0 SQLite open）。必須由同一連線交接，不能用另一 handle 重開或僅以 SHA/文件名通過。未知 path custody 即放棄。 |
+| B 正常 C/R 與唯讀原鍵 | `pending` root→acquire→revoke，3 rows 順序及以上 digest。原 scope+原封 canonical bytes 唯讀確認 C/R 對應行、不追加，同鍵異文 Conflict、查無 Unknown、撤掉 query scope 後 Denied/Unknown不披露。後 admin 查詢是否允許須依本次獨立 query permission，不把 sensor R 推廣全域 admin 權。0 補做、0 J、0 其他 writer。 |
+| C stale / 撤權負控 | 在新 `pending` root 固定第二新鍵與 expected=1，主管合法 acquire 先到 id2；舊 expected=1 拒、本案 Δ0、總2；新 `idle` root 先合法 R 到 id2，原待 C舊 expected=1 拒、Δ0總2。用原兩尾 digest；C/R 撤權和 action scope 分開。此僅 queued stale、非真等待競爭，勿寫成真 locked wait。 |
+| D 追加前、追加後可確認失敗（兩根） | `pending` 固定 acquire。最小受控 pre-DML 故障及原 L207 append後 inject 分開；只有可信階段與 checked rollback/原 pin 同 read snapshot 核根 digest、原鍵缺且完整前綴時，總1本案Δ0。若控制端刻意拿走 outcome／原 pin，即使另有內部診斷也必對 caller Unknown、不重送。當前寫回條尚缺，未補足則不允此組。 |
+| E COMMIT 書入後回條或 audit 失敗（兩根） | `pending` acquire 已附加並 COMMIT_OK，再在受信 supervisor 原 submit返回與輸出回條之間丟失回覆，或 audit 故障；本案 Δ1、總2，封閉後受信同 pin 的只讀原鍵和完整行/digest 匹配才確認，無重送或 capture。未保存確定 commit 證據或核對權時 Unknown，不能反推 rollback。 |
+| F 真忙鎖／換頭／未知 rollback（**額外須具體核准**） | 要驗真 BEGIN_BUSY，需受控新根的另一無 DML 測試鎖持有者（非第二 writer）；要驗 COMMIT_BUSY，需受信 read transaction 持有 shared lock，確認只保留唯一 writer；未有此核准/隔離證據則記未測。成功/失敗與總 rows 跟原鍵分開，BEGIN非OK未追加為本案Δ0；COMMIT_BUSY/rollback失敗仍 Unknown 直到 checked rollback + 同 pin prefix 原鍵缺。不得用故障 flag 冒稱真 SQLite locking，亦不用真外部寫者造 concurrent head change。單一監督排隊 stale 不能替代真正等鎖後競爭；本輪不放行。 |
+
+**停止／回退**：任一不具可信目錄／實例／checked transaction、讀權未定、非法提交／原資料被開、未授權 disclosure、cursor/receipt mismatch、異常 raw storage/type 未確定、SQLite mode 或 byte/file custody 不明、資源/鎖超限、意圖回合被重建，立即停止，保存結果（含 UNKNOWN、未跑、拒及完整分母），不重試原回合、不清 hot journal 或回寫舊檔、不自動換根重跑。若允許新根 fail 後保留隔離產物，仍不從舊根還原或重開 writer；分支回退以 `cca0cac`、第一片之前 `ee028bc`、第二片之前 `eec0b26` 的提交選擇，不需改 main。三次工程修正上限與本班止線不變。
+
+**已驗總分母／成本**：2 組單核純語法編譯 2/2，12+8=20 條 type assertion（不是獨立根/學習樣本）；原 Qt 警告兩次保留。實際 compiler wall 3.23 s，峰值 RSS max245440 KiB，tmp 每組152343/159713 B、兩目錄合計312056 B，兩組0修正。兩個身份時序、同快照跨讀、raw hash/故障等是約束與靜態反例，不充作實測分母；0 DB open/create/select、0真根、0列、0 IPC、0施力、0 true fault/lock、0訓練。上表 A–F 全部未執行，沒有通過真實戶的案例或持久性證明。權威/格式/source 檔及 AL/MAB、HOLD 不動，只在研究支提交。主控下一步需明示是否接受兩片限定變更及補齊真正窄入口後的另案准入，非本次已同意開庫。
