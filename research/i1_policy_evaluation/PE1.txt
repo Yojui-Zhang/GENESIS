@@ -1,0 +1,23 @@
+q(X=1): 3/4 true b 1/8 pi 1/4 delta 1/8 conditional effects 0 1/4 worst 0
+b actual utility/act/skip/success/fail/Y1-missing 1/8 1/2 1/2 3/8 1/8 1/2
+audit-noact actual utility/act/skip/success/fail/Y1-missing 1/8 1/2 1/2 3/8 1/8 1/2
+audit-label actual utility/act/skip/success/fail/Y1-missing 1/8 1/2 1/2 3/8 1/8 1/4
+  inverse-probability b/pi 1/8 1/4 naive complete-case avg Y 3/4
+random-action actual utility/act/skip/success/fail/Y1-missing 3/16 3/4 1/4 9/16 3/16 1/4
+  inverse-probability b/pi 1/8 1/4 naive complete-case avg Y 3/4
+q(X=1): 1/4 true b 1/8 pi 0 delta -1/8 conditional effects 0 -1/4 worst -1/4
+b actual utility/act/skip/success/fail/Y1-missing 1/8 1/2 1/2 3/8 1/8 1/2
+audit-noact actual utility/act/skip/success/fail/Y1-missing 1/8 1/2 1/2 3/8 1/8 1/2
+audit-label actual utility/act/skip/success/fail/Y1-missing 1/8 1/2 1/2 3/8 1/8 1/4
+  inverse-probability b/pi 1/8 0 naive complete-case avg Y 7/12
+random-action actual utility/act/skip/success/fail/Y1-missing 1/16 3/4 1/4 7/16 5/16 1/4
+  inverse-probability b/pi 1/8 0 naive complete-case avg Y 7/12
+b full observable distribution equal True
+audit-noact full observable distribution equal True
+audit-label full observable distribution equal False
+random-action full observable distribution equal False
+Shared b complete rows (X,act,cost,actual result,audit,Y1 label):
+(0, 1, Fraction(1, 2), 0, 0, 0) 1/8
+(0, 1, Fraction(1, 2), 1, 0, 1) 3/8
+(1, 0, Fraction(0, 1), 0, 0, None) 1/2
+Sharp unsupported gain bounds: -1/4 1/4
