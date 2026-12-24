@@ -1,0 +1,18 @@
+# ET01 · 實際運算未變時，只更換外部標籤的單流殘差
+
+**預登記，僅供主控收件。** 從已公開 [VG01](../i1_versioned_residual_guard/README.md) 91a397c3c7917a45193f8794f3172ff1f118b42e 開分支，繼承待審 [VR01](../i1_versioned_residual/README.md) 6ae027896e5、[SM01](../i1_self_model/README.md) f152c156ce8，另參其唯讀[VC01](https://github.com/Yojui-Zhang/GENESIS/blob/a70149d4736498a8c1974d0124d9aa13e768c69e/research/i1_version_cut_atomicity/README.md)。正式基準 main 37b04104a304abda0ef4ebd98a24772c01695122 原封 [delayed_residual.hpp](../../native/world/delayed_residual.hpp) SHA-256 097eb0362af24212a179b523d90bab61737128967f8f38746d559e6c9d40ceff 不動。VG01 已有條件工程 pair state4360B，VR01 等值換版冷啟的 AE .625 vs .377475；本題只問能否在**實際依賴全不變且只換報表標籤**時，保留一個原生 state，不無故失去合法舊經驗，並讓各發出的預測仍按原標籤分帳。不是實際父權重換代後沿用、不同個體/分支共享 mutable state，不能因名字、有限樣本或 offset 一次相同而視為等價。
+
+依 AL-1.4 [§5.4](../../docs/ARCHITECTURE_LOCK.md)，同純運算需同完整依賴並個別重驗權利，不能快取授權。R4F/H/N 已驗源頭綁定、陳舊與重複回報；R5A/B/E/F 已驗恢復、容量與因果包；[L06](https://github.com/Yojui-Zhang/GENESIS/blob/87a959d/docs/I1_L06.md) 明示同摘要不足搬回撤源派生狀態。不是重做治理、快取、版本相容或權重/真跨機。原單生存個體、同唯一流、同權利仍有效才有此題含義。
+
+## 事前固定域與最小負例
+- 唯一可信合成 fixture contract 是同一個不可變 C++ object／固定函數位址（外部報表 A/B **不屬於父模型版本**）。完整合法合成輸入域：本人測量的 bit x∈{0,1}、anchor∈[0,1] 正規化無單位、兩者合法到達；features(x) 的 f0=x 其餘0、同固定 parent offset f(x)=x/8，H=2、同雙精度後端、無 RNG、同一原生學習律與同一人工已授權物理流；功能係數與任何原始數位資料都未變。兩外部標籤直接用**該同一函數、同一物件**，所以是事前構造的全域同一運算，並非從實測誤差小宣稱真模型函數等價。人工已知授權 flag 每次重驗，只針對本 fixture；無真權威、簽章驗證或模型 artifact ID，真 caller 還需完整來源／權利／數值配置及派生狀態合法之證據。
+- 只加定長H2的 pending tag sidecar（old/new label 或空；不含新模型、ledger 或真身份表）。每個 native 成功 advance_timed 之後才更新 tag：先按 t%H 回傳原發標籤及原 native 結果；只有 Applied 才有原發 scored_prediction，Missing/Uncertain 等也按原 tag 報未評後過期；同一物理採樣仍受同一實例的去重上界。異常不更新 sidecar，不發布切點結果；caller 只記成功回條。對照原單控制器直接無標籤執行逐拍數值/score/feedback/update 完全一致；同物理合法資訊的冷重置雙體則固定按 t1 切開、第二 X 排除給空讀以保原去重契約（只作效益和尺寸對照，不再實作 VG01 協調器）。
+- t0 先用 A 合法發出；t1 更名前只嘗試五種獨立拒例，均不得進 native、消耗原 pending 或發預測。① 另一父函數 g(x)=1/8，其在當筆 x=1 與 f 同值但在另一合法 x=0 不同；② feature map 改 f0=1−x；③ 另一來源（其餘值相同）；④ canonical contract/來源卻本次權利不明或未允；⑤ 未有 contract identity（null）。全部用同樣 B/合法時鐘/數值，不以其他錯誤層掩飾。只接受 canonical immutable contract + 此次權利 valid，這是人工已知的 fixture 前提；真撤權不能靠轉標籤再開，負例只是無效嘗試而非真歷史撤權。
+- 另外 t2 故意一次新 origin anchor=−1（同 contract、非法原生輸入），其舊 X 原本可合法更新；native 原有原子拒後，兩 tag 和 learned count 不變，原本最後可見回條仍 t1；同拍更正為 anchor1/8 後只更新一次，old 原發 tag A 及 score 完整。這是 sidecar 與已驗單實例原子狀態的一次必要連接，不重做舊 native 拒錯矩陣。原生 domain_error 要保留，不將非法 x/anchor 變合法。
+
+## 固定實際 C++ 時序
+Horizon2，全局 t0..6，cut=10t；t0 A origin (x=1,anchor=1/8) target[11,30]，t1 B 同 x/anchor/target[11,30]；兩者初始發出.25。t2 舊A origin 合規回報同人造物理唯一採樣 X=[15,15] available16/value=.50/target_tick2，同拍正確B origin x=1 anchor1/8 target[31,40]；只有在上述一次非法後更正成功才發B。t3 重報完全同一X、target_tick3（B t1到期），native 應 Uncertain 且無 score、無更新。t4 新合法採樣 Y=[35,35] available36/value=.625/target_tick4（B t2到期），並發 B x=0 anchor1/8 target[51,60]，檢查完整合成域另一值；t5 無到期、無發出；t6 真缺測（B t4 到期），無 score，不能補發。
+
+單流配 tag 與無 tag 原生強對照 7/7 拍逐欄相同；t2 原發 A score=.25，learned1，B 新發=.25+.25/1.01=.4975247524752475（第一合法 x=[1,0,0...] 殘差 .25，ridge=.01）；t4 評原B t2不重算且 learned2。所有其後分數保留原發標籤：A 發1/評1；B 發3/評1/Uncertain1/真Missing1。cold split 此一對照在 t2 舊流學1後，新流無權借舊狀態，B t2=.25；t4同 Y 合法學新流1、B 原 score=.25。t3 同X排除，cold2個物件合計也只學2份合法 X、Y，不將較多讀當收益。報已評兩題的原始絕對誤差：tag/直接 .25+(.625−.497524…)=.3774752475；cold .25+(.625−.25)=.625。兩缺評仍計發出分母4（非原 I1 正式驗收），t4 新發到 t6未測，不取 t4預測數值當已驗準確率。僅限這個合成域和同一完全未變模型，不能證另一父模型/域也受益；header 本身只涵蓋有限 residual control，不是新增習得方法。
+
+硬門：5 identity/authority 拒、1 native 非法拒、正常重試1次，兩 label pending、learning counts、已發布最後原發全部相符；錯配/未准不偷用原流。原生 tag/直接逐值一致，第一手算誤差≤1e−10、上述 cold 退步保留，同一物理採樣只學一次，報固定 Model+tag、對照冷雙體及暫時本地 native copy，不把固定 payload 當全部程序常駐或真 ACL 成本。若候選固定總 payload 不在 4096 B 內，否決作低成本替代建議。無真實世界、訓練、P1/J2/P0、HOLD 或 runtime/權重變更；單核90s、暫存8MiB、一次編譯及實測、不重跑舊矩陣。上游新真父/來源/權利變動若無完整合法等價證據即停止此窄徑，不再造同構 toy。此題與下游成果均待主控裁決。
