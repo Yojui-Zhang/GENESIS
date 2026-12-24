@@ -22,3 +22,32 @@ Positive representable control 同原Study名義 (Y=250,H=20,u=50,v=12500)，317
 每步報 observe accept/refused(含異常)、前後 yield/hardening 與235/260/275/290/317共7個區間 endpoints；拒後逐值 exact equal。若某一步拒則該軌跡下游不跑，其他預登軌跡各自獨立完成，以全分母區分。兼容三組皆三accept，末每個 endpoint 距獨立oracle ≤1e−6（Y MPa、H GPa、r µm；只是數值診斷，不調正式門或原觀測誤差）；F-A/F-B分開保留點與寬度。N第三僅接受domain_error+範圍不變，且原 `auto next` 再swap證明正常拒後不寫原region；公開範圍非私有polygon位元比對。最多12 observe attempts、4初始狀態，非真獨立材料或學習樣本。違反即保留錯誤與受阻未跑，exit2，不能將錯拒稱真矛盾。只一次小組；若負例是數值失效，不改epsilon/precision/誤差界或資料；若pass也僅限此域，不一般化浮點界。真修正需另預登及主管裁，不自行接原solver/實物。
 
 **資源**：只新 `research/i1_closed_support`，使用原純 `AxialInverse` header，C++17 `-O2 -Wall -Wextra -Werror` 單TU、只執行純邏輯，單CPU11（核98%+ idle）、總≤90s、tmp≤8MiB。無SQLite include/open、IPC、GUI、solver、權重、資料/真源、第二主機GPU。凍碼前推預登，後保原stdout/stderr/time/exit及未跑；最多3次只修工程錯，不能重跑已見有意義負例。回退 `eeea2c0`，正式main/solver不變。違反不升級，題後收束不增加其他浮點掃描。
+
+## 結果 · `HOLD / ORDER-DEPENDENT NUMERIC REJECTION`（負例完整保留）
+
+預登 `7c049efbcbd525a971e6104a6c44d3f4d8aa2792`、凍碼 `5ea235316bb440158cc556bcdbfb3ec574984232`；[cs01.cpp](cs01.cpp) SHA256 `8e16f5002a4fac7cabb6ae2caab383e402b4214237e609b3fcf984d58c48244a`，原header SHA仍 `f2227c13962fc5cc79130319fef02890296c6323f7c4b6124af83f349acc21e2`。唯一編譯 exit0、**實際 pure run exit2**（預登科學違反，非工程錯）；0.82s / peak RSS114980KiB / scratch37510B，CPU11，0次修正、無重跑。原 [stdout](receipt/stdout.tsv) `4c0c8a5e619a46ddeae3baaa77cf882af041eb32d7ac38e9e83d7a7d6b16fa62`、[receipt](receipt/receipt.txt) `b3beb52768e751a82f7574bffe232449f6fda47de79feba0fc98e75ac4869f31`、[time](receipt/time.txt) `656d19c803e4b6b5dc9e0abedd86ccfcd9adce5fa08a6c5596dc37d42d4a28bc`，compiler/stderr 都空，SHA `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`。4初始狀態，12/12 observe attempts、10接受、2拒絕（1個數學相容誤拒、1個真矛盾正確拒）、0未跑、3/4 case gate。不是抽樣成功率，沒有另加同類浮點矩陣。
+
+| 固定序列 | 實際結果 | 裁決 |
+|---|---|---|
+| F-A 317→275→290 | 前兩accept；第2後已算 `r290=[1600.0000000000018,1620]`；第三合法 `1590±10`（upper=1600）拋 `domain_error: inconsistent unloading measurements`。七個公開範圍與拒前完全相同 | **誤拒**：精確 rational proof已證唯一合法點，接納順序差不能解讀材料矛盾 |
+| F-B 317→290→275 | 同三筆合法帶換序皆accept，末Y=[241.99999999999997,242.00000000000014]，H=[29.999999999999883,29.999999999999993]；最大端點偏差4.5474735088646412e−12 | 通過預登 endpoint-proximity 診斷，但非精確保守包含：H真30略高於high、r290=[1600.0000000000009,1600.0000000000018]略高於真1600；不得說嚴格包含已證 |
+| P representable 317→275→290 | 三accept，末 Y/H 及五個r範圍最大端點偏差3.637978807091713e−12 | 通過有限浮點診斷，非普遍精確閉集保證 |
+| N 317→275→290（第三1589±10） | 第三domain_error，七 public bounds拒前後exact相同 | 真矛盾（upper1599<精確lower1600）正確拒，不是把兩拒都當真矛盾 |
+
+F-A與F-B的支持集合在數學上完全相同；目前同樣字節的合法觀測僅順序不同，結果一個拋錯一個可回傳相近點。不能把 F-A 留下的寬區間拿去與 F-B 當等同三觀測結果； ORDER endpoint delta=NA_incomplete。數值診斷 tol=1e−6 未改任何既有合約、不能用它替代嚴格不確定性包含。F-B末端誤差雖小，若將支持集拿來作功能臨界裁決，未證 outward enclosure。**兩類拒絕同一錯誤字串，但物理相容性不同。** `auto next` 再swap維持拒前原region，實測七 public bounds逐值相同，未測私有polygon位元。原 native `AxialInverse` 完全未改，無DB/solver/物理、GUI、IPC、舊測集或訓練。
+
+重現（純原header單TU；預期exit2須保留，禁止為過門改epsilon）：
+
+```bash
+set -eu
+dir=$(mktemp -d /tmp/genesis-cs01-XXXXXX)
+export TMPDIR="$dir"
+(ulimit -f 8192; /usr/bin/time -f 'wall_s=%e peak_rss_KiB=%M exit=%x' timeout 90 taskset -c 11 bash -c '
+ g++ -std=c++17 -O2 -Wall -Wextra -Werror -Inative/world research/i1_closed_support/cs01.cpp -o "$TMPDIR/cs01" >"$TMPDIR/compiler.txt" 2>&1
+ rc=$?; echo "compile_exit=$rc"; if test "$rc" -ne 0;then exit "$rc";fi
+ "$TMPDIR/cs01" >"$TMPDIR/stdout.tsv" 2>"$TMPDIR/stderr.txt"
+ rc=$?;echo "run_exit=$rc";exit "$rc"
+') >"$dir/receipt.txt" 2>"$dir/time.txt"
+```
+
+**裁決／下一決策**：原 exact-closed-support 情形未過，不採將所有 `domain_error` 直接分類物理不相容的結論。對此已合法區間，數值不確定/物理矛盾需要分開出證：沒有 independent exact 機理式與證據時應明留 UNKNOWN，不自動丟合法觀測、不容許非法觀測。另案可評估針對當前確定有限閉半平面輸入的 exact rational feasible intersection 或可證 outward error bound；不得隨意加 epsilon 假造支持，且任何新實作用資源、合法數值域、維持真矛盾拒絕及精確機制須再預登。現階段只收負例和原範圍保留，保留已驗 WF3a 既有證據但不擴領域/狀態或提升誤差門。本組四根人工機制、三載荷/±10端點，不能推實物、全部所有幾何、機率或學習。雙獨立反審核有理數證明、凍碼及完整原結果；後續需主管裁 exact/bounded 方案，本班不自作修正、不再試更多順序/參數。原main及所有HOLD不動，回退 `eeea2c0`。
