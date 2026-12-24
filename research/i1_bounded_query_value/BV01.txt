@@ -1,0 +1,10 @@
+sizeof memory=8 temporary preview copy=8
+equal_public_view_all_256=1 observed_keys=1:+,2:-,3:+,4:-; others_unknown
+history A order 1 2 3 4 loses=1/1 delta=-2/-2 preview_buy=0
+history B order 2 1 3 4 loses=2/2 delta=1/1 preview_buy=1
+inside root=A truth5=-1 buy 4/0/1 net=5 fee=1 skip 4/0/1 net=7 fee=0 preview 4/0/1 net=7 fee=0
+inside root=A truth5=1 buy 4/0/1 net=5 fee=1 skip 4/0/1 net=7 fee=0 preview 4/0/1 net=7 fee=0
+inside root=B truth5=-1 buy 4/0/1 net=8 fee=1 skip 4/0/1 net=7 fee=0 preview 4/0/1 net=8 fee=1
+inside root=B truth5=1 buy 4/0/1 net=8 fee=1 skip 4/0/1 net=7 fee=0 preview 4/0/1 net=8 fee=1
+inside totals buy 16/0/4 net=26 fee=4 skip 16/0/4 net=28 fee=0 preview 16/0/4 net=30 fee=2
+outside root=B truth5=-1 received5=+1 preview 3/1/1 net=2 fee=1 vs skip_net=7
