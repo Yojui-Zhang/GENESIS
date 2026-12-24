@@ -1,0 +1,164 @@
+{
+  "chain": {
+    "base_fixed_id": "base_to_finger",
+    "base_origin": [
+      0.0,
+      0.0,
+      0.34
+    ],
+    "frames": [
+      "base_link",
+      "finger_base_link",
+      "finger_upper_link",
+      "finger_middle_link",
+      "finger_lower_link",
+      "finger_tip_link"
+    ],
+    "joints": [
+      {
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "child": "finger_upper_link",
+        "id": "finger_base_to_upper_joint",
+        "limit": [
+          -1.5707963267948966,
+          1.5707963267948966
+        ],
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": "finger_base_link",
+        "type": "revolute"
+      },
+      {
+        "axis": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "child": "finger_middle_link",
+        "id": "finger_upper_to_middle_joint",
+        "limit": [
+          -1.3526301702956054,
+          4.494222823885399
+        ],
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "origin_rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": "finger_upper_link",
+        "type": "revolute"
+      },
+      {
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "child": "finger_lower_link",
+        "id": "finger_middle_to_lower_joint",
+        "limit": [
+          -3.001966313430247,
+          3.001966313430247
+        ],
+        "origin": [
+          0.0,
+          0.0,
+          -0.16
+        ],
+        "origin_rpy": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "parent": "finger_middle_link",
+        "type": "revolute"
+      }
+    ],
+    "tip_fixed_id": "finger_lower_to_tip_joint",
+    "tip_origin": [
+      0.0,
+      0.0,
+      -0.16
+    ]
+  },
+  "commit": "a1dfd635750ab9466e6dd5a421848819b1c62d7a",
+  "files": [
+    {
+      "bytes": 1325,
+      "local_name": "finger.urdf.xacro",
+      "path": "xacro_files/finger.urdf.xacro",
+      "sha256": "e2c595aefbd7ad85031c83765e27e86dc8250fbc17c7ebefc6207ae5e8c9b89b"
+    },
+    {
+      "bytes": 9132,
+      "local_name": "finger_macro.urdf.xacro",
+      "path": "xacro_files/finger_macro.urdf.xacro",
+      "sha256": "2028f807c951a7d86129b0326cc7c6e3f33dc6b6aa585649d7804b542eac54e5"
+    },
+    {
+      "bytes": 1696,
+      "local_name": "macros.xacro",
+      "path": "xacro_files/macros.xacro",
+      "sha256": "f96677a1308a88df47225d329182e70662e044ae0e6c46737fc86019c22728bc"
+    },
+    {
+      "bytes": 1530,
+      "local_name": "LICENSE",
+      "path": "LICENSE",
+      "sha256": "bee42992e9a635bc4e96be5b44d85ec8544a163131811a2d9d1205d7601c1aa7"
+    }
+  ],
+  "license": "BSD-3-Clause; Copyright (c) 2020 Max Planck Gesellschaft. Original LICENSE retained; no endorsement.",
+  "raw_url_prefix": "https://raw.githubusercontent.com/open-dynamic-robot-initiative/robot_properties_fingers/a1dfd635750ab9466e6dd5a421848819b1c62d7a/",
+  "schema": "GENESIS.nominal-fingerone.serial3r.v1",
+  "scope": "nominal xyz m / joint radians, serial 3R only; no xacro evaluation, mesh, physical body, world or actual actuation",
+  "source_author_lines": {
+    "finger.urdf.xacro": [
+      "L4-9 aligned zero frames",
+      "L13 include",
+      "L20-23 single suffix",
+      "L37-40 fixed +.34m"
+    ],
+    "finger_macro.urdf.xacro": [
+      "L29-32 two local .16m distances",
+      "L49-58 single-finger branch",
+      "L96-99 omitted holder side branch",
+      "L105 nominal inertia TODO",
+      "L166-169 fixed tip",
+      "L174-177 nominal limits TODO",
+      "L179-184 first hinge",
+      "L187-192 second hinge",
+      "L195-200 third hinge"
+    ]
+  },
+  "source_bytes_total": 13683,
+  "source_id": "ODRI.FingerOne.nominal.serial3r",
+  "tree": "b085b3dcb407da7f071303bcbb422db3159320f5",
+  "unknown_properties": [
+    "mass",
+    "inertia",
+    "contact",
+    "collision_envelope",
+    "actual_joint_limits",
+    "torque_capacity",
+    "actuator_parameters",
+    "real_world_calibration"
+  ]
+}

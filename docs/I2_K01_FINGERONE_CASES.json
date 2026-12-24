@@ -1,0 +1,370 @@
+{
+  "denials": [
+    {
+      "id": "D01",
+      "layer": "source_guard",
+      "mutation": "wrong_source_sha",
+      "q_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "D02",
+      "layer": "source_guard",
+      "mutation": "unit_deg",
+      "q_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "D03",
+      "layer": "source_guard",
+      "mutation": "axis_second_sign",
+      "q_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "D04",
+      "layer": "native",
+      "mutation": "none",
+      "q_rad": [
+        1.5882496193148399,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "D05",
+      "layer": "native",
+      "mutation": "none",
+      "q_rad": [
+        0.0,
+        -1.361356816555577,
+        0.0
+      ]
+    },
+    {
+      "id": "D06",
+      "layer": "native",
+      "mutation": "none",
+      "q_rad": [
+        0.0,
+        0.0,
+        3.01941960595019
+      ]
+    }
+  ],
+  "forward": [
+    {
+      "id": "F01",
+      "q_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "F02",
+      "q_rad": [
+        1.5707963267948966,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "F03",
+      "q_rad": [
+        0.0,
+        0.5235987755982988,
+        0.0
+      ]
+    },
+    {
+      "id": "F04",
+      "q_rad": [
+        0.0,
+        0.0,
+        1.0471975511965976
+      ]
+    },
+    {
+      "id": "F05",
+      "q_rad": [
+        1.5707963267948966,
+        1.5707963267948966,
+        0.0
+      ]
+    },
+    {
+      "id": "F06",
+      "q_rad": [
+        0.3490658503988659,
+        -0.6981317007977318,
+        1.2217304763960306
+      ]
+    },
+    {
+      "id": "F07",
+      "q_rad": [
+        0.0,
+        0.5235987755982988,
+        1.0471975511965976
+      ]
+    },
+    {
+      "id": "F08",
+      "q_rad": [
+        0.0,
+        -0.5235987755982988,
+        -1.0471975511965976
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "expected_labels": [
+        "A",
+        "B"
+      ],
+      "expected_status": "AMBIGUOUS_SET",
+      "id": "O01",
+      "packet": {
+        "elbow": {
+          "status": "UNKNOWN"
+        },
+        "tip": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            17,
+            50,
+            -4,
+            25
+          ]
+        ]
+      },
+      "research_truth_pose": "F07"
+    },
+    {
+      "expected_labels": [
+        "A",
+        "B"
+      ],
+      "expected_status": "AMBIGUOUS_SET",
+      "id": "O02",
+      "packet": {
+        "elbow": {
+          "status": "UNKNOWN"
+        },
+        "tip": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            17,
+            50,
+            -4,
+            25
+          ]
+        ]
+      },
+      "research_truth_pose": "F08"
+    },
+    {
+      "expected_labels": [
+        "A"
+      ],
+      "expected_status": "UNIQUE_REGISTERED_EXACT_SUPPORT",
+      "id": "O03",
+      "packet": {
+        "elbow": {
+          "status": "VALUE",
+          "xyz": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              -2,
+              25,
+              0,
+              1
+            ],
+            [
+              17,
+              50,
+              -2,
+              25
+            ]
+          ]
+        },
+        "tip": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            17,
+            50,
+            -4,
+            25
+          ]
+        ]
+      },
+      "research_truth_pose": "F07"
+    },
+    {
+      "expected_labels": [
+        "B"
+      ],
+      "expected_status": "UNIQUE_REGISTERED_EXACT_SUPPORT",
+      "id": "O04",
+      "packet": {
+        "elbow": {
+          "status": "VALUE",
+          "xyz": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              25,
+              0,
+              1
+            ],
+            [
+              17,
+              50,
+              -2,
+              25
+            ]
+          ]
+        },
+        "tip": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            17,
+            50,
+            -4,
+            25
+          ]
+        ]
+      },
+      "research_truth_pose": "F08"
+    },
+    {
+      "expected_labels": [],
+      "expected_status": "NO_SOLUTION_ANALYTIC_DOMAIN",
+      "id": "O05",
+      "packet": {
+        "elbow": {
+          "status": "UNKNOWN"
+        },
+        "tip": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            100,
+            0,
+            1
+          ]
+        ]
+      },
+      "research_truth_pose": null
+    },
+    {
+      "expected_labels": [],
+      "expected_status": "UNKNOWN_OUT_OF_DOMAIN",
+      "id": "O06",
+      "packet": {
+        "elbow": {
+          "status": "UNKNOWN"
+        },
+        "tip": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            50,
+            0,
+            1
+          ]
+        ]
+      },
+      "research_truth_pose": null
+    }
+  ],
+  "schema": "GENESIS.K01.fixed-cases.v1",
+  "source_binding_sha256": "28766e73f7e32bd5ea250506188218b21ea754ebb02297be2aa3a725e18a1b89"
+}
