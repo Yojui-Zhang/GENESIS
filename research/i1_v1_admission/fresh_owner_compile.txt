@@ -1,0 +1,15 @@
+In file included from /usr/include/x86_64-linux-gnu/qt5/QtCore/qabstractitemmodel.h:43,
+                 from /usr/include/x86_64-linux-gnu/qt5/QtCore/QtCore:10,
+                 from /tmp/genesis-v1-owner-vy3VC4/native/world/history.hpp:6,
+                 from /tmp/genesis-v1-owner-vy3VC4/native/world/axial_contact.hpp:3,
+                 from /tmp/genesis-v1-owner-vy3VC4/native/world/committed_projection.hpp:2,
+                 from /tmp/genesis-v1-owner-vy3VC4/native/world/private_observation_broker.hpp:3,
+                 from /tmp/genesis-v1-owner-vy3VC4/fresh_owner_compile.cpp:2:
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h: In constructor ‘QVariant::QVariant(QVariant&&)’:
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h:275:25: warning: implicitly-declared ‘constexpr QVariant::Private& QVariant::Private::operator=(const QVariant::Private&)’ is deprecated [-Wdeprecated-copy]
+  275 |     { other.d = Private(); }
+      |                         ^
+/usr/include/x86_64-linux-gnu/qt5/QtCore/qvariant.h:401:16: note: because ‘QVariant::Private’ has user-provided ‘QVariant::Private::Private(const QVariant::Private&)’
+  401 |         inline Private(const Private &other) Q_DECL_NOTHROW
+      |                ^~~~~~~
+wall_s=1.62 peak_rss_KiB=245440 exit=0
