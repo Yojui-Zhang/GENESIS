@@ -1,0 +1,17 @@
+sizeof model=2104 tags=4 tagged_model=2112 result=48 cold_raw_pair=4208 tagged_plus_native_stage=4216
+cut=0 due=- issued=A feedback=NoOrigin p=0.25 score=none cold_p=0.25 cold_score=none cold_feedback=NoOrigin cold_shared_excluded=0 native_learned=0 cold_counts=0/0
+rejected cut=1 parent_diff_at_other_input tags_unchanged=1 last_unchanged=1 learned=0
+rejected cut=1 feature_diff tags_unchanged=1 last_unchanged=1 learned=0
+rejected cut=1 source_diff tags_unchanged=1 last_unchanged=1 learned=0
+rejected cut=1 permission_not_proven tags_unchanged=1 last_unchanged=1 learned=0
+rejected cut=1 contract_unknown tags_unchanged=1 last_unchanged=1 learned=0
+cut=1 due=- issued=B feedback=NoOrigin p=0.25 score=none cold_p=0.25 cold_score=none cold_feedback=NoOrigin cold_shared_excluded=0 native_learned=0 cold_counts=0/0
+rejected cut=2 native_domain_error tags_unchanged=1 last_unchanged=1 learned=0
+cut=2 due=A issued=B feedback=Applied p=0.49752475247524758 score=0.25 cold_p=0.25 cold_score=0.25 cold_feedback=Applied cold_shared_excluded=0 native_learned=1 cold_counts=1/0
+cut=3 due=B issued=- feedback=Uncertain p=none score=none cold_p=none cold_score=none cold_feedback=Missing cold_shared_excluded=1 native_learned=1 cold_counts=1/0
+cut=4 due=B issued=B feedback=Applied p=0.12881612857133951 score=0.49752475247524758 cold_p=0.125 cold_score=0.25 cold_feedback=Applied cold_shared_excluded=0 native_learned=2 cold_counts=1/1
+cut=5 due=- issued=- feedback=NoOrigin p=none score=none cold_p=none cold_score=none cold_feedback=NoOrigin cold_shared_excluded=0 native_learned=2 cold_counts=1/1
+cut=6 due=B issued=- feedback=Missing p=none score=none cold_p=none cold_score=none cold_feedback=Missing cold_shared_excluded=0 native_learned=2 cold_counts=1/1
+label=A issued=1 scored=1 uncertain=0 missing=0
+label=B issued=3 scored=1 uncertain=1 missing=1
+direct_equal=7 tag_abs_error=0.37747524752475242 cold_abs_error=0.625 cold_scored=2
