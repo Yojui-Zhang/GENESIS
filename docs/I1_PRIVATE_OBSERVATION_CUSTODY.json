@@ -1,0 +1,326 @@
+{
+  "actor_wire_receipts": [
+    {
+      "exit": 0,
+      "input_bytes": 21,
+      "input_hex": "494401005300050006000644010075000a000b000c",
+      "output_bytes": 24,
+      "output_hex": "524a00014401005300050006000644010075000a000b000c",
+      "probe_pid": 2088112,
+      "session": "A1"
+    },
+    {
+      "exit": 0,
+      "input_bytes": 21,
+      "input_hex": "49440100530005000600064401005c000a000b000c",
+      "output_bytes": 24,
+      "output_hex": "524a0001440100530005000600064401005c000a000b000c",
+      "probe_pid": 2088113,
+      "session": "B1"
+    },
+    {
+      "exit": 0,
+      "input_bytes": 10,
+      "input_hex": "44010000000500060006",
+      "output_bytes": 11,
+      "output_hex": "5244010000000500060006",
+      "probe_pid": 2088124,
+      "session": "C1"
+    },
+    {
+      "exit": 0,
+      "input_bytes": 0,
+      "input_hex": "",
+      "output_bytes": 1,
+      "output_hex": "52",
+      "probe_pid": 2088129,
+      "session": "D1"
+    },
+    {
+      "exit": 0,
+      "input_bytes": 0,
+      "input_hex": "",
+      "output_bytes": 1,
+      "output_hex": "52",
+      "probe_pid": 2088131,
+      "session": "D2"
+    }
+  ],
+  "artifact_file_bytes": 306584,
+  "artifact_files": 15,
+  "commands": [
+    {
+      "exit": 0,
+      "phase": "AB",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "phase": "C",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "phase": "D1",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "exit": 0,
+      "phase": "D2",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "custody_local_directory": "runs/i1-private-delivery-a365dec-o7RcrQ",
+  "delivery_receipts": [
+    {
+      "acquired": 5,
+      "dispatch": 6,
+      "frame_hex": "44010053000500060006",
+      "head": 4,
+      "millimeters": 83,
+      "probe_pid": 2088112,
+      "ready": 6,
+      "seq": 18,
+      "session": "A1",
+      "tick": 6,
+      "world_sha": "c3bb1a72993ec65cfd900ba4f46931599536976867206d999b0bf6982bfca298"
+    },
+    {
+      "acquired": 5,
+      "dispatch": 6,
+      "frame_hex": "44010053000500060006",
+      "head": 4,
+      "millimeters": 83,
+      "probe_pid": 2088113,
+      "ready": 6,
+      "seq": 29,
+      "session": "B1",
+      "tick": 6,
+      "world_sha": "f11eaf198f20bc9a4db3e44bc1a9a84dc9270f06e8fec25fea86d776136e8824"
+    },
+    {
+      "acquired": 10,
+      "dispatch": 12,
+      "frame_hex": "44010075000a000b000c",
+      "head": 7,
+      "millimeters": 117,
+      "probe_pid": 2088112,
+      "ready": 11,
+      "seq": 51,
+      "session": "A1",
+      "tick": 12,
+      "world_sha": "e61f3133d174b596f5cdc5ed8bd05d9231366614c8b8a3e378f21de7df4c6702"
+    },
+    {
+      "acquired": 10,
+      "dispatch": 12,
+      "frame_hex": "4401005c000a000b000c",
+      "head": 7,
+      "millimeters": 92,
+      "probe_pid": 2088113,
+      "ready": 11,
+      "seq": 62,
+      "session": "B1",
+      "tick": 12,
+      "world_sha": "f5ca3683f3546a2869ce9267c4a5d0842fbbbbb1d03f37f345d4fcf39e9a7d67"
+    },
+    {
+      "acquired": 5,
+      "dispatch": 6,
+      "frame_hex": "44010000000500060006",
+      "head": 3,
+      "millimeters": 0,
+      "probe_pid": 2088124,
+      "ready": 6,
+      "seq": 10,
+      "session": "C1",
+      "tick": 6,
+      "world_sha": "aa6c457b6eae03da34ce36546f8ee5fb6bf26f5dc9772acb8540fa3589857183"
+    }
+  ],
+  "frozen_diff_sha256": "df1ad785eb37459e071efeb608154ef25a40893f5073f7daee706e94898e6b14",
+  "hard_table_commit": "a365decaa30f39f329d0353936db81c903dcbd9e",
+  "items": [
+    {
+      "bytes": 0,
+      "relative": "build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 479,
+      "relative": "engineering.log",
+      "sha256": "99b83de8bd504bbbe1517028c1461053809fe0521b7652050bf92783858f27d8"
+    },
+    {
+      "bytes": 17328,
+      "relative": "probe",
+      "sha256": "859ea94aa78ffe28c08e020adc513a0548315717b7f13bebcc32fcea7ca68bf9"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/A.db",
+      "sha256": "e61f3133d174b596f5cdc5ed8bd05d9231366614c8b8a3e378f21de7df4c6702"
+    },
+    {
+      "bytes": 30147,
+      "relative": "run/AB.json",
+      "sha256": "0351adab6fe1361e4b7307238794b9b8912fa97dca5f8f1e60acd680e9496ff1"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/B.db",
+      "sha256": "f5ca3683f3546a2869ce9267c4a5d0842fbbbbb1d03f37f345d4fcf39e9a7d67"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/C.db",
+      "sha256": "34d80f0775073908ac236dba9fca98fc3f5ce48305694495a83177c6ef0a2f5e"
+    },
+    {
+      "bytes": 12271,
+      "relative": "run/C.json",
+      "sha256": "3b2011331184dfea3ec8fcc088f42592d5b1a785e205c5c6b79aea1a13124bbb"
+    },
+    {
+      "bytes": 263,
+      "relative": "run/D-previous-scope.json",
+      "sha256": "4748a970238bde7c2d7fc63a602aec07a97d76c38c6be36462c352c7623c5bf8"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/D.db",
+      "sha256": "6311d39bd56cff8c6ad2827879d78f877d68152f4c8d1d025a3569ee06344a89"
+    },
+    {
+      "bytes": 2784,
+      "relative": "run/D1.json",
+      "sha256": "e81d61fb435488ed858b0a88073ea6792b761303da395ec8296d561942bf0f74"
+    },
+    {
+      "bytes": 2997,
+      "relative": "run/D2.json",
+      "sha256": "336ec3ed77bcd693c81d26b1f92b92195ea1ea79b83e6ef292c1cf9060772a2e"
+    },
+    {
+      "bytes": 313,
+      "relative": "run/commands.json",
+      "sha256": "7fc2dd3beb6c394de935388acf32f686c0f2ebfd004e6a70d1c3d0d0926997cb"
+    },
+    {
+      "bytes": 140712,
+      "relative": "supervisor",
+      "sha256": "4b78d95d5c791067750f238358f41f2a5a96a1eb79e608514d921fcb3df4b540"
+    },
+    {
+      "bytes": 986,
+      "relative": "time.txt",
+      "sha256": "fe2cd50e631f2ff6d602bc374db45d067e838e2a3a09d99164ae6b9d52bec257"
+    }
+  ],
+  "log_records": 106,
+  "phase_receipts": [
+    {
+      "phase": "AB",
+      "records": 65,
+      "supervisor_pid": 2088108
+    },
+    {
+      "phase": "C",
+      "records": 26,
+      "supervisor_pid": 2088123
+    },
+    {
+      "phase": "D1",
+      "records": 7,
+      "supervisor_pid": 2088128
+    },
+    {
+      "phase": "D2",
+      "records": 8,
+      "supervisor_pid": 2088130
+    }
+  ],
+  "prereg_paper": "a0e5534f4eaf7c238e2f8104cea37a1f3abd6086",
+  "previous_return": "fa285edf31b05f73338362001676645d78e2f541",
+  "result": {
+    "actor_pids": 5,
+    "actual_deliveries": 5,
+    "capture_dispositions": {
+      "CAPTURE": 7,
+      "DROP_FULL": 1,
+      "MISS_TICK": 1,
+      "NONE": 10,
+      "RESTART_LOST": 1,
+      "REVOKE_LOST": 1
+    },
+    "commits": {
+      "HISTORICAL": 1,
+      "ROLLBACK_NO_CAPTURE": 1,
+      "SUCCESS": 20
+    },
+    "engineering": "PASS",
+    "input_bytes": 52,
+    "output_bytes": 61,
+    "polls": {
+      "DELIVER": 5,
+      "DENY_REVOKED": 1,
+      "DENY_SCOPE": 12,
+      "DENY_SOURCE": 3,
+      "EARLY": 2,
+      "EMPTY": 6,
+      "SKIP_NO_WAKE": 2
+    },
+    "revisions": 24,
+    "roots": 4,
+    "scope": "trusted typed delivery E0/E1 only; not hostile isolation or learning"
+  },
+  "schema": "I1-private-delivery-engineering-custody-v1",
+  "scope": "trusted supervisor at current committed state actual capture and bounded queue, genuine native input probe delivery/ACK conditional scope check. Not hostile OS isolation, G5 learning, private B memory, external instrument, formal I1/I2 or release.",
+  "session_heads": [
+    {
+      "head": 7,
+      "session": "A1",
+      "sha256": "e61f3133d174b596f5cdc5ed8bd05d9231366614c8b8a3e378f21de7df4c6702",
+      "tick": 12
+    },
+    {
+      "head": 7,
+      "session": "B1",
+      "sha256": "f5ca3683f3546a2869ce9267c4a5d0842fbbbbb1d03f37f345d4fcf39e9a7d67",
+      "tick": 12
+    },
+    {
+      "head": 7,
+      "session": "C1",
+      "sha256": "34d80f0775073908ac236dba9fca98fc3f5ce48305694495a83177c6ef0a2f5e",
+      "tick": 11
+    },
+    {
+      "head": 2,
+      "session": "D1",
+      "sha256": "b200b76ac0d03efeb55c0dfc9f3f75b44e56bef1bf5c294eb0159de5181bcb93",
+      "tick": 5
+    },
+    {
+      "head": 3,
+      "session": "D2",
+      "sha256": "6311d39bd56cff8c6ad2827879d78f877d68152f4c8d1d025a3569ee06344a89",
+      "tick": 6
+    }
+  ],
+  "single_bounded_run": {
+    "cpu_affinity_count": 1,
+    "exit": 0,
+    "formal_runs": 0,
+    "old_replay": 0,
+    "peak_rss_KiB": 287308,
+    "total_temp_directory_bytes": 314776,
+    "wall_s": 4.82
+  },
+  "verified_dispatch_frames": 5,
+  "verified_source_rows": 8
+}
