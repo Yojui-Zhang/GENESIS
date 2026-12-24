@@ -1,6 +1,6 @@
 # GENESIS 主控交接
 
-**交給 Dot · 等發起人轉交後接班。** 先讀 [AGENTS](AGENTS.md)、[唯一排程的 Dot 本班](PROJECT_PLAN.md#dot-本班--i1-私有記憶的增量價值)、[AL-1.4](docs/ARCHITECTURE_LOCK.md) §5–6、§9–10 和 [MAB-1.1](docs/REQUIREMENTS.md)。工程交付依 [CONTRIBUTING](CONTRIBUTING.md)。
+**Dot 本班已交回：I1 沒有可准入的新實驗。** [來源、原生介面、反例與最小解除條件](docs/I1_EVIDENCE_ADMISSION.md)。`dot/i1-evidence` 保留本班獨立紀錄；無新的真實依賴不要依下方歷史接班步驟重開，也不回到 M05。 先讀 [AGENTS](AGENTS.md)、[唯一排程的 Dot 本班](PROJECT_PLAN.md#dot-本班--i1-私有記憶的增量價值)、[AL-1.4](docs/ARCHITECTURE_LOCK.md) §5–6、§9–10 和 [MAB-1.1](docs/REQUIREMENTS.md)。工程交付依 [CONTRIBUTING](CONTRIBUTING.md)。
 
 **起點**　公開研究基準 `2a9e683`，交接文件另有提交。I1 尚未通過。E18 已抽出作有界對照，已驗防重複與預測目標時窗。[喚醒成本](docs/WAKE_COST.md)只證單流成本，[工況重疊](docs/HYDRAULIC_SPLIT.md)只證切分差異，[EVTEC](docs/EV_SOURCE.md)只見索引，未准入主評。舊 Dot 分支 `dot/i1-first-mind` 保留在 `87a959d`，詳見[收件裁決](RESEARCH_HISTORY.md)。不要續接舊分支或把舊交班指示當成當期工作。
 
