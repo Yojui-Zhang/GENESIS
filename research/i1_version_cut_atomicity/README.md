@@ -1,0 +1,9 @@
+# VC01｜兩個各自原子的父版實例，不等於一次原子的研究切點
+
+**預登記，僅公開工程反例，待主控審查。** `dot/i1-version-cut-atomicity-01` 自已公開 SM01 `f152c156ce8c2255c0d1fb2f4fa224186311afde`（待審研究依賴），正式基準 `37b04104a304abda0ef4ebd98a24772c01695122`；`native/world/delayed_residual.hpp` SHA-256 `097eb0362af24212a179b523d90bab61737128967f8f38746d559e6c9d40ceff` 在兩者相同。與另一兄弟分支的父版歸屬、舊/新預測與跨版重報矩陣不重題，只驗「若未來調用端把兩次呼叫視為同一原子切點，失敗是否真能回退」。現有 `tests/timed_residual.cpp` 已驗單實例先學後遇非法 origin 的原子回退；本題不重跑。header 中 `advance_impl` 複製 **單個** `*this`，成功才以 `*this=next` 提交，但兩實例未有共同交易語意。目前真用端只有研究測試及喚醒成本；無正式 client 需改，本題不新增 router、持久交易、正式 Runtime、世界、權限、權重、資料或持出。
+
+**固定唯一反例及續行正控**：兩個原樣 `DelayedResidual`（H=2）單獨狀態，均從全局 tick 0 開始；cut=10×tick，所有 origin 16特徵首項1其餘0，offset=0。
+- t0：舊父合法 origin anchor=1/8，available_by=0，target=[11,20]，發出 1/8；新父 idle。t1：舊父 idle；新父合法 origin anchor=5/8，available_by=10，target=[21,30]，發出 5/8。
+- t2：先對舊父送合法真標記（僅合成）value=3/8、target_tick=2、bounds=[17,18], available_by=19，無新 origin。應 `Applied`，`scored_prediction=1/8`、learned=1。隨後同邏輯切點 new t2 收到**非法** origin anchor=−1、available_by=20、target=[31,40]，無 reading；應 `domain_error`，learned=0。若 caller 把兩次呼叫整體當作「一起提交或一起拒絕」，收到拒絕後不知是否應重送；本例的舊父已提交並進位，新父未進位。以原相同 t2、cut=20、reading 再送舊父，須 `invalid_argument`（inconsistent clock/out-of-sequence），不二次更新，不視為安全的共同回滾。此為確定順序的記憶體內兩次函式呼叫，不是假定已有正式 transaction API。
+- 恢復**正控**不是自動重試協議：試件自身知道 old 已完成且保留舊分，因此單獨更正、重送 new t2 的 anchor=5/8，應 `NoOrigin`、預測5/8、learned=0；old 不再重送。t3：舊父 idle，`NoOrigin`、仍learned=1；新父送其 t1 的 value=1/2、bounds=[26,26], available_by=27、無 origin，必 `Applied`、`scored_prediction=5/8`、learned=1。這顯示雙方局部可各自續接，不聲稱 caller 失去收據也可恢復。無世界或真資料、無實際網路/進程崩潰。
+- 一個受控序列及其明示恢復，分母=1 情境，兩個不同時間的合法回報、一次故意非法 origin、一次故意重送；不與兄弟分支合算或宣稱獨立訓練種子。逐事件輸出 feedback/exception、預測與原分、兩邊 learned 計數。若有任一期待不符立即保存、停止、不改 header、數值、門檻或增加案例。單 CPU 90 s、暫存 8 MiB（編譯及執行共用）、一次主跑；只公開最小 C++ source、精確 stdout 與本紀錄。無 GPU/二機/外部資料。若成立，只說未來多版 caller 必先證明自身切點承諾與故障語意（可分開結果或有經驗證協調）；不造通用 router，亦不把本題判成 I1 或全系統原子性驗收。
