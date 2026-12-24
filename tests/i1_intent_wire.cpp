@@ -1,4 +1,5 @@
 #include "intent_wire.hpp"
+#include "reconcile.hpp"
 #include <iostream>
 #include <thread>
 using namespace private_delivery;
@@ -47,30 +48,62 @@ static int child(const QString& mode) {
 }
 
 static void run(const QString& mode,const QString& exe,Recorder& log) {
-    IntentWire wire(exe,log,mode.toLatin1());
+    Probe probe(exe,log,mode.toLatin1());
+    IntentWire wire(probe);
     const int pid=wire.pid();
     const int rounds=mode=="long"?60:mode=="split"?3:2;
     for(int i=0;i<rounds;++i){
         int tick=mode=="long" ? 1+2*i : 11+14*i;
         if(i && mode=="reuse") tick=11;
         if(i && mode=="lateExtra") std::this_thread::sleep_for(90ms);
-        Projection row{i+1,tick,"fixture",true,.121};
+        Projection row{7+2*i,tick,QByteArray(64,'b'),true,.121};
         auto frame=deliveryFrame(row.packet(),tick+1,tick+1+(i && mode=="late"));
-        int checks=0;
+        int checks=0, proposals=0;
+        auto onProposal=[&](const QByteArray& id){
+            ++proposals;
+            require(checks==2 && probe.pid()==wire.pid(),"premature handoff");
+            bool blocked=false;
+            try { wire.close(); } catch(const std::runtime_error& e){
+                blocked=QString(e.what())=="sealed session";
+            }
+            require(blocked,"wire reentered");
+            if(mode!="split" || i!=0) return;
+            const request_scope::Instance pin{"fixture",QByteArray(64,'a'),QByteArray(16,'x')};
+            const request_scope::Request request{pin.world,pin.binding(),"trial",mode.toLatin1(),
+                id.toHex(),row.digest,QByteArray(64,'c'),1,row.id,row.id+1};
+            // Synthetic read view only. No submit, action capability or live receipt.
+            struct Reader {
+                request_scope::Snapshot view;
+                bool permits(const request_scope::Request& q) const {
+                    return q.world==view.world && q.root==view.root && q.key=="trial";
+                }
+                request_scope::Snapshot lookup(const QByteArray& key) const {
+                    require(key=="trial","wrong key");
+                    return view;
+                }
+            } reader{{pin.world,pin.binding(),true,std::nullopt,std::nullopt}};
+            const request_scope::Inquiry pending(request);
+            require(pending.check(pin,reader)==request_scope::Finding::Unknown,"false receipt");
+            reader.view.receipt=request.bytes();
+            require(pending.check(pin,reader)==request_scope::Finding::Confirmed,"receipt mismatch");
+            log.add({{"kind","dry_inquiry"},{"probe_pid",probe.pid()},
+                     {"request_hex",str(request.bytes().toHex())}});
+        };
         auto attempt=[&]{
             return wire.exchange(frame,[&]{return !(i && mode=="audit");},
-                [&]{++checks;return !(i && mode=="witness" && checks==2);});
+                [&]{++checks;return !(i && mode=="witness" && checks==2);},onProposal);
         };
         const bool negative=i==1 && rounds==2;
         QElapsedTimer clock;
         clock.start();
         try {
             auto answer=attempt();
+            require(proposals==(i%2==0),"wrong proposal count");
             if(negative) throw std::logic_error("invalid reply accepted");
             require(wire.pid()==pid && checks==2 &&
                     (answer==IntentWire::Reply::Propose)==(i%2==0),"wrong reply");
         } catch(const std::runtime_error& error) {
-            if(!negative) throw;
+            if(!negative || proposals) throw;
             std::cout<<mode.toStdString()<<" "<<error.what()<<std::endl;
             static const QMap<QString,QStringList> expected{
                 {"reuse",{"not due"}},{"late",{"not due"}},{"ack",{"probe ACK mismatch"}},
@@ -89,7 +122,7 @@ static void run(const QString& mode,const QString& exe,Recorder& log) {
                 require(ms>=450 && ms<=600,"deadline not shared");
             }
             try { attempt(); } catch(const std::runtime_error& e){
-                require(QString(e.what())=="sealed session","not sealed");
+                require(!proposals && QString(e.what())=="sealed session","not sealed");
                 return;
             }
             throw std::logic_error("reuse accepted");

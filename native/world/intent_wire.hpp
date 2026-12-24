@@ -6,7 +6,7 @@ namespace private_delivery {
 // Single-threaded trusted diagnostic. No operation grants or world access.
 // A finished round consumes its source. Any incomplete round seals the session.
 class IntentWire final {
-    Probe peer;
+    Probe& peer; // One supervisor-owned peer and one wire for the whole session.
     bool sealed=false;
     int lastDispatch=-1;
 
@@ -43,14 +43,13 @@ class IntentWire final {
     }
 public:
     enum class Reply { Decline, Propose };
-    IntentWire(const QString& exe,Recorder& record,const QByteArray& session)
-        :peer(exe,record,session) {}
+    explicit IntentWire(Probe& probe):peer(probe) {}
     IntentWire(const IntentWire&)=delete;
     IntentWire& operator=(const IntentWire&)=delete;
     int pid() const { return peer.pid(); }
 
-    template<class Audit,class Witness>
-    Reply exchange(const QByteArray& frame,Audit audit,Witness witness) {
+    template<class Audit,class Witness,class OnProposal>
+    Reply exchange(const QByteArray& frame,Audit audit,Witness witness,OnProposal onProposal) {
         require(!sealed,"sealed session");
         sealed=true;
         QDeadlineTimer deadline(500,Qt::PreciseTimer);
@@ -75,6 +74,9 @@ public:
         require(witness(),"final witness failed");
         remaining(deadline);
         lastDispatch=actual;
+        // Transport is complete. Keep the wire sealed during the synchronous
+        // handoff. An exception must not make this round retryable.
+        if(choice==1) onProposal(id);
         sealed=false;
         return choice==1 ? Reply::Propose : Reply::Decline;
     }
