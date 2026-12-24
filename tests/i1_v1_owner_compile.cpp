@@ -25,6 +25,7 @@ CAN_EXPR(HasSubmitImpl,std::declval<T&>().submitImpl(std::declval<const Request&
 CAN_EXPR(HasCreateOwned,T::createOwned(QString{},Config{},nullptr));
 CAN_EXPR(HasPermitPath,std::declval<T&>().path);
 CAN_EXPR(HasPermitQuery,std::declval<T&>().query);
+CAN_EXPR(HasRawClose,std::declval<T&>().closeOriginalOnce(true));
 #undef CAN_EXPR
 
 static_assert(!std::is_default_constructible_v<F> && !std::is_copy_constructible_v<F>);
@@ -56,3 +57,9 @@ static_assert(std::is_nothrow_destructible_v<Tx>);
 static_assert(noexcept(std::declval<const Db&>().rollbackNoThrow()));
 static_assert(std::is_same_v<decltype(std::declval<const World&>().verify()),std::vector<Row>>);
 static_assert(std::is_same_v<decltype(std::declval<World&>().submit(std::declval<const Request&>())),Row>);
+
+// CLOSE01 narrow terminal receipt, no evaluated call.
+static_assert(std::is_same_v<decltype(std::declval<F&>().finishOriginal()),F::CloseReceipt>);
+static_assert(std::is_same_v<decltype(std::declval<F::CloseReceipt>().sqliteCode),std::optional<int>>);
+static_assert(!std::is_invocable_v<decltype(&F::finishOriginal),F&,bool> && !std::is_invocable_v<decltype(&F::finishOriginal),F&,QString>);
+static_assert(!HasRawClose<Db>::value && !HasRawClose<F>::value && !HasRawClose<World>::value);

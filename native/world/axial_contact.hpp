@@ -150,8 +150,23 @@ public:
 };
 
 class Db {
+    friend class World;
     std::unique_ptr<sqlite3,decltype(&sqlite3_close)> h{nullptr,sqlite3_close};
     mutable bool poisoned=false;
+    bool closeStarted=false;
+    // Terminal management closure only; never a transaction outcome. On any
+    // refusal/failure the original connection remains sealed. No explicit
+    // retry. Legacy destructor cleanup is best effort, never a receipt.
+    std::optional<int> closeOriginalOnce(bool noManagedCallInFlight) noexcept {
+        poison();
+        if(closeStarted)return std::nullopt;
+        closeStarted=true;
+        sqlite3* p=h.get();
+        if(!p || !noManagedCallInFlight)return std::nullopt;
+        const int rc=sqlite3_close(p); // not close_v2 (which can leave a zombie)
+        if(rc==SQLITE_OK)(void)h.release(); // already destroyed: never reset/close again
+        return rc; // non-OK retains original ownership, but no use
+    }
 public:
     explicit Db(const QString&path,bool readOnly){sqlite3*p=nullptr;int r=sqlite3_open_v2(path.toUtf8(),&p,readOnly?SQLITE_OPEN_READONLY:SQLITE_OPEN_READWRITE,nullptr);h.reset(p);require(r==SQLITE_OK,"contact database open");sqlite3_busy_timeout(p,1000);}
     sqlite3*get()const{require(!poisoned,"contact connection sealed");return h.get();}
@@ -294,6 +309,8 @@ public:
     public:
         enum class Finding {CommittedNewRow,ConfirmedOriginalRecord,Denied,Conflict,Unknown};
         struct Receipt {Finding finding;int id=0,parent=0;QByteArray digest{};};
+        enum class CloseFinding {OriginalHandleClosed,CloseUnknown,NotAttempted};
+        struct CloseReceipt {CloseFinding finding;std::optional<int> sqliteCode;};
         Fresh(Fresh&&)=default;
         Fresh(const Fresh&)=delete;
         Fresh& operator=(Fresh&&)=delete;
@@ -304,6 +321,19 @@ public:
         // Explicit loss of trusted continuity invalidates both permissions.
         // No reopen, unpoison, or recovery by reconstructing a pin.
         void seal(){writeReady=false;queryAllowed=false;inFlight=false;creation.clear();pin.clear();original.clear();}
+        // A separately authorized single, serialized supervisor may terminate
+        // the original handle. This neither authorizes nor accounts for C/R.
+        // Preserve its own original operation evidence before this final close.
+        CloseReceipt finishOriginal(){
+            if(!owned)return {CloseFinding::NotAttempted,std::nullopt};
+            const bool noManagedCallInFlight=!inFlight;
+            seal();
+            const auto rc=owned->db.closeOriginalOnce(noManagedCallInFlight);
+            if(!rc)return {CloseFinding::NotAttempted,std::nullopt};
+            if(*rc!=SQLITE_OK)return {CloseFinding::CloseUnknown,rc};
+            owned.reset(); // original handle already destroyed; no second close
+            return {CloseFinding::OriginalHandleClosed,rc};
+        }
         // Trusted supervisor only. No caller-chosen key or bytes. An as-of
         // result of one fully verified read view, not a new action permission.
         Receipt inquireOriginal(){
