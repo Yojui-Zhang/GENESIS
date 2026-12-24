@@ -1,6 +1,6 @@
 # GENESIS 歷史實驗與復原索引
 
-當期工作只依 [PROJECT_PLAN](PROJECT_PLAN.md)。[清理前完整索引](https://github.com/Yojui-Zhang/GENESIS/blob/01b9a78042f589e6f6c670e18693bbf95e049ae7/RESEARCH_HISTORY.md)保留歷次排程、種子、負例及恢復點。查研究依據見[來源與取捨](docs/SOURCES.md)。
+當期工作只依 [PROJECT_PLAN](PROJECT_PLAN.md)。[分支、實驗與資料索引](docs/BRANCH_MAP.md) · [清理前完整索引](https://github.com/Yojui-Zhang/GENESIS/blob/01b9a78042f589e6f6c670e18693bbf95e049ae7/RESEARCH_HISTORY.md)保留歷次排程、種子、負例及恢復點。查研究依據見[來源與取捨](docs/SOURCES.md)。
 
 | 問題 | 回查入口 |
 |---|---|

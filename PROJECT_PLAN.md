@@ -2,7 +2,7 @@
 
 2026-12-24 · **方案 I · Dot 本輪交回，Codex 主控續研。** 首要問題是有限私有記憶如何改善持續學習。[既有覆核](docs/R16/FINAL_REVIEW.md)與[舊排程](https://github.com/Yojui-Zhang/GENESIS/blob/9fdc2d2/PROJECT_PLAN.md)只供追溯。R18-D、A3 原准入條件維持，均未重開。
 
-[原始目標 MAB-1.1](docs/REQUIREMENTS.md) 定義成功，[唯一架構 AL-1.4 方案 I](docs/ARCHITECTURE_LOCK.md) 定義契約及正式升級順序。本頁依 §5、§6、§9–10 管執行先後、收件和停損。舊排程、分支回條、Dot 與 Gemini 建議均供參考，當期分工以下表與交接為準。[雙方審查與取捨](docs/RESEARCH_DECISION.md) · [交接](HANDOFF.md) · [歷史實驗與恢復點](RESEARCH_HISTORY.md)
+[原始目標 MAB-1.1](docs/REQUIREMENTS.md) 定義成功，[唯一架構 AL-1.4 方案 I](docs/ARCHITECTURE_LOCK.md) 定義契約及正式升級順序。本頁依 §5、§6、§9–10 管執行先後、收件和停損。舊排程、分支回條、Dot 與 Gemini 建議均供參考，當期分工以下表與交接為準。[雙方審查與取捨](docs/RESEARCH_DECISION.md) · [交接](HANDOFF.md) · [分支、實驗與資料索引](docs/BRANCH_MAP.md) · [歷史實驗與恢復點](RESEARCH_HISTORY.md)
 
 **資源**　Codex 單核續查 P1。Dot 已交回，無待派工作。第二主機與 GPU 未分配。[交接](HANDOFF.md#dot) · [來源](docs/SOURCES.md)。
 
