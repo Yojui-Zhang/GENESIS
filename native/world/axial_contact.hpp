@@ -96,6 +96,57 @@ inline QByteArray event(const State&p,const State&s,const Request&r){
     return QJsonDocument(j).toJson(QJsonDocument::Compact);
 }
 struct Row {int id=0,parent=0;State state;QByteArray request,event,digest;};
+// The only supported policy. Never infer a world version from request bytes.
+class V1Rows {
+    Config cfg;
+    Row finish(Row row,const QByteArray& prev) const {
+        row.digest=hash(blob({cfg.bytes(),num(row.id),num(row.parent),prev,
+                              row.state.bytes(),row.request,row.event}));
+        return row;
+    }
+public:
+    explicit V1Rows(const Config& expected,const QByteArray& manifest)
+        :cfg(Config::from(manifest)) {
+        require(cfg.bytes()==expected.bytes(),"world registration changed");
+    }
+    Row root() const {
+        Row row;
+        row.id=1;
+        row.state=initial(cfg);
+        row.request="root";
+        row.event="root";
+        return finish(row,{});
+    }
+    Row next(const Row& parent,const Request& request) const {
+        require(parent.id>=1 && parent.id<256 && request.expect==parent.id,"unbound request");
+        Row row;
+        row.id=parent.id+1;
+        row.parent=parent.id;
+        row.request=request.bytes();
+        row.state=transition(cfg,parent.state,request);
+        row.event=event(parent.state,row.state,request);
+        return finish(row,parent.digest);
+    }
+    QByteArray keyOf(const Row& row) const { return Request::from(row.request).key; }
+    Row replay(const Row* parent,const QByteArray& key,const Row& stored,
+               const QByteArray& stateBytes) const {
+        Row computed;
+        if(parent){
+            auto request=Request::from(stored.request);
+            require(request.key==key,"unbound request");
+            computed=next(*parent,request);
+        }else{
+            require(key=="root" && stored.request=="root","bad contact root");
+            computed=root();
+        }
+        require(stored.id==computed.id && stored.parent==computed.parent,"broken contact parent");
+        require(stored.event==computed.event,"contact receipt drift");
+        require(stateBytes==computed.state.bytes() && stored.digest==computed.digest,
+                "contact history drift");
+        return computed;
+    }
+};
+
 class Db {
     std::unique_ptr<sqlite3,decltype(&sqlite3_close)> h{nullptr,sqlite3_close};
 public:
@@ -112,7 +163,6 @@ public:
 };
 class World {
     Db db;Config cfg;bool ro;
-    static QByteArray digest(const Config&c,int id,int parent,const QByteArray&prev,const State&s,const QByteArray&r,const QByteArray&e){return hash(blob({c.bytes(),num(id),num(parent),prev,s.bytes(),r,e}));}
     void append(const Row&row,const QByteArray&key){Query q(db.get(),"INSERT INTO contact_events VALUES(?,?,?,?,?,?,?)");q.bind(1,row.id);q.bind(2,row.parent);q.bind(3,key);q.bind(4,row.request);q.bind(5,row.state.bytes());q.bind(6,row.event);q.bind(7,row.digest);q.row();}
     explicit World(const QString&path,bool readOnly,Config*newcfg):db(path,readOnly),ro(readOnly){
         if(newcfg){require(!readOnly,"create readonly");cfg=*newcfg;cfg.check();db.sql("PRAGMA synchronous=FULL; PRAGMA journal_mode=DELETE");Tx t(db);
@@ -125,31 +175,35 @@ class World {
              // Empty compatibility trap: Gravity60 must never become a parallel writer on this new W.
              "CREATE TABLE history(id INTEGER PRIMARY KEY,parent INTEGER,branch INTEGER,state BLOB,request BLOB UNIQUE,payload BLOB,digest BLOB);"
              "CREATE TRIGGER reject_legacy_writer BEFORE INSERT ON history BEGIN SELECT RAISE(ABORT,'contact codec only'); END;");
-            Query m(db.get(),"INSERT INTO contact_contract VALUES(1,?)");m.bind(1,cfg.bytes());m.row();Row root;root.id=1;root.state=initial(cfg);root.request="root";root.event="root";root.digest=digest(cfg,1,0,{},root.state,root.request,root.event);append(root,"root");t.commit();
+            Query m(db.get(),"INSERT INTO contact_contract VALUES(1,?)");m.bind(1,cfg.bytes());m.row();auto root=V1Rows(cfg,cfg.bytes()).root();append(root,"root");t.commit();
         }else{Query q(db.get(),"SELECT manifest FROM contact_contract WHERE id=1");require(q.row(),"not a contact authority");cfg=Config::from(q.blob(0));verify();if(!ro)db.sql("PRAGMA synchronous=FULL");}
     }
 public:
     World(const QString&path,bool readOnly):World(path,readOnly,nullptr){}
     static void create(const QString&path,Config cfg){cfg.check();int fd=::open(path.toUtf8().constData(),O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600);require(fd>=0,"new unique contact DB required");::close(fd);World w(path,false,&cfg);w.verify();}
     const Config&config()const{return cfg;}
-    std::vector<Row> verify()const{
+private:
+    V1Rows policy()const{
+        Query q(db.get(),"SELECT manifest FROM contact_contract WHERE id=1");
+        require(q.row(),"not a contact authority");
+        return V1Rows(cfg,q.blob(0));
+    }
+    std::vector<Row> verifiedRows(const V1Rows& version)const{
         Query meta(db.get(),"SELECT count(*) FROM history");require(meta.row()&&meta.number(0)==0,"parallel legacy writer");
         Query fence(db.get(),"SELECT sql FROM sqlite_master WHERE name='reject_legacy_writer'");require(fence.row()&&fence.blob(0)=="CREATE TRIGGER reject_legacy_writer BEFORE INSERT ON history BEGIN SELECT RAISE(ABORT,'contact codec only'); END","legacy fence missing");
         Query q(db.get(),"SELECT id,parent,request_id,request,state,event,digest FROM contact_events ORDER BY id");std::vector<Row> rows;
         while(q.row()){
             require(rows.size()<256,"contact event resource cap");
             Row r;r.id=int(q.number(0));r.parent=int(q.number(1));QByteArray key=q.blob(2);r.request=q.blob(3);r.event=q.blob(5);r.digest=q.blob(6);
-            require(r.id==int(rows.size()+1)&&r.parent==r.id-1,"broken contact parent");
-            QByteArray prior;
-            if(rows.empty()){r.state=initial(cfg);require(key=="root"&&r.request=="root"&&r.event=="root","bad contact root");}
-            else{const auto&p=rows.back();prior=p.digest;auto request=Request::from(r.request);require(request.key==key&&request.expect==p.id,"unbound request");r.state=transition(cfg,p.state,request);require(r.event==event(p.state,r.state,request),"contact receipt drift");}
-            require(q.blob(4)==r.state.bytes()&&r.digest==digest(cfg,r.id,r.parent,prior,r.state,r.request,r.event),"contact history drift");rows.push_back(r);
+            rows.push_back(version.replay(rows.empty()?nullptr:&rows.back(),key,r,q.blob(4)));
         }
         require(!rows.empty(),"missing contact root");return rows;
     }
-    Row submit(const Request&r,bool inject=false){require(!ro,"readonly contact authority");r.validate();Tx t(db);auto rows=verify();auto&head=rows.back();
-        for(const auto&row:rows)if(row.id>1&&Request::from(row.request).key==r.key){require(row.request==r.bytes(),"duplicate conflict");t.commit();return row;}
-        require(r.expect==head.id&&rows.size()<256,"stale contact head or event budget");Row next;next.id=head.id+1;next.parent=head.id;next.request=r.bytes();next.state=transition(cfg,head.state,r);next.event=event(head.state,next.state,r);next.digest=digest(cfg,next.id,next.parent,head.digest,next.state,next.request,next.event);append(next,r.key);
+public:
+    std::vector<Row> verify()const{return verifiedRows(policy());}
+    Row submit(const Request&r,bool inject=false){require(!ro,"readonly contact authority");r.validate();Tx t(db);auto version=policy();auto rows=verifiedRows(version);auto&head=rows.back();
+        for(const auto&row:rows)if(row.id>1&&version.keyOf(row)==r.key){require(row.request==r.bytes(),"duplicate conflict");t.commit();return row;}
+        require(r.expect==head.id&&rows.size()<256,"stale contact head or event budget");auto next=version.next(head,r);append(next,r.key);
         if(inject)throw std::runtime_error("injected before contact commit");
         t.commit();return next;
     }
