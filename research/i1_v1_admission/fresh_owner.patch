@@ -1,0 +1,90 @@
+--- a/native/world/axial_contact.hpp
++++ b/native/world/axial_contact.hpp
+@@ -180,7 +180,34 @@
+     }
+ public:
+     World(const QString&path,bool readOnly):World(path,readOnly,nullptr){}
+-    static void create(const QString&path,Config cfg){cfg.check();int fd=::open(path.toUtf8().constData(),O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600);require(fd>=0,"new unique contact DB required");::close(fd);World w(path,false,&cfg);w.verify();}
++    // Admission candidate only: caller must own a fresh, stable, private directory
++    // for the ENTIRE lifetime. O_EXCL does not bind sqlite3_open_v2 to the inode.
++    // Fresh cannot be reconstructed from an existing World, a path, or a digest.
++    class Fresh {
++        friend class World;
++        QString reservedPath;
++        std::unique_ptr<World> owned;
++        Fresh(QString path,std::unique_ptr<World> w)
++            :reservedPath(std::move(path)),owned(std::move(w)){}
++    public:
++        Fresh(Fresh&&)=default;
++        Fresh(const Fresh&)=delete;
++        Fresh& operator=(Fresh&&)=delete;
++        Fresh& operator=(const Fresh&)=delete;
++        const QString& path() const {require(bool(owned),"fresh world already taken");return reservedPath;}
++        std::unique_ptr<World> take() && {require(bool(owned),"fresh world already taken");return std::move(owned);}
++    };
++    static Fresh createFresh(const QString&path,Config cfg){
++        cfg.check();
++        int fd=::open(path.toUtf8().constData(),O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600);
++        require(fd>=0,"new unique contact DB required");
++        require(::close(fd)==0,"reservation close failed");
++        std::unique_ptr<World> w(new World(path,false,&cfg));
++        w->verify();
++        return Fresh(path,std::move(w));
++    }
++    // Legacy entry retained; never use this route for the admission experiment.
++    static void create(const QString&path,Config cfg){auto created=createFresh(path,cfg);}
+     const Config&config()const{return cfg;}
+ private:
+     V1Rows policy()const{
+--- a/native/world/committed_projection.hpp
++++ b/native/world/committed_projection.hpp
+@@ -32,21 +32,25 @@
+ 
+ // Own the existing writer. No revision lookup or generic submit-by-row interface.
+ class AxialSource {
+-    axial_contact::World world;
++    std::unique_ptr<axial_contact::World> world;
+     QByteArray rootDigest;
+ public:
+     struct Receipt { int id, parent; QByteArray digest; };
+-    explicit AxialSource(const QString& path):world(path,false) {
+-        rootDigest=world.verify().front().digest;
++    explicit AxialSource(const QString& path):world(new axial_contact::World(path,false)) {
++        rootDigest=world->verify().front().digest;
+     }
+-    const QByteArray& name() const { return world.config().world; }
++    // New root only; takes the same World/Db that committed the root.
++    explicit AxialSource(axial_contact::World::Fresh&& fresh):world(std::move(fresh).take()) {
++        rootDigest=world->verify().front().digest;
++    }
++    const QByteArray& name() const { return world->config().world; }
+     const QByteArray& root() const { return rootDigest; }
+     Receipt submit(const axial_contact::Request& request,bool inject) {
+-        const auto row=world.submit(request,inject);
++        const auto row=world->submit(request,inject);
+         return {row.id,row.parent,row.digest};
+     }
+     Projection head() const {
+-        const auto rows=world.verify();
++        const auto rows=world->verify();
+         sandbox::require(rows.front().digest==rootDigest,"authority root changed");
+         return Projection::from(rows.back());
+     }
+--- a/native/world/private_observation_broker.hpp
++++ b/native/world/private_observation_broker.hpp
+@@ -56,10 +56,13 @@
+     QJsonObject context()const{return {{"world",str(w.name())},{"session",str(session)},{"head",current.id},{"tick",current.tick},{"world_sha",str(committedSHA)},{"probe_pid",probe.pid()}};}
+     QByteArray witness()const{auto d=fileSHA(path);require(d==committedSHA,"external world mutation");return d;}
+     void log(QJsonObject j,const char*kind,const char*status){auto c=context();for(auto it=j.begin();it!=j.end();++it)c[it.key()]=it.value();c["kind"]=kind;c["status"]=status;c["pending"]=bool(pending);c["inflight"]=bool(inFlight);r.add(c);}
+-public:
+-    Broker(QString db,QByteArray sid,std::set<int> ticks,const QString&exe,Recorder&record):path(std::move(db)),w(path),r(record),session(std::move(sid)),eligible(std::move(ticks)),probe(exe,r,session){
++    void boot(){
+         require(safe(session)&&!eligible.empty()&&eligible.size()<=4&&*eligible.begin()>0&&*eligible.rbegin()<lastTick,"unsupported session schedule");root=w.root();current=w.head();grant=current.grant?1:2;committedSHA=fileSHA(path);log({{"scope",stable().json()}},"broker_boot","READY");
+     }
++public:
++    Broker(QString db,QByteArray sid,std::set<int> ticks,const QString&exe,Recorder&record):path(std::move(db)),w(path),r(record),session(std::move(sid)),eligible(std::move(ticks)),probe(exe,r,session){boot();}
++    // path remains a diagnostic witness only; writer moved, not reopened.
++    Broker(World::Fresh&& fresh,QByteArray sid,std::set<int> ticks,const QString&exe,Recorder&record):path(fresh.path()),w(std::move(fresh)),r(record),session(std::move(sid)),eligible(std::move(ticks)),probe(exe,r,session){boot();}
+     Ticket ticket()const{return pending?pending->source:stable();}
+     int revision()const{return current.id;}
+     int tick()const{return current.tick;}
