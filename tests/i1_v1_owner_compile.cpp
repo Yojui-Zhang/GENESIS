@@ -63,3 +63,11 @@ static_assert(std::is_same_v<decltype(std::declval<F&>().finishOriginal()),F::Cl
 static_assert(std::is_same_v<decltype(std::declval<F::CloseReceipt>().sqliteCode),std::optional<int>>);
 static_assert(!std::is_invocable_v<decltype(&F::finishOriginal),F&,bool> && !std::is_invocable_v<decltype(&F::finishOriginal),F&,QString>);
 static_assert(!HasRawClose<Db>::value && !HasRawClose<F>::value && !HasRawClose<World>::value);
+static_assert(std::is_same_v<decltype(std::declval<F::CloseReceipt>().finding),F::CloseFinding>);
+using CloseResult=F::CloseFinding;
+static_assert(CloseResult::OriginalHandleClosed!=CloseResult::OriginalHandleStillOpen &&
+              CloseResult::OriginalHandleClosed!=CloseResult::CloseUnknown &&
+              CloseResult::OriginalHandleClosed!=CloseResult::NotAttempted &&
+              CloseResult::OriginalHandleStillOpen!=CloseResult::CloseUnknown &&
+              CloseResult::OriginalHandleStillOpen!=CloseResult::NotAttempted &&
+              CloseResult::CloseUnknown!=CloseResult::NotAttempted);

@@ -153,19 +153,20 @@ class Db {
     friend class World;
     std::unique_ptr<sqlite3,decltype(&sqlite3_close)> h{nullptr,sqlite3_close};
     mutable bool poisoned=false;
-    bool closeStarted=false;
-    // Terminal management closure only; never a transaction outcome. On any
-    // refusal/failure the original connection remains sealed. No explicit
-    // retry. Legacy destructor cleanup is best effort, never a receipt.
+    bool finishConsumed=false;
+    // Terminal management decision only; never a transaction outcome. A
+    // refusal seals without claiming a close; existing destructor cleanup on
+    // a never-detached handle is best effort, never a receipt.
     std::optional<int> closeOriginalOnce(bool noManagedCallInFlight) noexcept {
         poison();
-        if(closeStarted)return std::nullopt;
-        closeStarted=true;
-        sqlite3* p=h.get();
-        if(!p || !noManagedCallInFlight)return std::nullopt;
-        const int rc=sqlite3_close(p); // not close_v2 (which can leave a zombie)
-        if(rc==SQLITE_OK)(void)h.release(); // already destroyed: never reset/close again
-        return rc; // non-OK retains original ownership, but no use
+        if(finishConsumed)return std::nullopt;
+        finishConsumed=true;
+        if(!noManagedCallInFlight || !h)return std::nullopt;
+        // Detach automatic deletion BEFORE the real call. BUSY leaves a live
+        // connection, other errors may leave unknown resources: fail-stop,
+        // never reinsert/use/close this pointer or infer directory release.
+        sqlite3* p=h.release();
+        return sqlite3_close(p); // not close_v2 (which can leave a zombie)
     }
 public:
     explicit Db(const QString&path,bool readOnly){sqlite3*p=nullptr;int r=sqlite3_open_v2(path.toUtf8(),&p,readOnly?SQLITE_OPEN_READONLY:SQLITE_OPEN_READWRITE,nullptr);h.reset(p);require(r==SQLITE_OK,"contact database open");sqlite3_busy_timeout(p,1000);}
@@ -309,7 +310,7 @@ public:
     public:
         enum class Finding {CommittedNewRow,ConfirmedOriginalRecord,Denied,Conflict,Unknown};
         struct Receipt {Finding finding;int id=0,parent=0;QByteArray digest{};};
-        enum class CloseFinding {OriginalHandleClosed,CloseUnknown,NotAttempted};
+        enum class CloseFinding {OriginalHandleClosed,OriginalHandleStillOpen,CloseUnknown,NotAttempted};
         struct CloseReceipt {CloseFinding finding;std::optional<int> sqliteCode;};
         Fresh(Fresh&&)=default;
         Fresh(const Fresh&)=delete;
@@ -320,7 +321,8 @@ public:
         void disableManagementRead() noexcept {queryAllowed=false;}
         // Explicit loss of trusted continuity invalidates both permissions.
         // No reopen, unpoison, or recovery by reconstructing a pin.
-        void seal(){writeReady=false;queryAllowed=false;inFlight=false;creation.clear();pin.clear();original.clear();}
+        // Revocation is not operation exit; only command's actual exit clears inFlight.
+        void seal(){writeReady=false;queryAllowed=false;creation.clear();pin.clear();original.clear();}
         // A separately authorized single, serialized supervisor may terminate
         // the original handle. This neither authorizes nor accounts for C/R.
         // Preserve its own original operation evidence before this final close.
@@ -330,6 +332,7 @@ public:
             seal();
             const auto rc=owned->db.closeOriginalOnce(noManagedCallInFlight);
             if(!rc)return {CloseFinding::NotAttempted,std::nullopt};
+            if(*rc==SQLITE_BUSY)return {CloseFinding::OriginalHandleStillOpen,rc};
             if(*rc!=SQLITE_OK)return {CloseFinding::CloseUnknown,rc};
             owned.reset(); // original handle already destroyed; no second close
             return {CloseFinding::OriginalHandleClosed,rc};
@@ -366,7 +369,7 @@ public:
                 r.validate();original=r.bytes();
                 const auto row=owned->submitImpl(r,false,this);
                 const Receipt receipt{Finding::CommittedNewRow,row.id,row.parent,row.digest};
-                inFlight=false;writeReady=true; // only a new command may follow a normal return
+                inFlight=false;writeReady=!pin.isEmpty(); // a seal must not restore write permission
                 return receipt;
             } catch(...) {
                 inFlight=false;writeReady=false;
