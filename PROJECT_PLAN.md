@@ -27,7 +27,7 @@
 
 ## 當期主線 · I1 私有觀測後的再次行動
 
-[主控收件與風險裁決](RESEARCH_HISTORY.md#i1-evidence) · [原任務書](https://github.com/Yojui-Zhang/GENESIS/blob/a72a268/PROJECT_PLAN.md)。接觸與派送僅限定工程收件。保留 AL-1.4、MAB-1.1、First Mind 全部門檻。**P1 [授權規約與反例](docs/I1_AUTHORITY.md)已取得科學與技術摘要反方意見。[終止式通訊](https://github.com/Yojui-Zhang/GENESIS/blob/e560207/docs/I1_INTENT_WIRE.md)限定通過。下一步核實同一活程序的回合邊界，未放行第二次作用實驗。** 暫停 EV 資料搜尋與額外成本工具。
+[主控收件與風險裁決](RESEARCH_HISTORY.md#i1-evidence) · [原任務書](https://github.com/Yojui-Zhang/GENESIS/blob/a72a268/PROJECT_PLAN.md)。接觸與派送僅限定工程收件。保留 AL-1.4、MAB-1.1、First Mind 全部門檻。**P1 [授權規約與反例](docs/I1_AUTHORITY.md)已取得科學與技術摘要反方意見。[終止式通訊](https://github.com/Yojui-Zhang/GENESIS/blob/e560207/docs/I1_INTENT_WIRE.md)限定通過。[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)已驗 3 與 60 輪、14 個負控。下一步核對請求鍵、規範內容、一次性額度及版本隔離，未放行第二次作用實驗。** 暫停 EV 資料搜尋與額外成本工具。
 
 1. **P0 工程收件**　[隔離分支 d9e6f14](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md)。24 列投影、5 幀及五個新根通過。提交後失敗與未確認派送各自封閉，禁止原會話重試。保留舊 solver 與 codec，尚未驗新 writer，不整併。詳見[覆核](RESEARCH_HISTORY.md#i1-projection)。
 2. **P1 先裁決權限**　依 287037b 紙案與 d9e6f14 新證據，先核對本人成功送達、會話、來源摘要、當前版本、授權代次與新意圖如何在唯一提交者綁定。明確一次性授權消耗、逾期、舊票、重啟與撤權失效，以及新鍵不得繞過同一動作額度。不能僅靠 echo 或外部旗標授權。若須複製交易核心、改舊 codec、以新 writer 開舊庫或另建可寫權威，停止。
