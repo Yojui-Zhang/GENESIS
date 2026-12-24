@@ -21,6 +21,10 @@
 
 更早已整入或封存的工作按問題回查。主線的 [G2 WP-C](G2_LINK_AUDIT.md)、[B41](G2_DENSITY.md)、[E+D](G2_SECTIONS.md)、[Studio](STUDIO.md)、[世界核心](WORLD_REVIEW.md)、[Phase 1](PHASE1.md) 至 [Phase 4](PHASE4.md)、[M01](I1_M01.md) 至 [M04](I1_M04.md) 保留原恢復點。早期移出主線的逐筆資料依 [封存取回方式](../RESEARCH_HISTORY.md) 找回。模型與大資料依 [訓練入口](../TRAINING.md) 及 [來源](SOURCES.md) 核准，Git 樹不保證包含可用權重。
 
+## 目前交接
+
+[dot/i1-v1-control-02](https://github.com/Yojui-Zhang/GENESIS/tree/dot/i1-v1-control-02) 從 56c3b91 分出，僅同步治理文件後交付。依[當班範圍](../HANDOFF.md#dot)研究 C/R，未納入 main 程式。857cfda 已封存。
+
 ## 主控 P0 → P1，按祖先順序讀取
 
 | 分支與固定版本 | 程式、試驗或資料位置 | 證據與採納界線 |
