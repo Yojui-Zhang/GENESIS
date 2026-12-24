@@ -1,0 +1,16 @@
+A true p(Y=1 | do-act) 5/8 true delta versus no-act 1/8
+  full-root acted: 1/2; no-act: 1/2; known success/fail/missing conditional act 1/4 1/4 1/2
+  complete case & incorrect marginal weighting 1/2 1/2 calibration observed Y-p 0 truth 1/8
+  missing-subgroup audited mass / recovered success / restored delta 1/4 5/8 1/8
+B true p(Y=1 | do-act) 3/8 true delta versus no-act -1/8
+  full-root acted: 1/2; no-act: 1/2; known success/fail/missing conditional act 1/4 1/4 1/2
+  complete case & incorrect marginal weighting 1/2 1/2 calibration observed Y-p 0 truth -1/8
+  missing-subgroup audited mass / recovered success / restored delta 1/4 3/8 -1/8
+Shared full log:
+(0, Fraction(0, 1), 0, 0, None) 1/2
+(1, Fraction(1, 2), 1, 0, None) 1/8
+(1, Fraction(1, 2), 0, 0, None) 1/8
+(1, Fraction(1, 2), None, 0, None) 1/4
+s/f/m 1/4 1/4 1/2 sharp delta bounds -1/4 1/4 unidentified
+s/f/m 5/8 1/8 1/4 sharp delta bounds 1/8 3/8 positive
+s/f/m 1/8 5/8 1/4 sharp delta bounds -3/8 -1/8 negative
