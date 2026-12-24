@@ -1,0 +1,7 @@
+**Necessary & Sufficient:** Necessary to prevent `ENOENT` or `EIO` stat failures from falsely satisfying the two negative controls. Narrowly sufficient for the declared observable-cut separation (stat error vs. verified metadata mismatch), not for real authority.
+
+**Remaining Limitation:** `DirectoryLost` collapses inode, uid, mode, and device mismatches into one outcome, proving only that some tracked metadata differed rather than isolating which attribute changed.
+
+**Concrete Objection:** Because `DirectoryLost` is unattributed (and `fstatat` symlink-following flags are unspecified), a faulty test setup triggering an unintended mismatch (e.g., mode drift during replacement) still satisfies the wrong negative control.
+
+**Narrow Verdict:** Accept strictly as a necessary error-hygiene refinement for this scratch fixture; insufficient for per-control attribution or real authority claims.

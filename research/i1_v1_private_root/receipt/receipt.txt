@@ -1,0 +1,19 @@
+freeze=bcc94a0933b1f458e7bc6398578c476665f3b25a
+source_sha256=209897dab06260198dd91e5459fc9ea84b474072d49bfa0232bfc6e3b6adb9dc
+compiler=g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+compiler_flags=-std=c++17 -O2 -Wall -Wextra -Wpedantic
+cpu=11
+wall_limit_s=90
+temp_cap_apparent_bytes=8388608
+umask=077
+wrapper_exit=0
+measured_scratch_bytes_before_receipt=71725
+compile_exit=0
+run_exit=0
+wall_s=0.97 peak_rss_KiB=85052 wrapper_exit=0
+compiler.txt bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+stdout.txt bytes=1181 sha256=3ec2d5578c7770da1ed6fc617974db8eb795591dbab9161c30c915599ac4b348
+stderr.txt bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+exits.txt bytes=26 sha256=43ca65ffd33e1cd543fa486b8e075d0157fa2409ccd1dd4bf49886501f220b4d
+time.txt bytes=46 sha256=a27c510131416fb5714d811563a8c18558f60e73e80897c8c1dd4b785c2ee1c5
+dir01 bytes=66376 sha256=502ca94b0908261e604910388f1d43b9f901d958cc017a5cf4679f4c8dbf982b

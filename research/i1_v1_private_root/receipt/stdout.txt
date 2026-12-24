@@ -1,0 +1,18 @@
+PARENT root_owned_nonwritable=1 tmp_root_sticky1777=1 real_effective_uid_match_nonroot=1
+CHECK A initial actual=Accepted expected=Accepted
+CHECK B initial actual=Accepted expected=Accepted
+PAIRED distinct_live_directories=1 both_marker_absent=1
+CHECK Mode initial actual=Accepted expected=Accepted
+CHECK Mode changed actual=DirectoryLost expected=DirectoryLost
+CHECK Mode restored actual=Sealed expected=Sealed
+CHECK Replace initial actual=Accepted expected=Accepted
+REPLACE held_original_valid=1 same_name_distinct_inode=1 replacement_mode_owner_match=1
+CHECK Replace replaced actual=DirectoryLost expected=DirectoryLost
+CHECK Replace restored actual=Sealed expected=Sealed
+CHECK Regular initial actual=Accepted expected=Accepted
+CHECK Regular marker_present actual=LeafPresent expected=LeafPresent
+CHECK Regular restored actual=Sealed expected=Sealed
+CHECK Link initial actual=Accepted expected=Accepted
+CHECK Link dangling_marker actual=LeafPresent expected=LeafPresent
+CHECK Link restored actual=Sealed expected=Sealed
+SUMMARY roots=6 checks=14 initial_accept=6 observed_loss=4 restored_sealed=4 cleanup=checked_nonrecursive zero_byte_marker=1 dangling_link=1 database_opens=0
