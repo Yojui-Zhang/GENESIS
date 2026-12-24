@@ -1,0 +1,26 @@
+CUT_HEADER	sequence	tick	reading	acq/available	target	feedback	prediction	scored_issued	learned
+SCORE_HEADER	branch	policy	y1	y2	p1	p2	AE1	AE2	AE_sum
+CUT	endpoint_prefix	0	NA	NA	2:2	NoOrigin	1	NA	0
+CUT	endpoint_prefix	1	NA	NA	NA	NoOrigin	NA	NA	0
+CUT	endpoint_prefix	2	1	2:2:2	4:4	Applied	0.50247524752475248	1	1
+CUT	endpoint_prefix	3	NA	NA	NA	NoOrigin	NA	NA	1
+CUT	endpoint_d0	4	0.75	4:4:4	NA	Applied	NA	0.50247524752475248	2
+CUT	endpoint_dminus025	4	0.5	4:4:4	NA	Applied	NA	0.50247524752475248	2
+SCORE	endpoint_d0	native_issued	1	0.75	1	0.50247524752475248	0	0.24752475247524752	0.24752475247524752
+SCORE	endpoint_d0	fixed	1	0.75	1	0.75	0	0	0
+SCORE	endpoint_d0	analytic_guard	1	0.75	1	0.75	0	0	0
+SCORE	endpoint_d0	clipped_equality	1	0.75	1	0.75	0	0	0
+SCORE	endpoint_dminus025	native_issued	1	0.5	1	0.50247524752475248	0	0.0024752475247524774	0.0024752475247524774
+SCORE	endpoint_dminus025	fixed	1	0.5	1	0.75	0	0.25	0.25
+SCORE	endpoint_dminus025	analytic_guard	1	0.5	1	0.75	0	0.25	0.25
+SCORE	endpoint_dminus025	clipped_equality	1	0.5	1	0.75	0	0.25	0.25
+CUT	interior_prefix	0	NA	NA	2:2	NoOrigin	1	NA	0
+CUT	interior_prefix	1	NA	NA	NA	NoOrigin	NA	NA	0
+CUT	interior_prefix	2	0.75	2:2:2	4:4	Applied	0.25495049504950484	1	1
+CUT	interior_prefix	3	NA	NA	NA	NoOrigin	NA	NA	1
+CUT	interior_dminus05	4	0.25	4:4:4	NA	Applied	NA	0.25495049504950484	2
+SCORE	interior_dminus05	native_issued	0.75	0.25	1	0.25495049504950484	0.25	0.0049504950495048439	0.25495049504950484
+SCORE	interior_dminus05	fixed	0.75	0.25	1	0.75	0.25	0.5	0.75
+SCORE	interior_dminus05	analytic_guard	0.75	0.25	1	0.25495049504950495	0.25	0.0049504950495049549	0.25495049504950495
+SCORE	interior_dminus05	clipped_equality	0.75	0.25	1	0.50247524752475248	0.25	0.25247524752475248	0.50247524752475248
+SUMMARY	initial_sequences=2	terminal_branches=3	native_cut_calls=11	unique_native_due_receipts=5	branch_scores_per_policy=6	policies=4	shared_endpoint_prefix=1	model_bytes=2104	prepared_bytes=2128	additional_fork_copies=2	pass=1
