@@ -68,6 +68,27 @@ mkdir "$dir/tmp"; export TMPDIR="$dir/tmp"
 
 官方 [SQLite Transactions §2](https://www.sqlite.org/lang_transaction.html)、[Isolation](https://www.sqlite.org/isolation.html)（同一 read transaction 的持續視圖；同連線活 SELECT 中寫入的可見性不能推定），[get_autocommit](https://sqlite.org/c3ref/get_autocommit.html)、[txn_state](https://sqlite.org/c3ref/txn_state.html)（如採用須核既有 SQLite 版本／編譯相容，非本輪引入依賴），[column value conversion](https://sqlite.org/c3ref/column_blob.html)（轉換前核原 type）。來源只用於界定契約。獨立技術反方支持同一 read boundary，否決混用 v1/v2、跨 read/publication 撤權或僅依 autocommit。成本：唯讀原始碼與上述已公開文件，無執行/額外暫存實驗、0 DB 讀取、0 新根；正例與負例是規約推導、0 實庫案例。不改 `reconcile.hpp`/正式 runtime；缺實作與故障證據是准入阻斷，不是已修。回退同 `cca0cac`；priority1 patch可單獨審查但不解本項。
 
-## 3–4 待故障反審及合併判斷
+## 3 故障與退出（科學／技術反方，靜態收件）
+
+`axial_contact.hpp:150–162,204–209`：Db::sql 只把 SQLITE_OK 轉例外、無原 rc；busy_timeout 1000 ms 回傳值也未檢；Tx 開 BEGIN IMMEDIATE、commit 成功後設 committed，解構直接 `sqlite3_exec("ROLLBACK")` 未檢查。鎖內從 `policy` 到 `verifiedRows`、同鍵、頭、`next`、append、commit 均為 SQL/內部數值與純列函式，無 Probe/Recorder/IPC；**保留唯一交易**。`private_observation_broker.hpp:67–109` 的提交例外 catch 位於 closed=true 的後段之前，依 inject 及 exception 字串分類，先做 log/witness；並不能由前段例外推明確回滾。歷史同鍵 L82 的 witness/log 也在封閉 try 外；成功返回 row 後才在 L83–107 對 head/log/capture 做 CommittedFailure 封閉。已提交但傳回 Row/Receipt 失敗甚至可能掉進第一 catch。`IntentWire::exchange:52–81` 先 sealed=true，D/ACK → audit/witness → Q/A → F/K → final witness/deadline → onProposal；不是 SQLite 交易，不可把 callback 用於 submit 或等待 IPC。500 ms 傳輸截止與 1000 ms busy timeout 不同；任何未來有權的提案必在獲寫鎖**之後**重核時限/權限/頭/額度，而非拿已完成 ACK 作授權。v1 中 J 只強制 tick0、舊 externalJ=0 等；不宣稱 R 撤除任意施力權。本班不做 J1/J2。
+
+**獨立反審新增的決策阻斷：活 SQLite 連線不可用 raw file SHA 當見證。** Broker L14 的 `fileSHA` 使用 QFile open/read/close，基準 L57、L61、L69、L79/L82、L87 及後續 witness 都按路徑做活庫 CLI 外裸檔讀。SQLite 官方 [How To Corrupt §2.2 / POSIX advisory locks](https://www.sqlite.org/howtocorrupt.html) 明示 POSIX 進程持鎖路徑上，進程關閉同 inode 任何 fd 可釋放原鎖；即使裸讀不寫，仍可能破壞 SQLite 以同進程內鎖 bookkeeping 保護的交易。尤其 commit catch 在盲 rollback 後先讀 SHA，若交易仍活，可能不是只讀見證。此是源碼與 SQLite 契約推得的特定失敗邊，不是已實測庫損毀；舊 P0 順序成功不能覆蓋。故 priority1 compiled Fresh→Broker overload **不得作新實庫入口**：其 `boot()` 與 `witness()` 尚走裸讀。新 v1 無 J 隔離路徑只能沿 Fresh 原 World，由可信單監督直接呼叫既有唯一 submit 並以同連線已驗 logical row/prefix digest/原鍵作只讀見證；所有 SQLite 連線確認關閉且 journal/退出狀態已有證據後，才可獨立對封存檔做 byte SHA（不證原子提交或身份）。不刻意 rename/unlink 開著的 DB 作 adversarial 試驗，不讀 hot journal，不自行修復。任何當前需 raw SHA 才能判斷的路徑暫緩，不能以同一程序另 QFile/fd 避免。此缺口屬實際原生接點、不是 P0 重跑／同類矩陣。
+
+以下所有 Δ 是**本次原鍵所致新列**，基線 n>0 含 root，競爭者合法列另計；「確認 0／1」均須保留可信原實例與正確快照、階段回條。不能把總行數硬固定為 n 表示無作用。已知回條與未知／拒／未測分開，沒有再送分支。
+
+| 事件（基準程式點） | 證據與本次 Δ | 最小修正／退出與回退 |
+|---|---|---|
+| BEGIN 排隊後他者提交 C 或 R 換頭（L204–206） | 鎖後 stale expect 可拒新鍵，未到 append 的階段證明 Δ0，另合法提交可使總 n+1。R 為 sensor grant，P1 scope/時限需另驗 | 鎖後重驗原 scope/頭/額度／時間；不改 expect 或換鍵補送。回合先失效，對帳只讀；v1 不把 R 當全 action 撤權 |
+| `BEGIN IMMEDIATE` BUSY/LOCKED | 僅相同活連線 entry 已知無交易、BEGIN 非 OK且未追加時，本次 Δ0；他者列數不保證。若原連線交易狀態不明、錯誤碼遺失，Unknown | 保留原 SQLite rc、階段＋entry autocommit/無 statement 證據，任何不明封閉。禁循環 BEGIN 重試；無跨連線寫入權。 |
+| 追加前驗證／資源／舊鍵異文失敗（L204–206） | 若發生於確知尚未提交/append，本次 Δ0；既存歷史同鍵同文是本次 Δ0，非新作用 | 收據、scope、原鍵同文可唯讀確認；打開寫 Tx 的歷史 submit 不作 inquiry。任何 audit 錯仍封閉，不能改字串/新鍵。 |
+| append SQL/step 失敗、追加後注入 L207 | 權威原交易未 COMMIT 或 rollback 對照後才知；checked rollback 結果、原同實例完整前綴及原鍵缺失時 Δ0；例外或裸 byte SHA 相同不足 | 明確 checked rollback，記原 rc 與 auto／active transaction 狀態；第一時間消耗／封提案，停止 raw witness；未能確認 Unknown。 |
+| COMMIT_BUSY / 其他 COMMIT 錯（L161） | SQLITE_BUSY 可能交易仍活；錯誤有時自動 rollback；若 checked rollback 後可信同 snapshot 原鍵缺且 prefix 一致，可確定無本鍵。未知不是 Δ0，autocommit=true 不證是否曾成功 COMMIT | 不重試 COMMIT／submit；保留錯誤與最後交易階段，若未能安全結束連線則 poison/封閉；只有證明安全的唯讀入口才可對帳。 |
+| rollback rc 非 OK / 回條遺失或被破壞 / 連線狀態不明（L162） | Unknown；甚至後來看同名根缺原鍵也不能推回原實例。保留可辨認的 n、n+1 候選，不能猜 | 不再透過此活連線走非安全讀寫，不進 submit、不 reset pin。封閉，保存原件，不動 hot journal、不另開舊庫。 |
+| COMMIT SQLITE_OK，但 Row/Receipt 回覆遺失、`w.head`/audit/log/capture 失敗（L77–109） | 原 append/commit 階段確認且可信同實例已核原鍵與原文、prefix相關，Δ1、總至少 n+1。未保存成功階段則 Unknown 直到可信原鍵核對；無法確認不說回滾 | 先將活回合封閉／提案銷毀，再嘗試 audit；不能把 audit/派送成功當提交前提，不能補作用、不能用新鍵或舊鍵提交查收。 |
+| IPC D/ACK、audit/witness、Q/A、F/K、截止或 handoff callback 故障（IntentWire 52–81） | 正常候選在世界交易外，未給唯一 submit 則 Δ0（只證傳輸情況）；回呼若非法有寫副作用便無此結論，按真結果 Unknown/Committed | 傳輸 sealed，錯誤銷毀整會話與一次性提案，回呼只移交資料不 commit；任何 retry、重建 wrapper、重複 D 都不得復活授權。 |
+
+最小待整合故障接點：維持原 Tx/append、World::submit、純 V1Rows/codec/solver；把 raw rc、交易階段、checked rollback 結果及 autocommit 作執行控制證據，不把它們單獨當持久收據；若 rollback 無法確認或 active transaction 尚未結束，poison該 handle。由 trusted 控制端在所有失敗分支**先封閉/移交失效**再稽核，不借歷史 submit 當 inquiry。只在同一可信 snapshot 對原鍵核對；活庫 fileSHA 路徑退出。既有 Tx destructor 不提供 checked outcome、Broker 沒有完整 poison/封閉及新實例 pin；現在未能安全接入，不能聲稱已修。最小候選只在本班 priority1 patch；此項以實際阻斷與接點交付，未建立交易、未觸發 IPC、未生成失敗/實例/列，故所有表格 Δ 為條件預期而非測得計數，0 實庫／0故障案例。官方 [Transactions](https://sqlite.org/lang_transaction.html)（COMMIT BUSY仍可有活交易、部分錯誤會自動回滾）／[sqlite3_get_autocommit](https://sqlite.org/c3ref/get_autocommit.html)（連線交易旗標不是持久結果）。反審確認基準鎖內沒有 IPC，未來 integration 必須守此邊界。回退 `cca0cac`，保持已有 P0/舊 evidence 原件。
+
+## 4 待合併判斷
 
 尚未完成；任何預登與編譯通過均非實庫准入。
