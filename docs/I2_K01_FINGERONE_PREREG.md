@@ -51,7 +51,7 @@ F_tip=F_lower D
 
 ## 4. 最小固定工程矩陣（不造physics，每例獨立故障層先核）
 
-**8 個合法forward姿態**（下表°只是讀者方便；request固定轉rad、unit=`rad`，不傳degree raw供kernel誤猜）。每一例6 frames，總48 frame，各3個SI position component和9個rotation element；另獨立證`||RᵀR−I||`每項、det₁、兩段長度.16m；primary精確數值 tolerance `1e−10`m與`1e−10`無量綱每元素／det/neither clip，所有合法frame都需過。Python與C++獨立、source及control pins相同；真正forward結果未產生，不把紙上數字當已測。
+**8 個合法forward姿態**（下表°只是讀者方便；request固定轉rad、unit=`rad`，不傳degree raw供kernel誤猜）。每一例6 frames，總48 frame，各3個SI position component和9個rotation element；另獨立證`||RᵀR−I||`每項、det₁、兩段長度.16m；primary精確數值 tolerance `1e−10`m與`1e−10`無量綱每元素／det/neither clip，所有合法frame都需過。F02/F05的q0=π/2邊界使用source frozen limit的同一rad bit pattern（不是各自角度轉換捨入或clip）；F05 q1=π/2亦用固定rad值。Python與C++獨立、source及control pins相同；真正forward結果未產生，不把紙上數字當已測。
 
 | ID | q=(a,b,c) ° | 要否證的名義場景 |
 |---|---|---|
@@ -64,7 +64,7 @@ F_tip=F_lower D
 | F07 | (0,+30,+60) | 理想point同位之A（elbow負y、R_x正30°） |
 | F08 | (0,−30,−60) | 同位之B（elbow正y、R_x負30°） |
 
-**6 個拒絕要求**先固定：D01 原source hash/具名revision被改，D02 同合法pose request但dynamic units=`deg`或raw錯單位（guard先拒），D03 同source id但名義−X軸被改為+X（來源映射錯，進原生前拒），D04 a=91°（rad轉後越界）、D05 b=−78°（rad轉後越界）、D06 c=173°（rad轉後越界）。D01–D03的獨立前置證為源/單位/axis差在外部研究loader實拒、**native invocation=0**；D04–D06前置證為source、unit、所有其他值合法，唯指定角超過相應作者名義界，下發原生，`hinge`拒且不能留下合法partial frame result。不泛稱物理安全或原source在實機不可能。拒絕語意硬門為「無合法post-pose」及指定故障層（raw monitor/入口是否被調用）；原生自由錯誤文字或任意細部reason labels只保原值，不用字符串拼寫差造假科學暫停，亦不可用早拒冒做後層負控。如果實作者要多測其他上界再先另登，這次**固定6**且不增例救分。
+**6 個拒絕要求**先固定：D01 原source hash/具名revision被改，D02 同合法pose request但顯式 `unit=deg` 錯tag（guard先拒；若數值誤填卻謊標rad，不能由值普遍辨識單位錯，不宣稱可拒所有此類情況），D03 同source id但名義−X軸被改為+X（來源映射錯，進原生前拒），D04 a=91°（rad轉後越界）、D05 b=−78°（rad轉後越界）、D06 c=173°（rad轉後越界）。D01–D03的獨立前置證為源/單位/axis差在外部研究loader實拒、**native invocation=0**；D04–D06前置證為source、unit、所有其他值合法，唯指定角超過相應作者名義界，下發原生，`hinge`拒且不能留下合法partial frame result。不泛稱物理安全或原source在實機不可能。拒絕語意硬門為「無合法post-pose」及指定故障層（raw monitor/入口是否被調用）；原生自由錯誤文字或任意細部reason labels只保原值，不用字符串拼寫差造假科學暫停，亦不可用早拒冒做後層負控。如果實作者要多測其他上界再先另登，這次**固定6**且不增例救分。
 
 **6 個觀測資訊策略 request**與對照（純理想精確命題、不是硬體sensor、沒有World/遮蔽物理）：
 
@@ -77,10 +77,10 @@ F_tip=F_lower D
 | O05 | P_out=(0,0,.01)，elbow UNKNOWN | 精確NO_SOLUTION（距離上界證書，不靠表無匹配） |
 | O06 | 合法可達rest tip `(0,0,.02)`、elbow UNKNOWN | 反推證書域外UNKNOWN，不能叫NO_SOLUTION |
 
-研究觀測端對P*兩同位，先以以上exact數學命題構造**同一 canonical理想point representation**（其中同位浮點差僅是forward數值誤差待評；不借tiny差漏source branch），保完整觀測packet bytes+sensor status；elbow欄被遮**不傳其真值**，不把0當缺測；擇支/UNKNOWN者只讀合法point/可選elbow，不聽原pose cfg、source case ID、frame全部R或branch label。正向獨立C++/Python frame comparison和精確數學證書先證A/B實同位，再供候選過濾。若實做以名義**精確已登錄命題**的解析集合作為可比較候選，對合法ellbow只作同域匹配，不生成全域IK；沒有觀測權者不得用原全frame挑hidden q。強同資訊解析一樣是2/2兩候選、2/2唯一、1無解和1域外UNKNOWN；盲選固定A在兩同觀測中至少錯一支（不可辨，不假造prob或機率）。此是來源反向非唯一的**有界工程**，不是主動探索真機或從經驗學逆運動。全部結果留分母，不由哪個pose更好看的視覺挑測。
+研究觀測端對P*兩同位，先以以上exact數學命題構造**同一 canonical理想point representation**（其中同位浮點差僅是forward數值誤差待評；不借tiny差漏source branch），保完整觀測packet bytes+sensor status；elbow欄被遮**不傳其真值**，不把0當缺測；擇支/UNKNOWN者只讀合法point/可選elbow，不聽原pose cfg、source case ID、frame全部R或branch label。正向獨立C++/Python frame comparison和精確數學證書先證A/B實同位，再供候選過濾。若實做以名義**精確已登錄命題**的解析集合作為可比較候選，對合法ellbow只作同域匹配，不生成全域IK；O01/O02使用同一個精確canonical point packet（僅固定語意與坐標/合法UNKNOWN，不含pose／branch ID）；O03/O04同樣只允canonical精確elbow額外座標，無隱q/ID。僅數值近似的點不能當該完整精確反推證書域。沒有觀測權者不得用原全frame挑hidden q。強同資訊解析一樣是2/2兩候選、2/2唯一、1無解和1域外UNKNOWN；盲選固定A在兩同觀測中至少錯一支（不可辨，不假造prob或機率）。此是來源反向非唯一的**有界工程**，不是主動探索真機或從經驗學逆運動。全部結果留分母，不由哪個pose更好看的視覺挑測。
 
 ## 5. Freeze、短資源、收據與回退（目前只紙）
 
-當前只雙獨立paper/主控比較，未授任何build/run；後續若允，才取得四pin text原件到私有source（總17,683B, source cap64KiB，無archive/mesh/真GP），只核靜態字句可寫有限顯式source manifest（含License、source bytes/line refs與穩定frameID），不編通用parser或調xacro。採最小C++17 jsoncpp microharness，用已有runtime header，不跑 `genesis-assemble` 或mesh/VTK/physics。依原未變pins先驗小型異根（人工單關節identity／shifted origin 非以上固定來源、數值与來源input）和實編譯/執行環境；異根不得提前執行8+6+6正式試件。人工fixture必先明示固定 IDs/分母及獨立故障層驗（不依字符串理由切分、不得將 early-deny 當 later-neg）；未通過不啟正式。使用者持續研究需求不取消這個break。正式源case、native harness/independent scorer、source metadata/精確觀測packets/矩陣及預登全hash freeze、雙審和明確主控GO後才**唯一主評**；僅工程全門完整再同版唯一重播，所有8+6+6＝20正式request/48有效frames、6拒的真監護與6觀測原包全同 canonical receipt（PID/time分帳）。若任何硬gate/time/resource/未完成即HOLD保全部原件，不另統計分數、修門或補跑。
+當前只雙獨立paper/主控比較，未授任何build/run；後續若允，才取得四pin text原件到私有source（總13,683B, source cap64KiB，無archive/mesh/真GP），只核靜態字句可寫有限顯式source manifest（含License、source bytes/line refs與穩定frameID），不編通用parser或調xacro。採最小C++17 jsoncpp microharness，用已有runtime header，不跑 `genesis-assemble` 或mesh/VTK/physics。依原未變pins先驗小型異根（人工單關節identity／shifted origin 非以上固定來源、數值与來源input）和實編譯/執行環境；異根不得提前執行8+6+6正式試件。人工fixture必先明示固定 IDs/分母及獨立故障層驗（不依字符串理由切分、不得將 early-deny 當 later-neg）；未通過不啟正式。使用者持續研究需求不取消這個break。正式源case、native harness/independent scorer、source metadata/精確觀測packets/矩陣及預登全hash freeze、雙審和明確主控GO後才**唯一主評**；僅工程全門完整再同版唯一重播，所有8+6+6＝20正式request/48有效frames、6拒的真監護與6觀測原包全同 canonical receipt（PID/time分帳）。若任何硬gate/time/resource/未完成即HOLD保全部原件，不另統計分數、修門或補跑。
 
 預算每階段一CPU，外文本取得+前置≤30s、build與不相交異根≤30s各、主／唯一重播各≤10s、256MiB AS（實maxRSS分別記錄，若build必要更大須在凍前主控重新紙裁、不為正式結果補），單檔≤1MiB、每輪私證≤8MiB；所有原件/失敗工況與canonical report SHA保本機private，必要source/原作者License按授權保留，公開只來源、程式與有限匿名aggregate，不推無關raw/World。環境静查原jsoncpp headers存在，未編譯／執行、未驗工具。若原核不適配local-frame轉譯，直接HOLD而非另寫運動學solver或接觸物理；若證據達標只可收本具名nominal 3R與精確觀測ambiguity工程，不替代舊正式資產、G4或World權威，不能將force/control、mass/torque未知推已完成。所有S01/GP P3/SRC-G01等HOLD、I2/V02和First Mind/Genesis原驗收及main保持。
