@@ -1,8 +1,8 @@
 # GENESIS 分支、實驗與資料導航
 
-2026-12-24 公開快照。起點為 main 58a110b，GitHub 共 34 支。分支名連到封版檔案樹，短碼連到協議、結果或收件紀錄。以提交為準，勿直接在歷史分支續寫。33 支研究分支尖端當時均不在 main 的祖先鏈中。採納結論、挑選部分檔案、合併整支是三件不同的事。
+2026-12-24 公開快照。起點為 main 58a110b，當時 GitHub 共 34 支，另增列後續主控研究。分支名連到封版檔案樹，短碼連到協議、結果或收件紀錄。以提交為準，勿直接在歷史分支續寫。33 支研究分支尖端當時均不在 main 的祖先鏈中。採納結論、挑選部分檔案、合併整支是三件不同的事。
 
-**現在從哪裡開始**　先看 [當期排程](../PROJECT_PLAN.md)、[P1 交易裁決](I1_AUTHORITY.md) 和 [交接](../HANDOFF.md)。主控若要檢視最新 C++ 串接，讀 7d59c7b 的程式與測試。main 管理正式裁決。不要把研究分支上的舊排程當成主線。
+**現在從哪裡開始**　先看 [當期排程](../PROJECT_PLAN.md)、[P1 交易裁決](I1_AUTHORITY.md) 和 [交接](../HANDOFF.md)。主控若要檢視最新 C++ 串接，讀 712e458 的程式與測試。main 管理正式裁決。不要把研究分支上的舊排程當成主線。
 
 ## 主線、早期實驗與歷史收件
 
@@ -33,6 +33,7 @@
 | [`console/i1-instance-scope`](https://github.com/Yojui-Zhang/GENESIS/tree/e5de3b0e168da95aaa9ad7c6d8975b37a191c711) · [e5de3b0](https://github.com/Yojui-Zhang/GENESIS/blob/e5de3b0e168da95aaa9ad7c6d8975b37a191c711/docs/I1_INSTANCE_SCOPE.md) | [instance_scope.hpp](https://github.com/Yojui-Zhang/GENESIS/blob/e5de3b0e168da95aaa9ad7c6d8975b37a191c711/native/world/instance_scope.hpp)、[i1_instance_scope.cpp](https://github.com/Yojui-Zhang/GENESIS/blob/e5de3b0e168da95aaa9ad7c6d8975b37a191c711/tests/i1_instance_scope.cpp) | 同配置重建分離。完整複製仍不可辨 |
 | [`console/i1-reconcile`](https://github.com/Yojui-Zhang/GENESIS/tree/d230029b33fb4cf82aa9ed032eefd0723a254bbd) · [d230029](https://github.com/Yojui-Zhang/GENESIS/blob/d230029b33fb4cf82aa9ed032eefd0723a254bbd/docs/I1_RECONCILE.md) | [reconcile.hpp](https://github.com/Yojui-Zhang/GENESIS/blob/d230029b33fb4cf82aa9ed032eefd0723a254bbd/native/world/reconcile.hpp)、[i1_reconcile.cpp](https://github.com/Yojui-Zhang/GENESIS/blob/d230029b33fb4cf82aa9ed032eefd0723a254bbd/tests/i1_reconcile.cpp) | 14 項記憶體查詢，不授權重送 |
 | [`console/i1-live-inquiry`](https://github.com/Yojui-Zhang/GENESIS/tree/7d59c7b24c9d21ae4efaf4cc21e6235ac70337cc) · [7d59c7b](https://github.com/Yojui-Zhang/GENESIS/blob/7d59c7b24c9d21ae4efaf4cc21e6235ac70337cc/docs/I1_LIVE_INQUIRY.md) | [intent_wire.hpp](https://github.com/Yojui-Zhang/GENESIS/blob/7d59c7b24c9d21ae4efaf4cc21e6235ac70337cc/native/world/intent_wire.hpp)、[check_live_rounds.py](https://github.com/Yojui-Zhang/GENESIS/blob/7d59c7b24c9d21ae4efaf4cc21e6235ac70337cc/tests/check_live_rounds.py)、[i1_intent_wire.cpp](https://github.com/Yojui-Zhang/GENESIS/blob/7d59c7b24c9d21ae4efaf4cc21e6235ac70337cc/tests/i1_intent_wire.cpp) | 單一 Probe 到查詢。收據、頭及來源仍為替身 |
+| [`console/i1-row-path`](https://github.com/Yojui-Zhang/GENESIS/tree/712e4584df990bafc8f4f7413909407c9efdf0c8) · [712e458](https://github.com/Yojui-Zhang/GENESIS/blob/712e4584df990bafc8f4f7413909407c9efdf0c8/docs/I1_ROW_PATH.md) | [axial_contact.hpp](https://github.com/Yojui-Zhang/GENESIS/blob/712e4584df990bafc8f4f7413909407c9efdf0c8/native/world/axial_contact.hpp)、[i1_row_path.cpp](https://github.com/Yojui-Zhang/GENESIS/blob/712e4584df990bafc8f4f7413909407c9efdf0c8/tests/i1_row_path.cpp) | v1 共用列建構，四根八列。未開庫 |
 
 每列只列相對前一尖端的程式與測試變更，首列對 287037b。協議、重現命令與本機結果指紋見各列短碼。後代已有祖先歷史，不再逐支合併。歷史通訊腳本依該次提交解讀。
 
@@ -63,7 +64,7 @@ Dot 各列只列該題目錄，所有程式、紀錄與輸入均依各自 README
 
 | 優先 | 需要回答的問題 | 能改變下一步的結果 |
 |---|---|---|
-| 現在 | 能否在原有唯一交易路徑內處理版本差異？ | 從 7d59c7b 查 submit 與 verify 是否可共用狀態轉移，取得獨立技術反方。若須複製交易、改舊格式或另設寫入者就停 |
+| 現在 | 能否在原有唯一交易路徑內處理版本差異？ | 712e458 已驗純列函式，下一步先處理新建連線身分與唯讀一致快照。若須複製交易、改舊格式或另設寫入者就停 |
 | 審查後 | 權限、消耗與結果能否同列提交？ | 僅經放行才開新根隔離試驗。競爭最多一列、撤權或確認回滾零新作用、遺失回覆不重送、唯讀重播一致。未過不執行 J2 |
 | 因果驗證 | 個體自己的觀測會改變行動嗎？ | 經科學與技術覆核後另凍結 J2。比較作用、不作用、遮蔽與同史負控，核算外功及耗散。固定提案只算通訊或物理證據 |
 | I1 學習 | 同當前、不同合法私史能改善選擇嗎？ | 現在只有一筆本人讀數。先要真實較早派送與獨立結果。比較清空、固定、同資訊解析與在線方法，保留未觀測分母、成本、退步及跨根表現。收益界跨門檻即未知 |
