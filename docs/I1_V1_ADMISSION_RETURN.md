@@ -89,10 +89,6 @@ mkdir "$dir/tmp"; export TMPDIR="$dir/tmp"
 
 最小待整合故障接點：維持原 Tx/append、World::submit、純 V1Rows/codec/solver；把 raw rc、交易階段、checked rollback 結果及 autocommit 作執行控制證據，不把它們單獨當持久收據；若 rollback 無法確認或 active transaction 尚未結束，poison該 handle。由 trusted 控制端在所有失敗分支**先封閉/移交失效**再稽核，不借歷史 submit 當 inquiry。只在同一可信 snapshot 對原鍵核對；活庫 fileSHA 路徑退出。既有 Tx destructor 不提供 checked outcome、Broker 沒有完整 poison/封閉及新實例 pin；現在未能安全接入，不能聲稱已修。最小候選只在本班 priority1 patch；此項以實際阻斷與接點交付，未建立交易、未觸發 IPC、未生成失敗/實例/列，故所有表格 Δ 為條件預期而非測得計數，0 實庫／0故障案例。官方 [Transactions](https://sqlite.org/lang_transaction.html)（COMMIT BUSY仍可有活交易、部分錯誤會自動回滾）／[sqlite3_get_autocommit](https://sqlite.org/c3ref/get_autocommit.html)（連線交易旗標不是持久結果）。反審確認基準鎖內沒有 IPC，未來 integration 必須守此邊界。回退 `cca0cac`，保持已有 P0/舊 evidence 原件。
 
-## 4 待合併判斷
-
-尚未完成；任何預登與編譯通過均非實庫准入。
-
 ### priority 2/3 最小讀快照候選：事前固定（尚未執行）
 
 依主控要求只補獨立可採納的 `World::verify()` 真接點；依賴既有 priority1 fresh ownership patch（凍版 b4e1e80），只作 research patch 另存，未啟用。新的 v1 試件入口若有機會只需 `Fresh::take()` 取得唯一 World，不進 Broker。最小變更在 axial_contact.hpp：
@@ -101,3 +97,11 @@ mkdir "$dir/tmp"; export TMPDIR="$dir/tmp"
 - 任一 entry/BEGIN/查詢/finish 失敗不回 rows，保守標記 Db poisoned，使 `get` 拒絕任何後續原生讀寫；僅在確認該 read txn 已由本操作開始或 entry idle 後 BEGIN 失敗可能啟動交易時，使用既有 raw handle 做 no-throw cleanup、檢查 ROLLBACK rc/auto 狀態，保留 poison。entry 已有交易時不越權回滾他人交易，只拒讀與 poison，持有 Tx 自行解構。原 Tx 解構沿同一 checked no-throw cleanup，以免 poisoned 狀態下 get 拋例外；**不從這個 cleanup 推知持久提交結果**，沒有做 `submit` 的原 rc/stage 持久回條或完整 failure close，同一實例的唯讀對帳尚未實作。
 - 不虛構 read scope、pin 或 query authority，不添 v2 API；本片回傳的 verified rows 只可在受信監督內部作 v1 as-of canonical key/matching 判別，禁止將 rows 外發 peer；尚未具體接入可信 pin、外部查詢權與發布的原子控制，不宣稱 Inquiry 永久權限或准入。因此優先權仍 HOLD。storage type/numeric 異常驗證、checked sqlite3_close、POSIX 活庫裸 hash 消除及真 busy/rollback 不在此片；只列必要門，不多造測試矩陣。
 - 只編譯一個含真原 World 的 TU，不連結、不執行、不開庫。凍版後複製基準 source headers，先套 fresh_owner.patch、再套 read_view.patch，`g++ -std=c++17 -fPIC -Wall -Wextra -fsyntax-only`，CPU11、timeout 90s、tmp 8 MiB；預期型別證據 `verify()` return 原 std::vector<Row>、`submit` 原 Row、checked cleanup noexcept、Fresh factory interface 不變。靜態正路徑舊 `submit` 不呼 `verify`，負路徑 active autocommit=false／prepared stmt／BEGIN/SELECT/COMMIT 錯先拒／poison 且不回未提交 row，不聲稱有任何 runtime case。若需複製 verify/Tx/solver、額外 SQL writer、改格式、另造 scope 或包住 submit 鎖進 callback，即停止。最多三次只修編譯，保留 failure；0 實庫/IPC/J。回退 eec0b26。
+
+### 讀快照／清理候選限定結果
+
+凍版 `ca2bf4a2de85ffdacc0a16660b66cdc38b0570fc`；[read_view.patch](../research/i1_v1_admission/read_view.patch) SHA256 `9655c5555af1a0180af3f420378e4e86c63c90ef7c8b37aaa5ea6dc64db16490`，[compile-only](../research/i1_v1_admission/read_view_compile.cpp) `7256bbc0c83f5b0ae0974dd69e62f84b86420f596bf304ec156cb27c32f47468`。先複製 `cca0cac` 的 native/world 到 scratch、`git apply --check`/`git apply fresh_owner.patch`，再 check/apply 本片；按前述同命令編譯，改 TU 為 `read_view_compile.cpp`。本片只調整原 Db/Tx 與 `World::verify`，不是第二 writer。compile-only 的 8 條 static_assert（原 verify/submit/factory/cleanup 介面）全部通過；一 TU，exit0，1.61 s，245196 KiB peak RSS、159713 bytes tmp，0 個工程修正，Qt 系統 deprecated-copy 警告保留。[原收據](../research/i1_v1_admission/read_view_compile.txt) SHA256 `b90b5606d8144daf51c279f3f224c223eaca66248ca89238839151b1ff8c35b8`。0 連結、0 執行、0 SQLite 操作。
+
+具體否決／正常邊（靜態非執行）：`Db::get` 在 poison 上先拒；entry 非 idle 不讀（不擅自 rollback 別人的活交易），正常 BEGIN DEFERRED 後同一原 handle 的 policy/verifiedRows，在 statement 全釋放後才 COMMIT/回 rows；read exception 一律 poison 並僅原 handle checked rollback cleanup，不再允該連線 query/write。`Tx` constructor BEGIN 錯顯式 cleanup（未構造完成不會調 destructor），當 write COMMIT 返 SQLITE_OK 先標記 committed，不會因後來交易狀態/回覆/稽核 throw 而走錯回滾宣稱。write BEGIN/COMMIT 錯先 poison、析構以 noexcept raw cleanup 看到 rollback rc 及 autocommit/stmt 狀態；rc 本身未持久記錄給上層、仍無可信原鍵對帳或實際已執行/回滾分類，不能用目前 Tx bool/poison 當作已提交與否。既有 World::submit/append/solver/codec/row byte 全未改動。舊 `Db` 的 sqlite3_close deleter 丟回傳值（[SQLite close](https://sqlite.org/c3ref/close.html) 未 finalize statement/backup/BLOB 時可能 SQLITE_BUSY）；World 析構本身不證全連線關閉，候選不新增 fileSHA，將來若結案取 byte SHA 必先 checked close 及無存活連線＋journal 狀態明確，否則保存原件不讀。實庫未驗全部 read cut、busy/commit/rollback、環境文件、權限、原鍵與提交持久性，更未驗 J。
+
+**只收條件式編譯候選。** 本 patch 沒有具體讀權/實例 pin 的真 caller，因此不實作 `Inquiry` 的假 reader 或新增權限層；v1 預先封存原鍵的判別由受信原 live instance / 同一 verified logical view 所支持，但 release／ACL／故障回條仍須實際窄入口。完整 gate 尚未成立，HOLD 不變。若外來污染有 storage type 問題，SQLite BLOB affinity 未必拒 TEXT，Query::blob 自動轉型可能掩蓋原 storage class，等 bytes 不保證 UNIQUE 的 TEXT/BLOB 語意相同；未測異常 schema/原始列型別，禁止把污染當合法讀證據。可在同 SELECT 先核 manifest/request_id/request/state/event/digest BLOB、id/parent INTEGER、範圍與已驗 canonical key 唯一性後互拒，不另建 schema 或矩陣。回退 eec0b26，或僅採第一片 ownership，不啟用 Broker 新入口。
