@@ -68,3 +68,11 @@ def test_reject_without_consuming_pending(binary):
     assert actual[-4:] == run(binary, start + end)[-4:]
     assert float(actual[-4][0]) == pytest.approx(.2 + .4/1.01)
     assert actual[-1] == ['-1', '1']
+
+
+def test_bounded_clock_feedback(tmp_path):
+    binary = tmp_path/'timed'
+    subprocess.run(['g++', '-std=c++17', '-O2', '-Wall', '-Wextra', '-Werror', '-Inative/world',
+                    'tests/timed_residual.cpp', '-o', str(binary)], check=True,
+                   cwd=Path(__file__).resolve().parents[1])
+    subprocess.run([str(binary)], check=True, timeout=3)

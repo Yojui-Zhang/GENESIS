@@ -20,13 +20,36 @@ public:
         double offset; // frozen parent's predicted change, before clipping
     };
 
+    // Bounds must come from the caller in one monotonic clock domain.
+    // The availability bound covers all upstream transformations as well.
+    using Time = std::int64_t;
+    struct TimedOrigin {
+        Origin value;
+        Time available_by;
+    };
+    struct Bounds {
+        Time earliest, latest, available_by;
+    };
+    struct Measurement {
+        std::uint64_t target_tick;
+        double value;
+        std::optional<Bounds> bounds;
+    };
+    enum class Feedback { NoOrigin, Missing, Uncertain, Late, Applied };
+    struct Result {
+        std::optional<double> prediction;
+        Feedback feedback;
+    };
+
 private:
+    std::optional<Time> last_cut;
     static constexpr double ridge = .01, decay = .995;
     using Vector = std::array<double, 18>;
     using Matrix = std::array<Vector, 18>;
     struct Pending {
         Vector x{};
         double anchor{}, offset{};
+        Time cut{};
     };
     std::array<std::optional<Pending>, 2> pending{};
     Matrix gram{};
@@ -85,6 +108,44 @@ public:
     // prediction. No origin means warmup, no legal features, or draining.
     std::optional<double> advance(std::uint64_t t, std::optional<double> reading,
                                   const std::optional<Origin>& origin) {
+        if (last_cut) throw std::invalid_argument("cannot drop clock bounds");
+        return advance_impl(t, reading, origin, std::nullopt);
+    }
+
+    // A timed stream cannot switch to or from the unclocked control.
+    Result advance_timed(std::uint64_t t, Time cut,
+                         const std::optional<Measurement>& reading,
+                         const std::optional<TimedOrigin>& origin) {
+        if (tick && (!last_cut || cut <= *last_cut))
+            throw std::invalid_argument("inconsistent clock");
+        if (origin && origin->available_by > cut)
+            throw std::invalid_argument("future features");
+        const auto& due = pending[t % 2];
+        Feedback feedback = due ? Feedback::Missing : Feedback::NoOrigin;
+        std::optional<double> eligible;
+        if (reading) {
+            if (reading->target_tick != t) throw std::invalid_argument("wrong target");
+            const auto& b = reading->bounds;
+            if (b && (b->earliest > b->latest || b->latest > b->available_by))
+                throw std::invalid_argument("invalid measurement interval");
+            if (due) {
+                if (!b || b->earliest <= due->cut) feedback = Feedback::Uncertain;
+                else if (b->available_by > cut) feedback = Feedback::Late;
+                else {
+                    feedback = Feedback::Applied;
+                    eligible = reading->value;
+                }
+            }
+        }
+        std::optional<Origin> features;
+        if (origin) features = origin->value;
+        return {advance_impl(t, eligible, features, cut), feedback};
+    }
+
+private:
+    std::optional<double> advance_impl(std::uint64_t t, std::optional<double> reading,
+                                       const std::optional<Origin>& origin,
+                                       std::optional<Time> cut) {
         if (t != tick || t == std::numeric_limits<std::uint64_t>::max())
             throw std::invalid_argument("out of sequence");
         if (reading) normalized(*reading);
@@ -97,6 +158,7 @@ public:
             normalized(origin->anchor);
             const double base = finite(origin->anchor + origin->offset);
             Pending p;
+            p.cut = cut.value_or(0);
             p.anchor = origin->anchor;
             p.offset = origin->offset;
             std::copy(origin->features.begin(), origin->features.end(), p.x.begin());
@@ -111,6 +173,7 @@ public:
             prediction = std::clamp(finite(base + correction), 0., 1.);
             due = p;
         }
+        next.last_cut = cut;
         ++next.tick;
         *this = next;
         return prediction;
