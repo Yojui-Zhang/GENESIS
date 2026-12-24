@@ -203,8 +203,17 @@ class V1ControlSupervisor;
 class World {
     Db db;Config cfg;bool ro;
     void append(const Row&row,const QByteArray&key){Query q(db.get(),"INSERT INTO contact_events VALUES(?,?,?,?,?,?,?)");q.bind(1,row.id);q.bind(2,row.parent);q.bind(3,key);q.bind(4,row.request);q.bind(5,row.state.bytes());q.bind(6,row.event);q.bind(7,row.digest);q.row();}
-    explicit World(const QString&path,bool readOnly,Config*newcfg):db(path,readOnly),ro(readOnly){
-        if(newcfg){require(!readOnly,"create readonly");cfg=*newcfg;cfg.check();db.sql("PRAGMA synchronous=FULL; PRAGMA journal_mode=DELETE");Tx t(db);
+    explicit World(const QString&path,bool readOnly,Config*newcfg,bool management=false):db(path,readOnly),ro(readOnly){
+        if(newcfg){require(!readOnly,"create readonly");cfg=*newcfg;cfg.check();
+            if(management)require(sqlite3_db_readonly(db.get(),"main")==0,"management root not writable");
+            db.sql("PRAGMA synchronous=FULL; PRAGMA journal_mode=DELETE");
+            // The management profile verifies effective modes BEFORE writing
+            // the root. These statements are scoped/finalized before BEGIN.
+            if(management){
+                {Query q(db.get(),"PRAGMA journal_mode");require(q.row()&&q.blob(0)=="delete","management journal mode");}
+                {Query q(db.get(),"PRAGMA synchronous");require(q.row()&&q.number(0)==2,"management sync mode");}
+            }
+            Tx t(db);
             db.sql("CREATE TABLE contact_contract(id INTEGER PRIMARY KEY CHECK(id=1), manifest BLOB NOT NULL);"
              "CREATE TABLE contact_events(id INTEGER PRIMARY KEY,parent INTEGER NOT NULL,request_id BLOB UNIQUE NOT NULL,request BLOB NOT NULL,state BLOB NOT NULL,event BLOB NOT NULL,digest BLOB NOT NULL);"
              "CREATE TRIGGER contact_no_update BEFORE UPDATE ON contact_events BEGIN SELECT RAISE(ABORT,'immutable contact history'); END;"
@@ -225,9 +234,9 @@ class World {
         int fd=::open(path.toUtf8().constData(),O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600);
         require(fd>=0,"new unique contact DB required");
         require(::close(fd)==0,"reservation close failed");
-        std::unique_ptr<World> w(new World(path,false,&cfg));
+        std::unique_ptr<World> w(new World(path,false,&cfg,root!=nullptr));
         const auto rows=w->verify();
-        if(root)*root=rows.front().digest;
+        if(root){require(rows.size()==1,"management root must be newly created");*root=rows.front().digest;}
         return w;
     }
 public:
@@ -283,7 +292,7 @@ public:
             require(r.principal==admin && (r.kind=='C'||(r.kind=='R'&&r.value==0)),"foreign management query");
         }
     public:
-        enum class Finding {Committed,Confirmed,Denied,Conflict,Unknown};
+        enum class Finding {CommittedNewRow,ConfirmedOriginalRecord,Denied,Conflict,Unknown};
         struct Receipt {Finding finding;int id=0,parent=0;QByteArray digest{};};
         Fresh(Fresh&&)=default;
         Fresh(const Fresh&)=delete;
@@ -306,7 +315,7 @@ public:
                 const auto wanted=Request::from(original);
                 for(const auto& row:rows)if(row.id>1 && Request::from(row.request).key==wanted.key){
                     if(row.request!=original)return {Finding::Conflict};
-                    return {Finding::Confirmed,row.id,row.parent,row.digest};
+                    return {Finding::ConfirmedOriginalRecord,row.id,row.parent,row.digest};
                 }
                 return {Finding::Unknown}; // absence is not evidence of no commit
             } catch(...) {writeReady=false;queryAllowed=false;return {Finding::Unknown};}
@@ -326,7 +335,7 @@ public:
                 }
                 r.validate();original=r.bytes();
                 const auto row=owned->submitImpl(r,false,this);
-                const Receipt receipt{Finding::Committed,row.id,row.parent,row.digest};
+                const Receipt receipt{Finding::CommittedNewRow,row.id,row.parent,row.digest};
                 inFlight=false;writeReady=true; // only a new command may follow a normal return
                 return receipt;
             } catch(...) {
@@ -347,9 +356,6 @@ public:
         const bool read=permit->query;permit->live=false;
         QByteArray root;
         auto world=createOwned(path,cfg,&root);
-        require(sqlite3_db_readonly(world->db.get(),"main")==0,"management root not writable");
-        {Query q(world->db.get(),"PRAGMA journal_mode");require(q.row()&&q.blob(0)=="delete","management journal mode");}
-        {Query q(world->db.get(),"PRAGMA synchronous");require(q.row()&&q.number(0)==2,"management sync mode");}
         return Fresh(std::move(world),std::move(root),read);
     }
     // Legacy entry retained; never used by the new management profile.
@@ -403,8 +409,21 @@ private:
             db.poison();(void)db.rollbackNoThrow();throw;
         }
     }
-    Row submitImpl(const Request&r,bool inject,const Fresh* owner){require(!ro,"readonly contact authority");r.validate();Tx t(db);auto version=policy();auto rows=verifiedRows(version);auto&head=rows.back();
-        if(owner)owner->checkWrite(*this,rows,r);
+    Row submitImpl(const Request&r,bool inject,const Fresh* owner){require(!ro,"readonly contact authority");r.validate();Tx t(db);
+        auto view=[&](){
+            try {
+                auto version=policy();auto rows=verifiedRows(version);
+                if(owner)owner->checkWrite(*this,rows,r);
+                return std::make_pair(std::move(version),std::move(rows));
+            } catch(...) {
+                // Observed loss of integrity/owner continuity is permanent;
+                // even a clean rollback cannot restore permission to query.
+                // Stale or historical keys and append faults are below, distinct.
+                if(owner)db.poison();
+                throw;
+            }
+        }();
+        auto& version=view.first;auto& rows=view.second;auto& head=rows.back();
         for(const auto&row:rows)if(row.id>1&&version.keyOf(row)==r.key){require(!owner,"management key already recorded; read original only");require(row.request==r.bytes(),"duplicate conflict");t.commit();return row;}
         require(r.expect==head.id&&rows.size()<256,"stale contact head or event budget");auto next=version.next(head,r);append(next,r.key);
         if(inject)throw std::runtime_error("injected before contact commit");
