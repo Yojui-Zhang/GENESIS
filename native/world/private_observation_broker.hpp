@@ -24,6 +24,7 @@ struct Ticket {
     static Ticket from(const QJsonObject&j){return {j["world"].toString().toLatin1(),j["root"].toString().toLatin1(),j["session"].toString().toLatin1(),j["actor"].toString().toLatin1(),j["body"].toString().toLatin1(),j["source_digest"].toString().toLatin1(),j["branch"].toInt(),j["grant"].toInt(),j["source"].toInt()};}
 };
 class Probe {
+    friend class IntentWire; // Isolated P1 transport experiment, no world access.
     QProcess p;Recorder&r;QString session;int pid_=0;QByteArray arriving,leaving;bool closed=false;
     void send(const QByteArray&raw){require(p.state()==QProcess::Running&&p.write(raw)==raw.size()&&(!p.bytesToWrite()||p.waitForBytesWritten(3000)),"probe wire write");arriving+=raw;}
     QByteArray receive(int n){QByteArray out;while(out.size()<n){if(!p.bytesAvailable())require(p.waitForReadyRead(3000),"probe wire read");out+=p.read(n-out.size());}leaving+=out;return out;}
