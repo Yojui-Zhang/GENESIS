@@ -4,6 +4,7 @@
 
 | 來源與原判斷 | 採用範圍與理由 | 何時值得再查 |
 |---|---|---|
+| [SQLite 檔案鎖 §2.2](https://www.sqlite.org/howtocorrupt.html) · [交易](https://www.sqlite.org/lang_transaction.html) · [Dot 857cfda](https://github.com/Yojui-Zhang/GENESIS/blob/857cfdad89a0faa0a67cbf05e31c64ad39ad94db/docs/I1_V1_ADMISSION_RETURN.md) | 不由 SQLite 之外另開、讀取及關閉活庫檔案。採單一連線的邏輯快照。這不證明既有試件曾損壞 | 實庫准入前查 VFS、讀取時點、原始欄位型別與失敗清理。其餘來源與限制見 Dot 原件 |
 | [P1 交易設計反方](I1_AUTHORITY.md#p1-版本分派與反方) · Gemini Neon Medium | 採用鎖內重驗、共用列函式與建庫身分風險。持有舊檔描述符不證明後續按路徑開啟的檔案相同 | 取得建庫與故障設計後再審，不以模型意見代替實測 |
 | [Dot 封版索引](https://github.com/Yojui-Zhang/GENESIS/blob/f8068ac6bf024050fa9d3cc67c905bcc08aaec0e/research/i1_review_index/README.md) SRC-N01、SRC-A02 | 六個來源依 Dot 元資料審查均未准入，未下載。優先保留 PACE、Bath 線索 | PACE 有事件清單、原始時鐘和失敗分母，或 Bath 釐清 5／6 路徑及張力與形態可用時序後，另審元資料。其餘四案見索引，不重試受限介面 |
 | [Qwen3 Embedding](REUSE.md)、[Qwen4、llama.cpp](../TRAINING.md) | 前者限檢索候選，語意近似不足以決定相反操作。後者查離線教師流程，不綁正式運行 | 有未見指令、反向編輯與同成本基線 |
