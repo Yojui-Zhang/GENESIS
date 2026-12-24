@@ -1,0 +1,170 @@
+#pragma once
+// Opt-in E0/E1 two-body native authority. No Gravity60 format changes, no actor access to audit rows.
+#include "history.hpp"
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QRegularExpression>
+#include <fcntl.h>
+#include <unistd.h>
+#include <limits>
+#include <vector>
+#include <algorithm>
+
+namespace axial_contact {
+using sandbox::require;
+using sandbox::Query;
+using sandbox::hash;
+constexpr double eps=1e-10;
+inline constexpr int lastTick=120;
+inline const QByteArray codec="genesis.axial-contact.si60.v1";
+inline const QByteArray actor="private-A", admin="operator", sensor="A.rail-encoder.mm";
+inline QByteArray blob(const std::initializer_list<QByteArray>& xs){
+    QByteArray out;QDataStream s(&out,QIODevice::WriteOnly); for(const auto&x:xs)s<<x;return out;
+}
+inline QByteArray num(int n){return QByteArray::number(n);}
+inline bool safe(const QByteArray&s){return QRegularExpression(QStringLiteral("^[A-Za-z0-9_.-]{1,64}$")).match(QString::fromLatin1(s)).hasMatch();}
+struct Config {
+    QByteArray world;
+    int massB=1,e2=2,gapMm=105;
+    double restitution()const{return e2*.5;}
+    void check()const{require(safe(world)&&(massB==1||massB==3)&&(e2==1||e2==2)&&(gapMm==0||gapMm==100||gapMm==105),"unsupported registered sphere manifest");}
+    QByteArray bytes()const{
+        check();QByteArray b;QDataStream o(&b,QIODevice::WriteOnly);
+        o<<codec<<world<<QByteArray("sphere:.5m;author-defined-mass;frictionless-axial;A=1kg")<<qint32(massB)<<qint32(e2)<<qint32(gapMm);return b;
+    }
+    static Config from(const QByteArray&b){
+        QDataStream in(b);QByteArray c,w,material; qint32 m=0,e=0,g=0;in>>c>>w>>material>>m>>e>>g;
+        Config v{w,m,e,g};require(in.status()==QDataStream::Ok&&c==codec&&v.bytes()==b,"bad world registration");return v;
+    }
+};
+struct State {
+    int tick=0,externalJ=0,contacts=0;
+    bool grant=true;
+    double a=0,b=1.105,va=0,vb=0,work=0,loss=0,contactTime=-1,contactJ=0;
+    QByteArray bytes()const{QByteArray out;QDataStream s(&out,QIODevice::WriteOnly);s<<qint32(tick)<<qint32(externalJ)<<qint32(contacts)<<grant<<a<<b<<va<<vb<<work<<loss<<contactTime<<contactJ;return out;}
+};
+inline State initial(const Config&c){c.check();State s;s.b=1.+c.gapMm/1000.;return s;}
+inline double energy(const State&s,const Config&c){return .5*(s.va*s.va+c.massB*s.vb*s.vb);}
+inline double momentum(const State&s,const Config&c){return s.va+c.massB*s.vb;}
+inline void check(const State&s,const Config&c){
+    for(double x:{s.a,s.b,s.va,s.vb,s.work,s.loss,s.contactTime,s.contactJ})require(std::isfinite(x),"nonfinite physical state");
+    require(s.tick>=0&&s.tick<=lastTick&&(s.externalJ==-1||s.externalJ==0||s.externalJ==1)&&s.contacts>=0&&s.contacts<=1,"state domain");
+    require(s.b-s.a>=1.-eps&&s.loss>=-eps&&s.work>=-eps,"penetration or negative work/loss");
+    require(std::abs(momentum(s,c)-s.externalJ)<=eps&&std::abs(energy(s,c)+s.loss-s.work)<=eps,"momentum/energy closure");
+    require((s.contacts==0&&s.contactTime==-1&&s.contactJ==0&&s.loss==0)||(s.contacts==1&&s.contactTime>=0&&s.contactTime<=s.tick/60.+eps&&s.contactJ>0),"unbound contact event");
+}
+struct Request {
+    QByteArray principal,key;char kind='C';int expect=0,value=0;
+    QByteArray bytes()const{QByteArray out;QDataStream d(&out,QIODevice::WriteOnly);d<<principal<<key<<QByteArray(1,kind)<<qint32(expect)<<qint32(value);return out;}
+    static Request from(const QByteArray&b){QDataStream in(b);Request r;QByteArray k;qint32 p=0,v=0;in>>r.principal>>r.key>>k>>p>>v;require(in.status()==QDataStream::Ok&&k.size()==1,"bad typed request");r.kind=k[0];r.expect=p;r.value=v;require(r.bytes()==b,"noncanonical request");return r;}
+    void validate()const{require(safe(key)&&key!="root"&&expect>=1,"bad request id/parent");require(((kind=='J'&&principal==actor)||((kind=='C'||kind=='R')&&principal==admin)),"wrong authority scope");}
+};
+inline State transition(const Config&c,const State&old,const Request&r){
+    check(old,c);r.validate();State s=old;
+    if(r.kind=='J'){
+        require(old.tick==0&&old.externalJ==0&&(r.value==-1||r.value==1),"unsupported impulse");
+        s.externalJ=r.value;s.va+=r.value;s.work+=energy(s,c)-energy(old,c);
+    }else if(r.kind=='R'){
+        // Explicit trusted R/authorization event; a sensor read never changes this grant or W.
+        require(old.grant&&r.value==0,"invalid grant revocation");s.grant=false;
+    }else{
+        require(r.kind=='C'&&r.value>old.tick&&r.value<=lastTick,"unsupported advance");
+        double dt=(r.value-old.tick)/60.,closing=s.va-s.vb,gap=s.b-s.a-1.;
+        if(closing>0&&gap<=closing*dt+eps){
+            require(s.contacts==0&&gap>=-eps,"second/invalid impact");
+            double t=gap/closing;require(t>=-eps&&t<=dt+eps,"impact time outside segment");
+            t=std::max(0.,std::min(dt,t));s.a+=s.va*t;s.b+=s.vb*t;
+            require(std::abs((s.b-s.a)-1.)<=eps,"unresolved contact gap");
+            double before=energy(s,c),j=(1.+c.restitution())*closing/(1.+1./c.massB);
+            s.va-=j;s.vb+=j/c.massB;s.contacts=1;s.contactTime=old.tick/60.+t;s.contactJ=j;
+            double dissipated=before-energy(s,c);require(dissipated>=-eps,"collision creates energy");s.loss+=dissipated;
+            require(std::abs((s.vb-s.va)-c.restitution()*closing)<=eps,"restitution mismatch");dt-=t;
+        }
+        s.a+=s.va*dt;s.b+=s.vb*dt;s.tick=r.value;
+    }
+    check(s,c);return s;
+}
+inline QJsonObject physical(const State&s,const Config&c){return {{"tick",s.tick},{"x_A_m",s.a},{"x_B_m",s.b},{"v_A_m_s",s.va},{"v_B_m_s",s.vb},{"external_J_N_s",s.externalJ},{"external_work_J",s.work},{"momentum_kg_m_s",momentum(s,c)},{"kinetic_J",energy(s,c)},{"loss_J",s.loss},{"contact_count",s.contacts},{"last_contact_s",s.contactTime},{"last_contact_J_B_N_s",s.contactJ},{"sensor_grant",s.grant}};}
+inline QByteArray event(const State&p,const State&s,const Request&r){
+    // Separate physical and administrative deltas; old J is not a new impact.
+    QJsonObject j{{"kind",QString(QChar(r.kind))},{"tick_before",p.tick},{"tick_after",s.tick},
+      {"external_J_A_N_s",r.kind=='J'?r.value:0},{"work_change_J",s.work-p.work},
+      {"loss_change_J",s.loss-p.loss},{"sensor_revoked",p.grant&&!s.grant}};
+    if(s.contacts>p.contacts){j["contact"]=QJsonObject{{"part_A","A/body"},{"part_B","B/body"},{"normal_A_to_B_x",1},{"time_s",s.contactTime},{"J_A_N_s",-s.contactJ},{"J_B_N_s",s.contactJ}};}
+    else j["contact"]=QJsonValue::Null;
+    return QJsonDocument(j).toJson(QJsonDocument::Compact);
+}
+struct Row {int id=0,parent=0;State state;QByteArray request,event,digest;};
+class Db {
+    std::unique_ptr<sqlite3,decltype(&sqlite3_close)> h{nullptr,sqlite3_close};
+public:
+    explicit Db(const QString&path,bool readOnly){sqlite3*p=nullptr;int r=sqlite3_open_v2(path.toUtf8(),&p,readOnly?SQLITE_OPEN_READONLY:SQLITE_OPEN_READWRITE,nullptr);h.reset(p);require(r==SQLITE_OK,"contact database open");sqlite3_busy_timeout(p,1000);}
+    sqlite3*get()const{return h.get();}
+    void sql(const char*s){require(sqlite3_exec(get(),s,nullptr,nullptr,nullptr)==SQLITE_OK,"contact transaction failed");}
+};
+class Tx {
+    Db&d;bool committed=false;
+public:
+    explicit Tx(Db&db):d(db){d.sql("BEGIN IMMEDIATE");}
+    void commit(){d.sql("COMMIT");committed=true;}
+    ~Tx(){if(!committed)sqlite3_exec(d.get(),"ROLLBACK",nullptr,nullptr,nullptr);}
+};
+class World {
+    Db db;Config cfg;bool ro;
+    static QByteArray digest(const Config&c,int id,int parent,const QByteArray&prev,const State&s,const QByteArray&r,const QByteArray&e){return hash(blob({c.bytes(),num(id),num(parent),prev,s.bytes(),r,e}));}
+    void append(const Row&row,const QByteArray&key){Query q(db.get(),"INSERT INTO contact_events VALUES(?,?,?,?,?,?,?)");q.bind(1,row.id);q.bind(2,row.parent);q.bind(3,key);q.bind(4,row.request);q.bind(5,row.state.bytes());q.bind(6,row.event);q.bind(7,row.digest);q.row();}
+    explicit World(const QString&path,bool readOnly,Config*newcfg):db(path,readOnly),ro(readOnly){
+        if(newcfg){require(!readOnly,"create readonly");cfg=*newcfg;cfg.check();db.sql("PRAGMA synchronous=FULL; PRAGMA journal_mode=DELETE");Tx t(db);
+            db.sql("CREATE TABLE contact_contract(id INTEGER PRIMARY KEY CHECK(id=1), manifest BLOB NOT NULL);"
+             "CREATE TABLE contact_events(id INTEGER PRIMARY KEY,parent INTEGER NOT NULL,request_id BLOB UNIQUE NOT NULL,request BLOB NOT NULL,state BLOB NOT NULL,event BLOB NOT NULL,digest BLOB NOT NULL);"
+             "CREATE TRIGGER contact_no_update BEFORE UPDATE ON contact_events BEGIN SELECT RAISE(ABORT,'immutable contact history'); END;"
+             "CREATE TRIGGER contact_no_delete BEFORE DELETE ON contact_events BEGIN SELECT RAISE(ABORT,'immutable contact history'); END;"
+             "CREATE TRIGGER contact_no_override BEFORE UPDATE ON contact_contract BEGIN SELECT RAISE(ABORT,'immutable registry'); END;"
+             "CREATE TRIGGER contact_no_remove BEFORE DELETE ON contact_contract BEGIN SELECT RAISE(ABORT,'immutable registry'); END;"
+             // Empty compatibility trap: Gravity60 must never become a parallel writer on this new W.
+             "CREATE TABLE history(id INTEGER PRIMARY KEY,parent INTEGER,branch INTEGER,state BLOB,request BLOB UNIQUE,payload BLOB,digest BLOB);"
+             "CREATE TRIGGER reject_legacy_writer BEFORE INSERT ON history BEGIN SELECT RAISE(ABORT,'contact codec only'); END;");
+            Query m(db.get(),"INSERT INTO contact_contract VALUES(1,?)");m.bind(1,cfg.bytes());m.row();Row root;root.id=1;root.state=initial(cfg);root.request="root";root.event="root";root.digest=digest(cfg,1,0,{},root.state,root.request,root.event);append(root,"root");t.commit();
+        }else{Query q(db.get(),"SELECT manifest FROM contact_contract WHERE id=1");require(q.row(),"not a contact authority");cfg=Config::from(q.blob(0));verify();if(!ro)db.sql("PRAGMA synchronous=FULL");}
+    }
+public:
+    World(const QString&path,bool readOnly):World(path,readOnly,nullptr){}
+    static void create(const QString&path,Config cfg){cfg.check();int fd=::open(path.toUtf8().constData(),O_CREAT|O_EXCL|O_RDWR|O_NOFOLLOW,0600);require(fd>=0,"new unique contact DB required");::close(fd);World w(path,false,&cfg);w.verify();}
+    const Config&config()const{return cfg;}
+    std::vector<Row> verify()const{
+        Query meta(db.get(),"SELECT count(*) FROM history");require(meta.row()&&meta.number(0)==0,"parallel legacy writer");
+        Query fence(db.get(),"SELECT sql FROM sqlite_master WHERE name='reject_legacy_writer'");require(fence.row()&&fence.blob(0)=="CREATE TRIGGER reject_legacy_writer BEFORE INSERT ON history BEGIN SELECT RAISE(ABORT,'contact codec only'); END","legacy fence missing");
+        Query q(db.get(),"SELECT id,parent,request_id,request,state,event,digest FROM contact_events ORDER BY id");std::vector<Row> rows;
+        while(q.row()){
+            require(rows.size()<256,"contact event resource cap");
+            Row r;r.id=int(q.number(0));r.parent=int(q.number(1));QByteArray key=q.blob(2);r.request=q.blob(3);r.event=q.blob(5);r.digest=q.blob(6);
+            require(r.id==int(rows.size()+1)&&r.parent==r.id-1,"broken contact parent");
+            QByteArray prior;
+            if(rows.empty()){r.state=initial(cfg);require(key=="root"&&r.request=="root"&&r.event=="root","bad contact root");}
+            else{const auto&p=rows.back();prior=p.digest;auto request=Request::from(r.request);require(request.key==key&&request.expect==p.id,"unbound request");r.state=transition(cfg,p.state,request);require(r.event==event(p.state,r.state,request),"contact receipt drift");}
+            require(q.blob(4)==r.state.bytes()&&r.digest==digest(cfg,r.id,r.parent,prior,r.state,r.request,r.event),"contact history drift");rows.push_back(r);
+        }
+        require(!rows.empty(),"missing contact root");return rows;
+    }
+    Row submit(const Request&r,bool inject=false){require(!ro,"readonly contact authority");r.validate();Tx t(db);auto rows=verify();auto&head=rows.back();
+        for(const auto&row:rows)if(row.id>1&&Request::from(row.request).key==r.key){require(row.request==r.bytes(),"duplicate conflict");t.commit();return row;}
+        require(r.expect==head.id&&rows.size()<256,"stale contact head or event budget");Row next;next.id=head.id+1;next.parent=head.id;next.request=r.bytes();next.state=transition(cfg,head.state,r);next.event=event(head.state,next.state,r);next.digest=digest(cfg,next.id,next.parent,head.digest,next.state,next.request,next.event);append(next,r.key);
+        if(inject)throw std::runtime_error("injected before contact commit");
+        t.commit();return next;
+    }
+    QByteArray observe(const QByteArray&principal,int current,int source)const{
+        // Pure read: return only scoped encoder sample packet. No contact receipt, true velocity, flags, world identifiers or learning.
+        if(principal!=actor)return QByteArray(1,char(3));
+        auto rows=verify();auto&head=rows.back();
+        if(current!=head.id||source<1||source>current||!head.state.grant)return QByteArray(1,char(3));
+        const auto&sample=rows.at(size_t(source-1)).state;
+        if(!sample.grant||sample.tick+1>head.state.tick||std::abs(sample.a)>2.)return QByteArray(1,char(2));
+        auto mm=std::lround(sample.a*1000.);require(mm>=-2000&&mm<=2000,"invalid encoder range");QByteArray out(1,char(1));QByteArray value;QDataStream s(&value,QIODevice::WriteOnly);s<<qint16(mm)<<quint16(sample.tick)<<quint16(sample.tick+1);return out+value;
+    }
+    QJsonObject audit()const{
+        auto rows=verify();QJsonArray list;for(const auto&r:rows){QJsonObject j{{"revision",r.id},{"parent",r.parent},{"digest",QString::fromLatin1(r.digest)},{"state",physical(r.state,cfg)}};if(r.id>1){auto req=Request::from(r.request);j["request_id"]=QString::fromLatin1(req.key);j["event"]=QJsonDocument::fromJson(r.event).object();}else j["event"]="root";list.append(j);}
+        return {{"codec",QString::fromLatin1(codec)},{"world",QString::fromLatin1(cfg.world)},{"mass_A_kg",1},{"mass_B_kg",cfg.massB},{"restitution",cfg.restitution()},{"radius_m",.5},{"rows",list}};
+    }
+};
+} // namespace axial_contact

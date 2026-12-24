@@ -1,0 +1,401 @@
+{
+  "artifact_count": 19,
+  "by_operation": {
+    "advance": 24,
+    "audit": 36,
+    "impulse": 14,
+    "init": 10,
+    "legacy-init": 1,
+    "legacy-probe": 1,
+    "observe": 18,
+    "revoke": 3
+  },
+  "commands": 107,
+  "custody_local_directory": "runs/i1-native-contact-7792ac3-qx26qW",
+  "file_byte_sum": 512753,
+  "frozen_implementation_diff_sha256": "79fbb228fcaec9fc57e1b9da454fe5028241b63abe7e035e0c0bdeafb3f4cf53",
+  "intended_nonzero_returns": [
+    {
+      "db": "authority.db",
+      "operation": "impulse",
+      "reason": "injected before contact commit"
+    },
+    {
+      "db": "authority.db",
+      "operation": "impulse",
+      "reason": "wrong authority scope"
+    },
+    {
+      "db": "authority.db",
+      "operation": "impulse",
+      "reason": "duplicate conflict"
+    },
+    {
+      "db": "authority.db",
+      "operation": "advance",
+      "reason": "stale contact head or event budget"
+    },
+    {
+      "db": "authority.db",
+      "operation": "revoke",
+      "reason": "wrong authority scope"
+    },
+    {
+      "db": "authority.db",
+      "operation": "impulse",
+      "reason": "unsupported impulse"
+    },
+    {
+      "db": "authority.db",
+      "operation": "legacy-probe",
+      "reason": "database step failed"
+    },
+    {
+      "db": "fresh-legacy.db",
+      "operation": "audit",
+      "reason": "prepare failed"
+    },
+    {
+      "db": "fresh-legacy.db",
+      "operation": "advance",
+      "reason": "prepare failed"
+    }
+  ],
+  "items": [
+    {
+      "bytes": 0,
+      "relative": "build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 216,
+      "relative": "engineering.log",
+      "sha256": "6b85581239f3526a52f6136d1beb54af92a6a0c61b5fd1e061a8be14fc646c79"
+    },
+    {
+      "bytes": 108488,
+      "relative": "native",
+      "sha256": "7266d01073ce966d6af463de55a6da76268b1c37b247a626081210c162a924ce"
+    },
+    {
+      "bytes": 28136,
+      "relative": "reference",
+      "sha256": "9b53da423bd7c7b9e82052e6643715f255dfb50b1d614558efa90d64c452c53a"
+    },
+    {
+      "bytes": 0,
+      "relative": "reference-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 963,
+      "relative": "reference.log",
+      "sha256": "016cbd45d5e5c7316a7e7b1aaae9d6b467bf5a97c92ad59df4b14f682f8dfc7d"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/allheavy.db",
+      "sha256": "2bd615a5280fc17cf8b11e5fdb1fe08ede5da191280558f3d0063dbcc1cc1829"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/authority.db",
+      "sha256": "db892eddbd135086ade8a8127d57432d61c47fc82b63afdec18877a14e7e55bd"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/away.db",
+      "sha256": "a5e6c39f932bafae1c12f02349f0898bdf82dbf07cfb285886adc7f61fbd2a8e"
+    },
+    {
+      "bytes": 115684,
+      "relative": "run/commands.json",
+      "sha256": "d65d4ecd5651600137968ea8e6daa9b196fe5328675d34c2ccd1f8d85566709e"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/end.db",
+      "sha256": "1e2b5ef9e5533db25d9ab94eb93f69ce3d98551b65005c5dd6666fc7bba75313"
+    },
+    {
+      "bytes": 12288,
+      "relative": "run/fresh-legacy.db",
+      "sha256": "6a554fa246018f24a58585f2f8fb1375d8c89da005eae0e11475e27f22e87b33"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/loss.db",
+      "sha256": "a39cdda1db7abe1e6dad8523d982235bc439fc6adc8c9c5593e00757bd31016e"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/no.db",
+      "sha256": "a2baf29df9321d7f89971cdbec73330483d2c877071d906aa15bbf18a268dcfc"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/touch-away.db",
+      "sha256": "b80c25b16e01781bf5b18c79b2f9449c6e87d91699b5ac91e37411fa2581078f"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/touch-in.db",
+      "sha256": "b3ff86b47e95e8809b7d9a915ac3b1432b0c4669daaa6234608229ab24960d81"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/twin1.db",
+      "sha256": "c30ea8317e25ceb411b203619d0d24eb2ba57f517609e1d22476c52f7a75c31e"
+    },
+    {
+      "bytes": 24576,
+      "relative": "run/twin3.db",
+      "sha256": "a6979a5c595fe1650a3c334437752c6ed0c242c0bff8b4430499b2604cd8ec66"
+    },
+    {
+      "bytes": 1218,
+      "relative": "time.txt",
+      "sha256": "1aa065e6d04ca972cab7895a3ecdff5ec0af2c93141810e5dde1675d2599f334"
+    }
+  ],
+  "observation_status_hex": {
+    "01": 9,
+    "02": 3,
+    "03": 6
+  },
+  "prereg_commit": "7792ac372d9e64f3555ed758aab4f42554d08e78",
+  "reference": {
+    "cases": 8,
+    "max_momentum_residual_kg_m_s": 1.5436501588084184e-07,
+    "soft-contact_not_hard_sphere": true,
+    "successful": 8,
+    "version": "3.17.0"
+  },
+  "return_codes": {
+    "0": 98,
+    "1": 9
+  },
+  "schema": "I1-native-contact-engineering-custody-v1",
+  "scope": "E0/E1 native synthetic world engineering: physical commit, replay and trusted operator historical snapshot packet projection/release gate only. No actual acquired sensor event, queue/dispatch, actor privacy/cross-root security, learning, physical-world measurement, G2 promotion or formal I1/I2.",
+  "single_authorized_engineering_return": {
+    "cpu_affinity_count": 1,
+    "exit": 0,
+    "formal_runs": 0,
+    "max_rss_KiB": 280640,
+    "old_replays": 0,
+    "total_temp_directory_bytes": 520945,
+    "wall_seconds": 4.73
+  },
+  "world_final_aggregates": [
+    {
+      "committed_revisions": 4,
+      "db": "allheavy.db",
+      "head_digest": "6d570dcf9bf772b0ef199931965ef2f30f5566fb38f52e8c7b7392e1c7e03382",
+      "last_state": {
+        "contact_count": 1,
+        "external_J_N_s": 1,
+        "external_work_J": 0.5,
+        "kinetic_J": 0.5,
+        "last_contact_J_B_N_s": 1.5,
+        "last_contact_s": 0.10499999999999998,
+        "loss_J": 0,
+        "momentum_kg_m_s": 1,
+        "sensor_grant": true,
+        "tick": 12,
+        "v_A_m_s": -0.5,
+        "v_B_m_s": 0.5,
+        "x_A_m": 0.05749999999999998,
+        "x_B_m": 1.1524999999999999
+      }
+    },
+    {
+      "committed_revisions": 3,
+      "db": "authority.db",
+      "head_digest": "88b43f2e6881ca91ffb6660d9d66d9721c241a59e0bb0d63394e293dae425ea3",
+      "last_state": {
+        "contact_count": 1,
+        "external_J_N_s": 1,
+        "external_work_J": 0.5,
+        "kinetic_J": 0.5,
+        "last_contact_J_B_N_s": 1,
+        "last_contact_s": 0.10499999999999998,
+        "loss_J": 0,
+        "momentum_kg_m_s": 1,
+        "sensor_grant": true,
+        "tick": 12,
+        "v_A_m_s": 0,
+        "v_B_m_s": 1,
+        "x_A_m": 0.10499999999999998,
+        "x_B_m": 1.2
+      }
+    },
+    {
+      "committed_revisions": 3,
+      "db": "away.db",
+      "head_digest": "abd6aef5ff1916b05db2e0c9e1283f256f739acce43ed62f9ed3f0b0f35b74ab",
+      "last_state": {
+        "contact_count": 0,
+        "external_J_N_s": -1,
+        "external_work_J": 0.5,
+        "kinetic_J": 0.5,
+        "last_contact_J_B_N_s": 0,
+        "last_contact_s": -1,
+        "loss_J": 0,
+        "momentum_kg_m_s": -1,
+        "sensor_grant": true,
+        "tick": 12,
+        "v_A_m_s": -1,
+        "v_B_m_s": 0,
+        "x_A_m": -0.2,
+        "x_B_m": 1.105
+      }
+    },
+    {
+      "committed_revisions": 4,
+      "db": "end.db",
+      "head_digest": "8e265bce107b2dbaff3e6a4e7354a6db58ea3f8e01a0d3e797edf79aadd00704",
+      "last_state": {
+        "contact_count": 1,
+        "external_J_N_s": 1,
+        "external_work_J": 0.5,
+        "kinetic_J": 0.5,
+        "last_contact_J_B_N_s": 1,
+        "last_contact_s": 0.1,
+        "loss_J": 0,
+        "momentum_kg_m_s": 1,
+        "sensor_grant": true,
+        "tick": 12,
+        "v_A_m_s": 0,
+        "v_B_m_s": 1,
+        "x_A_m": 0.1,
+        "x_B_m": 1.2000000000000002
+      }
+    },
+    {
+      "committed_revisions": 3,
+      "db": "loss.db",
+      "head_digest": "e8bbb405243f5915d66c0417ccdb5fbb771702e81c1cca95ec14ecda55c29778",
+      "last_state": {
+        "contact_count": 1,
+        "external_J_N_s": 1,
+        "external_work_J": 0.5,
+        "kinetic_J": 0.21875,
+        "last_contact_J_B_N_s": 1.125,
+        "last_contact_s": 0.10499999999999998,
+        "loss_J": 0.28125,
+        "momentum_kg_m_s": 1,
+        "sensor_grant": true,
+        "tick": 12,
+        "v_A_m_s": -0.125,
+        "v_B_m_s": 0.375,
+        "x_A_m": 0.09312499999999999,
+        "x_B_m": 1.140625
+      }
+    },
+    {
+      "committed_revisions": 2,
+      "db": "no.db",
+      "head_digest": "38efbfa06f51257ff03d7cbc3281912ad01182f1073f55848319d7a85a16169a",
+      "last_state": {
+        "contact_count": 0,
+        "external_J_N_s": 0,
+        "external_work_J": 0,
+        "kinetic_J": 0,
+        "last_contact_J_B_N_s": 0,
+        "last_contact_s": -1,
+        "loss_J": 0,
+        "momentum_kg_m_s": 0,
+        "sensor_grant": true,
+        "tick": 12,
+        "v_A_m_s": 0,
+        "v_B_m_s": 0,
+        "x_A_m": 0,
+        "x_B_m": 1.105
+      }
+    },
+    {
+      "committed_revisions": 4,
+      "db": "touch-away.db",
+      "head_digest": "6fba3ff960ed13ec2c393ff106277bed39c1d7f00017af8460f9aa15cbcb9ab9",
+      "last_state": {
+        "contact_count": 0,
+        "external_J_N_s": -1,
+        "external_work_J": 0.5,
+        "kinetic_J": 0.5,
+        "last_contact_J_B_N_s": 0,
+        "last_contact_s": -1,
+        "loss_J": 0,
+        "momentum_kg_m_s": -1,
+        "sensor_grant": true,
+        "tick": 12,
+        "v_A_m_s": -1,
+        "v_B_m_s": 0,
+        "x_A_m": -0.19999999999999998,
+        "x_B_m": 1
+      }
+    },
+    {
+      "committed_revisions": 4,
+      "db": "touch-in.db",
+      "head_digest": "f1e94736afcf74ca1667f4985bdda4dac7cd63215631434c256407b69202ffcb",
+      "last_state": {
+        "contact_count": 1,
+        "external_J_N_s": 1,
+        "external_work_J": 0.5,
+        "kinetic_J": 0.5,
+        "last_contact_J_B_N_s": 1.5,
+        "last_contact_s": 0,
+        "loss_J": 0,
+        "momentum_kg_m_s": 1,
+        "sensor_grant": true,
+        "tick": 12,
+        "v_A_m_s": -0.5,
+        "v_B_m_s": 0.5,
+        "x_A_m": -0.09999999999999999,
+        "x_B_m": 1.0999999999999999
+      }
+    },
+    {
+      "committed_revisions": 8,
+      "db": "twin1.db",
+      "head_digest": "b9880374691e079001c419eab42e1eb9b27cf6c3c06ff126d30f4d4b0cc5e730",
+      "last_state": {
+        "contact_count": 1,
+        "external_J_N_s": 1,
+        "external_work_J": 0.5,
+        "kinetic_J": 0.5,
+        "last_contact_J_B_N_s": 1,
+        "last_contact_s": 0.1049999999999999,
+        "loss_J": 0,
+        "momentum_kg_m_s": 1,
+        "sensor_grant": false,
+        "tick": 12,
+        "v_A_m_s": 0,
+        "v_B_m_s": 1,
+        "x_A_m": 0.10499999999999989,
+        "x_B_m": 1.2
+      }
+    },
+    {
+      "committed_revisions": 8,
+      "db": "twin3.db",
+      "head_digest": "337b4abd59e9ac05e39a4f3af5d3eecec83979c244ed56c26af697bc3471919a",
+      "last_state": {
+        "contact_count": 1,
+        "external_J_N_s": 1,
+        "external_work_J": 0.5,
+        "kinetic_J": 0.5,
+        "last_contact_J_B_N_s": 1.5,
+        "last_contact_s": 0.1049999999999999,
+        "loss_J": 0,
+        "momentum_kg_m_s": 1,
+        "sensor_grant": false,
+        "tick": 12,
+        "v_A_m_s": -0.5,
+        "v_B_m_s": 0.5,
+        "x_A_m": 0.05749999999999983,
+        "x_B_m": 1.1525
+      }
+    }
+  ]
+}

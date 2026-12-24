@@ -2,6 +2,8 @@
 
 **Dot 本班已交回：I1 沒有可准入的新實驗。** [來源、原生介面、反例與最小解除條件](docs/I1_EVIDENCE_ADMISSION.md)。`dot/i1-evidence` 保留本班獨立紀錄；無新的真實依賴不要依下方歷史接班步驟重開，也不回到 M05。 先讀 [AGENTS](AGENTS.md)、[唯一排程的 Dot 本班](PROJECT_PLAN.md#dot-本班--i1-私有記憶的增量價值)、[AL-1.4](docs/ARCHITECTURE_LOCK.md) §5–6、§9–10 和 [MAB-1.1](docs/REQUIREMENTS.md)。工程交付依 [CONTRIBUTING](CONTRIBUTING.md)。
 
+**子研發處有限前置回條（2026-12-24）**　[單權威雙體接觸工程](docs/I1_NATIVE_CONTACT_RETURN.md) 附原生實作、一次限定工程收據與停損。物理結果與可信 CLI 純歷史投影封包已驗；實際感測取得／派送及真正 actor 私有／跨世界權限不全，維持 PRIVATE_AUTHORITY_HOLD，I1/I2 正式狀態不變。子研發處不是上級統整中控，本回條未批准正式採納、合併、持出或推進下一階段。
+
 **起點**　公開研究基準 `2a9e683`，交接文件另有提交。I1 尚未通過。E18 已抽出作有界對照，已驗防重複與預測目標時窗。[喚醒成本](docs/WAKE_COST.md)只證單流成本，[工況重疊](docs/HYDRAULIC_SPLIT.md)只證切分差異，[EVTEC](docs/EV_SOURCE.md)只見索引，未准入主評。舊 Dot 分支 `dot/i1-first-mind` 保留在 `87a959d`，詳見[收件裁決](RESEARCH_HISTORY.md)。不要續接舊分支或把舊交班指示當成當期工作。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
