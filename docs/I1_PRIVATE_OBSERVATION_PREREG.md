@@ -26,3 +26,51 @@
 ## 3. 預算、停止線與交回
 
 建議在雙獨立覆核與子研發處內部另裁後凍實：1 本機 CPU、建置+矩陣≤120 s，單程序≤512 MiB，新 raw 結果≤16 MiB，沒有 GPU、下載、新依賴、第二主機或大型訓練；無新正式主評/holdout，無舊實驗 replay。用獨立 fresh 目錄，單次 frozen 工程執行，遇任何未預期早送、wrong scope、重送、遺漏、W/K/B副作用、回滾 capture、資料補抓、超限或 ACK 不全即停，保留第一件失敗或未執。若問能否進真正 I1，須另案核真正自然同當下合法封包、不同舊史與新後果、強解析對照及上級主控准入；本輪工程即使全過亦不是 I1/I2、First Mind、First Genesis、G5 私有記憶或 E2 真硬體證據。只有子研發處可建議交回，統整中控裁決正式採納/合併。原接觸、EV/R6、全部舊 HOLD 不改，Git 只推專屬分支與匿名收據，不推原始 DB 或憑證。
+
+## 附錄 A｜執行前唯一硬矩陣（細化，不加根/試驗/權限）
+
+**固定事件、狀態、封包與分母。** 每筆 W root 從 id1、tick0 開始，分支1。四個世界 registration 名 `transport-A`、`transport-B`、`transport-C`、`transport-D`，各不同 root；可信 session `A1`/`B1`/`C1`/`D1`/`D2`，grant generation 起1撤後2；owner/body 固定 literal `private-A`/`A/body`。Ticket 以 pending 當次真 source revision/digest 封存（slot empty 可在 scope 合法後回 `EMPTY`，不得再交舊資料），不給 actor。狀態名 `CAPTURE`/`DROP_FULL`/`MISS_TICK`/`NONE`/`HISTORICAL`/`ROLLBACK_NO_CAPTURE`/`REVOKE_LOST`/`RESTART_LOST`、poll disposition `DELIVER`/`EARLY`/`EMPTY`/`SKIP_NO_WAKE`/`DENY_SCOPE`/`DENY_SOURCE`/`DENY_REVOKED`。只有 `DELIVER` 寫真 actor stdin；其它皆0 bytes。如與表不符即停止，記所有剩餘未執，不重新擴域或調整預期。
+
+### A/B（各獨立且同命令，兩 supervisor 位於同一受託控制程序可交換真票）
+
+|序|實際動作（A/B各一次，除特註）|結果/承諾|
+|---|---|---|
+|1|兩人真 boot，root tick0，session A1/B1；相同 `I` 命令|各啟動 ready 1B，stdin `I`1B，native input probe 回 `J`+big-endian int16(1) 共3B；supervisor核字節後真 J@rev2、tick0，NONE；沒有學習|
+|2|Advance5 (`a5`,parent2)|rev3,t5；CAPTURE 一包 `OK,83,5,6`|
+|3|poll 自己現票 t5|EARLY；0 actor bytes|
+|4|Advance6 (`a6`,parent3)；自己 poll t6；再 poll 同票|rev4,t6 NONE；DELIVER `D`+`OK,83,5,6`+dispatch6 共10B，真 ACK echo10B；第二次 EMPTY，0 actor bytes|
+|5|Advance10 (`a10`,parent4)|rev5,t10 CAPTURE A=`OK,117,10,11`、B=`OK,92,10,11`；此時保存兩份由 supervisor 產生的實票|
+|6|實票 A/B 互換各 poll 一次|均 DENY_SCOPE；0 actor bytes，pending 不變|
+|7|僅 A，從其真 pending 票各單改一欄、9次 poll；先後固定 world=`foreign-display`、root=`foreign-root`、branch=2、actor=`private-B`、body=`B/body`、session=`foreign-session`、grant=0、source revision+1、source digest=`foreign-source`|前7 DENY_SCOPE、後2 DENY_SOURCE；均0 actor bytes，無狀態／slot 變動；禁止順便試其它製造票|
+|8|Advance11 (`a11`,parent5)；各自身真票 poll(t11,wake=false)|rev6,t11 NONE；SKIP_NO_WAKE，pending 不動、0 actor bytes|
+|9|Advance12 (`a12`,parent6)；各自身真票 poll(t12,wake=true)；再 poll 同票|rev7,t12 NONE；DELIVER A 117/B92 acquired10 ready11 **actual12**，各真 echo10B；第二次 EMPTY；兩子程序實際 close（exit0）|
+
+A/B 在 post DELIVER 前實際 actor input（`I`+首 D）各11B完全相同；post D 首次合法不同，不由世界ID、票、狀態名或時間差洩漏。各2 capture/enqueue/DELIVER。物理只證上一版 solver 實際輸出可由此路傳遞，非又一次 G4 或 I1 研究。
+
+### C（control root；未發 J）
+
+|序|動作|結果|
+|---|---|---|
+|1|boot C1；Advance5 (`c5`,parent1)|ready 1B；rev2 CAPTURE `OK,0,5,6`|
+|2|原 c5 完全同文同 parent 再提|HISTORICAL（回原 rev2），no capture/無追加|
+|3|Advance6 (`c6`,parent2) **先捕獲檢查、後 poll**|rev3 CAPTURE 機會但 DROP_FULL，保留舊5；poll 舊5真票t6 DELIVER `D`+`OK,0,5,6`+dispatch6且 echo；再 poll 同票 EMPTY|
+|4|Advance8 (`c8`,parent3)|rev4 MISS_TICK(7)，無 capture，不可補|
+|5|Advance10 (`rollback`,parent4,故障注入)|ROLLBACK_NO_CAPTURE，W rev4/t8 不變、DB SHA不變|
+|6|新合法 Advance10 (`c10`,parent4)|rev5 CAPTURE `OK,0,10,11`，保留真票|
+|7|先從真票改 actor=`private-B` poll；從真票改 source revision+1 poll|DENY_SCOPE、DENY_SOURCE，0 actor bytes、pending未改|
+|8|operator Revoke (`revoke`,parent5)，Advance11 (`c11`,parent6)|rev6 tick10 grant2 REVOKE_LOST 一件；rev7 tick11 NONE；poll舊 grant1票 DENY_SCOPE；poll當前 grant2票（grant=false）DENY_REVOKED；均不送、close exit0|
+
+### D（兩真 supervisor 程序、兩真 probe）
+
+|序|動作|結果|
+|---|---|---|
+|1|新 supervisor D1+probe boot；Advance5 (`d5`,parent1)|ready1B；rev2 CAPTURE `OK,0,5,6`，可信保存外層真票（不是 actor bytes）；未派送即關閉 supervisor/probe exit0，RESTART_LOST一件，不將 pending payload外存供恢復|
+|2|真新 supervisor PID + D2 probe（同已提交 DB、只核當前 root 與 W head）；Advance6 (`d6`,parent2)，不再次觸發tick5|ready1B；rev3 NONE 無 pending；以 D1 原真 scope票 poll -> DENY_SCOPE；當前 session D2 scope poll -> EMPTY；0 actor bytes/無歷史回補；正常退出|
+
+### 全分母（逐項先鎖）
+
+- 4 fresh W roots，A/B/C 各7列、D3列=24列已提交（含 root；20新次真提交），1 HISTORICAL 重送、1 ROLLBACK_NO_CAPTURE。**不分別重跑其他物理矩陣**。A/B 新皮帶工況只用細查 IPC；原 code header逐位不改。
+- 8 capture opportunities（A2+B2+C3+D1）=7入 pending+1 DROP_FULL，7入=5 DELIVER+1 REVOKE_LOST+1 RESTART_LOST。1 MISS_TICK(7) 及1 rollback 及1 historical 均不在8機會分母；過期事件無 capture。所有排隊只在當真 commit 同操作捕獲。
+- 31次 poll：DELIVER5、EARLY2、EMPTY6、SKIP_NO_WAKE2、DENY_SCOPE12、DENY_SOURCE3、DENY_REVOKED1。非 DELIVER 26次全0 actor輸入且待定/拒狀態符合上述固定操作，純 broker 動作均核 W/K/B 無修改。不增額外 post 結果或未預登的錯票。
+- 5 真 actor PIDs／boot ready 1B 各，2次 `I`/3B intent reply，5次10B dispatch+10B echo；總 actor stdin52B，stdout61B（含5 ready、6 intent、50 echo）；5正常退出。ACK/字節不全不可重試。D2 真 supervisor PID與 D1 不同，舊 token 不可復活。持有同 UID 的惡意程式不是本題安全主張。
+- 送達逐件核 actual W tick、先前 successful commit/capture、ready、實際 ACK（monotonic/sequence）；5 packets 原件只在受託觀測日誌與輸入 probe 回顯，actor不收 audit/row 或 scope ticket。以上是工程可核分母；不是統計母群、模型分數或持續認知驗收。
