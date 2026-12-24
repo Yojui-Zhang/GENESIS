@@ -1,0 +1,7 @@
+**Defensibility:** Close to minimal and fail-closed (`NotAttempted` / `OriginalHandleClosed` / `CloseUnknown`), but **not yet defensible** without runtime verification and tighter error semantics.
+
+**Concrete risk:** On non-`SQLITE_OK`, retaining the raw `sqlite3*` for a best-effort destructor creates two hazards: (1) if unfinalized statements, blobs, or backups caused `SQLITE_BUSY`, the destructor's `sqlite3_close` silently fails again, leaking the handle and locks; (2) for any non-`SQLITE_BUSY` error where handle validity is uncertain, re-closing risks double-close UB. Labeling `SQLITE_BUSY` as `CloseUnknown` also obscures that the handle remains open.
+
+**Close vs. transaction outcome:** `OriginalHandleClosed` (`SQLITE_OK`) proves only that *this* handle closed—not that transactions committed, rolled back, or persisted, nor that other handles closed.
+
+**Recommendation:** **No-go** until runtime SQLite tests verify `SQLITE_OK` and `SQLITE_BUSY` paths and `SQLITE_BUSY` (still open) is separated from unknown close errors.
