@@ -2,6 +2,8 @@
 
 2026-12-24 · **方案 I 專屬研究分支：M05 至 R01 已有限收件；I2-E01 真重啟、E02 定量校準及 E03 離屏恢復已驗；I1-L01 有限在線學習已驗，L02技能回復聯合門未過，L03唯一重播中斷、停止控制部署；I2-O01 既有權威私有讀界面、O02 可選版本單一寫權交接、O03具名研究身體衝量及O04本人私有經驗跨重啟改變下一次查證已驗；O05閉庫預檢不確定，無CAD射線量測；O06原短銷質量仍未知；O07新作者均勻衍生體上，固定掛點的私尺改變一次真作用，點＋正確偏移完全追平。** 首要問題是有限私有記憶如何改善持續學習。[既有覆核](docs/R16/FINAL_REVIEW.md)與[舊排程](https://github.com/Yojui-Zhang/GENESIS/blob/9fdc2d2/PROJECT_PLAN.md)只供追溯。R18-D、A3 原准入條件維持，均未重開。
 
+**I2-K01 名義3R來源的有限frame／理想逆觀測證據（雙終審 ACCEPT_NOMINAL_KINEMATIC_EXACT_DOMAIN_ONLY）。** [雙正式收據與限制](docs/I2_K01_FINGERONE_CLOSE.md)：8F逐48frame與原kernel／獨立矩陣一致，6拒均在指定層，6觀測分2模糊/2唯一/1證無解/1域外未知（真可達rest），主／唯一重播同。只有具名ODRI串鏈名義局部座標轉換及精確證書；並非通用IK、實測感官、真物性、控制、學習、正式GSC/G4/I4或完整I2。強同資訊解析等價、不升方法；V02整proposal cache static NO-GO、L07未發布且聚合收據不能直接作個別downdate。**停止K系列與新增正式試驗，直到有合格真物理多步已知意圖及實後果，或現有單一W內真正新具身機制及合法獨立觀測。** GP/P3/S01/G01及原HOLD不重啟，不造同構K02/靜態FK toy。新實際需求及合法新證據具備後才由主控/雙審另裁，不重複實驗。
+
 **GP P3 INCOMPLETE_ARTIFICIAL_CONTRACT / HOLD，0真資料。** [唯一人工收據與未完成14項](docs/I1_GP_SOURCE_P3_CLOSE.md)：runtime與21建例核過，正式固定人工只7/21執行、6依原門、N04非法AST descriptor安全拒 `header_dtype` 卻未符合預登`header_literal`停止；14未跑。不是資料或科學方法敗。原凍版、原件及門保留，不改reason/reader、補跑或新名重啟；P1/P2僅metadata仍有效、P3不開任何真NPY，S01/G01原HOLD不變。下一方向等雙審與主控。
 
 **GP 新獨立來源P1/P2真純metadata收據（雙審ACCEPT_METADATA_ONLY，0NPY）。** [P1/P2完整收據](docs/I1_GP_SOURCE_P1P2_RECEIPT.md)。來源身份及整file用途先凍，人工37/37；P1真六opaque原件221,598,675B含wrapper，全原MD5/SHA/CRC，P2六根/30中央葉270metadata精確且0 member open。尚無header/資料列/科學，下一P3只training file資格紙預登、雙審另准；不提前開validation或四test，不重跑S01/G01。原規格及正式驗收不動。

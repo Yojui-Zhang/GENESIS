@@ -7,6 +7,10 @@
 - [A3](docs/A3_SOURCE_REVIEW.md) 缺跨環境持續關係、失效反例及獨立來源，維持 HOLD。原 A4、P1F、B42、正式 G5 升級及大型訓練未放行。[歷史實驗](RESEARCH_HISTORY.md)與[前一版交接](https://github.com/Yojui-Zhang/GENESIS/blob/d6e7b59e67e9f8a1984792f391bbfd8f99fddef1/HANDOFF.md)只供追溯。
 - main 只同步可公開的提交。dot/r16-control-20261223 與 dot/r18-g2-d-20261223 保留為停止點，分支原件用提交 SHA 追溯。dot/continuous-research-20261223 含本機限定歷史，不得整支推送。
 
+## 當班檢查點：I2-K01（雙終審 ACCEPT_NOMINAL_KINEMATIC_EXACT_DOMAIN_ONLY）
+
+[雙正式原件與雙終審結案](docs/I2_K01_FINGERONE_CLOSE.md)。具名ODRI FingerOne原4文本、原kernel不改；8A異根過門，唯一主＋同版重播8F/6D/6O、48frame、17真child各輪，canonical report逐byte相同。精確點P*完整兩支；未知肘時同觀測不猜真q，另合法肘才分支，精確越伸展長才證無解，已知可達rest仍域外UNKNOWN。強同資訊解析等價；不是實機sensor/完整逆運動學/作用/學習/World或I4、完整I2/First Mind／First Genesis。原GP數值0、既有各HOLD不動，V02整proposal跨request cache static NO-GO、L07未部署且聚合不足以合法個別downdate。**停止K系列與新增正式試驗**，直到有合格真物理多步已知意圖＋實後果，或現有單一W內真新具身機制＋合法獨立觀測，主控/雙審才依真新需求/證據另裁。不得重啟P3/S01/G01/GP、K02同構、靜態FK toy或原HOLD。
+
 ## GP P3 人工來源資格停止（INCOMPLETE_ARTIFICIAL_CONTRACT / HOLD）
 
 [P3唯一人工停止收據](docs/I1_GP_SOURCE_P3_CLOSE.md)。Python/NumPy與21建例獨立precheck皆過，正式人工7/21實執、6符合、N04 AST Call安全拒但實reason `header_dtype` 非原預登 `header_literal`，14未執；P03三memory過、N14有限overflow等未執。凍c549a8e不改理由／reader／fixture、不補跑或換名新工具繞過；**0真GP training/validation/test NPY、0row/0模型**。既有P1/P2 metadata-only證據仍有效，不算P3資格或科學結果。雙審終判待，下一題由主控另裁；原S01/G01各HOLD不變。
