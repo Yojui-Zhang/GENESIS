@@ -2,7 +2,7 @@
 
 **Codex 已接回，[Dot](#dot) 本輪已交回。** 先讀 [AGENTS](AGENTS.md)、[當期主線](PROJECT_PLAN.md)、[主控收件](RESEARCH_HISTORY.md#i1-evidence)。[AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md) 不變。前一班的派工與分支建立步驟已失效。
 
-**恢復點**　公開主線交班 a72a268，Dot [287037b](https://github.com/Yojui-Zhang/GENESIS/tree/287037baa0a84a286c5c09a779128df4da5e5ab9) 留作工程證據與相容研究基準。不要在已交回分支續寫。正式 I1 未通過，[P0 隔離驗證](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md) 已收件，[P1](docs/I1_AUTHORITY.md) 已有兩項設計反方意見，隔離分支 console/i1-intent-wire 的 e560207 僅驗終止式回合。隔離分支 console/i1-live-round 的 3120237 已驗有限[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)。已查舊請求，接續唯讀驗候選鍵、一次性額度及版本隔離，不重跑 P0，不執行 J2。舊 Dot 分支 87a959d 及原 HOLD 均保留。
+**恢復點**　公開主線交班 a72a268，Dot [287037b](https://github.com/Yojui-Zhang/GENESIS/tree/287037baa0a84a286c5c09a779128df4da5e5ab9) 留作工程證據與相容研究基準。不要在已交回分支續寫。正式 I1 未通過，[P0 隔離驗證](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md) 已收件，[P1](docs/I1_AUTHORITY.md) 已有兩項設計反方意見，隔離分支 console/i1-intent-wire 的 e560207 僅驗終止式回合。隔離分支 console/i1-live-round 的 3120237 已驗有限[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)。已查舊請求，請求層已限定收件，不重跑 P0，不執行 J2。舊 Dot 分支 87a959d 及原 HOLD 均保留。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
 - 僅就 R18-D，在發起人明示恢復後審查新增證據。必須符合 [P01 原限制](https://github.com/Yojui-Zhang/GENESIS/blob/21a760782c1b0b8bc2d2797f73efc08a96251856/docs/R18/deployment/P01.md)，禁止以重開預檢、改名、換機或自動重試繞過。恢復審查與准許執行是兩次不同裁決。
@@ -30,6 +30,6 @@ G1 意圖與功能 → G2 部件與幾何 → G3 物質與外觀
 
 [Dot 封版索引](https://github.com/Yojui-Zhang/GENESIS/blob/f8068ac6bf024050fa9d3cc67c905bcc08aaec0e/research/i1_review_index/README.md) 共 15 分支、19 項。[裁決](RESEARCH_HISTORY.md#i1-dot-return)僅採研究限制與反例，不整支合併。原[並行任務與自主續研方式](https://github.com/Yojui-Zhang/GENESIS/blob/37b0410/HANDOFF.md#dot)保留，舊題已結束，不重領。下次可開獨立分支先查新依賴，完成後不等合併即可改做有決策價值的獨立問題，只有主控能正式採納。
 
-主控從 console/i1-request-review 的 d2fe441 接續。[舊請求反例](https://github.com/Yojui-Zhang/GENESIS/blob/d2fe441/docs/I1_REQUEST_REVIEW.md)中末尾換行未拒，保留 v1。下一題只做記憶體內新舊格式互拒與同根同序號換鍵判別。無世界寫入、無 J2、不作學習主張。
+主控從 console/i1-request-scope 的 f2f3c94 接續。[記憶體判別](https://github.com/Yojui-Zhang/GENESIS/blob/f2f3c94/docs/I1_REQUEST_SCOPE.md)只驗請求層。先用相同配置重建的反例核對根身分，確認舊回合不能跨實例重用。見 [P1 裁決](docs/I1_AUTHORITY.md)。不開庫、不執行 J2。
 
 封存問題為 R18-D 能否安全取得同量尺粗面 A/C。細面差 7.29356% 已超過 5%，粗面未知。F02 只驗隔離正控，第二主機不自動取得 P01 資格。若無新增合格證據，維持停止，不產生另一輪同內容預檢或報告。
