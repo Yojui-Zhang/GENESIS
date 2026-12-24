@@ -17,7 +17,8 @@ constexpr const char* aux[]={"world.sqlite-journal","world.sqlite-wal","world.sq
 constexpr int dirFlags=O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC;
 [[noreturn]] void stop(const char* reason){
     // This is a terminal study failure, not SQLite close or cleanup evidence.
-    // No stack-unwind re-open/cleanup of a possibly active/unknown handle.
+    // No further outer unwind or operation; inner constructor/transaction
+    // unwinding may already have done cleanup, never assume close success.
     std::cerr<<"STOP "<<reason<<"; preserve all study roots; no retry/delete/reopen\n"<<std::flush;
     std::cout<<std::flush;std::_Exit(2);
 }
@@ -65,6 +66,7 @@ class Lease {
             if(error!=ENOENT){std::cout<<"AUX "<<name<<" unknown errno="<<error<<'\n';require(false,"sidecar unknown; preserve root");}
             std::cout<<"AUX "<<name<<" absent\n";
         }
+        std::cout<<std::flush;require(std::cout.good(),"private auxiliary receipt failed");
     }
     void directory()const{
         parent.check();auto d=info(dir.get()),p=named(parent.fd(),name.c_str());
@@ -76,16 +78,18 @@ public:
         // This path/identity is a LOCAL PRIVATE receipt for the trusted outer
         // checker. It must be stripped from public summaries/external models.
         std::cout<<"LOCAL_ROOT "<<label<<" /tmp/"<<name<<" dir_dev="<<original.st_dev<<" dir_ino="<<original.st_ino<<std::endl;
-        fresh();
+        require(std::cout.good(),"private root receipt failed");fresh();
     }
     QString path()const{return QString::fromLatin1(("/tmp/"+name+"/"+leaf).c_str());}
     void fresh()const{directory();require(absent(dir.get(),leaf),"admission expected absent new leaf");auxClean();}
     void remember(){directory();file=regular();auxClean();std::cout<<"LOCAL_LEAF dev="<<file->st_dev<<" ino="<<file->st_ino<<" size="<<file->st_size<<std::endl;}
     off_t liveCut()const{directory();const auto s=regular();require(file&&same(*file,s),"admission leaf identity changed");auxClean();require(s.st_size>=0&&s.st_size<=8388608,"admission leaf size beyond cap");
-        std::cout<<"LOCAL_CUT same_leaf=1 dev="<<s.st_dev<<" ino="<<s.st_ino<<" size="<<s.st_size<<'\n';return s.st_size;}
+        std::cout<<"LOCAL_CUT same_leaf=1 dev="<<s.st_dev<<" ino="<<s.st_ino<<" size="<<s.st_size<<std::endl;
+        require(std::cout.good(),"private file receipt failed");return s.st_size;}
     void placeholder(){fresh();Fd marker(::openat(dir.get(),leaf,O_CREAT|O_EXCL|O_NOFOLLOW|O_WRONLY|O_CLOEXEC,0600));
-        const auto s=info(marker.get());require(privateFile(s,parent.owner())&&s.st_size==0,"bad nonDB placeholder");marker.finish();remember();}
-    void finish(){(void)liveCut();dir.finish();} // preserve whole root; no unlink/rename or raw DB reading
+        const auto s=info(marker.get());require(privateFile(s,parent.owner())&&s.st_size==0&&same(s,regular()),"bad nonDB placeholder identity");
+        marker.finish();remember();require(file&&same(s,*file),"marker identity lost after close");}
+    off_t finish(){const off_t post=liveCut();dir.finish();return post;} // preserve whole root; no unlink/rename or raw DB reading
 };
 }
 
@@ -109,15 +113,28 @@ class V1ControlSupervisor final {
     // This private mint consumes separately authorized execution context,
     // not an argv flag or self-issued authorization. It is only reached by
     // the fixed phases; there is no deployed/interactive API.
+    static std::string code(const std::optional<int>& v){return v?std::to_string(*v):"none";}
+    static void emitCreation(const C& c,const char* outcome){
+        const char* closeDisposition=!c.handoffFailed?"none":!c.handoffHadHandle?"NoReturnedHandle":
+            !c.handoffCloseRc?"NotAttemptedPotentialLive":*c.handoffCloseRc==SQLITE_OK?"OriginalHandleClosed":
+            *c.handoffCloseRc==SQLITE_BUSY?"OriginalHandleStillOpen":"CloseUnknown";
+        std::cout<<"CREATE "<<outcome<<" reserve="<<c.reserveCalled<<" reserved="<<c.reserved<<" reserveErr="<<code(c.reserveErr)
+            <<" reserved_closed="<<c.reservationClosed<<" opens="<<c.opens<<" openRc="<<code(c.openRc)
+            <<" rw="<<c.readwrite<<" delete="<<c.deleteJournal<<" full="<<c.fullSync<<" rootOnly="<<c.rootOnly
+            <<" handoffComplete="<<c.handoffComplete<<" handoffFailed="<<c.handoffFailed<<" handoffHadHandle="<<c.handoffHadHandle
+            <<" handoffCloseRc="<<code(c.handoffCloseRc)<<" handoffDisposition="<<closeDisposition
+            <<" detachedWithoutCall="<<c.detachedWithoutCall<<std::endl;
+    }
     static void open(Session&s,const Config& cfg){
-        s.lease.fresh();const auto path=s.lease.path();
-        s.fresh.emplace(World::createFresh(path,cfg,World::ManagementPermit(path,cfg,true,true,&s.creation)));
-        const auto& c=s.creation;
-        std::cout<<"CREATE reserve="<<c.reserveCalled<<" reserved="<<c.reserved<<" reserved_closed="<<c.reservationClosed
-            <<" opens="<<c.opens<<" openOK="<<(c.openRc==SQLITE_OK)<<" rw="<<c.readwrite<<" delete="<<c.deleteJournal
-            <<" full="<<c.fullSync<<" rootOnly="<<c.rootOnly<<'\n';
-        require(c.reserveCalled&&c.reserved&&c.reservationClosed&&!c.reserveErr&&c.opens==1&&c.openRc==SQLITE_OK&&c.readwrite&&c.deleteJournal&&c.fullSync&&c.rootOnly,"actual new root creation evidence incomplete");
-        s.lease.remember();
+        try{
+            s.lease.fresh();const auto path=s.lease.path();
+            s.fresh.emplace(World::createFresh(path,cfg,World::ManagementPermit(path,cfg,true,true,&s.creation)));
+            require(s.fresh->completeAdmissionHandoff(s.creation),"original handoff not confirmed; preserve root");
+            const auto& c=s.creation;
+            require(c.reserveCalled&&c.reserved&&c.reservationClosed&&!c.reserveErr&&c.opens==1&&c.openRc==SQLITE_OK&&c.readwrite&&c.deleteJournal&&c.fullSync&&c.rootOnly&&c.handoffComplete&&!c.handoffFailed,"actual new root creation evidence incomplete");
+            s.lease.remember();
+        }catch(...){emitCreation(s.creation,"failed");throw;}
+        emitCreation(s.creation,"returned");require(std::cout.good(),"private creation receipt failed");
     }
     static void checkCommitted(const F::Receipt&r,int id,const char* digest){
         require(r.finding==Result::CommittedNewRow&&r.id==id&&r.parent==id-1&&r.digest==digest,"normal C/R receipt mismatch");
@@ -138,7 +155,8 @@ class V1ControlSupervisor final {
         auto w=s.fresh->admissionWitness(*s.fresh,prefix);
         std::cout<<"WITNESS verified="<<(w.finding==K::Verified)<<" rows="<<w.rows<<" prefix="<<w.prefix<<" head="<<w.head
                  <<" parent="<<w.parent<<" tick="<<w.tick<<" grant="<<w.grant<<" root="<<w.rootDigest.constData()<<" tail="<<w.headDigest.constData()
-                 <<" original="<<w.hadOriginal<<" keyPresent="<<w.originalKeyPresent<<" originalResult="<<int(w.originalRecord.finding)<<'\n';
+                 <<" original="<<w.hadOriginal<<" keyPresent="<<w.originalKeyPresent<<" originalResult="<<int(w.originalRecord.finding)<<std::endl;
+        require(std::cout.good(),"private witness receipt failed");
         require(prefix.size()>0&&w.finding==K::Verified&&w.prefix&&w.rows==int(prefix.size())&&w.head==w.rows&&w.parent==w.head-1&&
             w.rootDigest==*prefix.begin()&&w.headDigest==*(prefix.end()-1)&&w.tick==tick&&w.grant==grant&&
             w.hadOriginal==had&&w.originalKeyPresent==present&&w.originalRecord.finding==original,"same-view admission witness mismatch");
@@ -146,20 +164,37 @@ class V1ControlSupervisor final {
         else require(emptyReceipt(w.originalRecord),"unknown/conflict disclosed row");
         (void)s.lease.liveCut();return w;
     }
+    static bool stagePermitted(const Session&s){return s.fresh&&s.fresh->queryAllowed&&s.fresh->censusAllowed&&!s.fresh->pin.isEmpty()&&!s.fresh->inFlight;}
+    static F::Receipt recordCommand(const Session&s,F::Receipt r){
+        std::cout<<"COMMAND finding="<<int(r.finding)<<" unverified_post_read=1\n";
+        if(stagePermitted(s)){
+            const auto& h=s.fresh->attempt;const auto& c=h.cleanup;
+            std::cout<<"ATTEMPT unverified_post_read=1 begin="<<code(h.beginRc)<<" entered="<<h.entered<<" bound="<<h.bound
+                <<" newKey="<<h.newKey<<" existingKey="<<h.existingKey<<" sameBytes="<<(h.existingKey?std::to_string(h.sameBytes):"none")
+                <<" head="<<(h.head>0?std::to_string(h.head):"none")<<" expect="<<(h.expected>0?std::to_string(h.expected):"none")
+                <<" stale="<<h.stale<<" appendReached="<<h.appendReached<<" rollbackCalled="<<c.rollbackRc.has_value()<<" rollbackRc="<<code(c.rollbackRc)
+                <<" postIdle="<<c.idle<<" noStatements="<<c.noStatements<<" poison="<<c.poisoned<<'\n';
+        }else std::cout<<"ATTEMPT scope unavailable; no protected trace disclosed\n";
+        std::cout<<std::flush;require(std::cout.good(),"private command evidence failed");return r;
+    }
     static void rejected(const H& h,int head,int expected,bool existing,bool sameBytes){
         const auto& c=h.cleanup;
-        std::cout<<"ATTEMPT begin="<<(h.beginRc?*h.beginRc:-1)<<" entered="<<h.entered<<" bound="<<h.bound<<" newKey="<<h.newKey<<" existingKey="<<h.existingKey
-            <<" sameBytes="<<h.sameBytes<<" head="<<h.head<<" expect="<<h.expected<<" stale="<<h.stale<<" appendReached="<<h.appendReached
-            <<" rollbackCalled="<<c.rollbackRc.has_value()<<" rollbackRc="<<(c.rollbackRc?*c.rollbackRc:-1)<<" postIdle="<<c.idle<<" noStatements="<<c.noStatements<<" poison="<<c.poisoned<<'\n';
         require(h.beginRc==SQLITE_OK&&h.entered&&h.bound&&h.head==head&&h.expected==expected&&!h.appendReached&&h.existingKey==existing&&h.newKey!=existing&&
             h.stale==!existing&&h.sameBytes==sameBytes&&c.rollbackRc==SQLITE_OK&&c.idle&&c.noStatements&&!c.poisoned,"negative write phase/checked cleanup incomplete; no delta proof");
     }
+    static void negativeBeforeRead(const Session&s,int head,int expected,bool existing,bool sameBytes){
+        // Independent read is not a cleanup action: unexpected rejection must
+        // stop before the additional DB read, even if a handle appears idle.
+        require(stagePermitted(s),"negative private stage unavailable");
+        rejected(s.fresh->attempt,head,expected,existing,sameBytes);
+    }
     static off_t finish(Session&s){
         // Check identity before close; poison/foreign does not restore rights.
-        const off_t size=s.lease.liveCut();const auto r=s.fresh->finishOriginal();
-        std::cout<<"FINISH result="<<int(r.finding)<<" sqliteCode="<<(r.sqliteCode?*r.sqliteCode:-1)<<'\n';
+        (void)s.lease.liveCut();const auto r=s.fresh->finishOriginal();
+        std::cout<<"FINISH result="<<int(r.finding)<<" sqliteCode="<<code(r.sqliteCode)<<std::endl;
+        require(std::cout.good(),"private close receipt failed");
         require(r.finding==F::CloseFinding::OriginalHandleClosed&&r.sqliteCode==SQLITE_OK,"original checked close not confirmed");
-        s.fresh.reset();s.lease.finish();return size; // preserve retained files, no claim of durable commit or safe deletion
+        s.fresh.reset();return s.lease.finish(); // actual post-close size, preserve whole root
     }
     static void phaseA(Parent&p){
         Session a(p,"A1"),b(p,"A2"); // both leases exist before either DB
@@ -179,8 +214,8 @@ class V1ControlSupervisor final {
             try {neg.fresh.emplace(World::createFresh(path,cfg,World::ManagementPermit(path,cfg,false,false,&neg.creation)));}
             catch(...){refused=true;}
             const auto& c=neg.creation;
-            std::cout<<"PREEXIST reserveCalled="<<c.reserveCalled<<" reserved="<<c.reserved<<" errno="<<(c.reserveErr?*c.reserveErr:-1)<<" openCalls="<<c.opens<<'\n';
-            require(refused&&!neg.fresh&&c.reserveCalled&&!c.reserved&&c.reserveErr==EEXIST&&!c.reservationClosed&&c.opens==0&&!c.openRc,"actual O_EXCL A3 EEXIST not established");
+            emitCreation(c,"A3-reservation");require(std::cout.good(),"A3 reserve receipt failed");
+            require(refused&&!neg.fresh&&c.reserveCalled&&!c.reserved&&c.reserveErr==EEXIST&&!c.reservationClosed&&c.opens==0&&!c.openRc&&!c.handoffComplete&&!c.handoffCloseRc,"actual O_EXCL A3 EEXIST not established");
             require(neg.lease.liveCut()==0,"nonDB marker changed");neg.lease.finish();
         }catch(const std::exception&e){admission_fs::stop(e.what());}catch(...){admission_fs::stop("A3 unknown failure");}
     }
@@ -188,13 +223,13 @@ class V1ControlSupervisor final {
         Session s(p,"B-normal");
         try {
             open(s,{"pending",1,1,100});witness(s,{pendingRoot},0,true);
-            (void)s.lease.liveCut();checkCommitted(s.fresh->advance("acquire",1,3),2,pendingC);
+            (void)s.lease.liveCut();checkCommitted(recordCommand(s,s.fresh->advance("acquire",1,3)),2,pendingC);
             witness(s,{pendingRoot,pendingC},3,true,true,true,Result::ConfirmedOriginalRecord);
-            (void)s.lease.liveCut();checkCommitted(s.fresh->revokeSensor("revoke",2),3,pendingR);
+            (void)s.lease.liveCut();checkCommitted(recordCommand(s,s.fresh->revokeSensor("revoke",2)),3,pendingR);
             witness(s,{pendingRoot,pendingC,pendingR},3,false,true,true,Result::ConfirmedOriginalRecord);
             s.fresh->disableManagementRead();denied(s.fresh->inquireOriginal(),Result::Denied);
             const auto w=s.fresh->admissionWitness(*s.fresh,{pendingRoot,pendingC,pendingR});
-            require(w.finding==K::Denied&&noPayload(w),"withdrawn management census disclosed");return finish(s);
+            require(w.finding==K::Denied&&noPayload(w)&&!w.pinsDistinct,"withdrawn management census disclosed");return finish(s);
         }catch(const std::exception&e){admission_fs::stop(e.what());}catch(...){admission_fs::stop("B normal unknown failure");}
     }
     static off_t existingB(Parent&p,bool duplicate){
@@ -202,9 +237,10 @@ class V1ControlSupervisor final {
         Session s(p,duplicate?"B-duplicate":"B-conflict");
         try {
             open(s,{"pending",1,1,100});witness(s,{pendingRoot},0,true);
-            (void)s.lease.liveCut();checkCommitted(s.fresh->advance("acquire",1,3),2,pendingC);
+            (void)s.lease.liveCut();checkCommitted(recordCommand(s,s.fresh->advance("acquire",1,3)),2,pendingC);
             witness(s,{pendingRoot,pendingC},3,true,true,true,Result::ConfirmedOriginalRecord);
-            (void)s.lease.liveCut();denied(s.fresh->advance("acquire",1,duplicate?3:4),Result::Unknown);
+            (void)s.lease.liveCut();denied(recordCommand(s,s.fresh->advance("acquire",1,duplicate?3:4)),Result::Unknown);
+            negativeBeforeRead(s,2,1,true,duplicate);
             const auto w=witness(s,{pendingRoot,pendingC},3,true,true,true,duplicate?Result::ConfirmedOriginalRecord:Result::Conflict);
             rejected(w.write,2,1,true,duplicate);return finish(s);
         }catch(const std::exception&e){admission_fs::stop(e.what());}catch(...){admission_fs::stop("B existing unknown failure");}
@@ -213,7 +249,8 @@ class V1ControlSupervisor final {
         Session s(p,"B-missing");
         try {
             open(s,{"pending",1,1,100});witness(s,{pendingRoot},0,true);
-            (void)s.lease.liveCut();denied(s.fresh->advance("missing",2,3),Result::Unknown);
+            (void)s.lease.liveCut();denied(recordCommand(s,s.fresh->advance("missing",2,3)),Result::Unknown);
+            negativeBeforeRead(s,1,2,false,false);
             const auto w=witness(s,{pendingRoot},0,true,true,false,Result::Unknown);
             rejected(w.write,1,2,false,false);return finish(s);
         }catch(const std::exception&e){admission_fs::stop(e.what());}catch(...){admission_fs::stop("B missing unknown failure");}
@@ -224,9 +261,10 @@ class V1ControlSupervisor final {
         const QByteArray queued="queued-C";const int expected=1,tick=4;
         try {
             open(s,{"pending",1,1,100});witness(s,{pendingRoot},0,true);
-            (void)s.lease.liveCut();checkCommitted(s.fresh->advance("acquire",1,3),2,pendingC);
+            (void)s.lease.liveCut();checkCommitted(recordCommand(s,s.fresh->advance("acquire",1,3)),2,pendingC);
             witness(s,{pendingRoot,pendingC},3,true,true,true,Result::ConfirmedOriginalRecord);
-            (void)s.lease.liveCut();denied(s.fresh->advance(queued,expected,tick),Result::Unknown);
+            (void)s.lease.liveCut();denied(recordCommand(s,s.fresh->advance(queued,expected,tick)),Result::Unknown);
+            negativeBeforeRead(s,2,1,false,false);
             const auto w=witness(s,{pendingRoot,pendingC},3,true,true,false,Result::Unknown);
             rejected(w.write,2,1,false,false);return finish(s);
         }catch(const std::exception&e){admission_fs::stop(e.what());}catch(...){admission_fs::stop("C pending unknown failure");}
@@ -236,9 +274,10 @@ class V1ControlSupervisor final {
         const QByteArray queued="queued-after-R";const int expected=1,tick=3;
         try {
             open(s,{"idle",1,1,100});witness(s,{idleRoot},0,true);
-            (void)s.lease.liveCut();checkCommitted(s.fresh->revokeSensor("revoke",1),2,idleR);
+            (void)s.lease.liveCut();checkCommitted(recordCommand(s,s.fresh->revokeSensor("revoke",1)),2,idleR);
             witness(s,{idleRoot,idleR},0,false,true,true,Result::ConfirmedOriginalRecord);
-            (void)s.lease.liveCut();denied(s.fresh->advance(queued,expected,tick),Result::Unknown);
+            (void)s.lease.liveCut();denied(recordCommand(s,s.fresh->advance(queued,expected,tick)),Result::Unknown);
+            negativeBeforeRead(s,2,1,false,false);
             const auto w=witness(s,{idleRoot,idleR},0,false,true,false,Result::Unknown);
             rejected(w.write,2,1,false,false);return finish(s);
         }catch(const std::exception&e){admission_fs::stop(e.what());}catch(...){admission_fs::stop("C idle unknown failure");}
@@ -252,6 +291,7 @@ public:
         Parent parent;
         if(phase=='A')phaseA(parent);else if(phase=='B')phaseB(parent);else phaseC(parent);
         parent.finish();std::cout<<"PHASE "<<phase<<" completed fixed observations; retained roots, external review required"<<std::endl;
+        require(std::cout.good(),"private phase receipt failed");
     }
 };
 } // namespace axial_contact

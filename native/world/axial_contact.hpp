@@ -157,6 +157,8 @@ struct Creation {
     std::optional<int> reserveErr,openRc;
     unsigned opens=0;
     bool readwrite=false,deleteJournal=false,fullSync=false,rootOnly=false;
+    bool handoffComplete=false,handoffFailed=false,handoffHadHandle=false,detachedWithoutCall=false;
+    std::optional<int> handoffCloseRc;
 };
 struct Cleanup {
     std::optional<int> rollbackRc; // engaged only for an actual ROLLBACK call
@@ -179,7 +181,14 @@ class Db {
     mutable bool poisoned=false;
     bool finishConsumed=false;
     sqlite3* admissionOpened=nullptr; // private comparison only; never returned or dereferenced
+    // Valid only while the fixed Session's Creation outlives construction and
+    // transfer. Cleared by the successfully emplaced Fresh; never external.
+    admission_detail::Creation* handoffTrace=nullptr;
     bool sameAdmissionHandle() const noexcept {return admissionOpened && admissionOpened==h.get();}
+    bool completeAdmissionHandoff(admission_detail::Creation& trace) noexcept {
+        if(handoffTrace!=&trace||!sameAdmissionHandle()||poisoned||finishConsumed)return false;
+        handoffTrace=nullptr;trace.handoffComplete=true;return true;
+    }
     // Terminal management decision only; never a transaction outcome. A
     // refusal seals without claiming a close; existing destructor cleanup on
     // a never-detached handle is best effort, never a receipt.
@@ -195,13 +204,26 @@ class Db {
         sqlite3* p=h.release();
         return sqlite3_close(p); // not close_v2 (which can leave a zombie)
     }
-    Db(const QString&path,bool readOnly,admission_detail::Creation* evidence){
+    void failedHandoff() noexcept {
+        auto* trace=handoffTrace;if(!trace)return;
+        handoffTrace=nullptr;trace->handoffFailed=true;trace->handoffHadHandle=bool(h);
+        if(!h)return;
+        if(finishConsumed){ // unknown residual: no repeat or implicit deleter
+            admissionOpened=nullptr;(void)h.release();trace->detachedWithoutCall=true;return;
+        }
+        trace->handoffCloseRc=closeOriginalOnce(true); // exact same original handle, detach before call
+    }
+    Db(const QString&path,bool readOnly,admission_detail::Creation* evidence):handoffTrace(evidence){
         sqlite3*p=nullptr;
         const auto encoded=path.toUtf8();
         if(evidence)++evidence->opens;
         const int r=sqlite3_open_v2(encoded.constData(),&p,readOnly?SQLITE_OPEN_READONLY:SQLITE_OPEN_READWRITE,nullptr);
         if(evidence)evidence->openRc=r;
-        h.reset(p);require(r==SQLITE_OK,"contact database open");
+        h.reset(p);
+        // SQLite's open contract supplies a closeable non-null handle even on
+        // open error; constructor failure will not call ~Db. Never close null.
+        if(evidence&&(r!=SQLITE_OK||!p)){failedHandoff();require(false,"contact database open");}
+        require(r==SQLITE_OK,"contact database open");
         if(evidence)admissionOpened=p;
         sqlite3_busy_timeout(p,1000);
     }
@@ -225,6 +247,11 @@ class Db {
     }
 public:
     explicit Db(const QString&path,bool readOnly):Db(path,readOnly,nullptr){}
+    // Retain prior move availability for legacy (null trace); the admitted
+    // manager never moves Db itself, only transfers unique World ownership.
+    Db(Db&&)=default;Db& operator=(Db&&)=default;
+    Db(const Db&)=delete;Db& operator=(const Db&)=delete;
+    ~Db(){if(h && handoffTrace)failedHandoff();} // legacy/null trace uses original deleter
     sqlite3*get()const{require(!poisoned,"contact connection sealed");return h.get();}
     void sql(const char*s){require(sqlite3_exec(get(),s,nullptr,nullptr,nullptr)==SQLITE_OK,"contact transaction failed");}
     void poison() const noexcept {poisoned=true;}
@@ -338,6 +365,10 @@ public:
         QByteArray rootDigest,creation,pin,original;
         bool writeReady=true,queryAllowed=false,inFlight=false,censusAllowed=false;
         admission_detail::Attempt attempt;
+        // Called only by fixed supervisor after actual emplace, not a new grant.
+        bool completeAdmissionHandoff(admission_detail::Creation& trace) noexcept {
+            return owned&&queryAllowed&&censusAllowed&&!pin.isEmpty()&&owned->db.completeAdmissionHandoff(trace);
+        }
         static QByteArray binding(const World& w,const QByteArray& root,const QByteArray& nonce){
             return hash(blob({"genesis.i1.instance.v1",w.cfg.world,root,nonce}));
         }
@@ -498,8 +529,9 @@ public:
         require(permit->path==path && permit->manifest==cfg.bytes() && QDir::isAbsolutePath(path) &&
                 QDir::cleanPath(path)==path && !path.contains(QChar('\0')),"management creation scope mismatch");
         const bool read=permit->query,census=permit->admission;
-        require(!census || read,"admission census requires management read permission");
-        auto* evidence=permit->evidence;permit->live=false;
+        auto* evidence=permit->evidence;
+        require(!census || (read && evidence),"admission census requires management read scope and trace");
+        permit->live=false;
         QByteArray root;
         auto world=createOwned(path,cfg,&root,evidence);
         return Fresh(std::move(world),std::move(root),read,census);
