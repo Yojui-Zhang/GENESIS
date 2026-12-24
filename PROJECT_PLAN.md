@@ -1,10 +1,10 @@
 # GENESIS 研發計畫
 
-2026-12-24 · **方案 I · Dot 本輪交回，Codex 主控續研。** 首要問題是有限私有記憶如何改善持續學習。[既有覆核](docs/R16/FINAL_REVIEW.md)與[舊排程](https://github.com/Yojui-Zhang/GENESIS/blob/9fdc2d2/PROJECT_PLAN.md)只供追溯。R18-D、A3 原准入條件維持，均未重開。
+2026-12-24 · **方案 I · Dot 下一班準備就緒，Codex 保留整合裁決。** 首要問題是有限私有記憶如何改善持續學習。[既有覆核](docs/R16/FINAL_REVIEW.md)與[舊排程](https://github.com/Yojui-Zhang/GENESIS/blob/9fdc2d2/PROJECT_PLAN.md)只供追溯。R18-D、A3 原准入條件維持，均未重開。
 
 [原始目標 MAB-1.1](docs/REQUIREMENTS.md) 定義成功，[唯一架構 AL-1.4 方案 I](docs/ARCHITECTURE_LOCK.md) 定義契約及正式升級順序。本頁依 §5、§6、§9–10 管執行先後、收件和停損。舊排程、分支回條、Dot 與 Gemini 建議均供參考，當期分工以下表與交接為準。[雙方審查與取捨](docs/RESEARCH_DECISION.md) · [交接](HANDOFF.md) · [分支、實驗與資料索引](docs/BRANCH_MAP.md) · [歷史實驗與恢復點](RESEARCH_HISTORY.md)
 
-**資源**　Codex 單核續查 P1。Dot 已交回，無待派工作。第二主機與 GPU 未分配。[交接](HANDOFF.md#dot) · [來源](docs/SOURCES.md)。
+**資源**　Dot 接手 P1 v1 實庫准入前審查，起點 `dot/i1-v1-admission-01`。主控不並改該分支。每組單核、90 秒、暫存 8 MiB，僅限離線。第二主機與 GPU 未分配。[交接](HANDOFF.md#dot) · [來源](docs/SOURCES.md)。
 
 ## 近期唯一排程
 
@@ -27,7 +27,7 @@
 
 ## 當期主線 · I1 私有觀測後的再次行動
 
-[主控收件與風險裁決](RESEARCH_HISTORY.md#i1-evidence) · [原任務書](https://github.com/Yojui-Zhang/GENESIS/blob/a72a268/PROJECT_PLAN.md)。接觸與派送僅限定工程收件。保留 AL-1.4、MAB-1.1、First Mind 全部門檻。**P1 [授權規約與反例](docs/I1_AUTHORITY.md)已取得科學與技術摘要反方意見。[終止式通訊](https://github.com/Yojui-Zhang/GENESIS/blob/e560207/docs/I1_INTENT_WIRE.md)限定通過。[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)已驗 3 與 60 輪、14 個負控。[舊請求反例](https://github.com/Yojui-Zhang/GENESIS/blob/d2fe441/docs/I1_REQUEST_REVIEW.md)否決直接沿用 v1 鍵。[記憶體判別](https://github.com/Yojui-Zhang/GENESIS/blob/f2f3c94/docs/I1_REQUEST_SCOPE.md)通過請求互拒與同根額度分類。[實例反例](https://github.com/Yojui-Zhang/GENESIS/blob/e5de3b0/docs/I1_INSTANCE_SCOPE.md)確認同配置可重現原摘要。限定採用新建識別，整庫還原仍不支援。[原鍵唯讀對帳](https://github.com/Yojui-Zhang/GENESIS/blob/d230029/docs/I1_RECONCILE.md)記憶體試件 14/14。結束零散判別，[單一交易整合裁決](docs/I1_AUTHORITY.md#p1-單一交易整合裁決)只收單一 Probe 接點。[712e458](https://github.com/Yojui-Zhang/GENESIS/blob/712e4584df990bafc8f4f7413909407c9efdf0c8/docs/I1_ROW_PATH.md) 已核 v1 共用列建構並取得 Gemini 設計反方。下一步審查新建連線身分及唯讀快照，未放行第二次作用實驗。** 暫停 EV 資料搜尋與額外成本工具。
+[主控收件與風險裁決](RESEARCH_HISTORY.md#i1-evidence) · [原任務書](https://github.com/Yojui-Zhang/GENESIS/blob/a72a268/PROJECT_PLAN.md)。接觸與派送僅限定工程收件。保留 AL-1.4、MAB-1.1、First Mind 全部門檻。**P1 [授權規約與反例](docs/I1_AUTHORITY.md)已取得科學與技術摘要反方意見。[終止式通訊](https://github.com/Yojui-Zhang/GENESIS/blob/e560207/docs/I1_INTENT_WIRE.md)限定通過。[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)已驗 3 與 60 輪、14 個負控。[舊請求反例](https://github.com/Yojui-Zhang/GENESIS/blob/d2fe441/docs/I1_REQUEST_REVIEW.md)否決直接沿用 v1 鍵。[記憶體判別](https://github.com/Yojui-Zhang/GENESIS/blob/f2f3c94/docs/I1_REQUEST_SCOPE.md)通過請求互拒與同根額度分類。[實例反例](https://github.com/Yojui-Zhang/GENESIS/blob/e5de3b0/docs/I1_INSTANCE_SCOPE.md)確認同配置可重現原摘要。限定採用新建識別，整庫還原仍不支援。[原鍵唯讀對帳](https://github.com/Yojui-Zhang/GENESIS/blob/d230029/docs/I1_RECONCILE.md)記憶體試件 14/14。結束零散判別，[單一交易整合裁決](docs/I1_AUTHORITY.md#p1-單一交易整合裁決)只收單一 Probe 接點。[712e458](https://github.com/Yojui-Zhang/GENESIS/blob/712e4584df990bafc8f4f7413909407c9efdf0c8/docs/I1_ROW_PATH.md) 已核 v1 共用列建構並取得 Gemini 設計反方。[Dot 本班](HANDOFF.md#dot)交付新建連線身分、唯讀快照與故障處理的准入建議。實庫與第二次作用均未放行。** 暫停 EV 資料搜尋與額外成本工具。
 
 1. **P0 工程收件**　[隔離分支 d9e6f14](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md)。24 列投影、5 幀及五個新根通過。提交後失敗與未確認派送各自封閉，禁止原會話重試。保留舊 solver 與 codec，尚未驗新 writer，不整併。詳見[覆核](RESEARCH_HISTORY.md#i1-projection)。
 2. **P1 先裁決權限**　依 287037b 紙案與 d9e6f14 新證據，先核對本人成功送達、會話、來源摘要、當前版本、授權代次與新意圖如何在唯一提交者綁定。明確一次性授權消耗、逾期、舊票、重啟與撤權失效，以及新鍵不得繞過同一動作額度。不能僅靠 echo 或外部旗標授權。若須複製交易核心、改舊 codec、以新 writer 開舊庫或另建可寫權威，停止。
