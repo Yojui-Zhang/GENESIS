@@ -6,6 +6,8 @@
 
 **子研發處私尺真送達回條（2026-12-24）**　[受信 commit-triggered 私尺取得與送達](docs/I1_PRIVATE_OBSERVATION_RETURN.md) 一次有界工程矩陣完整；真正捕獲、派送、可見時序、有限隊列及錯票已限定驗證，惡意 OS 隔離、私有 B、學習與 I1/I2 未驗。無下一個正式主評准入；紙上下一合法本人作用／再接觸候選交上級統整中控，不自簽正式採納、不再啟動試驗。
 
+**子研發處第二次作用紙面裁決（2026-12-24）**　[同一個體後續真作用可行性與阻斷](docs/I1_REPEAT_ACTUATION_FEASIBILITY.md)。MAB §9.1 的真後續作用需求及紙上數值均經雙審，但現有 World/codec 與 Broker 無版本中立的薄介面，判 `HOLD_ADAPTER_COMPATIBILITY`。上級統整中控需選有限共享權威/typed row capture interface 抽取及獨立相容驗證（另行授權），或延後。不複製、不繞舊 gate、不開第三工程，保留接觸與派送兩已交回證據；正式 I1/I2 狀態不變。
+
 **起點**　公開研究基準 `2a9e683`，交接文件另有提交。I1 尚未通過。E18 已抽出作有界對照，已驗防重複與預測目標時窗。[喚醒成本](docs/WAKE_COST.md)只證單流成本，[工況重疊](docs/HYDRAULIC_SPLIT.md)只證切分差異，[EVTEC](docs/EV_SOURCE.md)只見索引，未准入主評。舊 Dot 分支 `dot/i1-first-mind` 保留在 `87a959d`，詳見[收件裁決](RESEARCH_HISTORY.md)。不要續接舊分支或把舊交班指示當成當期工作。
 
 - [R16 原派工](docs/R16/DISPATCH.md)已收件，N、Q、I 保留各自封版，不重新領件。R17-P、R18-G2-P 已有限結案。R18-D 在正式執行之前停止，P01 未建立，A/C 均無結果。收據不代表全機狀態。
