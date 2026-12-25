@@ -1,0 +1,1 @@
+wall_s=0.45 peak_rss_kib=48636 exit=0
