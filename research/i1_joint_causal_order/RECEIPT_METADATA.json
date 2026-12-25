@@ -1,0 +1,76 @@
+{
+  "actual": {
+    "actor_wire_consumed": 1170,
+    "actor_wire_written": 1170,
+    "commands_committed": 450,
+    "completed_arms": 90,
+    "receipts_delivered": 450,
+    "record_counts": {
+      "b": 90,
+      "c": 450,
+      "d": 180,
+      "e": 270,
+      "r": 450
+    },
+    "solver_entered": 450,
+    "solver_returned": 450,
+    "valid_projections": 450
+  },
+  "allocated_bytes": 278528,
+  "apparent_bytes": 268879,
+  "audit": "ROOT_PLUS_TWO_INDEPENDENT_RAW_ONLY_AUDITS_CLEAR",
+  "child_peak_rss_kib": 49844,
+  "decision": "NARROW_ACTUAL_RELATIONAL_COMPOSITION_ENGINEERING_ONLY_NO_ALGORITHM_ADOPTION",
+  "directory_mode": "0700",
+  "files": {
+    "launch.json": {
+      "allocated": 4096,
+      "bytes": 508,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "b49e7f4a217ea4af371052213c909caa7cdabf4d1ef1d23c1e0006f56fb4dfd9"
+    },
+    "resource.json": {
+      "allocated": 4096,
+      "bytes": 1307,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "36b8cc65e38d398ca466530a698271af7e70187ce3e1abc390c8f627d80b6219"
+    },
+    "result.json": {
+      "allocated": 32768,
+      "bytes": 29688,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "c9f0e2887c548e42bc020be30ce7ec49d2e2ef86617c0974f265e8049539724a"
+    },
+    "stderr.bin": {
+      "allocated": 0,
+      "bytes": 0,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.bin": {
+      "allocated": 0,
+      "bytes": 0,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trace.bin": {
+      "allocated": 233472,
+      "bytes": 233280,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "1fdafc50920e0a52c6a023c86c96aa0f17aa03ed745aa4f12f3d97340d600cb5"
+    }
+  },
+  "freeze": "0dc49c67776b3f7d4b6e9c93439a2f3e11001468",
+  "freeze_manifest_sha256": "283f6ac59053eecaec9c80f075dcafdd6df743cffd0aba7c218d5b9cb3d7ca66",
+  "originals_retained_privately": true,
+  "outer_exit": 0,
+  "outer_wall_s": 2.15,
+  "raw_externally_published": false,
+  "unique_runs": 1
+}
