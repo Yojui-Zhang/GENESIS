@@ -1,0 +1,43 @@
+{
+  "authority_sha256": {
+    "AGENTS.md": "ec8f699ba211c94f0be237d1d5a7274389775e4cd9bdce0624e9b90d181988e2",
+    "HANDOFF.md": "e470038d5203d918e7a1fc5859861ed5964485997296512d391ba1d44122c3ee",
+    "PROJECT_PLAN.md": "19a6ec5ee16504a3acf73a4327096f51c2439576ce4aeaa574f85943d24f9a07",
+    "docs/ARCHITECTURE_LOCK.md": "b71b2e4f6da7758fb931d7586154b64c57c6afa39dab4a0be3add00621c5259d",
+    "docs/I1_AUTHORITY.md": "f39b51f1cba929ee23f0090cab3dcc3abb0909bff6c1ec35c74479aa07f2ffb0"
+  },
+  "base": "43ec4b5cfc637b99acd8b9eb8932d04ca5672365",
+  "project_source_sha256": {
+    "genesis_lite/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "genesis_lite/schema.py": "23e850ab99cd4086de3e0a8a25105f7fbdbfc7a88b11d35007be90f2fdb0b361",
+    "genesis_lite/world/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "genesis_lite/world/autonomy.py": "276231fab5e23c3b98411ff6e1bd1b03d83014d5097761ad7098d6d399d39c79",
+    "genesis_lite/world/contracts.py": "bdb992a201e57173e9d9027c1a3f1cfecc9f522f02812a0430a9f4063002c8b3",
+    "genesis_lite/world/geometry.py": "4a4ec3ebda2fddf18027df90da6e8eddb82c1163145892fa5605ba46d218c8e2",
+    "genesis_lite/world/mesh.py": "66ff19e92a40477816d6b603447d22e3204ce41bbb19266d381941c64084aa83",
+    "genesis_lite/world/physics.py": "98ef9cb3caeba7357c4e4bb2fb3e18c751a5eb9561e4739986e0df83a8ed089b",
+    "genesis_lite/world/sdf.py": "4cec85ccfa07716bd1bee6fe1adcbd51709e43e48aedeb1f3cfa53bd1cd735eb"
+  },
+  "reference_sha256": {
+    "research/i1_cross_mechanism_transfer/FREEZE.md": "2eacaa8621168620c9b01fcb2ede413f9479f2ba9fe63c31fe7c3245bfe5fd10",
+    "research/i1_cross_mechanism_transfer/FREEZE_MANIFEST.json": "3efaeffb3e8108fb576ac503ede712eaa8931afed46b4119c15189ccec558c91",
+    "research/i1_cross_mechanism_transfer/README.md": "1eccc7252e57b35ebfad4c706bf1c86c90ea1a84b42a068f0972e3a1751f799a",
+    "research/i1_cross_mechanism_transfer/RECEIPT_METADATA.json": "a5a5cf42c0e4d236ea5c2e5e4cf58307390c86849d2aa957f1b309ca49042a7d",
+    "research/i1_cross_mechanism_transfer/RESULT_CLOSE.md": "0095aadc4d207ce06ef40c1d1c4625751c3a7f3c932f35a4c1e2b11b7c290f2e",
+    "research/i1_cross_mechanism_transfer/SOURCE_MANIFEST.json": "f5b869b88643fe53bfcb12e157d5458d6e144c6efe12bde1c6b4e078bc34f5ed",
+    "research/i1_cross_mechanism_transfer/integrity.py": "865614e7728b780f55e9226464fda78d7dfc600a656d89841bcb7c7325553bcf",
+    "research/i1_cross_mechanism_transfer/launch.py": "d8c2afbf898961133929fdbff73cc4b5f407b002b6f854043d7ff390ca076f8a",
+    "research/i1_cross_mechanism_transfer/policy.py": "cfc2366e5a2b34ebf912f8026e69e0ac7c034d3a16dbac290250ba8ae527a8b0",
+    "research/i1_cross_mechanism_transfer/probe.py": "3fbf85a0c1f1cf15fec7ca2003e3da5277b6131e8479ba41c7b53393789414a9",
+    "research/i1_cross_mechanism_transfer/run_probe.sh": "8d0a76ab52e3ce41638937338924716ccdd302730767120f8d5a92613a4d4d68",
+    "research/i1_cross_mechanism_transfer/verify.py": "27b477efe322cba6f2e1c638f123840ec460fc717c4431b868a012ad4f1cbbe8",
+    "research/i1_virtual_adaptive_control/RESULT_CLOSE.md": "bc791c567fd23d90605279f9d3d433a8b106b93271717cdb4919a9c0109a3156",
+    "research/i1_virtual_route_data/ENV_MANIFEST.json": "fff0be0c93536055d43b22418e09acf0dc85a09f47c5c54158f21c7e96bc59e3",
+    "research/i1_virtual_route_data/FREEZE_MANIFEST.json": "f1f441a6f1ef09838f774ecf27407ca4c8b411bef81e4327c77a10fe44409eba",
+    "research/i1_virtual_route_data/RESULT_CLOSE.md": "e701a6c88a5f5f88acb256230b2f9e4347b3b8fb45136d41321b9b478e4f98e4",
+    "research/i1_virtual_route_data/SOURCE_MANIFEST.json": "528e741d6fcb58902f5d361fbd722636c3ea9e87f00493ce8c3f045b18f6972b",
+    "research/i1_virtual_route_data/guard.py": "babeeaf68f45344bb7aeb61a8953853d941a7b75560ef0caac888bc2022094c4",
+    "research/i1_virtual_route_recurrence/RESULT_CLOSE.md": "eaddc366943bd5c63b9a59101cde8117d6182ebec7f4730af3f2fb982f4cc201",
+    "research/i1_virtual_servo_inquiry/RESULT_CLOSE.md": "17489e8682152d31b7582db8b90399429cee78819e49af4ff9e6ffbd066f7d66"
+  }
+}
