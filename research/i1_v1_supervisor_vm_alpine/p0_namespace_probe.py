@@ -2,12 +2,14 @@
 import errno
 import hashlib
 import json
+import math
 import os
 import re
 import signal
 import stat
 import subprocess
 import sys
+import time
 
 ROOT_ID = (2064, 54067205, 0o700, 1000, 1000)
 NS = ('mnt', 'net', 'ipc', 'pid')
@@ -21,6 +23,7 @@ ARTIFACTS = (
 ENV = {'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LC_ALL': 'C'}
 EMITTED = 0
 EMIT_CAP = 48 * 1024
+ROOT_DEADLINE = None
 
 
 def need(ok, message):
@@ -161,8 +164,16 @@ def host_snapshot(root, paths):
                           'tree_apparent_bytes':apparent,'tree_allocated_bytes':allocated,'artifacts':artifact_hashes})
 
 
+def remaining_root_time():
+    need(ROOT_DEADLINE is not None, 'absolute root deadline absent')
+    seconds=ROOT_DEADLINE-time.monotonic()
+    need(math.isfinite(seconds) and 0 < seconds <= 8.0, 'absolute root deadline expired/invalid')
+    return seconds
+
+
 def run(argv, tag):
-    r=subprocess.run(argv,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=ENV,timeout=2,close_fds=True,check=False)
+    # Check immediately before every child (including bind/remount and drop).
+    r=subprocess.run(argv,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=ENV,timeout=min(2,remaining_root_time()),close_fds=True,check=False)
     if len(r.stdout)+len(r.stderr)>4096:
         emit(tag,{'rc':r.returncode,'stdout_sha256':sha(r.stdout),'stderr_sha256':sha(r.stderr),'output_bytes':len(r.stdout)+len(r.stderr),'prefix':(r.stdout+r.stderr)[:256].decode('ascii','replace')})
         need(False,tag+' output cap')
@@ -199,14 +210,18 @@ print('verified Uid/Gid:',fields['Uid'],fields['Gid'],'Groups:',fields['Groups']
 os.execv('/usr/bin/setpriv',['/usr/bin/setpriv','--dump'])'''
 
 
-def namespace(root, host_ns):
+def namespace(root, host_ns, cutoff):
+    global ROOT_DEADLINE
+    ROOT_DEADLINE=float(cutoff)
+    need(math.isfinite(ROOT_DEADLINE), 'nonfinite absolute root deadline')
+    signal.setitimer(signal.ITIMER_REAL, remaining_root_time())
     need(os.getuid()==os.geteuid()==0 and os.getpid()==1 and len(os.sched_getaffinity(0))==1,'standard root infrastructure PID1 one CPU')
     need(len(host_ns)==4 and all(re.fullmatch(k+r':\[\d+\]',v) for k,v in zip(NS,host_ns)),'host namespace argument')
     before=ns_ids(); need(all(before[k]!=v for k,v in zip(NS,host_ns)),'namespace not distinct')
     fd_check(); root_id(root)
     raw,table=mounts(); need(private(table),'mount propagation not private BEFORE bind'); need(not at_or_under(table,root),'existing root/submount')
     cover=parent_mount(table,root); need('rw' in cover['vfs'] and 'rw' in cover['super'],'underlying view not rw')
-    emit('before_bind',{'namespace':before,'root_id':root_id(root),'cover':cover,'private':True})
+    emit('before_bind',{'namespace':before,'root_id':root_id(root),'cover':cover,'private':True,'absolute_root_deadline':ROOT_DEADLINE})
     check_net(); root_id(root)
     run(['/usr/bin/mount','--internal-only','--no-mtab','--bind',root,root],'bind')
     root_id(root)
@@ -218,6 +233,7 @@ def namespace(root, host_ns):
     check_net()
     run(['/usr/bin/setpriv','--reuid=1000','--regid=1000','--clear-groups','--inh-caps=-all','--ambient-caps=-all','--bounding-set=-all','--no-new-privs','/usr/bin/python3','-I','-S','-B','-c',DROP_CODE],'privilege_drop')
     need(ns_ids()==before and root_id(root)==ROOT_ID,'post-drop namespace or identity')
+    remaining_root_time()
     emit('END',{'disposition':'NAMESPACE_RO_DROP_METADATA_ONLY','archive_code_run':False,'no_chroot':True})
 
 
@@ -225,9 +241,11 @@ def main():
     signal.signal(signal.SIGALRM,deadline); signal.alarm(10)
     if len(sys.argv)<3: raise ValueError('mode and root required')
     if sys.argv[1]=='host': host_snapshot(sys.argv[2],sys.argv[3:])
-    elif sys.argv[1]=='namespace': namespace(sys.argv[2],sys.argv[3:])
+    elif sys.argv[1]=='namespace':
+        need(len(sys.argv)==8,'namespace args including absolute root deadline')
+        namespace(sys.argv[2],sys.argv[3:7],sys.argv[7])
     else: raise ValueError('unknown mode')
-    signal.alarm(0)
+    signal.setitimer(signal.ITIMER_REAL,0)
 
 
 if __name__=='__main__':
