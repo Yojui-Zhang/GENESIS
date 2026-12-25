@@ -34,6 +34,10 @@ eeea2c0 之後本輪 24 個遠端研究支尖端歸入以下兩支，保留歷�
 
 **主控後續採納 · Python 離線時間線**　從 d023049 獨立核對 EA-I2-01、KP-I2-01。[73f63ed](https://github.com/Yojui-Zhang/GENESIS/commit/73f63ed) 採納事件隔離，另修直接讀取 patch 及匯出 backend_options 的共享引用。初測三例失敗，修後連同無快照記憶重播 8/8 通過。沿用 v8 data() 格式及既有事件摘要，內部改存 JSON，取用有解碼成本。[07bfb6f](https://github.com/Yojui-Zhang/GENESIS/commit/07bfb6f) 修正跨分支替換第 0 拍快照再重算摘要仍被接受的反例。安裝前用既有重播核對，修前 8/9、修後 9/9。單 CPU 每次限 90 秒，重現用 bash scripts/test.sh tests/test_v8.py -k 'event_ or timeline_replay or no_full_edit or backend_options or tick_zero'。只驗記憶體內歷史完整性，非零拍快照來源、SQLite、原生運行與學習增益未驗，I1、I2 門檻不變。
 
+**主控後續採納 · MB01 筆數上限**　[Dot 反例](https://github.com/Yojui-Zhang/GENESIS/tree/e52a29c/research/i2_memory_ingress) → [c46ffb2](https://github.com/Yojui-Zhang/GENESIS/commit/c46ffb2)。Python 離線 AgentState 改在欄位賦值前驗記憶筆數，避免 after 驗證報錯後留下超限值。JSON 仍為字串陣列，原有合法輸入沿用。超限舊資料明確拒絕，不自動截斷。Python 直接存取改為 tuple，單筆加入請用 agent.remember(text)，正常事件滿額淘汰最舊一筆。這只限制筆數，不限制字串大小，也不涵蓋跳過驗證的 model_construct 或 model_copy(update=...)。
+
+基準 2f5a909 四個新增案例均失敗。修後單 CPU、每次 90 秒上限，tests/test_v8.py 選取 event_、timeline_replay、no_full_edit、backend_options、tick_zero、agent_memory、emotion_agent 共 14/14。tests/test_context_ownership.py 的 test_personal_window_survives_rejected_shrink 使用 7 筆 UTF-8 事件、容量 4、第二個體標記及兩個無代理物件，拒絕縮容並重載後仍一致。另通過 test_formal_source_scope_is_local。聯合篩選另含 test_event_dag_replay_and_logical_bytes，使用 pytest 暫存 SQLite 日誌，與 SUP01 無關。未開既有世界、未跑正式 R5F 或 A–C，不推論學習效益。
+
 **策略覆核**　[Dot 續研判斷](https://github.com/Yojui-Zhang/GENESIS/blob/8c2fff5/research/i1_resume_audit/README.md)與本輪 Gemini AGY 去識別摘要反審均支持停止共享機修補。採用先確認來源價值、暫不新建隔離基建的建議。否決 Gemini 提出的先跑 A–C 再建硬界，因為先決條件不能事後補，且管理交易無法量測學習增益。來源審查與既有環境證據核對可並行，正式作用與學習仍依[主線](../PROJECT_PLAN.md)依次審查。
 
 ## 主控 P0 → P1，按祖先順序讀取
