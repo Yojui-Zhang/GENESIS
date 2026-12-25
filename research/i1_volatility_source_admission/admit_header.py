@@ -36,9 +36,9 @@ FIELDS = frozenset(("subject_id", "trial_num", "choice", "exploded",
 SENSITIVE = re.compile(
     r"(subject|participant|person|patient|prolific|user|identifier|name|email|mail|"
     r"phone|address|birth|demograph|gender|ethnic|race|medical|diagnos|health|"
-    r"question|survey|freetext|comment|response|answer|text|occupation|income|"
+    r"question|survey|freetext|comment|response|answer|occupation|income|"
     r"password|credential|token|location|zipcode|timestamp|dob|contact)")
-SENSITIVE_TOKEN = frozenset(("id", "age", "sex", "ip", "link", "date", "note", "notes"))
+SENSITIVE_TOKEN = frozenset(("id", "age", "sex", "ip", "link", "date", "note", "notes", "text"))
 LEASE_NAMES = ("quarantine.zip", "header-audit.json")
 
 
@@ -255,7 +255,8 @@ def run(out):
             watcher, expiration = lease(fd)
             receipt.update(expiry_guard_installed=True, expires_unix_s=expiration)
             audit = dict(exact_header=names, source_sha256=receipt["source_sha256"],
-                         private_expiry_guard_pid=watcher.pid, expires_unix_s=expiration)
+                         private_expiry_guard_pid=watcher.pid, private_expiry_guard_dirfd=fd,
+                         expires_unix_s=expiration)
             write_new(fd, "header-audit.json", encoded(audit))
             write_new(fd, "quarantine.zip", raw)
             need(watcher.poll() is None, "expiry watcher lost")
