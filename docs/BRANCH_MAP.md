@@ -25,12 +25,14 @@
 
 ## 2026-12-25 · Dot 02 合併與主控裁決
 
-eeea2c0 之後本輪 24 個遠端研究支尖端歸入以下兩支，保留歷史與未啟用 patch。main 僅採納決策、分工與索引。舊支不刪，不將合併樹用作實驗凍版。
+eeea2c0 之後本輪 24 個遠端研究支尖端歸入以下兩支，保留歷史與未啟用 patch。d023049 當時僅採納決策、分工與索引。舊支不刪，不將合併樹用作實驗凍版。
 
 | 研究合併點 | 採納範圍及尚缺證據 |
 |---|---|
 | [控制與環境 e3cde39](https://github.com/Yojui-Zhang/GENESIS/tree/e3cde3920fc146302beca0fc60766f0b2584a841/research) | C02、S01、DIR01、CLOSE01、SUP01、兩條 VM 診斷、工作流程及環境交接。DIR01 只驗空目錄。SUP01 四個翻譯單元語法通過，三項來源 SHA-256 與收據相符，未驗執行期。VM01 停止，VM02 局部隔離成功但降權退出 127。ENV-AC02 缺外部輸出硬界與管理條件。 |
 | [研究證據 6d4867e](https://github.com/Yojui-Zhang/GENESIS/tree/6d4867eaec29e2bc806fb7fbdab70f25fa0a1c31/research) | I1 目標查詢 GQ01 合成 8 臂中確定正確 6、未知 2。RC01 依賴已知截斷規律，CS01 保留次序反例，CSE01 僅有限整數域。計畫回饋、OpenMCT、EMPS 均未提供合格因果來源。I2 的事件別名、快照來源、記憶入口及 I3 的目標失效、成本截點只保留隔離證據，未套用正式修補。 |
+
+**主控後續採納 · Python 離線時間線**　從 d023049 獨立核對 EA-I2-01、KP-I2-01。[73f63ed](https://github.com/Yojui-Zhang/GENESIS/commit/73f63ed) 採納事件隔離，另修直接讀取 patch 及匯出 backend_options 的共享引用。初測三例失敗，修後連同無快照記憶重播 8/8 通過。沿用 v8 data() 格式及既有事件摘要，內部改存 JSON，取用有解碼成本。[07bfb6f](https://github.com/Yojui-Zhang/GENESIS/commit/07bfb6f) 修正跨分支替換第 0 拍快照再重算摘要仍被接受的反例。安裝前用既有重播核對，修前 8/9、修後 9/9。單 CPU 每次限 90 秒，重現用 bash scripts/test.sh tests/test_v8.py -k 'event_ or timeline_replay or no_full_edit or backend_options or tick_zero'。只驗記憶體內歷史完整性，非零拍快照來源、SQLite、原生運行與學習增益未驗，I1、I2 門檻不變。
 
 **策略覆核**　[Dot 續研判斷](https://github.com/Yojui-Zhang/GENESIS/blob/8c2fff5/research/i1_resume_audit/README.md)與本輪 Gemini AGY 去識別摘要反審均支持停止共享機修補。採用先確認來源價值、暫不新建隔離基建的建議。否決 Gemini 提出的先跑 A–C 再建硬界，因為先決條件不能事後補，且管理交易無法量測學習增益。來源審查與既有環境證據核對可並行，正式作用與學習仍依[主線](../PROJECT_PLAN.md)依次審查。
 
