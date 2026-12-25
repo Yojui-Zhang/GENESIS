@@ -49,7 +49,7 @@
 
 ## 6. 重新建立對話：接續順序與當前恢復點
 
-以下是 **2026-12-25 08:56 UTC+08:00 後的恢復索引**，不是新會話必然適用的最新狀態。不可蓋過後來的主控收件、發起人停止指令或新授權。
+以下是 **2026-12-25 UTC+08:00 的恢復索引（更新至 VM02-T03 預登）**，不是新會話必然適用的最新狀態。不可蓋過後來的主控收件、發起人停止指令或新授權。
 
 | 研究節點 | 已核公開版本與用途 |
 |---|---|
@@ -57,9 +57,13 @@
 | SUP01 已凍結候選 | [候選紀錄 204f8fe](https://github.com/Yojui-Zhang/GENESIS/blob/204f8fefcee389e94364b48b6735a761264671ca/research/i1_v1_supervisor_candidate/README.md)，實際 code freeze `f470d1800189c510bef7ffdbfb5e1a1e747fe32c`；4 TU 語法通過，**未連結或實庫驗證** |
 | 外層資源阻礙 | [9d1e801](https://github.com/Yojui-Zhang/GENESIS/blob/9d1e801e7dbafec7686f98ff1b52c9814c42624e/research/i1_v1_supervisor_outer_gate/README.md)，唯讀實查和反方未證明環境符合資源限額 |
 | A–C 新研究支 | [最新分支紀錄](https://github.com/Yojui-Zhang/GENESIS/blob/dot/i1-v1-supervisor-ac-01/research/i1_v1_supervisor_ac/README.md)，基準 `9d1e801...`；[57a8f88](https://github.com/Yojui-Zhang/GENESIS/blob/57a8f888c0f589bb5210767c90ce5e15c08bed9f/research/i1_v1_supervisor_ac/README.md) 記 A–C 明示批准及資源 HOLD；[554a84d](https://github.com/Yojui-Zhang/GENESIS/blob/554a84d3168bcf64a264bc78500a73218e3eda0d/research/i1_v1_supervisor_ac/README.md) 補專用環境配置授權及權限阻礙 |
+| 專用 VM 準備及 Ubuntu 否決 | [VM01 最新紀錄](https://github.com/Yojui-Zhang/GENESIS/blob/dot/i1-v1-supervisor-vm-01/research/i1_v1_supervisor_vm/README.md)、[ac30c1 完整裁決](https://github.com/Yojui-Zhang/GENESIS/blob/ac30c1f5326346cfdd49ad12f1e6b2cc90b335d0/research/i1_v1_supervisor_vm/README.md)：Focal 安全維護不符、Jammy T02 全八 metadata 取得但原准入 STOP、D01 釐清最高版本只在 updates；均未取得 VMM 或啟動 VM |
+| Alpine 專用 VM 基底前置 | [VM02 最新紀錄](https://github.com/Yojui-Zhang/GENESIS/blob/dot/i1-v1-supervisor-vm-alpine-01/research/i1_v1_supervisor_vm_alpine/README.md)、[5f87cb5 T02 實收](https://github.com/Yojui-Zhang/GENESIS/blob/5f87cb5de62783fdc502a9423bd838646b974bee/research/i1_v1_supervisor_vm_alpine/README.md)：T01 確切 Alpine 3.25.1 官方簽章基底取得；T02 原件靜態審查 521 成員與 apk/musl/BusyBox 身分成功；[b4037e2 T03](https://github.com/Yojui-Zhang/GENESIS/blob/b4037e253527cf1cc3d39263845cbbb1f9cc33ad/research/i1_v1_supervisor_vm_alpine/README.md) 私有基底準備預登，在此快照尚未執行。最新進度須以 moving link 核實，不可重做已完成 T01/T02。 |
 | 當時 main | `eeea2c0a1103755e7bb2732b8b5300d64aaec6ee`，僅歷史查核參考，不能假定恢復時仍相同 |
 
-此時 A–C 確已取得一次性研究授權（es912、確切凍版、最多八新人工 SQLite 根及一個非 DB 負控、固定 C/R 和必要受信唯讀核查；每關單 CPU、總編譯加執行 90 秒、合計暫存及輸出 8 MiB，異常停存且不重試）。另有準備專用持久限額磁碟區及其私有執行環境的明示批准：只在需要且經核准時使用管理員權限，不修改共用 `/tmp`、既有磁碟資料或永久系統設定，不提高預算；實驗只能以非 root 身分於驗證通過後執行。實際非互動管理權限查核未能通過，需建立受核可的本機授權方式；**尚未配置、連結、開庫或執行 A/B/C**。不得將記載的單次授權重用於已完成實驗、其他凍版/範圍或推定後續無條件放行。
+此時 A–C 確已取得一次性研究授權（es912、確切凍版、最多八新人工 SQLite 根及一個非 DB 負控、固定 C/R 和必要受信唯讀核查；每關單 CPU、總編譯加執行 90 秒、合計暫存及輸出 8 MiB，異常停存且不重試）。另有準備專用持久限額磁碟區及其私有執行環境的明示批准：只在需要且經核准時使用管理員權限，不修改共用 `/tmp`、既有磁碟資料或永久系統設定，不提高預算；實驗只能以非 root 身分於驗證通過後執行。初期非互動及一次本機管理權限驗證未通過，後有發起人明示更新所需授權，實際管理權限查核通過；不保存或重用認證資料。因宿主 Apport 可能將異常輸出寫至預算外，原專用磁碟區方案停在預登，未配置。G00 已實際以經核可的暫時非 root KVM 群組查得 API 12，未建立 VM 或永久群組設定。**原 A/B/C 尚未連結、開庫或執行；原 HOLD 均有效。** 不得將記載的單次授權重用於已完成實驗、其他凍版/範圍或推定後續無條件放行。
+
+2026-12-25 09:12 發起人另批准 es912 專用 VM 準備與必要的額外基底/工具前置空間，及第二工作站研發（不重作 A–C；實際唯讀核查該站亦未備妥合格隔離場域）。這是當輪準備授權，不能擴大 A–C 的合計 8 MiB / 90 秒、解鎖新實庫/J2/IPC/舊 DB 或允許全機安裝/系統設定改動。嵌入 APK key 是來源資料，不是實際包索引簽章已過；VM02 T01/T02 陽性只基底取得及靜態候選，VMM 版本安全相容性、實際依賴、宿主/客體故障輸出與完整資源准入尚未核證，不可直接啟動 VM 或 A–C。當前精確材料及後續工作見上表最新 VM02 記錄。09:13 發起人明示 Codex GPT-6.3 Astra Medium 於本批可協助直到其指示停止，任一額度耗盡回原生 Dot；不是跨批永久權限，實際額度狀況需重查。
 
 恢復流程：
 
