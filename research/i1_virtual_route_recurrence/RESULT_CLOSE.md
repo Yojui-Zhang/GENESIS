@@ -1,4 +1,4 @@
-# VRD02 · 單次自選回饋收件及主控裁決（僅聚合／雜湊公開）
+# VRD02 · 單次自選回饋收件及主控裁決（聚合收件及其後明確授權原件備份）
 
 **ACCEPT — 閉合虛擬家族內的私有經驗取數與條件率更新工程；NO ADOPTION — 政策收益未過預登；NO RETRY。** exact prereg `a2f11c28695754e67c47409d3172c394929b5365`，exact run freeze `4f7cab79021bcc98131e43c62ea08a38922914de`，freeze manifest `c48814111998fdbf65e9032ec8d5a8d0ae8580d2da953e037ee1fb75d960d111`。同一個唯一 solver run 的原件由數學 Dot、科學 Dot 及主控三方獨立唯讀重建一致（沒有重跑）。Gemini 的事前反審 exit0 同意做窄條件 partial-feedback 比較，提醒已知生成器、有限樣本與同率負例；不冒稱 Gemini 另作事後原件驗證。正式 I1/M1/M2、AL-1.4、First Mind、First Genesis、部署、Runtime、P1 A–C、實庫及 J2 等既有門檻不變；本研究不改 main、任何正式架構或 HOLD。
 
@@ -36,7 +36,7 @@
 
 唯一一次外層退出0；33.62秒、峰值49,852KiB RSS；controller 33.566639661905356秒，child user33.233204/system0.207857秒，單CPU0、child reaped、stdout/stderr實際0 bytes，無timeout/pipe overflow。scratch 7輸出及目錄合計 actual apparent1,730,244B/allocated1,740,800B，另唯一 readonly seed input及0700 custody dir apparent4,161B/allocated8,192B；全部確切 file identity/mode/name/nlink/normal-file-cap、resource final self-audit及 seed 同原 hash/identity 驗證通過。實際 Landlock ABI1/no native truncate right 保留原限制，非一般 host quota 或 A–C 等價；只支持本可信 cooperation writer bounded run。
 
-全部七原輸出（含兩空檔）及65B evaluator-only seed 原件保留本機未改、未清除；RECEIPT_METADATA.json 記原始 SHA256、apparent/allocated、mode/nlink 及外部執行結果。此 Git 分支只推送**非敏感聚合文件與雜湊**。完整 hidden seed、actual schedule、原始 trace/result payload 的外部備份須另有擁有者明確授權；現未獲准發送，沒有繞過上傳或假稱已同步完整原件。後續如合法衍生 actor-only 視圖，只能以真 c/r/e 10B wire 且逐 session prefix 方式提供，不含 seed、b/d、root/arm、schedule、evaluator 或 future packets。當前無 actor-only 衍生或額外執行。
+全部七原輸出（含兩空檔）及65B evaluator-only seed 原件保留本機未改、未清除；RECEIPT_METADATA.json 記原始 SHA256、apparent/allocated、mode/nlink 及外部執行結果。聚合文件與雜湊先行推送；擁有者其後明確授權**僅本專屬 GitHub 分支備份此批七完整合成原輸出及 evaluator seed**，知悉可還原隱藏 schedule。receipts/ 的七原輸出與 evaluator_seed.hex 為按原 SHA256 核實的 byte-identical 備份；原件仍保留。本授權不涵蓋其他研究資料、私人檔案或 main 分支。後續如合法衍生 actor-only 視圖，只能以真 c/r/e 10B wire 且逐 session prefix 方式提供，不含 seed、b/d、root/arm、schedule、evaluator 或 future packets。當前無 actor-only 衍生或額外執行。
 
 ## 下一決策
 

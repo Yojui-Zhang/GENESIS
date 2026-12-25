@@ -37,7 +37,15 @@
     "status": "RUN_RC0_PENDING_INDEPENDENT_RECEIPT_AUDIT",
     "wall_s": 33.62
   },
-  "publication": "AGGREGATE_AND_HASHES_ONLY_RAW_AND_SEED_EXTERNAL_PUBLICATION_NOT_AUTHORIZED",
+  "publication": "OWNER_EXPLICITLY_AUTHORIZED_COMPLETE_SYNTHETIC_RAW_AND_EVALUATOR_SEED_ON_DEDICATED_BRANCH_ONLY",
+  "raw_git_backup": {
+    "actor_input": false,
+    "byte_identical": true,
+    "directory": "receipts",
+    "evaluator_seed_file": "receipts/evaluator_seed.hex",
+    "originals_retained_locally": true,
+    "seven_output_files": true
+  },
   "raw_output_file_metadata_only": {
     "launch.json": {
       "allocated_bytes": 4096,
