@@ -143,13 +143,13 @@ def test_event_memory_replay_without_cache(world, settings):
     w = compile_plan(Plan(groups=[Group(kind='sphere', count=1)]), world, 20)
     w.objects[0].agent = AgentState(memory=['prior'])
     t = Timeline(w, ArticulatedPhysics(), settings)
-    w.objects[0].agent.memory.append('observed')
+    w.objects[0].agent.remember('observed')
     t.edit(w)
     t.path(t.head)[0].patch['upsert']['g0-0']['agent']['memory'].append('invented')
     raw = t.dump()
     raw['keyframes'] = []
     loaded = Timeline.load(raw, ArticulatedPhysics(), settings)
-    assert loaded.world.objects[0].agent.memory == ['prior', 'observed']
+    assert loaded.world.objects[0].agent.memory == ('prior', 'observed')
 
 
 def test_tick_zero_keyframe_must_follow_its_own_events(world, settings):
@@ -201,7 +201,7 @@ def test_emotion_agent_closed_loop(world,settings,tmp_path):
     class FixedEmotion:
         def predict(self,event,prior,settings):return Emotion(fear=.9)
     r=Runtime(tmp_path,settings,world.definitions,planner=ReferencePlanner(),emotion=FixedEmotion());r.generate('create 1 sphere');w=r.timeline.world.model_copy(deep=True);w.objects[0].agent=AgentState(mode='seek',waypoints=[(10,0,0)],interval=.1);r.edit(w);r.event('g0-0','danger');r.timeline.step(2)
-    a=r.timeline.world.objects[0].agent;assert a.intent=='avoid' and a.desired[0]<0 and a.memory==['danger'];assert r.timeline.world.objects[0].emotion.fear==.9
+    a=r.timeline.world.objects[0].agent;assert a.intent=='avoid' and a.desired[0]<0 and a.memory==('danger',);assert r.timeline.world.objects[0].emotion.fear==.9
     a.energy=.05;assert decide(a,(0,0,0),5,Emotion())==(0,0,0) and a.intent=='rest'
 
 
@@ -308,3 +308,36 @@ def test_color_lock_and_color_condition():
     from genesis_lite.materials import lock_albedo_mean
     a=normalize_maps(torch.rand(1,8,16,16))[0];out=lock_albedo_mean(a,(.2,0.,.9));assert torch.allclose(out[:3].mean((1,2)),torch.tensor([.2,0.,.9]),atol=2e-4) and torch.equal(out[3:],a[3:])
     m=NativeModel(NativeConfig(width=16,channels=8,size=16));g=torch.zeros(1,10);assert not torch.equal(m.condition(['ceramic'],g,torch.tensor([[1.,0,0]])),m.condition(['ceramic'],g,torch.tensor([[0.,0,1.]])))
+
+
+@pytest.mark.parametrize('field,value', [('memory', ['x', 'y', 'z']), ('memory_budget', 1)])
+def test_agent_memory_rejected_update_preserves_state(field, value):
+    agent = AgentState(memory=['a', 'b'], memory_budget=2)
+    before = agent.model_dump_json()
+    with pytest.raises(ValueError, match='memory count'):
+        setattr(agent, field, value)
+    assert agent.model_dump_json() == before
+
+
+def test_agent_memory_load_failure_preserves_world(tmp_path, settings, world):
+    with pytest.raises(ValueError, match='memory count'):
+        AgentState(memory=['x'] * 33)
+    runtime = Runtime(tmp_path, settings, world.definitions, planner=ReferencePlanner())
+    runtime.generate('create 1 sphere')
+    raw = runtime.timeline.world.model_dump(mode='json')
+    raw['objects'][0]['agent'] = {'memory_budget': 1, 'memory': ['a', 'b']}
+    before = runtime.timeline.dump()
+    with pytest.raises(ValueError, match='memory count'):
+        runtime.load_data(raw)
+    assert runtime.timeline.dump() == before
+
+
+def test_agent_memory_no_bypass_and_recent_window():
+    agent = AgentState(mode='seek', waypoints=[(1, 0, 0)], memory=['a', 'b'], memory_budget=2)
+    with pytest.raises(AttributeError):
+        agent.memory.append('injected')
+    decide(agent, (0., 0., 0.), 1., neighbors=[(.1, 0., 0.)])
+    assert agent.model_dump(mode='json')['memory'] == ['b', 'nearby obstacle']
+    agent.memory_budget = 3
+    agent.memory = ['a', 'b', 'c']
+    assert AgentState.model_validate_json(agent.model_dump_json()) == agent

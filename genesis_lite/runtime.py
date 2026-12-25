@@ -134,7 +134,7 @@ class Runtime:
         if not event.strip():raise ValueError('empty event')
         w=self.timeline.world.model_copy(deep=True);o=self.find(w,ident);o.emotion=self.emotion_model.predict(event,o.emotion,self.settings)
         if o.agent is not None:
-            o.agent.memory=(o.agent.memory+[event])[-o.agent.memory_budget:];o.agent.next_decision=self.timeline.tick*w.dt;o.agent.internal_fear=o.emotion.fear
+            o.agent.remember(event);o.agent.next_decision=self.timeline.tick*w.dt;o.agent.internal_fear=o.emotion.fear
         self.edit(w,'agent-event');return o.emotion
     def ik(self,ident:str,part:str,target:tuple[float,float,float],tolerance:float=.005)->float:
         w=self.timeline.world.model_copy(deep=True);o=self.find(w,ident)

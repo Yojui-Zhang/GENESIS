@@ -77,3 +77,17 @@ def test_formal_source_scope_is_local():
     assert s.source_lock("c3")["docs/R5F_PROTOCOL.md"]==s.PROTO
     assert all(not n.startswith(("/","workspace/")) for n in s.source_lock("world"))
 
+
+def test_personal_window_survives_rejected_shrink(tmp_path):
+    """Use the actual event path and witness without opening a journal."""
+    rt = s.new_rt(tmp_path, s.ENG, initialize=True)
+    for tick in range(1, s.ENG.end + 1):
+        rt.event("target", s.text_at("utf8", "m", tick, s.ENG))
+    before = rt.timeline.dump()
+    assert s.contents(rt, "utf8", "m", s.ENG.end, s.ENG)["count"] == s.ENG.width
+    target = rt.timeline.world.objects[0].agent
+    with pytest.raises(ValueError, match="memory count"):
+        target.memory_budget = s.ENG.width - 1
+    assert rt.timeline.dump() == before
+    rt.load_data(before)
+    assert s.contents(rt, "utf8", "m", s.ENG.end, s.ENG)["count"] == s.ENG.width

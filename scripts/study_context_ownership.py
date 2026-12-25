@@ -203,7 +203,7 @@ def contents(rt,cond,branch,t,d):
     objects=rt.timeline.world.objects
     need([o.id for o in objects]==["target","other","passive1","passive2"] and len(objects)==4,"object ID or order")
     want=[text_at(cond,branch,k,d) for k in range(max(1,t-d.width+1),t+1)]
-    need(objects[0].agent.memory==want and objects[1].agent.memory==["sentinel-own"]
+    need(objects[0].agent.memory==tuple(want) and objects[1].agent.memory==("sentinel-own",)
         and all(o.agent is None for o in objects[2:]),"wrong personal window, leakage, or future memory")
     pre=[{"codepoints":len(s),"utf8_bytes":len(s.encode("utf-8"))} for s in want]
     return dict(count=len(want),codepoints=sum(v["codepoints"] for v in pre),utf8_bytes=sum(v["utf8_bytes"] for v in pre),

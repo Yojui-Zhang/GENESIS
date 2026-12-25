@@ -2,7 +2,7 @@ from __future__ import annotations
 import math
 from typing import Literal
 import numpy as np
-from pydantic import Field, model_validator
+from pydantic import Field, ValidationInfo, field_validator, model_validator
 from ..schema import Strict, Vec3
 
 class AgentState(Strict):
@@ -18,10 +18,25 @@ class AgentState(Strict):
     drain_per_meter: float=Field(default=.01,ge=0)
     distance: float=Field(default=0,ge=0)
     decisions: int=Field(default=0,ge=0)
-    memory: list[str]=Field(default_factory=list)
-    memory_budget: int=Field(default=32,ge=1)
+    memory: tuple[str, ...] = ()
+    memory_budget: int = Field(default=32, ge=1, validate_default=True)
     intent: Literal['move','rest','avoid','idle']='idle'
     internal_fear: float=Field(default=0,ge=0,le=1)
+
+    # Validate before assignment. An after-model error can leave a dirty instance.
+    # On construction memory comes first, so the budget (even its default)
+    # checks both fields. On reassignment the other field is already available.
+    @field_validator('memory', 'memory_budget')
+    @classmethod
+    def check_memory_count(cls, value, info: ValidationInfo):
+        memory = value if info.field_name == 'memory' else info.data.get('memory', ())
+        budget = value if info.field_name == 'memory_budget' else info.data.get('memory_budget')
+        if budget is not None and len(memory) > budget:
+            raise ValueError('agent memory count exceeds declared budget')
+        return value
+
+    def remember(self, event: str) -> None:
+        self.memory = (*self.memory, event)[-self.memory_budget:]
 
     @model_validator(mode='after')
     def validate_goal(self)->AgentState:
@@ -43,7 +58,7 @@ def decide(agent: AgentState,position: Vec3,time: float,emotion=None,neighbors: 
         delta[2]=0.;dist=float(np.linalg.norm(delta))
         if 1e-5<dist<.45:
             agent.intent='avoid';agent.desired=tuple(delta/dist*agent.speed*.5)
-            agent.memory=(agent.memory+['nearby obstacle'])[-agent.memory_budget:];return agent.desired
+            agent.remember('nearby obstacle');return agent.desired
     if agent.mode=='idle':agent.intent='idle';agent.desired=(0.,0.,0.);return agent.desired
     delta=np.asarray(agent.waypoints[agent.index],dtype=float)-np.asarray(position);delta[2]=0.
     if np.linalg.norm(delta)<=agent.arrival_radius:
