@@ -13,15 +13,15 @@ ARCHIVE_SIZE = 3722961
 ARCHIVE_SHA = 'b1382140c8e6c1b83d2aa7a1e2f1ea96d049110e9e75f79ea64af63ec0fa5a53'
 AUDIT_SIZE = 47613
 AUDIT_SHA = 'e4a2fb5597acc2954e5931514564368755c5bcc3a917964c9165b57fa246099d'
-RETAINED_APPARENT = 3746906 + 51768
-RETAINED_ALLOCATED = 3788800 + 61440
+RETAINED_APPARENT = 3746906 + 51768 + 13177  # retained failed T03
+RETAINED_ALLOCATED = 3788800 + 61440 + 28672  # retained failed T03
 BUDGET = 20 * 1024**2
 CONTROL_RESERVE = 256 * 1024
 MAX_FILE = 4997904
 LOG_CAP = 16 * 1024
 TAR = '/usr/bin/tar'
 TAR_ARGS = ['--extract', '--gzip', '--file=-', '--no-same-owner', '--no-same-permissions',
-            '--keep-old-files', '--no-overwrite-dir', '--no-acls', '--no-xattrs', '--no-selinux', '--restrict']
+            '--keep-old-files', '--no-acls', '--no-xattrs', '--no-selinux', '--restrict']
 
 
 def fail(message):
