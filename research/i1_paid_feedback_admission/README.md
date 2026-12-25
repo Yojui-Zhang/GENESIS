@@ -39,3 +39,20 @@
 **欄位凍結（仍未下載／未見列資料）：** 科學員核對原作者 README：`id` 1–36、`version` 1–4、`trial` 1–50、`rgb` 灰度、`choice` 字面 ACCEPT/REJECT、`points` 選後累計、`bout` 1 accept／0 reject、`dist`／`nice` 都描述刺激類型，但**未定 numeric/Boolean 極性**。固定只讀上述必要九欄；作者 README 明確另列 `baserate`、`meangood`、`meanbad`、`discrim`、`nid`、`pTS`、`pSOFT`、`pGREEDY`、`pMID`、`pMID5`、`pSDT`、`pUCB`、`vaccept`，故白名單共 22 個精確名稱，這 13 欄只認 header、值完全忽略（包含已知的替代個體數值編號 nid 和後驗模型預測）。[官方 README 文件預覽](https://zenodo.org/records/7983239/preview/README.md?include_deleted=0) 為欄位依據；不允許其他任意前綴或未知欄；容許 `bout` 缺欄僅作「未驗」標記；若存在必核一致。要求唯一可識別數據工作表，無其他不明欄或工作表內容；header/欄位異常則停。只有 `dist` 或 `nice` 至少一欄全部自描述字面 GOOD/NICE 或 BAD（僅去首尾空白、大小寫標準化）才准直接作裁判；若兩欄均可解應一致，任何已自描述的極性不一致亦停。兩欄均只有未明數值／布林編碼則 HOLD，**不得利用 Δpoints 推回其 mapping**。version 只由裁判核每根固定與四組人數 8/8/10/10；不作 actor input。第一試基線不使用或猜測。來源卡片、官方 DOI、文件欄位已核；實際包內 schema 待唯一執行，不保證可准入。
 
 **私有原件保留澄清（freeze b899c17 後，仍未執行或取得資料）：** 為避免來源准入成功後，另一個另行授權的研究再向官方抓同一資料，僅在 schema、回條完整性及 SHA 全部通過後將已下載原件獨占保存於本次新建的 private scratch（目錄0700、檔0600，再核 SHA256）。只留位置於本機、不進 Git／聊天，不給模型整本表；後續若有獨立批准則僅從同一摘要原件重用。若任何門未過，不留原檔，只交聚合失敗收據。原檔大小計入 8 MiB。HTTP 明確要求 identity 編碼，非 identity 壓縮回應停止，不重試或改入口。
+
+## 唯一取得及資料門裁決
+
+預登與事前澄清 `54d78ce`／`7790426`；精確 schema safety 封版 `b899c17` 和私有保留封版 `06ffd63e74edf291198e17b2f6267f9c2b9f3018`。主控、科學與技術反方、Gemini 完成事前設計覆核後放行一次；唯一執行 HTTP200、exit0。主控及技術反方從已封聚合收據、原件大小／摘要核對，不另取網路；原始聚合收件先推 `552b27fa4d4e70c608dad1fc0c33abb6727cfc4e`。
+
+**通過 publication-protocol source gate。** 官方 v1 XLSX 226,406 bytes，MD5 `f21e0e085332670f34557dd68fd387e5`，SHA256 `34781fdfba3da6fc5297022d639a072f0151d626d279ee63d0f2023843d749f0`。ZIP 10 entries、總解壓 1,256,013 bytes，安全檢查通過；唯一工作表、22 文件欄（13 inert 未解值），`dist` 和 `nice` 均有自描述類別且一致，無需用結果推極性。36 根 × 50 唯一連續試次＝1,800，四組根數8/8/10/10，每根版本固定。全分母 1,067 accept、733 reject；t≥2 的 1,764 個相鄰差有 692 正、343 負付費回條及 729 拒絕（未見類別）。另保留36首試前值未知（32 accept、4 reject）不可核相鄰差、不得拿 hidden label 補。所有已驗 bout、delta、裁判語意及完整性零衝突。raw 只留新建 private scratch 之已驗原件，目錄0700、檔0600，僅另一獨立批准研究得同摘要使用；不再下載、不公開任何逐人列。
+
+**精確同現有資訊的配對門未通過。** 當前是相同受限投影（rank／回饋文字未完整復原，非相同完整 UI），事前兩檢查：
+
+| 投影鍵 | 相鄰回合 | 不同鍵 | 多根同鍵 | 相反已付回條跨根對數 |
+|---|---:|---:|---:|---:|
+| 原 C + prior score | 1,764 | 1,761 | 2 | **0** |
+| 原 C + trial + prior score（audit） | 1,764 | 1,764 | 0 | **0** |
+
+所以合法順序的公開真實人類回條資料可收，但**不能**用它立刻證明相同當前資訊、不同私史的有益影響。不分箱補配、不捨試、不重跑；無歷史／策略／模型比較資料或實驗，亦未建立個體 receipt、ACK、timestamp、新機制泛化、真人人格、自主選擇的反事實／收益或正式 I1。若另立模型研究，只能在獨立事前登記下使用同源摘要，預測人類已選 accept 的實現結果；以不同可證偽問題立案，不重開消歧／配對原條件。
+
+[聚合唯一收據](observed/receipt.json) 2,053 bytes SHA256 `364154087a46a1efbb8c6f3ae6ac126e3ef79fdd96792c52e6d7e66e239fc7df`；封版執行程式 SHA256 `f58141aa405958ac72172fcd428ce923d6820b83271047fd45ad3c6de334ef64`。外層 [time](launcher/time.txt) 2.30 s、峰 RSS 50,524 KiB、[rc](launcher/outer_rc.txt) 0，CPU0、網路加執行時間在90秒內；stdout/stderr 空；暫存 apparent 236,694 B、allocated 249,856 B 含 private raw，未超8MiB。主控採納此有限來源裁決，**PF-A01 結案**；沒有第二次取得或資料/模型輸出至正式程式。
