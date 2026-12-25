@@ -1,0 +1,10 @@
+**Verdict: Stop** until a real eligible source or compliant isolated runtime is available.
+
+**Why stop now:**
+All analytical and synthetic I1 checks (source eligibility, exact integer closed support, goal-specific query, censored endpoint, private-history counterexamples) are closed. Syntax checks on 4 supervisor TUs prove neither linking nor execution, and formal A–C have zero runs. The remaining gaps—external crash-output custody and aggregate 8 MiB / 90s budget enforcement—are OS runtime properties across crashes, signals, descriptors, and isolation boundaries. No source-only step can prove them or clear the blocked capability-drop prerequisite (IDs 38–40, exit 127).
+
+**Strongest falsifier:**
+The strongest case for one more source-only step is a single fail-fast static audit of the 4 supervisor TUs for deterministic defects missed by syntax checks: cross-TU link/ABI mismatches, per-run versus aggregate 8 MiB / 90s accounting errors, or crash/signal paths dropping output custody. While that could reject the supervisor early, a clean audit cannot pass I1, and fixing any finding remains unverifiable without execution—risking blind churn.
+
+**Rejected scope expansion:**
+Reject further synthetic matrices, redundant paper counterexamples, speculative supervisor edits, weakened A–C/custody/budget gates, or runtime workarounds (retries, flag tweaks, package changes, APKs, VMs, DBs). Hold at the environment/source gate.

@@ -1,0 +1,369 @@
+"""One VM01-T01 transport/static audit. No guest, installation or VMM execution."""
+import argparse
+import csv
+import hashlib
+import json
+import os
+import pathlib
+import posixpath
+import re
+import signal
+import subprocess
+import sys
+import tarfile
+import time
+import urllib.request
+
+MANIFEST_SHA = "2c2f09082588ad388ff39e4ae4adc1f76163479471d9328ab862ed3340db9e19"
+RECEIVED_CAP = 20 * 1024**2
+EXPANDED_CAP = 100 * 1024**2
+RECEIPT_CAP = 2 * 1024**2
+FINAL_RESERVE = 4096
+TIME_CAP = 180
+PUBLIC_ROOT = "https://archive.ubuntu.com/ubuntu/pool/main/"
+
+
+class Stop(Exception):
+    pass
+
+
+def insist(v, message):
+    if not v:
+        raise Stop(message)
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None  # HTTP error, no alternate transport
+
+
+class BoundedStream:
+    def __init__(self, stream, charge):
+        self.stream, self.charge = stream, charge
+
+    def read(self, n=-1):
+        insist(0 <= n <= 1024**2, "unbounded archive read requested")
+        data = self.stream.read(n)
+        self.charge(len(data))
+        return data
+
+
+def validate_path(name, *, directory=False):
+    insist(isinstance(name, str) and len(name.encode("utf-8", "surrogateescape")) <= 4096,
+           "archive path too long")
+    insist(not name.startswith("/") and "\x00" not in name, "absolute or NUL archive member")
+    while name.startswith("./"):
+        name = name[2:]
+    if directory:
+        name = name.rstrip("/")
+    if directory and name in ("", "."):
+        return "."
+    parts = name.split("/")
+    insist(name and all(p not in ("", ".", "..") for p in parts), "invalid archive member component")
+    return name
+
+
+def validate_link(path, link, symbolic):
+    insist(link and len(link.encode("utf-8", "surrogateescape")) <= 4096 and
+           not link.startswith("/") and "\x00" not in link, "absolute/invalid archive link")
+    if symbolic:
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(path), link))
+        insist(target != ".." and not target.startswith("../") and not target.startswith("/"),
+               "escaping symbolic link")
+        return target
+    return validate_path(link)
+
+
+def members(tf):
+    for member in tf:
+        yield member, validate_path(member.name, directory=member.isdir())
+
+
+class Run:
+    def __init__(self, dest, started):
+        self.dest, self.started = dest, started
+        self.received = self.expanded = self.materialized = self.disk_upper = 0
+        self.receipt_bytes = 0
+        self.receipt = (dest / "receipt.jsonl").open("xb", buffering=0)
+        self.elf_records = []
+        self.known_paths = {}
+        self.children = []
+
+    def remaining(self):
+        r = TIME_CAP - (time.monotonic() - self.started)
+        insist(r > 0, "wall deadline")
+        return r
+
+    def log(self, event, final=False, **fields):
+        item = {"event": event, **fields}
+        data = (json.dumps(item, sort_keys=True, ensure_ascii=True) + "\n").encode()
+        cap = RECEIPT_CAP if final else RECEIPT_CAP - FINAL_RESERVE
+        insist(self.receipt_bytes + len(data) <= cap, "receipt limit")
+        self.receipt.write(data)
+        os.fsync(self.receipt.fileno())
+        self.receipt_bytes += len(data)
+
+    def archive_charge(self, n):
+        self.expanded += n
+        insist(self.expanded <= EXPANDED_CAP, "expanded stream cap")
+        self.remaining()
+
+    def download(self, row):
+        size = int(row["bytes"])
+        uri = row["uri"]
+        p = self.dest / "originals" / uri.rsplit("/", 1)[1]
+        self.log("transport_start", package=row["package"], expected=size)
+        h = hashlib.sha256()
+        count = 0
+        req = urllib.request.Request(uri, headers={"Accept-Encoding": "identity",
+                                                   "Connection": "close",
+                                                   "User-Agent": "GENESIS-VM01-T01"})
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+        with p.open("xb", buffering=0) as out:
+            try:
+                with opener.open(req, timeout=min(15.0, self.remaining())) as response:
+                    insist(response.status == 200 and response.geturl() == uri, "unapproved transport response")
+                    insist(response.headers.get("Content-Length") == str(size), "declared byte count differs")
+                    insist(response.headers.get("Content-Encoding", "identity").lower() == "identity",
+                           "unexpected HTTP content encoding")
+                    while count < size:
+                        self.remaining()
+                        chunk = response.read(min(65536, size - count))
+                        insist(chunk, "incomplete package body")
+                        self.received += len(chunk)
+                        insist(self.received <= RECEIVED_CAP, "aggregate received cap")
+                        out.write(chunk)
+                        h.update(chunk)
+                        count += len(chunk)
+                    insist(response.read(1) == b"", "oversized HTTP body")
+                insist(count == size and h.hexdigest() == row["sha256"], "package hash/size mismatch")
+            finally:
+                os.fsync(out.fileno())
+                self.log("transport_receipt", package=row["package"], actual=count, sha256=h.hexdigest(),
+                         aggregate=self.received)
+        return p
+
+    def command(self, args, limit=65536):
+        # Trusted host tools only; output kept in memory and bounded before recording.
+        p = subprocess.Popen(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT)
+        self.children.append(p)
+        try:
+            chunks = bytearray()
+            while True:
+                self.remaining()
+                b = p.stdout.read1(min(8192, limit + 1 - len(chunks)))
+                if not b:
+                    break
+                chunks.extend(b)
+                insist(len(chunks) <= limit, "static tool text limit")
+            rc = p.wait(timeout=self.remaining())
+            text = chunks.decode("utf-8", "replace")
+            if rc:
+                self.log("static_tool_failure", tool=pathlib.Path(args[0]).name, exit=rc, output=text[:8192])
+            insist(rc == 0, "static tool unsuccessful")
+            return text
+        finally:
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+            p.stdout.close()
+            self.children.remove(p)
+
+    def inspect(self, row, deb):
+        identity = self.command(["/usr/bin/dpkg-deb", "-f", str(deb), "Package", "Version", "Architecture"],
+                                limit=8192)
+        actual = dict(line.split(": ", 1) for line in identity.splitlines() if ": " in line)
+        insist(actual.get("Package") == row["package"] and actual.get("Version") == row["version"] and
+               actual.get("Architecture") == row["arch"], "package identity mismatch")
+        p = subprocess.Popen(["/usr/bin/dpkg-deb", "--fsys-tarfile", str(deb)], stdin=subprocess.DEVNULL,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        self.children.append(p)
+        names = {}
+        regular_total = 0
+        link_targets = {}
+        count = 0
+        try:
+            stream = BoundedStream(p.stdout, self.archive_charge)
+            with tarfile.open(fileobj=stream, mode="r|", bufsize=10240) as tf:
+                for member, name in members(tf):
+                    self.remaining()
+                    insist(name not in names, "duplicate archive path")
+                    insist(not member.issparse(), "sparse archive object")
+                    insist(not (member.mode & 0o6000), "unexpected set-ID archive object")
+                    count += 1
+                    insist(count <= 20000, "archive member count cap")
+                    if member.isdir():
+                        kind = "directory"
+                    elif member.issym() or member.islnk():
+                        kind = "symlink" if member.issym() else "hardlink"
+                        link_targets[name] = validate_link(name, member.linkname, member.issym())
+                    elif member.isreg():
+                        kind = "regular"
+                        regular_total += member.size
+                        insist(regular_total <= EXPANDED_CAP, "declared file expansion")
+                    else:
+                        raise Stop("unsupported/special archive object")
+                    names[name] = kind
+                    if kind != "regular":
+                        continue
+                    fh = tf.extractfile(member)
+                    insist(fh is not None, "missing regular member")
+                    with fh:
+                        magic = fh.read(min(4, member.size))
+                        if magic != b"\x7fELF":
+                            continue  # tar stream advances via counted underlying reader; no extraction
+                        self.copy_elf(row["package"], name, member.size, magic, fh)
+            while stream.read(65536):
+                pass  # count full uncompressed tar including end padding
+            stderr = p.stderr.read(8193)
+            insist(len(stderr) <= 8192, "archive diagnostics limit")
+            rc = p.wait(timeout=self.remaining())
+            if rc or stderr:
+                self.log("archive_diagnostics", package=row["package"], exit=rc,
+                         stderr=stderr.decode("utf-8", "replace"))
+            insist(rc == 0, "archive reader unsuccessful")
+            # Record links but never create them. Verify logical parent paths; reject files under links.
+            for name, kind in names.items():
+                if name == ".":
+                    continue
+                prefixes = name.split("/")[:-1]
+                for i in range(1, len(prefixes) + 1):
+                    par = "/".join(prefixes[:i])
+                    insist(names.get(par, "directory") == "directory", "archive member nested below non-directory")
+                old = self.known_paths.get(name)
+                if old is not None:
+                    insist(old == kind == "directory", "cross-package non-directory collision")
+                else:
+                    self.known_paths[name] = kind
+            self.log("archive_audit", package=row["package"], members=count, declared_regular=regular_total,
+                     expanded_stream_sum=self.expanded, links=link_targets)
+        finally:
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+            p.stdout.close()
+            p.stderr.close()
+            self.children.remove(p)
+
+    def copy_elf(self, package, name, size, magic, source):
+        # Flat inert inspection copies, not a reconstructed/installed filesystem.
+        block = os.statvfs(self.dest).f_frsize
+        insist(0 < block <= 65536, "unsupported destination allocation unit")
+        rounded = ((size + block - 1) // block) * block
+        # Explicit conservative allowance per new inspection object and directory/metadata.
+        self.disk_upper += rounded + 4 * block
+        self.materialized += size
+        insist(self.materialized <= EXPANDED_CAP and self.disk_upper <= EXPANDED_CAP, "inspection copy budget")
+        serial = len(self.elf_records)
+        path = self.dest / "elf" / f"{serial:04d}.bin"
+        digest = hashlib.sha256()
+        left = size - len(magic)
+        with path.open("xb", buffering=0) as out:
+            out.write(magic)
+            digest.update(magic)
+            while left:
+                self.remaining()
+                data = source.read(min(65536, left))
+                insist(data, "truncated ELF member")
+                out.write(data)
+                digest.update(data)
+                left -= len(data)
+            os.fsync(out.fileno())
+        st = path.stat()
+        insist(st.st_size == size and st.st_blocks * 512 <= rounded + 4 * block, "inspection allocated size")
+        metadata = self.command(["/usr/bin/readelf", "-W", "-h", "-l", "-d", "-V", str(path)],
+                                limit=131072)
+        # Identical candidate/tool closure is not asserted; record ELF facts for independent review.
+        record = {"package": package, "member": name, "copy": path.name, "bytes": size,
+                  "sha256": digest.hexdigest(),
+                  "needed": re.findall(r"\(NEEDED\).*?\[([^\]]+)\]", metadata),
+                  "soname": re.findall(r"\(SONAME\).*?\[([^\]]+)\]", metadata),
+                  "interpreter": re.findall(r"Requesting program interpreter: ([^\]]+)", metadata)}
+        self.elf_records.append(record)
+        self.log("elf", **record, static_readelf=metadata)
+
+    def summarize(self):
+        # Host cache listing only; no loading/ldd or executed downloaded binaries.
+        listing = self.command(["/sbin/ldconfig", "-p"], limit=262144)
+        host = {}
+        for line in listing.splitlines():
+            m = re.match(r"\s+(\S+)\s+\(([^)]+)\)\s+=>\s+(\S+)", line)
+            if m and ("x86-64" in m.group(2) or "x86_64" in m.group(3)):
+                path = m.group(3)
+                if path.startswith(("/lib/", "/usr/lib/")):
+                    host.setdefault(m.group(1), []).append(path)
+        providers = {}
+        for record in self.elf_records:
+            for name in record["soname"] + [posixpath.basename(record["member"])]:
+                providers.setdefault(name, set()).add(record["package"] + ":" + record["member"])
+        needs = sorted({name for record in self.elf_records for name in record["needed"]})
+        mapping = {name: {"private": sorted(providers.get(name, set())), "host_cache": sorted(set(host.get(name, [])))}
+                   for name in needs}
+        self.log("dependency_candidates", mapping=mapping)
+        return [name for name, values in mapping.items() if not values["private"] and not values["host_cache"]]
+
+
+def load_manifest():
+    path = pathlib.Path(__file__).resolve().with_name("vmm_transport.tsv")
+    raw = path.read_bytes()
+    insist(hashlib.sha256(raw).hexdigest() == MANIFEST_SHA, "manifest hash mismatch")
+    rows = list(csv.DictReader(raw.decode().splitlines(), delimiter="\t"))
+    insist(len(rows) == 19 and len({r["package"] for r in rows}) == 19 and
+           sum(int(r["bytes"]) for r in rows) == 16620064, "manifest count/budget mismatch")
+    for r in rows:
+        insist(r["uri"].startswith(PUBLIC_ROOT) and r["uri"].endswith(".deb") and
+               re.fullmatch("[0-9a-f]{64}", r["sha256"]) and r["arch"] in ("amd64", "all"),
+               "manifest shape")
+    return rows
+
+
+def expired(_signal, _frame):
+    raise Stop("wall deadline")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dest", required=True, help="fresh private leaf under /home/6T_HDD, parent preverified")
+    args = parser.parse_args()
+    started = time.monotonic()
+    signal.signal(signal.SIGALRM, expired)
+    signal.alarm(TIME_CAP)
+    run = None
+    try:
+        insist(os.getuid() == os.geteuid() != 0 and len(os.sched_getaffinity(0)) == 1, "nonroot/single CPU required")
+        rows = load_manifest()
+        dest = pathlib.Path(args.dest)
+        insist(dest.is_absolute() and dest.parent.resolve() == dest.parent and
+               pathlib.Path("/home/6T_HDD") in dest.parents and dest.name not in (".", ".."),
+               "destination must be fresh private data-volume leaf")
+        os.umask(0o077)
+        dest.mkdir(mode=0o700, exist_ok=False)
+        run = Run(dest, started)
+        (dest / "originals").mkdir(mode=0o700)
+        (dest / "elf").mkdir(mode=0o700)
+        run.log("start", package_count=19, manifest_sha256=MANIFEST_SHA, one_cpu=True)
+        received = [(row, run.download(row)) for row in rows]  # one acquisition only; intact debs before inspection
+        for row, deb in received:
+            run.inspect(row, deb)
+        missing = run.summarize()
+        run.log("END", final=True, disposition="STATIC_AUDIT_ONLY_HOLD", missing_dependency_candidates=missing,
+                received=run.received, expanded_tar=run.expanded, copied_elf=run.materialized,
+                conservative_copy_charge=run.disk_upper, elf_count=len(run.elf_records),
+                wall_s=time.monotonic()-started, executed_downloaded_binaries=0)
+        print("VM01-T01 static audit only; independent review required")
+        return 0 if not missing else 2
+    except Exception as e:
+        if run:
+            run.log("STOP", final=True, error=str(e)[:1024], received=run.received, expanded_tar=run.expanded,
+                    copied_elf=run.materialized, wall_s=time.monotonic()-started)
+        print("VM01-T01 stopped; preserve private original material")
+        return 1
+    finally:
+        signal.alarm(0)
+        if run:
+            run.receipt.close()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

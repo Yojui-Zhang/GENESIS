@@ -1,0 +1,17 @@
+base=10679c5e875a5da3058a5ee72618898de177b1ab
+prereg=674e47fe2a9dc5f6ec4e5ec5b6025f62bbc8a3ab
+frozen=22b2613a318e6fbd9a90f57fb625463c2dd48748
+command=/usr/bin/time -f "wall_s=%e peak_rss_kib=%M timed_exit=%x" -o "$TMPDIR/time.txt" timeout 90 taskset -c 6 g++ -std=c++17 -fPIC -Wall -Wextra -Wno-deprecated-copy -fsyntax-only -Inative/world $(pkg-config --cflags Qt5Core sqlite3) research/i1_v1_control_session/session_compile.cpp
+cpu=6
+exit=0
+temporary_bytes=4141
+static_assert_statements=17
+pos_function_bodies=2
+compile_only_translation_units=1
+link=0
+executed_fixture=0
+g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+3fffcfe2f4794cec09b3324b2af99ca55876112b615ecb8afda1cf7b190564b2  research/i1_v1_control_session/owned_intent_session.hpp
+f13aec26356277f15504526e2dbb468006628ace7b759a7d4b3e3480fd25b57a  research/i1_v1_control_session/session_compile.cpp
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  research/i1_v1_control_session/receipt/compiler.txt
+a2d5d8a5da850760fc845a3dab60d0158998e9919de4d8b22766c00cc0e98f87  research/i1_v1_control_session/receipt/time.txt
