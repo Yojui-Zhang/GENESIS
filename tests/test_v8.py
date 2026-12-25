@@ -13,7 +13,7 @@ from genesis_lite.world.registry import builtin,instantiate
 from genesis_lite.world.geometry import ReferenceGeometry,euler
 from genesis_lite.world.articulated import ArticulatedPhysics,Kinematics
 from genesis_lite.world.autonomy import AgentState,decide
-from genesis_lite.world.timeline import Timeline,diff,apply,regions
+from genesis_lite.world.timeline import Timeline,Event,digest,diff,apply,regions
 from genesis_lite.planning import Plan,Group,ReferencePlanner,compile_plan,context,plan_schema,object_bounds,summary
 from genesis_lite.materials import NativeConfig,NativeModel,MaterialRecord,normalize_maps,commit_maps,records,spatial_features
 from genesis_lite.training import demo,train_native,load_native,write_jsonl
@@ -97,6 +97,59 @@ def test_timeline_replay_branch_and_reload(world,settings):
 def test_event_tamper_rejected(world,settings):
     t=Timeline(world,ArticulatedPhysics(),settings);w=world.model_copy(deep=True);w.lights[0].intensity=2;t.edit(w);raw=t.dump();raw['events'][0]['patch']['globals']['lights'][0]['intensity']=99
     with pytest.raises(ValueError,match='event'):Timeline.load(raw,ArticulatedPhysics(),settings)
+
+
+def test_event_patch_ownership():
+    patch = {'globals': {'lights': [{'intensity': 2}]}}
+    original = copy.deepcopy(patch)
+    event = Event.make('parent', 7, patch, 'edit')
+    assert Event(**event.data()) == event
+    with pytest.raises(ValueError, match='invalid event ID'):
+        Event(**{**event.data(), 'id': 'stale'})
+    assert event.id == 'ec1103be4cccffb383fcc22a703f77b4610d2ac4b0bd3d4832b353d42f98facf'
+    patch['globals']['lights'][0]['intensity'] = 9
+    assert event.patch == original
+    event.patch['globals']['lights'].clear()
+    assert event.patch == original
+    assert event.id == digest(dict(parent='parent', tick=7, patch=original, cause='edit'))
+
+
+def test_event_export_and_reload_are_detached(world, settings):
+    t = Timeline(world, ArticulatedPhysics(), settings)
+    edited = world.model_copy(deep=True)
+    edited.lights[0].intensity = 2
+    t.edit(edited)
+    raw = t.dump()
+    expected = copy.deepcopy(raw)
+    loaded = Timeline.load(raw, ArticulatedPhysics(), settings)
+    raw['events'][0]['patch']['globals']['lights'].clear()
+    assert t.dump() == expected
+    assert loaded.dump() == expected
+    loaded.path(loaded.head)[0].patch.clear()
+    assert loaded.dump() == expected
+
+
+def test_backend_options_export_is_detached(world, settings):
+    backend = ArticulatedPhysics()
+    t = Timeline(world, backend, settings)
+    exported = t.dump()
+    exported['backend_options']['substeps'] += 1
+    with pytest.raises(ValueError, match='backend/options mismatch'):
+        Timeline.load(exported, backend, settings)
+    assert backend.options['substeps'] == backend.substeps
+
+
+def test_event_memory_replay_without_cache(world, settings):
+    w = compile_plan(Plan(groups=[Group(kind='sphere', count=1)]), world, 20)
+    w.objects[0].agent = AgentState(memory=['prior'])
+    t = Timeline(w, ArticulatedPhysics(), settings)
+    w.objects[0].agent.memory.append('observed')
+    t.edit(w)
+    t.path(t.head)[0].patch['upsert']['g0-0']['agent']['memory'].append('invented')
+    raw = t.dump()
+    raw['keyframes'] = []
+    loaded = Timeline.load(raw, ArticulatedPhysics(), settings)
+    assert loaded.world.objects[0].agent.memory == ['prior', 'observed']
 
 
 def test_no_full_edit_snapshot_each_tick(world,settings):

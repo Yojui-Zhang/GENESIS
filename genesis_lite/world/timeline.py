@@ -1,5 +1,6 @@
 from __future__ import annotations
-from dataclasses import dataclass
+from copy import deepcopy
+from dataclasses import dataclass, field
 from typing import Any
 import hashlib, json, math
 from .contracts import World
@@ -47,16 +48,36 @@ def apply(world:World,patch:dict)->World:
     if not set(patch['globals'])<=set(raw)-{'objects','definitions','dt','version'}:raise ValueError('invalid event global patch')
     raw.update(patch['globals']);return World.model_validate(raw)
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class Event:
     parent:str
     tick:int
-    patch:dict
+    _patch_json: str = field(compare=False)  # id covers the canonical payload, independent of key order.
     cause:str
     id:str
+
+    def __init__(self, parent: str, tick: int, patch: dict, cause: str, id: str | None = None):
+        if not (isinstance(parent, str) and type(tick) is int and isinstance(patch, dict) and isinstance(cause, str)):
+            raise ValueError('invalid event payload')
+        encoded = json.dumps(patch, ensure_ascii=False, allow_nan=False, separators=(',', ':'))
+        object.__setattr__(self, 'parent', parent)
+        object.__setattr__(self, 'tick', tick)
+        object.__setattr__(self, '_patch_json', encoded)
+        object.__setattr__(self, 'cause', cause)
+        expected = digest(dict(parent=parent, tick=tick, patch=self.patch, cause=cause))
+        if id is not None and id != expected:
+            raise ValueError('invalid event ID')
+        object.__setattr__(self, 'id', expected)
+
+    @property
+    def patch(self) -> dict:
+        # Never lend mutable event contents to replay, path() or export callers.
+        return json.loads(self._patch_json)
+
     @classmethod
-    def make(cls,parent:str,tick:int,patch:dict,cause:str)->Event:
-        data={'parent':parent,'tick':tick,'patch':patch,'cause':cause};return cls(**data,id=digest(data))
+    def make(cls, parent: str, tick: int, patch: dict, cause: str) -> Event:
+        return cls(parent, tick, patch, cause)
+
     def data(self)->dict:return {'parent':self.parent,'tick':self.tick,'patch':self.patch,'cause':self.cause,'id':self.id}
 
 class Timeline:
@@ -124,7 +145,7 @@ class Timeline:
         candidates[(self.head,self.tick)]=self.world
         for (head,tick),w in sorted(candidates.items()):
             row={'head':head,'tick':tick,'world':w.model_dump(mode='json')};snaps.append({**row,'hash':digest(row)})
-        return {'version':8,'backend':getattr(self.physics,'backend_id','reference-v1'),'backend_options':getattr(self.physics,'options',{}),'region_size':self.settings.region_size,'initial':self.initial.model_dump(mode='json'),'root':self.root,'events':[e.data() for e in self.events.values()],'head':self.head,'tick':self.tick,'branches':self.branches.copy(),'branch_ticks':self.branch_ticks.copy(),'keyframes':snaps}
+        return {'version':8,'backend':getattr(self.physics,'backend_id','reference-v1'),'backend_options':deepcopy(getattr(self.physics,'options',{})),'region_size':self.settings.region_size,'initial':self.initial.model_dump(mode='json'),'root':self.root,'events':[e.data() for e in self.events.values()],'head':self.head,'tick':self.tick,'branches':self.branches.copy(),'branch_ticks':self.branch_ticks.copy(),'keyframes':snaps}
     @classmethod
     def load(cls,data:dict,physics:PhysicsBackend,settings:Settings)->Timeline:
         if data.get('version')!=8:raise ValueError('v0.8 timeline required; import a world snapshot, not a legacy history')
