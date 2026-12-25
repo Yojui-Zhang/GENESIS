@@ -26,14 +26,15 @@ class EmotionExpert(nn.Module):
 
 
 def distill_events(source:Path,out:Path,teacher)->dict:
-    from .training import jsonl,write_jsonl
-    from .language import check_splits
-    rows=jsonl(source);check_splits(rows);accepted=[];rejected=[]
+    from .language import distillation_rows, publish_distillation
+    rows = distillation_rows(source, out)
+    accepted, rejected = [], []
     for r in rows:
         try:
             p=Emotion.model_validate(r['previous']);e=teacher.emotion(r['event'],p);accepted.append({**r,'target':e.model_dump(),'teacher':str(teacher.path)})
         except (ValueError,RuntimeError) as exc:rejected.append({'event':r['event'],'reason':str(exc)})
-    write_jsonl(out,accepted);write_jsonl(out.with_suffix('.rejected.jsonl'),rejected);return {'accepted':len(accepted),'rejected':len(rejected)}
+    publish_distillation(out, accepted, rejected)
+    return {'accepted':len(accepted),'rejected':len(rejected)}
 
 
 def train_emotion(source:Path,out:Path,settings:Settings,epochs:int=3,width:int=64,lr:float=.001)->dict:

@@ -416,3 +416,52 @@ def test_replay_limit_includes_cursor_after_last_frame(world, settings):
         Timeline.load(raw, ArticulatedPhysics(), settings.model_copy(update={'max_ticks': 6}))
     recovered = Timeline.load(raw, ArticulatedPhysics(), settings.model_copy(update={'max_ticks': 7}))
     assert recovered.tick == 7 and recovered.world == t.world
+
+
+def test_distill_emotion_partition(tmp_path):
+    from genesis_lite.emotion import distill_events
+    from genesis_lite.training import jsonl
+
+    class Teacher:
+        path = 'fixture'
+        def emotion(self, event, previous):
+            calls.append(event)
+            return previous
+
+    calls = []
+    source, out = tmp_path/'in.jsonl', tmp_path/'out.jsonl'
+    rows = [dict(family=s, split=s, event=s, previous={}) for s in ('train','val','test')]
+    write_jsonl(source, rows)
+    with pytest.raises(ValueError, match='test split'):
+        distill_events(source, out, Teacher())
+    assert not calls and list(tmp_path.iterdir()) == [source]
+    write_jsonl(source, rows[:2])
+    assert distill_events(source, out, Teacher()) == {'accepted':2, 'rejected':0}
+    assert calls == ['train','val'] == [r['event'] for r in jsonl(out)]
+
+
+@pytest.mark.parametrize('existing', ['out.jsonl', 'out.rejected.jsonl'])
+@pytest.mark.parametrize('kind', ['scene', 'emotion'])
+def test_distill_protects_outputs(tmp_path, existing, kind):
+    from genesis_lite.language import distill
+    from genesis_lite.emotion import distill_events
+    source, out = tmp_path/'in.jsonl', tmp_path/'out.jsonl'
+    write_jsonl(source, [dict(family='practice',split='train')])
+    (tmp_path/existing).write_bytes(b'original')
+    with pytest.raises(FileExistsError):
+        if kind == 'scene':
+            distill(source, out, None, Settings())
+        else:
+            distill_events(source, out, None)
+    assert (tmp_path/existing).read_bytes() == b'original'
+    assert len(list(tmp_path.iterdir())) == 2
+
+
+def test_distill_concurrent_publication(tmp_path):
+    from genesis_lite.language import publish_distillation
+    out = tmp_path/'out.jsonl'
+    out.write_bytes(b'other run')
+    with pytest.raises(FileExistsError):
+        publish_distillation(out, [], [])
+    assert out.read_bytes() == b'other run'
+    assert list(tmp_path.iterdir()) == [out]

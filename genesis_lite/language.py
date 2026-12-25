@@ -132,11 +132,39 @@ def check_splits(rows:Sequence[dict])->None:
         seen[group]=split
 
 
-def distill(path:Path,out:Path,teacher:LanguageModel,settings:Settings)->dict:
-    rows=jsonl(path);check_splits(rows);accepted=[];rejected=[]
+def distillation_rows(path: Path, out: Path) -> list[dict]:
+    rows = jsonl(path)
+    check_splits(rows)
     if any(r["split"] == "test" for r in rows):
         raise ValueError("test split must not enter distillation")
-    if out.exists():raise FileExistsError(out)
+    for target in (out, out.with_suffix('.rejected.jsonl')):
+        if target.exists() or target.is_symlink():
+            raise FileExistsError(target)
+    return rows
+
+
+def publish_distillation(out: Path, accepted: list[dict], rejected: list[dict]) -> None:
+    import tempfile
+    # Stage both before publishing. Exclusive links protect against a concurrent
+    # run during inference. Only the accepted file marks completion.
+    out.parent.mkdir(parents=True, exist_ok=True)
+    errors = out.with_suffix('.rejected.jsonl')
+    with tempfile.TemporaryDirectory(dir=out.parent) as folder:
+        ok, bad = Path(folder)/'accepted', Path(folder)/'rejected'
+        write_jsonl(ok, accepted)
+        write_jsonl(bad, rejected)
+        errors.hardlink_to(bad)
+        try:
+            out.hardlink_to(ok)
+        except OSError:
+            if errors.exists() and errors.samefile(bad):
+                errors.unlink()
+            raise
+
+
+def distill(path:Path,out:Path,teacher:LanguageModel,settings:Settings)->dict:
+    rows = distillation_rows(path, out)
+    accepted, rejected = [], []
     for r in rows:
         try:
             w=World.model_validate(r['world']);p=teacher.plan(r['prompt'],w,settings.object_budget)
@@ -149,7 +177,7 @@ def distill(path:Path,out:Path,teacher:LanguageModel,settings:Settings)->dict:
                     continue
             accepted.append({**r,'expected':p.model_dump(mode='json'),'teacher':str(teacher.path),'verified':'curated' if 'expected' in r else 'structure_and_spatial_only'})
         except (ValueError,RuntimeError) as exc:rejected.append({'family':r['family'],'prompt':r['prompt'],'reason':str(exc)})
-    write_jsonl(out,accepted);write_jsonl(out.with_suffix('.rejected.jsonl'),rejected)
+    publish_distillation(out, accepted, rejected)
     return {'accepted':len(accepted),'rejected':len(rejected)}
 
 
