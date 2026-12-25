@@ -128,3 +128,16 @@ CPU 隔離 Python 環境移除 PYTHONPATH、停用 pytest 外掛自動載入，�
 03e279f 的 [ReceiptMemory](genesis_lite/world/receipt_stream.py) 在先驗零、兩變異數各 .5 時，同側兩筆 1e154 的分數各可表示，加總卻可靜默成 inf，裁切後 factor 仍為 1。分兩批累積也可在拋錯前污染兩側。這是極值工程反例，沒有證據表明它造成過去實驗失敗。現拒絕非有限通道和，整批運算成功才替換累計。缺件仍照原付費定義計數。
 
 [回歸](tests/test_receipt_stream.py)三個新增案例舊版全敗，修正後單 CPU 執行 tests/test_receipt*.py 與 tests/test_active_view.py 共 95 項通過。另以 NumPy default_rng(1225) 每種策略重設，32 批各 128 列，依序抽兩組 [0.01,0.5) 變異數、標準常態回覆、均勻 <.25 缺測遮罩、雙欄標準常態先驗。沿原 plan 決定通道，與 03e279f 逐批比較動作、後驗及全記憶，64 批逐值一致。僅離線工程回歸。
+
+<a id="i1-digital-pairs"></a>
+
+### I1 數位經驗 · R14 公開原生回條配對
+
+**不採作記憶清空主評。** 只讀 [717c131 的 N](https://github.com/Yojui-Zhang/GENESIS/blob/717c131/docs/R14/N/results.jsonl)及 [Q 公開練習](https://github.com/Yojui-Zhang/GENESIS/tree/717c131/docs/R14/Q/public-D2)，未重跑 R14、未讀盲組。事前問題為同請求摘要和種子下是否有不同原生結果，且早期回條是否真正送達。只核對封存欄位，沒有重新驗證原二進位或網格。此處去重不改原研究分母。
+
+- 用 git show 717c131:docs/R14/ 下 N/results.jsonl 和 Q/public-D2/conditions.jsonl 各自的 SHA256SUMS 核檔，02-native-sealed.json 則對 03-score-sealed.json 的同名摘要。N 共 33 列按 invoked 留 21 列。Q 共 72 列按 native_status 排除 30 個 NO_CALL，餘 42 個 PASS，按 arm、seed 對上 02 的九項 calls。30 個 NO_CALL 也全有 native_verified=true，故驗證標記不能計為派送。
+- 用 (request_sha256, seed, report_sha256, mesh_sha256) 取交集，恰為 Q 的 12 個 gold，與 02 的三個 existing 批一致。63 個執行列共 51 種紀錄。N 的 pinned_direct_R12_C 三列與 direct_control 一列缺同款逐列版本欄，保留 3 PASS、1 UNVERIFIED 另列，不據此推定版本。其餘 N adapter 的 engine、converter、manifest 摘要均與 Q 的 pins 相符。
+- 可比的 59 列去重成 47 種紀錄，以 (request_sha256, seed) 分 26 組。11 組單筆（10 PASS、1 FAIL），12 組各兩筆、3 組各四筆。重複組共 30 個組內組合，全部 PASS 且同組網格摘要相同。組合共享紀錄，不是 30 個獨立試驗。固定猜 PASS 已覆蓋所有重複組，唯一失敗沒有同鍵對照。不能據此推斷記憶無用，亦不能按結果先挑失敗再改配對鍵。
+- 沒有把原生結果連回同一個體、送達時間上界和下一次決策切點的證據。原生成功也不能當作語意正確，Q 的 42 個 PASS 中有 24 個 semantic_ok=false（含 12 個 gold 在內的 42 列中，gold 全對）。禁止把事後語意裁判當作當時的個體輸入。
+
+**下個可改變決策的條件**　優先選有持續內部狀態的數位服務。要求相同合法當前輸入下，早期回條能辨識尚未直接可見的狀態，並有權限與時間證據。若狀態已直接可讀，須給清空臂相同資訊。若差異只來自獨立隨機噪聲，也不值得試。不得刻意遮蔽合法資訊、拼接不同使用者或把版本差當成個體學習。未授權新增採集。
