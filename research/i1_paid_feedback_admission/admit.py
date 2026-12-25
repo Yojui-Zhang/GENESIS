@@ -44,11 +44,14 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 def fetch(receipt):
     opener = urllib.request.build_opener(NoRedirect())
-    request = urllib.request.Request(URL, headers={'Accept': 'application/octet-stream'})
+    request = urllib.request.Request(URL, headers={'Accept': 'application/octet-stream',
+                                                   'Accept-Encoding': 'identity'})
     try:
         with opener.open(request, timeout=20) as response:
             receipt['http_status'] = response.status
             require(response.status == 200 and response.geturl() == URL, 'unexpected HTTP response')
+            require(response.headers.get('Content-Encoding', 'identity').strip().casefold() in ('', 'identity'),
+                    'unexpected content encoding')
             size = response.headers.get('Content-Length')
             if size is not None:
                 require(size.isdecimal() and 0 < int(size) <= DOWNLOAD_CAP, 'invalid announced length')
@@ -310,6 +313,8 @@ def main(out):
                'CC0_metadata': True, 'dataset_doi': '10.5061/dryad.h44j0zpr3', 'pinned_md5': MD5,
                'code_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                'expected_roots': 36, 'expected_rows': 1800, 'admitted_protocol_source': False}
+    local = out / 'verified-source.xlsx'
+    created = False
     try:
         receipt['stage'] = 'fetch'
         raw = fetch(receipt)
@@ -319,8 +324,21 @@ def main(out):
             records = worksheet(workbook, receipt)
         receipt['stage'] = 'integrity'
         integrity(records, receipt)
+        # Only a fully admitted source may be retained for the next separately authorized study.
+        receipt['stage'] = 'private_retention'
+        with local.open('xb') as f:
+            created = True
+            f.write(raw)
+        require((local.stat().st_mode & 0o777) == 0o600
+                and hashlib.sha256(local.read_bytes()).hexdigest() == receipt['source_sha256'], 'private raw retention check failed')
+        receipt['private_source_retained'] = True
         receipt['stage'] = 'complete'
     except Exception as exc:
+        receipt['admitted_protocol_source'] = False
+        # Never retain a partial or unadmitted copy. This file, if created, belongs to this new directory.
+        if created:
+            local.unlink()
+        receipt['private_source_retained'] = False
         # Never save untrusted response content, spreadsheet values, or exception messages containing those.
         receipt['failure'] = str(exc) if isinstance(exc, GateError) else type(exc).__name__
     finally:
@@ -336,7 +354,8 @@ def main(out):
 if __name__ == '__main__':
     assert len(sys.argv) == 2 and sys.flags.isolated and sys.dont_write_bytecode
     out = Path(sys.argv[1])
-    out.mkdir(exist_ok=False)
+    os.umask(0o077)
+    out.mkdir(mode=0o700, exist_ok=False)
     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
     upper = min(90, *(n for n in resource.getrlimit(resource.RLIMIT_CPU) if n != resource.RLIM_INFINITY), 90)
     resource.setrlimit(resource.RLIMIT_CPU, (upper, upper))
