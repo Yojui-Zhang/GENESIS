@@ -84,6 +84,18 @@ def validate_manifest(path, keys, root, header):
     return digest(path)
 
 
+def file_extent(out, name, fd):
+    st=os.fstat(fd)
+    try:
+        there=os.stat(out/name,follow_symlinks=False)
+        identity=(st.st_dev,st.st_ino)==(there.st_dev,there.st_ino)
+    except OSError:
+        identity=False
+    valid=identity and st.st_uid==os.getuid() and stat.S_ISREG(st.st_mode) and st.st_nlink==1
+    valid=valid and stat.S_IMODE(st.st_mode)==0o600 and st.st_size<=NAMES[name]
+    return st,valid
+
+
 def main():
     start=time.monotonic()
     assert len(sys.argv)==1 and HERE==ROOT/"research/i1_virtual_route_data"
@@ -192,17 +204,15 @@ def main():
             if name=="resource.json":
                 continue
             os.fsync(fd)
-            st=os.fstat(fd)
-            there=os.stat(out/name,follow_symlinks=False)
-            identity=(st.st_dev,st.st_ino)==(there.st_dev,there.st_ino)
-            valid=identity and st.st_uid==os.getuid() and stat.S_ISREG(st.st_mode) and st.st_nlink==1
-            valid=valid and stat.S_IMODE(st.st_mode)==0o600 and st.st_size<=NAMES[name]
+            st,valid=file_extent(out,name,fd)
             normal_ok=normal_ok and valid
             apparent+=st.st_size
             allocated+=st.st_blocks*512
             files[name]={"bytes":st.st_size,"allocated":st.st_blocks*512,
                          "valid":valid,"sha256":digest(out/name) if valid else None}
-        normal_ok=normal_ok and apparent+SMALL+OVERHEAD<=CAP and allocated+SMALL+OVERHEAD<=CAP
+        rs_pre,resource_pre_valid=file_extent(out,"resource.json",fds["resource.json"])
+        resource_pre_valid=resource_pre_valid and rs_pre.st_size==0
+        normal_ok=normal_ok and resource_pre_valid and apparent+SMALL+OVERHEAD<=CAP and allocated+SMALL+OVERHEAD<=CAP
         # Child result is only an indication to preserve for independent audit.
         child_status=None
         if files["result.json"]["valid"] and files["result.json"]["bytes"]:
@@ -221,16 +231,36 @@ def main():
             "controller_wall_s":elapsed,"child_peak_rss_kib":usage.ru_maxrss,
             "child_user_s":usage.ru_utime,"child_system_s":usage.ru_stime,
             "all_fixed_names":exact_names,"normal_file_caps_ok":normal_ok,"own_files":files,
+            "resource_pre_empty_valid":resource_pre_valid,"final_resource_self_audit_pending":True,
             "pre_resource_apparent_bytes":apparent,"pre_resource_allocated_bytes":allocated,
             "resource_allowance_bytes":SMALL+OVERHEAD,"retained_no_cleanup":True,
             "no_host_quota_claim":True}
         write_receipt(fds["resource.json"],receipt)
-        rs=os.fstat(fds["resource.json"])
-        exact_final=(set(os.listdir(out))==set(NAMES) and apparent+rs.st_size<=CAP and allocated+rs.st_blocks*512<=CAP)
+        # A resource receipt cannot include its own post-write digest. Check the
+        # just-written file on the same footing as the other five, and include
+        # the complete final extent audit in the process exit and outer status.
+        final_apparent=out.stat().st_size
+        final_allocated=out.stat().st_blocks*512
+        final_files_valid=True
+        resource_final_valid=False
+        for name,fd in fds.items():
+            st,valid=file_extent(out,name,fd)
+            if name=="resource.json":
+                valid=valid and st.st_size==len(encoded(receipt))
+                resource_final_valid=valid
+            else:
+                valid=valid and st.st_size==files[name]["bytes"] and st.st_blocks*512==files[name]["allocated"]
+            final_files_valid=final_files_valid and valid
+            final_apparent+=st.st_size
+            final_allocated+=st.st_blocks*512
+        exact_final=(set(os.listdir(out))==set(NAMES) and final_files_valid
+                     and final_apparent<=CAP and final_allocated<=CAP)
         for fd in fds.values():
             os.close(fd)
-        print("OUTER_STATUS="+receipt["status"]+" child_reaped="+str(reaped)+
-              " apparent="+str(apparent+rs.st_size)+" allocated="+str(allocated+rs.st_blocks*512),flush=True)
+        final_status=receipt["status"] if exact_final else "INVALID_INCOMPLETE"
+        print("OUTER_STATUS="+final_status+" child_reaped="+str(reaped)+
+              " resource_final_valid="+str(resource_final_valid)+" all_final_files_valid="+str(final_files_valid)+
+              " apparent="+str(final_apparent)+" allocated="+str(final_allocated),flush=True)
         if not exact_final:
             print("FINAL_EXTENT_INVALID_INCOMPLETE",flush=True)
             return 1

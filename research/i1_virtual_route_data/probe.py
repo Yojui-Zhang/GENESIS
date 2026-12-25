@@ -96,6 +96,7 @@ def write_all(fd, data):
 class Trace:
     def __init__(self, fd):
         self.fd, self.size, self.steps, self.receipts, self.extra = fd, 0, 0, 0, 0
+        self.solver_entered = self.solver_returned = 0
         self.valid_projections = 0
         self.command_bytes = None
 
@@ -109,14 +110,14 @@ class Trace:
 
     def event(self, record):
         assert self.command_bytes is None
-        self.extra += 1
-        assert self.extra <= MAX_EXTRA
+        assert self.extra < MAX_EXTRA
         self.line(record)
+        self.extra += 1
 
     def command(self, record):
         assert self.command_bytes is None and self.steps < MAX_STEPS
-        self.steps += 1
         self.command_bytes = self.line(record)
+        self.steps += 1  # one complete committed c row, not necessarily a solver call
 
     def response(self, record, delivered):
         raw_size = len(canonical(record)) + 1
@@ -197,7 +198,7 @@ def setup(report):
 
     backend = ReferencePhysics()
 
-    def step(world, command, next_tick):
+    def step(world, command, next_tick, trace):
         # The sole world effect is the EXISTING integrator. Actuator changes its
         # command target only, never pose/actual velocity or geometry.
         body = world.objects[0]
@@ -205,7 +206,10 @@ def setup(report):
         t = next_tick * UNIT
         body.motion_start = t
         body.motion = [Keyframe(time=0., velocity=actor.VECTORS[command])]
-        return backend.step(world, t)
+        trace.solver_entered += 1
+        result = backend.step(world, t)
+        trace.solver_returned += 1
+        return result
 
     return actor, oracle, scene, step
 
@@ -251,21 +255,39 @@ class Session:
         assert p == self.policy.pose and self.tick == self.policy.tick
         self.tick += 1
         cmd = self.actor.packet(self.actor.COMMAND, self.tick, self.cue, p, command)
+        current = {"case": self.ci, "arm": self.ai, "tick": self.tick,
+                   "episode": self.episode, "command": command, "pre_bits": pose_bits(pre),
+                   "post_bits": None, "velocity_bits": None,
+                   "raw_unavailable": {"post_bits": "not yet returned", "velocity_bits": "not yet returned"}}
+        self.report["current"] = current
         self.trace.command(["c", self.ci, self.ai, cmd.hex(), pose_bits(pre)])
         self.wire.extend(cmd)
         self.policy.consume(cmd)  # commit before solving
         target, expected_v, blocked = self.oracle.step(p, command, self.rects)
-        self.report["current"] = {"case": self.ci, "arm": self.ai, "tick": self.tick,
-                                   "episode": self.episode, "command": command}
-        self.world = self.step(self.world, command, self.tick)
-        body = self.world.objects[0]
+        current["expected"] = list(target)
+        self.world = self.step(self.world, command, self.tick, self.trace)
+        # Preserve accessible returned body raw bits BEFORE identity, object/wall,
+        # static and projection gates. A malformed return is not an r row.
+        try:
+            body = self.world.objects[0]
+        except Exception as exc:
+            reason = "returned body unavailable: " + type(exc).__name__
+            current["raw_unavailable"] = {"post_bits": reason, "velocity_bits": reason}
+            raise
+        raw = {}
+        for key, attr in (("post_bits", "position"), ("velocity_bits", "velocity")):
+            try:
+                vector = tuple(getattr(body, attr))
+                current[key] = pose_bits(vector)
+                raw[attr] = vector
+                del current["raw_unavailable"][key]
+            except Exception as exc:
+                current["raw_unavailable"][key] = "returned field unavailable: " + type(exc).__name__
+        assert not current["raw_unavailable"], "returned body raw fields malformed"
+        post, vel = raw["position"], raw["velocity"]
         assert body.id == "body" and body.dynamic and len(self.world.objects)==1+len(self.rects)
         assert all(not o.dynamic and project(o.position)==(r[0],r[1],0) and tuple(o.velocity)==(0.,0.,0.)
                    for o,r in zip(self.world.objects[1:],self.rects))
-        post, vel = tuple(body.position), tuple(body.velocity)
-        # Preserve raw bits in failure report before any projection gate.
-        self.report["current"].update(post_bits=pose_bits(post), velocity_bits=pose_bits(vel),
-                                      expected=list(target))
         actual = project(post)
         vel_ok = len(vel)==3 and all(math.isfinite(v) and abs(v-e)<=TOL for v,e in zip(vel,expected_v))
         ok = actual == target and vel_ok
@@ -419,7 +441,8 @@ def research(report, trace, actor, oracle, scene, step):
                     "late_pair_cutoff":6,"D_pair_full":4,"mirror":12,"late_truth_unknown":8}
     report["checks"] = counts
     totals = [sum(r["late_ticks"] for r in rows if r["arm"]==a) for a in range(4)]
-    assert totals==[276,290,290,288] and trace.steps==trace.valid_projections==trace.receipts==3704
+    assert totals==[276,290,290,288]
+    assert trace.steps==trace.solver_entered==trace.solver_returned==trace.valid_projections==trace.receipts==3704
     assert trace.extra==320 and len(rows)==32
     posts = [[sum(r["post"]==p for r in rows if r["arm"]==a) for p in (0,1,2)] for a in range(4)]
     assert posts==[[4,2,2],[6,1,1],[6,1,1],[8,0,0]]
@@ -459,8 +482,10 @@ def main():
     except BaseException as exc:
         report["error"]={"type":type(exc).__name__,"detail":str(exc)[:512]}
     finally:
-        report["trace"]={"steps_attempted":trace.steps,"valid_projections":trace.valid_projections,"receipts_delivered":trace.receipts,
-                         "extra_records":trace.extra,"bytes":trace.size}
+        report["trace"]={"commands_committed":trace.steps,"solver_entered":trace.solver_entered,
+                         "solver_returned":trace.solver_returned,"valid_projections":trace.valid_projections,
+                         "receipts_delivered":trace.receipts,"extra_records_committed":trace.extra,
+                         "fully_written_record_bytes":trace.size}
         document=canonical(report)+b"\n"
         if len(document)>RESULT_CAP:
             # Preserve stage/counters, never substitute a pass.
