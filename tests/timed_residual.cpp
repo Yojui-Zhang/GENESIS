@@ -33,6 +33,15 @@ template<std::size_t H> void check_windows() {
         auto expected = oracle.advance(t, stale ? none : std::optional<double>{y}, o);
         assert(expected && r.prediction == expected && timed.learned() == oracle.learned());
         issued[t] = *expected;
+        assert(bool(r.gain) == (t >= H));
+        if (t >= H) {
+            const auto delta = [&](double truth) {
+                return std::abs(.3 - truth) - std::abs(issued[t-H] - truth);
+            };
+            double a = delta(stale ? 0. : y), b1 = delta(stale ? 1. : y);
+            assert(std::abs(r.gain->lower - std::min(a, b1)) < 1e-10);
+            assert(std::abs(r.gain->upper - std::max(a, b1)) < 1e-10);
+        }
         if (t >= H && !stale) {
             assert(r.feedback == Control::Feedback::Applied && r.scored_prediction == issued[t-H]);
         } else {
@@ -42,7 +51,31 @@ template<std::size_t H> void check_windows() {
     }
 }
 
+void check_missing_gain() {
+    Model m;
+    const O warm{{{1.}, .2, 0.}, 0, {1,2}};
+    m.advance_timed(0, 0, none, warm);
+    m.advance_timed(1, 1, none, none);
+    // Both forecasts use the same weights. Parent clips from 1.1 to 1.
+    const O pair{{{-1.}, .9, .2}, 2, {4,5}};
+    auto p = m.advance_timed(2, 2, M{2,.8,B{2,2,2}}, pair).prediction;
+    assert(p && *p < .6 && *p > .4);
+    auto q = m.advance_timed(3, 3, none, pair).prediction;
+    assert(q == p);
+    auto hit = m.advance_timed(4, 4, M{4,.7,B{4,4,4}}, none);
+    assert(hit.gain && hit.gain->lower > 0 && hit.gain->lower == hit.gain->upper);
+    for (auto sample : {std::optional<M>{}, std::optional<M>{{5,.1,none}},
+                        std::optional<M>{{5,.9,B{5,5,6}}}, std::optional<M>{{5,.3,B{3,3,3}}}}) {
+        auto copy = m;
+        auto miss = copy.advance_timed(5, 5, sample, none);
+        assert(!miss.scored_prediction && copy.learned() == 2);
+        assert(miss.gain && miss.gain->lower == -(1.-*p) && miss.gain->upper == 1.-*p);
+        assert(hit.gain->lower + miss.gain->lower < 0);
+    }
+}
+
 int main() {
+    check_missing_gain();
     check_windows<1>();
     check_windows<2>();
     check_windows<10>();

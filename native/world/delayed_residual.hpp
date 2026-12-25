@@ -46,11 +46,15 @@ public:
         std::optional<Bounds> bounds;
     };
     enum class Feedback { NoOrigin, Missing, Uncertain, Late, OutsideTarget, Applied };
+    struct Gain { double lower, upper; };
     struct Result {
         std::optional<double> prediction;
         Feedback feedback;
         // Issued forecast, never recomputed with the new weights. Score only Applied.
         std::optional<double> scored_prediction;
+        // Same-target MAE gain versus the clipped parent, per due forecast.
+        // Absent only for NoOrigin. A bound does not imply a valid receipt.
+        std::optional<Gain> gain;
     };
 
 private:
@@ -166,10 +170,22 @@ public:
         std::optional<Origin> features;
         if (origin) features = origin->value;
         std::optional<double> scored;
-        if (eligible) scored = due->issued;
+        std::optional<Gain> gain;
+        if (due) {
+            const double parent = std::clamp(due->anchor + due->offset, 0., 1.);
+            if (eligible) {
+                scored = due->issued;
+                const double delta = std::abs(parent - *eligible) - std::abs(*scored - *eligible);
+                gain = Gain{delta, delta};
+            } else {
+                // Reverse triangle inequality, attained at each forecast.
+                const double gap = std::abs(parent - due->issued);
+                gain = Gain{-gap, gap};
+            }
+        }
         auto prediction = advance_impl(t, eligible, features, cut, origin ? origin->target : Window{});
         if (eligible) last_applied_latest = reading->bounds->latest;
-        return {prediction, feedback, scored};
+        return {prediction, feedback, scored, gain};
     }
 
 private:
