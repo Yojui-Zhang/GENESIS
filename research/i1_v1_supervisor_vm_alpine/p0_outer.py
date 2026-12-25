@@ -9,15 +9,48 @@ import subprocess
 import sys
 import time
 
-COMMIT = '78bbae54c6072c03d210486d2ce4073973a0d2fa'
+COMMIT = '913732176fbb34e2ab349f6d2a1c9d02420e8cd1'
 BLOB = 'research/i1_v1_supervisor_vm_alpine/p0_namespace_probe.py'
-SOURCE_SHA = '0c0bba3e188583b67b059aa84af3fb68c9d4a55dc652e6af8a2498d29210403f'
+SOURCE_SHA = 'b621ca80ed6c593b437c79da25b9034583e9ca91ac55ca9b0f52b16747190744'
 ENV = {'PATH':'/usr/bin:/bin:/usr/sbin:/sbin','LC_ALL':'C','TERM':'dumb'}
 ROOT_ID = [2064,54067205,448,1000,1000]
 ARTIFACT_N = 5
 TOTAL_NEW = 128*1024
 EXTERNAL_RESERVE = 32*1024
 CAPS = {'pre':8*1024,'namespace':40*1024,'post':8*1024}
+
+# Trusted inline guard runs before any unshare/mount; same host monotonic clock.
+ROOT_GUARD = r'''import errno,hashlib,json,math,os,stat,sys,time
+if len(sys.argv)!=8: raise SystemExit('root absolute guard arguments')
+cutoff=float(sys.argv[1]); source=sys.argv[2]; root=sys.argv[3]; host_ns=sys.argv[4:]
+if not math.isfinite(cutoff) or not 0 < cutoff-time.monotonic() <= 8.0:
+    raise SystemExit('absolute root deadline expired/invalid before unshare')
+if os.getuid()!=0 or os.geteuid()!=0 or len(os.sched_getaffinity(0))!=1:
+    raise SystemExit('root guard identity/CPU')
+if hashlib.sha256(source.encode('utf-8')).hexdigest()!='b621ca80ed6c593b437c79da25b9034583e9ca91ac55ca9b0f52b16747190744':
+    raise SystemExit('root guard exact inner source hash')
+if [os.readlink('/proc/self/ns/'+n) for n in ('mnt','net','ipc','pid')]!=host_ns:
+    raise SystemExit('root guard host namespace mismatch')
+st=os.lstat(root)
+if os.path.realpath(root)!=root or not stat.S_ISDIR(st.st_mode) or (st.st_dev,st.st_ino,stat.S_IMODE(st.st_mode),st.st_uid,st.st_gid)!=(2064,54067205,0o700,1000,1000):
+    raise SystemExit('root guard identity mismatch')
+fds=[]
+for x in os.listdir('/proc/self/fd'):
+    try: os.fstat(int(x)); fds.append(int(x))
+    except OSError as exc:
+        if exc.errno!=errno.EBADF: raise
+if sorted(fds)!=[0,1,2] or os.readlink('/proc/self/fd/0')!='/dev/null' or not all(stat.S_ISFIFO(os.fstat(x).st_mode) for x in (1,2)):
+    raise SystemExit('root guard FD/PTY mismatch before unshare')
+remaining=cutoff-time.monotonic()
+if not 0.01 <= remaining <= 8.0: raise SystemExit('absolute root deadline expired before unshare')
+print(json.dumps({'event':'root_deadline_guard','data':{'absolute_root_cutoff':cutoff,'remaining_s':remaining}}),flush=True)
+remaining=cutoff-time.monotonic()
+if not 0.01 <= remaining <= 8.0: raise SystemExit('absolute root deadline expired before timeout exec')
+# Floor (never round up) relative root timeout to the remaining absolute interval.
+seconds=math.floor(remaining*1000000)/1000000
+argv=['/usr/bin/timeout','--signal=TERM','--kill-after=0.5s',f'{seconds:.6f}s','/usr/bin/unshare','--mount','--propagation','private','--net','--ipc','--pid','--fork','--kill-child','/usr/bin/python3','-I','-S','-B','-c',source,'namespace',root,*host_ns,sys.argv[1]]
+os.execve(argv[0],argv,{'PATH':'/usr/bin:/bin:/usr/sbin:/sbin','LC_ALL':'C'})'''
+
 
 
 def need(ok, msg):
@@ -142,16 +175,20 @@ def main():
         # Same PTY authorization; stdin /dev/null in run_phase. Standard root
         # timeout supervises unshare and its PID1/descendants with kill grace.
         # Root code is passed only as the verified immutable blob text arg.
-        argv=['/usr/bin/sudo','-n','--','/usr/bin/timeout','--signal=TERM','--kill-after=0.5s',f'{budget:.3f}s',
-              '/usr/bin/unshare','--mount','--propagation','private','--net','--ipc','--pid','--fork','--kill-child',
-              *base,'namespace',root,*ns]
+        cutoff=now+budget
+        report['absolute_root_cutoff_monotonic']=cutoff
+        # Guard is exact reviewed inline source; delayed sudo cannot proceed
+        # into unshare after the validated absolute cutoff. No time namespace.
+        argv=['/usr/bin/sudo','-n','--','/usr/bin/python3','-I','-S','-B','-c',ROOT_GUARD,
+              repr(cutoff),text,root,*ns]
         report['privileged_attempted']=True; root_ended=False
         i,stdout,stderr=run_phase('namespace',argv,out,end_root,privileged=True)
         report['namespace']=i; root_ended=i['ended'] and i['complete_pipes']
         need(root_ended,'privileged process/pipe teardown not proven; no further phase')
         if i['rc']==0:
             events=[json.loads(line) for line in stdout.splitlines()]
-            need(events and events[-1]=={'event':'END','data':{'disposition':'NAMESPACE_RO_DROP_METADATA_ONLY','archive_code_run':False,'no_chroot':True}},'expected exact END receipt absent')
+            need(events and events[0]['event']=='root_deadline_guard' and events[0]['data']['absolute_root_cutoff']==cutoff and 0 < events[0]['data']['remaining_s']<=8.0,'root absolute cutoff guard receipt absent')
+            need(events[-1]=={'event':'END','data':{'disposition':'NAMESPACE_RO_DROP_METADATA_ONLY','archive_code_run':False,'no_chroot':True}},'expected exact END receipt absent')
             report['namespace_end']=True
     except Exception as exc:
         report['error']=str(exc)[:512]
