@@ -2,7 +2,7 @@
 
 2026-12-24 公開快照。起點為 main 58a110b，當時 GitHub 共 34 支，另增列後續主控研究。分支名連到封版檔案樹，短碼連到協議、結果或收件紀錄。以提交為準，勿直接在歷史分支續寫。33 支研究分支尖端當時均不在 main 的祖先鏈中。採納結論、挑選部分檔案、合併整支是三件不同的事。
 
-**現在從哪裡開始**　先看 [當期排程](../PROJECT_PLAN.md)、[P1 交易裁決](I1_AUTHORITY.md) 和 [交接](../HANDOFF.md)。主控若要檢視最新 C++ 串接，讀 56c3b91 的程式與測試。main 管理正式裁決。不要把研究分支上的舊排程當成主線。
+**現在從哪裡開始**　先看 [當期排程](../PROJECT_PLAN.md)、[P1 交易裁決](I1_AUTHORITY.md) 和 [交接](../HANDOFF.md)。主控若要檢視最新 C++ 串接，讀[凍結候選與新裁決](#dot02)。main 管理正式裁決。不要把研究分支上的舊排程當成主線。
 
 ## 主線、早期實驗與歷史收件
 
@@ -21,9 +21,18 @@
 
 更早已整入或封存的工作按問題回查。主線的 [G2 WP-C](G2_LINK_AUDIT.md)、[B41](G2_DENSITY.md)、[E+D](G2_SECTIONS.md)、[Studio](STUDIO.md)、[世界核心](WORLD_REVIEW.md)、[Phase 1](PHASE1.md) 至 [Phase 4](PHASE4.md)、[M01](I1_M01.md) 至 [M04](I1_M04.md) 保留原恢復點。早期移出主線的逐筆資料依 [封存取回方式](../RESEARCH_HISTORY.md) 找回。模型與大資料依 [訓練入口](../TRAINING.md) 及 [來源](SOURCES.md) 核准，Git 樹不保證包含可用權重。
 
-## 目前交接
+<a id="dot02"></a>
 
-[dot/i1-v1-control-02](https://github.com/Yojui-Zhang/GENESIS/tree/dot/i1-v1-control-02) 從 56c3b91 分出，僅同步治理文件後交付。依[當班範圍](../HANDOFF.md#dot)研究 C/R，未納入 main 程式。857cfda 已封存。
+## 2026-12-25 · Dot 02 合併與主控裁決
+
+eeea2c0 之後本輪 24 個遠端研究支尖端歸入以下兩支，保留歷史與未啟用 patch。main 僅採納決策、分工與索引。舊支不刪，不將合併樹用作實驗凍版。
+
+| 研究合併點 | 採納範圍及尚缺證據 |
+|---|---|
+| [控制與環境 e3cde39](https://github.com/Yojui-Zhang/GENESIS/tree/e3cde3920fc146302beca0fc60766f0b2584a841/research) | C02、S01、DIR01、CLOSE01、SUP01、兩條 VM 診斷、工作流程及環境交接。DIR01 只驗空目錄。SUP01 四個翻譯單元語法通過，三項來源 SHA-256 與收據相符，未驗執行期。VM01 停止，VM02 局部隔離成功但降權退出 127。ENV-AC02 缺外部輸出硬界與管理條件。 |
+| [研究證據 6d4867e](https://github.com/Yojui-Zhang/GENESIS/tree/6d4867eaec29e2bc806fb7fbdab70f25fa0a1c31/research) | I1 目標查詢 GQ01 合成 8 臂中確定正確 6、未知 2。RC01 依賴已知截斷規律，CS01 保留次序反例，CSE01 僅有限整數域。計畫回饋、OpenMCT、EMPS 均未提供合格因果來源。I2 的事件別名、快照來源、記憶入口及 I3 的目標失效、成本截點只保留隔離證據，未套用正式修補。 |
+
+**策略覆核**　[Dot 續研判斷](https://github.com/Yojui-Zhang/GENESIS/blob/8c2fff5/research/i1_resume_audit/README.md)與本輪 Gemini AGY 去識別摘要反審均支持停止共享機修補。採用先確認來源價值、暫不新建隔離基建的建議。否決 Gemini 提出的先跑 A–C 再建硬界，因為先決條件不能事後補，且管理交易無法量測學習增益。來源審查與既有環境證據核對可並行，正式作用與學習仍依[主線](../PROJECT_PLAN.md)依次審查。
 
 ## 主控 P0 → P1，按祖先順序讀取
 
