@@ -17,23 +17,30 @@ class ReceiptMemory:
 
     def settle(self, prior, a, b, action, reply):
         """Close one batch at T40. Do not infer a missing receipt from a skip."""
-        posterior = revise(prior, a, b, action, reply, 40)
-        i = np.flatnonzero(np.asarray(action) >= 0)
-        j = np.asarray(action)[i]
-        delta = np.asarray(reply, float)[i] - np.asarray(prior)[i, j]
-        delta[np.isnan(delta)] = 0
         with np.errstate(over="raise", invalid="raise"):
+            posterior = revise(prior, a, b, action, reply, 40)
+            keys = np.asarray(action, dtype=np.intp)
+            i = np.flatnonzero(keys >= 0)
+            j = keys[i]
+            delta = np.asarray(reply, float)[i] - np.asarray(prior, float)[i, j]
+            delta[np.isnan(delta)] = 0
             score = delta**2 / (np.asarray(a, float)[i, j] + np.asarray(b, float)[i, j])
             count = np.bincount(j, minlength=2)
             gain = np.bincount(j, weights=score, minlength=2)
+            # Weighted bincount can overflow silently even under errstate.
+            if not np.isfinite(gain).all():
+                raise FloatingPointError("nonfinite channel gain")
             paid = count > 0
             if self.mass is None:
                 updated = .5 * (self.factor[paid] + gain[paid] / count[paid])
             else:
-                self.total += gain
-                self.mass += count
-                updated = self.total[paid] / self.mass[paid]
-            self.factor[paid] = np.clip(updated, 0, 1)
+                total = self.total + gain
+                mass = self.mass + count
+                updated = total[paid] / mass[paid]
+            factor = np.clip(updated, 0, 1)
+            if self.mass is not None:
+                self.total, self.mass = total, mass
+            self.factor[paid] = factor
         return posterior
 
 

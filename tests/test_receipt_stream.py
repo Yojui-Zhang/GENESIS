@@ -59,3 +59,35 @@ def test_probe_budget_does_not_truncate_batch():
     np.testing.assert_array_equal((actions >= 0).sum(axis=1), 8)
     np.testing.assert_array_equal(received[8:20], 0)
     np.testing.assert_array_equal(received[20:], 8)
+
+
+@pytest.mark.parametrize("cumulative", [False, True])
+def test_overflowing_paid_batch_is_atomic(cumulative):
+    m = ReceiptMemory(cumulative)
+    a = np.full((3, 2), .5)
+    prior = np.zeros_like(a)
+    actions = [0, 0, 1]
+    valid = (prior, a, a, actions, [0., .1, np.nan])
+    m.settle(*valid)
+    before = {k: v.copy() for k, v in vars(m).items() if v is not None}
+    # Each score fits float64; their channel sum does not.
+    with pytest.raises(FloatingPointError):
+        m.settle(prior, a, a, actions, [1e154, 1e154, .3])
+    for k, value in before.items():
+        np.testing.assert_array_equal(getattr(m, k), value)
+    control = ReceiptMemory(cumulative)
+    control.settle(*valid)
+    np.testing.assert_array_equal(m.settle(*valid), control.settle(*valid))
+    np.testing.assert_array_equal(m.factor, control.factor)
+
+
+def test_overflowing_running_total_preserves_both_channels():
+    m = ReceiptMemory(True)
+    a = np.full((2, 2), .5)
+    batch = (np.zeros_like(a), a, a, [0, 1], [.5, 1e154])
+    m.settle(*batch)
+    before = {k: v.copy() for k, v in vars(m).items()}
+    with pytest.raises(FloatingPointError):
+        m.settle(*batch)
+    for k, value in before.items():
+        np.testing.assert_array_equal(getattr(m, k), value)

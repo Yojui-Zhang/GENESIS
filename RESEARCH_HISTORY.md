@@ -118,3 +118,13 @@ git show 512ca96:research/i1_policy_evaluation/pe2.py | timeout 30 taskset -c 0 
 原 distill_events 允許 test 進教師，未保護既有接受與拒絕檔；場景僅保護接受檔。以替身教師與暫存路徑重現四項失敗，不能反推歷史權重曾污染。兩路現共用全批預檢，先擋 test 與原有輸出，再送事件或提示詞。CLI 仍可能先載入教師。暫存兩檔後以同檔案系統硬連結排他發佈，接受檔最後出現。需支援硬連結，中途斷電可能只留拒絕檔，此時保留原件並換新輸出名，不能當已完成。非雙檔崩潰原子交易。
 
 CPU 隔離 Python 環境移除 PYTHONPATH、停用 pytest 外掛自動載入，執行 `python -B -m pytest -q -p no:cacheprovider tests/test_v8.py tests/test_gre_v101.py -k 'distill or emotion or agent_memory'`，13 通過、63 未選，含發佈衝突、暫存情緒小訓練及記憶回歸。未使用真教師、未放行正式資料。
+
+<a id="i1-receipt"></a>
+
+### I1 既有回條的適用範圍與數值失效
+
+[模擬端](scripts/study_active_view.py)由同一初態計算軌跡及末點，兩實作與公式互核只證數值一致。[逐批控制器](scripts/study_receipt_stream.py)的 plan 讀方差及歷史係數，settle 收所選通道的回覆，truth 在批次外供評估。跨批留下的是通道統計，沒有同一工具會話中獨立執行結果的送達證明。不可直接據此做本人歷史清空主評。[R4u](docs/R4U.md)、[R4v](docs/R4V.md)、[R4w](docs/R4W.md) 原否決維持，未重跑。
+
+03e279f 的 [ReceiptMemory](genesis_lite/world/receipt_stream.py) 在先驗零、兩變異數各 .5 時，同側兩筆 1e154 的分數各可表示，加總卻可靜默成 inf，裁切後 factor 仍為 1。分兩批累積也可在拋錯前污染兩側。這是極值工程反例，沒有證據表明它造成過去實驗失敗。現拒絕非有限通道和，整批運算成功才替換累計。缺件仍照原付費定義計數。
+
+[回歸](tests/test_receipt_stream.py)三個新增案例舊版全敗，修正後單 CPU 執行 tests/test_receipt*.py 與 tests/test_active_view.py 共 95 項通過。另以 NumPy default_rng(1225) 每種策略重設，32 批各 128 列，依序抽兩組 [0.01,0.5) 變異數、標準常態回覆、均勻 <.25 缺測遮罩、雙欄標準常態先驗。沿原 plan 決定通道，與 03e279f 逐批比較動作、後驗及全記憶，64 批逐值一致。僅離線工程回歸。
