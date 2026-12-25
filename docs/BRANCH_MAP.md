@@ -38,6 +38,10 @@ eeea2c0 之後本輪 24 個遠端研究支尖端歸入以下兩支，保留歷�
 
 基準 2f5a909 四個新增案例均失敗。修後單 CPU、每次 90 秒上限，tests/test_v8.py 選取 event_、timeline_replay、no_full_edit、backend_options、tick_zero、agent_memory、emotion_agent 共 14/14。tests/test_context_ownership.py 的 test_personal_window_survives_rejected_shrink 使用 7 筆 UTF-8 事件、容量 4、第二個體標記及兩個無代理物件，拒絕縮容並重載後仍一致。另通過 test_formal_source_scope_is_local。聯合篩選另含 test_event_dag_replay_and_logical_bytes，使用 pytest 暫存 SQLite 日誌，與 SUP01 無關。未開既有世界、未跑正式 R5F 或 A–C，不推論學習效益。
 
+**非零拍記憶來源**　[主控 f84721e](https://github.com/Yojui-Zhang/GENESIS/commit/f84721e) 延伸 KP-I2-01。7b2e07c 會接受第 5 拍把已淘汰記憶填回、重算摘要、保持第 6 拍原樣的匯入。修後依時間先後從初態、事件及已驗快照重播，僅保存推導值。Runtime 在內建 ArticulatedPhysics 及 MuJoCo 用獨立驗證實例，拒絕時原接觸清單及世界不變。直接呼叫 Timeline.load 時請傳專用後端，自訂後端的副作用未保證隔離。
+
+單次匯入所有分支和游標共用本機 Settings.max_ticks 求解步數，兩分支各 5 步時上限 9 拒絕、10 通過。歷史過長須由可信操作者調整本機預算，不能用輸入快照跳過查驗。這不限制檔案大小、RAM 或牆鐘。重現用 bash scripts/test.sh tests/test_v8.py -k 'event_ or timeline_replay or no_full_edit or backend_options or tick_zero or agent_memory or emotion_agent or replay_limit or positive_frame'。單 CPU、每次限 90 秒，18/18 通過。只證相同配置下的離線一致性，無法認證整份初態與事件被一起替換，未測跨版本、SQLite 或正式 I1。
+
 **策略覆核**　[Dot 續研判斷](https://github.com/Yojui-Zhang/GENESIS/blob/8c2fff5/research/i1_resume_audit/README.md)與本輪 Gemini AGY 去識別摘要反審均支持停止共享機修補。採用先確認來源價值、暫不新建隔離基建的建議。否決 Gemini 提出的先跑 A–C 再建硬界，因為先決條件不能事後補，且管理交易無法量測學習增益。來源審查與既有環境證據核對可並行，正式作用與學習仍依[主線](../PROJECT_PLAN.md)依次審查。
 
 ## 主控 P0 → P1，按祖先順序讀取
