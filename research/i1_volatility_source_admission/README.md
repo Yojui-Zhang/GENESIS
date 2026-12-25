@@ -4,7 +4,7 @@
 
 ## 固定原始來源及授權
 
-Phoenix Pavlik、Tin Nok Isaac Choy、Marko Dimitrovski、Toby Wise (2026), *[How Past Experiences Shape New Beliefs: Generalisation and Adaptation in Human Reinforcement Learning](https://github.com/the-wise-lab/volatility-generalisation-public/tree/788bc98e5c3d39c5fbc4c2bd18989827ac941879)*；[作者預登](https://osf.io/9agzn/)。作者有 2×2 volatile/stable crossed 兩情境，真人在選項中選、再收到已選結果回饋，明示區塊邊界（不意味真人知道確切 reversal time、真因或參數）。作者公開 CC BY 4.0 行為資料；查 [授權說明](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/LICENSE) 與 [資料欄位](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/data/README.md)，依原作者、標題、版本與授權連結引用，聲明本工作僅作獨立檔案驗證及欄位投影。僅一般招募志願者的行為檔，不接觸同 repo 問卷、臨床／個人背景、身分聯接表、prepared、QC／exclusion 名單、posterior、參數或作者結果；不下載整 repo。匿名／假名本身並非證明無關聯風險。
+Phoenix Pavlik、Tin Nok Isaac Choy、Marko Dimitrovski、Toby Wise (2026), *[How Past Experiences Shape New Beliefs: Generalisation and Adaptation in Human Reinforcement Learning](https://github.com/the-wise-lab/volatility-generalisation-public/tree/788bc98e5c3d39c5fbc4c2bd18989827ac941879)*；[論文預印本 v2 DOI](https://doi.org/10.31234/osf.io/e7x63_v2)／[作者預登](https://osf.io/9agzn/)。作者有 2×2 volatile/stable crossed 兩情境，真人在選項中選、再收到已選結果回饋，明示區塊邊界（不意味真人知道確切 reversal time、真因或參數）。作者公開 CC BY 4.0 行為資料；查 [資料授權 LICENSE-DATA（CC BY 4.0）](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/LICENSE-DATA)、[MIT 程式授權（非資料授權）](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/LICENSE)、[作者 CITATION.cff](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/CITATION.cff) 與 [資料欄位](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/data/README.md)，依原作者、標題、版本與授權連結引用，聲明本工作僅作獨立檔案驗證及欄位投影。僅公開招募志願者的行為檔（不據來源推定健康／臨床身分），不接觸同 repo 問卷、臨床／個人背景、身分聯接表、prepared、QC／exclusion 名單、posterior、參數或作者結果；不下載整 repo。匿名／假名本身並非證明無關聯風險。
 
 - 技術反方先於任何資料取得核 official Git commit `788bc98e5c3d39c5fbc4c2bd18989827ac941879`，root tree `d5179262d349a9779680d2514a209969eee9da93`，唯一行為 ZIP 路徑 `data/behavioural_data.csv.zip`，blob `cf22b126f31ad20bbbf206c58215be6f04ef0917`，精確 994,342 bytes。只允此 immutable [官方 raw 路徑](https://raw.githubusercontent.com/the-wise-lab/volatility-generalisation-public/788bc98e5c3d39c5fbc4c2bd18989827ac941879/data/behavioural_data.csv.zip)，一次普通 HTTPS GET，identity encoding、固定上限等於原件大小（最多多讀 1B 判斷超額）、HTTP200、不得 redirect、retry、登入、替代端點或繞過限制。核 exact size、Git SHA1(`b'blob '+ASCII(len)+NUL+raw`) 及實收 SHA256 後才開安全壓縮檔。所有失敗保留已知 status／大小／摘要／階段聚合收據；不把未知值當 0。
 - [作者資料 README](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/data/README.md) **列出七必要欄，不先宣稱為完整 header**。獨立靜態審 [prepare_data.py](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/scripts/prepare_data.py#L377-L449) 與 [data_preparation.py](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/volatility_generalisation/modelling_code/data_preparation.py#L74-L157) 確認下述欄位語意、尾列及 raw coding；沒有已獨立核實的其他 raw 欄位，若實際 header 多欄，**不得直接假設它安全或必然錯誤**。
@@ -18,14 +18,14 @@ Phoenix Pavlik、Tin Nok Isaac Choy、Marko Dimitrovski、Toby Wise (2026), *[Ho
 
 ## B · 已核 header 後之有限行值驗證（**此預登無執行授權**）
 
-僅可在 A 及獨立 header 裁決通過後，另封入 exact header whitelist（必要 seven＋逐項有文件、無害且 inert 的額外欄名，header fingerprint 或 exact order），從同一 private 原件核 hash／size 後離線安全 stream；設同一 1CPU/90s/8MiB disk、32MiB expansion，完整 CRC／流大小、每列數量及固定有限欄長核對；額外已准欄僅當 opaque 格位跳過、不轉型、不輸出、不利用、不加入研究。這輪沒讀行，因此**不設定任何實際根數或假定招募 N 等同 raw N**。全 raw-present roots 按原 ID 分組，組內唯一同版本、不跨檔聯接、原本排序是否單調另記，不拿 row order 當 receipt；按明示 trial index 檢唯一性。以下欄位與語意只讀必要值，未見過原件的不明形式不能靠 outcome 猜。
+僅可在 A 及獨立 header 裁決通過後，另封入 exact header whitelist（必要 seven＋逐項有文件、無害且 inert 的額外欄名，header fingerprint 或 exact order），從同一 private 原件核 hash／size 後離線安全 stream；設同一 1CPU/90s/8MiB disk、32MiB expansion，完整 CRC／流大小、每列數量及固定有限欄長核對；額外已准欄僅當 opaque 格位跳過、不轉型、不輸出、不利用、不加入研究。這輪沒讀行，因此**不設定任何實際根數或假定招募／論文分析 N（330）等同 raw N**。全 raw-present roots 按原 ID 分組，組內唯一同版本、不跨檔聯接、原本排序是否單調另記，不拿 row order 當 receipt；按明示 trial index 檢唯一性。以下欄位與語意只讀必要值，未見過原件的不明形式不能靠 outcome 猜。
 
 | 必要欄 | 源契約及界線 |
 |---|---|
 | `subject_id` | pseudonym，僅 private grouping；不公開或加入 actor，不以 ID 比對任何其他來源；README 例示 ID 內含版本，若來源形式可明確核其一致，不能推定不同 ID 等於獨立環境。 |
 | `trial_num`, `block` | exact integral index，block1 0..119，block2 120..239，再多 240 是文件所述重複；完整根必恰合法 240 canonical unique trials ＋一個240 重複原列，240 只核不學不計分，不接受序號缺漏／其他重複或重編號。 |
 | `choice` | 作者 prepare complementary input 的原值 1／2；exact numeric 邏輯值，不把錯字、空值、其他值當第二選項（作者原 code 會如此映射）。本根當次已實際選擇，不是模型的 intervention。 |
-| `exploded` | exact numeric 0 safe，1 explosion，事後得到 chosen outcome；將 safe=1 是編碼轉換，不再創造未選結果。 |
+| `exploded` | 單一一致的欄位編碼：exact numeric 0 safe／1 explosion，或 case-insensitive exact true=explosion／false=safe（作者 pandas read_csv 預設布林辨識、後續 numeric conversion）；不混兩類、不接受 yes/no 或任意標籤，不從觀測結果逆推。事後得到 chosen outcome；將 safe=1 是編碼轉換，不再創造未選結果。 |
 | `task_version` | 1 volatile→stable，2 stable→volatile，3 volatile→volatile，4 stable→stable；assessor grouping only。 |
 | `ball_color` | 已選球顏色，有限非空、無控制字元的 documented chosen-color field；僅用來核 duplicate，沒有官方完整映射就不辨識成較好選項或當 actor feature。 |
 
@@ -36,3 +36,5 @@ Phoenix Pavlik、Tin Nok Isaac Choy、Marko Dimitrovski、Toby Wise (2026), *[Ho
 ## 反審與研究界線
 
 科學／技術反方主張此真實非平穩交互比重做 PF 平穩面板有決策價值；技術先核 immutable Git source、實作反方再核作者原碼的 choice/outcome、真正 duplicate 條件以及非實收 complementary inference。根控另核作者預登與行為檔授權。Gemini 獨立純文字審查實際退出0：2×2 的不同情境人群與配對不可混淆、遷移學習率不代表資訊獲益、matched 優勢及 mismatch 傷害應分別檢驗，後續需要防 carry 的固定與置換基準，未知共用排程不能宣稱環境群集泛化。主控同意只先做 **A/B source gate，未做任何上述模型對照**；未建立第二題或改現有架構。A 必先有精確程式封版與 root+雙反方 review；B 須 A 結果、額外欄位官方語意及獨立裁決、另一封版／放行。任何失敗依預登停止，不改 endpoint、archive、門檻或樣本。本案不作自然環境、人格、主觀意識、First Mind/Genesis 完成或正式 I1 進度主張，不觸及 AL-1.4、P1、資料庫、ENV-AC02、J2、VM、訓練、現有 HOLD 或 main。
+
+**仍未取得 ZIP／行值的事前覆審修正。** 先前初版 `2f50c67759fc7eb4f7ea1a9e0fc740c33e60e840` 保留為可回復點；source license 釐清為獨立 LICENSE-DATA 與 MIT software LICENSE，補正式預印本 v2 DOI、引用資料及 exact exploded lexical 契約；不改 A 門、不新增任何 raw request 或模型。
