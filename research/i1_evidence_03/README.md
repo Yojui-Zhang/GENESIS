@@ -50,3 +50,7 @@
 ## Dot 03 本輪交回
 
 **03A 0/3 可准入；03B NOT RUN；03C NOT RUN；03D PAPER_DESIGN_DELIVERED / SOURCE_AND_FORMAL_I1_HOLD。** 兩輪三 native Dot 獨立查證及反審均完成；Gemini partial/no-complete-review，反駁納入而不冒稱簽核。下一個足以改變裁決的必要依賴為最佳候選提供具明確權利之不可變根級全嘗試清單與實際 cut/measurement receipts，若單欄不完善則維持 HOLD；沒有來源、權限或實質新結果時停止此假說，不開第四資料源、toy/synthetic 或靜態矩陣。不新建程式、不得啟動實物、世界作用或模型試驗。主控環境工作獨立，原 SUP01/ENV-AC02/P1/R18-D/A3 HOLD 及 AL/MAB 不動。起點 `a19db8c`、預登 `2b42997`、來源判別凍版 `5de53b6`；本交回追加紙案，回退保留該凍版與初始起點，所有失敗可追溯。僅專屬 `dot/i1-evidence-03` 推送核證，main 由主控負責，無合併。
+
+## 14:25 自主續研決策：只追一個可改變准入的缺件
+
+發起人指示繼續且不等中控、不過度工程化。重新 fetch 並核實 origin/main=a19db8c、origin/dot/i1-evidence-03=b8bfa3b，無新交接/實質新證據；不重複前輪文獻、不得第四候選或重啟 B/C。利用 03A 已返回的作者論文 metadata 找到 RICO 通訊作者（[原論文 DOI](https://doi.org/10.1016/j.dib.2025.111678)，不猜是 dataset 授權人），未再次搜尋、未重取 CAPTCHA、未下載任何資料。下一個可實質解阻的最小工作非新工具或模擬，而是**一次**向官方資料持有人請求既有去敏小型元資料/清單：確切 data version/license、真根／重置與全部嘗試失敗分母、capture/actual availability/cut、事前 accepted command 與事後 measured actuation/independent Y；若已正式發布請提供穩定連結，若不存在請明確說明。不請求原始資料、商業特許或新增收集、不繞過停點，不傳專案內部內容。對外聯絡須發起人明示核准後才送出（目前未發送），無回覆或清單不足則維持 HOLD，停止此方向；不以等待主控為藉口重複搜尋或寫無意義工程。此為單一准入缺件追索，不解除任何原 HOLD，不等於資料許可。
