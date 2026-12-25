@@ -1,0 +1,8 @@
+{
+  "canonical_bytes": 65,
+  "canonical_format": "64 lowercase hexadecimal ASCII characters followed by LF; decodes 32 bytes",
+  "custody": "independent math reviewer; one OS CSPRNG generation, no draw, no reselect; writer receives hash only",
+  "custody_time_utc": "2026-12-25T17:11:04.137734+00:00",
+  "prereg": "a2f11c28695754e67c47409d3172c394929b5365",
+  "sha256": "a6494cd14bc0986a491fdd35ca39733f96a14a8cc1cc67791e45658f06015f1b"
+}
