@@ -1,0 +1,14 @@
+{
+  "base": "ccdd559c661a4bd24fcab58331e2239a6bc91c30",
+  "sha256": {
+    "genesis_lite/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "genesis_lite/schema.py": "23e850ab99cd4086de3e0a8a25105f7fbdbfc7a88b11d35007be90f2fdb0b361",
+    "genesis_lite/world/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "genesis_lite/world/autonomy.py": "276231fab5e23c3b98411ff6e1bd1b03d83014d5097761ad7098d6d399d39c79",
+    "genesis_lite/world/contracts.py": "bdb992a201e57173e9d9027c1a3f1cfecc9f522f02812a0430a9f4063002c8b3",
+    "genesis_lite/world/geometry.py": "4a4ec3ebda2fddf18027df90da6e8eddb82c1163145892fa5605ba46d218c8e2",
+    "genesis_lite/world/mesh.py": "66ff19e92a40477816d6b603447d22e3204ce41bbb19266d381941c64084aa83",
+    "genesis_lite/world/physics.py": "98ef9cb3caeba7357c4e4bb2fb3e18c751a5eb9561e4739986e0df83a8ed089b",
+    "genesis_lite/world/sdf.py": "4cec85ccfa07716bd1bee6fe1adcbd51709e43e48aedeb1f3cfa53bd1cd735eb"
+  }
+}
