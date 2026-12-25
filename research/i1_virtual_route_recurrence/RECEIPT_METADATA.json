@@ -1,0 +1,96 @@
+{
+  "engineering_receipt": "QUALIFIED_CLOSED_FAMILY_ONLY",
+  "evaluator_seed_original_metadata_only": {
+    "actor_input": false,
+    "allocated_bytes": 4096,
+    "bytes": 65,
+    "custody_dir_allocated_bytes": 4096,
+    "custody_dir_apparent_bytes": 4096,
+    "custody_dir_mode_octal": "0700",
+    "mode_octal": "0600",
+    "nlink": 1,
+    "same_original_identity_verified": true,
+    "sha256": "a6494cd14bc0986a491fdd35ca39733f96a14a8cc1cc67791e45658f06015f1b"
+  },
+  "execution_count": 1,
+  "freeze_commit": "4f7cab79021bcc98131e43c62ea08a38922914de",
+  "freeze_manifest_sha256": "c48814111998fdbf65e9032ec8d5a8d0ae8580d2da953e037ee1fb75d960d111",
+  "independent_audit": "MATH_SCIENCE_ROOT_MATCH",
+  "original_output_dir": {
+    "allocated_bytes": 4096,
+    "apparent_bytes": 4096,
+    "mode_octal": "0700"
+  },
+  "original_output_files_retained_locally": true,
+  "original_seed_retained_locally": true,
+  "outer": {
+    "all_final_files_valid": true,
+    "child_reaped": true,
+    "exit": 0,
+    "peak_rss_kib": 49852,
+    "resource_final_valid": true,
+    "scratch_allocated_bytes": 1740800,
+    "scratch_apparent_bytes": 1730244,
+    "seed_allocated_bytes_including_dir": 8192,
+    "seed_apparent_bytes_including_dir": 4161,
+    "seed_readonly_valid": true,
+    "status": "RUN_RC0_PENDING_INDEPENDENT_RECEIPT_AUDIT",
+    "wall_s": 33.62
+  },
+  "publication": "AGGREGATE_AND_HASHES_ONLY_RAW_AND_SEED_EXTERNAL_PUBLICATION_NOT_AUTHORIZED",
+  "raw_output_file_metadata_only": {
+    "launch.json": {
+      "allocated_bytes": 4096,
+      "bytes": 851,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "49bd99bedc5dc8a9806175ce3068918417529bc41fbaf771551a2b4bc444e8e6"
+    },
+    "resource.json": {
+      "allocated_bytes": 4096,
+      "bytes": 1898,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "a0b072f24a0c95b0486a0ebaf20590113c6902a06282adb511886522d56f002e"
+    },
+    "result.json": {
+      "allocated_bytes": 20480,
+      "bytes": 16953,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "c36354072e0f0ac9edade62ef32712f7a6eb92f52a24b87e6465efa6433554b0"
+    },
+    "stderr.bin": {
+      "allocated_bytes": 0,
+      "bytes": 0,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.bin": {
+      "allocated_bytes": 0,
+      "bytes": 0,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trace0.bin": {
+      "allocated_bytes": 860160,
+      "bytes": 858682,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "e8b88cfaba06d3065a7f0398b9483fecd4182991dea5682a0f4c633fafd59d39"
+    },
+    "trace1.bin": {
+      "allocated_bytes": 847872,
+      "bytes": 847764,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "3286af6a4720f432c4470fe102f8b96cfec23c12c54e76d130e9f8db3318c1c8"
+    }
+  },
+  "repeat_count": 0,
+  "seed_commitment_sha256": "3846b3fef7534209204d2cce3175bdf8c531b7d4a86192e6fcf90d1bc9eee429",
+  "source_manifest_sha256": "b81e67eb7c2b39faa627f42d0d03fea16bff634229678041506f35ecc2a0b287",
+  "strategy": "NO_ADOPTION"
+}
