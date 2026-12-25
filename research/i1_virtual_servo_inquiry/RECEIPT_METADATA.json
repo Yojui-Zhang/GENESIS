@@ -1,0 +1,73 @@
+{
+  "engineering_receipt": "QUALIFIED_CLOSED_SERVO_FAMILY_ONLY",
+  "execution_count": 1,
+  "freeze_commit": "296f732edb436c2f158e4f36251d3d528fa44bcd",
+  "freeze_manifest_sha256": "ed65225f7b1ab0ebafc8142ce10d96b9a5ce645df0c831eb6b9daa947ea287b7",
+  "independent_audit": "ROOT_MATH_SCIENCE_MATCH",
+  "no_seed_or_new_random_arm": true,
+  "original_output_files_retained_locally": true,
+  "original_scratch_dir": {
+    "allocated_bytes": 4096,
+    "apparent_bytes": 4096,
+    "mode_octal": "0700"
+  },
+  "outer": {
+    "all_final_files_valid": true,
+    "child_reaped": true,
+    "exit": 0,
+    "peak_rss_kib": 47264,
+    "resource_final_valid": true,
+    "scratch_allocated_bytes": 102400,
+    "scratch_apparent_bytes": 91792,
+    "status": "RUN_RC0_PENDING_INDEPENDENT_RECEIPT_AUDIT",
+    "wall_s": 0.82
+  },
+  "publication": "AGGREGATE_AND_HASHES_ONLY_RAW_EXTERNAL_PUBLICATION_REQUIRES_SEPARATE_OWNER_APPROVAL",
+  "raw_output_file_metadata_only": {
+    "launch.json": {
+      "allocated_bytes": 4096,
+      "bytes": 507,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "f8562c9302484f9db89a0ad06bd267cc19d9622d023e1d2f19c3507e0faf3952"
+    },
+    "resource.json": {
+      "allocated_bytes": 4096,
+      "bytes": 1304,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "2bed849988180ec284c76c4b9f1e79beed7de79dda2cc71c269d96c3b0a34a9d"
+    },
+    "result.json": {
+      "allocated_bytes": 32768,
+      "bytes": 29137,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "53658df89904b7846484e50a953f3e04816dfb5d230c872e1c245f3daa408229"
+    },
+    "stderr.bin": {
+      "allocated_bytes": 0,
+      "bytes": 0,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.bin": {
+      "allocated_bytes": 0,
+      "bytes": 0,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trace.bin": {
+      "allocated_bytes": 57344,
+      "bytes": 56748,
+      "mode_octal": "0600",
+      "nlink": 1,
+      "sha256": "a1855365dca7555453ce91d188ba11b884fc828cd75f0a3f9c0b06bac84ea530"
+    }
+  },
+  "repeat_count": 0,
+  "source_manifest_sha256": "3b15e555eac4397e412a60242bfa148cc6a5898c420b7114d330e4d332e00518",
+  "strategy": "NO_ADOPTION"
+}
