@@ -341,3 +341,78 @@ def test_agent_memory_no_bypass_and_recent_window():
     agent.memory_budget = 3
     agent.memory = ['a', 'b', 'c']
     assert AgentState.model_validate_json(agent.model_dump_json()) == agent
+
+
+@pytest.mark.parametrize('backend', ['articulated', 'mujoco'])
+def test_positive_frame_cannot_restore_forgotten_memory(tmp_path, settings, world, backend):
+    if backend == 'mujoco':
+        pytest.importorskip('mujoco')
+        from genesis_lite.world.mujoco_backend import MujocoPhysics
+        physics = MujocoPhysics()
+    else:
+        physics = ArticulatedPhysics()
+    runtime = Runtime(tmp_path, settings, world.definitions, planner=ReferencePlanner(), physics=physics)
+    runtime.generate('create 1 sphere')
+    t = runtime.timeline
+    w = t.world.model_copy(deep=True)
+    w.objects[0].agent = AgentState(memory_budget=1, memory=['forgotten'])
+    t.edit(w)
+    t.step(1)
+    w = t.world.model_copy(deep=True)
+    w.objects[0].agent.remember('current')
+    t.edit(w)
+    t.step(5)
+    original = t.dump()
+    raw = copy.deepcopy(original)
+    raw['keyframes'].reverse()
+    runtime.load_data(raw)
+    assert runtime.timeline.dump() == original
+
+    # A dormant periodic cache must not poison a later seek, even if the
+    # current cursor still points to the correct, untouched final frame.
+    frame = next(f for f in raw['keyframes'] if f['tick'] == 5)
+    frame['world']['objects'][0]['agent']['memory'] = ['forgotten']
+    frame['hash'] = digest({k: frame[k] for k in ('head', 'tick', 'world')})
+    contacts = runtime.physics.contacts
+    with pytest.raises(ValueError, match='keyframe diverges'):
+        runtime.load_data(raw)
+    assert runtime.timeline.dump() == original
+    assert runtime.physics.contacts is contacts
+    assert runtime.timeline.physics is runtime.physics
+    assert runtime.timeline.seek(5).objects[0].agent.memory == ('current',)
+
+
+def test_replay_limit_covers_all_branches(world, settings):
+    class Counter:
+        steps = 0
+        def step(self, w, time):
+            self.steps += 1
+            return w
+
+    t = Timeline(world, Counter(), settings)
+    for intensity in (2, 3):
+        t.seek(0)
+        w = world.model_copy(deep=True)
+        w.lights[0].intensity = intensity
+        t.edit(w)
+        t.step(5)
+    raw = t.dump()
+    backend = Counter()
+    with pytest.raises(ValueError, match='replay budget'):
+        Timeline.load(raw, backend, settings.model_copy(update={'max_ticks': 9}))
+    assert backend.steps <= 9
+    backend = Counter()
+    loaded = Timeline.load(raw, backend, settings.model_copy(update={'max_ticks': 10}))
+    assert backend.steps == 10
+    assert loaded.world == t.world
+
+
+def test_replay_limit_includes_cursor_after_last_frame(world, settings):
+    t = Timeline(world, ArticulatedPhysics(), settings)
+    t.step(7)
+    raw = t.dump()
+    raw['keyframes'] = [k for k in raw['keyframes'] if k['tick'] < 7]
+    with pytest.raises(ValueError, match='replay budget'):
+        Timeline.load(raw, ArticulatedPhysics(), settings.model_copy(update={'max_ticks': 6}))
+    recovered = Timeline.load(raw, ArticulatedPhysics(), settings.model_copy(update={'max_ticks': 7}))
+    assert recovered.tick == 7 and recovered.world == t.world

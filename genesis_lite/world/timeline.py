@@ -1,7 +1,7 @@
 from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Callable
 import hashlib, json, math
 from .contracts import World
 from .physics import PhysicsBackend
@@ -94,7 +94,8 @@ class Timeline:
         out.reverse()
         if any(a.tick>b.tick for a,b in zip(out,out[1:])):raise ValueError('event time reversal')
         return out
-    def _replay(self,target:int,head:str,*,allow_current:bool=True)->World:
+    def _replay(self, target: int, head: str, *, allow_current: bool = True,
+                charge: Callable[[int], None] | None = None) -> World:
         if target<0:raise ValueError('negative tick')
         path=self.path(head);ancestors={self.root: path[0].tick if path else math.inf}
         for i,e in enumerate(path):ancestors[e.id]=path[i+1].tick if i+1<len(path) else math.inf
@@ -107,11 +108,15 @@ class Timeline:
             for e in path:
                 if e.tick==0:w=apply(w,e.patch)
         if target-start>self.settings.max_ticks:raise ValueError('seek exceeds replay budget; advance incrementally or use a keyframe')
+        if charge is not None:
+            charge(target - start)
         by_tick:dict[int,list[Event]]={}
         for e in path:
             if start<e.tick<=target:by_tick.setdefault(e.tick,[]).append(e)
         pending={}
         for tick in range(start+1,target+1):
+            if len(w.objects) > self.settings.object_budget:
+                raise ValueError('object budget exceeded before replay step')
             w=self.physics.step(w,tick*w.dt)
             for e in by_tick.get(tick,[]):w=apply(w,e.patch)
             if tick%self.settings.checkpoint_interval==0:pending[(head,tick)]=w.model_copy(deep=True)
@@ -157,16 +162,36 @@ class Timeline:
             e=Event.make(raw['parent'],raw['tick'],raw['patch'],raw['cause'])
             if e.id!=raw['id'] or e.id in t.events or e.tick<0 or e.parent not in {t.root,*t.events}:raise ValueError('invalid append-only event')
             t.events[e.id]=e;t.path(e.id)
-        for row in data['keyframes']:
-            core={k:row[k] for k in ('head','tick','world')}
-            if row['hash']!=digest(core) or row['tick']<0:raise ValueError('keyframe hash mismatch')
-            t.path(row['head']);w=World.model_validate(row['world'])
-            if w.dt!=t.initial.dt:raise ValueError('keyframe dt mismatch')
-            # At tick zero no solver is needed. Check before installing the cache
-            # so a self-consistent snapshot cannot vouch for its own ancestry.
-            if row['tick'] == 0 and w != t._replay(0, row['head'], allow_current=False):
-                raise ValueError('tick-zero keyframe diverges from events')
-            t.snapshots[(row['head'],row['tick'])]=w
+        # All imported branches and the cursor share one solver-step budget.
+        # A frame's own digest proves neither its parentage nor its memory.
+        remaining = settings.max_ticks
+
+        def charge(steps: int) -> None:
+            nonlocal remaining
+            if steps > remaining:
+                raise ValueError('timeline import exceeds replay budget')
+            remaining -= steps
+
+        if type(data['tick']) is not int or data['tick'] < 0:
+            raise ValueError('invalid timeline tick')
+        frames = data['keyframes']
+        if any(type(row['tick']) is not int or row['tick'] < 0 for row in frames):
+            raise ValueError('invalid keyframe tick')
+        for row in sorted(frames, key=lambda r: r['tick']):
+            core = {k: row[k] for k in ('head', 'tick', 'world')}
+            if row['hash'] != digest(core):
+                raise ValueError('keyframe hash mismatch')
+            w = World.model_validate(row['world'])
+            if w.dt != t.initial.dt:
+                raise ValueError('keyframe dt mismatch')
+            head, tick = row['head'], row['tick']
+            expected = t._replay(tick, head, allow_current=False, charge=charge)
+            if w != expected:
+                label = 'tick-zero keyframe' if tick == 0 else 'keyframe'
+                raise ValueError(f'{label} diverges from events')
+            t.snapshots[(head, tick)] = expected
         t.branches=dict(data['branches']);t.branch_ticks=dict(data.get('branch_ticks',{}));[t.path(h) for h in t.branches.values()]
         if set(t.branch_ticks)!=set(t.branches) or any(not isinstance(x,int) or x<0 for x in t.branch_ticks.values()):raise ValueError('invalid branch cursor')
-        t.head=data['head'];t.path(t.head);t.world=t._replay(int(data['tick']),t.head,allow_current=False);t.tick=int(data['tick']);return t
+        t.head, t.tick = data['head'], data['tick']
+        t.world = t._replay(t.tick, t.head, allow_current=False, charge=charge)
+        return t

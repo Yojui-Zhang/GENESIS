@@ -148,10 +148,20 @@ class Runtime:
         else:atomic_bytes(path,json.dumps(self.timeline.dump(),ensure_ascii=False,indent=2).encode())
     def load_data(self,data:dict)->None:
         if data.get('version')==8:
-            t=Timeline.load(data,self.physics,self.settings)
+            # Replaying an untrusted branch updates contact lists and solver
+            # caches. Do not use the live built-in backend as scratch space.
+            from .world.mujoco_backend import MujocoPhysics
+            verifier = self.physics
+            if type(verifier) is ArticulatedPhysics:
+                verifier = ArticulatedPhysics(verifier.geometry, **verifier.options)
+            elif type(verifier) is MujocoPhysics:
+                verifier = MujocoPhysics(verifier.substeps, verifier.curve)
+            t = Timeline.load(data, verifier, self.settings)
             self.validate(t.initial)
             for w in t.snapshots.values():self.validate(w)
-            self.validate(t.world);self.timeline=t
+            self.validate(t.world)
+            t.physics = self.physics
+            self.timeline = t
         else:
             w=World.model_validate(data);self.validate(w);self.timeline=Timeline(w,self.physics,self.settings)
     def render(self,width:int=640,height:int=360)->Image.Image:
