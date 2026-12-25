@@ -1,0 +1,17 @@
+{
+  "base": "ccdd559c661a4bd24fcab58331e2239a6bc91c30",
+  "clarification": "b55351845af93a8ec8ca4dd10c739f48be7ca4d8",
+  "prereg": "65d6f17f66af762a5f064c135a5074fd5a9a3a1c",
+  "sha256": {
+    "ENV_MANIFEST.json": "fff0be0c93536055d43b22418e09acf0dc85a09f47c5c54158f21c7e96bc59e3",
+    "FREEZE.md": "be6389d9947d5f39bbfefd77f315e2bc9419bb1a789215374f26e2b502ce5f89",
+    "README.md": "f73c1e99ad8495054a3ae868448763a978d22f70721fc579e3a3d1515c834365",
+    "SOURCE_MANIFEST.json": "528e741d6fcb58902f5d361fbd722636c3ea9e87f00493ce8c3f045b18f6972b",
+    "actor.py": "68d78d6144a4db42d0c1de10eef45948148f16dbaa2f9248406241e83fc1d537",
+    "guard.py": "babeeaf68f45344bb7aeb61a8953853d941a7b75560ef0caac888bc2022094c4",
+    "launch.py": "d91e1890c8a7ff2e47a347b21e871849a9b435f04ab69af70ddeb1a8e96e07cb",
+    "oracle.py": "83afcdefb796c7248a65952f9ec5077eb5cc81231c3429392a0fa196b670c3a5",
+    "probe.py": "c6bbc8945238403503103dca5fad1183d845a26281a13f2d1e029a7061c06e78",
+    "run_probe.sh": "d797e27f57fba1fc57a8bd23cbba5f9fc8a9fd10f8126e551d7d911d23cf85ec"
+  }
+}

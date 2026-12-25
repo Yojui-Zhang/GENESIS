@@ -1,0 +1,11 @@
+{
+  "sha256": {
+    "annotated_types": "614985b278f601b8ef863f82783b991cc3ada4b89f592eb71c7c48c5f2ef2298",
+    "numpy": "7c07741da49dc3af378a7d22b554a7c3815a0784e6e4adccf6b715a2ece644de",
+    "pydantic": "8f5e54d1880bfcdd9a002ae23f584484f73347b8e67b9c0697fd2a450dc2baae",
+    "pydantic_core": "e2974df53f117ed0aa9af6b0ca3de6ee75ec50e774cf8a7499c8f80eaca07b75",
+    "python": "58dd63ddd5d3b1b3976653591e62725d51f54c6e56e9bc90522cd84056a81c24",
+    "typing_extensions": "b05084ca1d50879865178d9fff9fabeab61bdfb1f361bfbde95421ffc8f9be46",
+    "typing_inspection": "7306933907768b0098784e56dfd678242f52383ff3e35c10a4c150539393d6ec"
+  }
+}
