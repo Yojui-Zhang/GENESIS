@@ -1,6 +1,71 @@
-# GENESIS 主控交接
+# GENESIS 交接｜Dot 研發處與主控台
 
-**[Dot 03 已交回](#dot)，由主控接手。** 先讀 [AGENTS](AGENTS.md)、[當期主線](PROJECT_PLAN.md)、[分支、實驗與資料索引](docs/BRANCH_MAP.md) · [主控收件](RESEARCH_HISTORY.md#i1-evidence)。[AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md) 不變。前一班的派工與分支建立步驟已失效。
+**主控在位，雙方交接已備妥，尚未派工。** [共用起點](#i1) · [Dot 研發處](#rd) · [主控台](#control) · [舊案限制](#dot)。 先讀 [AGENTS](AGENTS.md)、[當期主線](PROJECT_PLAN.md)、[分支、實驗與資料索引](docs/BRANCH_MAP.md) · [主控收件](RESEARCH_HISTORY.md#i1-evidence)。[AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md) 不變。前一班的派工與分支建立步驟已失效。
+
+<a id="i1"></a>
+
+## 共用起點 · I1 有限記憶與主動求知
+
+2026-12-25，最近研究提交 `71d7717`。本頁管交班，[PROJECT_PLAN](PROJECT_PLAN.md) 管順序，原始方法、程式、逐筆 CSV 及重現命令均在下列實驗目錄。先讀裁決，不以重跑當接手。**目前只證明特定任務的歷史資訊價值，個體能否主動選到有用經驗仍未知。**
+
+| 證據 | 可沿用 | 不可外推或再調參 |
+|---|---|---|
+| [串流 b38f0f5](research/i1_stream_cost/README.md) | 24 對中保留早期節省量 MAE 48.54，清空 66.71 | 未低於共同預測事後下界 22.92，方向全對可由前綴類型解釋 |
+| [快取 32ff0f3](research/i1_cache_feedback/README.md) | 64 筆可分歧位置，最近一票／累積票／已知規則成本 8／19／4 | 同史切換首筆不可預知。無雜訊，不能推論越新越可信 |
+| [未見輸入 71d7717](research/i1_unseen_operation/README.md) | 六模式各 10 筆教學、188 筆凍結預測。左右同意 852 對、0 錯、276 未知 | 最近鄰 1106 對、18 錯、4 未知。原成本 138 對 20，解析 2，不升級。±50 是事後找出的答案，不能當新試題或提示 |
+
+三案皆為本機離線診斷。正確、錯誤、未知分列。未知半錯只作已約定比較，不是正式能力或安全門檻。不要把同一機制的多列當獨立根。先查 [QC01 局部共識與族外反例](https://github.com/Yojui-Zhang/GENESIS/tree/9686e8a/research/i1_query_consensus)、[歷史查詢對照](https://github.com/Yojui-Zhang/GENESIS/tree/6d4867e/research/i1_goal_query_value) 和 [有界查詢](https://github.com/Yojui-Zhang/GENESIS/tree/ac29670/research/i1_bounded_query_value)，避免重做已知規則下的合成選題。
+
+### 兩邊都先做
+
+1. 先確認發起人通知的當班角色，交班前的提交者記下遠端 SHA、未完成項及已用預算。主控尚未交棒時 Dot 不自動開跑。交接不重置試驗次數。
+2. 從公開倉庫執行下列唯讀核對。若基準不在主線、已有同題支線或工作樹有未提交內容，先查差異及未交回產物。保留原樹，不覆寫、不強推。
+3. 確認無撞題後，按角色從當時 origin/main 開新 worktree，例如 `git worktree add --no-track -b dot/i1-query-01 ../GENESIS-dot-i1-query-01 origin/main`。主控用 console/ 前綴及不同路徑。分支或目錄存在時先核對進度，不以換名重跑。不要推本機限定歷史。
+
+```bash
+git fetch origin
+git status --short --branch
+git worktree list
+git branch -a --list '*i1-query-*'  # 舊 query-consensus-01 只供對照
+git merge-base --is-ancestor 71d7717 origin/main && git log -1 --oneline origin/main
+git diff --stat 71d7717..origin/main -- PROJECT_PLAN.md HANDOFF.md research/
+```
+
+<a id="rd"></a>
+
+## Dot 研發處 · 收到接班通知後
+
+**唯一問題**　同樣的起始資訊、預測器與查詢費用，個體自己選擇下一筆觀測，能否比固定或隨機選擇更有效地修正未查項目的判斷？
+
+- **先篩題。** 選一個不同於舊三案的離線機制。至少兩段合法歷史要導向不同的有用查詢，排除永遠問同一鍵的捷徑。另設合法查詢用盡仍無法區分的同史異果對。若只有看裁判答案才知道該問什麼，或查詢本身改變評分目標而無法同條件比較，停在設計反例，不寫大框架。
+- **先凍結再執行。** 在專屬 research 目錄先提交假說、版本、來源許可、機制切分、教學／查詢／評分集合、費用與停損，再單獨提交程式。建議首輪每臂一筆等價額外查詢，拒絕、失敗、無回覆均計費。無查詢只作零成本參考。固定策略只依開發資料選定，隨機用事前固定種子或確切枚舉。加同資訊強解析對照，額外規則或真值上界另列。不得在查詢前讀取未選回覆、模式名、分支順序或評分答案。保留私史更新前後的預測與每一步成本。
+- **判定。** 同一評分集合核算每根 (錯誤＋0.5×未知)/總數，另報覆蓋、最差根、查詢成本與負例。候選須嚴格勝固定、隨機與無查詢，最差根不劣於最佳固定基準，同史不可辨對均保留未知。未勝同資訊解析只保留選題價值，不主張方法優勢。持出、正式升級另審。
+- **自主續作。** 通知接班後，符合上述條件可先做一個隔離開發對照。若有增益，自行預登一個不同機制的遷移反證；若無增益，只在能區分「選題錯」與「收到後不會用」時做一次同資料歸因。若前提不成立，可改做另一個有實質差異的設計反例。毋須等逐筆審查，最多一主一續，記錄負例後交回。不得重抽種子、按答案改門檻或變相重開舊題。
+- **資源。** 建議每案單 CPU，編譯及執行共 90 秒、暫存 8 MiB，開始前確認可行並鎖定。C++17 讀取器、Python 離線評測，優先標準庫。測試用專案環境，ROS 外掛衝突時以 `env -u PYTHONPATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1` 限本次程序。無依賴或超預算就留真錯誤與未測項，不改共享主機、借 GPU 或換第二主機。此預算與權限不能套用到封存的 A–C。
+
+<a id="control"></a>
+
+## 主控台 · 持有主線與收回裁決
+
+當班自行研發時沿用上列同一問題與標準。Dot 已領題時，不重跑其試驗，僅處理獨立反證或收件。收到「Dot 已交回」先 fetch、比對實際 base 和 HEAD，沒有新增提交則核對本機未提交內容，不重算舊功。
+
+1. 在獨立工作樹以 `git log --oneline BASE..HEAD`、`git diff --stat BASE...HEAD` 和 `git diff --check BASE...HEAD` 確認預登早於實作與結果，檢查使用授權、資料可公開性及回退點。BASE 換成實際提交。
+2. 由逐列收據獨立重算分母、成本、未知、各根差與最差根。檢查選題早於回覆、同史分叉收到相同輸入、評分不回流；特別挑戰固定題號、模式標籤或不同費用能否解釋提升。缺收據即未知。只執行許可的工程回歸，不重跑一次性試驗。
+3. 分開裁決「保留反例／採用工程對照／值得下一個研究／正式升級」。有用的負結果可以單獨收件。僅主控決定合併及更新 main，核對遠端 SHA 並同步本頁與計畫。可疑來源或混入私有歷史則隔離原支，只取核准的公開部分。
+
+### 雙向交班回條
+
+在當班研究目錄的 README 末段填寫即可，不另建平行進度表。開工用第一行，交回補齊其餘。
+
+```text
+當班角色 → 接手角色｜分支、工作樹識別、BASE、唯一問題、預算
+預登 SHA｜程式 SHA｜結果檔摘要或未執行原因｜遠端 HEAD（提交後回報）
+輸入版本、切分、種子、命令、環境｜原始結果路徑｜已耗時間與空間
+逐臂正確／錯誤／未知、最差根、成本、反例｜失敗、跳過、未測分列
+建議採納與反對理由｜禁止重跑項｜剩餘預算、待決事項、下一步、回退 SHA
+```
+
+## 舊案與權限邊界
 
 **恢復點**　舊輪交班 a72a268，Dot [287037b](https://github.com/Yojui-Zhang/GENESIS/tree/287037baa0a84a286c5c09a779128df4da5e5ab9) 留作工程證據與相容研究基準。不要在已交回分支續寫。正式 I1 未通過，[P0 隔離驗證](https://github.com/Yojui-Zhang/GENESIS/blob/d9e6f14/docs/I1_PROJECTION.md) 已收件，[P1](docs/I1_AUTHORITY.md) 已有兩項設計反方意見，隔離分支 console/i1-intent-wire 的 e560207 僅驗終止式回合。隔離分支 console/i1-live-round 的 3120237 已驗有限[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)。已查舊請求，請求層已限定收件，不重跑 P0，不執行 J2。舊 Dot 分支 87a959d 及原 HOLD 均保留。
 

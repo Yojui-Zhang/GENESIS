@@ -2,6 +2,16 @@
 
 2026-12-24 公開快照。起點為 main 58a110b，當時 GitHub 共 34 支，另增列後續主控研究。分支名連到封版檔案樹，短碼連到協議、結果或收件紀錄。以提交為準，勿直接在歷史分支續寫。33 支研究分支尖端當時均不在 main 的祖先鏈中。採納結論、挑選部分檔案、合併整支是三件不同的事。
 
+<a id="i1-transfer"></a>
+
+**I1 雙向交接**　[共用起點與分工](../HANDOFF.md#i1) · [主控裁決](../PROJECT_PLAN.md)。下列提交均已進公開 main，請按 SHA 追溯，無須另併分支。下一題主動求知尚未執行。
+
+| 原研究支與結果提交 | 資料與重現 | 限界 |
+|---|---|---|
+| console/i1-stream-cost · b38f0f5 | [串流成本](../research/i1_stream_cost/README.md) | 48 筆，前綴類型混淆 |
+| console/i1-cache-feedback · 32ff0f3 | [快取回條](../research/i1_cache_feedback/README.md) | 96 筆，切換首次不可知 |
+| console/i1-unseen-operation · 71d7717 | [數值遷移](../research/i1_unseen_operation/README.md) | 60 筆教學與 1128 筆凍結預測，未驗主動選題 |
+
 <a id="dot03"></a>
 
 **主控接回**　[當期排程](../PROJECT_PLAN.md) · [交接](../HANDOFF.md#dot) · [P1 交易裁決](I1_AUTHORITY.md)。dot/i1-evidence-03 自 a19db8c 到 12a5693，4bd2543 合併[研究原件](../research/i1_evidence_03/README.md)。[收件裁決](../RESEARCH_HISTORY.md#dot03)未准入資料或放行實驗。以下各支排程為當時紀錄。

@@ -1,10 +1,10 @@
 # GENESIS 研發計畫
 
-2026-12-25 · **方案 I · Dot 03 已交回，主控接手。ENV-AC02 維持 HOLD。** 首要問題是有限私有記憶如何改善持續學習。[既有覆核](docs/R16/FINAL_REVIEW.md)與[舊排程](https://github.com/Yojui-Zhang/GENESIS/blob/9fdc2d2/PROJECT_PLAN.md)只供追溯。R18-D、A3 原准入條件維持，均未重開。
+2026-12-25 · **方案 I · I1 未見輸入已收件，下一題為等成本主動求知。ENV-AC02 維持 HOLD。** 首要問題是有限私有記憶如何改善持續學習。[既有覆核](docs/R16/FINAL_REVIEW.md)與[舊排程](https://github.com/Yojui-Zhang/GENESIS/blob/9fdc2d2/PROJECT_PLAN.md)只供追溯。R18-D、A3 原准入條件維持，均未重開。
 
 [原始目標 MAB-1.1](docs/REQUIREMENTS.md) 定義成功，[唯一架構 AL-1.4 方案 I](docs/ARCHITECTURE_LOCK.md) 定義契約及正式升級順序。本頁依 §5、§6、§9–10 管執行先後、收件和停損。舊排程、分支回條、Dot 與 Gemini 建議均供參考，當期分工以下表與交接為準。[雙方審查與取捨](docs/RESEARCH_DECISION.md) · [交接](HANDOFF.md) · [分支、實驗與資料索引](docs/BRANCH_MAP.md) · [歷史實驗與恢復點](RESEARCH_HISTORY.md)
 
-**分工**　主控負責下一步與正式准入，Dot 本班結束，未派新任務。[收件與恢復條件](HANDOFF.md#dot) · [分支索引](docs/BRANCH_MAP.md#dot03)。第二主機、GPU 不派工。
+**分工**　主控在位，Dot 尚未派工。雙方共用[交班起點](HANDOFF.md#i1)，發起人通知後才切換當班角色。[Dot 執行與自主續作](HANDOFF.md#rd) · [主控覆核與收件](HANDOFF.md#control) · [舊案限制](HANDOFF.md#dot) · [研究索引](docs/BRANCH_MAP.md#i1-transfer)。第二主機、GPU 不派工。交接中的判準只適用下一次離線開發對照，不能替代正式門檻。
 
 ## 近期唯一排程
 
