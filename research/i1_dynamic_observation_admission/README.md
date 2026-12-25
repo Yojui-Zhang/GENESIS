@@ -37,3 +37,20 @@ Foucault, Weber & Hunt (2026), [Environmental dynamics shape human learning](htt
 **預資料獨立反審澄清（沒有取得任何 raw 或試次真值）。** Gemini 獨立文字回覆實際退出0；提醒 block1 不等於平穩或未受教學的人類起始狀態、真人還看到得失與寬度，obs-only 只屬受限資訊；角度／時序／sentinel／共享觀測序列未核之前不能宣稱可用。若未來做預報，採固定簡單規則以避 LLM 預訓練記憶資料泄漏風險，正常 CC BY attribution 保留。主控接受上述限制、不接受重試；本輪只新增一個事前 aggregate 完整性檢查：用各 100 個 obs 的精確數值序列（無四捨五入、去等值小數尾零、圓周僅360→0），私下算序列摘要並統計不同摘要數、重複組數、涉入根數及最大組；同樣由 assessor 查 100 個 (`hmean`,`hsd`) 精確配對序列的重複數、涉入根數及最大組。只輸出這些數量、不輸出逐根摘要、角度、排程或 path/ID。不把唯一 pseudonym 或每人檔案視作獨立環境樣本；若有共享 obs 序列，根級等權泛化主張不得准入（除非另立事前可證偽的 cluster-split 方案）；若只隱狀態排程共享，也必須明示可能的共因並限制主張。不得按結果改根、跳過重複、改配對或增加 E2／block。
 
 **事前技術安全覆審（凍結9acf774，仍未請求／讀取 raw）：** \`score\`/\`pounds\` 僅核作者所述 scalar 為有限 numeric（非 Boolean），不輸出／利用其值。全30件 exact Git blob 核完後、切入任何 JSON trial 解析前先釘逐件 SHA256，公開只留 ordered digest 的 aggregate SHA，private index 使用同組摘要。批次 progress 中未確認數是已排程的在途上界，遭強制中止時其中實際發出／完成未知，不能當精確 HTTP 次數。外層 launcher 必用新 private scratch 0700、單 CPU、90s、檔案與總空間8 MiB 限制，帶狀態／time／stdout／stderr／aggregate checkpoint；只在 exit0、final receipt 可解析、stage complete、admitted_protocol_source 與 private_verified_source_retained 均真時保留自建 verified-source 目錄。其他情況 fail-stop，必只清除本次新建的該 cache 內固定名 block-01..30.json／index.json（不碰原私人 metadata／舊資料），留下所有已核的聚合收據；不加抓、不重跑。
+
+## 唯一執行 · 雜湊全過，schema 未准入
+
+預登 `07bc73bdb501322aa44101fa436c46b464f888a4`／反審 `9c18c8a390a06eff1c89804d214e40a38032a4b6`；程式 `9acf774`、最終安全澄清 `1a79d864601658846ef05c00aa462c1c165c8018`（執行程式 SHA256 `b4b7fca64c41519470b076d8568b9410462036ae74d340879dd7dfbe4613c998`）。兩位獨立 Dot 審封版及主控一次放行，僅此唯一 acquisition。聚合原件先提交 `c8a27c1a0527f13b8f905d0a02bfd0cf52aa8beb`，原始匿名 JSON、逐件路徑／溯源 ID 未公開。
+
+| 門／實際分母 | 結果 |
+|---|---|
+| 固定30根首 block | 30 scheduled / 30 completed / 30 HTTP200；0未取、0在途未確認、0 fetch failures；全30 Git blob SHA1及精確 size 通過，總200,040 B |
+| 先於解析的 ordered raw SHA256 manifest digest | `d19d8be3c52fc01676de526c3ae718989e27851783841b05f215cb505bc812e4` |
+| schema | **STOP：unknown/missing block fields**（第一個 block 進入欄位門即失敗，0 個 block 通過；3,000 個預期 trial 均未能核准） |
+| 角度／trialIdx、mean/variance 變化、共用 obs 或 hidden schedule 檢查 | **未執行、未知**，不記作0變化或0重複 |
+| 個體預報／判斷／行為效果 | 未執行、無模型／評分分母 |
+| 來源原件私有保留 | 否，失敗 launcher fail-stop 無 raw cache，未留逐行內容 |
+
+這只表示此釘住的原件**未符合事前嚴格 schema 假設**（可能包裝或欄位文件不完整，未定位，不能聲稱公開資料造假、亂序或模型失敗）。沒有用未來真值猜欄位、顯示不明欄、改 parser、重選 root 或下載另一次。故不放行觀測序列預報，所有動態、區間、個體獨立性及模型效益問題仍未知。此案證據層是 metadata 與完整抓取的 Git 摘要，沒有原始試次可用性。若日後有全新、可核對的文件與另行批准源，才能再審；本面板結案、不得變相重開補考。原架構與所有 HOLD 不變。
+
+唯一[失敗聚合收據](observed/receipt.json) SHA256 `8e81ac3957ba8d42affbe65984df66d38bfc3d421069478e13a2b4cfc4fc820f`，[取得進度收據](observed/progress.json) `5f98cb8c2954827cf77ace5528145553d8819482029bdc8ed7c16e63253b7b13`，最後 stage=schema／[外層 rc](launcher/outer_rc.txt)=1，[時間資源](launcher/time.txt) 6.04s、CPU0、RSS42,444 KiB（非暫存）。本案 scratch apparent10,092B／allocated24,576B，加既有私有 metadata manifest 5,674B／allocated8,192B；實行完全未超90s/8MiB。stdout/stderr 為 launcher 原樣保存。GitHub 僅公開聚合完整性、失敗點與預登方法；依 CC BY4.0 引用 Foucault, Weber & Hunt (2026) [DOI 10.7554/eLife.110137](https://doi.org/10.7554/eLife.110137) 與上述 immutable 官方 data 載明來源。不因剩餘資源重試。**DO-A01 停損結案。**
