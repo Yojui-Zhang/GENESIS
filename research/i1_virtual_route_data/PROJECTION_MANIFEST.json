@@ -1,0 +1,38 @@
+{
+  "consumer_prefix_stream_only": true,
+  "derived": {
+    "bytes": 76960,
+    "packet_count": 7696,
+    "packet_size_bytes": 10,
+    "path": "actor_packets.bin",
+    "public_kind_counts": {
+      "COMMAND": 3704,
+      "POST": 32,
+      "PRE": 32,
+      "PROBE": 32,
+      "RECEIPT": 3704,
+      "RESET": 160,
+      "TERMINAL": 32
+    },
+    "sha256": "1905833b61532c40ad1ad852ff347cc16cd86ffdf6a88b4fa82695111f2ecfd7",
+    "wire_format": ">BHHBbbbB"
+  },
+  "freeze_commit": "ad3f3bb7538bca8740a325f76f3e99606c494c70",
+  "independent_training_roots_claimed": 0,
+  "matched_truth_pairs": 4,
+  "nested_fixtures": 8,
+  "no_case_order_index_or_length_table_granted_to_consumer": true,
+  "no_new_simulation_or_training": true,
+  "no_root_case_arm_ids_or_labels_in_derived_bytes": true,
+  "not_independent_training_or_heldout_data": true,
+  "projection_rule": "in original trace order, skip assessor-only b; for each e/c/r row extract only hex item 3, require r ok=1, decode exact 10 bytes; concatenate; no future packet exposure at decision",
+  "projection_version": "VRD01_ACTOR_WIRE_1",
+  "raw_commit": "4ac81318e390c99ca130ae76fbb5570674d629ca",
+  "session_boundary": "initial public RESET at tick=0 through public TERMINAL inclusive; four internal episode RESETs at ticks 20/40/60/80",
+  "sessions": 32,
+  "source": {
+    "bytes": 868756,
+    "path": "receipts/trace.jsonl",
+    "sha256": "ceebd25362d21b8c09149b415d9a453b5be8d5f7b81f98ad3603ac033f4a69b2"
+  }
+}
