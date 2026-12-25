@@ -79,3 +79,24 @@ Before any transport, choose a smaller HTTP byte allowance of **19 MiB** within 
 To avoid additional unbounded decompression or APT configuration ambiguity, **omit the optional APT solver entirely in this one metadata pass**: only statically read authenticated xz streams (≤128 MiB emitted logical plaintext, not RSS; no uncompressed file outputs) and report the exact four QEMU target signed tuples, their target-only compressed/installed-size sums and dependencies; closure = UNKNOWN_NOT_RUN, not a complete cost estimate. No APT simulation/install/download invocation in the final script. A later independently decided isolated cost analysis can use retained authenticated metadata without refetching it, only if it changes a legitimate decision. This reduction replaces the optional solver clause above.
 
 Frozen source candidate `jammy_metadata.py` SHA256 `6c1d07346b6fdf68679b6d44d117eac03abfb7d7de95384287158803cb2a6a7c`, AST parse only; no program execution, network access or package/image acquisition. Root must independently confirm final source, exact eight-source rule, external deadline/receipt and output-bound accounting before the single authorized metadata transport. T01 disabled candidate is still rejected, unchanged.
+
+### T02 actual unique transport — metadata authentication complete, candidate gate STOP
+
+Exactly one root-admitted metadata-only invocation of frozen `d4ccac83ce9a1d38468dceb98ced81b6554d2545` / source SHA256 `6c1d07346b6fdf68679b6d44d117eac03abfb7d7de95384287158803cb2a6a7c` was executed following both native independent final-source reviews. The following are the actual original-byte receipts (rehashed independently from private originals after the run; no archive values were rescanned):
+
+| Metadata object | Received and persisted bytes | Actual SHA256 |
+|---|---:|---|
+| jammy InRelease | 270,087 | `c14060cd8c6d625874dfcb9523a35a395bf4865c28b6b6a82569ef326fe92dc6` |
+| jammy-updates InRelease | 128,049 | `37131bc1490ac418427ea16fe046d522f034656097f1cdfb2604df26f7f6558b` |
+| jammy-security InRelease | 128,927 | `3607b19f2897038e2fd8f43297caf59ec0e81ba9616caa757f864ecf09b9da67` |
+| jammy main amd64 Packages.xz | 1,394,768 | `37cb57f1554cbfa71c5a29ee9ffee18a9a8c1782bb0568e0874b7ff4ce8f9c11` |
+| jammy-updates main amd64 Packages.xz | 4,135,764 | `313d54ba94e4d98d1448471bb0d53dbffc8832fa1f3eca54c58d9f83860b9003` |
+| jammy-security main amd64 Packages.xz | 3,855,216 | `2592aed57813bdedd9a7e9e1f64d1cb24cf73b6178891aee6ab78e9212316e49` |
+| Base SHA256SUMS | 3,756 | `95db44e3128ce9eddd62774baabfc65b4b7de5bd58a956e1215bfcc77d18569d` |
+| Base SHA256SUMS.gpg | 833 | `e35bb63f78f13ba5b6d15831c66ba193e204b797c086c7fd7658063e3a893433` |
+
+All 8/8 planned metadata objects were received and persisted, total **9,917,400 B**. All three InRelease gpgv checks exited 0 with Archive 2018 full FPR `F6ECB3762474EDA9D21B7022871920D1991BC93C`; signed dates UTC 2022-04-21 17:16:08, 2026-12-24 17:50:11 and 2026-12-24 16:34:04; none has Valid-Until, freshness rule for the latter two passed. All three actual compressed bytes and SHA matched their signed row; expanded logical stream actually parsed 51,999,513 B. The Base detached signature also exited 0, CD-Image signer FPR `843938DF228D22F7B3742BC0D94AA3F0EFE21092`. Exact selected `ubuntu-base-22.04.5-base-amd64.tar.gz` signed SHA256 `242cd8898b33ea806ef5f13b1076ed7c76f9f989d18384452f7166692438ff1a`; **tar not downloaded**.
+
+Outer program rc1 / capture head rc0 (not a pass), wall 22.07 s, RSS peak 86,920 KiB; actual stage total logical 9,943,292 B / allocated 9,986,048 B, within prep byte bounds; outer.log empty SHA256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. Original compact 6,221 B receipt SHA256 `727492aee74a6bdf968df69289fc01ecc2239bd34184e10c9ff28904739c7d1f`; outer rc receipt SHA256 `8cb0a790e60bf24310bc73ed95f565e0b04e188a03dee4c3e8cc894fe687456c`; timing receipt SHA256 `5b609409a074eef16f8e4737b1082fceaf5cf9547c71147044d944212846a902`. Preserve all original authenticated inputs, signature raw diagnostics and timing privately, not in Git.
+
+Final exact error: `unfixed/mismatched/nonsecurity version`; the compound candidate gate rejected before publishing a selected QEMU record. **STOP / candidate NOT ADMITTED**, not a successful VM-preparation result and not yet an isolated diagnosis of which predicate failed. Closure unexecuted. No rerun, no mirror fallback or additional source query to rescue this trial; zero package/guest/rootfs download, zero install/VM/boot/compile/link/SQLite/A–C. Authenticated metadata receipt is the limited positive result, not a security clearance. All A–C and host crash/VM runtime/HOLD constraints remain, second host unused.
