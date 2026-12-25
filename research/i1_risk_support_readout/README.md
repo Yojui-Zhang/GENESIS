@@ -56,3 +56,22 @@
 **事前 code freeze，仍未執行／import。** 原 `self_assess.py` SHA256 `910c0ac0a48c2f6ff25de6c0f89831771512b37d91d52110ba120f579e58ca91` 及 `subgoals.py` SHA256 `3faec66bd8d5f84aa92f0a94379a7148a0b1ecbc7e560675bc86ad2119441fe9` 封存（實際 import 路徑＋前後 SHA 核對）；原類別／原 choose、固定 prices 不改。候選只從既有 window snapshot 讀 n/bad 和 numeric forecast；同一 legal arrays 的獨立 Fraction oracle 從最後四批逐筆計算（不讀候選 window）。只有多個**有利且同 top** 的 supported 組才標 tie（T 的 .10 vs .50）；無候選無 tie。固定全部9/18 outcomes、完整 count 和 source/mutation/control gates，single attempt code、bounded result≤512KiB。launcher 新 private scratch、existing pinned Python -I -B、single CPU 86+2s 全 launcher hard deadline／≤90s 實測，per-file cap + bounded records、aggregate apparent/allocated 限8MiB，保留 rc/time/stdout/stderr/resource/完整結果或既得 failure。未經 exact freeze 獨立覆審與主控 one-shot GO 不執行 code、歷史 tests 或 train。
 
 **仍未執行之 launcher 覆審修正。** 先前 code freeze `dad4fce8e4cdaa54aab920aaaf7ea3d1aa981ed1` 保留；明確用 apparent 或 allocated 任一超額即 exit1（避免 shell `set -e` 在 AND-list 中跳過首個失敗），已得任何失敗 receipts 仍保留。probe 本體、fixture、價格、gates、原始 source hashes 及單次上限完全不變；待 final exact freeze 放行。
+
+## 唯一執行及結論 · 接點語意限定通過，尚不採納正式功能
+
+主控與雙反方先於任何執行覆核最終封版 `245c7069d85dbc9df599ab26dbba7e13fbd5ee34`（probe SHA256 `e4e3c65b5a32710797cd4912426f07a7249c084528214bebbe31d3c2075ccc17`、launcher `e881041dfd58a2af1a1bd010e7d0abf115a0f85baea32960aff98c032ed2cc96`），僅一次實行。完整原始 [result.json](observed/result.json) 16,665B、SHA256 `969750fd797ea234f62b5e88c3241ddc749976277f5d1d3e00a08a916096009a` 先封存 `71741292f48e354e501025bdd9e618252f267ffb`。實際 9/9 fixtures、12 batches、4,800 固定 slots、2,201 received、2,599 missing、終端 current support n=1,801、18/18 consumer projections；4 aggregate gates、10 explicit controls、每 fixture 6 gates 均通過，無跳過／未發生的 fixture。原模組前後 SHA 及實際 import path 核對通過，原 window 與 forecast 不變。所有每組／pooled risk 同 exact Fraction oracle（最大絕對浮點差約1.11e−16，非 byte equality）；18 個原 action 與 exact analytic 相同，18 個 typed reason／candidate／tie 與 oracle 相同，沒有預報／策略勝過解析的證據。
+
+| 固定案例 | 實際 legacy (.10/.50) | 實際 typed 消費端語意 |
+|---|---|---|
+| F（fresh，各組 n=200,bad=19） | skip/skip；group 與 pooled 0.049999999999999996 | 兩個 `NO_PROFITABLE_SUPPORTED_ESTIMATE`，只在舊值模型下的條件式判斷 |
+| E（expired）、N（never） | 全 skip；group、pooled 0.05 | 四個 `UNKNOWN_NO_CURRENT_SUPPORT`；不是當窗估計過的低風險 |
+| M0/M1（支持 .5、另一組 prior .05，pooled .5） | .10 選0/1 各一，.50 皆 skip | .10 兩個 `PROVISIONAL_SUPPORTED_CANDIDATE`，未知另一組，不得稱全域最佳；.50 兩個 UNKNOWN |
+| ML、S（mixed low／sparse） | 全 skip；S 的 n=1,bad=0 numeric 0 | 四個 UNKNOWN；S 第0組 receipt-present conditional 仍不認證低風險、pooled 支持不能填另一組 |
+| B（group .8/.5，pooled .65） | 0/0 | 兩個 provisional、all groups supported；不增加/改變實際 action |
+| T（group .5/.5） | 0/skip | .10 一個 provisional supported tie（沿用 first）、.50 一個 no-profitable-supported，不誤報 tie |
+
+全18原 action＝13 skip / 4 選0 / 1 選1；typed readout＝3 conditional no-profitable-supported / 10 UNKNOWN / 5 provisional，其中 M0/M1 .10 只在支持組說有候選，不能將未觀測對方當成低價值。F 與 E/N analytic risk 同 1/20、原兩個價格下 action 相同；浮點尾數一 ULP 不同，並非宣稱任何浮點 bit pattern 絕對不可辨識，受支持數字及 prior-only 數字必須具明確 basis 才能可靠傳遞語意。不是補做 expiry test；新增證據是固定 C14→C15 消費接點可用已保有 n/bad 資料、無新觀測而**明確標註適用性**，且不改原 numeric/action。S 的正收據特別反駁 n>0＝可靠／已校準。所有 query-authorized/global-optimality claim 均 false。以上為固定 synthetic engineering fixtures，不是18個獨立根、真實個體效果、實際查證／反事實／因果、First Mind 或任何正式 I1 品質驗收。
+
+主控及科學反方獨立逐項重算原始固定 counts、Fraction risk、actions/reasons/controls，均吻合；未執行任何額外樣本、回歸、重跑、學習或替代策略。Gemini 反方事前提出「如果 consumer 忽略它只是 cosmetic」，此界線保留：這只是 readout 候選契約，尚無正式 caller 接受或利用它、沒有證據它會改善 actor 決策或抑制錯誤，所以不修改原版 `ErrorForecast/choose` 或正式架構。須有合法實際消費點及可影響決策的獨立效益／安全驗證才考慮採納，否則停在研究證據，不加抽象層、不重開 R4Q/R4R 固定雙來源面板。選擇性 missing、checker 可靠度假設、漂移、樣本相依、舊收據適用性／校準等仍**未知／未驗**。
+
+full launcher [0.12s](launcher/full_time.txt)、inner [0.10s](launcher/time.txt)、RSS31,528KiB、[rc0](launcher/outer_rc.txt)；stdout/stderr 原件各0B。最終 filesystem apparent20,938B／allocated36,864B（[預留額度與測量](launcher/resources.json) SHA256 `bb6b82ce485e264a62ab152359a35f5419c83ffdc68732faf6c7f988020ccd96`），全過1CPU/90s/8MiB，無 GPU、網路或外部資料。未因剩餘預算追加驗證。AL-1.4、I1、P1、J2、DB、VM、所有 HOLD 與 main 不變。**RS-A01 工程診斷結案，不自動採納。**
