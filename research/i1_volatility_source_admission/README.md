@@ -1,0 +1,38 @@
+# VT-A01 · 跨情境非平穩回饋：分階段來源准入
+
+**事前預登；零 raw／問卷／QC／prepared／結果資料請求，未見任何行值，沒有程式或實驗。** 2026-12-25，主控及三 Dot。新分支 `dot/i1-volatility-source-admission-01` 自最新相關公開 DO-A01 結案 `a5ae509f8da6e87246180c0ce2f909e95e187cad`；main、`dot/backup-i1-20261225-1600` 均 `fcbde6610abfccebcaf9d721c39286f4e956f990`，前案保留。極少量作者公開 metadata／靜態說明已核，未執行其程式。[PF-M01](../i1_paid_feedback_memory/README.md) 的平穩分箱僅為受限表示對照；[DO-A01](../i1_dynamic_observation_admission/README.md) 真 blob 全過但 schema 未准入，已停損，不重開或下載其任何資料。**此案唯一決策**：是否有安全、可驗證的實際個體選擇與依序收到回饋、跨情境變動的來源，足以另行設計一次記憶／適應研究？先分清楚 schema、再驗行值，避免把未知欄位當違規、也不猜欄救結果。本案不做候選模型、不預報、不放行任何正式能力。
+
+## 固定原始來源及授權
+
+Phoenix Pavlik、Tin Nok Isaac Choy、Marko Dimitrovski、Toby Wise (2026), *[How Past Experiences Shape New Beliefs: Generalisation and Adaptation in Human Reinforcement Learning](https://github.com/the-wise-lab/volatility-generalisation-public/tree/788bc98e5c3d39c5fbc4c2bd18989827ac941879)*；[作者預登](https://osf.io/9agzn/)。作者有 2×2 volatile/stable crossed 兩情境，真人在選項中選、再收到已選結果回饋，明示區塊邊界（不意味真人知道確切 reversal time、真因或參數）。作者公開 CC BY 4.0 行為資料；查 [授權說明](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/LICENSE) 與 [資料欄位](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/data/README.md)，依原作者、標題、版本與授權連結引用，聲明本工作僅作獨立檔案驗證及欄位投影。僅一般招募志願者的行為檔，不接觸同 repo 問卷、臨床／個人背景、身分聯接表、prepared、QC／exclusion 名單、posterior、參數或作者結果；不下載整 repo。匿名／假名本身並非證明無關聯風險。
+
+- 技術反方先於任何資料取得核 official Git commit `788bc98e5c3d39c5fbc4c2bd18989827ac941879`，root tree `d5179262d349a9779680d2514a209969eee9da93`，唯一行為 ZIP 路徑 `data/behavioural_data.csv.zip`，blob `cf22b126f31ad20bbbf206c58215be6f04ef0917`，精確 994,342 bytes。只允此 immutable [官方 raw 路徑](https://raw.githubusercontent.com/the-wise-lab/volatility-generalisation-public/788bc98e5c3d39c5fbc4c2bd18989827ac941879/data/behavioural_data.csv.zip)，一次普通 HTTPS GET，identity encoding、固定上限等於原件大小（最多多讀 1B 判斷超額）、HTTP200、不得 redirect、retry、登入、替代端點或繞過限制。核 exact size、Git SHA1(`b'blob '+ASCII(len)+NUL+raw`) 及實收 SHA256 後才開安全壓縮檔。所有失敗保留已知 status／大小／摘要／階段聚合收據；不把未知值當 0。
+- [作者資料 README](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/data/README.md) **列出七必要欄，不先宣稱為完整 header**。獨立靜態審 [prepare_data.py](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/scripts/prepare_data.py#L377-L449) 與 [data_preparation.py](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/volatility_generalisation/modelling_code/data_preparation.py#L74-L157) 確認下述欄位語意、尾列及 raw coding；沒有已獨立核實的其他 raw 欄位，若實際 header 多欄，**不得直接假設它安全或必然錯誤**。
+
+## A · ZIP／header-only（第一個單獨凍結、放行的執行）
+
+1. 單 CPU，現有 Python 標準庫，outer timeout **≤90s**（含啟動及唯一網路請求），新 private scratch dir 0700、所有自建檔 0600，**8 MiB disk**（archive/quarantine、收據、stdout/stderr/time/rc、private header audit 皆計，量 apparent／allocated）。精確 bytes+hash 前不解析；壓縮檔只用安全 ZIP reader，不 extract、不裝依賴、不執行任何原件。exact one regular member，ASCII 安全 basename（非路徑，.csv，不接受絕對／相對目錄、slash/backslash、NUL、symlink、encrypted、未知 compression 或多 member）；文件只承諾一個 CSV，內名無須擅猜。只允 STORE／DEFLATE，ZIP metadata 宣告 exact size >0、compressed size >0、總未壓縮 **≤32 MiB**，未壓縮／compressed 比 ≤50；全程擴展讀取硬限 32 MiB、不得將展開內容寫 disk。拒不符、損壞、不明包裝或超額。此階段只核 archive blob、ZIP 安全 metadata 與 header，**未讀完整 stream、CRC／所有行完整性未驗**。
+2. 只讀至第一個實際 header record（≤8192B 含終止符），UTF-8／UTF-8 BOM（至多一次起始 BOM）、LF 或 CRLF；不接受無 header 換行、NUL、multiline、畸形 CSV、空名／重複名。嚴格 CSV parser，欄數 1..64，每名 ASCII identifier pattern `[A-Za-z_][A-Za-z0-9_]{0,63}`，不重新命名、改大小寫或忽略欄。header-only 指**只解碼／解析 header**；ZIP reader 內部有界解壓可能帶入尚未解碼的 opaque bytes，但不檢視、解析、列印、記錄或使用任何行值。不得順便找例行、分隔符／標籤映射或 row count。
+3. 只在七必要欄皆存在且安全 header 格式過門時，記 aggregate header count、必要欄命中／缺失、其他欄數，保留 private header audit（僅合法欄名，無行）。可能是身份、聯接、醫療、人口統計、問卷／自由文或其他敏感欄位、畸形或任意字符串即 stop：不 echo 可疑文字或原始 header，只報類別／數量並清除本次 raw。未知**安全格式**欄名可在 private audit 做欄位文件審核，公開收據僅 aggregate；任何未知語意均不是通過。沒有 raw 行值或逐個 ID、個人細節、未知 header 內容進 Git／聊天。
+4. 成功 header audit 仍只 `HEADER_PENDING`，非資料准入。只此狀態允 SHA256 已核原 ZIP 在本次 private 0700 dir 內以 exclusive 0600 quarantined file 暫留，供同一 active session 主控、科學與技術反方核 exact metadata／作者靜態欄位文件，**不再做 GET**。必須明確決定七欄＋哪些額外欄是有官方語意、非敏感、inert 可忽略；未能證明、敏感或可連接識別欄即拒。如無法在本次 active session（最久 30 min）完成裁決，清除本次 raw，僅保留正常 aggregate 收據及未准入理由，不遺留無限等待。額外欄沒有既有文件就不能用行值來解釋。任何 rc≠0、缺／不一致的 final receipt 或失敗均只刪本次自建 quarantined raw，保留失敗收據。不觸及其他舊資料／分支。須先記 A 結果並獨立審核，未得 B 明確另行准許不得讀任何 row。
+
+## B · 已核 header 後之有限行值驗證（**此預登無執行授權**）
+
+僅可在 A 及獨立 header 裁決通過後，另封入 exact header whitelist（必要 seven＋逐項有文件、無害且 inert 的額外欄名，header fingerprint 或 exact order），從同一 private 原件核 hash／size 後離線安全 stream；設同一 1CPU/90s/8MiB disk、32MiB expansion，完整 CRC／流大小、每列數量及固定有限欄長核對；額外已准欄僅當 opaque 格位跳過、不轉型、不輸出、不利用、不加入研究。這輪沒讀行，因此**不設定任何實際根數或假定招募 N 等同 raw N**。全 raw-present roots 按原 ID 分組，組內唯一同版本、不跨檔聯接、原本排序是否單調另記，不拿 row order 當 receipt；按明示 trial index 檢唯一性。以下欄位與語意只讀必要值，未見過原件的不明形式不能靠 outcome 猜。
+
+| 必要欄 | 源契約及界線 |
+|---|---|
+| `subject_id` | pseudonym，僅 private grouping；不公開或加入 actor，不以 ID 比對任何其他來源；README 例示 ID 內含版本，若來源形式可明確核其一致，不能推定不同 ID 等於獨立環境。 |
+| `trial_num`, `block` | exact integral index，block1 0..119，block2 120..239，再多 240 是文件所述重複；完整根必恰合法 240 canonical unique trials ＋一個240 重複原列，240 只核不學不計分，不接受序號缺漏／其他重複或重編號。 |
+| `choice` | 作者 prepare complementary input 的原值 1／2；exact numeric 邏輯值，不把錯字、空值、其他值當第二選項（作者原 code 會如此映射）。本根當次已實際選擇，不是模型的 intervention。 |
+| `exploded` | exact numeric 0 safe，1 explosion，事後得到 chosen outcome；將 safe=1 是編碼轉換，不再創造未選結果。 |
+| `task_version` | 1 volatile→stable，2 stable→volatile，3 volatile→volatile，4 stable→stable；assessor grouping only。 |
+| `ball_color` | 已選球顏色，有限非空、無控制字元的 documented chosen-color field；僅用來核 duplicate，沒有官方完整映射就不辨識成較好選項或當 actor feature。 |
+
+[作者 duplicate helper](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/scripts/prepare_data.py#L377-L427) 比對最後兩列的 exploded／ball_color，沒有保證 239/240 exact adjacency 或 choice。此門明確要求唯一 239、240 都在 block2，三欄 choice／exploded／ball_color 相等；只有完全一致才排除 240，不刪 239，不再回饋。若任一根缺／衝突／格式錯，保留 all raw-present/incomplete/invalid/duplicate/missing denominator 和原因（僅 aggregate；比較招募數僅若來源已明確，未知則未知），不照作者排除低投入或其他樣本、補值、改標籤、選有利版本。源完整性不過則本次不建立 prediction 分母，無第二次補取。各版本 aggregate counts、canonical／無效 row counts、chosen outcome counts 只供 assessor 協議門，未發任何 actor 或 score。B 另凍結可明示安全大小/必要值 schema，不事後更改本門。
+
+[作者 condition metadata](https://github.com/the-wise-lab/volatility-generalisation-public/blob/788bc98e5c3d39c5fbc4c2bd18989827ac941879/volatility_generalisation/modelling_code/condition_metadata.py#L8-L93) 設每 block120、better safe .8 vs .2，volatile 每20、stable 每60 reversal；first better option、精確排程、真實版本與其他 participant 資訊皆不許當模型輸入或用作補造觀測。作者 modeling 對未選結果取 1−已選結果並非 raw 逐筆 receipt，**不重新建構反事實**。出版 protocol 只允「自己的歷次 actual chosen action 與之後 actual chosen outcome；明示 block boundary」，不證明個別 delivery、時間戳、真實世界外生動態、共享排程或獨立 outcome seed。當前真人 choice 是 assessor 已發生動作（若未來做 chosen-outcome forecast，須另行預登預報於回饋前、條件於該 actual choice；不能宣稱預測人類政策或自己採取另一選擇的效果）。未有獨立實驗排程／seed 證明，不能當各人獨立環境樣本、跨機制泛化或因果性能。若 B 准入才可另外決定最小合法記憶／適應研究；如無明確下一題，本次清除 raw，只留來源 hash、aggregate 及反例，重複取樣不獲授權。
+
+## 反審與研究界線
+
+科學／技術反方主張此真實非平穩交互比重做 PF 平穩面板有決策價值；技術先核 immutable Git source、實作反方再核作者原碼的 choice/outcome、真正 duplicate 條件以及非實收 complementary inference。根控另核作者預登與行為檔授權。Gemini 獨立純文字審查實際退出0：2×2 的不同情境人群與配對不可混淆、遷移學習率不代表資訊獲益、matched 優勢及 mismatch 傷害應分別檢驗，後續需要防 carry 的固定與置換基準，未知共用排程不能宣稱環境群集泛化。主控同意只先做 **A/B source gate，未做任何上述模型對照**；未建立第二題或改現有架構。A 必先有精確程式封版與 root+雙反方 review；B 須 A 結果、額外欄位官方語意及獨立裁決、另一封版／放行。任何失敗依預登停止，不改 endpoint、archive、門檻或樣本。本案不作自然環境、人格、主觀意識、First Mind/Genesis 完成或正式 I1 進度主張，不觸及 AL-1.4、P1、資料庫、ENV-AC02、J2、VM、訓練、現有 HOLD 或 main。
