@@ -1,0 +1,42 @@
+{
+  "authority_sha256": {
+    "AGENTS.md": "ec8f699ba211c94f0be237d1d5a7274389775e4cd9bdce0624e9b90d181988e2",
+    "HANDOFF.md": "e470038d5203d918e7a1fc5859861ed5964485997296512d391ba1d44122c3ee",
+    "PROJECT_PLAN.md": "19a6ec5ee16504a3acf73a4327096f51c2439576ce4aeaa574f85943d24f9a07",
+    "docs/ARCHITECTURE_LOCK.md": "b71b2e4f6da7758fb931d7586154b64c57c6afa39dab4a0be3add00621c5259d",
+    "docs/I1_AUTHORITY.md": "f39b51f1cba929ee23f0090cab3dcc3abb0909bff6c1ec35c74479aa07f2ffb0"
+  },
+  "base": "12cf54c97de8abd5209f8deb8b23e5fd8dc21579",
+  "project_source_sha256": {
+    "genesis_lite/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "genesis_lite/schema.py": "23e850ab99cd4086de3e0a8a25105f7fbdbfc7a88b11d35007be90f2fdb0b361",
+    "genesis_lite/world/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "genesis_lite/world/autonomy.py": "276231fab5e23c3b98411ff6e1bd1b03d83014d5097761ad7098d6d399d39c79",
+    "genesis_lite/world/contracts.py": "bdb992a201e57173e9d9027c1a3f1cfecc9f522f02812a0430a9f4063002c8b3",
+    "genesis_lite/world/geometry.py": "4a4ec3ebda2fddf18027df90da6e8eddb82c1163145892fa5605ba46d218c8e2",
+    "genesis_lite/world/mesh.py": "66ff19e92a40477816d6b603447d22e3204ce41bbb19266d381941c64084aa83",
+    "genesis_lite/world/physics.py": "98ef9cb3caeba7357c4e4bb2fb3e18c751a5eb9561e4739986e0df83a8ed089b",
+    "genesis_lite/world/sdf.py": "4cec85ccfa07716bd1bee6fe1adcbd51709e43e48aedeb1f3cfa53bd1cd735eb"
+  },
+  "reference_sha256": {
+    "research/i1_virtual_adaptive_control/FREEZE.md": "2fefc0065a8db13f3c7250f88cad818cab75899f75bc2cb7d90761ea3f125d4c",
+    "research/i1_virtual_adaptive_control/FREEZE_MANIFEST.json": "61dd71bd37297a04d8434ed9bba674cc13af5ddefeb1c50c782fce066b8316b5",
+    "research/i1_virtual_adaptive_control/README.md": "de1ff81fbc2ddc93e2a1f24015fe12277add73528cb8716f6f871fe536782b9b",
+    "research/i1_virtual_adaptive_control/RECEIPT_METADATA.json": "2d44720fcf2902f3c2c4b8d5affaef4491e95f9465228b5c5784ca8d464c72e8",
+    "research/i1_virtual_adaptive_control/RESULT_CLOSE.md": "bc791c567fd23d90605279f9d3d433a8b106b93271717cdb4919a9c0109a3156",
+    "research/i1_virtual_adaptive_control/SOURCE_MANIFEST.json": "d2cb8e512bdeedc09f949d9416b582d3ca15208aa8c9db18a143773ad3d6512c",
+    "research/i1_virtual_adaptive_control/integrity.py": "de0d1902dce4170b9bfc7d8894f7e902b7760cd448bb093004861467d60e0128",
+    "research/i1_virtual_adaptive_control/launch.py": "d6ea38f0bda2b28426be46f22e00d5359e7078bd0c7e3018a2b367d47d03931a",
+    "research/i1_virtual_adaptive_control/policy.py": "e2dcdf6a8e333765533318d9deec967dbeb368e22f15cfcb968778cd20aed89f",
+    "research/i1_virtual_adaptive_control/probe.py": "eef1edb6c9f95178e502c0439f7cb03bfb9f57ae0285e2bbba436c59a2b04f05",
+    "research/i1_virtual_adaptive_control/run_probe.sh": "d208505bab5cd1607b3bfd46af188f98b94a5d6b97ae974caeaf77c4bcbad5b4",
+    "research/i1_virtual_adaptive_control/verify.py": "2d1bd4df3758b24e7fec38e44e6dede59fc1e7fd2907793357b3aaba7423d357",
+    "research/i1_virtual_route_data/ENV_MANIFEST.json": "fff0be0c93536055d43b22418e09acf0dc85a09f47c5c54158f21c7e96bc59e3",
+    "research/i1_virtual_route_data/FREEZE_MANIFEST.json": "f1f441a6f1ef09838f774ecf27407ca4c8b411bef81e4327c77a10fe44409eba",
+    "research/i1_virtual_route_data/RESULT_CLOSE.md": "e701a6c88a5f5f88acb256230b2f9e4347b3b8fb45136d41321b9b478e4f98e4",
+    "research/i1_virtual_route_data/SOURCE_MANIFEST.json": "528e741d6fcb58902f5d361fbd722636c3ea9e87f00493ce8c3f045b18f6972b",
+    "research/i1_virtual_route_data/guard.py": "babeeaf68f45344bb7aeb61a8953853d941a7b75560ef0caac888bc2022094c4",
+    "research/i1_virtual_route_recurrence/RESULT_CLOSE.md": "eaddc366943bd5c63b9a59101cde8117d6182ebec7f4730af3f2fb982f4cc201",
+    "research/i1_virtual_servo_inquiry/RESULT_CLOSE.md": "17489e8682152d31b7582db8b90399429cee78819e49af4ff9e6ffbd066f7d66"
+  }
+}
