@@ -7,6 +7,9 @@
 | [SQLite 檔案鎖 §2.2](https://www.sqlite.org/howtocorrupt.html) · [交易](https://www.sqlite.org/lang_transaction.html) · [Dot 857cfda](https://github.com/Yojui-Zhang/GENESIS/blob/857cfdad89a0faa0a67cbf05e31c64ad39ad94db/docs/I1_V1_ADMISSION_RETURN.md) | 不由 SQLite 之外另開、讀取及關閉活庫檔案。採單一連線的邏輯快照。這不證明既有試件曾損壞 | 實庫准入前查 VFS、讀取時點、原始欄位型別與失敗清理。其餘來源與限制見 Dot 原件 |
 | [P1 交易設計反方](I1_AUTHORITY.md#p1-版本分派與反方) · Gemini Neon Medium | 採用鎖內重驗、共用列函式與建庫身分風險。持有舊檔描述符不證明後續按路徑開啟的檔案相同 | 取得建庫與故障設計後再審，不以模型意見代替實測 |
 | [Dot 封版索引](https://github.com/Yojui-Zhang/GENESIS/blob/f8068ac6bf024050fa9d3cc67c905bcc08aaec0e/research/i1_review_index/README.md) SRC-N01、SRC-A02 | 六個來源依 Dot 元資料審查均未准入，未下載。優先保留 PACE、Bath 線索 | PACE 有事件清單、原始時鐘和失敗分母，或 Bath 釐清 5／6 路徑及張力與形態可用時序後，另審元資料。其餘四案見索引，不重試受限介面 |
+| [Dot 03A 原件及來源連結](../research/i1_evidence_03/README.md) · RH20T | 只收元資料線索。使用範圍、敏感內容、逐次重置、實際可見時間及失敗清單未核齊 | 有授權且去敏的具體版本、獨立運行和履行收據才重查 |
+| [Dot 03A](../research/i1_evidence_03/README.md) · Paderborn 軸承 | 官方目錄取得失敗，欄位及許可未知 | 新的可驗版本、全試次載荷與獨立結果清單 |
+| [Dot 03D](../research/i1_evidence_03/README.md) · RICO 熱控 | 只收假說。論文許可不能代替資料許可，視窗數不能代替獨立根。目錄失敗，聯絡提議已撤回 | 新授權清單、重置與失敗分母、時間界、獨立量測及校準。無新證據不重試 |
 | [SRC-A03](https://github.com/Yojui-Zhang/GENESIS/blob/e168f79/research/i1_source_acquisition/README.md) RoboLoc-G、RWTH | 八份計畫不能證明逐條執行，整段光學對齊會用到未來資料。振動台協議不等同每次實際輸入 | 新版取得逐條履行、失敗分母、感測可用時間或可追溯的獨立實測，舊下載許可不沿用 |
 | [SRC-A04 及結案](https://github.com/Yojui-Zhang/GENESIS/blob/423f614/research/i1_openmct_acquisition/README.md) OpenMCT、EMPS | 前者版本、時序與漏列不明，後者授權和激勵項未核全，馬達編碼器不能代替負載端結果 | 只在有新增版本、授權或時序證據時針對缺口重查，未補齊不建模 |
 | [Qwen3 Embedding](REUSE.md)、[Qwen4、llama.cpp](../TRAINING.md) | 前者限檢索候選，語意近似不足以決定相反操作。後者查離線教師流程，不綁正式運行 | 有未見指令、反向編輯與同成本基線 |

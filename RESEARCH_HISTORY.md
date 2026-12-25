@@ -84,3 +84,13 @@ set -eo pipefail
 git show 38e9bdc:research/i1_private_history/h01.py | timeout 30 taskset -c 0 python3 -IB - | cmp - <(git show 38e9bdc:research/i1_private_history/H01_RESULTS.json)
 git show 512ca96:research/i1_policy_evaluation/pe2.py | timeout 30 taskset -c 0 python3 -IB - | cmp - <(git show 512ca96:research/i1_policy_evaluation/PE2.txt)
 ```
+
+<a id="dot03"></a>
+
+## 2026-12-25 · Dot 03 主控覆核
+
+[12a5693 原件](research/i1_evidence_03/README.md)僅含預登、來源判斷、設計及反審摘要。03A 三案零准入，03B/C 未做，03D 紙案限定收件。Gemini 逾時僅部分意見，無完整簽核。主控核對提交及邏輯，未重取來源或獨立驗證其資料。工具無法取用不代表資料不存在。原件後段已撤回對外詢問。
+
+**保留**　只用決策前真正可見的資料與已接受的計畫配對。實際履行只作事後稽核，缺測與不履行留分母。先分開問早期讀數有無額外預測資訊，以及候選方法能否勝過同資訊解析法。兩者均不能回答另一個未選動作的收益。
+
+**限縮**　03D 的較暖若指當下較暖的牆體，固定其他條件時可推得較大的瞬時室溫斜率。不能自動解讀為先前較暖的空氣。取兩次運行的空氣、牆體溫差向量，假設相同外部輸入，歸一化線性差分動力學 dΔ/dt = [[−2,1],[1,−2]]Δ。經 ln(2) 個時間單位，同向與反向模態分別衰減為 1/2、1/8，轉移矩陣為 [[5,3],[3,5]]/16。以精確分數核算，(−3,5) → (0,1) → (3/16,5/16)。當前室溫相同時，先前室溫較低的一方，未來反而較高。這只是反例，並非 RICO 參數或實測。若牆溫、趨勢本來可見，兩者已非同當前條件，不得遮蔽來製造增益。方向與可辨識誤差須由獨立校準或物理依據事前確定。

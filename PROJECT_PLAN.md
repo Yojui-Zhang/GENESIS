@@ -1,10 +1,10 @@
 # GENESIS 研發計畫
 
-2026-12-25 · **方案 I · Dot 03 已備妥，主控並行處理裁決。ENV-AC02 維持 HOLD。** 首要問題是有限私有記憶如何改善持續學習。[既有覆核](docs/R16/FINAL_REVIEW.md)與[舊排程](https://github.com/Yojui-Zhang/GENESIS/blob/9fdc2d2/PROJECT_PLAN.md)只供追溯。R18-D、A3 原准入條件維持，均未重開。
+2026-12-25 · **方案 I · Dot 03 已交回，主控接手。ENV-AC02 維持 HOLD。** 首要問題是有限私有記憶如何改善持續學習。[既有覆核](docs/R16/FINAL_REVIEW.md)與[舊排程](https://github.com/Yojui-Zhang/GENESIS/blob/9fdc2d2/PROJECT_PLAN.md)只供追溯。R18-D、A3 原准入條件維持，均未重開。
 
 [原始目標 MAB-1.1](docs/REQUIREMENTS.md) 定義成功，[唯一架構 AL-1.4 方案 I](docs/ARCHITECTURE_LOCK.md) 定義契約及正式升級順序。本頁依 §5、§6、§9–10 管執行先後、收件和停損。舊排程、分支回條、Dot 與 Gemini 建議均供參考，當期分工以下表與交接為準。[雙方審查與取捨](docs/RESEARCH_DECISION.md) · [交接](HANDOFF.md) · [分支、實驗與資料索引](docs/BRANCH_MAP.md) · [歷史實驗與恢復點](RESEARCH_HISTORY.md)
 
-**分工**　[Dot 03 工作分支](https://github.com/Yojui-Zhang/GENESIS/tree/dot/i1-evidence-03) · [交接、驗收與替代路徑](HANDOFF.md#dot) · [歷史整併](docs/BRANCH_MAP.md#dot02)。通知接班後，Dot 先判定來源能否支持「同當前資訊下，較早私史是否改善預測」，有條件才做最小離線配對。若受阻，改設計可區分假設的最小採集方案。主控負責環境、正式准入及 main。兩方獨立分支、工作樹與產物。暫不派第二主機或 GPU。
+**分工**　主控負責下一步與正式准入，Dot 本班結束，未派新任務。[收件與恢復條件](HANDOFF.md#dot) · [分支索引](docs/BRANCH_MAP.md#dot03)。第二主機、GPU 不派工。
 
 ## 近期唯一排程
 
@@ -39,6 +39,8 @@
 **主控決策讀取覆核**　[57d138b](https://github.com/Yojui-Zhang/GENESIS/tree/57d138b/research/i1_memory_read) 確認現有 Python seek 控制器只可作未讀文字的基準。兩後端清空與等長替換均未改變行動，單改 fear 反向，延遲決策沿用舊速度。停止在此入口調整文字保留策略。下一個讀取候選先驗同當前狀態下，合法較早私史能否獨立改變新提案，須排除情緒、目標、舊控制量和決策時鐘差異。改變提案與提高收益分開裁決，原 P1 和來源限制不變。
 
 **早期經驗配對**　[cc10c86](https://github.com/Yojui-Zhang/GENESIS/tree/cc10c86/research/i1_binding_read) 只保留 C1/C2/C3 為離線讀取對照。相同票數、近期內容與查詢下，三份凍結權重對 259 個相關交換配對正確反向 92.66–93.82%，250 個無關配對零反向。已知有效八維的最近鄰在同批滿分。停止擴展四槽合成題。此為既有合成資料的預測，尚無可信本人歷史到新行動的對照。下一步只在取得合格來源後比較同資訊解析法、同策略清空與選擇性讀取，分報拒答、錯配和獨立後果，不補造歷史、不中途改權重。
+
+**Dot 03 裁決**　[03A–D 原件](research/i1_evidence_03/README.md)僅文件。三案皆缺准入證據，B 配對、C 預測比較未執行。D 只採納時序、全嘗試分母及同資訊對照設計，附[方向反例](RESEARCH_HISTORY.md#dot03)。停止本批搜尋與對外詢問。下一項主控決策是現有單次派送缺少的「較早本人觀測」能否在既有權限內取得。只接受新增可核實的根級證據或另行批准的採集規約。沒有新增依據就保留缺口，不湊四筆、不以增加模型容量或重跑靜態檢查替代。
 
 ## 主控收件與既有證據
 
