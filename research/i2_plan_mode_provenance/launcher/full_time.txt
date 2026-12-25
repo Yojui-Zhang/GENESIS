@@ -1,0 +1,2 @@
+Command exited with non-zero status 1
+launcher_wall_s=0.05 peak_rss_kib=15512 exit=1
