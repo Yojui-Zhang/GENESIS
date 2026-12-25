@@ -1,0 +1,59 @@
+{
+  "allocated_bytes": 532480,
+  "apparent_bytes": 524410,
+  "audit": "ROOT_PLUS_TWO_INDEPENDENT_RAW_ONLY_AUDITS_CLEAR",
+  "decision": "NARROW_ACTUAL_MEMORY_BENEFIT_ONLY_NO_ALGORITHM_ADOPTION",
+  "directory_mode": "0700",
+  "files": {
+    "launch.json": {
+      "allocated": 4096,
+      "bytes": 509,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "ce231ac12a442ad8f1ec7491cdb32374f949fbb5ebcc3099f7729d5f9a1b2936"
+    },
+    "resource.json": {
+      "allocated": 4096,
+      "bytes": 1295,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "3440d5bd87267f4c1eb48852f4a6affdf157c01aa933401bb7d1f0fd8013f0b1"
+    },
+    "result.json": {
+      "allocated": 40960,
+      "bytes": 40770,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "e3262f4d56073cd084acf94ba41570cb57835f81a093bca89d0b2bcc02221522"
+    },
+    "stderr.bin": {
+      "allocated": 0,
+      "bytes": 0,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.bin": {
+      "allocated": 0,
+      "bytes": 0,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trace.bin": {
+      "allocated": 479232,
+      "bytes": 477740,
+      "mode": "0600",
+      "nlink": 1,
+      "sha256": "c106d765928cfae1bcd57f8bb3a54af8f7dff0bf19a8e51766fcf77911e3fdd7"
+    }
+  },
+  "freeze": "419d78fed2932c3be685c85c5a7332975419d2ac",
+  "freeze_manifest_sha256": "61dd71bd37297a04d8434ed9bba674cc13af5ddefeb1c50c782fce066b8316b5",
+  "originals_retained_privately": true,
+  "outer_exit": 0,
+  "outer_wall_s": 4.34,
+  "peak_rss_kib": 50128,
+  "raw_externally_published": false,
+  "unique_runs": 1
+}
