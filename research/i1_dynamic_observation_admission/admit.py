@@ -126,7 +126,8 @@ def fetch(row):
 
 
 def progress(out, receipt):
-    # Private aggregate checkpoint gives exact completed vs in-flight counts even if outer timeout kills.
+    # Checkpoint records completed prior batches and current scheduled/unconfirmed count.
+    # If abruptly killed, actual sends/completions in the scheduled batch remain unknown.
     b = encoded(receipt)
     need(len(b) <= RECEIPT_CAP, 'checkpoint resource cap')
     tmp = out / 'progress.tmp'
@@ -189,6 +190,10 @@ def canon(d):
 def check_block(raw):
     block = decode(raw)
     need(type(block) is dict and set(block) == FIELDS, 'unknown/missing block fields')
+    # Only check the documented scalar type/finite condition of these two inert fields.
+    # Their values are never used, saved or emitted.
+    need(all(type(block[key]) in (int, Decimal) and Decimal(block[key]).is_finite()
+             for key in ('score', 'pounds')), 'invalid inert scalar metadata')
     for key in ('trialIdx', 'betloc', 'betwid', 'obs', 'hmean', 'hsd'):
         need(type(block[key]) is list and len(block[key]) == 100, 'unaligned field length/type')
     need(all(type(t) is int for t in block['trialIdx']) and block['trialIdx'] == list(range(100)), 'trial index mismatch')
@@ -200,7 +205,7 @@ def check_block(raw):
     need(len(loc) == 100 and all(x in (60, 120) for x in width)
          and all(x in (10, 30) for x in sd), 'unexpected width or variance state')
     # Hidden generative sequence and true observations are assessor checks only.
-    # score/pounds values are not extracted, used or emitted.
+    # score/pounds passed only scalar finite checks; their values are not used or emitted.
     cm = [mean[t] != mean[t - 1] for t in range(1, 100)]
     cs = [sd[t] != sd[t - 1] for t in range(1, 100)]
     return {'obs_digest': sha(encoded([canon(a) for a in obs])),
@@ -232,18 +237,17 @@ def inspect(raws, receipt):
     receipt['shared_obs_requires_cluster_design'] = receipt['obs_sequence_overlap']['duplicate_groups'] > 0
 
 
-def retain(entries, raws, out, receipt):
+def retain(entries, raws, raw_digests, out, receipt):
     cache = out / 'verified-source'
     cache.mkdir(mode=0o700)
     made = []
     try:
         index = []
-        for ordinal, (row, raw) in enumerate(zip(entries, raws, strict=True), 1):
+        for ordinal, (row, raw, digest) in enumerate(zip(entries, raws, raw_digests, strict=True), 1):
             file = cache / f'block-{ordinal:02}.json'
             with file.open('xb') as f:
                 made.append(file)
                 f.write(raw)
-            digest = sha(raw)
             need(file.stat().st_mode & 0o777 == 0o600 and sha(file.read_bytes()) == digest, 'private raw retention mismatch')
             index.append({'ordinal': ordinal, 'bytes': len(raw), 'git_blob_sha1': row['sha'], 'sha256': digest})
         b = encoded({'source_commit': COMMIT, 'source_tree': TREE, 'manifest_sha256': MANIFEST_SHA, 'entries': index})
@@ -274,10 +278,12 @@ def main(manifest_path, out):
         entries = manifest(manifest_path, receipt)
         receipt['stage'] = 'official_fetch'
         raws = acquire(entries, receipt, out)
+        raw_digests = [sha(raw) for raw in raws]  # bind all exact blobs before any trial JSON parsing
+        receipt['ordered_raw_digest_manifest_sha256'] = sha(encoded(raw_digests))
         receipt['stage'] = 'schema'
         inspect(raws, receipt)
         receipt['stage'] = 'private_retention'
-        retain(entries, raws, out, receipt)
+        retain(entries, raws, raw_digests, out, receipt)
         receipt['scope'] = 'E1 first block; published protocol only; no ACK/time receipts; restricted obs-only future forecast'
         receipt['admitted_protocol_source'] = True
         receipt['stage'] = 'complete'
