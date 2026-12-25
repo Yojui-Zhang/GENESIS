@@ -1,4 +1,5 @@
 {
+  "aggregate_only_ancestor": "12cf54c97de8abd5209f8deb8b23e5fd8dc21579",
   "allocated_bytes": 532480,
   "apparent_bytes": 524410,
   "audit": "ROOT_PLUS_TWO_INDEPENDENT_RAW_ONLY_AUDITS_CLEAR",
@@ -54,6 +55,7 @@
   "outer_exit": 0,
   "outer_wall_s": 4.34,
   "peak_rss_kib": 50128,
-  "raw_externally_published": false,
+  "raw_backup_scope": "Exactly six original VAC01 files, including empty stdout/stderr, on Yojui-Zhang/GENESIS dot/i1-virtual-adaptive-control-01 only. Owner expressly approved; no seed or other data, no main/future branch inheritance.",
+  "raw_externally_published": true,
   "unique_runs": 1
 }
