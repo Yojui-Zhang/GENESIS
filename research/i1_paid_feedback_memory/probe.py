@@ -211,7 +211,7 @@ def root_eval(root, shared, coverage, ops):
         coverage['full_bin_equal_forecasts'] += 1
         ops['counts_cells_read'] += 2
         ops['fifo_entries_read'] += fifo_length(fifo_state)
-        ops['full_bin_entries_read'] += len(full_bin)
+        ops['full_bin_entries_read'] += 2 * len(full_bin)  # two explicit sum scans
         ops['full_exact_entries_read'] += len(full_exact)
         # All five forecasts computed BEFORE releasing actual choice/outcome.
         choice, point = root[t][1], root[t][2]
