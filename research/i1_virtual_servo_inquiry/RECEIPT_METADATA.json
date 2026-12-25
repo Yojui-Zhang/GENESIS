@@ -22,7 +22,14 @@
     "status": "RUN_RC0_PENDING_INDEPENDENT_RECEIPT_AUDIT",
     "wall_s": 0.82
   },
-  "publication": "AGGREGATE_AND_HASHES_ONLY_RAW_EXTERNAL_PUBLICATION_REQUIRES_SEPARATE_OWNER_APPROVAL",
+  "publication": "OWNER_EXPLICITLY_AUTHORIZED_COMPLETE_SIX_SYNTHETIC_RAW_OUTPUTS_ON_DEDICATED_BRANCH_ONLY",
+  "raw_git_backup": {
+    "byte_identical": true,
+    "directory": "receipts",
+    "no_seed_or_unrelated_data": true,
+    "originals_retained_locally": true,
+    "six_output_files": true
+  },
   "raw_output_file_metadata_only": {
     "launch.json": {
       "allocated_bytes": 4096,

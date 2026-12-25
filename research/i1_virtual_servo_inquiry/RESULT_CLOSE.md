@@ -1,4 +1,4 @@
-# VSI01 · 單次虛擬關節實測及主控裁決（聚合與雜湊）
+# VSI01 · 單次虛擬關節實測及主控裁決（聚合收件及其後明確授權完整原件備份）
 
 **ACCEPT — 閉合虛擬伺服家族的主動取數／未見兩步後果資料源工程；NO ADOPTION — 無新增策略或學習演算法；NO RETRY。** exact prereg 781b12dee74fa194d6df65ffbcb2a978cfea2e39、exact run freeze 296f732edb436c2f158e4f36251d3d528fa44bcd、freeze manifest ed65225f7b1ab0ebafc8142ce10d96b9a5ce645df0c831eb6b9daa947ea287b7。數學、科學及主控三方唯讀獨立重建同一唯一實際運算原件一致。根據事前限定的已知模型強基準，本案只收新世界機制的實際私有資料工程；不升級正式 AL-1.4/MAB、I1/M1/M2、First Mind、First Genesis、P1 A–C/實庫/J2、部署或 Runtime。無 main/備份/舊案資料異動。
 
@@ -25,7 +25,7 @@
 
 唯一 launcher outer 0.82秒、exit0、峰值47,264KiB RSS；controller 0.7661071589682251秒、child user0.640658/system0.048049秒、CPU0、child reaped；無 timeout/pipe overflow，stdout/stderr皆實際空檔。原 trace 56,748B精確，result 29,137B，6固定文件含私有0700目錄實際合計 apparent 91,792B、allocated 102,400B，identity/uid/mode/nlink/normal cap及 resource self-audit皆通過。ABI1/no truncate right 已知 caveat、受信既有 native deps、cooperative normal writer；不是 host-wide quota、正式 A–C 或 hostile sandbox，任何舊限仍維持。
 
-RECEIPT_METADATA.json 保存 6原輸出（含2空檔）各自原始 SHA256/bytes/allocated/mode/nlink及外層 receipt，原件本機 untouched、未清理。此 Git 分支只含非敏感聚合結果及原件 hash/metadata；**本案完整原始 payload 尚未獲准外部發送**，包括既存另一研究分支的 raw/seed 授權不能沿用。不再執行或生成第三方 raw/actor-only projection。若其後獨立取得授權，外發僅此批原件，新 actor-only消費者不得直接讀 evaluator b/d/f/c/r 外層 case/arm/rig/hash 或未來、真模式，須以合法 per-session prefix 的公開14B packet流（有實際 precommit及實收後果）輸入，不把12 signed cases當獨立訓練樣本。
+RECEIPT_METADATA.json 保存 6原輸出（含2空檔）各自原始 SHA256/bytes/allocated/mode/nlink及外層 receipt，原件本機 untouched、未清理。聚合文件與雜湊先行推送；擁有者其後明確授權**僅此專屬 GitHub 分支備份本批六份完整合成輸出**。receipts/ 六原件包含兩個實際空 stdout/stderr檔，均依原SHA256逐byte核對，原本機檔案不刪、不改。此批無seed，授權不涵蓋其他資料或main，不能沿用其他 research/raw permission。不再執行或生成第三方 raw/actor-only projection；若未來另有合法 actor-only consumer，不能直接讀 evaluator b/d/f/c/r 外層 case/arm/rig/hash 或未來、真模式，須以合法 per-session prefix 的公開14B packet流（有實際 precommit及實收後果）輸入，不把12 signed cases當獨立訓練樣本。
 
 ## 下一決策
 
