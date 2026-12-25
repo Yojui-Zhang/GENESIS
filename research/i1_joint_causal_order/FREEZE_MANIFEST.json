@@ -1,0 +1,15 @@
+{
+  "base": "43ec4b5cfc637b99acd8b9eb8932d04ca5672365",
+  "prereg": "f20ed46228937167daa984948c1c917df2b31fc8",
+  "sha256": {
+    "FREEZE.md": "276514efe20fd5ad1f9d1773c1fe23f5514632f153346858ba1485007da0cead",
+    "README.md": "2cf84b6b36fcd9c1962d5ea45c66f2946c46e0dd247f57b3e0f4113fc006e8e9",
+    "SOURCE_MANIFEST.json": "a9341cdd441805c12e44e0673b33cda428f306e5e3c296cc7bf24f19a0a73fe2",
+    "integrity.py": "c647503e9308adc2d87cb82c3fc408322ec0ba19dca93bbcffdeef8b04aa61c6",
+    "launch.py": "e2a3e6e642f588cda628d019803bd45cac20f6504a00cca82a90c5804e7f4f44",
+    "policy.py": "29b1b31ccb0beda664fa9d542015de90e3e5c7c476637a3ab4a53834eae21047",
+    "probe.py": "859b29740f77e438282785c76623ff8c05fac61876159bdb67c6d05e696043bb",
+    "run_probe.sh": "77839b145556e5d5cbf84e9348a80aaf503fd8cb0550623253846fc6ea06e627",
+    "verify.py": "fa7b4c4798b23592f0bed0b26dccda5aaf19b3a72211db600a6e6405473c7f74"
+  }
+}
