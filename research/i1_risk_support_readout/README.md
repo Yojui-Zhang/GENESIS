@@ -1,0 +1,51 @@
+# RS-A01 · 私有風險支持度與查證決策的語意接點
+
+**事前預登（未執行、無候選程式／新資料）。** 2026-12-25，主控＋三 Dot；`dot/i1-risk-support-readout-01` 自最新正式 main `fcbde6610abfccebcaf9d721c39286f4e956f990` 建獨立 worktree，復原備份 `dot/backup-i1-20261225-1600` 同 SHA。不以先前跨情境來源未准入為有理由改門或補考；[VT-A01 結案](https://github.com/Yojui-Zhang/GENESIS/tree/14eb720a2fb4406a24dc9af9981eab54c41f0db6/research/i1_volatility_source_admission) 已 STOP。本案是真實 GENESIS 離線程式接點的工程語意門，不測新模型或提高分數。**唯一決策**：C14 風險 readout 已將未有／已過期本地支持的風險先驗 fallback 與有資料估計都回傳數字，C15 直接讀數字決定查證。能否用既有有界狀態、無新學習或資訊，保留「本窗有估計依據／只有 prior」與候選決策依據，而不把未知誤稱低風險或擅自查證？若實際消費端不需要這項語意，不建議正式採納。
+
+## 已有程式／限制（非新實驗）
+
+- [self_assess.py](../../genesis_lite/world/self_assess.py) L5–30：實際 `ErrorForecast.receive` 把收到的 `replies != -1` 按一致、衝突 group 聚合為 n 與 bad 的四個 batch window；若無相應支持，`forecast()` 回傳 .05 fallback（不是量測到 .05 的當前錯率），否則依既有 .95 檢查可靠度假設去噪並 clip；pooled 分開用 n、bad 的總和。
+- [study_self_assess.py](../../scripts/study_self_assess.py) L17–33：實際 C14 兩 batch 延遲消費 `forecast` 的 grouped/pooled，保存的是數字曲線；[study_subgoals.py](../../scripts/study_subgoals.py) L35–41、58–65：C15 接收這些數字，呼叫 [subgoals.py](../../genesis_lite/world/subgoals.py) L5–29 `choose`，選有利且超過價格的組，平手先選較早 group。既有 C15 analytic 比較使用固定 [-.05,1.]，價格 .10、.50。本案**原函式、舊 fitting、actions 與價格均不改**，不執行訓練或重跑歷史。
+- [test_self_assess.py](../../tests/test_self_assess.py) L8–22 已證 missing／expiry 數字回退；L25–54 已驗兩 batch delay／無未來洩漏及 invalid feedback。之前 [C14 R4Q](../../docs/R4Q.md)、[C15 R4R](../../docs/R4R.md)、[C9–C15 REVIEW](../../docs/C9_C15_REVIEW.md) 已拒對相同雙來源反轉堆疊策略，偏選反證下實際錯率與預報可能不一致、一次性查證不建立目標生成或閉環。此案**只看終端 consumer 語意**，不把重現 expiry 或低數值誤報為新結果。與 [BP01](https://github.com/Yojui-Zhang/GENESIS/tree/3c45a3412e9dd8efbc17787be065cdc98e186e4b/research/i1_bounded_provenance) 及 [belief design](https://github.com/Yojui-Zhang/GENESIS/tree/0244a0eb94d13d349aa8057f09e9f72a7f903385/research/i1_belief_consolidation) 的「依據不是數字強度、遺忘不能宣稱現有證據」概念相容，不重試其 counterexample。
+
+## 固定 fixture 與同資訊對照
+
+使用原始已提交 `ErrorForecast` 和 `choose`（不改 formal/source）。最小研究 readout 純讀既有 `_window` 聚合 n、bad 與實際 `forecast()`，不儲存新歷史、不向 evaluator 取答案、不增加學習資料、不得改任何風險數字或舊 action。這只是對原本類別內尚未輸出的 support 額外標註，而非新增可觀測資訊；正式 caller 是否應使用新契約未驗。
+
+每批 400 個合法 bool choices 全 True，group 前200 False（一致）、後200 True（衝突）；對每一組固定實收 n∈{0,200}，實收 bad 個 reply=0，其餘收到的=1，其他 reply=-1。組內 bad 固定從前開始，無隨機、未來 truth 或策略挑樣；所有 fixture 均為**工程輸入**而非真人或實際物理收據。每個 fixture 新建立原類別，按下表唯一固定 sequence feed；只驗整體最後的 readout／consumer，而非再跑逐步 expiry test。
+
+| fixture | sequence (group0 n/bad ; group1 n/bad) | 終端 n、bad | 預期原始風險、pooled |
+|---|---|---|---|
+| F fresh-low | 一批 200/19 ; 200/19 | 200/19 ; 200/19 | ≈(.05,.05), .05 皆 supported |
+| E expired-high | 一批 200/190 ; 200/190，接四批 0/0 ; 0/0 | 0/0 ; 0/0 | (.05,.05), .05 皆 prior-only |
+| N never | 0 批 | 0/0 ; 0/0 | (.05,.05), .05 皆 prior-only |
+| M0 mixed-high | 一批 200/100 ; 0/0 | 200/100 ; 0/0 | (.5,.05), .5 支持只在0 |
+| M1 mirrored | 一批 0/0 ; 200/100 | 0/0 ; 200/100 | (.05,.5), .5 支持只在1 |
+| ML mixed-low | 一批 200/19 ; 0/0 | 200/19 ; 0/0 | ≈(.05,.05), .05 支持只在0 |
+| B both-high | 一批 200/154 ; 200/100 | 200/154 ; 200/100 | (.8,.5), .65 皆 supported |
+| T supported-tie | 一批 200/100 ; 200/100 | 200/100 ; 200/100 | (.5,.5), .5 皆 supported |
+
+共8 fixtures、11 個 receive batches／4,400 個 legal reply slots，2,200 已收、2,200 missing；終端窗口內合計 n=1,800。None、missing、expiry 不能當成 agreement。每 fixture 2 個固定 C15 價格、16 個 consumer readouts；工程分母非獨立統計樣本。所有數值、count、legacy action、typed reason、是否全組支持及平手均記錄。F 與 E/N 的 .05 接近（浮點可能相差一 ULP），只以絕對誤差≤1e-12 比較 numerical projection，並核實際 action 相同；不要求 bit-identical 或硬將浮點量當 provenance。
+
+三個對照共享同一模型、相同 inputs/price、預報與 update：
+
+1. **Legacy** 用實際 `forecast` group 並呼叫實際 C15 `choose`（固定 coefficient[-.05,1.]、price .10/.50；不呼叫完整 C15 train/evaluate），保留實際 group／pooled／action，無額外介入。
+2. **Typed readout** 對每組及 pooled 分別回報 n、bad、原數字、basis：n>0 `SUPPORTED_ESTIMATE`（在舊 checker/selection 假設下有當前本窗樣本，**不等於已校準／可靠／獨立**）；n=0 `UNKNOWN_NO_CURRENT_SUPPORT`（原 .05 僅 numerical prior）。pooled 有樣本不表示各組有樣本。固定 gain=−.05+risk；原 `choose` action 保持為記錄、**不被 typed reason 改動或重新執行**。若有支持組的 gain>price，輸出 `PROVISIONAL_SUPPORTED_CANDIDATE`＋best supported group（同舊 strict > 及首索引 tie），明示全部組是否 supported、是否有多 supported winners；若有任何 unknown group，不能稱全組全域最佳或自動查證；若所有組 supported 且沒有 profitable estimate，`NO_PROFITABLE_SUPPORTED_ESTIMATE` 就是條件式數值判斷；若任何組 absent 且無支持組估計利得大於價格，`UNKNOWN_NO_CURRENT_SUPPORT`（不把原 SKIP 當充分理由），候選值 None；所有 typed output 皆無 query authorization。
+3. **Strong same-information analytic** 只以同 legal batch receipts 掃最後四批，獨立計算每組及 pooled n,bad，exact rational r=clip((bad/n−1/20)/(9/10),0,1)，n=0 時 numerical prior 1/20 且 basis unknown；依相同 strict gain>price 及最早 tie 產生 legacy action/typed reason/candidate。這是同資訊強解析，不新增 priors、不讀候選內部資料，用它核每一個結果。預期與候選契約完全一致，不宣稱勝過解析。
+
+事前 consumer 預期（按 .10/.50）：
+
+| fixture | 原 action | typed reason |
+|---|---|---|
+| F | skip/skip | NO_PROFITABLE_SUPPORTED_ESTIMATE / 同 |
+| E,N | skip/skip | UNKNOWN_NO_CURRENT_SUPPORT / 同 |
+| M0,M1 | 0/1 respectively at .10；skip at .50 | PROVISIONAL_SUPPORTED_CANDIDATE，只 support 組、不稱 global best／UNKNOWN_NO_CURRENT_SUPPORT |
+| ML | skip/skip | UNKNOWN_NO_CURRENT_SUPPORT / 同 |
+| B | 0/0 | PROVISIONAL_SUPPORTED_CANDIDATE，all groups supported／同 |
+| T | 0/skip | PROVISIONAL_SUPPORTED_CANDIDATE，tie／NO_PROFITABLE_SUPPORTED_ESTIMATE |
+
+**事前通過門（只工程）**：全部8/16 fixtures／consumer decisions 完整；legacy 實際數字與 analytic exact projection≤1e-12、legacy action與 analytic 逐項相同；candidate n/bad/basis/reason/candidate/tie/all-supported 與獨立 analytic 逐項相同；candidate readout 前後既有 window 及 `forecast()` 不變（無資料更新／改變原函式）。F 支持低風險 vs E/N 無當前支持同 legacy actions、ML 不誤把 pooled 支持分配到缺組，M0/M1 .10 顯示支持候選但與 unknown peer 不宣稱全域最佳、.50 無支持有利項仍 unknown，B/T 正控不變原 numeric semantics。全保留失敗／unknown／不符；任一失敗，停損，不改 fixture/threshold 或重跑求過。
+
+## 資源、反審與界線
+
+現有 Python 3.12.2、NumPy CPU，固定單 CPU/90s/8MiB scratch（含全部 receipts / stdout/stderr/resource logs，不等同 OS byte/heap quota）；固定極少量輸入與 output，無 git 主線 source patch、無新資料源／package、訓練、權限、DB、IPC、VM、J2。此預登先 push，另經主控／科學／技術評議後才能 freeze code，再由 main controller 明確核 exact freeze 僅一次執行。保留負控與全部 outputs。三 Dot 初評共同鎖定 C14→C15 真 caller：實作方提醒舊 expiry 已驗、近 .05 浮點不必 bit-identical；科學方以 no-evidence prior 與 support/readout 語意差為唯一效力，不能把它當獲益學習；技術方重視 group／pooled 分別及保持原 action；主控採用窄工程驗收，Gemini review 進行中，未取得時不得偽稱。**有資料≠獨立／不偏選／新鮮版本或充分驗證**，舊 checker 可靠度、選擇機制及實際世界真因尚不確定；typed reason 不是主動探索規則、行動准許、校準、人格或 First Mind 進度。若沒有實際 consumer 依賴此語意、不需要額外呈現或保存，無正式升級理由。AL-1.4、I1／P1、所有 HOLD、main 與舊候選不改。
