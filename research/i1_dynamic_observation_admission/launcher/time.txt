@@ -1,0 +1,2 @@
+Command exited with non-zero status 1
+wall_s=6.04 peak_rss_kib=42444 exit=1
