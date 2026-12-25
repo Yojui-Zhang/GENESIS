@@ -24,9 +24,13 @@ MASK57 = (1 << 57) - 1
 CAP = 131072
 
 
+class GateFailure(Exception):
+    pass
+
+
 def need(ok, reason):
     if not ok:
-        raise ValueError(reason)  # fixed strings only
+        raise GateFailure(reason)  # fixed strings only
 
 
 def bin_of(c):
@@ -236,7 +240,7 @@ def root_eval(root, shared, coverage, ops):
         paid += 1
         need(sum(count_state) == paid and len(full_bin) == paid and fifo_length(fifo_state) == min(paid, 19),
              'evidence payload invariant')
-        ops['accept_updates_per_arm'] += 1
+        ops['accept_updates_per_memory_arm'] += 1
     need(all(len(v) == paid for v in scores.values()), 'unpaired score denominator')
     need(all(len(v) == max(0, paid - 20) for v in after_overflow.values()), 'post-overflow score denominator')
     return scores, after_overflow, paid, sys.getsizeof(count_state), sys.getsizeof(fifo_state)
@@ -281,7 +285,7 @@ def paired_improvement(means, baseline):
             'mean_plus_2SE': avg + 2 * se if se is not None else None}
 
 
-def evaluate(source, result):
+def evaluate(source, result, out):
     result['stage'] = 'projected_source'
     grouped, versions = load_projected(source, result)
     result['stage'] = 'fixed_split'
@@ -297,13 +301,20 @@ def evaluate(source, result):
     ops = collections.Counter()
     all_group, post_group, paid = [], [], []
     count_object, fifo_object = 0, 0
-    for root in held:
+    private = []
+    for index, root in enumerate(held):
+        previous = coverage.copy()
         all_scores, post_scores, n, a, f = root_eval(root, shared, coverage, ops)
         all_group.append(all_scores)
         post_group.append(post_scores)
         paid.append(n)
         count_object = max(count_object, a)
         fifo_object = max(fifo_object, f)
+        def root_summary(values):
+            return {name: {'rows': len(values[name]), 'brier_sum': number(sum_values(values[name], name))}
+                    for name in NAMES}
+        private.append({'anonymous_split_order': index + 1, 'counts': dict(coverage - previous),
+                        'all': root_summary(all_scores), 'post_overflow': root_summary(post_scores)})
     result['held_coverage'] = dict(coverage)
     need(len(all_group) == 18 and coverage['forecast_rows'] == 882 and
          coverage['accept_positive'] + coverage['accept_negative'] + coverage['reject_label_unobserved'] == 882,
@@ -331,6 +342,15 @@ def evaluate(source, result):
         'strict_post_vs_fifo': any_post and mean_values(post_means['counts8'], 'counts8') < mean_values(post_means['fifo8'], 'fifo8'),
         'worst_no_worse_than_fifo': any_all and max(means['counts8']) <= max(means['fifo8'])}
     result['gates'] = gates
+    # Private, per-root aggregates for independent math audit; no row/ID/choice sequence.
+    private_bytes = (json.dumps(private, sort_keys=True, separators=(',', ':')) + '\n').encode('ascii')
+    need(len(private_bytes) <= CAP, 'private aggregate receipt cap')
+    private_path = out / 'private-root-audit.json'
+    with private_path.open('xb') as f:
+        f.write(private_bytes)
+    need(private_path.stat().st_mode & 0o777 == 0o600, 'private aggregate receipt permissions')
+    result['private_root_audit_sha256'] = hashlib.sha256(private_bytes).hexdigest()
+    result['private_root_audit_bytes'] = len(private_bytes)
     result['pass'] = all(gates.values())
     result['stage'] = 'complete'
 
@@ -341,10 +361,10 @@ def main(source, out):
               'source_admission': 'fbf72fb41bd8f33c8197332004341ecdb2fad16b',
               'expected_held_raw_rows': 900, 'expected_held_forecasts': 882, 'expected_t1_unknown': 18, 'pass': False}
     try:
-        evaluate(source, result)
+        evaluate(source, result, out)
     except Exception as exc:
-        # All ValueErrors from this module have fixed text; do not echo parser/remote/raw values.
-        result['failure'] = str(exc) if type(exc) is ValueError else type(exc).__name__
+        # GateFailure uses fixed text only; do not echo parser/remote/raw values.
+        result['failure'] = str(exc) if isinstance(exc, GateFailure) else type(exc).__name__
     finally:
         u = resource.getrusage(resource.RUSAGE_SELF)
         result['resources'] = {'cpu_affinity': sorted(os.sched_getaffinity(0)), 'cpu_limit_s': resource.getrlimit(resource.RLIMIT_CPU)[0],

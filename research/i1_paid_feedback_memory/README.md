@@ -37,3 +37,5 @@
 - 候選全18根宏平均 Brier **嚴格低於 p0 及 8B FIFO**；只在已定義 post-overflow 評分時點、等權具有該評分之根的子集宏平均，**嚴格低於 FIFO**。全體 max根 Brier ≤ FIFO max根 Brier；另列 p0、full-bin、full exact 最大根作描述。未觸及任一固定門即保留真失敗、不採納，不能靠描述性區間或改門檻。即使過門，只支持本實際資料／已定義分箱及 readout 下的 representation 取捨，不推定一般壓縮更好、學得因果、可主動發問、個性或額外第三維 B 已獨立證明。
 
 **資源與停損：** 一次單 CPU、90秒、8 MiB 暫存／收據／已保存原件額度，從已 SHA 驗證私有原件唯讀。優先沿用 standard library 與資料門解析，不用網路、資料庫、VM、GPU、模型訓練、第二主機、P1/ENV-AC02/J2、正式世界或持出。無逐筆私人輸出，保留僅聚合結果、錯誤、邏輯成本、來源摘要、封存可重現命令、時間與 RSS 至研究分支。先寫程式凍結，兩位獨立同儕與主控審 exact SHA 才可一次正式執行。此預登不授權額外臂、補發 reject label、挑種子／模型參數／分箱、other dataset 或再次執行；正負結果均收，主控裁決後結案。無真個體來回行動或獨立世界作用，舊 HOLD、正式架構與驗收不變。
+
+**執行前私有稽核收據澄清（未讀原始檔、未切分或執行）：** 開發表採12格×兩個 uint16，48 bytes 共用邏輯 counts；私有讀取器8B，不含該共享表與工作區，另報操作與 Python object 示例大小。主測 private scratch 0700 內另保留0600的逐根**匿名聚合**（只 split-order 位置、每臂 Brier sum/分母與 post-overflow 計數，沒有 ID、刺激、選擇序列或原始值），用於獨立技術／科學稽核；公開 Git/聊天只留全體聚合、分派摘要、private receipt SHA與長度。兩收據各 ≤128KiB、整體仍8MiB；原件永遠不入 Git。
