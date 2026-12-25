@@ -178,7 +178,9 @@ def run(src, result):
                         fail('tar terminator requires two zero blocks')
                     while True:
                         left = EXPANDED_CAP - result['expanded_bytes']
-                        data = gz.read(min(65536, left + 1))
+                        if left <= 0:
+                            fail('expanded cap before proven EOF')
+                        data = gz.read(min(65536, left))
                         result['expanded_bytes'] += len(data)
                         if result['expanded_bytes'] > EXPANDED_CAP or any(data):
                             fail('nonzero trailer or expanded cap')
