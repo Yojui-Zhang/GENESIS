@@ -20,3 +20,11 @@
 - Gemini Neon High 一次去敏摘要、隔離空目錄、限定紙本，60s print/90s outer timeout。實際 exit 3，stdout 0 B，stderr 351 B，SHA256 b09afeed7bb3909bd036724213a108d35ec26b456766dcf2007afb6fdb824f3f；DEADLINE_EXCEEDED、retryable:false，無實質意見，NO-REVIEW，不再次呼叫。原「停止無新證據」的前輪實際 Gemini 意見保持 [8c2fff5](https://github.com/Yojui-Zhang/GENESIS/blob/8c2fff59179794e10eef91d0c8a6d57f5f9c7162/research/i1_resume_audit/README.md)。
 
 **裁決：CONDITIONAL_NATIVE_PREP_PLAN / HOLD_EXTERNAL_OUTPUT_AND_ADMIN_SCOPE。** 有可行的必要修正，不代表完整隔離已解決。此輪沒有設定變更、套件取得、映像配置、測試、VM/DB 或 GPU，僅唯讀+一次 model attempted review。若特定同意、管理員認證、全輸出界及安全恢復俱足，另精確預登真工作；若不具可證實的外部日誌界，保持 STOP，選新獨立受控環境而非降低原門檻。Pro 6000 不動共用環境。回退 31a722d，研究分支專屬 paper only。
+
+## 11:45 +08 發起人明示同意短暫維護，唯讀追加裁決
+
+發起人同意 es912 短暫維護調整，限前述可回復非永久 crash-policy 變更與完整資源准入前提；原 Pro6000 隔離、無 CUDA/全系統升級、原 P0 STOP、A-C 原預算維持。這次實際重新核實 es912 GTX1080Ti、原 Apport pipe 未變，sudo -n -l 仍回 password required，此輪未取得管理權。不保存、不猜測或重用憑證。
+
+新增針對剩餘外部日誌的唯讀證據：systemd 245.4-4ubuntu3.24，journald/rsyslog 真服務 PrivateMounts=no、ProtectSystem=no；/var/log/journal 和 /var/log 都實際落在宿主 ext4 rw 根掛載；rsyslog 現有規則將 kernel messages 寫入 /var/log/kern.log 及一般 syslog，auth/authpriv 寫 auth.log。已安裝 journald.conf(5) 的 ReadKMsg 說明確認 default journal namespace 讀 kernel messages，其他 namespace 預設不讀。LogNamespace 即使對服務輸出有效，也不是 kernel fault 或 root-manager 外部紀錄的硬容量證明。未讀日誌內容，僅配置與掛載；未修改任何服務、執行 fault、建立 volume 或更改 sysctl。不能透過關閉安全/診斷紀錄來達成 8 MiB，也不可把未驗證的 host log 事後排除。
+
+裁決：已取得具體短暫 crash-policy 同意，但 **HOLD_EXTERNAL_OUTPUT_AND_ADMIN_AUTH** 仍成立。此時直接改 core_pattern 只能消除 Apport 大量輸出路徑，無法證明仍在原全部輸出上限；在未覆核確切外部故障 log 硬界與可存活復原之前，不先取得實際 root 變更、製作磁碟或啟動實驗。保留原方案，優先尋找一個可獨立核證的宿主/客體完整日誌邊界；若確認既有共用宿主不能做到，選經特定授權的獨立開機或預配置研究環境，不降低原門檻。新的明示同意非實驗成功或管理員認證，不冒稱已修復。所有既有指標及 main 不改。
