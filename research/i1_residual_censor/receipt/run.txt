@@ -1,0 +1,20 @@
+base=eeea2c0a1103755e7bb2732b8b5300d64aaec6ee
+prereg=108dfd115b66268181b4e0205b2085fda2a65dd4
+frozen=9c37d80583b593996c567ab84f1bc53f7bf58242
+compile_command=g++ -std=c++17 -O2 -Wall -Wextra -Werror -Inative/world research/i1_residual_censor/rc01.cpp -o "$TMPDIR/rc01"
+run_command="$TMPDIR/rc01"
+outer_limit=timeout 90 taskset -c 6 (compile and run)
+combined_exit=0
+temporary_bytes=43352
+g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+097eb0362af24212a179b523d90bab61737128967f8f38746d559e6c9d40ceff  native/world/delayed_residual.hpp
+a91d1ee07f08cbb636b5537b5cd71fdd670835332c2e4195303d68fa183becf5  research/i1_residual_censor/rc01.cpp
+7722bebf3611e2224c4f771876c537c76d51eb186dda41e0dc68622d3b246af9  research/i1_residual_censor/receipt/binary.sha256
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  research/i1_residual_censor/receipt/compile.stderr
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  research/i1_residual_censor/receipt/compile.stdout
+07364ea2dbba144934fe73270ccadff8ae66be60b4144a116de42aee6774ff02  research/i1_residual_censor/receipt/compile.time
+76d80cb563c749a4a08a90c0d94bc559757d0d77b4938722018a33ba06007aae  research/i1_residual_censor/receipt/run.time
+43ca65ffd33e1cd543fa486b8e075d0157fa2409ccd1dd4bf49886501f220b4d  research/i1_residual_censor/receipt/status.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  research/i1_residual_censor/receipt/stderr.txt
+5dc3ccc949c4f543c893b5d31f3f8db53455e2c2d3b5f5c00d6e4897ba96eee3  research/i1_residual_censor/receipt/stdout.tsv
+d665915265c4ac47ebcec7fb5529e961e9279691c4077da6507383207eb34f97  research/i1_residual_censor/receipt/total.time

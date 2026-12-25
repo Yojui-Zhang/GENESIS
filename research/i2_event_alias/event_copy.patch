@@ -1,0 +1,20 @@
+--- a/genesis_lite/world/timeline.py
++++ b/genesis_lite/world/timeline.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ from dataclasses import dataclass
++from copy import deepcopy
+ from typing import Any
+ import hashlib, json, math
+ from .contracts import World
+@@ -56,8 +57,8 @@
+     id:str
+     @classmethod
+     def make(cls,parent:str,tick:int,patch:dict,cause:str)->Event:
+-        data={'parent':parent,'tick':tick,'patch':patch,'cause':cause};return cls(**data,id=digest(data))
+-    def data(self)->dict:return {'parent':self.parent,'tick':self.tick,'patch':self.patch,'cause':self.cause,'id':self.id}
++        data={'parent':parent,'tick':tick,'patch':deepcopy(patch),'cause':cause};return cls(**data,id=digest(data))
++    def data(self)->dict:return {'parent':self.parent,'tick':self.tick,'patch':deepcopy(self.patch),'cause':self.cause,'id':self.id}
+ 
+ class Timeline:
+     """Content-addressed append-only revision DAG; snapshots are acceleration hints, not event replacements."""

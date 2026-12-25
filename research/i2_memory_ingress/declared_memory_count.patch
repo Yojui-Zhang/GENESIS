@@ -1,0 +1,10 @@
+--- a/genesis_lite/world/autonomy.py
++++ b/genesis_lite/world/autonomy.py
+@@ -27,6 +27,7 @@
+     def validate_goal(self)->AgentState:
+         if self.mode!='idle' and not self.waypoints:raise ValueError('agent needs waypoints')
+         if self.waypoints and self.index>=len(self.waypoints):raise ValueError('agent waypoint index invalid')
++        if len(self.memory)>self.memory_budget:raise ValueError('agent memory count exceeds declared budget')
+         return self
+ 
+ 

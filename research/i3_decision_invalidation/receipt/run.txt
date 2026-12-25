@@ -1,0 +1,14 @@
+base=eeea2c0a1103755e7bb2732b8b5300d64aaec6ee
+prereg=a84612a021b028f23ead81f4ed7876f13cd17128
+frozen=7167378ea62b06bb187a7425da630311e1fb02a8
+command=OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH="$PWD" PYTHONNOUSERSITE=1 /usr/bin/time -f "wall_s=%e peak_rss_kib=%M timed_exit=%x" -o "$TMPDIR/time.txt" timeout 90 taskset -c 6 /home/6T_HDD/GENESIS_Model/.venv/bin/python -B -s research/i3_decision_invalidation/gc01.py
+cpu=6
+exit=0
+temporary_bytes=8644
+Python 3.12.2
+e812b38598af3483258b4b55b45f90333f7d6bb375e6176a1070815f09a2874d  genesis_lite/world/autonomy.py
+d61047a7b11a176e6eca826b297296d6f71ae431e0b808b748e5bd3cfebf9c14  research/i3_decision_invalidation/prepare_goal.py
+77fe51c4df41dd6683e1254dd63c9e3cb87404f28dd2635a0b84e7dbc68c1a1b  research/i3_decision_invalidation/gc01.py
+ed42d2795a407a865ca3be39902320c3e0e0fa8e6996f0730fefe4ebd3e49c3f  research/i3_decision_invalidation/receipt/stdout.jsonl
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  research/i3_decision_invalidation/receipt/stderr.txt
+07ed2b36ca6355b481c894546878d2df8cd50a0a97abb9bac2b7de00e3862cf5  research/i3_decision_invalidation/receipt/time.txt
