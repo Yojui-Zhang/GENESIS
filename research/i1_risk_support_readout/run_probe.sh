@@ -27,5 +27,7 @@ a="$(du -sb -- "$out" | cut -f1)"
 b="$(du -sB1 -- "$out" | cut -f1)"
 printf '{"before_extent_receipt_apparent_bytes":%s,"before_extent_receipt_allocated_bytes":%s,"post_measure_receipt_allowance_bytes":8192}\n' \
     "$a" "$b" >"$out/resources.json"
-test "$a" -le $((8*1024*1024-8192)) && test "$b" -le $((8*1024*1024-8192))
+if [ "$a" -gt $((8*1024*1024-8192)) ] || [ "$b" -gt $((8*1024*1024-8192)) ]; then
+    exit 1
+fi
 exit "$rc"
