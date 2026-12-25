@@ -1,0 +1,1 @@
+{"bytes_before_this_resource_receipt":25757,"cpu_affinity":[11],"cpu_limit_s":90,"fixed_output_cap_bytes_including_failure":638976,"maxrss_linux_kib":48256,"process_cpu_sys_s":0.032511,"process_cpu_user_s":0.138175,"result_sha256":"0b72e13202640d93651a421281771478a268393b9d4baae54ec9e1de4015a94f","wall_since_evaluator_start_s":0.13739734492264688}
