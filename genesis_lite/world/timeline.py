@@ -162,6 +162,10 @@ class Timeline:
             if row['hash']!=digest(core) or row['tick']<0:raise ValueError('keyframe hash mismatch')
             t.path(row['head']);w=World.model_validate(row['world'])
             if w.dt!=t.initial.dt:raise ValueError('keyframe dt mismatch')
+            # At tick zero no solver is needed. Check before installing the cache
+            # so a self-consistent snapshot cannot vouch for its own ancestry.
+            if row['tick'] == 0 and w != t._replay(0, row['head'], allow_current=False):
+                raise ValueError('tick-zero keyframe diverges from events')
             t.snapshots[(row['head'],row['tick'])]=w
         t.branches=dict(data['branches']);t.branch_ticks=dict(data.get('branch_ticks',{}));[t.path(h) for h in t.branches.values()]
         if set(t.branch_ticks)!=set(t.branches) or any(not isinstance(x,int) or x<0 for x in t.branch_ticks.values()):raise ValueError('invalid branch cursor')

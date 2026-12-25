@@ -152,6 +152,25 @@ def test_event_memory_replay_without_cache(world, settings):
     assert loaded.world.objects[0].agent.memory == ['prior', 'observed']
 
 
+def test_tick_zero_keyframe_must_follow_its_own_events(world, settings):
+    def history(value):
+        t = Timeline(world, ArticulatedPhysics(), settings)
+        edited = world.model_copy(deep=True)
+        for intensity in (4, value):
+            edited.lights[0].intensity = intensity
+            t.edit(edited)
+        raw = t.dump()
+        assert Timeline.load(raw, ArticulatedPhysics(), settings).world == edited
+        return raw, next(k for k in raw['keyframes'] if k['head'] == raw['head'])
+
+    left, frame = history(2)
+    _, other = history(3)
+    frame['world'] = other['world']
+    frame['hash'] = digest({k: frame[k] for k in ('head', 'tick', 'world')})
+    with pytest.raises(ValueError, match='tick-zero keyframe'):
+        Timeline.load(left, ArticulatedPhysics(), settings)
+
+
 def test_no_full_edit_snapshot_each_tick(world,settings):
     t=Timeline(world,ArticulatedPhysics(),settings)
     for i in range(1,5):t.step(1);w=t.world.model_copy(deep=True);w.lights[0].intensity=float(i+1);t.edit(w)
