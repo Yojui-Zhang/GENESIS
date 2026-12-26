@@ -324,3 +324,5 @@ H最後預登前的數學反審修正（02仍 dfa55bf，**若尚未預登，優�
 2. **E03** F可辨識私史實際價值符合後才做；不硬加模型、避免相同基準一直打平的重工。
 3. **E04** 真需要普通動作、正clearance與本人能力重資格才做，前述停止條件保留。
 額外反審：較短的A7/B6 vs反向、P3、lower-reserve-first/ID-first兩拍birth對照可證資源配給影響同意，但只重複birth且無後續競合；本輪不做。N若長鏈不可行，先保留NO READY，不拆成多個固定小面板。用最小實際有效源而非套過多新法律。
+
+01 E12 [獨立準備分支5c6a59ec48c11360b48d72325aff26294b43e156](https://github.com/Yojui-Zhang/GENESIS/blob/5c6a59ec48c11360b48d72325aff26294b43e156/research/rd01/shared_demand/README.md) 已推送，以E11 safe f021a79起，design only，待N exact來源。
