@@ -1,0 +1,8 @@
+freeze=c85525aacb98d5680648faf442cc7fcf0591e14e
+remote_verified=c85525aacb98d5680648faf442cc7fcf0591e14e
+start_ns=1798315901777334841
+end_ns=1798315902494106222
+outer_elapsed_ns=716771381
+exit=0
+UTC=2026-12-26T20:11:42Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/surplus_viability/run_batch.sh OUT
