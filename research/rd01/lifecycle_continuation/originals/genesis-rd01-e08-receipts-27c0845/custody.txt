@@ -1,0 +1,8 @@
+freeze=27c08455a4487ccd87e936279184a162152c464d
+remote_verified=27c08455a4487ccd87e936279184a162152c464d
+start_ns=1798315429630013196
+end_ns=1798315430439753140
+outer_elapsed_ns=809739944
+exit=0
+UTC=2026-12-26T20:03:50Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/lifecycle_continuation/run_batch.sh OUT
