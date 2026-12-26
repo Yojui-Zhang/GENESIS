@@ -151,3 +151,22 @@
 ### 23:58 雙線循環啟動
 - 01 E01 已推送預登 [c392110](https://github.com/Yojui-Zhang/GENESIS/blob/c392110c1a575114947390af28d6c9711fd3b8b2/research/rd01/evidence/README.md)，分支 dot/rd01-private-resource-evidence（安全基準 4dbecd9）。三方反審同意最小可重用 actor-private 回條→經驗介面，而非另一個測試排名；96 owner-scope、384 真歷史回條、160 個正庫存有資格的條件更新（source1 128、source4 32分開）、已知空96、未觀測128，不更新 motor/ray/G5。真實源庫存不當本人 credit，解析自己帳本對照。Dot實作中、尚未執行。E02/E03 依 B/D 真選項與效果等待前置，不以湊數開跑。
 - 02 B 已推 [16f2c94 預登、fc0cbf0 候選](https://github.com/Yojui-Zhang/GENESIS/tree/fc0cbf07e993b7061b3f52d1c9edab8a7c7af93c/research/rd02/W02-B)，待02靜態/freeze/actual；其工作是 **世界側** 成功綁定、錯源/重複/missing/extra 欄位、可信投影和唯一核銷，384 正例+2496 負例，不增加物理。01 E01 是 **本人私有經驗語義**，不重做上述權限/世界准入負例；兩邊互補。B/C/D 三待辦中，只有 A 已完整收件；02 B 收到實際結果後再補下一項，按發起人循環要求逐項推進。
+
+### 2026-12-27 00:11 雙線收件與三項循環
+**01 E01 CLOSED**：aggregate `802188f8589e90de9777893f9058e28c0b4fef56`（安全接續基準，無新原件祖先），10 原件 `80aa30237d8253735693668980d677c485a0c71a`，[結果及原件](https://github.com/Yojui-Zhang/GENESIS/blob/80aa30237d8253735693668980d677c485a0c71a/research/rd01/evidence/RESULT.md)。兩獨立原件 reviewer 加主控核對、exit0，384 真歷史回條/96個體範圍、160正庫存經驗更新（1:32 grant/96 deny；4:32 grant），224不更新（96空、128未觀測）；共享庫存誤當本人 credit 在 S 為TP8 FP24 FN24 TN72、F 32個體 amount1而庫存降4。解析本人 reserveΔ+upkeep1 同資訊吻合384；兩 copy-only 缺回條 UNKNOWN、矛盾拒絕，皆不更新；outer.507s，0新物理/提案。固定 A 介面有效，四個分類不是分配確定性，不冒充策略；D tuple stock、MOVE/H需明確改接，不能重用舊驗證域當架構。
+
+**02 B CLOSED**：aggregate `eb125c5b303668cdfdec7c59c260f429d8911a1d`，[6原件與結果](https://github.com/Yojui-Zhang/GENESIS/blob/20c5f82873d5dc23f71af68ca458696b75cf9299/research/rd02/W02-B/RESULT.md)，freeze4b66ac154bd08bce124841c9fccfd699b3eaf5b3。中央兩獨立原件 audit 加主控：768/768完整 Own hashes 對 A 源，384正例、2496 copy-only 負證書（96 tick × 四 mask63、batch mask3）、2880候選 gate cases；含 setup 推導3648低層呼叫，非逐呼叫raw。t2四對照16相同 own source/proposal但八個 A/B 真結果異，96終端 next UNKNOWN；真正回執非同值可判來源權威。outer.873s，0新物理，離線接口工程 PASS，不是部署或學習。02 下一項 D 已推[預登14d9788](https://github.com/Yojui-Zhang/GENESIS/blob/14d9788143fc15a23360f8ff3607eca27e0a76b2/research/rd02/W02-D/README.md)，未執行；自身 source為合法 (L,R) tuple、move/brake 不算採集拒絕；同 B 初始 Own、兩根×兩臂×3實際世界候選，預期機會成本反轉 +1/−2，不先宣告結果。
+
+#### 02 剩餘三項（優先 D→C→E；依條件可獨立接續）
+1. **W02-D**：按已推精確 prereg，兩互斥行動/真 solver/守恆、本拍前 gate 實際兩拒絕、本人合法 source/fresh，推候選/獨立反審/凍結/唯一 actual 和原件。不做 01 內腦，不能由 D 的固定 arms 冒充學習。
+2. **W02-C**：D 完成後先重用 A/D 短時實際分項成本及未分類 wall，勿重跑或宣告長時/規模；只有具實際新持續決策需求才另選最小代表場景，solver 非重大瓶頸就 DEFER 最佳化。
+3. **W02-E（新增）**：持續世界真經驗→後續決策機會及規律變化來源。D 初始相同且三拍正好 MOVE/H/C，一次採集後尚餘兩拍，不足以讓經驗影響完整替代行動；不得把 A 四人不同世界之私史當 D 同一身分私史。優先檢查同一持續世界最小窗口是否真的容許一次本人合法採集結果後，仍能完成兩條互斥且有代價的後續路徑；如可行再取最小 stable／change 配對，競爭者以實際 MOVE/H 離開／進入可達區（非注入獎勵、假世界真值），維持原有限資源及實際 upkeep，留同合法 history 但未見變化使結果不同的 UNKNOWN；保留後續自然本人結果供 E03。02 只提供固定診斷 world source、實際 costs/receipts，不做 01 策略。不可給個體隱藏根/peer或未選結果，不強行配平自己的reserve、不得用虛構補給/收益/期限來製造學習；若沒有實際第二選擇，明確 DEFER 而不重跑 D 或 RLC/PET。先寫 exact 可執行預登，獨立反審、資源停損、逐項兼容現有 gate。
+
+#### 01 剩餘三項（E02 立即準備；E03/E04 條件式）
+1. **RD01-E02**：以 E01 安全 aggregate 出發，先直接檢查 D exact prereg/真實可用接口、法定 action/opportunity、決策資訊量和窄 actor 消費接縫；D 現階段只相同 INIT，不能以固定臂或隔離歷史當個體學習。只在 D/E 真的提供本人經驗、真決策時間/成本及可用世界 callable 後，實作與 running world 同步的本人選擇（不是另一次 archived intake）。比較固定兩臂、current/recency、同資訊精確有限 baseline；以未見結果 UNKNOWN，不因設計知道 R 有1或近／遠而餵給 actor。若先有可用 D 接口，候選 adapter 必須保留 L/R/None、MOVE/H 的真 pose/velocity/amount 與非採集區分；不用 E01 stock-only/fixed tick範圍生硬強轉，不額外建框架。先提交 E02 實際准入判斷/候選；若 D 未交付可作紙面/靜態準備，不能冒稱 live learning 或提前跑假 D。
+2. **RD01-E03**：E02 真正可選後，利用 W02-E 合格持續世界穩定／實際同行移動規律變化與事後本人證據，依原規劃驗撤回/修正、實際收益和傷害、同歷史不可判負控。強 current/recency 與解析必留，無新可辨證據不強行重測。
+3. **RD01-E04（新增，條件式）**：來源情境轉用／適用性邊界。只有 E02/E03 已有可用 consumer 且至少兩個實際可觀測不同採集地點/功能身體情境、確實會影響下一次合法選擇，才比較把 E01 stock-only 計數直接轉用 vs 依本人合法位置/區域的針對性 retrieval、近期及不轉用；同資訊解析與 unknown 對照。不因區域 ID、新場景或 archival score 虛構遷移，沒有實際同身分經驗或真互斥行動即 DEFER；不能重開 VRD02 負結果或 XMT invalid。以此決定是否值得加最小情境適用性；若同資訊簡單基準足夠，保留負結果不採新模型。
+
+整體：實際身分續航與因果回條、世界守恆和離線錯誤/未知准入已有工程證據；最重要缺口依然是真實持續世界 + 本人資訊→自主選擇→成本/結果→更新的整合，優先兩線接點，不做新模型排名、重複收據驗證或將量子物理提前排入主線。First Mind / First Genesis 仍未達正式驗收；main fcbde6610abfccebcaf9d721c39286f4e956f990、AL/HOLD不變。
+
+第三位中央獨立審查另外逐筆由 A 真實源重建 384 個合法 current Own+COLLECT 並保留完整本人前史：106 個重複當前觀測組中，**0 組具有相同當前觀測但不同合法先前歷史**；8 組實際 outcome 歧異且完整合法歷史相同（32個歧異rows，source t1=16/t2=8/t3=8）。A/B/E01 無法檢驗歷史勝於 current-only；此為分析性停損（未重跑），D 也不能靠三拍固定診斷冒充適應。下一實作準備必須明確使用真實 E 的續行決策，不把 archive 當新策略測驗。
