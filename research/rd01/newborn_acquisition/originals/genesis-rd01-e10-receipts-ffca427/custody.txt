@@ -1,0 +1,8 @@
+freeze=ffca427c9e784b8d41f6622f05a19fc662f5d538
+remote_verified=ffca427c9e784b8d41f6622f05a19fc662f5d538
+start_ns=1798319074763416415
+end_ns=1798319075826066362
+outer_elapsed_ns=1062649947
+exit=0
+UTC=2026-12-26T21:04:35Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/newborn_acquisition/run_batch.sh OUT
