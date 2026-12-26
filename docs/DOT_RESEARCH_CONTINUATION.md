@@ -237,3 +237,4 @@ H 數學獨立反審補充：若真需求是**返回與留下的決策價值**�
 - **E03** 真正可辨別的私有歷史與規律改變，F條件成立才實驗，現不複測。
 - **E04** 依 H 或 I 實際續行的不同身體／地點觀測適用性有決策缺口才實作；先不塞舊 VRD/XMT 模型。
 02 分支僅由02負責，01分支不改其freeze，中心 index 只派工／收件。main/HOLD 不變，First Mind/Genesis未正式通過。
+I 精確紙面反審補充（數學、反方均 GO，未預登未運行）：三臂統一 t4 採集一次、所有 A 每拍H。B blocked retry **M/M/H/C**，clear nominal **M/H/H/C**，blocked no-retry **M/H/H/C**。t3 stationary H 只是同時限的固定比較，無費用差／補給，不能稱作最優策略；實際比較僅 t2 真合法重試 vs 煞停。t2 第二 M 的相對命令 nominal x1→x3，真回 x2/v32 仍應標 MOVE_PARTIAL，但原個體 assigned x2 position goal 已達，尚未靜止；A t2 displacement+v32 再次 H_NONSTATIONARY，非BRAKED/HELD。I 需擴充自身 exact narrow domain，不改 G。預登預期（非測量）：12 solver，24 callback/accepted/bind/fresh/receive，6 INIT/18 adjacent/6 terminal；4 MOVE=3 PARTIAL+1 MOVED，17 H=3 H_NONSTATIONARY+5 BRAKED+9 HELD，3 C=2 grant+1 known-empty deny；24維護+3採集、0 release，54 physical cuts、54 Q15 ledger appearances（影像及世界序列若另記重複欄則分列）。同實際消耗各8，終局 A1 / B2,2,1；R0,0,1。實際若不符合照入失敗，不以紙面替結果。
