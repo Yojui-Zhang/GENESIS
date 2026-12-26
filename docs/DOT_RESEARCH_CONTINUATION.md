@@ -84,3 +84,8 @@
 - 01 第二案實際一次 exit0、12 個共同物理更新、36 本人方案/回條、24 A 感測、50 JSON。局部撤回 C：S 成功、N 他軸真失配，反而撤回 Y；全撤回 W：S 失敗、N 成功；固定 Y：兩根達標，但 N 末端模型支援仍空。C/W/F 成功1/1/2，成本.4/.2/.3，淨效用.6/.8/1.7，**不採納策略**。僅收件為有條件局部失配回退工程；不把成功當模型可靠。兩位獨立原件審查均 PASS、中央核對。aggregate `1fd5e6557f6d9b44d1d6aba91d3e21b5287f2f4a`，raw `f4e3f50f24863d6ddbc4b1aefe5a6af3b0e85c0f`，[結果與原件](https://github.com/Yojui-Zhang/GENESIS/blob/f4e3f50f24863d6ddbc4b1aefe5a6af3b0e85c0f/research/rd01/withdrawal/RESULT.md)，前一 01 與 main 保留。
 - 02 遠端仍起始 `7bccbbd5d51461bff8a86d90dbcdcc1f3bd2f501`，W02-A 已交接待接手。中央不代其修改分支、不重複派工。
 - 01 不再擴展此二軸評分面板：下一步優先形成最小的連續認知消費者或能改變有效目標管理的實證，尤其本人合法持續狀態、目標選擇／保留／撤回及實際後果。避免與 02 世界研究撞題；02 有實用消費者後再實際評估接縫。若無真決策缺口，先反審和查可行來源，不用重複小實驗填充額度。正式門檻未通過。
+
+### 21:23 01 持續任務消費者
+- 三方反審：PET 資源低餘額中斷需要人為卡住時限且沒有同當前不同任務進度的可靠來源，DEFER；已有 headless Session 的終端 W9 消費後無法直接續用原 propose，實際接縫成立。
+- 01 第三案 **RD01-M01**：[預登](https://github.com/Yojui-Zhang/GENESIS/blob/0f455655811b95ef717459b40da7ed4c0249e87d/research/rd01/mission/README.md)，分支 dot/rd01-mission-continuation 自 W01 safe aggregate 1fd5e65 建立。現有 SharedLoop、A 固定自身 goal0，B 訪問+2再回0靜止。P 已訪且暫停中的真收據首次完成，Q 暫停未訪；t3 B 完全相同合法 W9，兩段實際私史不同。host yield 不增加 solver，B 已消費 t3 後只准一次提議；4 六拍真虛擬世界、重複消費/提議 negative、保留/保守重做/等待；最強一 bit 進度同資訊對照必然一致。不是自生目標/真實程序權限或學習優勢；沒有新世界、收益或 deadline。已派 Dot 實作，未執行。
+- 02 remote 核對仍 7bccbbd，等待發起人另找的人接手 W02-A。main 保持不變。
