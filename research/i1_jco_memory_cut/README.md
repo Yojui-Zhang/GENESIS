@@ -15,3 +15,23 @@ At t3 R3 marker, query 5 iff C marker x>0,y=0; else 3 iff x=0,y<0. At t4 validat
 Three independent native Dot source reviewers concur: exact previous close audited full histories but not this current-cut sufficiency; P0 d9e6f14 projection/broker is incompatible (own axial W7, real DB authority), never import/reopen or infer ACK. Strong counterargument: query can be computed from current marker alone; two-pair recent window sufficient by source algebra, so no long-memory claim. No generic trace viewer, no extra test matrix, no new data/seed, no automatic adoption. Gemini unavailable on cloud (NO-REVIEW).
 
 One new retrospective deterministic audit only after remote prereg+freeze and static review. Existing cloud read-only isolated CPU boundary helper reused exactly from c290605. New project-free preflight and one stdlib-only read-only audit; 1 CPU, single worker AS<=512MiB, no child/socket/dump, outer 25s hard kill, combined log <=512KiB, total retained new logs+metadata <=1MiB; raw input read-only exact hash, no project import or simulation, no external transfer by worker. If boundary or hash/parse fails, retain outcome, no retry. Report actual output, independent raw review and close; backup required artifacts on this branch only, main unchanged.
+
+## Frozen invocation (same single-process cloud boundary as prior verified check)
+
+Runner uses prior unchanged boundary helper SHA256 6a8d8a6bf6a42c7deb9d69deaea82438409aac2152654c51bcdf6b15374c82e1. Two input originals, previously backed up and now separately hydrated only after frozen source publication, never copied into this new branch. Preflight appends --preflight, reads neither original. Verify source checkout clean/exact and originals size/hash outside before mount; worker repeats hash validation. One preflight and one actual audit only, merged logs in new private directory. Source, runtime and input mount read-only, private authentication workspace not visible; same CPU/resource restrictions, no project import or physical run. Static AST parsed; record sizes b/e/d/c/r/W = 3/27/14/244/252/24. Two decision cuts lengths 8/10 W24 packets (192/240B), original equal-history negative is through C5 264B, not a decision input.
+
+```sh
+runtime=/opt/codex/runtimes/codex-primary-runtime/dependencies/python
+# INPUT is the separately verified directory with only trace.bin and result.json.
+timeout -s KILL 25s prlimit --fsize=524288:524288 --core=0:0 -- \
+  bwrap --unshare-pid --die-with-parent --clearenv \
+    --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+    --ro-bind /etc/ld.so.cache /etc/ld.so.cache \
+    --ro-bind "$runtime" "$runtime" --ro-bind "$PWD" /src \
+    --ro-bind "$INPUT" /inputs --dev /dev --proc /proc --chdir /src \
+    --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1 \
+    --setenv MKL_NUM_THREADS 1 --setenv NUMEXPR_NUM_THREADS 1 \
+    /usr/bin/taskset -c 0 /usr/bin/prlimit --as=536870912:536870912 \
+      --nproc=0:0 --core=0:0 --fsize=524288:524288 -- \
+      "$runtime/bin/python3.12" -I -B /src/research/i1_jco_memory_cut/audit.py
+```
