@@ -1,0 +1,8 @@
+freeze=73302bc5f3af82f8baebb11a7f055749285edc88
+remote_verified=73302bc5f3af82f8baebb11a7f055749285edc88
+start_ns=1798311922595109365
+end_ns=1798311923554519301
+outer_elapsed_ns=959409936
+exit=0
+UTC=2026-12-26T19:05:23Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/revisit/run_batch.sh OUT
