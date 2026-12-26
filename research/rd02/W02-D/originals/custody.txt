@@ -1,0 +1,6 @@
+freeze=a06273078849f47232bf146d5e3ec798700b63a6
+remote=a06273078849f47232bf146d5e3ec798700b63a6
+start_utc=2026-12-26T16:15:18Z
+exit=0
+end_utc=2026-12-26T16:15:18Z
+outer_rss=UNAVAILABLE (GNU time absent; worker RSS if actual reaches end)
