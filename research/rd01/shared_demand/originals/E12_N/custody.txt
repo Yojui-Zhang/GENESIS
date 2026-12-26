@@ -1,0 +1,8 @@
+freeze=71a62a5840141832a3014085176bcdb7d3840fed
+remote_verified=71a62a5840141832a3014085176bcdb7d3840fed
+start_ns=1798326285886381917
+end_ns=1798326286714448017
+outer_elapsed_ns=828066100
+exit=0
+UTC=2026-12-26T23:04:46Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/shared_demand/run_batch.sh OUT
