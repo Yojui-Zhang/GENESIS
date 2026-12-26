@@ -15,3 +15,25 @@ Before execution: push this preregistration, then exact source+runner freeze and
 One attempt only if the environment gate is met: preflight OS read-only/PID separation and a non-privileged process-local socket/process-deny filter before importing project code, no new system settings, install or network. Initial harmless bwrap unshare-all probe returned permission denied during loopback setup; a separate read-only/PID-only probe succeeded. Network must be denied independently inside the test process; do not relax or retry prohibited namespace setup. Run from exact frozen checkout with bytecode disabled, one CPU/BLAS thread, address space <=512 MiB (stronger single-process bound on RSS), no core dumps, outer <=30 s, merged stdout/stderr capped <=512 KiB with total retained metadata + output <=1 MiB. No runtime path writes beyond scoped log; no fork/exec/socket; fail closed at preflight/limits. Record command, limits, exit, peak RSS, elapsed, expected count, raw log hash and exceptions. No second attempt, silent fallback or tuning. Read-only static review can finish if the runtime boundary remains unverified; report NOT RUN rather than fake a pass.
 
 Passing permits only the existing operator-side four synthetic checks and demonstrates lightweight imports, not full renderer parity or cognition. Keep negatives and unknowns. If this does not close a practical observation contract gap, stop rather than grow infrastructure.
+
+## Frozen invocation
+
+On this cloud, Python 3.12.16 under /opt/codex/runtimes/codex-primary-runtime/dependencies/python, allowed CPUs 0–8, nonroot uid1000/no capabilities. Use a non-project import preflight with the exact runner and append `--preflight` to the command; only after that returns 0, execute the same command without that flag once. The isolated root mounts only the runtime, libraries, source read-only and minimal proc/dev, no host workspace/auth directory; environment cleared. The worker applies no-dump and libseccomp process/socket deny before project imports. These are test-process limits, not a claim of whole-host or P1 crash-output custody.
+
+```sh
+runtime=/opt/codex/runtimes/codex-primary-runtime/dependencies/python
+# From the frozen sparse worktree. Redirect combined output to one new private log.
+timeout -s KILL 25s prlimit --fsize=524288:524288 --core=0:0 -- \
+  bwrap --unshare-pid --die-with-parent --clearenv \
+    --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+    --ro-bind /etc/ld.so.cache /etc/ld.so.cache \
+    --ro-bind "$runtime" "$runtime" --ro-bind "$PWD" /src \
+    --dev /dev --proc /proc --chdir /src \
+    --setenv OPENBLAS_NUM_THREADS 1 --setenv OMP_NUM_THREADS 1 \
+    --setenv MKL_NUM_THREADS 1 --setenv NUMEXPR_NUM_THREADS 1 \
+    /usr/bin/taskset -c 0 /usr/bin/prlimit --as=536870912:536870912 \
+      --nproc=0:0 --core=0:0 --fsize=524288:524288 -- \
+      "$runtime/bin/python3.12" -I -B /src/research/i1_cloud_integration_review/run_passive_check.py
+```
+
+Static check: two identical FunctionDef ASTs; all remaining material AST nodes identical except re-export, renderer file byte-for-byte identical except import line, existing fixtures and inspection byte-for-byte unchanged. Runner AST parses; no test/import performed at freeze. If preflight fails no behavioral run.
