@@ -308,3 +308,5 @@ H最後預登前的數學反審修正（02仍 dfa55bf，**若尚未預登，優�
 2. **E03** F條件式（私史可證決策差異），不因E10 current-only ties強行加模型。
 3. **E04** 真必要普通動作與新的本人正clearance／能力失配重資格條件不變，不重做SAA/VRD。
 另保留科學反審方向：E09 cap2 可能讓初始r4/3的雙方從不可birth到可用資源，但一拍相位差可形成閾值同意振盪（紙面：每拍C2，r5/4、6/5，限r≥6才願birth而另一方C，下一拍5/6，再6/5；r5真birth後r1保留但下一拍必逝，需區分合法與生存）。已知固定公共rendezvous也可解，且RLC已有unmatched→birth，不另跑小面板。只有真正長世界需整合盈餘/成人及新生共用stock並核實個體碰撞、signed reach，才考慮實際協調/仲裁；W02-A固定tick rotation對間歇供給及動態roster不能直接採納，E10 exclusive C 的stock差不等於一般共同區域grant，不能偷用。此方向作後續替代條件，非第四條需派工、不進實驗。
+
+01 E11 獨立準備分支 [e99f018b90b4f15a9f4b2f24db33671ebd4e2d8a](https://github.com/Yojui-Zhang/GENESIS/blob/e99f018b90b4f15a9f4b2f24db33671ebd4e2d8a/research/rd01/lifecycle_restart/README.md) 已推送，從 E10 safe4adc6e4 起，design only，不執行。
