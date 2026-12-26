@@ -115,3 +115,7 @@
 ### 23:29 01 獨立續研，不等待 02
 - 02 最近期使用者詢問的上一項交付：已再核對遠端包括可能其他相關命名，未見新工作分支/提交；指定分支仍 7bccbbd，三項隊列 A/B/C 已同步。
 - 發起人指示先接續別的項目；三位獨立 Dot 反審支持最小實際持續個體接縫 **RD01-C01**。不重跑 M01 前綴：從真實封存 t3（原工人後續跑到 t6 正常結束，非 t3 crash/exit）只抽 P/Q retained 的合法自有資料，A t3待消費、B 已消費，fresh 獨立程序只跑 6 個必要尾段；抽取後純資料唯讀，不掛原始後段或評分。四個重算/原摘要負控先於世界投影，原始尾段只在實際退出後供外部對照。工程能力，不宣稱跨任意崩潰、正式權限/學習；不建新框架。分支 dot/rd01-cold-continuation 起點 d25a404，[預登](https://github.com/Yojui-Zhang/GENESIS/blob/0e99e36f35c15258b117158dac84eeb6aa3434a0/research/rd01/cold/README.md) 已遠端核對，Dot 候選實作中，尚未執行。main 保持不變。
+
+### 23:36 01 C01 冷續行收件／02 三項隊列仍待回傳
+- 01 **RD01-C01**：單次外層 exit0；使用已封存真 t3 cut（原 worker 後續跑到 t6，非當初 t3 crash），新固定程序實際6次物理更新、12筆提案及12新 W9，A t3 queued各一次、B 已消費 t3不重收，無新mount/前綴重跑。P HHH、額外0q、原完成3；Q +1−1H、額外4q、完成6。四項 preprojection 拒絕成功：截斷digest、A錯誤階段、B.pending=0、Q錯置P里程碑。兩位獨立原件 reviewer 與主控於退出後比對全部尾段實際 q64/raw hex/合法W9/actions/actor private/terminal一致。aggregate `4dbecd9894dde0e4f40980fe9581fd6c931fddfc`，9 新原件 `63298062aa62b6445487a34ae79afba77d825d7b`，[結果](https://github.com/Yojui-Zhang/GENESIS/blob/63298062aa62b6445487a34ae79afba77d825d7b/research/rd01/cold/RESULT.md)。僅歷史快照限定冷續行工程；不宣稱任意崩潰恢復或新認知。
+- 02 再確認遠端仍起始 7bccbbd，沒有回傳。三項 W02-A/B/C 可各別提交，中央收到第一項即審查，補後續有不同決策價值的批次。下一 01 獨立方向優先從現有 G5/World Learning 實作與正式缺口篩查可實際重用的因果學習方法或資料來源，避免再測 checkpoint 或生造小場景；持續等待實際世界介面以進一步整合。main、正式架構、HOLD 不變。
