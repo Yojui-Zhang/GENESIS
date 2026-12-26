@@ -1,0 +1,8 @@
+freeze=ad1eacb2a8bcec44394afbb5c73d3fabb8bb5d72
+remote_verified=ad1eacb2a8bcec44394afbb5c73d3fabb8bb5d72
+start_ns=1798322756877525274
+end_ns=1798322758603016114
+outer_elapsed_ns=1725490840
+exit=0
+UTC=2026-12-26T22:05:58Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/lifecycle_restart/run_batch.sh OUT
