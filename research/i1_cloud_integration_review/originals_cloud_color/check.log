@@ -1,0 +1,11 @@
+BOUNDARY: one CPU; AS 512MiB; FSIZE 512KiB; NPROC 0; no dump; socket denied; source RO
+test_body_frame_and_purity (test_passive_range.PassiveRangeChecks.test_body_frame_and_purity) ... ok
+test_first_hit_and_occluded (test_passive_range.PassiveRangeChecks.test_first_hit_and_occluded) ... ok
+test_off_beam_same_visible_world (test_passive_range.PassiveRangeChecks.test_off_beam_same_visible_world) ... ok
+test_unknown (test_passive_range.PassiveRangeChecks.test_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+OK
+peak_rss_kib= 37272 elapsed_s= 0.5018283029999111
