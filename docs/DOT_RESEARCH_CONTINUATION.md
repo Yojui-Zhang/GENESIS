@@ -273,3 +273,5 @@ H最後預登前的數學反審修正（02仍 dfa55bf，**若尚未預登，優�
 1. **E08（新，優先 K）**：沿E07真same-owner連續session、狹窄合法 source/command/committed receive，接 K 真動態active身份與D一次terminal、可測clear≠缺失，B跨真marker消失完成路徑/採集。只在02 exact合法 source/freezer交付後預登/實作/複審/唯一joint。既有RLC固定H原件僅退出後參考；不得復活舊run。兩條實際時序的不同結果，current+known law強基準；不虛報晚支後續死亡/未知未選動作。
 2. **E03**：F 合格私史來源與真正有益選擇成立才做，仍不執行假歷史面板。
 3. **E04**：具身/能力適用性，優先檢查 SAA F 原負例：發生能力失配後雖修路，t9零clearance令能力4未重資格。K 如果可提供真正合法本人正clearance（或可公開證明的單人無干擾法），且後面有實際不同成本路徑，才用後續**本來需要的普通MOVE**重資格；先撤回舊 current support、保留歷史，同史 collision/drive成因UNKNOWN、實際合格新觀測後才恢復 support；比較 reset/recent-valid/robust interval或DP，無必要額外付費probe（既有解析收益≤.5／cost2）、不重跑 SAA 也不聲稱記憶優勢。缺來源或决策→NO READY，非本次K額外實驗。
+
+01 E08 準備分支 [e22d9bd4cf6928f736f44243f95620639062f8be](https://github.com/Yojui-Zhang/GENESIS/blob/e22d9bd4cf6928f736f44243f95620639062f8be/research/rd01/lifecycle_continuation/README.md) 已推，安全基準 E07 bdf0a3f；非預登／無代碼／未run。02 K exact source ready 才接入。
