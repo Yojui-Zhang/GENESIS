@@ -1,0 +1,8 @@
+1798299355994217871 preflight launch
+1798299356146234310 preflight wait_exit=0 capture_exit=0 bytes=122
+1798299356149001946 extract start (trusted historical source; no project)
+1798299356222627185 extract wait_exit=0
+1798299356237811085 transfer digest=8a4e384a8068cfa090751d38379cb1325e42dbea960a7658d82b68569dd76d45 bytes=7434
+1798299356239419506 consume launch
+1798299357072343892 consume wait_exit=0 capture_exit=0 bytes=12761
+1798299357093604396 batch complete total_bytes_before_final_line=21285
