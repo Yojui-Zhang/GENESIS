@@ -1,5 +1,5 @@
 # GENESIS Dot 研發續接索引
-更新：2026-12-26 19:06（UTC+8）。研究交接索引，**非正式架構或驗收規格、非 main。** 原始規則以 [AL-1.4](ARCHITECTURE_LOCK.md)、[PROJECT_PLAN](../PROJECT_PLAN.md)、[AGENTS](../AGENTS.md)、[HANDOFF](../HANDOFF.md) 及 [Dot 研發規範](https://github.com/Yojui-Zhang/GENESIS/blob/dot/genesis-dot-workflow-01/docs/DOT_RESEARCH_WORKFLOW.md) 為準。只更新本索引的當前狀態和各結果連結，詳細演算法、正負原件和可重現資訊留在各單一實驗目錄，避免複製全文。
+更新：2026-12-26 19:16（UTC+8）。研究交接索引，**非正式架構或驗收規格、非 main。** 原始規則以 [AL-1.4](ARCHITECTURE_LOCK.md)、[PROJECT_PLAN](../PROJECT_PLAN.md)、[AGENTS](../AGENTS.md)、[HANDOFF](../HANDOFF.md) 及 [Dot 研發規範](https://github.com/Yojui-Zhang/GENESIS/blob/dot/genesis-dot-workflow-01/docs/DOT_RESEARCH_WORKFLOW.md) 為準。只更新本索引的當前狀態和各結果連結，詳細演算法、正負原件和可重現資訊留在各單一實驗目錄，避免複製全文。
 
 ## 目前裁決
 - **First Mind 未正式通過；First Genesis 未正式通過。** 有實際無語言自主行動、私有記憶影響、有限資源世界、虛擬身分與生命週期、跨程序續行及錯誤後修正的局部工程證據。沒有證明主觀意識、跨機制泛化、完整持久自主個體或正式生產 authority。
@@ -18,10 +18,13 @@
 | WRM01 實際跨程序續行 | 6309B checkpoint、實際程序退出及唯讀新程序續行；身分、記憶影響行動，策略兩組各2/3 | [aa4313e](https://github.com/Yojui-Zhang/GENESIS/blob/aa4313ea96f7092a3b4b824f3bfaaa8dff81b9a2/research/i1_world_restart_memory/RESULT.md) |
 | RSC01 實際修正 | 暫時/持續搬遷、不可救援；候選4/5=單純當前資訊4/5，不採納策略優勢 | [57a5494](https://github.com/Yojui-Zhang/GENESIS/blob/57a5494d794557ac705104a849dac70f34ee1b26/research/i1_resource_self_correction/RESULT.md) |
 
-**目前安全接續基準：42d11a80dcbe4f834b8362383e0c76110227771a**（RSC01 aggregate，無其原件祖先）；BL01 安全 aggregate 為 172b845a2d78dec241ea17f2f1dd682740be4f50，維持獨立分支，按需讀取，不盲目合併。最後核對 main fcbde6610abfccebcaf9d721c39286f4e956f990。完整原件均在各對應分支 originals/；不重跑已封存試驗。
+| PET01 私有經驗與共享世界 | 真實小額交換→新大額選擇及拒絕後本地補救；保留/重置/固定資源總6/6/5，均存活，不採納策略 | [6e92a74](https://github.com/Yojui-Zhang/GENESIS/blob/6e92a740f55df9e728e93b545c378080872b326f/research/i1_peer_experience_transfer/RESULT.md) |
 
-## 當前階段（已預登記，尚未執行）
-優先將現有能力整合至**一個有限共享世界**，兩個具有獨立私有記憶的個體真實互動：自身過往互動證據是否能影響未見過的實際資源選擇，而同樣目前感知但不同合法私史有不同選擇？**PET01** [已預登記版本 9750ca7](https://github.com/Yojui-Zhang/GENESIS/commit/9750ca75af6824ce898b71bdfa959ee94a94a095)：實際可回復的小額交換經驗→首次大額交換／真實本地備援。比較保留/重置/固定交換及同資訊強基準，保留完全同史而大額結果相反的反例。當前正在實作與反審，尚未有結果。不再重跑單一靜態站點或另外做物理調度、出生展示、checkpoint 展示。維持既有實驗隔離，連續性與自主學習才是主線。
+**目前安全接續基準：5846c4aa73d8227ee1746f44b523c0207ee8bd37**（PET01 aggregate，無其原件祖先）；BL01 安全 aggregate 為 172b845a2d78dec241ea17f2f1dd682740be4f50，維持獨立分支，按需讀取，不盲目合併。最後核對 main fcbde6610abfccebcaf9d721c39286f4e956f990。完整原件均在各對應分支 originals/；不重跑已封存試驗。
+
+## 下一階段（未預登記）
+PET01 已實際完成一次：54 真實共享物理更新、271 守恆快照，兩個獨立私史與真實交換、拒絕、修正整合。與重置同終點資源，強基準不輸；不採納其策略。小型實際 solver 0.164s / worker 1.118s，暫緩獨立物理最佳化。
+下一個具決策價值的缺口：既有生命週期、私有經驗、共享世界與跨程序續行分別已驗證；優先評估新虛擬個體在不繼承父母私史下，形成自身經驗，並在同一世界的有限生命周期內以自身證據改變後續行動。只做能區分個體持續性與既有展示的最小整合；三方反審若無新增證據價值，換方向而非硬做。禁止主機代理複製、新框架、實庫/J2 與 formal 開鎖。
 
 ## 每階段單一清晰記錄
 1. README：問題、會改變的實作決策、最小設計/對照、資源預算/停損/範圍。
