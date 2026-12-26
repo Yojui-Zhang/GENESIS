@@ -1,5 +1,5 @@
 # GENESIS Dot 研發續接索引
-更新：2026-12-26 19:32（UTC+8）。研究交接索引，**非正式架構或驗收規格、非 main。** 原始規則以 [AL-1.4](ARCHITECTURE_LOCK.md)、[PROJECT_PLAN](../PROJECT_PLAN.md)、[AGENTS](../AGENTS.md)、[HANDOFF](../HANDOFF.md) 及 [Dot 研發規範](https://github.com/Yojui-Zhang/GENESIS/blob/dot/genesis-dot-workflow-01/docs/DOT_RESEARCH_WORKFLOW.md) 為準。只更新本索引的當前狀態和各結果連結，詳細演算法、正負原件和可重現資訊留在各單一實驗目錄，避免複製全文。
+更新：2026-12-26 19:39（UTC+8）。研究交接索引，**非正式架構或驗收規格、非 main。** 原始規則以 [AL-1.4](ARCHITECTURE_LOCK.md)、[PROJECT_PLAN](../PROJECT_PLAN.md)、[AGENTS](../AGENTS.md)、[HANDOFF](../HANDOFF.md) 及 [Dot 研發規範](https://github.com/Yojui-Zhang/GENESIS/blob/dot/genesis-dot-workflow-01/docs/DOT_RESEARCH_WORKFLOW.md) 為準。只更新本索引的當前狀態和各結果連結，詳細演算法、正負原件和可重現資訊留在各單一實驗目錄，避免複製全文。
 
 ## 目前裁決
 - **First Mind 未正式通過；First Genesis 未正式通過。** 有實際無語言自主行動、私有記憶影響、有限資源世界、虛擬身分與生命週期、跨程序續行及錯誤後修正的局部工程證據。沒有證明主觀意識、跨機制泛化、完整持久自主個體或正式生產 authority。
@@ -20,11 +20,13 @@
 
 | PET01 私有經驗與共享世界 | 真實小額交換→新大額選擇及拒絕後本地補救；保留/重置/固定資源總6/6/5，均存活，不採納策略 | [6e92a74](https://github.com/Yojui-Zhang/GENESIS/blob/6e92a740f55df9e728e93b545c378080872b326f/research/i1_peer_experience_transfer/RESULT.md) |
 
-**目前安全接續基準：5846c4aa73d8227ee1746f44b523c0207ee8bd37**（PET01 aggregate，無其原件祖先）；BL01 安全 aggregate 為 172b845a2d78dec241ea17f2f1dd682740be4f50，維持獨立分支，按需讀取，不盲目合併。最後核對 main fcbde6610abfccebcaf9d721c39286f4e956f990。完整原件均在各對應分支 originals/；不重跑已封存試驗。
+| SAA01 自身行動來源歸因 | 69 次真實更新、342 守恆；外力不覆寫自身能力證據，隱藏衰退後動作修正但能力未重新校準；30/30/29，不採納策略 | [91a44dc](https://github.com/Yojui-Zhang/GENESIS/blob/91a44dc15149ad185bc51ad07688ebb7b7bbf58a/research/i1_self_action_attribution/RESULT.md) |
 
-## 當前階段（已預登記，尚未執行）
-PET01 已封存。三方獨立反審認為直接拼接出生、記憶、重啟展示的新增價值不足，暫緩。改以 **I1-R SAA01 自身行動效力來源歸因** 推進 First Mind：[預登記 c98c654](https://github.com/Yojui-Zhang/GENESIS/blob/c98c654febdc6ba96bd3c3c7ac99f1c4ec5b4db5/research/i1_self_action_attribution/README.md)。同一真實共享物理世界，先完成有目的的資源往返，再被他者實際碰撞推動；檢驗區分自主動作與外力位移的單項私有證據，能否影響有代價的新資源選擇。保留同史隱藏能力衰退、即時策略與強解析/最大歷史基準，不採納泛化優勢或主觀意識。現在實作與靜態反審，尚未執行。不新增出生/跨程序框架、獨立物理最佳化或 formal lock。
- 
+**目前安全接續基準：f8cff49c902d313f0baebf5f1674ba95d9b2adb6**（SAA01 aggregate，無其原件祖先）；BL01 安全 aggregate 為 172b845a2d78dec241ea17f2f1dd682740be4f50，維持獨立分支，按需讀取，不盲目合併。最後核對 main fcbde6610abfccebcaf9d721c39286f4e956f990。完整原件均在各對應分支 originals/；不重跑已封存試驗。
+
+## 下一階段（未預登記）
+SAA01 已封存：實際外力位移不覆寫經過合法自身動作得到的能力記錄。隱藏能力下降時個體能依新回執修正接續動作，但舊能力記錄未經再次合法驗證，仍可能誤導未來。下一個主線缺口為**自我模型在預測落差後的有效性與再次驗證**：主動收回、保留條件或有成本地重新求證，是否會改變下一次真正的資源/行動決策？只有能提出不同於 VAC/RSC/SAA 的決策與不可辨反例才開案，否則切換獨立核心缺口；不再重複出生、重啟、物理調度或添加新框架。維持正式門檻及原始 HOLD。
+
 ## 每階段單一清晰記錄
 1. README：問題、會改變的實作決策、最小設計/對照、資源預算/停損/範圍。
 2. FREEZE + SOURCE_SHA256（必要時）：預登記與實作版本、獨立反審結果、明確未執行。
