@@ -79,3 +79,8 @@
 ### 21:11 01 立即續研、02 核對
 - **01 第二案 RD01-W01**：獨立分支 [dot/rd01-local-model-withdrawal](https://github.com/Yojui-Zhang/GENESIS/tree/dot/rd01-local-model-withdrawal)，以 RD01 safe aggregate 1b9956a 為基礎，已推送預登 `64b9475b890e81c3188da155fae4119ec3c3885f`，[範圍與分母](https://github.com/Yojui-Zhang/GENESIS/blob/64b9475b890e81c3188da155fae4119ec3c3885f/research/rd01/withdrawal/README.md)。三位獨立原生 Dot 評估後選合法模型失配的局部撤回，而非新增資源世界或重測 SAA。已確認 Tiny 原全支援清空→H，候選保留另一軸僅有條件的預測，切換真動作；相同合法前綴在 S/N 產生真成功及失敗，N 另一軸亦合法失配。預期局部／全撤回各1/2、固定另一軸2/2，强解析另優，不採納策略。候選代碼由 Dot 實作中，尚未執行。
 - **02**：再核對仍為 `7bccbbd5d51461bff8a86d90dbcdcc1f3bd2f501`，W02-A 待接手，無新提交，不重複派別人。主控只要收到新訊息、子任務完成、喚醒或排程，就核對可接續的工作並立即推進；小時排程只作保底，不等待。
+
+### 21:17 RD01-W01 結束與下一階段
+- 01 第二案實際一次 exit0、12 個共同物理更新、36 本人方案/回條、24 A 感測、50 JSON。局部撤回 C：S 成功、N 他軸真失配，反而撤回 Y；全撤回 W：S 失敗、N 成功；固定 Y：兩根達標，但 N 末端模型支援仍空。C/W/F 成功1/1/2，成本.4/.2/.3，淨效用.6/.8/1.7，**不採納策略**。僅收件為有條件局部失配回退工程；不把成功當模型可靠。兩位獨立原件審查均 PASS、中央核對。aggregate `1fd5e6557f6d9b44d1d6aba91d3e21b5287f2f4a`，raw `f4e3f50f24863d6ddbc4b1aefe5a6af3b0e85c0f`，[結果與原件](https://github.com/Yojui-Zhang/GENESIS/blob/f4e3f50f24863d6ddbc4b1aefe5a6af3b0e85c0f/research/rd01/withdrawal/RESULT.md)，前一 01 與 main 保留。
+- 02 遠端仍起始 `7bccbbd5d51461bff8a86d90dbcdcc1f3bd2f501`，W02-A 已交接待接手。中央不代其修改分支、不重複派工。
+- 01 不再擴展此二軸評分面板：下一步優先形成最小的連續認知消費者或能改變有效目標管理的實證，尤其本人合法持續狀態、目標選擇／保留／撤回及實際後果。避免與 02 世界研究撞題；02 有實用消費者後再實際評估接縫。若無真決策缺口，先反審和查可行來源，不用重複小實驗填充額度。正式門檻未通過。
