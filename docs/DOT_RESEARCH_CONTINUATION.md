@@ -218,3 +218,5 @@ H 數學獨立反審補充：若真需求是**返回與留下的決策價值**�
 2. **RD01-E03**：條件式私史撤回/規律變化，F實際決策缺口和資訊價值證據成立才實驗；當前E02已顯示同全史未知及current-only相等，先保留反證，不強行做同类固定面板。
 3. **RD01-E04**：依 E05/H 有實際不同地方/具身的合法選擇及經驗，驗 source context適用性、異域經驗撤回、簡單強baseline，沒有真消費需要就 DEFER。不為填數重做VRD/XMT或G。
 整體裁決：以真正運行的認知-物理世界閉環逐步補功能而非堆試驗，各工作仍三項，對依賴要明列。主控自主接續、保留回退；沒有 formal First Mind/First Genesis通過、main與HOLD不變。
+
+01 E05 新獨立分支已推 [4c7bee04bf4d648f5634d7f101c753e8b28013f9](https://github.com/Yojui-Zhang/GENESIS/blob/4c7bee04bf4d648f5634d7f101c753e8b28013f9/research/rd01/nonnominal/README.md)（safe E02 aggregate40b6e6b）。精確指出 E02 nominal own validators fail-closed 對合法partial缺接續。**準備已開始，未執行**；若 G 實際只有固定 H/C 無真正新選擇，不再另跑01固定世界對照，先完成最窄合法收件/下一決策准入，待真恢復行動需求後才實際試。若 G 能提供合法停留/返回/恢復的不同真實代價選擇，直接規劃live actor、單次實作驗證。三項隊列如前，依實際交付補工作。
