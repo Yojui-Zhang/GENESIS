@@ -89,3 +89,7 @@
 - 三方反審：PET 資源低餘額中斷需要人為卡住時限且沒有同當前不同任務進度的可靠來源，DEFER；已有 headless Session 的終端 W9 消費後無法直接續用原 propose，實際接縫成立。
 - 01 第三案 **RD01-M01**：[預登](https://github.com/Yojui-Zhang/GENESIS/blob/0f455655811b95ef717459b40da7ed4c0249e87d/research/rd01/mission/README.md)，分支 dot/rd01-mission-continuation 自 W01 safe aggregate 1fd5e65 建立。現有 SharedLoop、A 固定自身 goal0，B 訪問+2再回0靜止。P 已訪且暫停中的真收據首次完成，Q 暫停未訪；t3 B 完全相同合法 W9，兩段實際私史不同。host yield 不增加 solver，B 已消費 t3 後只准一次提議；4 六拍真虛擬世界、重複消費/提議 negative、保留/保守重做/等待；最強一 bit 進度同資訊對照必然一致。不是自生目標/真實程序權限或學習優勢；沒有新世界、收益或 deadline。已派 Dot 實作，未執行。
 - 02 remote 核對仍 7bccbbd，等待發起人另找的人接手 W02-A。main 保持不變。
+
+### 21:32 RD01-M01 結束
+- 01 第三案實際單次 exit0：24 solver、56 個唯一 W9、四次同程序 host yield/續行且 0 額外步/觀測、八次 copy-only 重複拒絕；128 JSON。P/Q t3 當前封包完全相同，P 先訪並真靜止完成，Q 未訪。保留任務兩根均完成、共8q，重做對照實際+紙面等價12q，等待4q但 Q 未完成；同資訊 bit 基準打平。P 真完成 t3，重做僅本機 t6再確認；允許外部停頓而非自生目標。兩位獨立原件複審及中央 PASS。aggregate `d25a40444356a6d96da8d8997326398854c6d2c2`，raw `d19c4f40a33cfd8a61e9e5bf43810cf6837284fe`，完整 [結果](https://github.com/Yojui-Zhang/GENESIS/blob/d19c4f40a33cfd8a61e9e5bf43810cf6837284fe/research/rd01/mission/RESULT.md)，保留工程續行能力；不宣稱通用權限/重啟、記憶策略新穎或 First Mind。
+- **下一階段**：優先使 01 已驗證的個體任務及私有觀測語義與持續共享世界真正接軌，先檢查可重用契約、實際消費者及決策缺口，不擴展任務排列、框架或固定面板。02 遠端再次確認仍 7bccbbd／未接手，中央不替代其工作。main 保持不變。
