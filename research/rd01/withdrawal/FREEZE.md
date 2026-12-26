@@ -1,0 +1,4 @@
+# RD01-W01 exact source freeze (NOT RUN)
+Preregistration 64b9475b890e81c3188da155fae4119ec3c3885f. Three independent Dot design reviews; implementer AST/bash-n only, two independent exact candidate source/physics/math/scope reviews FREEZE PASS, plus central exact source check. No Gemini/Codex review available. No older source changed. Supported/nonfinite/MISS alternate paths not physically exercised; fixed-Y N nominal terminal support predicted empty despite goal success; no claim of more reliable prediction. Source hashes include all actual study Python, imported reference files, README and outer script. Execute exactly once, after remote commit confirmed, fresh 0700 OUT:
+`taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/withdrawal/run_batch.sh "$OUT"`.
+Central records exact outer exit/time and raw original receipts; no retry. Costs and matched outcome are engineering scope, not strategy superiority.
