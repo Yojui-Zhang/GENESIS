@@ -1,0 +1,7 @@
+# I2-MRT01 pre-run freeze
+
+Preregistration 590ffb9143709cc9e1cbc1919147a1d93d002d49. All three native Dot agents (gpt-6.2-astra/max) contributed: implementer wrote isolated candidate files, math and adversarial reviewers independently audited exact source, and root separately checked project geometry and physics APIs and adjudicated. Static PASS, NOT RUN. Gemini unavailable on this cloud environment; no review attributed to it.
+
+Math: six actual world steps, six mounts, nine live precommits/fresh receipts, fifteen actual local rays expected. Eighteen ledger events (six exchange, six paid maintenance, three denials, three expiry), independently conserved X=10/Y=7. Natural policy same-information viability baseline ties. Adversarial: actual both-end range/rest and anonymous own observation, both precommits precede solver; simultaneous immutable-source exchange, all-or-none upkeep, no dead participation beyond terminal. Forced far is diagnostic rather than natural proposal. Same-process pure policy not isolation proof. No learning/society/subjective awareness, formal P1/J2 or world authority claim.
+
+Reviewed source hashes in SOURCE_SHA256.txt. Prior boundary SHA 6a8d8a6bf6a42c7deb9d69deaea82438409aac2152654c51bcdf6b15374c82e1. Use one project-free preflight and one actual run after exact remote freeze; CPU1, AS512MiB, NPROC0, no dump/core/socket/child, source read-only, two files each at most 512KiB and 25s wall hard stop. No rerun; preserve every original even invalid/incomplete. No change to main or HOLD.
