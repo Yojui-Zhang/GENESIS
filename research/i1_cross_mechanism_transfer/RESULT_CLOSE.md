@@ -12,3 +12,7 @@
 原件 result 為 `INVALID_INCOMPLETE`，stage actual_step，AssertionError（無額外訊息）。靜態回溯 [policy.py:120](policy.py#L120)：DOMAIN 條件比較七項左元組和六項右元組，永遠不相等。此為三方封版審查均未捕捉的協定實作缺陷，非資源問題或研究假設的負結果；原事件順序及斷言足以重建確定失敗點。保留原始失敗，不修改既有 freeze，不重跑、不補算結果。未來候選在研究封版前宜增加針對固定封包狀態機的靜態欄位 arity 檢核；無需新增架構或更動正式契約。任何重驗均須另行授權、另案預登；不由本報告自行放行。
 
 兩個獨立解析方法在本輪未進入選擇，無實際同資訊比較；原凍結實作是在各自枚舉 97 候選後核對選定 action 與該選定精確區間，不是逐一執行所有未選 profile。因切點失敗，本輪沒有資格判定 stable gain、false-link harm、泛化或策略。唯一裁決 **NO_ADOPTION / EFFICACY_UNKNOWN**；AL-1.4、既有正式架構、M1/M2、First Mind/First Genesis 與所有 HOLD 不變。
+
+## Authorized original-receipt backup (2026-12-26)
+
+The owner subsequently authorized complete necessary research backups. All six unchanged originals from the failed attempt (including empty stdout/stderr) are now preserved in `receipts/` on this dedicated branch after independent recorded hash/size/mode/allocation checks. The aggregate-only parent and private originals remain intact. INVALID_INCOMPLETE remains the result; no correction, rerun, or main change was authorized by this backup.
