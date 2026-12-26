@@ -1,0 +1,7 @@
+research/rd02/W02-B/README.md: OK
+research/rd02/W02-B/experiment.py: OK
+research/rd02/W02-B/run.py: OK
+research/rd02/W02-B/run_batch.sh: OK
+research/rd02/W02-A/originals/actual.log: OK
+research/i1_cloud_integration_review/run_passive_check.py: OK
+research/i2_recycled_lifecycle/policy.py: OK
