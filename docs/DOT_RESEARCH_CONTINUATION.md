@@ -1,5 +1,5 @@
 # GENESIS Dot 研發續接索引
-更新：2026-12-26 19:44（UTC+8）。研究交接索引，**非正式架構或驗收規格、非 main。** 原始規則以 [AL-1.4](ARCHITECTURE_LOCK.md)、[PROJECT_PLAN](../PROJECT_PLAN.md)、[AGENTS](../AGENTS.md)、[HANDOFF](../HANDOFF.md) 及 [Dot 研發規範](https://github.com/Yojui-Zhang/GENESIS/blob/dot/genesis-dot-workflow-01/docs/DOT_RESEARCH_WORKFLOW.md) 為準。只更新本索引的當前狀態和各結果連結，詳細演算法、正負原件和可重現資訊留在各單一實驗目錄，避免複製全文。
+更新：2026-12-26 19:50（UTC+8）。研究交接索引，**非正式架構或驗收規格、非 main。** 原始規則以 [AL-1.4](ARCHITECTURE_LOCK.md)、[PROJECT_PLAN](../PROJECT_PLAN.md)、[AGENTS](../AGENTS.md)、[HANDOFF](../HANDOFF.md) 及 [Dot 研發規範](https://github.com/Yojui-Zhang/GENESIS/blob/dot/genesis-dot-workflow-01/docs/DOT_RESEARCH_WORKFLOW.md) 為準。只更新本索引的當前狀態和各結果連結，詳細演算法、正負原件和可重現資訊留在各單一實驗目錄，避免複製全文。
 
 ## 目前裁決
 - **First Mind 未正式通過；First Genesis 未正式通過。** 有實際無語言自主行動、私有記憶影響、有限資源世界、虛擬身分與生命週期、跨程序續行及錯誤後修正的局部工程證據。沒有證明主觀意識、跨機制泛化、完整持久自主個體或正式生產 authority。
@@ -27,7 +27,7 @@
 ## 當前方向
 **I1-R 自我模型再驗證：DEFER 額外付費重測（設計裁決，未執行）。** 三方獨立反審得到精確不可辨反例：C(0)/P(16q) 靜止貼接，C 指令+2m/s。C drive64/P H 的真接觸，與 C drive32/P +1m/s 的無重疊自由運行，均返回 C2/P18、v1m/s、C 前後自身 ray8q。同一合法歷史不能判定外力或自身衰退（若日後可合法感測接觸力，重新評估）。保留舊能力為歷史證據，撤回其「已證實當前效力」主張，標為待確認；不覆寫成低能力。SAA01 現有利得±1，均衡先驗完美資訊價值0.5，單次額外自主移動費2、往返4，嚴格不值；不放大任務利得或重複舊案例。等待原本必要的後續合法動作自然提供新證據，才重新驗證；非架構修改。
 
-**I2 下一具決策價值的接縫：** 評估在同一有限虛擬世界中，真實死亡、延遲資源回收，是否改變其他個體後續可負擔的配對創建決策，並維持死亡身份不可復活/重用、有限資源守恆、新個體不繼承亡者私史。此方向尚未預登記，三方評估中；若不能區分舊 BL01 與 survival 的功能，不再做展示。最大一個新虛擬資料身份，不真實代理繁衍、不改主線架構或 formal HOLD。
+**I2 RLC01 回收資源與個體生命週期（已預登記、尚未執行）：** [6a206c4](https://github.com/Yojui-Zhang/GENESIS/blob/6a206c4627db3b0024732fee308c92f2b92aebb0/research/i2_recycled_lifecycle/README.md)。真實死亡→延遲回收→兩個個體各自實際取得資源→能否共同創建新虛擬資料個體；早/晚回收及拒絕、同拍不能回灌結果、已死亡身分在實體移除後不可重用，新個體空私史。三方同意此為先前死亡/出生兩案間的新決策接縫。每根最多一個新虛擬資料身份，不真實代理繁衍、不改主線架構或 formal HOLD。現在實作與反審。
 
 ## 每階段單一清晰記錄
 1. README：問題、會改變的實作決策、最小設計/對照、資源預算/停損/範圍。
