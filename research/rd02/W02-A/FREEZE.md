@@ -1,0 +1,12 @@
+# W02-A exact freeze — NOT RUN
+
+Dispatch a6d40ff867799038f11acb75ce87aeee5fbc17c4, base 7bccbbd5d51461bff8a86d90dbcdcc1f3bd2f501, prereg 5d1909fb0bf7e78cc3260f052c4ff880451388a1, exact candidate 7e2af0b446a3079739facab150eaedd0815f03e6. No code change from candidate. SOURCE_SHA256 contains all tracked genesis_lite Python sources (superset of imports), own policy, guard, exact prereg and candidate. Repo tree and remote ref verify before one run.
+
+## Independent review receipts
+- Codex planning and static adversarial review (exact 7e2af0b, 50.889s turn, no run): PASS for freeze; 24 roots, 36 pairs, all source bindings, real physical return and API checks, no fairness claims. Estimated trace 350–400 KiB, cap only JSON; boundary/RSS/errors included in inherited file hard limit. B must independently test duplicate rejection and leakage.
+- Native Dot scientific review (gpt-6.2-astra max, independent read-only): PASS; complete own source equality, all 4 precommit before real solver, F t1 source4→fresh0 distinct from D None; expected S/F/D causal contrasts, full counts; B's actual duplicate negative not claimed.
+- Native Dot technical reverse review (gpt-6.2-astra max, independent read-only): PASS for freeze; API, geometry pre/after, immutable stage, scope, host file hard cap and one outer 24s TERM+1s KILL. Actual availability of bwrap and dependencies not yet proven.
+- Root accepts bounded candidate; no independent claim of fairness, deployment, learning, mortality, recall or formal architecture acceptance. No imports, test, preflight or solver run so far.
+
+## Single execution contract
+Run only from clean, verified remote RD02 HEAD (freeze), after sha256sum -c SOURCE_SHA256, in one empty owned directory outside source tree. Command: bash research/rd02/W02-A/run_batch.sh OUT. Outer 24s TERM and 1s KILL, host prlimit FSIZE512KiB, CORE0; project-free preflight first and at most one actual. Worker guard requires single CPU, AS512MiB, NPROC0, FSIZE512KiB, source RO, no dump or child/socket/exec. Exact pinned runtime; no dependency modification or fallback. Output before actual ≤4KiB, failed preflight ≤512KiB and actual not launched; actual JSON ≤448KiB, combined output with ancillary/error ≤512KiB, execution metadata plus custodian metadata ≤128KiB. Total ≤1MiB. Record actual deadline/exit, wall, RSS, file sizes/sha and complete attempted denominator. Failed admission or run: preserve originals and mark INVALID_INCOMPLETE/UNKNOWN; no retry, guard manipulation, alternate environment, or manufactured receipt.
