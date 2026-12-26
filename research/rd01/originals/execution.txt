@@ -1,0 +1,5 @@
+1798290208380465937 preflight launch
+1798290208447045590 preflight wait_exit=0 capture_exit=0 bytes=122
+1798290208455231887 audit launch
+1798290208602127563 audit wait_exit=0 capture_exit=0 bytes=1029
+1798290208610148785 batch complete
