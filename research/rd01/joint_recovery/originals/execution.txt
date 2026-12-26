@@ -1,0 +1,5 @@
+1798308937960791094 preflight launch
+1798308938029671009 preflight wait_exit=0 capture_exit=0 bytes=122
+1798308938033558327 actual launch
+1798308938712315878 actual wait_exit=0 capture_exit=0 bytes=64395
+1798308938723476256 batch complete total_bytes_before_final_line=64721
