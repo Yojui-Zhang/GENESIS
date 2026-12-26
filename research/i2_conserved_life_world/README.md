@@ -50,3 +50,17 @@ Acceleration means execute more **same causal simulation steps per wall-clock se
 - No external source code, weights, datasets or special models installed or used. Research methodology context only.
 
 **Next decision:** current I1 recovery research continues separately. When choosing the next distinct world capability, first evidence-gate the single-individual resource ledger/actual collection and expiry under explicit fixed quota; do not begin reproduction or universe-wide engineering before the minimum causal loop, formal authority and objective decision value are established. Preserve original project architecture, current branch and all formal holds. Future proposals use separate research branches, actual preregistered controls and backups; no claim this design has been executed.
+
+## 6. Owner quota clarification — concrete paper feasibility candidate
+
+Two living objects within one explicitly declared well-mixed virtual resource region (not a spatial transfer model). Total Q=11 integer nutrient units: A reserve6/body2, B reserve1/body2, available0, waste0. B unavoidably consumes one maintenance unit in tick1, expires once, body2 enters decomposition. A pays one maintenance each tick and one travel cost for its actual 4q relocation at tick1, then brakes and may collect at the authorized local region station. Decomposition delay D=2, rate1 unit per tick, release **after** the current tick's attempted collection. The region's routing of returned material to its collection pool is explicit; don't portray it as physical spatial transport. A can grant at most one existing available unit when admitted at rest and requesting collection, after paying maintenance but before terminal viability if still >0 (no resurrection at zero). Hence new release end t3 and end t4, eligible actual grants t4 and t5. A reserves at end t1..6 are 4,3,2,2,2,1, alive at horizon6. Account totals after t1..6:
+| Tick | A body+reserve | decomposing B | available | spent | total |
+|---|---:|---:|---:|---:|---:|
+|1|6|2|0|3|11|
+|2|5|2|0|4|11|
+|3|4|1|1|5|11|
+|4|4|0|1|6|11|
+|5|4|0|0|7|11|
+|6|3|0|0|8|11|
+
+No decomposition or delay≥3: A reaches zero before collection at tick5; only one recovered token: death tick6; idle/no collect: death tick6 even if some resources available. This analytic illustrative threshold captures why fixed total plus release delay and actual collection matters, not experimental results. No real agent or birth here; no hidden nutrient label from generic range; actual local region sensor/grant/event interface and valid move geometry must be established independently and preregistered before any run. If the existing World/ReferencePhysics cannot support lifecycle fact mutation lawfully, use only isolated research evaluator under baseline authority and keep formal world integration HOLD; no second production writer. A future experiment should distinguish need-driven action under changed internal reserves with same visible world from a fixed schedule, and compare simpler legal policies. Do not repeat the same fixture merely to boost score.
