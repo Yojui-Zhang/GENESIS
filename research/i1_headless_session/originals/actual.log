@@ -1,0 +1,13 @@
+BOUNDARY: one CPU; AS 512MiB; FSIZE 512KiB; NPROC 0; no dump; socket denied; source RO
+{"evaluator_private_goals":[[8],[2,6]],"kind":"mount","own_packets":["0001000a0000000080","0002ffff0000000080"],"public_horizon":3}
+{"action":0,"evaluator_cursor":0,"forecast":"UNKNOWN","kind":"precommit","own_packet":"0001000a0000000080","own_prior":null,"port":"A","tick":0}
+{"action":1,"evaluator_cursor":0,"forecast":"UNKNOWN","kind":"precommit","own_packet":"0002ffff0000000080","own_prior":null,"port":"B","tick":0}
+{"actions":[0,1],"fresh_own_packets":["0101000c0000000000","0102ffff0002004001"],"kind":"actual_tick","raw_x_v_hex":["0x0.0p+0","0x1.4000000000000p-2","0x0.0p+0","0x1.0000000000000p+0"],"state_q64":[0,20,0,64],"tick":1}
+{"action":2,"evaluator_cursor":0,"forecast":"UNKNOWN","kind":"precommit","own_packet":"0101000c0000000000","own_prior":"0001000a0000000080","port":"A","tick":1}
+{"action":1,"evaluator_cursor":1,"forecast":"UNKNOWN","kind":"precommit","own_packet":"0102ffff0002004001","own_prior":"0002ffff0000000080","port":"B","tick":1}
+{"actions":[2,1],"fresh_own_packets":["0201000a0004008002","0202ffff0004004001"],"kind":"actual_tick","raw_x_v_hex":["0x1.0000000000000p-4","0x1.6000000000000p-2","0x1.0000000000000p+1","0x1.0000000000000p+0"],"state_q64":[4,22,128,64],"tick":2}
+{"action":0,"evaluator_cursor":0,"forecast":"UNKNOWN","kind":"precommit","own_packet":"0201000a0004008002","own_prior":"0101000c0000000000","port":"A","tick":2}
+{"action":1,"evaluator_cursor":1,"forecast":"UNKNOWN","kind":"precommit","own_packet":"0202ffff0004004001","own_prior":"0102ffff0002004001","port":"B","tick":2}
+{"actions":[0,1],"fresh_own_packets":["0301000c0004000000","0302ffff0006004001"],"kind":"actual_tick","raw_x_v_hex":["0x1.0000000000000p-4","0x1.8000000000000p-2","0x0.0p+0","0x1.0000000000000p+0"],"state_q64":[4,24,0,64],"tick":3}
+{"kind":"terminal_delivery","operator_status":[{"goal_at_rest":false,"own_cursor":0,"own_packet":"0301000c0004000000","own_position_q64":4,"own_velocity_q64":0,"port":"A"},{"goal_at_rest":false,"own_cursor":1,"own_packet":"0302ffff0006004001","own_position_q64":6,"own_velocity_q64":64,"port":"B"}],"reason":"BUDGET_STOP","world_steps":3}
+peak_rss_kib= 36800 elapsed_s= 0.8803869210000244

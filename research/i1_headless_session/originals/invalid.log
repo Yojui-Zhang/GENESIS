@@ -1,0 +1,2 @@
+BOUNDARY: one CPU; AS 512MiB; FSIZE 512KiB; NPROC 0; no dump; socket denied; source RO
+CONFIG_REJECTED: out-of-domain integer no project imports, no world steps
