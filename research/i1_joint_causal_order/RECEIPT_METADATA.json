@@ -71,6 +71,7 @@
   "originals_retained_privately": true,
   "outer_exit": 0,
   "outer_wall_s": 2.15,
-  "raw_externally_published": false,
+  "raw_backup_scope": "six verified unchanged original files in receipts/ on dedicated JCO01 branch only; user approved 2026-12-26 08:54 UTC+08",
+  "raw_externally_published": true,
   "unique_runs": 1
 }
