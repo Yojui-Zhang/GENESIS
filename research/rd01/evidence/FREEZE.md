@@ -1,0 +1,6 @@
+# RD01-E01 candidate freeze — NOT RUN
+Prereg c392110c1a575114947390af28d6c9711fd3b8b2, base 4dbecd9894dde0e4f40980fe9581fd6c931fddfc. Exact source manifest FREEZE.sha256. Implementation and two independent native Dot static reviews completed; root checked exact hashes, AST and shell syntax. No candidate execution/import/extraction.
+
+Math review: source chain, 96 scopes × 4, 160 positive updates, 224 excluded, S confusion 8/24/24/72, exact balance comparator and pure unknown/reject controls match prereg. Adversarial review: no evaluator root/method/peer data passed to the actor; source RO projection, source/fresh/settlement explicit; no motor/G5/peer update, no world writes. No blockers. Root concurs.
+
+Trusted host extraction is bounded CPU/AS/output/time/core, not the worker's seccomp/NPROC boundary. Single worker sees the projected archive of all scopes as trusted evaluator; per-actor access is a callable contract, not hostile process-level actor isolation. Fixed W02-A timing and stock/command/type domains are not generalized to future worlds. No claim of online learning, policy improvement, or formal authority. Gemini/Codex no independent review available here. One actual archive intake only after this exact freeze is remote-confirmed, no physics rerun, no main/HOLD/AL change.
