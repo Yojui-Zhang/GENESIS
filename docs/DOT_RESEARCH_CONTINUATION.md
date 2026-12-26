@@ -170,3 +170,8 @@
 整體：實際身分續航與因果回條、世界守恆和離線錯誤/未知准入已有工程證據；最重要缺口依然是真實持續世界 + 本人資訊→自主選擇→成本/結果→更新的整合，優先兩線接點，不做新模型排名、重複收據驗證或將量子物理提前排入主線。First Mind / First Genesis 仍未達正式驗收；main fcbde6610abfccebcaf9d721c39286f4e956f990、AL/HOLD不變。
 
 第三位中央獨立審查另外逐筆由 A 真實源重建 384 個合法 current Own+COLLECT 並保留完整本人前史：106 個重複當前觀測組中，**0 組具有相同當前觀測但不同合法先前歷史**；8 組實際 outcome 歧異且完整合法歷史相同（32個歧異rows，source t1=16/t2=8/t3=8）。A/B/E01 無法檢驗歷史勝於 current-only；此為分析性停損（未重跑），D 也不能靠三拍固定診斷冒充適應。下一實作準備必須明確使用真實 E 的續行決策，不把 archive 當新策略測驗。
+
+### 00:14 E02 開始與 E 的最小具體候選（僅設計）
+01 新分支 [dot/rd01-live-resource-choice](https://github.com/Yojui-Zhang/GENESIS/tree/dot/rd01-live-resource-choice)，安全基準802188f，準備文件 [e0c14a5](https://github.com/Yojui-Zhang/GENESIS/blob/e0c14a5539ae3b9e056dcb4dc39266f2c33b301a/research/rd01/live_choice/README.md)。**未執行/非已凍結預登**，不在真實 D 欄位、live callable、成本尚未知時寫猜測 adapter。
+- W02-E 可先評估明確最小 4拍候選（依 D actual 可修正、不要先做假真值）：沿 D geometry/upkeep/固定有限資源，L1+3個有限預置釋放(t1–3末)，R1，A/B reserve5/body2各，Q19。t1 B共同真採集；t2–4仍有 C,C,C vs MOVE,H,C。近 A C×4：B t1 deny，後三拍 stay0/move1；遠 A C×4：B t1 grant，stay3/move1；一個同完整合法前史反例：A近但t1合法H，t2–4 C，B與遠根t1本人資料完全相同（待實測），後 stay0/move1。三根×2臂×4=24 solver 上限，固定診斷世界側，禁止將 peer/未選結果或 R 未觀測存量交本人。這是先前真回條能影響實際下一動作、同資訊無法判 hidden future 的 source，**不是私史優勢**（當前 packet 已含上一筆結果，current-only 可直接對照）。若 D 真機制不支援或已有等價資料，DEFER、不重跑。
+- E03 後續若需要真正歷史價值，須自然出現同當前合法 Own（包括 reserve、最新 outcome）但不同早期合法順序，比較實際代價選擇；不要人為配平。審查提出匹配前綴的候選法：在 D 左區邊界 A x−36可達、x−38僅接面不可達，B固定收集，A實際左移/煞停或合法等待/採集可使 B 的前3拍為 D,G,G vs G,D,G，同t3 reserve4、最新GRANT及stock1，後續可真變化；另同全史異果（A實際H與COLLECT）。這只是一個紙面可辨性候選，沒有後續完整互斥代價行動時不能逕跑、不能用於聲稱記憶改善；等 E02 真實 consumer 後再評是否值得開下一包，不把其塞成額外 E02 實驗。
