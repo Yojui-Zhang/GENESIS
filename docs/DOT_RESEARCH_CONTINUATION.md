@@ -1,5 +1,5 @@
 # GENESIS Dot 研發續接索引
-更新：2026-12-26 19:16（UTC+8）。研究交接索引，**非正式架構或驗收規格、非 main。** 原始規則以 [AL-1.4](ARCHITECTURE_LOCK.md)、[PROJECT_PLAN](../PROJECT_PLAN.md)、[AGENTS](../AGENTS.md)、[HANDOFF](../HANDOFF.md) 及 [Dot 研發規範](https://github.com/Yojui-Zhang/GENESIS/blob/dot/genesis-dot-workflow-01/docs/DOT_RESEARCH_WORKFLOW.md) 為準。只更新本索引的當前狀態和各結果連結，詳細演算法、正負原件和可重現資訊留在各單一實驗目錄，避免複製全文。
+更新：2026-12-26 19:32（UTC+8）。研究交接索引，**非正式架構或驗收規格、非 main。** 原始規則以 [AL-1.4](ARCHITECTURE_LOCK.md)、[PROJECT_PLAN](../PROJECT_PLAN.md)、[AGENTS](../AGENTS.md)、[HANDOFF](../HANDOFF.md) 及 [Dot 研發規範](https://github.com/Yojui-Zhang/GENESIS/blob/dot/genesis-dot-workflow-01/docs/DOT_RESEARCH_WORKFLOW.md) 為準。只更新本索引的當前狀態和各結果連結，詳細演算法、正負原件和可重現資訊留在各單一實驗目錄，避免複製全文。
 
 ## 目前裁決
 - **First Mind 未正式通過；First Genesis 未正式通過。** 有實際無語言自主行動、私有記憶影響、有限資源世界、虛擬身分與生命週期、跨程序續行及錯誤後修正的局部工程證據。沒有證明主觀意識、跨機制泛化、完整持久自主個體或正式生產 authority。
@@ -22,10 +22,9 @@
 
 **目前安全接續基準：5846c4aa73d8227ee1746f44b523c0207ee8bd37**（PET01 aggregate，無其原件祖先）；BL01 安全 aggregate 為 172b845a2d78dec241ea17f2f1dd682740be4f50，維持獨立分支，按需讀取，不盲目合併。最後核對 main fcbde6610abfccebcaf9d721c39286f4e956f990。完整原件均在各對應分支 originals/；不重跑已封存試驗。
 
-## 下一階段（未預登記）
-PET01 已實際完成一次：54 真實共享物理更新、271 守恆快照，兩個獨立私史與真實交換、拒絕、修正整合。與重置同終點資源，強基準不輸；不採納其策略。小型實際 solver 0.164s / worker 1.118s，暫緩獨立物理最佳化。
-下一個具決策價值的缺口：既有生命週期、私有經驗、共享世界與跨程序續行分別已驗證；優先評估新虛擬個體在不繼承父母私史下，形成自身經驗，並在同一世界的有限生命周期內以自身證據改變後續行動。只做能區分個體持續性與既有展示的最小整合；三方反審若無新增證據價值，換方向而非硬做。禁止主機代理複製、新框架、實庫/J2 與 formal 開鎖。
-
+## 當前階段（已預登記，尚未執行）
+PET01 已封存。三方獨立反審認為直接拼接出生、記憶、重啟展示的新增價值不足，暫緩。改以 **I1-R SAA01 自身行動效力來源歸因** 推進 First Mind：[預登記 c98c654](https://github.com/Yojui-Zhang/GENESIS/blob/c98c654febdc6ba96bd3c3c7ac99f1c4ec5b4db5/research/i1_self_action_attribution/README.md)。同一真實共享物理世界，先完成有目的的資源往返，再被他者實際碰撞推動；檢驗區分自主動作與外力位移的單項私有證據，能否影響有代價的新資源選擇。保留同史隱藏能力衰退、即時策略與強解析/最大歷史基準，不採納泛化優勢或主觀意識。現在實作與靜態反審，尚未執行。不新增出生/跨程序框架、獨立物理最佳化或 formal lock。
+ 
 ## 每階段單一清晰記錄
 1. README：問題、會改變的實作決策、最小設計/對照、資源預算/停損/範圍。
 2. FREEZE + SOURCE_SHA256（必要時）：預登記與實作版本、獨立反審結果、明確未執行。
