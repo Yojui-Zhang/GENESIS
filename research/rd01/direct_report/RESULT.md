@@ -4,7 +4,7 @@
 | Actual | Positive | Negative | Stale |
 |---|---|---|---|
 | B true measured source0 R | 2 | 0 | 2 |
-| A delivers history claim at cut1 | 2 | 0 | 2 |
+| A receives historical claim at cut1 | 2 | 0 | 2 |
 | A direct R at t1 | None | None | None |
 | t2 actual A command | MOVE+ | REQUEST1 | MOVE+ |
 | t2 B true command/grant | H/0 | H/0 | REQUEST2/2 |
