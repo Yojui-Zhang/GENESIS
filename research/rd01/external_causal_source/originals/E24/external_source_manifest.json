@@ -1,0 +1,132 @@
+{
+  "total_compressed": 976852,
+  "total_uncompressed": 2152857,
+  "packages": [
+    {
+      "name": "gymnasium",
+      "version": "1.2.3",
+      "filename": "gymnasium-1.2.3-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/56/d3/ea5f088e3638dbab12e5c20d6559d5b3bdaeaa1f2af74e526e6815836285/gymnasium-1.2.3-py3-none-any.whl",
+      "sha256": "e6314bba8f549c7fdcc8677f7cd786b64908af6e79b57ddaa5ce1825bffb5373",
+      "bytes": 952113,
+      "uncompressed": 2081217,
+      "record_verified": 224,
+      "metadata": [
+        "Name: gymnasium",
+        "Version: 1.2.3",
+        "License: MIT License",
+        "Requires-Python: >=3.10",
+        "License-File: LICENSE",
+        "Requires-Dist: numpy>=1.21.0",
+        "Requires-Dist: cloudpickle>=1.2.0",
+        "Requires-Dist: typing-extensions>=4.3.0",
+        "Requires-Dist: farama-notifications>=0.0.1",
+        "Requires-Dist: ale_py>=0.9; extra == \"atari\"",
+        "Requires-Dist: box2d==2.3.10; extra == \"box2d\"",
+        "Requires-Dist: pygame>=2.1.3; extra == \"box2d\"",
+        "Requires-Dist: swig==4.*; extra == \"box2d\"",
+        "Requires-Dist: pygame>=2.1.3; extra == \"classic-control\"",
+        "Requires-Dist: pygame>=2.1.3; extra == \"classic-control\"",
+        "Requires-Dist: mujoco>=2.1.5; extra == \"mujoco\"",
+        "Requires-Dist: imageio>=2.14.1; extra == \"mujoco\"",
+        "Requires-Dist: packaging>=23.0; extra == \"mujoco\"",
+        "Requires-Dist: pygame>=2.1.3; extra == \"toy-text\"",
+        "Requires-Dist: pygame>=2.1.3; extra == \"toy-text\"",
+        "Requires-Dist: jax>=0.4.16; extra == \"jax\"",
+        "Requires-Dist: jaxlib>=0.4.16; extra == \"jax\"",
+        "Requires-Dist: flax>=0.5.0; extra == \"jax\"",
+        "Requires-Dist: array-api-compat>=1.11.0; extra == \"jax\"",
+        "Requires-Dist: numpy>=2.1; extra == \"jax\"",
+        "Requires-Dist: torch>=1.13.0; extra == \"torch\"",
+        "Requires-Dist: array-api-compat>=1.11.0; extra == \"torch\"",
+        "Requires-Dist: numpy>=2.1; extra == \"torch\"",
+        "Requires-Dist: array-api-compat>=1.11.0; extra == \"array-api\"",
+        "Requires-Dist: numpy>=2.1; extra == \"array-api\"",
+        "Requires-Dist: packaging>=23.0; extra == \"array-api\"",
+        "Requires-Dist: moviepy>=1.0.0; extra == \"other\"",
+        "Requires-Dist: matplotlib>=3.0; extra == \"other\"",
+        "Requires-Dist: opencv-python>=3.0; extra == \"other\"",
+        "Requires-Dist: seaborn>=0.13; extra == \"other\"",
+        "Requires-Dist: ale_py>=0.9; extra == \"all\"",
+        "Requires-Dist: box2d==2.3.10; extra == \"all\"",
+        "Requires-Dist: pygame>=2.1.3; extra == \"all\"",
+        "Requires-Dist: swig==4.*; extra == \"all\"",
+        "Requires-Dist: pygame>=2.1.3; extra == \"all\"",
+        "Requires-Dist: mujoco>=2.1.5; extra == \"all\"",
+        "Requires-Dist: imageio>=2.14.1; extra == \"all\"",
+        "Requires-Dist: packaging>=23.0; extra == \"all\"",
+        "Requires-Dist: pygame>=2.1.3; extra == \"all\"",
+        "Requires-Dist: jax>=0.4.16; extra == \"all\"",
+        "Requires-Dist: jaxlib>=0.4.16; extra == \"all\"",
+        "Requires-Dist: flax>=0.5.0; extra == \"all\"",
+        "Requires-Dist: array-api-compat>=1.11.0; extra == \"all\"",
+        "Requires-Dist: numpy>=2.1; extra == \"all\"",
+        "Requires-Dist: torch>=1.13.0; extra == \"all\"",
+        "Requires-Dist: array-api-compat>=1.11.0; extra == \"all\"",
+        "Requires-Dist: numpy>=2.1; extra == \"all\"",
+        "Requires-Dist: array-api-compat>=1.11.0; extra == \"all\"",
+        "Requires-Dist: numpy>=2.1; extra == \"all\"",
+        "Requires-Dist: opencv-python>=3.0; extra == \"all\"",
+        "Requires-Dist: matplotlib>=3.0; extra == \"all\"",
+        "Requires-Dist: moviepy>=1.0.0; extra == \"all\"",
+        "Requires-Dist: pytest>=7.1.3; extra == \"testing\"",
+        "Requires-Dist: scipy>=1.7.3; extra == \"testing\"",
+        "Requires-Dist: dill>=0.3.7; extra == \"testing\"",
+        "Requires-Dist: array_api_extra>=0.7.0; extra == \"testing\""
+      ],
+      "license_paths": [
+        "gymnasium-1.2.3.dist-info/licenses/LICENSE"
+      ],
+      "license_sha": {
+        "gymnasium-1.2.3.dist-info/licenses/LICENSE": "7dacaa9772e856aee6943b32ef663d3634d91d72ec7bbc74d136943673f91e18"
+      },
+      "native_files": []
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.2",
+      "filename": "cloudpickle-3.1.2-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl",
+      "sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a",
+      "bytes": 22228,
+      "uncompressed": 68989,
+      "record_verified": 6,
+      "metadata": [
+        "Name: cloudpickle",
+        "Version: 3.1.2",
+        "Requires-Python: >=3.8",
+        "License: BSD-3-Clause",
+        "License-File: LICENSE"
+      ],
+      "license_paths": [
+        "cloudpickle-3.1.2.dist-info/licenses/LICENSE"
+      ],
+      "license_sha": {
+        "cloudpickle-3.1.2.dist-info/licenses/LICENSE": "3029ea34173e9fdc233ad315dc6b100bd1ea71f529b1c1af97664a272fdc55f5"
+      },
+      "native_files": []
+    },
+    {
+      "name": "Farama-Notifications",
+      "version": "0.0.4",
+      "filename": "Farama_Notifications-0.0.4-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/05/2c/ffc08c54c05cdce6fbed2aeebc46348dbe180c6d2c541c7af7ba0aa5f5f8/Farama_Notifications-0.0.4-py3-none-any.whl",
+      "sha256": "14de931035a41961f7c056361dc7f980762a143d05791ef5794a751a2caf05ae",
+      "bytes": 2511,
+      "uncompressed": 2651,
+      "record_verified": 5,
+      "metadata": [
+        "Name: Farama-Notifications",
+        "Version: 0.0.4",
+        "License-File: LICENSE"
+      ],
+      "license_paths": [
+        "Farama_Notifications-0.0.4.dist-info/LICENSE"
+      ],
+      "license_sha": {
+        "Farama_Notifications-0.0.4.dist-info/LICENSE": "7ff6336b33ae4c168086e899a11b7c91d369b6758cee20f9469d563f004f89eb"
+      },
+      "native_files": []
+    }
+  ]
+}

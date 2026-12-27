@@ -1,0 +1,8 @@
+freeze=9057385034966cfb474bbd565580a6aa35720fb6
+remote_verified=9057385034966cfb474bbd565580a6aa35720fb6
+start_ns=1798344995640759089
+end_ns=1798344996759079817
+outer_elapsed_ns=1118320728
+exit=0
+UTC=2026-12-27T04:16:36Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/external_causal_source/run_batch.sh OUT
