@@ -1,0 +1,8 @@
+freeze=fdc56c759739e85197903a8105c10db0bb677b57
+remote_verified=fdc56c759739e85197903a8105c10db0bb677b57
+start_ns=1798365156084909588
+end_ns=1798365157003399248
+outer_elapsed_ns=918489660
+exit=0
+UTC=2026-12-27T09:52:37Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/contact_source_cut/run_batch.sh OUT
