@@ -640,7 +640,8 @@ def run():
     for p,c in zip(trials[::2],trials[1::2],strict=True):
         event=p.probes[0] if p.probes else None
         k=event["tick"]-1 if event else -1
-        qualification.append(bool(event and k>=1 and k<len(c.actions) and
+        qualification.append(bool(event and event["source_tick"]==1 and event["tick"]==2 and
+                                  k<len(c.actions) and
                                   p.actions[k]==event["action"]=="H" and c.actions[k]!="H" and
                                   event["fresh_rest"] and event["status"] in ("AVAILABLE","EMPTY") and
                                   event["material"] in ("E","D") and event["stock"] is not None))
