@@ -1,0 +1,2 @@
+# E78 frozen native moving-material interception (NOT RUN)
+Remote prereg a556a955409b37884475b98d5d17b5dd7b0ce861 and exact candidate 35deb6bd93f38c4cc34c12ad3222f38efd3238dc verified. Three independent exact static GO and root; 124-source manifest. No import/pilot/preflight or native execution before remote freeze. One project-free preflight + one actual only after verifying freeze. Complete originals and all results incl negative/censor retained; no rerun, AL/main/HOLD/02 untouched.
