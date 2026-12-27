@@ -1,0 +1,2 @@
+# E71 frozen one prospective active-side-sensing/failure-cost test (NOT RUN)
+Remote prereg e7f73067b3a1a206f374479b7bc2eb3095ce7cce, candidate aa559e07103ddb1f4927470a495e22de3811bb85 and qualification correction f1e4718610bdf730f8d621d8d28ada3d57f7961d verified. Final three exact static+root GO; no native/candidate imports or preflight. SOURCE_SHA256 123 files. Only one guarded preflight and one actual four-world batch after verified remote exact freeze; keep positive, negative, unknown/censor, no repeat, no main/02/formal changes.
