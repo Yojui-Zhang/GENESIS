@@ -1,0 +1,8 @@
+freeze=89621a7073ec7b6fef55425dbd97046f57a253be
+remote_verified=89621a7073ec7b6fef55425dbd97046f57a253be
+start_ns=1798335352448798043
+end_ns=1798335353421004511
+outer_elapsed_ns=972206468
+exit=0
+UTC=2026-12-27T01:35:53Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/goal_intervention/run_batch.sh OUT
