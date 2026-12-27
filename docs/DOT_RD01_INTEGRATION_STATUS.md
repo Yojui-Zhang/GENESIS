@@ -46,6 +46,7 @@
 1. **E33 source-admission INVALID_INCOMPLETE，待明示一次修正**：[失敗原件](https://github.com/Yojui-Zhang/GENESIS/blob/3acbd278ef3f13beb659966ebd2d933306c9beb6/research/rd01/native_causal_effort/RESULT.md)。0 native steps，僅固定SHA缺4字元；若主人批准，獨立分支精確修正並重新凍結，一次執行，原策略／seed／預算完全不變。未批准不重跑。
 2. **E37 核心架構／信念與行動費用：DEFER重複實作。** 原付費認知真E5低資源取正確資訊後仍死亡，已分開資訊與可用行動；核心 autonomy 目前無真 belief consumer、已有 proposal/authority約束。重開需命名一個真私有 consumer、實際合法的新後果或決策成本，不能只做另一種狀態估計面板。
 3. **E34 身體接觸來源及 E31 報告有效期：條件延期。** 需實際合格的個體接觸/報告跨world-clock來源和有用的下游行動；不能從既有回條反推出未觀測因果，亦不得解除J2等HOLD。
-4. **E26 規模效能：條件延期。** 有真大場景和測得瓶頸才優化，不先build scheduler/量子/渲染。
+4. **E39 同一家族生命／資源世界延續：條件候選。** E11 Q18 已有真出生、死亡、回收、移除、獨立新程序續行及子個體真行動；舊 t5 顯示 C reserve2/R1 與 A pending release，但原始唯一 canonical checkpoint 是 t3、horizon5，不可由歸檔事後拼作 t5/6 或延長重跑。若下一項真正需要測試延續材料回收及活個體決策，僅用事前准入的新同一家族 canonical live checkpoint、可供後續行動的活 owner／due release、完整合法世界及私有資料，驗新的真後果；無合法來源或只加包裝即 DEFER。
+5. **E26 規模效能：條件延期。** 有真大場景和測得瓶頸才優化，不先build scheduler/量子/渲染。
 
 既有 02 依使用者11:39指示不新增派工、不例行查核、不重複；原指派自行交付。正式 P1、J2、實庫、A–C 與 main 不動。所有未來 freeze 除 manifest 外，逐一以 AST/字面值對照硬編碼 digest 精確64hex和實際來源/wheel/member bytes，避免E33的審查疏漏。禁止先跑／import測試、擅自重試；原件與負結果保留。
