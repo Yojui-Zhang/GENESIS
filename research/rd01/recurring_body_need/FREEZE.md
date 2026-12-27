@@ -1,0 +1,2 @@
+# E62 exact freeze — NOT RUN
+Remote original prereg 49718a0e155ff913cfb585b2516ad0744db21ac0 and candidate 9dc9f50e867a26316032444342ac122c0baad85d verified. Three independent final static reviews plus root GO, no candidate/native execution. One project-free preflight after remote freeze verified, then at most one bounded native actual cohort; no preview, retry, broadened authority, main or formal architecture changes. Complete original logs and independently audited result pushed separately. SOURCE_SHA256 binds exact source and this freeze note.
