@@ -1,0 +1,2 @@
+# E76 frozen actual noisy body observer (NOT RUN)
+Remote prereg dea3325058fe45b71cfdb125e455d20ea126dfa3 and exact candidate f1a8e7d964a9ed493b47e4108d9addafbb863c9f verified. Final three independent full exact static GO plus root; SOURCE_SHA256 10 files. Pure analytical fixed controller, no actual simulation or parameter tuning; no candidate/native imports or preflight. One preflight+one actual after remote freeze; preserve negative and all originals, not learned physics/formal cognition or main change.
