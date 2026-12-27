@@ -1,0 +1,4 @@
+1798347776626250970 preflight launch
+1798347776694350724 preflight wait_exit=0 capture_exit=0 bytes=122
+1798347776697606885 actual launch
+1798347776877761693 actual wait_exit=1 capture_exit=0 bytes=785

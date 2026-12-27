@@ -1,0 +1,12 @@
+BOUNDARY: one CPU; AS 512MiB; FSIZE 512KiB; NPROC 0; no dump; socket denied; source RO
+{"counts":{},"episode":null,"error_type":"AssertionError","kind":"incomplete","next":"UNKNOWN","phase":"source_admission","unmatched_P_unknown":0}
+Traceback (most recent call last):
+  File "/src/research/rd01/native_causal_effort/run.py", line 33, in <module>
+    run()
+  File "/src/research/rd01/native_causal_effort/experiment.py", line 194, in run
+    np,Native=load_native()
+              ^^^^^^^^^^^^^
+  File "/src/research/rd01/native_causal_effort/experiment.py", line 47, in load_native
+    assert entries[ADMISSION]=="3c0dcc797336fc732a66afbe7867436dbd4689596a0348970ebd8550ecd8"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
