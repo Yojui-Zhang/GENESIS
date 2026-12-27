@@ -1,6 +1,6 @@
 # GENESIS 01 研發整合總覽 / Integration Decision Map
 
-**2026-12-27 14:04 (UTC+8)** · 主控 01 研究整理，非正式規格、非 main。
+**2026-12-27 14:15 (UTC+8)** · 主控 01 研究整理，非正式規格、非 main。
 [正式 AL-1.4](https://github.com/Yojui-Zhang/GENESIS/blob/fcbde6610abfccebcaf9d721c39286f4e956f990/docs/ARCHITECTURE_LOCK.md) · [原始 PROJECT_PLAN](https://github.com/Yojui-Zhang/GENESIS/blob/fcbde6610abfccebcaf9d721c39286f4e956f990/PROJECT_PLAN.md) · [詳細續接索引與原件](DOT_RESEARCH_CONTINUATION.md)
 
 ## 1. 目標與現況
@@ -54,8 +54,13 @@
 
 ## 7. 01 下一輪與真正阻礙
 
-**E41 優先執行（已預登，未執行）。** [預登與停損](https://github.com/Yojui-Zhang/GENESIS/blob/51a61dea1fdc8fc119a608192193954242e756d3/research/rd01/active_context_sensing/PREREG.md)，branch `dot/rd01-active-context-sensing`，safe base b205703fc922cfdb2b9e04102cc53547cb6e4048。使用 MIT 原生 RockSample 的實際選擇性、有噪聲遠距查證及實際採集/退出結果，非重跑 E35/E36。原始 sdist 115846B、SHA4848375bc46b748381188289f0b1782006aed4709ce8523b1a3bb3d85cf13144，Python source fa3986de70a1206e004550714c5b81c9ebc67b110460776e1286fdc9af0b44cb；官方 wheel 靜態 RECORD 及來源比對合格，但不執行/安裝（依賴 Cython/SciPy/tqdm；以 exact source-derived T/R/O 選定方法做資料隔離，不冒稱原生完整套件）。4×4二rock，8事前根×3實際臂×12上限，原生 γ=.95 時間折扣（無直接感測能量費），N最佳不查、L最強有完整近距離查證選項的 DP、V 遠距單步資訊價值接 L 未來規劃；同資訊解析反審。只在實際後續採集/移動改選與折扣收益同時達門檻留限定方法，否則不採納不重跑。三方同意條件；候選靜態審查、freeze和程式尚待，未輸入任何實際種子。
+**E41 已完成，NO_ADOPTION。** [結果與原件](https://github.com/Yojui-Zhang/GENESIS/blob/2193af154b63dff589329dabd79154adffd500a7/research/rd01/active_context_sensing/RESULT.md)，safe3889f56c8a984e4157a81d213ad7f68ceb29463b，exact freeze95e2daba3e8249c21c63c918bbd5cf8463da89ba。MIT RockSample source-derived 原方法實際175步、24 episodes/8根，三方與root raw PASS；N/L/V native折扣收益68.59/124.3832/129.8915，24全exit，V六次遠距感測恰好全正確（無真正錯讀，勿宣告robust），1根增益+5.50835、7根平，平均+.68854/min0；直接改變下一move/sample的根0<2，採納失敗。一根兩次遠距check後實際稍後走到off-route採集，非即刻改選；保留真收益及紙面延遲歸因、不放寬門檻、不重跑。原九份全已備份。無GENESIS權威或First Mind通過。
 
+**01 下一輪有條件工作隊列（按主線優先，至少三個有實質決策的方向，不以空轉假裝開工）：**
+- **E42 多步資訊效用／時序歸因接點：** E41真實晚一拍路徑改變而即刻門檻失敗；未來只在相容的 GENESIS 私人來源＋有成本可選查證＋有合法未執行後續之同一家族世界，事前定義多步實際決策/資源收益、選定時間窗與強解析/近端/無查對照。勿把事後反事實DP值當已選結果、勿為補E41改指標或重跑。SAA真F已在horizon後無新route，E14報告是明示語義，E5付費局部讀已驗，不能直接混成E42。**目前僅研究準則／條件，無新合格 source。**
+- **E39 同族連續世界／生命周期：** 只用新原生合法 canonical cut、活owner和具實質未執行選擇，非重建已耗終點（詳下）。**等 source。**
+- **E34/E31 本人身體/報告證據接點：** 先確定來源的合法私有資訊與未執行後果；實際物理接觸、報告逾期不跨HOLD。**等 source。**
+E33 單次限定工程修正需主人明示；E38/E40 是長程計劃、不立刻實驗。若上述任一真正可執行，先預登、靜態反審、凍結、實際、原件備份，再整理補足下一輪；如缺來源不增加無效 panel。
 
 1. **E33 source-admission INVALID_INCOMPLETE，待明示一次修正**：[失敗原件](https://github.com/Yojui-Zhang/GENESIS/blob/3acbd278ef3f13beb659966ebd2d933306c9beb6/research/rd01/native_causal_effort/RESULT.md)。0 native steps，僅固定SHA缺4字元；若主人批准，獨立分支精確修正並重新凍結，一次執行，原策略／seed／預算完全不變。未批准不重跑。
 2. **E37 核心架構／信念與行動費用：DEFER重複實作。** 原付費認知真E5低資源取正確資訊後仍死亡，已分開資訊與可用行動；核心 autonomy 目前無真 belief consumer、已有 proposal/authority約束。重開需命名一個真私有 consumer、實際合法的新後果或決策成本，不能只做另一種狀態估計面板。
