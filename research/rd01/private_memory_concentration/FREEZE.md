@@ -1,0 +1,2 @@
+# E74 frozen exact live private memory digital benchmark, NOT RUN
+Remote prereg b76361004101e77ba6259efd39888a00729e831e and candidate9abce1d0b3aee9cdfb550f62555827203aec5267 verified. Final three exact static GO plus root, SOURCE_SHA256 10 files, four exact wheels/596 runtime files. No package or actor imports, no preflight/actual before freeze. One project-free guard preflight and at most one actual native batch, no rerun, preserve positive/negative/unknown and full original files. Not formal I1/First Mind/learning novelty; no main or 02 changes.
