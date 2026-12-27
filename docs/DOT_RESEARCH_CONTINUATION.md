@@ -393,3 +393,7 @@ H最後預登前的數學反審修正（02仍 dfa55bf，**若尚未預登，優�
 3. **F/E03** 有真同current/same recent/不同合法早期歷史、互斥真後續收益才開；同全史UNKNOWN、最新證據及解析強baseline。T若實際只可用最近回條即足，不做更複雜記憶或冒稱F通過。E04能力重資格只在自然必要普通動作、真swept clearance>4q、有真下一步不同收益時開。兩線各三項；逐項推送後重查、更新方向，不動main/正式AL/HOLD。
 
 11:38 **E20 static source admission** [1ccc8decca29acd661652e1277141ee01cc0041b](https://github.com/Yojui-Zhang/GENESIS/blob/1ccc8decca29acd661652e1277141ee01cc0041b/research/rd01/allocation_opportunity/README.md) 已另支推送，來源DEFER/NOT RUN。獨立數學反審精確化：p≥1，A最低ID，u其他真合法qty1但對A未見；g1=1兩法同、ID g2=min(2,p)，small g2=min(2,max(0,p−u))。p≥2且u≥p才嚴格反轉，E18實際p2/REQ2/grant1只證該拍u1條件下tie，非下一拍u。若相同未知law/u穩定，最近一個可用p2/REQ2 receipt g0→REQ1、g1→tie、g2→REQ2已達立即採集最優；未見u改變則未知、robust p2 REQ1保1 vs REQ2最差0。有限供應本身仍不足以證長記憶價值，只有真未來條件可預測結構或預先固定且獨立held-out stochastic calibration/實際決策，才進行。不另開假panel；E20待T精確可用來源，F stricter same-recent/earlier-history仍獨立。
+
+### 11:39 主人更新分工：停止新增／例行查核 02，01 獨立續研
+依張祐睿 11:39:07、11:39:24 指示，前述已指派的 **02 T/J/F 由原負責人繼續交付**，本主控不取消、不重複實作；即日起**不新增02工作、不例行fetch/查核02分支、不為02維持隊列或等待而阻塞01**。此節取代上文的雙線回圈流程，既有結果、來源SHA及分支完全保留；若使用者另行告知交付，再針對訊息處理，不恢復定期查核。
+01 仍依原架構和門檻運作，採「整理架構/實際缺口 → 新增至少3項有決策價值的01工作 → 預登、獨立反審、實作/唯一合格實驗、原件和負例提交 → 整理架構與證據、補位 → 下一項」，不需主人逐項指派。先由三個native Dot做互相獨立的 cognition／architecture／world 來源審查，找不與既有02 T/J/F 重複且有真正實用價值的01工作。E20/E13/E03既有來源停損仍生效，不冒領02項目、不降低正式標準，不把「不查02」當成放行。沒有合格來源時保存unknown/defer並換不同合格方向，不建立無用途panel。main、正式AL、HOLD全部不動；原件和S/E19結果保留。
