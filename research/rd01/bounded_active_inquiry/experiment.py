@@ -107,6 +107,13 @@ def pack_recent(arm,mask,pairs):
     return data
 
 
+def recency_after_safe(arm,mask,pairs,i,c):
+    """Exact recency state transition, shared by real update and lookahead."""
+    assert arm in ("R","C") and not mask&(1<<i)
+    count=2 if arm=="R" else 1
+    return pack_recent(arm,mask|(1<<i),((i,c),*pairs)[:count])
+
+
 def posterior(arm,state):
     mask,pairs=decode(arm,state)
     s=ALL
@@ -135,6 +142,8 @@ def choose(arm,state):
     avail=tuple(i for i in range(16) if not mask&(1<<i))
     assert 0<=mask.bit_count()<LIMIT and len(avail)>=3
     risks=tuple((s&M[i]).bit_count() for i in avail)
+    # Retained clue records only; never use the evaluator's actual history.
+    recent=decode(arm,state)[1] if arm in ("R","C") else ()
     scores=[]
     for i,m in zip(avail,risks,strict=True):
         val=n-9*m
@@ -143,9 +152,21 @@ def choose(arm,state):
                 sc=s&C[i][c]
                 nc=sc.bit_count()
                 if nc:
-                    # Conditional on a truly safe first outcome; second
-                    # best immediate risk among legitimate unvisited choices.
-                    best=min((sc&M[j]).bit_count() for j in avail if j!=i)
+                    # For bounded recency the next actor really forgets
+                    # any evicted clue. Choose its next greedy action using
+                    # precisely that hypothetical next private state, then
+                    # value the chosen action under the CURRENT conditional
+                    # support. Neither hypothetical branch becomes evidence.
+                    if arm in ("R","C"):
+                        next_state=recency_after_safe(arm,mask,recent,i,c)
+                        next_mask,sp=posterior(arm,next_state)
+                        assert next_mask==mask|(1<<i) and sc&sp==sc
+                        jstar=min((j for j in avail if j!=i),key=lambda j:((sp&M[j]).bit_count(),j))
+                        best=(sc&M[jstar]).bit_count()
+                    else:
+                        # Full history keeps every actual constraint; the
+                        # greedy next-state posterior equals current sc.
+                        best=min((sc&M[j]).bit_count() for j in avail if j!=i)
                     val+=nc-9*best
         scores.append(val)
     # G does not use the two-step diagnostics in its decision.
@@ -171,8 +192,7 @@ def update(arm,state,i,obs,reward,term,trunc):
         word=int.from_bytes(state,"little")|((obs+1)<<(2*i))
         new=pack_word(word)
     else:
-        count=2 if arm=="R" else 1
-        new=pack_recent(arm,mask|(1<<i),((i,obs),*pairs)[:count])
+        new=recency_after_safe(arm,mask,pairs,i,obs)
     m,s=posterior(arm,new)
     assert m==mask|(1<<i)
     return new
@@ -377,7 +397,7 @@ def run():
           "M [case,seed,arm,actual_initial_board_int8_hex,evaluator_mine_mask_hex,own_packet,own_SHA,state_hex,state_SHA]",
           "own [tick,last selected,returned scalar clue,reward_hex_or_null,terminated,truncated]; reset is dummy, not safe clue",
           "shadow [arm,4B_state_hex,support120_hex,n,shadow_selected,risk_numerator_at_F_action,shadow_2step_score_at_F_action]; no off-policy outcome",
-          "all actual selected risk estimates m/n; Brier exact fraction on actual chosen hazard; F/R/C exact two-step integer criterion; G min risk tie low row-major, two-step diagnostic only",
+          "all actual selected risk estimates m/n; Brier exact fraction on actual chosen hazard; F/R/C exact two-step integer criterion with greedy second choice; R/C next hypothetical 4B state uses real eviction, chooses next greedy from S_prime then values under current conditional S_ic; no recursion or hypothetical source update; G min risk tie low row-major, two-step diagnostic only",
           "CASE [case,seed,arm,actual_steps,safe,mine,win,terminated,truncated,actual_net_units,actual_reward_hex,selected_Brier_fraction,zero_risk,uncertain,shadow_R/C_counts(choice,certificate,older_support)_or_null,state_hex,own_SHA]",
           "PAIR [seed,other_arm,first_actual_divergence_or_null,F_units,other_units,F_minus_other]; divergence fields [source_tick,own_SHA,mask_hex,F_state,other_state,F_support,other_support,F_action,other_action,F_risk,other_risk,F_risk_for_other,F_two,other_action_two_on_F_info,other_two,strict_F,older_support,actual_rewards,actual_terminals,actual_later_steps,actual_later_units,actual_later_safe,later_choice_diff,later_reward_diff]",
           "actual safe +1 unit, mine -8 units, 1 unit=1/14 native reward. No repeats or valid trunc. No native hidden read after mount."])
