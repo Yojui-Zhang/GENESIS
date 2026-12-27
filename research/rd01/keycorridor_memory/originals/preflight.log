@@ -1,0 +1,2 @@
+BOUNDARY: one CPU; AS 512MiB; FSIZE 512KiB; NPROC 0; no dump; socket denied; source RO
+PREFLIGHT ONLY; no third-party imports; verified 220 selected,3 pure,9 system

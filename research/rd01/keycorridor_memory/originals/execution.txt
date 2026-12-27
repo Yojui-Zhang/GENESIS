@@ -1,0 +1,8 @@
+1798374303944671164 preflight launch
+1798374304150782905 preflight wait_exit=0 capture_exit=0 stderr_exit=0
+1798374304160909254 actual launch
+1798374322097234997 actual wait_exit=0 capture_exit=0 split_exit=0 stderr_exit=0
+1798374322105164468 actual compressed_bytes=666301
+1798374322163633924 gzip cat_exit=0 trailer_exit=0
+1798374322375063554 actual raw_bytes=4745498
+1798374322381135602 batch complete allocated_before_outer_receipt=700416
