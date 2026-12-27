@@ -1,0 +1,8 @@
+freeze=19415787d63d31e59f3a89a1ae76582d833c9a14
+remote_verified=19415787d63d31e59f3a89a1ae76582d833c9a14
+start_ns=1798362514883381016
+end_ns=1798362516475918449
+outer_elapsed_ns=1592537433
+exit=0
+UTC=2026-12-27T09:08:36Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/cold_retask/run_batch.sh OUT

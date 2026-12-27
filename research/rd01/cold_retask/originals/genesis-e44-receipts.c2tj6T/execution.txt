@@ -1,0 +1,10 @@
+1798362514957329719 preflight launch
+1798362515148802095 preflight wait_exit=0 capture_exit=0 bytes=122
+1798362515155491340 producer launch
+1798362515925291794 producer wait_exit=0 capture_exit=0 bytes=9716
+1798362515930277631 extract start
+1798362515993043313 extract exit=0
+1798362515998178652 transfer digest=0e3855cc5201f20c41e619740e4d19d9ed3df631fe02d86bed2e185d34f49470 bytes=3699
+1798362515999223662 consumer launch
+1798362516449584434 consumer wait_exit=0 capture_exit=0 bytes=7393
+1798362516471480119 batch complete trace_bytes=17109 custody_bytes_before_final_line=21807
