@@ -148,3 +148,5 @@ E33 單次限定工程修正已完成且不得再試；E38/E40 是長程計劃�
 
 - **E94 SOURCE DEFER：** [材料作用經驗來源](research/rd01/material_response_admission/SOURCE_ADMISSION.md)。E82已有真接觸與物體位移，參數一筆即可在條件下辨識，缺獨立後續真正處理任務及合格局部身分；不重跑servo/測質量或拿評估器當感測。E95不同：明確新增最小原生反覆需求場景以承接已驗E88，不被既有小試件限制。
 - **E95 CLOSED：真原生反覆維生需求與私有歷史 PASS。** [結果與6原件](https://github.com/Yojui-Zhang/GENESIS/blob/ec009007bbd90835e06976e7805fb9d6f81ad3f4/research/rd01/native_recurrent_foraging/RESULT.md)。128真native、1584真ray、8 grants、8真due，4 worlds均活到32 r1/stock[0,0,1]/spent2 Q4。P同actual cut16 (E實際EMPTY, C W28, N全部MISS)，F舊C EMPTY t2/D center N40 at x0 t3兩實際來源；R真renewal清空，target16分歧但真正motion source19同own→F H20/R W20，實際第二次grant29/30、renewed travel40/44q；N兩臂22及16q tie，不勉強死亡/收益。三方+root raw PASS；有限native recurrent memory consumer成立，無通用算法/意識。E96因此可研究真正過時EMPTY：合併E84獨立實際PLACE與E95真 renewed need，保留歷史已見事實、當前可能改變，實際自己fresh recheck與成本；非既有static law擴權。
+
+- **E96 PREREG／NOT RUN**：[預登記](https://github.com/Yojui-Zhang/GENESIS/blob/3827edfea0b82ecea001cb2c1404f9886b2b4250/research/rd01/dynamic_empty_belief/PREREG.md)。E95 原生反覆維生需求延伸：真獨立物流角色 B PLACE/PARK，A 舊 EMPTY 僅保留歷史事實，依自身新需求及新局部實際來源重驗；變動／穩定交叉反例，128 真 native 上限。禁止一般學習、意識或正式升級推論。三方靜態反審及遠端凍結後才單次實驗。
