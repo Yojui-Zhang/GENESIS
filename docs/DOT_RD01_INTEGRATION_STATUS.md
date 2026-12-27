@@ -1,0 +1,41 @@
+# GENESIS 01 研發整合總覽 / Integration Decision Map
+
+**2026-12-27 13:36 (UTC+8)** · 主控 01 研究整理，非正式規格、非 main。
+[正式 AL-1.4](https://github.com/Yojui-Zhang/GENESIS/blob/fcbde6610abfccebcaf9d721c39286f4e956f990/docs/ARCHITECTURE_LOCK.md) · [原始 PROJECT_PLAN](https://github.com/Yojui-Zhang/GENESIS/blob/fcbde6610abfccebcaf9d721c39286f4e956f990/PROJECT_PLAN.md) · [詳細續接索引與原件](DOT_RESEARCH_CONTINUATION.md)
+
+## 1. 目標與現況
+
+**First Mind 與 First Genesis 均未正式通過。** 最終目的為能在持續演化的虛擬世界中自主感知、記憶、判斷、行動、修正、維持個體與互動的具身個體，而非研究論文或單一測驗分數。已取得多項真實的受限工程證據；尚未證明完整獨立自主認知、一般因果學習能力、長期資源循環、無限制生活世界、主觀意識或 RSI。保持原 M1/M2/G1–G5 及 AL-1.4 驗收。現階段先可操作的低成本 headless 世界及認知閉環（高品質呈現日後整合），不以驗收降級換進度。
+
+## 2. 可沿用能力與實際限制
+
+| 層面 / Interface | 已證據、可評估採用（僅相容研究系統） | 不可外推 / 仍缺一項接點 |
+|---|---|---|
+| 持續世界、資源／生命週期 | [付費認知 Q13](https://github.com/Yojui-Zhang/GENESIS/blob/6feabdf3a6f5cf8256c7f99b600a32f1c95c17c5/research/i2_paid_cognition_budget/RESULT.md)、[E10 新生個體](https://github.com/Yojui-Zhang/GENESIS/blob/4961ebe9c4bd6e70a81ac27f596897b71b0bf4c8/research/rd01/newborn_acquisition/RESULT.md)、[E19 所有個體退場後真世界更新](https://github.com/Yojui-Zhang/GENESIS/blob/c9802445cc351fbb0830c9ba99a1110112316ef7/research/rd01/ownerless_world/RESULT.md)。有真資源轉移、負成本死亡、身分及空世界時計。 | 目前資源有限、部分消耗不可回收；不是永續生命或自然演化。既有病態早死及未測分支須保留。 |
+| 私有感測／時間序號／來源 | [E25 真活個體暫停及真世界繼續](https://github.com/Yojui-Zhang/GENESIS/blob/754fb0003f065a213e5ca139d853ea8067abdcbe/research/rd01/live_owner_gap/RESULT.md)；[E29 精確來源綁定](https://github.com/Yojui-Zhang/GENESIS/blob/3fd0dd04ca5ac8f058607dd32d7a630b73dca4c4/research/rd01/wake_source_binding/RESULT.md)。 | E25 單owner實際，E29 是歸檔相容性10負例，本人來源不可假造；不等於正式敵對安全或完整具身感測。 |
+| 經驗／個體持續性 | [E11 真冷恢復](https://github.com/Yojui-Zhang/GENESIS/blob/66267f230eaac6c7cf475e741b92ea5edfd7ca5c/research/rd01/lifecycle_restart/RESULT.md)、[WRM01 真跨程序必要本人歷史](https://github.com/Yojui-Zhang/GENESIS/blob/aa4313ea96f7092a3b4b824f3bfaaa8dff81b9a2/research/i1_world_restart_memory/RESULT.md)、[E21 有界報告與稽核分離](https://github.com/Yojui-Zhang/GENESIS/blob/4d9563b212900356f30287b621cb14b35b1c8e99/research/rd01/bounded_report_memory/RESULT.md)。WRM 有真記憶影響下一選擇，效益1增/1損/1平。 | 不等於任意斷電復原、一般長期記憶、記憶越多越有價值或資料隔離安全。 |
+| 因果信念、錯誤修正 | [E24 跨機制原生取得／撤回](https://github.com/Yojui-Zhang/GENESIS/blob/bb010c7d3ebbd6b47e0eab0002ef0f2b276f3c2b/research/rd01/external_causal_source/RESULT.md)、[E35 真長回合重力切換](https://github.com/Yojui-Zhang/GENESIS/blob/bf8a70c14088820c03f9b8072d8b555f2cd336c5/research/rd01/native_regime_correction/RESULT.md)：四次舊支持撤回、兩次真回條重資格，0合格逆推排除真值。 | 原生外部環境是研究來源，不是已整合 GENESIS 個體大腦；已知解析同資訊基準須保留。正確信念不代表下一步效益。 |
+| 主動查證、成本及計畫 | [付費認知](https://github.com/Yojui-Zhang/GENESIS/blob/6feabdf3a6f5cf8256c7f99b600a32f1c95c17c5/research/i2_paid_cognition_budget/RESULT.md)低資源真正確讀數仍死亡；[E36 隨機世界](https://github.com/Yojui-Zhang/GENESIS/blob/dcaf1dfc1bcc055a825ca97173a4517452e75bfd/research/rd01/native_belief_planning/RESULT.md) 811真步進，正確信念更新、無假dry確信，C在乾燥世界39付費原地詢問，完整56步 vs R15，滑移C/Q同成績。 | E35、E36 NO_ADOPTION：不採較複雜控制策略為預設。保留真來源/撤回/未知與行動效益費用分帳，強robust及同資訊解析基準。不可因confidence高自動發出/執行行動。 |
+| 操作與現場接續 | [E30 同一 live headless session 分段、純查詢、續行](https://github.com/Yojui-Zhang/GENESIS/blob/a408988e25eabf0eb8fb4fca38cb01fc83594e08/research/rd01/segmented_headless_session/RESULT.md)、[E32 同一活個體合法修改未來目標](https://github.com/Yojui-Zhang/GENESIS/blob/0e5326a8bf565cb34bf20481bcd25ef479f143b8/research/rd01/live_target_retask/RESULT.md)各3次真步進、正負回條完整。 | 這是固定 admitted SharedLoop 的小型操作入口，不是任意場景 runtime、內生目標生成或正式Studio；與 E25 resource/world clock 的格式不同，不直接拼接。 |
+
+## 3. 整合準則
+
+- 世界狀態真提交 → 本人合法觀測（有限且有來源） → 內部證據／信念及不確定性 → 用同一合法 action menu、剩餘時間／能量及預期真目標效益評估擬議行動 → G4/GSC/世界既有規則驗證及提交 → 真結果回條。稽核完整於評估端，不能當個體私有記憶補回。
+- 工程型接點與認知策略分開。E29/E30/E32 可在確實有需求的同一來源家族再用，但不宣稱已正式合併；E35/E36 不採控制，只保留因果支持/未知/負例。現階段沒有可合法把全部獨立研究系統揉成單一世界的已驗證契約：SharedLoop W9、RSC Own/GapOwn、E21 report、外部 native tasks 的來源、時計與權威不同。
+- 方向採用成熟技術而非為研究而造演算法：有效的最新證據與強健簡單控制是必要基線；新增昂貴推理、記憶、人格式表示或世界物理前須有實際決策收益、資源成本與負例。固定圖像/文字/渲染能力不足不是本階段最核心限制。
+- 行動前要同時檢查可達成性及真實任務的額外成本。剩餘資源夠只是必要條件，不是充分條件（E36 有餘裕仍付39步探索）；如果資訊無法改變有用的未來選擇，或可期待收益不明，就不額外付費。E27 32/40 可真反算但立即下一動作一致，故只證當步沒有決策價值；不是否定所有未來價值。以既有預登的任務價格及負例條件判斷，不由舊結果倒定新門檻。
+- 研究結果若與強基準打平或劣於，仍可收為可靠負例；不選新seed重跑、不改評分。使用者想實現，不追求虛假分數或以「意識」標籤代替能力驗證。
+
+## 4. 距離正式里程碑尚缺的具體能力
+
+- First Mind：同一真個體在一個具代表性的世界中維持私人狀態及持續目標；主動感知／有界記憶／反思／修正及喚醒成本要有實際後果和獨立新機制泛化，超過強同資訊、最近記憶及同預算非語言基準。零碎的實際回條與重啟不能直接相加為通過。
+- First Genesis：同一受治理的世界具多體、實際功能身體、持續資源帳本、長期時間與生命週期、可操作且可重啟／分支、可查證／教學及離線活動。關閉語言仍可驗個體能力；目前多數為互不相容的有限研究家庭，無可直接收件的完整閉環。正式P1/J2及其安全驗證維持HOLD。
+
+## 5. 01 下一輪與真正阻礙
+
+1. **E33 source-admission INVALID_INCOMPLETE，待明示一次修正**：[失敗原件](https://github.com/Yojui-Zhang/GENESIS/blob/3acbd278ef3f13beb659966ebd2d933306c9beb6/research/rd01/native_causal_effort/RESULT.md)。0 native steps，僅固定SHA缺4字元；若主人批准，獨立分支精確修正並重新凍結，一次執行，原策略／seed／預算完全不變。未批准不重跑。
+2. **E37 核心架構／信念與行動費用：DEFER重複實作。** 原付費認知真E5低資源取正確資訊後仍死亡，已分開資訊與可用行動；核心 autonomy 目前無真 belief consumer、已有 proposal/authority約束。重開需命名一個真私有 consumer、實際合法的新後果或決策成本，不能只做另一種狀態估計面板。
+3. **E34 身體接觸來源及 E31 報告有效期：條件延期。** 需實際合格的個體接觸/報告跨world-clock來源和有用的下游行動；不能從既有回條反推出未觀測因果，亦不得解除J2等HOLD。
+4. **E26 規模效能：條件延期。** 有真大場景和測得瓶頸才優化，不先build scheduler/量子/渲染。
+
+既有 02 依使用者11:39指示不新增派工、不例行查核、不重複；原指派自行交付。正式 P1、J2、實庫、A–C 與 main 不動。所有未來 freeze 除 manifest 外，逐一以 AST/字面值對照硬編碼 digest 精確64hex和實際來源/wheel/member bytes，避免E33的審查疏漏。禁止先跑／import測試、擅自重試；原件與負結果保留。
