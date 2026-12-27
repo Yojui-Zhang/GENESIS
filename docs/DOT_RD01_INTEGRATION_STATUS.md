@@ -1,6 +1,6 @@
 # GENESIS 01 研發整合總覽 / Integration Decision Map
 
-**2026-12-27 17:10 (UTC+8)** · 主控 01 研究整理，非正式規格、非 main。
+**2026-12-27 17:24 (UTC+8)** · 主控 01 研究整理，非正式規格、非 main。
 [正式 AL-1.4](https://github.com/Yojui-Zhang/GENESIS/blob/fcbde6610abfccebcaf9d721c39286f4e956f990/docs/ARCHITECTURE_LOCK.md) · [原始 PROJECT_PLAN](https://github.com/Yojui-Zhang/GENESIS/blob/fcbde6610abfccebcaf9d721c39286f4e956f990/PROJECT_PLAN.md) · [詳細續接索引與原件](DOT_RESEARCH_CONTINUATION.md)
 
 ## 1. 目標與現況
@@ -68,7 +68,7 @@ E33 單次限定工程修正需主人明示；E38/E40 是長程計劃、不立�
 
 1. **E33 source-admission INVALID_INCOMPLETE，待明示一次修正**：[失敗原件](https://github.com/Yojui-Zhang/GENESIS/blob/3acbd278ef3f13beb659966ebd2d933306c9beb6/research/rd01/native_causal_effort/RESULT.md)。0 native steps，僅固定SHA缺4字元；若主人批准，獨立分支精確修正並重新凍結，一次執行，原策略／seed／預算完全不變。未批准不重跑。
 2. **E37 核心架構／信念與行動費用：DEFER重複實作。** 原付費認知真E5低資源取正確資訊後仍死亡，已分開資訊與可用行動；核心 autonomy 目前無真 belief consumer、已有 proposal/authority約束。重開需命名一個真私有 consumer、實際合法的新後果或決策成本，不能只做另一種狀態估計面板。
-3. **E34 身體接觸來源及 E31 報告有效期：條件延期。** 需實際合格的個體接觸/報告跨world-clock來源和有用的下游行動；不能從既有回條反推出未觀測因果，亦不得解除J2等HOLD。
+3. **E34 身體接觸來源及 E31 報告有效期：條件延期。** 需實際合格的個體接觸/報告跨world-clock來源和有用的下游行動；不能從既有回條反推出未觀測因果，亦不得解除J2等HOLD。 17:24 三方獨立再核對具體來源：E14/E15 P/O 原生 report 固定 source0/delivery1，t1 ACK 後同步回呼、下一步前完成；E21 consumer t1 使用一次、t2 ordinary ACK 清除。延遲回呼或跳ACK須另有合法世界傳輸契約，且移動後只能H、靜止者t2已不能MOVE、t3直測取代舊report，無新後果。E34 裸ReferencePhysics僅回World；SAA真H被動位移和XP1真後續已驗，RPL終點gap16沒有合法H/M，cargo終點仍運動且無第二reader，不能將求解器隱藏impulse當個體現有量測。PRH01初reserve13去除四次強制付費讀則紙面全H十步仍r3，額外讀預期最高增益.5<成本1；不為製造價值提高horizon或改資源。Tiny brain原兩拍，感測立即用、終端無新選擇。均不開新試驗。
 4. **E39 同一家族生命／資源世界延續：條件候選。** E11 Q18 已有真出生、死亡、回收、移除、獨立新程序續行及子個體真行動；舊 t5 顯示 C reserve2/R1 與 A pending release，但原始唯一 canonical checkpoint 是 t3、horizon5，不可由歸檔事後拼作 t5/6 或延長重跑。若下一項真正需要測試延續材料回收及活個體決策，僅用事前准入的新同一家族 canonical live checkpoint、可供後續行動的活 owner／due release、完整合法世界及私有資料，驗新的真後果；無合法來源或只加包裝即 DEFER。
 5. **E26 規模效能：條件延期。** 有真大場景和測得瓶頸才優化，不先build scheduler/量子/渲染。
 
