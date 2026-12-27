@@ -1,0 +1,8 @@
+freeze=9ea5751d84871b301a603b6f29aaef7d1609a81c
+remote_verified=9ea5751d84871b301a603b6f29aaef7d1609a81c
+start_ns=1798348498244682871
+end_ns=1798348499686044119
+outer_elapsed_ns=1441361248
+exit=0
+UTC=2026-12-27T05:14:59Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/native_regime_correction/run_batch.sh OUT
