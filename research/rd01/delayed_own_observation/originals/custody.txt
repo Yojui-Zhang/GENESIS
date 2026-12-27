@@ -1,0 +1,8 @@
+freeze=1f5f0f87a23b8f8c14d02685abdee49c3dadb604
+remote_verified=1f5f0f87a23b8f8c14d02685abdee49c3dadb604
+start_ns=1798353780338204309
+end_ns=1798353781119558131
+outer_elapsed_ns=781353822
+exit=0
+UTC=2026-12-27T06:43:01Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/delayed_own_observation/run_batch.sh OUT
