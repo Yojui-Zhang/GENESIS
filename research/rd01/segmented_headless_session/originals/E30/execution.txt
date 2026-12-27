@@ -1,0 +1,7 @@
+1798346786174179678 preflight launch
+1798346786335173850 preflight wait_exit=0 capture_exit=0 bytes=122
+1798346786339919941 invalid_cli launch
+1798346786443295013 invalid_cli wait_exit=2 capture_exit=0 bytes=119
+1798346786447493171 actual launch
+1798346787628340368 actual wait_exit=0 capture_exit=0 bytes=7895
+1798346787641462805 batch complete total_bytes_before_final_line=8447

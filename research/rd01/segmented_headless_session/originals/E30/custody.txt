@@ -1,0 +1,8 @@
+freeze=5339386b4af91c4630082fb1600bf93eeda4edfa
+remote_verified=5339386b4af91c4630082fb1600bf93eeda4edfa
+start_ns=1798346786099184634
+end_ns=1798346787647826144
+outer_elapsed_ns=1548641510
+exit=0
+UTC=2026-12-27T04:46:27Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/segmented_headless_session/run_batch.sh OUT
