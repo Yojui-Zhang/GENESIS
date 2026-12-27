@@ -1,12 +1,12 @@
 # GENESIS Dot 研發續接索引
-更新：2026-12-26 19:57（UTC+8）。研究交接索引，**非正式架構或驗收規格、非 main。** 原始規則以 [AL-1.4](ARCHITECTURE_LOCK.md)、[PROJECT_PLAN](../PROJECT_PLAN.md)、[AGENTS](../AGENTS.md)、[HANDOFF](../HANDOFF.md) 及 [Dot 研發規範](https://github.com/Yojui-Zhang/GENESIS/blob/dot/genesis-dot-workflow-01/docs/DOT_RESEARCH_WORKFLOW.md) 為準。只更新本索引的當前狀態和各結果連結，詳細演算法、正負原件和可重現資訊留在各單一實驗目錄，避免複製全文。
+更新：2026-12-27 13:36（UTC+8）。**先閱讀 [最新整合總覽與01接續裁決](DOT_RD01_INTEGRATION_STATUS.md)**；下方保存逐段歷史原件與時序，較早『安全接續基準』僅適用對應階段，非現行全域基準。研究交接索引，**非正式架構或驗收規格、非 main。** 原始規則以 [AL-1.4](ARCHITECTURE_LOCK.md)、[PROJECT_PLAN](../PROJECT_PLAN.md)、[AGENTS](../AGENTS.md)、[HANDOFF](../HANDOFF.md) 及 [Dot 研發規範](https://github.com/Yojui-Zhang/GENESIS/blob/dot/genesis-dot-workflow-01/docs/DOT_RESEARCH_WORKFLOW.md) 為準。只更新本索引的當前狀態和各結果連結，詳細演算法、正負原件和可重現資訊留在各單一實驗目錄，避免複製全文。
 
 ## 目前裁決
 - **First Mind 未正式通過；First Genesis 未正式通過。** 有實際無語言自主行動、私有記憶影響、有限資源世界、虛擬身分與生命週期、跨程序續行及錯誤後修正的局部工程證據。沒有證明主觀意識、跨機制泛化、完整持久自主個體或正式生產 authority。
 - 不以高分、候選功能或其他實驗通過冒充正式驗收；原本 M1/M2、G1–G5、AL-1.4 不修改。P1、J2、實庫、A–C 環境 HOLD、正式 world writer 未放行；不改 main。
 - 發起人目標是統一數學世界狀態、降低運行成本並達成擬真。在三方優先度反審後，**暫緩獨立物理最佳化及量子重力直接導入**；先以現有模型完成必要整合，實際測量成本，物理確實成為瓶頸後再做等價最佳化。詳見 [裁決紀錄](https://github.com/Yojui-Zhang/GENESIS/blob/9d9bca7fc7eefdf46640e500d0192ed4234babb1/research/quantum_gravity_world_candidate/README.md)。
 
-## 最新可回復節點與原件
+## 歷史起始可回復節點與原件（後續最新見總覽及末段）
 | 研究 | 裁決（只限已驗證範圍） | 完整結果與原件分支指向 |
 |---|---|---|
 | I1 驗收差距 | 原始門檻仍未完成，客觀能力與主觀意識分離 | [c33eb14](https://github.com/Yojui-Zhang/GENESIS/blob/c33eb145e14012b981ace0f0047efddde9331fc2/research/i1_first_mind_evidence_audit/RESULT.md) |
