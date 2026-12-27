@@ -1,0 +1,2 @@
+# E82 frozen native articulated contact and useful withdrawal (NOT RUN)
+Remote prereg f3b26aff4226b134fcea87fe3fd8ea8a9eca5f68 and exact candidate e9441e562ef443b58170e035b85b010a9d2149a6 verified. Three independent exact static GO plus root, 124-source manifest. No source/candidate import, pilot, preflight or actual until remote freeze. One isolated actual and complete original evidence, no further actuator parameter variants/retry, no formal/main/HOLD/02 changes.
