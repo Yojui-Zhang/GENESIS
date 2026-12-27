@@ -1,0 +1,2 @@
+# E67 exact freeze — NOT RUN
+Remote original prereg5d1944768fea39a1361c405e081cada6d2df4d5f, exact candidatef7b287dc28bb048972235e9c860225de24e8000d confirmed. Three independent exact final static GO plus root; no package/candidate imports, preview, preflight or native execution. SOURCE_SHA256 full 123 entries; same original guard. Only after remote confirmation one pure preflight and at most one actual three-root cohort, preserve all failures/negative/unknown, no rerun. Separate verified safe result and full untouched originals; no main/formal/HOLD/02 changes.
