@@ -1,0 +1,8 @@
+freeze=0c8d4a16c9cb666f907041d65a776911c742847e
+remote_verified=0c8d4a16c9cb666f907041d65a776911c742847e
+start_ns=1798363878179783757
+end_ns=1798363879547211205
+outer_elapsed_ns=1367427448
+exit=0
+UTC=2026-12-27T09:31:19Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/native_causal_effort/run_batch.sh OUT
