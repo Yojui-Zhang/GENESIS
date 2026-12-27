@@ -1,0 +1,55 @@
+{
+  "runtime": {
+    "bytes": 55362185,
+    "files": 596,
+    "manifest_sha256": "ff2ebff19fc45705ba35560fcf3b4cad7bad6595967eeed209546f0308b5ba7a",
+    "roots": [
+      "numpy",
+      "numpy.libs",
+      "numpy-2.3.5.dist-info",
+      "typing_extensions.py",
+      "typing_extensions-4.16.0.dist-info"
+    ]
+  },
+  "versions": {
+    "cloudpickle": "3.1.2",
+    "farama-notifications": "0.0.4",
+    "gymnasium": "1.2.3",
+    "networkx": "3.6.1",
+    "numpy": "2.3.5",
+    "rware": "2.0.0",
+    "typing_extensions": "4.16.0"
+  },
+  "wheels": {
+    "Farama_Notifications-0.0.4-py3-none-any.whl": {
+      "bytes": 2511,
+      "metadata_member": "Farama_Notifications-0.0.4.dist-info/METADATA",
+      "metadata_sha256": "bb07fdce31f3c0ebb716a97cec663d2d7b1c3918a415ff5120299b354a5babe9",
+      "sha256": "14de931035a41961f7c056361dc7f980762a143d05791ef5794a751a2caf05ae"
+    },
+    "cloudpickle-3.1.2-py3-none-any.whl": {
+      "bytes": 22228,
+      "metadata_member": "cloudpickle-3.1.2.dist-info/METADATA",
+      "metadata_sha256": "3d0263bfe9ee4f23b244bdcaff73acbe7a1957ebf82743b6ae42693adc48d721",
+      "sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a"
+    },
+    "gymnasium-1.2.3-py3-none-any.whl": {
+      "bytes": 952113,
+      "metadata_member": "gymnasium-1.2.3.dist-info/METADATA",
+      "metadata_sha256": "e1435ba6c78bc0f32b7f70e6c6c163669fa95f0a702ab97ffb00e9e597767139",
+      "sha256": "e6314bba8f549c7fdcc8677f7cd786b64908af6e79b57ddaa5ce1825bffb5373"
+    },
+    "networkx-3.6.1-py3-none-any.whl": {
+      "bytes": 2068504,
+      "metadata_member": "networkx-3.6.1.dist-info/METADATA",
+      "metadata_sha256": "aca5d94a97d1f70f301d033addb635f6e66be8973a00aba4127637eed2ef316a",
+      "sha256": "d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762"
+    },
+    "rware-2.0.0-py3-none-any.whl": {
+      "bytes": 21107,
+      "metadata_member": "rware-2.0.0.dist-info/METADATA",
+      "metadata_sha256": "aabaaf5634808a333ca4c1c53dda5b300d053d586a794dd2743417ee92f68a94",
+      "sha256": "48cad445d99a224fba9fa7835f320138d1fe5ea74dd1771b96c817be3b53f01c"
+    }
+  }
+}
