@@ -1,6 +1,6 @@
 # GENESIS 01 研發整合總覽 / Integration Decision Map
 
-**2026-12-27 13:54 (UTC+8)** · 主控 01 研究整理，非正式規格、非 main。
+**2026-12-27 14:04 (UTC+8)** · 主控 01 研究整理，非正式規格、非 main。
 [正式 AL-1.4](https://github.com/Yojui-Zhang/GENESIS/blob/fcbde6610abfccebcaf9d721c39286f4e956f990/docs/ARCHITECTURE_LOCK.md) · [原始 PROJECT_PLAN](https://github.com/Yojui-Zhang/GENESIS/blob/fcbde6610abfccebcaf9d721c39286f4e956f990/PROJECT_PLAN.md) · [詳細續接索引與原件](DOT_RESEARCH_CONTINUATION.md)
 
 ## 1. 目標與現況
@@ -53,6 +53,9 @@
 - **准入時機與停損（E40，遠期候選）**：待 First Mind 的真私有感知／行動／學習與可持續多個體世界、生命週期、材料持久性、資訊隔離及回放接點具代表性實證，再依世界內生的具體知識傳承需求評估最小子題（不先做語言引擎、社會分類器、文明模擬器或無上限長時演化）。在一個必要且可支付的實際新決策中驗證，預先凍結源、預算、對照與退出條件。當前 01 核心 source 缺口仍優先；維持 E33 待明示裁決、E38 plan-only、E39 來源條件、02 停新增與例行查核。這是終局探索方向，不是新硬驗收、不改 main、不自解 HOLD。獨立架構、數學及來源三方反審一致主張延後：保留客觀的跨世代外部知識傳承，而非以文字／文明外觀證明意識；先確立真正世界來源與決策收益，不新建語言系統。
 
 ## 7. 01 下一輪與真正阻礙
+
+**E41 優先執行（已預登，未執行）。** [預登與停損](https://github.com/Yojui-Zhang/GENESIS/blob/51a61dea1fdc8fc119a608192193954242e756d3/research/rd01/active_context_sensing/PREREG.md)，branch `dot/rd01-active-context-sensing`，safe base b205703fc922cfdb2b9e04102cc53547cb6e4048。使用 MIT 原生 RockSample 的實際選擇性、有噪聲遠距查證及實際採集/退出結果，非重跑 E35/E36。原始 sdist 115846B、SHA4848375bc46b748381188289f0b1782006aed4709ce8523b1a3bb3d85cf13144，Python source fa3986de70a1206e004550714c5b81c9ebc67b110460776e1286fdc9af0b44cb；官方 wheel 靜態 RECORD 及來源比對合格，但不執行/安裝（依賴 Cython/SciPy/tqdm；以 exact source-derived T/R/O 選定方法做資料隔離，不冒稱原生完整套件）。4×4二rock，8事前根×3實際臂×12上限，原生 γ=.95 時間折扣（無直接感測能量費），N最佳不查、L最強有完整近距離查證選項的 DP、V 遠距單步資訊價值接 L 未來規劃；同資訊解析反審。只在實際後續採集/移動改選與折扣收益同時達門檻留限定方法，否則不採納不重跑。三方同意條件；候選靜態審查、freeze和程式尚待，未輸入任何實際種子。
+
 
 1. **E33 source-admission INVALID_INCOMPLETE，待明示一次修正**：[失敗原件](https://github.com/Yojui-Zhang/GENESIS/blob/3acbd278ef3f13beb659966ebd2d933306c9beb6/research/rd01/native_causal_effort/RESULT.md)。0 native steps，僅固定SHA缺4字元；若主人批准，獨立分支精確修正並重新凍結，一次執行，原策略／seed／預算完全不變。未批准不重跑。
 2. **E37 核心架構／信念與行動費用：DEFER重複實作。** 原付費認知真E5低資源取正確資訊後仍死亡，已分開資訊與可用行動；核心 autonomy 目前無真 belief consumer、已有 proposal/authority約束。重開需命名一個真私有 consumer、實際合法的新後果或決策成本，不能只做另一種狀態估計面板。
