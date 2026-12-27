@@ -1,0 +1,8 @@
+freeze=06ba3481dd6bc666a230b7d1c589f79d99a9a2c4
+remote_verified=06ba3481dd6bc666a230b7d1c589f79d99a9a2c4
+start_ns=1798369587107531414
+end_ns=1798369587997202677
+outer_elapsed_ns=889671263
+exit=0
+UTC=2026-12-27T11:06:28Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/bilateral_tactile_clearance/run_batch.sh OUT
