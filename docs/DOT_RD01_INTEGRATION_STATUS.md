@@ -111,3 +111,5 @@ E33 單次限定工程修正已完成且不得再試；E38/E40 是長程計劃�
 既有 02 依使用者11:39指示不新增派工、不例行查核、不重複；原指派自行交付。正式 P1、J2、實庫、A–C 與 main 不動。所有未來 freeze 除 manifest 外，逐一以 AST/字面值對照硬編碼 digest 精確64hex和實際來源/wheel/member bytes，避免E33的審查疏漏。禁止先跑／import測試、擅自重試；原件與負結果保留。
 
 - **E70 CLOSED：有限真實 session 工程 PASS／存活負例。** [結果及6原件](https://github.com/Yojui-Zhang/GENESIS/blob/70f07a653b9056c048ba18a1674f0ed82441fa3b/research/rd01/native_session/RESULT.md)，freeze010a7db81c6371b27946bb22385562625d47646d。20真native／40選擇回條／504真rays／4 grants（C/D t7/9）／8 paid +2 missed20 terminal。Q14最終spent8+E4+lockedA/B各1，兩個體皆死，無假t21–24；8/16/20 status純讀，3方＋root raw PASS。實際A t15側向center MISS→t16真E12q，移動中無合法ID/stock；r0仍活，N17–19，H20死亡回條才E AVAILABLE4。B無相同近物訊號。未選H17/採集為紙面，不是成功。E71 正評估真新主動查證（煞停感測）任務及強簡單基準／真空源成本；不得重跑E70或加記憶模組灌水。E72長歷史仍需自然任務。
+
+- **E71 預登記／NOT RUN：** [真主動側向查證機會成本](https://github.com/Yojui-Zhang/GENESIS/blob/e7f73067b3a1a206f374479b7bc2eb3095ce7cce/research/rd01/active_side_sensing/PREREG.md)。從E70真失敗出發，新單個體A0,0，側E20,10，前D0,40，隱藏各1單位側或前兩root、P/C各實例，Q2，due4/8。真四組同本人t0/t1，P新側center近、移動中停查一次（連續區間latch），C E70當前策略。正資源停查可能救命，空源耗一真步可能失去前源、死亡；等量正反預期不通用採納，強簡單同資訊latch即P、current-leading-edge可能tie。真32步上限，不回跑E70或假稱學習。E72只在新有效決策缺口後再開。
