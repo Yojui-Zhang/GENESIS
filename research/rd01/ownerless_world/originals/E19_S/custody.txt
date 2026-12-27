@@ -1,0 +1,8 @@
+freeze=78947e0e6e4226009bcc779b12030f4b03e9a49d
+remote_verified=78947e0e6e4226009bcc779b12030f4b03e9a49d
+start_ns=1798342450060130634
+end_ns=1798342450921501225
+outer_elapsed_ns=861370591
+exit=0
+UTC=2026-12-27T03:34:10Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/ownerless_world/run_batch.sh OUT
