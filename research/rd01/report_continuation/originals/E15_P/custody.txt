@@ -1,0 +1,8 @@
+freeze=7f0667a3c6765a1535b159319bd2fcff7590d86b
+remote_verified=7f0667a3c6765a1535b159319bd2fcff7590d86b
+start_ns=1798333465397150582
+end_ns=1798333466568071320
+outer_elapsed_ns=1170920738
+exit=0
+UTC=2026-12-27T01:04:26Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/report_continuation/run_batch.sh OUT
