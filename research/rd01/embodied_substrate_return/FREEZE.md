@@ -1,0 +1,2 @@
+# E73 frozen finite physically manifested substrate recovery (NOT RUN)
+Remote prereg8af9e4d9bbe8fdba74cf15ae1b173255d3acc122 candidate38ea5bb4ec35d8a9c8e6b3e6d73037e661e77b0d verified. Final three independent exact static GO+root, SOURCE_SHA256 123 rows. No candidate/native execution or preflight before freeze. One guarded preflight and one bounded prospective actual only; keep positive/negative/unknown and full originals. No mass, cognition, formal authority or main/02 change.
