@@ -1,0 +1,2 @@
+# E81 frozen native functional hinged transfer (NOT RUN)
+Remote prereg ac9675056a2a7268a7111043f1072eeea2fd5e58 and exact candidate 1d5fc978dc5f1302f4c57494f28ca5ea02a48f5c verified. Three exact independent static reviews plus root GO; exact 124-source manifest. No source/candidate imports, native pilot, preflight or actual until remote freeze verified. One isolated preflight + one run, preserve entire evidence, no replay or formal/main/HOLD/02 changes.
