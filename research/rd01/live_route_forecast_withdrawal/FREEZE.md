@@ -1,0 +1,2 @@
+# E80 frozen real live-crossing conditional forecast withdrawal (NOT RUN)
+Remote prereg 271136ae7aa107b09663de9fc2a73738b2fdff5a and exact candidate 4a763dd91d710946c412e17a72c3d744727efa17 verified. Three independent exact static GO plus root, 124-source manifest. No native/candidate import, preflight or actual before remote freeze. One verified isolated preflight+actual, preserve all evidence, no further crossing geometry experiments after closure and no main/AL/HOLD/02 changes.
