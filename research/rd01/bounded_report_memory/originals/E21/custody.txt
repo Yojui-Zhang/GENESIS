@@ -1,0 +1,8 @@
+freeze=7303c46dbbf80a6cafb06ddfc6cee0dfa87774d2
+remote_verified=7303c46dbbf80a6cafb06ddfc6cee0dfa87774d2
+start_ns=1798343367772914150
+end_ns=1798343368639053359
+outer_elapsed_ns=866139209
+exit=0
+UTC=2026-12-27T03:49:28Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/bounded_report_memory/run_batch.sh OUT
