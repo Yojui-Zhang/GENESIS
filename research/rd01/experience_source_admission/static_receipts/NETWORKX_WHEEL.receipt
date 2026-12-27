@@ -1,0 +1,9 @@
+bytes=2068504
+sha256=d47fbf302e7d9cbbb9e2555a0d267983d2aa476bac30e90dfbe5669bd57f3762
+source=https://files.pythonhosted.org/packages/9e/c9/b2622292ea83fbb4ec318f5b9ab867d0a28ab43c5717bb85b0a5f6b3b0a4/networkx-3.6.1-py3-none-any.whl
+zip_entries=601
+source_bytes_total=7038619
+record=PASS
+non_tests_python_AST=288 PASS
+extracted=false
+executed=false
