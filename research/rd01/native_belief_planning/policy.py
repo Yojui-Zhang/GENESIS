@@ -149,11 +149,15 @@ class Plan:
     def record(self):
         vd,vb=digest((self.D,self.S,self.R,self.DA,self.SA,*self.V))
         pd,pb=digest((self.DP,self.SP,self.RP,*self.P))
-        assert self.R[H,START,0]>0 and self.V[H][0,0,START,0]>.5
+        lower_R=3.**-13
+        lower_C=.5+.5*lower_R
+        # Conservative H-sized numerical accumulation of the declared goal-tie tolerance.
+        assert self.R[H,START,0]>=lower_R-2*H*TOL
+        assert self.V[H][0,0,START,0]>=lower_C-2*H*TOL
         return dict(horizon=H,states=N,count_shape_rule="[H-h+1,H-h+1,37,(2 values)]",lex_tolerance=TOL,
                     value_sha=vd,value_bytes=vb,policy_sha=pd,policy_bytes=pb,total_bytes=vb+pb,
                     R_start=tuple(map(float,self.R[H,START])),C_start=tuple(map(float,self.V[H][0,0,START])),
-                    exact_arithmetic_lower_bounds=(3.**-13,.5+.5*3.**-13),arithmetic="float64")
+                    exact_arithmetic_lower_bounds=(lower_R,lower_C),bound_tolerance=2*H*TOL,arithmetic="float64")
 
     def select(self,arm,h,s,a,b,only_s):
         assert arm in ("R","Q","C") and 1<=h<=H and 0<=s<N and 0<=a and 0<=b and a+b<=H-h
