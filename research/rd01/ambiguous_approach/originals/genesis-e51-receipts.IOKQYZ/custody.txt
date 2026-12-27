@@ -1,0 +1,8 @@
+freeze=8ddcb3c3aa49990cd6984cb2c9fce387d3629ed0
+remote_verified=8ddcb3c3aa49990cd6984cb2c9fce387d3629ed0
+start_ns=1798372300329616758
+end_ns=1798372301413114495
+outer_elapsed_ns=1083497737
+exit=0
+UTC=2026-12-27T11:51:41Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/ambiguous_approach/run_batch.sh OUT
