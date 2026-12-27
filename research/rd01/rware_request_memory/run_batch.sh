@@ -68,7 +68,8 @@ worker() {
         --setenv MKL_NUM_THREADS 1 --setenv NUMEXPR_NUM_THREADS 1 \
         /usr/bin/taskset -c 0 /usr/bin/prlimit \
         --as=536870912:536870912 --nproc=0:0 --core=0:0 --fsize=524288:524288 \
-        -- "$py" -I -S -B -X pycache_prefix=/no-cache "/src/$stage/run.py" "$@" </dev/null
+        -- /usr/bin/env -i OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+        "$py" -I -S -B -X pycache_prefix=/no-cache "/src/$stage/run.py" "$@" </dev/null
 }
 capture() {
     head -c "$1" || return 1
