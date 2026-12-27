@@ -1,0 +1,2 @@
+# E75 frozen actual bounded noisy private-belief benchmark (NOT RUN)
+Remote prereg c4043ec213e93924acd99e678909a6968d99d079 and candidate571e52a86756cf0f421c6c6f272a8eb894535326 verified. Three independent exact static GO plus root; SOURCE_SHA256 10 rows, unchanged four exact wheels and 596 runtime files. No package/candidate execution or preflight before freeze. One guarded preflight and one native batch only after exact remote freeze; preserve all actual outcomes and original files. No general learning, formal acceptance, main or 02 change.
