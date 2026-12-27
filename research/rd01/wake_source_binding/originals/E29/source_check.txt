@@ -1,0 +1,10 @@
+research/rd01/wake_source_binding/PREREG.md: OK
+research/rd01/wake_source_binding/STATIC_BUDGET.md: OK
+research/rd01/wake_source_binding/wake_binding.py: OK
+research/rd01/wake_source_binding/conformance.py: OK
+research/rd01/wake_source_binding/run.py: OK
+research/rd01/wake_source_binding/run_batch.sh: OK
+research/rd01/wake_source_binding/archived_cut.jsonl: OK
+research/rd01/live_owner_gap/joint_world.py: OK
+research/rd01/live_owner_gap/lineage/policy.py: OK
+research/i1_cloud_integration_review/run_passive_check.py: OK

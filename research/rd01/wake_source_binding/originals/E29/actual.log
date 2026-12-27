@@ -1,0 +1,19 @@
+BOUNDARY: one CPU; AS 512MiB; FSIZE 512KiB; NPROC 0; no dump; socket denied; source RO
+{"actual_reconstructed":true,"command":"C","kind":"archive_prefix","label":"old_counterexample","local_index":1,"new_world_steps":0,"own":{"alive":true,"collection":"NO_STOCK","local_stock":0,"previous":"C","reserve":6,"tick":1,"vx_q":0,"x_q":0},"support":["transient","persistent"]}
+{"actual_action":false,"kind":"old_wrong_accepted","new_world_steps":0,"next_copy_only_command":"H","packet":{"alive":true,"local_stock":0,"reserve":4,"tick":3,"vx_q":0,"x_q":0},"synthetic":true}
+{"actual_reconstructed":true,"command":"C","kind":"archive_prefix","label":"bound_candidate","local_index":1,"new_world_steps":0,"own":{"alive":true,"collection":"NO_STOCK","local_stock":0,"previous":"C","reserve":6,"tick":1,"vx_q":0,"x_q":0},"support":["transient","persistent"]}
+{"case":"before_stage","kind":"negative","local_index":1,"phase":"PAUSED","rejected":true,"stage_present":false,"synthetic":true,"unchanged":true}
+{"case":"stale_stage","kind":"negative","local_index":1,"phase":"PAUSED","rejected":true,"stage_present":false,"synthetic":true,"unchanged":true}
+{"case":"ordinary_stage","kind":"negative","local_index":1,"phase":"PAUSED","rejected":true,"stage_present":false,"synthetic":true,"unchanged":true}
+{"archive_cut":3,"kind":"staged","local_index":1,"packet":{"alive":true,"local_stock":4,"reserve":4,"tick":3,"vx_q":0,"x_q":0},"phase":"PAUSED"}
+{"case":"duplicate_stage","kind":"negative","local_index":1,"phase":"PAUSED","rejected":true,"stage_present":true,"synthetic":true,"unchanged":true}
+{"case":"wrong_stock","kind":"negative","local_index":1,"phase":"PAUSED","rejected":true,"stage_present":true,"synthetic":true,"unchanged":true}
+{"case":"equal_copy","kind":"negative","local_index":1,"phase":"PAUSED","rejected":true,"stage_present":true,"synthetic":true,"unchanged":true}
+{"case":"wrong_cut","kind":"negative","local_index":1,"phase":"PAUSED","rejected":true,"stage_present":true,"synthetic":true,"unchanged":true}
+{"case":"stale_resume","kind":"negative","local_index":1,"phase":"PAUSED","rejected":true,"stage_present":true,"synthetic":true,"unchanged":true}
+{"case":"ordinary_resume","kind":"negative","local_index":1,"phase":"PAUSED","rejected":true,"stage_present":true,"synthetic":true,"unchanged":true}
+{"current_alias":true,"kind":"accepted","local_index":2,"ordinary_ack":false,"packet":{"alive":true,"local_stock":4,"reserve":4,"tick":3,"vx_q":0,"x_q":0},"prior_retained":true,"stage_consumed":true}
+{"case":"duplicate_wake","kind":"negative","local_index":2,"phase":"ACTIVE","rejected":true,"stage_present":false,"synthetic":true,"unchanged":true}
+{"actual_action":false,"command":"C","forecast":{"collection":"GRANT_IF_STOCK_PERSISTS","reason":{"projection":{"displacement_cost":0,"feasible":true,"grant_slots":5,"needed":2,"ready_reserve":4,"setup":0,"site":0,"stock_support":4},"rule":"nominal_viability"}},"kind":"next_copy_only","new_world_steps":0}
+{"actual_new_action":0,"actual_new_projection":0,"actual_new_world_steps":0,"actual_old_world_steps":0,"archive_cut":3,"bound_correct_copy_only":"C","counts":{"archive_mount":2,"archive_pause":2,"archive_prefix_ack":2,"archive_prefix_bind":2,"archive_prefix_select":2,"candidate_accept":1,"candidate_negative":10,"candidate_stage":1,"copy_only_postwake_select":2,"old_wrong_accepted":1},"kind":"summary","old_wrong_copy_only":"H","result":"E29_ARCHIVED_WAKE_BINDING_COMPLETE_PENDING_EXTERNAL_AUDIT","source_sha256":"42710f6654b8535d380b5219414224559309d69a0b7b4b7a834e9e4a337bc997"}
+peak_rss_kib= 14208 elapsed_s= 0.20607928699973854

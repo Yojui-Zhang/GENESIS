@@ -1,0 +1,8 @@
+freeze=b6ce1aeeaf0eb2790f84548c1d775d20ab4c2dae
+remote_verified=b6ce1aeeaf0eb2790f84548c1d775d20ab4c2dae
+start_ns=1798346335152601649
+end_ns=1798346335762223779
+outer_elapsed_ns=609622130
+exit=0
+UTC=2026-12-27T04:38:55Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/wake_source_binding/run_batch.sh OUT
