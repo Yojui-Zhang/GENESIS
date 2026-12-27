@@ -1,0 +1,8 @@
+freeze=49c8d0f705b530d7e3deaf9da358422bc0fb80d9
+remote_verified=49c8d0f705b530d7e3deaf9da358422bc0fb80d9
+start_ns=1798370789367532892
+end_ns=1798370790329502970
+outer_elapsed_ns=961970078
+exit=0
+UTC=2026-12-27T11:26:30Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/reciprocal_rendezvous/run_batch.sh OUT
