@@ -1,6 +1,6 @@
 # GENESIS 01 研發整合總覽 / Integration Decision Map
 
-**2026-12-27 14:15 (UTC+8)** · 主控 01 研究整理，非正式規格、非 main。
+**2026-12-27 14:38 (UTC+8)** · 主控 01 研究整理，非正式規格、非 main。
 [正式 AL-1.4](https://github.com/Yojui-Zhang/GENESIS/blob/fcbde6610abfccebcaf9d721c39286f4e956f990/docs/ARCHITECTURE_LOCK.md) · [原始 PROJECT_PLAN](https://github.com/Yojui-Zhang/GENESIS/blob/fcbde6610abfccebcaf9d721c39286f4e956f990/PROJECT_PLAN.md) · [詳細續接索引與原件](DOT_RESEARCH_CONTINUATION.md)
 
 ## 1. 目標與現況
@@ -55,6 +55,8 @@
 ## 7. 01 下一輪與真正阻礙
 
 **E41 已完成，NO_ADOPTION。** [結果與原件](https://github.com/Yojui-Zhang/GENESIS/blob/2193af154b63dff589329dabd79154adffd500a7/research/rd01/active_context_sensing/RESULT.md)，safe3889f56c8a984e4157a81d213ad7f68ceb29463b，exact freeze95e2daba3e8249c21c63c918bbd5cf8463da89ba。MIT RockSample source-derived 原方法實際175步、24 episodes/8根，三方與root raw PASS；N/L/V native折扣收益68.59/124.3832/129.8915，24全exit，V六次遠距感測恰好全正確（無真正錯讀，勿宣告robust），1根增益+5.50835、7根平，平均+.68854/min0；直接改變下一move/sample的根0<2，採納失敗。一根兩次遠距check後實際稍後走到off-route採集，非即刻改選；保留真收益及紙面延遲歸因、不放寬門檻、不重跑。原九份全已備份。無GENESIS權威或First Mind通過。
+
+**E43 優先執行，預登已推、未執行。** [預登85bafc5](https://github.com/Yojui-Zhang/GENESIS/blob/85bafc5eb697caff93092fc5ef461d86b4917ecd/research/rd01/delayed_own_observation/PREREG.md)，branch `dot/rd01-delayed-own-observation`，safe3889f56。與 E25/E29 gap後真fresh、E41靜態物件的可選資訊不同，這裡實際動態世界感測固定延遲4拍，個體在此期間仍有實際已接受行動；原始Gym1.2.3 DelayObservation/CartPole source已核（wrapper7fd46c…/CartPole b758e3…，沿先前准入三wheel、不新增下載或依賴）。t0–3合成0明示UNKNOWN，t≥4來源t−4，利用合法同源/本人最近4 action估現在，不能稱fresh；S舊值、L強線性、P非線性同資訊、另F實際即時參照，固定同一 pole-placement control、3預登根×4×80≤960真步、128KiB/25s守衛。只有真改動且原生存活益處通過預登門檻才保留有限方法，P未勝L時優先簡單L。三方反審來源與數學GO，候選實作靜態中，未取樣。不是新認知模型、不得跨HOLD。
 
 **01 下一輪有條件工作隊列（按主線優先，至少三個有實質決策的方向，不以空轉假裝開工）：**
 - **E42 多步資訊效用／時序歸因接點：** E41真實晚一拍路徑改變而即刻門檻失敗；未來只在相容的 GENESIS 私人來源＋有成本可選查證＋有合法未執行後續之同一家族世界，事前定義多步實際決策/資源收益、選定時間窗與強解析/近端/無查對照。勿把事後反事實DP值當已選結果、勿為補E41改指標或重跑。SAA真F已在horizon後無新route，E14報告是明示語義，E5付費局部讀已驗，不能直接混成E42。**目前僅研究準則／條件，無新合格 source。**
