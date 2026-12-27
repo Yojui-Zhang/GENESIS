@@ -376,45 +376,46 @@ class Trial:
         except Exception as exc:
             emit(["INVALID_NATIVE_RETURN",self.case,c.tick+1,req,after,actual,type(exc).__name__],RET); raise
         t=c.tick+1
-        phase,stage,button,gate=c.phase,c.stage,c.button,c.gate
-        job,served,done=c.job,c.served,c.done
-        op,served_cycle=c.open_tick,c.cycle_service
-        accepted,services,cycles,first=c.accepted,c.services,c.cycles,c.first_complete
-        events=[]; ack=0
-        if a==PRESS:
-            button=b; gate=(3 if b==W else 4) if self.root==0 else (4 if b==W else 3)
-            phase,stage=OPENING,0; op=None; served_cycle=False
-            accepted+=((sid,a,b,gate,t),); ack=PRESS; events.append(("PRESS",b,gate))
-        elif a==RELEASE:
-            phase,stage=CLOSING,0
-            accepted+=((sid,a,b,gate,t),); ack=RELEASE; events.append(("RELEASE",b,gate))
-        elif c.phase in (OPENING,CLOSING):
-            if c.stage<2: stage+=1
-            elif c.phase==OPENING:
-                phase,stage=OPEN,0
-                provisional=Circuit(t,after,phase,stage,button,gate,job,served,done,None,served_cycle,accepted,services,cycles,first)
-                observed=opened(packet(result,provisional,bands,local,a,ack))
-                if observed==(N if gate==3 else S): op=t
-                events.append(("OPEN",observed))
-            else:
-                assert both_closed(result) and result.objects[0].position==(0.,0.,1.) and result.objects[0].velocity==ZERO
-                cycles+=((job,button,gate,served_cycle,t),); events.append(("CLOSED",int(served_cycle)))
-                phase,stage,button,gate=IDLE,0,0,0; op=None; served_cycle=False
-                if served==(3 if job==1 else S):
-                    if job==1: first=t; job=2; served=0; events.append(("NEW_JOB",2))
-                    else: done=True; events.append(("DONE",2))
-        if c.phase==OPEN and a==H and c.open_tick is not None and not c.cycle_service:
-            direction=N if c.gate==3 else S
-            if result.objects[0].position==(0.,yc(direction)*Q,1.) and result.objects[0].velocity==ZERO:
-                press=c.accepted[-1]
-                opening=self.history[c.open_tick-1]
-                assert press[1]==PRESS and press[2:4]==(c.button,c.gate) and opened(opening.post)==direction
-                assert selected[4:6]==bytes((c.button,direction)) and selected[7]==1
-                assert (3 if job==1 else S)&direction and not served&direction
-                served|=direction; served_cycle=True
-                services+=((job,direction,t,c.open_tick,press[0]),); events.append(("SERVICE",direction,c.open_tick))
-        cc=Circuit(t,after,phase,stage,button,gate,job,served,done,op,served_cycle,accepted,services,cycles,first)
+        events=[]
         try:
+            phase,stage,button,gate=c.phase,c.stage,c.button,c.gate
+            job,served,done=c.job,c.served,c.done
+            op,served_cycle=c.open_tick,c.cycle_service
+            accepted,services,cycles,first=c.accepted,c.services,c.cycles,c.first_complete
+            ack=0
+            if a==PRESS:
+                button=b; gate=(3 if b==W else 4) if self.root==0 else (4 if b==W else 3)
+                phase,stage=OPENING,0; op=None; served_cycle=False
+                accepted+=((sid,a,b,gate,t),); ack=PRESS; events.append(("PRESS",b,gate))
+            elif a==RELEASE:
+                phase,stage=CLOSING,0
+                accepted+=((sid,a,b,gate,t),); ack=RELEASE; events.append(("RELEASE",b,gate))
+            elif c.phase in (OPENING,CLOSING):
+                if c.stage<2: stage+=1
+                elif c.phase==OPENING:
+                    phase,stage=OPEN,0
+                    provisional=Circuit(t,after,phase,stage,button,gate,job,served,done,None,served_cycle,accepted,services,cycles,first)
+                    observed=opened(packet(result,provisional,bands,local,a,ack))
+                    if observed==(N if gate==3 else S): op=t
+                    events.append(("OPEN",observed))
+                else:
+                    assert both_closed(result) and result.objects[0].position==(0.,0.,1.) and result.objects[0].velocity==ZERO
+                    cycles+=((job,button,gate,served_cycle,t),); events.append(("CLOSED",int(served_cycle)))
+                    phase,stage,button,gate=IDLE,0,0,0; op=None; served_cycle=False
+                    if served==(3 if job==1 else S):
+                        if job==1: first=t; job=2; served=0; events.append(("NEW_JOB",2))
+                        else: done=True; events.append(("DONE",2))
+            if c.phase==OPEN and a==H and c.open_tick is not None and not c.cycle_service:
+                direction=N if c.gate==3 else S
+                if result.objects[0].position==(0.,yc(direction)*Q,1.) and result.objects[0].velocity==ZERO:
+                    press=c.accepted[-1]
+                    opening=self.history[c.open_tick-1]
+                    assert press[1]==PRESS and press[2:4]==(c.button,c.gate) and opened(opening.post)==direction
+                    assert selected[4:6]==bytes((c.button,direction)) and selected[7]==1
+                    assert (3 if job==1 else S)&direction and not served&direction
+                    served|=direction; served_cycle=True
+                    services+=((job,direction,t,c.open_tick,press[0]),); events.append(("SERVICE",direction,c.open_tick))
+            cc=Circuit(t,after,phase,stage,button,gate,job,served,done,op,served_cycle,accepted,services,cycles,first)
             assert physical_phase(result,cc)
             newc=ch(cc); pp=packet(result,cc,bands,local,a,ack); ss=observe(pp,selected,self.retain)
             assert ss[6]==cc.served
