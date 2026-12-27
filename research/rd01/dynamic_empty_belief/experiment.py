@@ -212,7 +212,7 @@ def own_empty(p):
 def observe(p,state):
     """Pure dated actual evidence; both policies retain all previous factual records."""
     hh,ee,t,epoch=decode(state)
-    assert type(p) is Own and 0<=p.reserve<=CAP and len(p.channels)==4
+    assert type(p) is Own and 0<=p.reserve<=CAP and len(p.channels)==4 and epoch<=p.tick
     velocity(p)
     if p.renewal:
         assert p.maintenance==1 and p.reserve<CAP and p.alive
@@ -288,7 +288,7 @@ def select(p,state,scope):
     assert p.alive
     hh,ee,t,epoch=decode(state)
     x,y=xy(p)
-    assert all(a.tick<=p.tick for a in hh) and all(a.tick<=p.tick for a in ee)
+    assert epoch<=p.tick and all(a.tick<=p.tick for a in hh) and all(a.tick<=p.tick for a in ee)
     if p.reserve==CAP:
         return Choice(H,None,"FULL"),encode(hh,ee,None,epoch)
     if p.reserve==0 and (p.tick+1)%CADENCE==0:
@@ -689,10 +689,16 @@ def run():
     for c in cases:
         same=prefix_equal(base,c,CADENCE,exact=True) and c.p==base.p
         donor=c.l.ack
-        oldempty=next((e for e in decode(c.state)[1] if e.tick<CADENCE and c.history[e.tick].local[e.direction][0]==2),None)
-        actual_donor=bool(donor and donor[1]==(PLACE if c.root==0 else PARK) and donor[2]==2 and oldempty
+        oldempty=next((e for e in decode(c.state)[1] if e.tick<CADENCE and e.tick<len(c.history)
+                       and e in own_empty(c.history[e.tick].p) and c.history[e.tick].local[e.direction][0]==2
+                       and c.history[e.tick].local[e.direction][3]),None)
+        donor_row=c.history[donor[3]-1] if donor and 0<donor[3]<=len(c.history) else None
+        actual_donor=bool(donor and donor_row and donor_row.bsource==(donor[0],donor[2])
+                          and donor_row.bpost is not None and donor_row.bpost.done and donor_row.bpost.ack==donor[1]
+                          and donor[1]==(PLACE if c.root==0 else PARK) and donor[2]==2 and oldempty
                           and oldempty.tick<donor[3]<CADENCE and c.bp.done and c.bp.ack==donor[1]
-                          and all(row.bp is None for row in c.history[donor[3]:]))
+                          and all(row.bp is None for row in c.history[donor[3]:])
+                          and all(not any(g[0]==2 and g[3] for g in row.postlocal) for row in c.history[donor[3]-1:]))
         renewed=bool(same and c.p.renewal and decode(c.state)[3]==CADENCE and any(row.post.grant==1 for row in c.history))
         gate.append((c.case,same,renewed,actual_donor,h(c.p),donor,oldempty))
     meta(["PREFIX_GATE",gate])
@@ -707,7 +713,8 @@ def run():
                 and dv[8][0][1]>dc[0])
     sempty=bool(sc and sc[2]==1 and sc[3]==0 and sc[5] is not None and sc[5].tick<sc[7] and sc[6] is not None and sc[6].tick==sc[0]
                 and sv[8] and sv[8][0][0]==4 and sv[8][0][1]>sc[0])
-    crossed=bool(df[8] and dv[8] and sf[8] and sv[8] and dv[8][0][1]<df[8][0][1] and dv[9]<df[9]
+    crossed=bool(df[8] and dv[8] and sf[8] and sv[8] and df[8][0][0]==sf[8][0][0]==4
+                 and dv[8][0][1]<df[8][0][1] and dv[9]<df[9]
                  and sv[8][0][1]>sf[8][0][1] and sv[9]>sf[9])
     closed=all(not c.l.alive or c.l.tick==HORIZON for c in cases)
     qualify=bool(suffix and closed and all(q[2] is not None and q[3] is not None for q in paired) and dgrant and sempty and crossed
