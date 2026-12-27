@@ -44,7 +44,7 @@ def load_native():
         assert sha256((ROOT/name).read_bytes()).hexdigest()==h
         entries[name]=h
     assert entries[GUARD]=="6a8d8a6bf6a42c7deb9d69deaea82438409aac2152654c51bcdf6b15374c82e1"
-    assert entries[ADMISSION]=="3c0dcc797336fc732a66afbe7867436dbd4689596a0348970ebd8550ecd8"
+    assert entries[ADMISSION]=="3c0dcc797336fc813c732a66afbe7867436dbd4689596a0348970ebd8550ecd8"
     assert sorted(p.name for p in EXT.iterdir())==sorted(w[0] for w in WHEELS)
     paths=[]
     for filename,h,size,expanded,dist,version in WHEELS:
