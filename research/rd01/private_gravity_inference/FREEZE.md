@@ -1,0 +1,2 @@
+# E77 frozen actual private partial-observation gravity inference (NOT RUN)
+Remote prereg 7a69fa50c5373062952dc7c84d52ce5603e12279 and exact candidate aa9f977c1c8eb4c79965993fdd2ef35c0f1502db verified. Three independent static reviews plus root GO; exact 10-source SHA256 manifest. No source/candidate imports, preflight, native pilot, tuning or actual before freeze. One preflight+one actual only after verified remote freeze. Preserve all outcomes and originals; no main/formal/HOLD/02 changes.
