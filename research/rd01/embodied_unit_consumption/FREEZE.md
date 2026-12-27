@@ -1,0 +1,2 @@
+# E72 frozen one embodied resource/topology session, NOT RUN
+Remote prereg a196f8fcc50c2bf2883ac5470c4ed8d3a693aae1, candidate 8679dd96a6364486d035f4b5a0159815d6fd9593, qualification-only correction 9e363636ace06a0c1caf7f33949f03fbcd0de482 verified. Final exact three static reviewers+root GO; SOURCE_SHA256 123 files. One guarded preflight and at most one true new session after exact remote freeze, no replay/tuning; preserve positive/negative/unknown actual evidence and all originals. No mass/authority/learning claim or formal/main/02 change.
