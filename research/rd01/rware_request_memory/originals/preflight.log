@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/src/research/rd01/rware_request_memory/run.py", line 235, in <module>
+    main()
+  File "/src/research/rd01/rware_request_memory/run.py", line 186, in main
+    assert set(os.environ)<={"OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
