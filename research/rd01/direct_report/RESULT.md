@@ -1,0 +1,21 @@
+# E14 / W02-O — actual historical observation report and direct correction
+**Bounded functional engineering PASS; NO strategy/learning/trust adoption.** Exact 02 source freeze a433e75b6df944ad5db7b848c3958838dfc61226 NOT RUN by 02; 01 prereg 37b96180e1d770e34c51db07c9167b0e511ca40a, candidate d9141a7256030936a16194eb49d2eed76baf8389, exact remotely verified freeze 6dfc76a393942bff8806782fbea1dd9e551c94b5. One actual after freeze only; three independent raw audits and root PASS.
+
+| Actual | Positive | Negative | Stale |
+|---|---|---|---|
+| B true measured source0 R | 2 | 0 | 2 |
+| A delivers history claim at cut1 | 2 | 0 | 2 |
+| A direct R at t1 | None | None | None |
+| t2 actual A command | MOVE+ | REQUEST1 | MOVE+ |
+| t2 B true command/grant | H/0 | H/0 | REQUEST2/2 |
+| t3 new A direct R | 2 after actual brake | None (left) | 0 after actual brake |
+| t4 actual A command/grant | REQUEST2/2 | H/0 | H/0 |
+| End A/B | 4/1 | 3/1 | 2/1 |
+| Q18 L,R,U,body,spent | 1,0,0,4,8 | 0,0,2,4,8 | 1,0,2,4,8 |
+
+Actual B's distinct source0 direct measurement joined exact accepted exclusive REPORT (including valid integer zero), true signed rest gap6/source+return, world commit and separately committed six-field historical claim. BOTH A/B ordinary own fresh receipts actually acknowledged before the distinct exact A report callback at global1; A's direct R remained unmeasured. Private A retained that exact report object without changing Own, demonstrably consulted only at t2 when selecting MOVE on positive claim or local on zero. No other private B state or hidden evaluator ID/hash in the claim. Positive/stale same complete lawful A history including report and actual t3 brake proposal, A only first directly measured R2/R0 after actual brake. B stale t2 independently selected real req2 due own remaining budget, took2, making the old true measurement stale, not a false assertion/dishonesty. A t4 used direct R, not the held historical claim. Each world has fresh separate A/B sessions, cooperative in-process typed custody/identity assertions; externally raw audit can reconstruct exact values/order not Python object identity or hostile isolation.
+
+12 true solver calls,24 object steps,24 source→select→accepted→bind→fresh→receive chains,6 INIT/18 adjacent/6 horizonalive. 78 physical appearances/468 binary64 hex,39 pairs gap6×23/gap4×16; actual signed region margins and rest reach reconstructed. 57 Q18 ledgers (3init+12pre+24upkeep+6 grants+12commit), 3 close duplicates separate; 30 resource events,6 FULL grants/11 requested and granted units, 5REQ2/1REQ1,3 REPORT,2 MOVE+,13 H (11 HELD,2 actual BRAKED). Three actual report commits, attempts and separate A delivery ACKs, all before next callback. No actual absence/non-delivery control or repeat. All counts matched prereg. Current+latest valid claim arithmetic matches 24/24 actual choices, 14 multi-option. Fixed stay analytical 3/3/3 ties total9 and stronger minimax; no measured no-report/ignore or other unchosen outcomes, no calibrated future retention probability or strategy superiority. No learned willingness, social trust, consciousness, authentic security, external communications or formal M2/First Mind/First Genesis claim.
+
+Unique preflight+actual exit0, outer .702438156s, worker .442434678s, RSS35456KiB, solver27,787,269ns, settlement7,540,499ns, callback259,353ns, admission1,951,498ns, hook356,985ns, root wall77,137,402ns. Actual.log 54,298B,206 JSON/208 lines, SHA a73ccc0bd99105b573cf43a121fbf3a1fcb48abb53d1b17114310fd3fe2bac30, max1396B incl LF, 48,378B world/5,783B driver/137B other. 127 source +7 receipt hashes checked,8 files72,582B logical/98,304B allocated. All bounds passed. Three independent stdlib-only post-exit reconstruction and root recheck full event/ledger/order/hex; no project import/replay. Complete originals separately committed. 
+Follow-on only if actual need: prove lawful report absence or non-delivery can continue through normal bounded world operation **without expected-path oracle**, distinct from O first-departure stop; no new generic protocol or paid-query rerun. Existing J initial waste confound prevents claim of own paid material recycling and remains source-deferred; alternative only for real prior upkeep reuse. Main/formal AL/HOLD/authority unchanged.
