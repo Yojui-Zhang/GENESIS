@@ -1,0 +1,17 @@
+# E74 live private indexed memory — practical bounded task PASS; F=R, no capacity or general learning superiority
+
+Freeze d1031d0af62251d6d168938f855578d0f6be3e95; prereg b76361004101e77ba6259efd39888a00729e831e; exact 10 source hashes, all596 selected runtime files and four exact unmodified wheels verified. Official source captured by SHA/URL in SOURCE_ADMISSION.md; no new install. One project-free preflight and one actual native ConcentrationHard batch exit0. Original six files remote472675fd9745342e090a25e14a5ccb81e5de7a8a, manifest539cabc052ae3c4aea907d59601de5d10acaa38324c55c2260be32959a21bfd3; actual223707B SHA0bbcc62b342f54512a0ef2175222f2495e0092e62c71b08a0176a3436d3a347b,1089 JSON/1092 lines max3408 (pre191/return296); full originals225550 logical/249856 allocated incl dir, worker1.950506424s RSS48484KiB, outer3.588108120s.
+
+## Actual complete outcomes, both fixed public seeds
+Native reward numerator /104, each pair success +4, failed −2; no money/wager. F/R actual private persistent94B, C16B same common bookkeeping with current own observation only. Each selected action sealed before the native step.
+
+| seed | F actual completed | R actual completed | C actual stopped | F−C /104 | F−R |
+|---|---|---|---|---:|---:|
+| 0 | 26 pairs, 16 failed, 84 actions, reward72/104 | identical | 3 pairs,49 failed,104 actions,truncated,reward−86/104 | 158/104 | 0 |
+| 1 | 26 pairs,15 failed,82 actions,reward74/104 | identical | 4 pairs,48 failed,104 actions,truncated,reward−80/104 | 154/104 | 0 |
+
+Total540 actual actions/rewards, 546 actual own packets incl6 mounts/28392 int64 rank values decoded losslessly; all states, forecasts/support, lawful phase/choices/actual native rewards/end and source hashes independently reconstructed by three reviewers and root. F actual 48 successful second flips of *currently face-down* card using earlier genuine own source (24 each, ages1..35/45; 10 older than16 steps). No extra actor archive; all persistent state bytes exact. F 49 known chosen pair forecasts correct,0 wrong,34 UNKNOWN with 3 actual successes; R identical. C104 UNKNOWN with 7 actual successes. No hidden evaluator deck passed to actor. 
+## Same-info and equal-budget limitation
+Actual F and R trajectories exactly equal for each seed and independent exact full-map and packed R-shadow reconstruct all 166 F actions. F/R peak unmatched records 8/10, R zero eviction; all48 successful older sources retained in R. No older-than-R witness. Hence **no evidence favoring full-map vs equal-byte recency, no capacity/compression or learned mechanism superiority**. The same-info exact map is a known sufficient-state solution, not a new algorithm. A smaller observed peak is not universal capacity proof. Current-only weaker actual task outcome under legitimate same observation/action rules, not a matched-current formal causal cohort. 
+## Decision
+Qualified practical use of live byte-bounded private indexed actual observations, pre-action forecast, chosen useful action and authentic outcome on independent digital native task; retain minimal sufficient-state baseline, neither more memory nor longer recency unsupported. This is a real I1 research capability signal, NOT general causal learning/embodied cognition or formal First Mind/Genesis acceptance. Next independently source-qualify noisy own experience/uncertain belief and active choice rather than another card-memory capacity panel; fixed native source, strong same-info statistics and actual negative/unknown. Main/formal/HOLD/02 unchanged.
