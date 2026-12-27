@@ -1,0 +1,546 @@
+{
+  "absolute_rpath_modules": [
+    "pygame/pygame/bufferproxy.cpython-312-x86_64-linux-gnu.so",
+    "pygame/pygame/constants.cpython-312-x86_64-linux-gnu.so",
+    "pygame/pygame/geometry.cpython-312-x86_64-linux-gnu.so",
+    "pygame/pygame/math.cpython-312-x86_64-linux-gnu.so",
+    "pygame/pygame/newbuffer.cpython-312-x86_64-linux-gnu.so"
+  ],
+  "bundled_needed_edges": 84,
+  "bundled_resolutions": [
+    [
+      "pygame/pygame/_camera.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/_freetype.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/_freetype.cpython-312-x86_64-linux-gnu.so",
+      "libfreetype-c5cf1f3c.so.6.20.7",
+      "pygame/pygame_ce.libs/libfreetype-c5cf1f3c.so.6.20.7"
+    ],
+    [
+      "pygame/pygame/_render.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/_sdl2/audio.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/_sdl2/controller.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/_sdl2/controller_old.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/_sdl2/mixer.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0"
+    ],
+    [
+      "pygame/pygame/_sdl2/sdl2.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/_sdl2/touch.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/_sdl2/video.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/base.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/color.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/display.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/draw.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/event.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/font.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/font.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2_ttf-2-284e37d6.0.so.0.2500.0",
+      "pygame/pygame_ce.libs/libSDL2_ttf-2-284e37d6.0.so.0.2500.0"
+    ],
+    [
+      "pygame/pygame/gfxdraw.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/image.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/imageext.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/imageext.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2_image-2-8d9ce0af.0.so.0.800.13",
+      "pygame/pygame_ce.libs/libSDL2_image-2-8d9ce0af.0.so.0.800.13"
+    ],
+    [
+      "pygame/pygame/joystick.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/key.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/mask.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/mixer.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/mixer.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0"
+    ],
+    [
+      "pygame/pygame/mixer_music.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/mixer_music.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0"
+    ],
+    [
+      "pygame/pygame/mouse.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/pixelarray.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/pixelcopy.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/pypm.cpython-312-x86_64-linux-gnu.so",
+      "libportmidi-8a3ff27a.so.2.0.7",
+      "pygame/pygame_ce.libs/libportmidi-8a3ff27a.so.2.0.7"
+    ],
+    [
+      "pygame/pygame/rect.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/rwobject.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/scrap.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/surface.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/surflock.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/system.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/time.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/transform.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame/window.cpython-312-x86_64-linux-gnu.so",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame_ce.libs/libFLAC-e7027ec5.so.14.0.0",
+      "libogg-15db22d2.so.0.8.6",
+      "pygame/pygame_ce.libs/libogg-15db22d2.so.0.8.6"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_image-2-8d9ce0af.0.so.0.800.13",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_image-2-8d9ce0af.0.so.0.800.13",
+      "libjpeg-93d0ffe5.so.62.4.0",
+      "pygame/pygame_ce.libs/libjpeg-93d0ffe5.so.62.4.0"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_image-2-8d9ce0af.0.so.0.800.13",
+      "libpng16-8f201a7b.so.16.59.0",
+      "pygame/pygame_ce.libs/libpng16-8f201a7b.so.16.59.0"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_image-2-8d9ce0af.0.so.0.800.13",
+      "libtiff-9370c332.so.6.3.0",
+      "pygame/pygame_ce.libs/libtiff-9370c332.so.6.3.0"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_image-2-8d9ce0af.0.so.0.800.13",
+      "libwebp-0c3b7151.so.7.2.0",
+      "pygame/pygame_ce.libs/libwebp-0c3b7151.so.7.2.0"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_image-2-8d9ce0af.0.so.0.800.13",
+      "libwebpdemux-cecf59a9.so.2.0.17",
+      "pygame/pygame_ce.libs/libwebpdemux-cecf59a9.so.2.0.17"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "libopusfile-96d7a9c0.so.0.4.5",
+      "pygame/pygame_ce.libs/libopusfile-96d7a9c0.so.0.4.5"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "libvorbisfile-07b6198b.so.3.3.8",
+      "pygame/pygame_ce.libs/libvorbisfile-07b6198b.so.3.3.8"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "libFLAC-e7027ec5.so.14.0.0",
+      "pygame/pygame_ce.libs/libFLAC-e7027ec5.so.14.0.0"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "libxmp-7107edfb.so.4.7.4",
+      "pygame/pygame_ce.libs/libxmp-7107edfb.so.4.7.4"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "libmpg123-8b3c3c9e.so.0.49.4",
+      "pygame/pygame_ce.libs/libmpg123-8b3c3c9e.so.0.49.4"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "libfluidsynth-c9041a6a.so.3.6.2",
+      "pygame/pygame_ce.libs/libfluidsynth-c9041a6a.so.3.6.2"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "libwavpack-59f0eb24.so.1.2.8",
+      "pygame/pygame_ce.libs/libwavpack-59f0eb24.so.1.2.8"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "libvorbis-3d07e502.so.0.4.9",
+      "pygame/pygame_ce.libs/libvorbis-3d07e502.so.0.4.9"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0",
+      "libogg-15db22d2.so.0.8.6",
+      "pygame/pygame_ce.libs/libogg-15db22d2.so.0.8.6"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_ttf-2-284e37d6.0.so.0.2500.0",
+      "libSDL2-2-50d19f93.0.so.0.3200.10",
+      "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_ttf-2-284e37d6.0.so.0.2500.0",
+      "libharfbuzz-9d51085f.so.0.61510.0",
+      "pygame/pygame_ce.libs/libharfbuzz-9d51085f.so.0.61510.0"
+    ],
+    [
+      "pygame/pygame_ce.libs/libSDL2_ttf-2-284e37d6.0.so.0.2500.0",
+      "libfreetype-c5cf1f3c.so.6.20.7",
+      "pygame/pygame_ce.libs/libfreetype-c5cf1f3c.so.6.20.7"
+    ],
+    [
+      "pygame/pygame_ce.libs/libbrotlidec-7b81e23f.so.1.2.1",
+      "libbrotlicommon-c828db13.so.1.2.1",
+      "pygame/pygame_ce.libs/libbrotlicommon-c828db13.so.1.2.1"
+    ],
+    [
+      "pygame/pygame_ce.libs/libfluidsynth-c9041a6a.so.3.6.2",
+      "libsndfile-b31f7dcd.so.1.0.37",
+      "pygame/pygame_ce.libs/libsndfile-b31f7dcd.so.1.0.37"
+    ],
+    [
+      "pygame/pygame_ce.libs/libfreetype-c5cf1f3c.so.6.20.7",
+      "libpng16-8f201a7b.so.16.59.0",
+      "pygame/pygame_ce.libs/libpng16-8f201a7b.so.16.59.0"
+    ],
+    [
+      "pygame/pygame_ce.libs/libfreetype-c5cf1f3c.so.6.20.7",
+      "libbrotlidec-7b81e23f.so.1.2.1",
+      "pygame/pygame_ce.libs/libbrotlidec-7b81e23f.so.1.2.1"
+    ],
+    [
+      "pygame/pygame_ce.libs/libharfbuzz-9d51085f.so.0.61510.0",
+      "libfreetype-c5cf1f3c.so.6.20.7",
+      "pygame/pygame_ce.libs/libfreetype-c5cf1f3c.so.6.20.7"
+    ],
+    [
+      "pygame/pygame_ce.libs/libopusfile-96d7a9c0.so.0.4.5",
+      "libogg-15db22d2.so.0.8.6",
+      "pygame/pygame_ce.libs/libogg-15db22d2.so.0.8.6"
+    ],
+    [
+      "pygame/pygame_ce.libs/libopusfile-96d7a9c0.so.0.4.5",
+      "libopus-ddd6afb9.so.0.11.1",
+      "pygame/pygame_ce.libs/libopus-ddd6afb9.so.0.11.1"
+    ],
+    [
+      "pygame/pygame_ce.libs/libportmidi-8a3ff27a.so.2.0.7",
+      "libasound-2b3a3662.so.2.0.0",
+      "pygame/pygame_ce.libs/libasound-2b3a3662.so.2.0.0"
+    ],
+    [
+      "pygame/pygame_ce.libs/libsndfile-b31f7dcd.so.1.0.37",
+      "libogg-15db22d2.so.0.8.6",
+      "pygame/pygame_ce.libs/libogg-15db22d2.so.0.8.6"
+    ],
+    [
+      "pygame/pygame_ce.libs/libsndfile-b31f7dcd.so.1.0.37",
+      "libvorbisenc-263afe1b.so.2.0.12",
+      "pygame/pygame_ce.libs/libvorbisenc-263afe1b.so.2.0.12"
+    ],
+    [
+      "pygame/pygame_ce.libs/libsndfile-b31f7dcd.so.1.0.37",
+      "libFLAC-e7027ec5.so.14.0.0",
+      "pygame/pygame_ce.libs/libFLAC-e7027ec5.so.14.0.0"
+    ],
+    [
+      "pygame/pygame_ce.libs/libsndfile-b31f7dcd.so.1.0.37",
+      "libopus-ddd6afb9.so.0.11.1",
+      "pygame/pygame_ce.libs/libopus-ddd6afb9.so.0.11.1"
+    ],
+    [
+      "pygame/pygame_ce.libs/libsndfile-b31f7dcd.so.1.0.37",
+      "libvorbis-3d07e502.so.0.4.9",
+      "pygame/pygame_ce.libs/libvorbis-3d07e502.so.0.4.9"
+    ],
+    [
+      "pygame/pygame_ce.libs/libtiff-9370c332.so.6.3.0",
+      "libjpeg-93d0ffe5.so.62.4.0",
+      "pygame/pygame_ce.libs/libjpeg-93d0ffe5.so.62.4.0"
+    ],
+    [
+      "pygame/pygame_ce.libs/libvorbis-3d07e502.so.0.4.9",
+      "libogg-15db22d2.so.0.8.6",
+      "pygame/pygame_ce.libs/libogg-15db22d2.so.0.8.6"
+    ],
+    [
+      "pygame/pygame_ce.libs/libvorbisenc-263afe1b.so.2.0.12",
+      "libvorbis-3d07e502.so.0.4.9",
+      "pygame/pygame_ce.libs/libvorbis-3d07e502.so.0.4.9"
+    ],
+    [
+      "pygame/pygame_ce.libs/libvorbisenc-263afe1b.so.2.0.12",
+      "libogg-15db22d2.so.0.8.6",
+      "pygame/pygame_ce.libs/libogg-15db22d2.so.0.8.6"
+    ],
+    [
+      "pygame/pygame_ce.libs/libvorbisfile-07b6198b.so.3.3.8",
+      "libvorbis-3d07e502.so.0.4.9",
+      "pygame/pygame_ce.libs/libvorbis-3d07e502.so.0.4.9"
+    ],
+    [
+      "pygame/pygame_ce.libs/libvorbisfile-07b6198b.so.3.3.8",
+      "libogg-15db22d2.so.0.8.6",
+      "pygame/pygame_ce.libs/libogg-15db22d2.so.0.8.6"
+    ],
+    [
+      "pygame/pygame_ce.libs/libwebp-0c3b7151.so.7.2.0",
+      "libsharpyuv-f86ac02c.so.0.1.2",
+      "pygame/pygame_ce.libs/libsharpyuv-f86ac02c.so.0.1.2"
+    ],
+    [
+      "pygame/pygame_ce.libs/libwebpdemux-cecf59a9.so.2.0.17",
+      "libwebp-0c3b7151.so.7.2.0",
+      "pygame/pygame_ce.libs/libwebp-0c3b7151.so.7.2.0"
+    ],
+    [
+      "pygame/pygame_ce.libs/libwebpdemux-cecf59a9.so.2.0.17",
+      "libsharpyuv-f86ac02c.so.0.1.2",
+      "pygame/pygame_ce.libs/libsharpyuv-f86ac02c.so.0.1.2"
+    ]
+  ],
+  "duplicate_unneeded_basenames": {
+    "mixer.cpython-312-x86_64-linux-gnu.so": [
+      "pygame/pygame/_sdl2/mixer.cpython-312-x86_64-linux-gnu.so",
+      "pygame/pygame/mixer.cpython-312-x86_64-linux-gnu.so"
+    ]
+  },
+  "mask_required": "/usr/local/lib",
+  "native_elf_count": 70,
+  "no_audit_filter_absolute_needed": true,
+  "status": "CONDITIONAL_STATIC_ONLY_NOT_RUNTIME_PASS",
+  "system_exact": {
+    "ld-linux-x86-64.so.2": {
+      "bytes": 225672,
+      "needed": [],
+      "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "sha256": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+      "soname": [
+        "ld-linux-x86-64.so.2"
+      ]
+    },
+    "libc.so.6": {
+      "bytes": 1995216,
+      "needed": [
+        "ld-linux-x86-64.so.2"
+      ],
+      "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde",
+      "soname": [
+        "libc.so.6"
+      ]
+    },
+    "libdl.so.2": {
+      "bytes": 14408,
+      "needed": [
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/x86_64-linux-gnu/libdl.so.2",
+      "sha256": "295fa521a03cd2faa99974f378c9e23dd622021ec7d32bcad4f8ea61aec8a872",
+      "soname": [
+        "libdl.so.2"
+      ]
+    },
+    "libgcc_s.so.1": {
+      "bytes": 182856,
+      "needed": [
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+      "soname": [
+        "libgcc_s.so.1"
+      ]
+    },
+    "libm.so.6": {
+      "bytes": 977112,
+      "needed": [
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+      "soname": [
+        "libm.so.6"
+      ]
+    },
+    "libpthread.so.0": {
+      "bytes": 14408,
+      "needed": [
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+      "sha256": "85e21f7dba0394411d00959176fd18b470e575b0b05f1f4f41e5636802ce0500",
+      "soname": [
+        "libpthread.so.0"
+      ]
+    },
+    "librt.so.1": {
+      "bytes": 14552,
+      "needed": [
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/x86_64-linux-gnu/librt.so.1",
+      "sha256": "7b7b84d1aedda0e0b2bdfc68844362782132180b8f02be1300e21e77572e514b",
+      "soname": [
+        "librt.so.1"
+      ]
+    },
+    "libstdc++.so.6": {
+      "bytes": 2497768,
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2",
+        "libgcc_s.so.1"
+      ],
+      "path": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+      "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+      "soname": [
+        "libstdc++.so.6"
+      ]
+    },
+    "libz.so.1": {
+      "bytes": 125376,
+      "needed": [
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1",
+      "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd",
+      "soname": [
+        "libz.so.1"
+      ]
+    }
+  }
+}

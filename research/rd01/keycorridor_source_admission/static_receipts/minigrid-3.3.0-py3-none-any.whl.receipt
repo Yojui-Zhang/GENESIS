@@ -1,0 +1,8 @@
+file=minigrid-3.3.0-py3-none-any.whl
+url=https://files.pythonhosted.org/packages/7b/b2/a45f72ad9d28bb9be33de91dc2671c3b20b10c221629e7f93c1424141131/minigrid-3.3.0-py3-none-any.whl
+expected_bytes=142199
+actual_bytes=142199
+expected_sha256=02f9d74717fd7977783196d23fb7bfec3765650f22a75d81be818ff620bdbb66
+actual_sha256=02f9d74717fd7977783196d23fb7bfec3765650f22a75d81be818ff620bdbb66
+exit=0
+elapsed_ns=3302970539
