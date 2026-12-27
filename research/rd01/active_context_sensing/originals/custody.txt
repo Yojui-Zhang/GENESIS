@@ -1,0 +1,8 @@
+freeze=95e2daba3e8249c21c63c918bbd5cf8463da89ba
+remote_verified=95e2daba3e8249c21c63c918bbd5cf8463da89ba
+start_ns=1798351961773921221
+end_ns=1798351963128853379
+outer_elapsed_ns=1354932158
+exit=0
+UTC=2026-12-27T06:12:43Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/active_context_sensing/run_batch.sh OUT
