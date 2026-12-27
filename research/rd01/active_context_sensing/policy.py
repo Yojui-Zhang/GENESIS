@@ -41,7 +41,10 @@ def branches(p,i,q):
     for obs,lg,lb in (("G",q,1-q),("B",1-q,q)):
         mass=good*lg+(1-good)*lb
         if mass>0:
-            yield obs,mass,replace(p,i,good*lg/mass)
+            posterior=good*lg/mass
+            if 0<good<1 and 0<q<1:
+                posterior=max(math.nextafter(0.,1.),min(math.nextafter(1.,0.),posterior))
+            yield obs,mass,replace(p,i,posterior)
 
 
 class Budget:
@@ -65,7 +68,7 @@ class LocalDP:
 
     def best(self,h,pos,p):
         if h==0 or pos[0]==4:
-            return None,0.
+            return None,0.,0.
         key=h,pos,p
         if key in self.cache:
             return self.cache[key]
@@ -86,7 +89,10 @@ class LocalDP:
                 continue
             scores.append((u,value))
         maximum=max(v for _,v in scores)
-        result=next(item for item in scores if item[1]>=maximum-TOL)
+        u,chosen=next(item for item in scores if item[1]>=maximum-TOL)
+        # Bellman continuation is the exact maximum; the tie-chosen score is
+        # distinct (within TOL), retained for P without lowering the recurrence.
+        result=(u,maximum,chosen)
         self.cache[key]=result
         return result
 
@@ -108,12 +114,12 @@ def propose(arm,rocks,pos,p,h,budget):
     local=LocalDP(rocks,True,budget)
     nocheck=None
     try:
-        lu,lv=local.best(h,pos,p)
-        u,v=lu,lv
+        lu,lv,lchosen=local.best(h,pos,p)
+        u,v=lu,lchosen
         old_u=old_v=None
         if arm=="N":
             nocheck=LocalDP(rocks,False,budget)
-            u,v=nocheck.best(h,pos,p)
+            u,_,v=nocheck.best(h,pos,p)
         elif arm=="V":
             remote=[]
             for i,rock in enumerate(rocks):
@@ -132,7 +138,7 @@ def propose(arm,rocks,pos,p,h,budget):
                 maximum=max(v for _,v in remote)
                 if maximum>lv+TOL:
                     u,v=next(item for item in remote if item[1]>=maximum-TOL and item[1]>lv+TOL)
-                    old_u,old_v=local.best(h-1,pos,p)
+                    old_u,old_v,_=local.best(h-1,pos,p)
         return Proposal(pos,h,p,u,v,lu,lv,old_u,old_v)
     finally:
         local.cache.clear()
