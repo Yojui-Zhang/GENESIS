@@ -23,14 +23,14 @@ class BoundSession(Session):
         assert p.alive is True and type(p.x_q) is type(p.vx_q) is int and (p.x_q,p.vx_q) == (prev.x_q,prev.vx_q)
         assert type(p.local_stock) is int and 0 <= p.local_stock <= 4-a.grants
         assert a.grants == 0 and not a.finished and self.wakes == 0 and self.index == self.acks == 1
-        self._wake_stage = (p, current_cut, prev, support, a, self.history, self.index)
+        self._wake_stage = (p, current_cut, prev, support, a, self.history, self.index, self)
 
     def resume(self, p, current_cut):
         """Only the staged exact local object at the trusted current cut may become Own."""
         stage = self._wake_stage
         assert stage is not None
-        expected, cut, prior, support, a, hist, index = stage
-        assert p is expected and current_cut is cut and self.actor is a
+        expected, cut, prior, support, a, hist, index, owner = stage
+        assert owner is self and p is expected and current_cut is cut and self.actor is a
         assert a.current is prior and a.support is support and self.history is hist and self.index == index
         # Original E25 semantic predicates run before the only current mutation.
         super().resume(p)
