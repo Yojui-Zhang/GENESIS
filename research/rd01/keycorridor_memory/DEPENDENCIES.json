@@ -1,0 +1,936 @@
+{
+  "pure": {
+    "Farama_Notifications-0.0.4-py3-none-any.whl": {
+      "bytes": 2511,
+      "sha256": "14de931035a41961f7c056361dc7f980762a143d05791ef5794a751a2caf05ae"
+    },
+    "cloudpickle-3.1.2-py3-none-any.whl": {
+      "bytes": 22228,
+      "sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a"
+    },
+    "gymnasium-1.2.3-py3-none-any.whl": {
+      "bytes": 952113,
+      "sha256": "e6314bba8f549c7fdcc8677f7cd786b64908af6e79b57ddaa5ce1825bffb5373"
+    }
+  },
+  "selected": {
+    "minigrid/minigrid-3.3.0.dist-info/METADATA": {
+      "bytes": 7088,
+      "sha256": "7ec3823818521005851d3425f10b763c0ec05e845a344c3fb5fe00452c3952f0"
+    },
+    "minigrid/minigrid-3.3.0.dist-info/RECORD": {
+      "bytes": 5703,
+      "sha256": "2e7fe6724da65c3eab67dfacd01d69dff7327fd99b04b72f7efbc6db11b84750"
+    },
+    "minigrid/minigrid-3.3.0.dist-info/WHEEL": {
+      "bytes": 91,
+      "sha256": "98e75747d0b7c0c568bfb71263c3d8f970b3a374a6996087bc642be5cb09a1aa"
+    },
+    "minigrid/minigrid-3.3.0.dist-info/licenses/LICENSE": {
+      "bytes": 2507,
+      "sha256": "6c2915ffe9ac7ad36b26a36d03c2297ccc42a3dd914c902b28bfd5ff08c21b7c"
+    },
+    "minigrid/minigrid-3.3.0.dist-info/top_level.txt": {
+      "bytes": 9,
+      "sha256": "3c36766698bad7c7550f35ab7e6c6c0bae137a0420d26baff034a244f5434209"
+    },
+    "minigrid/minigrid/__init__.py": {
+      "bytes": 29267,
+      "sha256": "4ee9e4734f49d00f34e0678f76256954524cba92ac97fe182218298c2f40a3f0"
+    },
+    "minigrid/minigrid/benchmark.py": {
+      "bytes": 3430,
+      "sha256": "34ab84070b99c4a54439453d460f15358e377b6f318c801b2598eb96a46eac36"
+    },
+    "minigrid/minigrid/core/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "minigrid/minigrid/core/actions.py": {
+      "bytes": 367,
+      "sha256": "787274f08bc91a76dba83b322ff5ee8fdb8ea7843cb706a1b5371029ac234e28"
+    },
+    "minigrid/minigrid/core/constants.py": {
+      "bytes": 1241,
+      "sha256": "5e82c8765064461001b8a5e07b2c5f693ce65297418755a11d7917dacbd204ac"
+    },
+    "minigrid/minigrid/core/grid.py": {
+      "bytes": 9472,
+      "sha256": "e366703aea6cc9ff1843efa542fc64345fa462e83dfebc2f583bbc99e7d7eb20"
+    },
+    "minigrid/minigrid/core/mission.py": {
+      "bytes": 9084,
+      "sha256": "e70daf31b673f926168c53e1de503e0f6d10b815c48948a8f0d568889a0c7465"
+    },
+    "minigrid/minigrid/core/roomgrid.py": {
+      "bytes": 13059,
+      "sha256": "a6cebd1c2cec45ee61a1de21f53474b8660d33a5f642aa6916e8f522af30a3cf"
+    },
+    "minigrid/minigrid/core/world_object.py": {
+      "bytes": 8470,
+      "sha256": "369267ef7aac43d59294493cf9eb1d78f9d56f43525e9751de3c193226549b4a"
+    },
+    "minigrid/minigrid/envs/__init__.py": {
+      "bytes": 1236,
+      "sha256": "828c7b5dd9e59ec312490664e9a0fa772e23570bd4380b1bc6fdaf827a6faac8"
+    },
+    "minigrid/minigrid/envs/babyai/__init__.py": {
+      "bytes": 986,
+      "sha256": "2cc007345b761fa795df68dba392852db78ed1f1292b08f88b6bf153600ef950"
+    },
+    "minigrid/minigrid/envs/babyai/core/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "minigrid/minigrid/envs/babyai/core/levelgen.py": {
+      "bytes": 6834,
+      "sha256": "770ba6e62475137cf69214780a68966fe374177c3a3f2d83fae37845712f8e16"
+    },
+    "minigrid/minigrid/envs/babyai/core/roomgrid_level.py": {
+      "bytes": 9602,
+      "sha256": "e13b27552d30eab2859f9832ccfd8eb1fb9deac2e147b50da709d78e58e0043a"
+    },
+    "minigrid/minigrid/envs/babyai/core/verifier.py": {
+      "bytes": 17397,
+      "sha256": "3a4543cb1d6e9ee03a26e1b3823fa879fa062937077ace9385719abb2bb2d06d"
+    },
+    "minigrid/minigrid/envs/babyai/goto.py": {
+      "bytes": 23970,
+      "sha256": "d6f7a49bcd6b9ed7d394177f70c8e785915cfd140b31b75a6d2e643cb5b1f860"
+    },
+    "minigrid/minigrid/envs/babyai/open.py": {
+      "bytes": 12250,
+      "sha256": "3701b4281ba2bda35c40e0feeb1770e27efe77bc0aaeb9c3ddca28537fbef114"
+    },
+    "minigrid/minigrid/envs/babyai/other.py": {
+      "bytes": 12043,
+      "sha256": "dd63196f040c64f0f45a1a6981b5edf929777b6ecfef13f39fa7445794540ca1"
+    },
+    "minigrid/minigrid/envs/babyai/pickup.py": {
+      "bytes": 10601,
+      "sha256": "20a7838baf779ae27fb19255575b930c99d9ea7cd18d38f5dfbfee04244566fa"
+    },
+    "minigrid/minigrid/envs/babyai/putnext.py": {
+      "bytes": 6082,
+      "sha256": "34211243d46031b1903829658f445bc259bc088326860fbdd72776f4eba77744"
+    },
+    "minigrid/minigrid/envs/babyai/synth.py": {
+      "bytes": 14928,
+      "sha256": "06ce8bffa6a2b331af056e84cba2aeeafc7c589de190454b5a0f33eabaf66006"
+    },
+    "minigrid/minigrid/envs/babyai/unlock.py": {
+      "bytes": 13830,
+      "sha256": "4d62ebe5d4a9295ed7bb8c5261f01c6a6e22bd3be8f5a2adef0830e6493a5456"
+    },
+    "minigrid/minigrid/envs/blockedunlockpickup.py": {
+      "bytes": 3652,
+      "sha256": "bc25c6f066a3658b127fad0ed8a94e13b7e11ff5d90c977d6499c55e62600b3b"
+    },
+    "minigrid/minigrid/envs/crossing.py": {
+      "bytes": 7468,
+      "sha256": "0bd11311fd8218f95bbec8d2b09a2823fde78c08d245dd966ed0f8308f73119a"
+    },
+    "minigrid/minigrid/envs/distshift.py": {
+      "bytes": 3617,
+      "sha256": "7515be76a424db0c138bd5327a8cd43129ecaa79b8e71f6869bc3ce6bb5f0ddc"
+    },
+    "minigrid/minigrid/envs/doorkey.py": {
+      "bytes": 3368,
+      "sha256": "b2802d8e98e9c99d54a6bbf4c04d7047cb8e0c4a3150b186bba8f4defb20114c"
+    },
+    "minigrid/minigrid/envs/dynamicobstacles.py": {
+      "bytes": 5314,
+      "sha256": "8e21d19bea8248afe86dff0dc5bc4a94ca6a633f79ca7841a0c8f1d7609f6fc0"
+    },
+    "minigrid/minigrid/envs/empty.py": {
+      "bytes": 3487,
+      "sha256": "9daabf330a51023f5fe2a8884b9b6b26482ee489cbee68604712271e818e5ae6"
+    },
+    "minigrid/minigrid/envs/fetch.py": {
+      "bytes": 5406,
+      "sha256": "051afb13eea460bc0238e458239d887253c49a80459d0522523479fd776e1795"
+    },
+    "minigrid/minigrid/envs/fourrooms.py": {
+      "bytes": 3914,
+      "sha256": "5bd041f66bd3f716d487d2edaf1470d912b38bf44e3e5ff6df4dd3786db1a58d"
+    },
+    "minigrid/minigrid/envs/gotodoor.py": {
+      "bytes": 4831,
+      "sha256": "08b9f9fabd8e4bfe0ab8ac966ac392fd997e9bdd81da6a783180f2619c2a232f"
+    },
+    "minigrid/minigrid/envs/gotoobject.py": {
+      "bytes": 5172,
+      "sha256": "6018e7e494fbbe93ef181f57cab8962125fcd71d4eb953b464f502e1864fe48b"
+    },
+    "minigrid/minigrid/envs/keycorridor.py": {
+      "bytes": 4316,
+      "sha256": "9542b175a59921dcff0e4a8a3c38cfad86c1a217965f78c270c8e758df4c692e"
+    },
+    "minigrid/minigrid/envs/lavagap.py": {
+      "bytes": 4062,
+      "sha256": "ba673d149cab22c9b89705b2dc4e33442ae8cfe1c65c1ccb925c4c188529546d"
+    },
+    "minigrid/minigrid/envs/lockedroom.py": {
+      "bytes": 5799,
+      "sha256": "25569a60b737df29e8d94ba6b477ff77f756975f98dc38158627a655fcae54bc"
+    },
+    "minigrid/minigrid/envs/memory.py": {
+      "bytes": 5498,
+      "sha256": "d208b6b0cfb20a8ed00d55a0ea6012697f2a0da0e54e4da7d8378eb1da52df8c"
+    },
+    "minigrid/minigrid/envs/multiroom.py": {
+      "bytes": 9565,
+      "sha256": "d5bb0784d26d66f18f05078c5c0875c706a73aee48dabb3d178a784ba969c089"
+    },
+    "minigrid/minigrid/envs/obstructedmaze.py": {
+      "bytes": 8761,
+      "sha256": "6fd7b2a985fa83fcd9988c7c57bc8316fb489d7a777ad59443b1d0ce084feb3b"
+    },
+    "minigrid/minigrid/envs/obstructedmaze_v1.py": {
+      "bytes": 3252,
+      "sha256": "6bd2e9f0ae4ff934124673862e4eebf0bacd2235367b8c56fd2cdaa017b21ede"
+    },
+    "minigrid/minigrid/envs/playground.py": {
+      "bytes": 2890,
+      "sha256": "be546b1d7dfa6b99cb2cc7e6118e887fb928e43fad4ffdf237c10d693b6aabee"
+    },
+    "minigrid/minigrid/envs/putnear.py": {
+      "bytes": 6385,
+      "sha256": "84510b54873c3a276ea2f605fdbea4917fb5cdcb5fe1ab7ebd3a266f9a0121c4"
+    },
+    "minigrid/minigrid/envs/redbluedoors.py": {
+      "bytes": 4160,
+      "sha256": "2b9c14f7a839fc2106ed598d1a82265aa82e0554d7e6613e13f0d382413e36a6"
+    },
+    "minigrid/minigrid/envs/unlock.py": {
+      "bytes": 2739,
+      "sha256": "3ffb3a5d0d15205a9d44fb15af0cd34d98fe93ef93389d826abf1213a42486f4"
+    },
+    "minigrid/minigrid/envs/unlockpickup.py": {
+      "bytes": 3205,
+      "sha256": "2727f3cfca82eb5c18feaba240118432a76b0f9fbaff3ff51010f554b25ac240"
+    },
+    "minigrid/minigrid/envs/wfc/__init__.py": {
+      "bytes": 754,
+      "sha256": "676649a1a64fb4685f82f0a37f5c89b92e56ef85422acb13b71127a65b4ff1c5"
+    },
+    "minigrid/minigrid/envs/wfc/config.py": {
+      "bytes": 19047,
+      "sha256": "f2b812d2f0c03e8b785049b334973f5d64d4da391ad1c3e119ce578d6eb8789b"
+    },
+    "minigrid/minigrid/envs/wfc/graphtransforms.py": {
+      "bytes": 15310,
+      "sha256": "53666594949107163c2fe5933b07e46fba1e72ecdf09920ffb37106dc320673a"
+    },
+    "minigrid/minigrid/envs/wfc/wfcenv.py": {
+      "bytes": 9789,
+      "sha256": "f6ce881f6ab7f3fce089586e08587131c5155f9ae24bb78211f07c87fd982cfa"
+    },
+    "minigrid/minigrid/envs/wfc/wfclogic/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "minigrid/minigrid/envs/wfc/wfclogic/adjacency.py": {
+      "bytes": 2222,
+      "sha256": "d1ed6e22f619a8c0d05bf507543f9d594246fac375b73e5a33710dc538602824"
+    },
+    "minigrid/minigrid/envs/wfc/wfclogic/control.py": {
+      "bytes": 10271,
+      "sha256": "a410bae807849fb79c158326f8ed14206527e288e1cc77cf085df7127636f775"
+    },
+    "minigrid/minigrid/envs/wfc/wfclogic/patterns.py": {
+      "bytes": 6900,
+      "sha256": "142676346e084554068b146c9305efed8dc33b621e76cf86b006fb6e90109a52"
+    },
+    "minigrid/minigrid/envs/wfc/wfclogic/solver.py": {
+      "bytes": 19146,
+      "sha256": "0ad25e0365f676ebc83f523dd87415fab266a6868ca010e4565bdaf589821334"
+    },
+    "minigrid/minigrid/envs/wfc/wfclogic/tiles.py": {
+      "bytes": 2278,
+      "sha256": "1b69d10455681421f5c15b7a104ce12ce8f3eb09ebac479c2e6a48472fafe37f"
+    },
+    "minigrid/minigrid/envs/wfc/wfclogic/utilities.py": {
+      "bytes": 2957,
+      "sha256": "a064a5f3ffd33f66d03c04fd495f2de78fd0a34d56263f4cc9516c7d97aa5711"
+    },
+    "minigrid/minigrid/manual_control.py": {
+      "bytes": 3766,
+      "sha256": "7bf3213eeb94d51ed01707ea8570e16627641675a439215fcea49be07ffa5d12"
+    },
+    "minigrid/minigrid/minigrid_env.py": {
+      "bytes": 24860,
+      "sha256": "fdb7e43e4f0226675d894e73b2917df602bfc14231be61ef63773655064887ac"
+    },
+    "minigrid/minigrid/py.typed": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "minigrid/minigrid/utils/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "minigrid/minigrid/utils/baby_ai_bot.py": {
+      "bytes": 40208,
+      "sha256": "4d21d570f40c415db5bb750d5216e11f6cdff9cb3fd3c92390a2e2965cbd2b2e"
+    },
+    "minigrid/minigrid/utils/rendering.py": {
+      "bytes": 3049,
+      "sha256": "4ee8aecb0983154b7f40913cb9b908ec7ef29ec92f8ee5ce76a8a263ce244078"
+    },
+    "minigrid/minigrid/wrappers.py": {
+      "bytes": 32356,
+      "sha256": "dd8e4ee3fdc935fdf1d8e4a0f9b0f84e829d46f6ce5d99cf4db5a30076fce205"
+    },
+    "pygame/pygame/__briefcase/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pygame/pygame/__briefcase/pygame_ce.py": {
+      "bytes": 3034,
+      "sha256": "023fe153733f15a8212f44cfc3de7ed8ba4c6599b4b9a948921f84e7117145c3"
+    },
+    "pygame/pygame/__init__.py": {
+      "bytes": 13370,
+      "sha256": "38fbdbf37ac8b74ca5e312d8dbe2dea90ce988763159ce40ea62ab6465915683"
+    },
+    "pygame/pygame/__init__.pyi": {
+      "bytes": 22416,
+      "sha256": "659bcf16d442aaff7e968bc4bd3be5778cd799f369e47d04a4ed044d9635ca4d"
+    },
+    "pygame/pygame/__pyinstaller/__init__.py": {
+      "bytes": 72,
+      "sha256": "f9ce19a3c9d018a026f3073f2c3b1cc4cb4aef3aff6216704670bd08caee5011"
+    },
+    "pygame/pygame/__pyinstaller/hook-pygame.py": {
+      "bytes": 1369,
+      "sha256": "fc6d345922aaed6ed94d3d76d4d15ae292e7dbd02d39e46ee9837f6f0e7b3cfc"
+    },
+    "pygame/pygame/_camera.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 128401,
+      "sha256": "a005274e86a64445f7325a99fc900c372589a202d42b2f4f530ee7109a5879aa"
+    },
+    "pygame/pygame/_camera_opencv.py": {
+      "bytes": 4488,
+      "sha256": "168f91ae4fc08400900848c517799206fcfd3f9ad1ce3d75f6f9fd5e72026d7c"
+    },
+    "pygame/pygame/_data_classes.py": {
+      "bytes": 264,
+      "sha256": "f8faeaaad76af51ea16ca03cf13fabc24b5568d187f885e2d6dde36c02f98b6d"
+    },
+    "pygame/pygame/_debug.py": {
+      "bytes": 6015,
+      "sha256": "947a45ff28251f4bf46aa28bbe21bfdd8878a6361981290c09b6b373ce726228"
+    },
+    "pygame/pygame/_debug.pyi": {
+      "bytes": 298,
+      "sha256": "387ad3a4cd3af01ba838be83e068cdde71f99044dad999d98ee935129ee7d246"
+    },
+    "pygame/pygame/_freetype.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 137961,
+      "sha256": "fc8971e0a1e8663bcbd9913c178ea93d81cbaca664d24b7f316cc8f4ba6ee576"
+    },
+    "pygame/pygame/_render.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 63617,
+      "sha256": "778eefdcc679a782ef9c39a914b1759f839a73df8774afb737e68a0976546ebf"
+    },
+    "pygame/pygame/_render.pyi": {
+      "bytes": 4933,
+      "sha256": "90f830754dfeeae142cc9024aa49e3c32146a24d47aaaa0f17074b0bdc4f1d27"
+    },
+    "pygame/pygame/_sdl2/__init__.py": {
+      "bytes": 321,
+      "sha256": "ed2e588254e0a497360174bfddc7162dfad653e8d9e524b26c6e976b17eeb5bb"
+    },
+    "pygame/pygame/_sdl2/__init__.pyi": {
+      "bytes": 98,
+      "sha256": "7d64763fd7a97d8c3c17fc72c8c0685310d9c094c8ae88b312790dfde2dfdabc"
+    },
+    "pygame/pygame/_sdl2/audio.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 270673,
+      "sha256": "b0c78f9b48d195523d781032c5764b23a9f1c879aba23c58567df323ede62a06"
+    },
+    "pygame/pygame/_sdl2/audio.pyi": {
+      "bytes": 1351,
+      "sha256": "3f77f313be89827cd7fde631c25aef11ddc2b17f9bc126a5e58b1b5fd4dece57"
+    },
+    "pygame/pygame/_sdl2/controller.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 38577,
+      "sha256": "58b1aba9305f93f9121b743e3cca9672d43309efa5ed257ce04f1da3cc8669ac"
+    },
+    "pygame/pygame/_sdl2/controller.pyi": {
+      "bytes": 1167,
+      "sha256": "30a9ec4185da899b5a1db19514d2c35ca6575446902f098e3b5ac5fc8ad512d6"
+    },
+    "pygame/pygame/_sdl2/controller_old.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 159769,
+      "sha256": "4b6e81fa2980dd3373ba999ac9ea53125c0499cc920358b951554e110c9466bc"
+    },
+    "pygame/pygame/_sdl2/controller_old.pyi": {
+      "bytes": 1155,
+      "sha256": "64b1a89cda892483e4328fcc871ee8f3fb83cefc61154c5e70b3a5b1b599a53d"
+    },
+    "pygame/pygame/_sdl2/mixer.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 245945,
+      "sha256": "ec00dfd70cbf05a1f1a70b9dd8a01c476679c4626b174e5d3396d7e8ca739378"
+    },
+    "pygame/pygame/_sdl2/sdl2.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 80649,
+      "sha256": "2f1ba1c5b3387d68530cf3520f9e7a0997b2c7fb2c8ea00138d028a5b7518b4a"
+    },
+    "pygame/pygame/_sdl2/sdl2.pyi": {
+      "bytes": 306,
+      "sha256": "b9637f8903dc9e3039a9ff5f74ed068d341e16416d908be71c29c6e1af5201d5"
+    },
+    "pygame/pygame/_sdl2/touch.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 25649,
+      "sha256": "bcd8fb9e9c0d380516c8d0635ecc313f150b3681d6b322e158eb1d5c6cf0a4ca"
+    },
+    "pygame/pygame/_sdl2/touch.pyi": {
+      "bytes": 314,
+      "sha256": "ed4b17ae5ab5b64349b801aa8278b130de119b387802d73a1c66051002cbc302"
+    },
+    "pygame/pygame/_sdl2/video.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 324689,
+      "sha256": "514aac75a57cc4efb891cef634e104b57d84ce12157614d226c75fdf85a7d02b"
+    },
+    "pygame/pygame/_sdl2/video.pyi": {
+      "bytes": 4924,
+      "sha256": "f1b624df99c2f990ae83e348af7a35f2f0227c0227768bf11edbdfccaee9c0ea"
+    },
+    "pygame/pygame/_sdl2/window.py": {
+      "bytes": 61,
+      "sha256": "a323507c8082c909bc73152ca790395cd700ad166dae2409590d15fdd74d0a6a"
+    },
+    "pygame/pygame/_sdl2/window.pyi": {
+      "bytes": 48,
+      "sha256": "87fba507aad07c4cf9b394cfd16ad11a4c52519e23c271d205450a417ddbb01a"
+    },
+    "pygame/pygame/_sprite.py": {
+      "bytes": 539,
+      "sha256": "fe76ba102a9e1dcbee16df8fc74d9e9b41afc17bcd192a118d67b438c9fe950b"
+    },
+    "pygame/pygame/base.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 63545,
+      "sha256": "306990c0d7ef3d1aca834d060af3d5763a8d2631cdf67389f7fa5cf5d9e850ea"
+    },
+    "pygame/pygame/base.pyi": {
+      "bytes": 633,
+      "sha256": "a024b2c47ab8982f5d7baa649fc8e978fad8c93b0906e382fe317c6868db3026"
+    },
+    "pygame/pygame/bufferproxy.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 28672,
+      "sha256": "fc8e64888bded9c22742aa22f9952e6b3cc686e9b8ea6402975c7f3a2e06104f"
+    },
+    "pygame/pygame/bufferproxy.pyi": {
+      "bytes": 864,
+      "sha256": "bbb437342c77eeb06c1e72d09969747edd5e81773fa99b6db1bf8d04d3da492a"
+    },
+    "pygame/pygame/camera.py": {
+      "bytes": 4702,
+      "sha256": "45d2afdbc6dc38f76a816512c0411ca52b6aabc9fffd26dfd3ebff068367f326"
+    },
+    "pygame/pygame/camera.pyi": {
+      "bytes": 1709,
+      "sha256": "dbc54b83874fbc8c2826a23e02ae6827f197269b10cdc8b5c47ad60ea165ef66"
+    },
+    "pygame/pygame/color.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 71505,
+      "sha256": "79b7590c17178bc910e339a011c444f71f0dfc9eb5cc93e131e178eee596627c"
+    },
+    "pygame/pygame/color.pyi": {
+      "bytes": 17575,
+      "sha256": "dfd897666b307cfead9ac65215668a355fa7bb3d8a9595721ca787bca5e34d7d"
+    },
+    "pygame/pygame/colordict.py": {
+      "bytes": 25768,
+      "sha256": "b7b6d494754b9705594408b5f7cf00c6bc25aca3e031ee07ca4eccf18f67f23a"
+    },
+    "pygame/pygame/constants.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 77904,
+      "sha256": "2a8fbf6d9c6dba1c14ad85c17efc57941a4227cfbd14627a262561492a4831a3"
+    },
+    "pygame/pygame/constants.pyi": {
+      "bytes": 22644,
+      "sha256": "d34b39be5bb349a09653d8254f137d7197cfe69d0156a68ebb4604b1a67d161e"
+    },
+    "pygame/pygame/cursors.py": {
+      "bytes": 23977,
+      "sha256": "2814785c5e17ca0bdddbe609a72270c4a124040c6f8cdaa5fa0ad579f22e328a"
+    },
+    "pygame/pygame/cursors.pyi": {
+      "bytes": 2015,
+      "sha256": "cc50ece0bf0292af00676dcfcababf502848ebe5eb87aa5e13e475edfefc284b"
+    },
+    "pygame/pygame/display.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 85537,
+      "sha256": "4d5a63ad171cfbefe4ee8f86651ca9d90dff600b3f500b01abc6e4f8fd9f44e2"
+    },
+    "pygame/pygame/display.pyi": {
+      "bytes": 35558,
+      "sha256": "13cd6dbe2451e5213f7d20f71b780f0b482826b3cd16b8883263e8e7f4141d9d"
+    },
+    "pygame/pygame/draw.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 107809,
+      "sha256": "f97c72c8cd21e55f0604b3ce299df69128e7f8e29c0c8280480418c2fc4d01ad"
+    },
+    "pygame/pygame/draw.pyi": {
+      "bytes": 25277,
+      "sha256": "3d76592b36e38e4a6cbc9a7c6210846b6aefa577c067d0508ab4e05da6dd2a74"
+    },
+    "pygame/pygame/event.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 79953,
+      "sha256": "7b17c2224c70919976c50849835535ea9ffebdfe52f23d07f895661a99bf285c"
+    },
+    "pygame/pygame/event.pyi": {
+      "bytes": 1842,
+      "sha256": "2dc21be5d9fff2bd7f26d93a300aed67ddf0cf09adc3159abf572eae2c9238fc"
+    },
+    "pygame/pygame/font.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 55465,
+      "sha256": "22cbddb11c850a1f6f88d96f65c73dd0808939381112f549088562dd2acc7d1e"
+    },
+    "pygame/pygame/font.pyi": {
+      "bytes": 11977,
+      "sha256": "0ef52becebf2eea7f090884447610b1c7cea93c6b624e6dc18737dcaf28f2d92"
+    },
+    "pygame/pygame/freesansbold.ttf": {
+      "bytes": 98600,
+      "sha256": "bf9251269f11e4b35582a99376096deee3d0c4973a459cbd97b0bebc01f440ad"
+    },
+    "pygame/pygame/freetype.py": {
+      "bytes": 2225,
+      "sha256": "610ded61e1fefc32ea2a0de3c8331827924d8b724199dd2e73e1134983368091"
+    },
+    "pygame/pygame/freetype.pyi": {
+      "bytes": 6214,
+      "sha256": "85dfc4002579139a636380506150dca760716f763be5ad40959e3b3f33c11f8d"
+    },
+    "pygame/pygame/ftfont.py": {
+      "bytes": 7217,
+      "sha256": "679b6c4233d03b9704afb76e1bfd8969321d27cd661063ebbc81e41301f486d0"
+    },
+    "pygame/pygame/geometry.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 57336,
+      "sha256": "140b1c566c99612ddf80537366e8ac97890eadbe80828f34c6824473658296c7"
+    },
+    "pygame/pygame/geometry.pyi": {
+      "bytes": 6812,
+      "sha256": "ef120e97f2772d826d122e5fc3530264b0fd7cefcf21f0fcfcbc7cb8faab8a02"
+    },
+    "pygame/pygame/gfxdraw.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 103689,
+      "sha256": "a4a85efd7dd8ac4029fc5908b8cfb7d59db08db864f2bc82f63a891f4c0ee3f9"
+    },
+    "pygame/pygame/gfxdraw.pyi": {
+      "bytes": 2540,
+      "sha256": "383c3b57ee6c3bf643429ed7a031057eea89bc8ffa5fb23981275023d6826506"
+    },
+    "pygame/pygame/image.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 58929,
+      "sha256": "28a6247f9401ec999e9858d14ab4e7295fe5a3c9fc010832471a1837f2fececc"
+    },
+    "pygame/pygame/image.pyi": {
+      "bytes": 16199,
+      "sha256": "626d377a5a8ce449a829860923492c81f38ca85e857d29d02f4f119ebae72e5b"
+    },
+    "pygame/pygame/imageext.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 30041,
+      "sha256": "7ced9775a293cfcf6cfe0bc76672875288b0eb6395e988155313bc6604df528b"
+    },
+    "pygame/pygame/joystick.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 42529,
+      "sha256": "04e87c095cc5eb237ce296a1bb273e01b29a6bca402e0cdd0ea85564917a1939"
+    },
+    "pygame/pygame/joystick.pyi": {
+      "bytes": 1674,
+      "sha256": "b6fe723f8d003aea9c8a7ef328f200777ad8a29ee1d6b983d2cf343d4a8c814f"
+    },
+    "pygame/pygame/key.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 38201,
+      "sha256": "107161b00f033737b71677fc5ed4b4854501e900a086294e9b2af25dbf6e67e7"
+    },
+    "pygame/pygame/key.pyi": {
+      "bytes": 17609,
+      "sha256": "694a4fe797ba005f722bec55352468bf9ec0b2e5d1197c6b1a859a929525187f"
+    },
+    "pygame/pygame/locals.py": {
+      "bytes": 1221,
+      "sha256": "7a6fc13d5522b5190e354971699f2a6c95feaa40e08cbf67923d06aa53abbc6b"
+    },
+    "pygame/pygame/locals.pyi": {
+      "bytes": 22692,
+      "sha256": "50c312606eb4bf0af4a80d96e445af7b69252fccbef2214af6f53e87b3794297"
+    },
+    "pygame/pygame/macosx.py": {
+      "bytes": 329,
+      "sha256": "3998f400df18a2b8d31a8e9ff92cf63366e38d78a4b8a3f9c9430a924e74688d"
+    },
+    "pygame/pygame/mask.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 83425,
+      "sha256": "879dd2e4d326883c6c3350d39e3474f645e0a3808aa726db444ee82bea6f37cb"
+    },
+    "pygame/pygame/mask.pyi": {
+      "bytes": 24776,
+      "sha256": "09218ce8076ecf8fde385afee5693e61b867cf2ea7bd578b5f512b87c17aa71c"
+    },
+    "pygame/pygame/math.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 105904,
+      "sha256": "58acfd63f23ca584d31ff569b73171b1a66d4ad6d062d7219d643bac83cd0027"
+    },
+    "pygame/pygame/math.pyi": {
+      "bytes": 17208,
+      "sha256": "a87be022bc7c6c333ec4b15931393a2d26545d559c8f30b162378142213890f4"
+    },
+    "pygame/pygame/midi.py": {
+      "bytes": 24343,
+      "sha256": "f61df2e12f08864292a5c838d6afd28564427585caf6d9d4c498d6289ee8aaf2"
+    },
+    "pygame/pygame/midi.pyi": {
+      "bytes": 2179,
+      "sha256": "ed1f100e46571d2dc2137c45383b463d41a0f98c3e5eb1236b440a296aa09c44"
+    },
+    "pygame/pygame/mixer.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 72041,
+      "sha256": "6d258d61a152cb4f5eec518caba206d58aa7f7c9a5b37cbf113894a5bfd201de"
+    },
+    "pygame/pygame/mixer.pyi": {
+      "bytes": 3528,
+      "sha256": "1fa419279b40340f9cea68d2f33988fe31a762cb922d6dec1088c3dc6bb45b94"
+    },
+    "pygame/pygame/mixer_music.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 38529,
+      "sha256": "0a49151e67b91ccfad3485d614a54bb74653563fb55b1058a658b48852589fd1"
+    },
+    "pygame/pygame/mixer_music.pyi": {
+      "bytes": 965,
+      "sha256": "82d51387d5ca77bc5537cde77784e93a3f0aa1310cf2348b2585459b10e5a324"
+    },
+    "pygame/pygame/mouse.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 34329,
+      "sha256": "4777b3e0fdf7bcae9e9821afea87ca80c2c2440f3f0d24eb77c24eb007285158"
+    },
+    "pygame/pygame/mouse.pyi": {
+      "bytes": 11718,
+      "sha256": "cf62064c6c8ae2741a29fa29ed3d7ee3ba9133858aa4cbe77b2a69de94771ce4"
+    },
+    "pygame/pygame/newbuffer.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 29848,
+      "sha256": "826445b5e9ced5e23e26a775cead065ce10f5ce3081935ff86f2b084f3aa7ae2"
+    },
+    "pygame/pygame/pixelarray.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 67361,
+      "sha256": "6ca3e007cc78f64dd102077e89ad9d788bad63f2736fba52a90b652940a218dc"
+    },
+    "pygame/pygame/pixelarray.pyi": {
+      "bytes": 3712,
+      "sha256": "d83cae7394f3a558fc4389c9cf4e12e332d6de56a165681938e2a8674e2f8796"
+    },
+    "pygame/pygame/pixelcopy.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 46265,
+      "sha256": "8d2e6d72537f86c6032b538cbff225f69123be6fb6ea43ff2c94ea8adcab7da4"
+    },
+    "pygame/pygame/pixelcopy.pyi": {
+      "bytes": 4394,
+      "sha256": "93a1c787e5ba1692e4d3809dc9ba36a0b38dbb80652c1d05bcb642502841ff34"
+    },
+    "pygame/pygame/pkgdata.py": {
+      "bytes": 1770,
+      "sha256": "c44fda10cde713fdf07b39f2a1143bc2ceaa1aa0478229608833becbc3ab8a50"
+    },
+    "pygame/pygame/py.typed": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pygame/pygame/pygame_icon.bmp": {
+      "bytes": 630,
+      "sha256": "4f09dbcbc9efe073211a46b8f67fb8ec23ec783bf0ad22d9d25d68f54d816f9b"
+    },
+    "pygame/pygame/pypm.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 163577,
+      "sha256": "6c7414687ac139276f4621fc71069e2c20456024ade4601b6fce2f99285971b0"
+    },
+    "pygame/pygame/rect.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 124657,
+      "sha256": "b8fcf3c82f7ba9928d4abf393dd00c2942e37733424adf2e3c78b1a95f3f737c"
+    },
+    "pygame/pygame/rect.pyi": {
+      "bytes": 9999,
+      "sha256": "e3f22c4fa9745bd984b162a1e6a386ffddd313b2e9e4fba0c0f75ffff8148062"
+    },
+    "pygame/pygame/rwobject.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 34377,
+      "sha256": "c2e4f3c170a4be2d13ee667a97417262d5de175c0383d1b00c5833e5c273b68a"
+    },
+    "pygame/pygame/rwobject.pyi": {
+      "bytes": 518,
+      "sha256": "26b7e1d2fed93ed59e0223fcf381b98a33b85520c7a4d1ede5f91dc49bdb4fc1"
+    },
+    "pygame/pygame/scrap.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 29937,
+      "sha256": "5ce814d673ac5318e30b717a47f6ccb075d92be367e6b5b1eeaec4e2434e201f"
+    },
+    "pygame/pygame/scrap.pyi": {
+      "bytes": 2804,
+      "sha256": "fae4e7a6873f036d75232fa388068aba2cc715f42544c69fc80af1cf7893edd0"
+    },
+    "pygame/pygame/sndarray.py": {
+      "bytes": 4084,
+      "sha256": "c68d83a39d6676c25276bae91890c350afdc145bd6814b97f96aa76d7504eec7"
+    },
+    "pygame/pygame/sndarray.pyi": {
+      "bytes": 3155,
+      "sha256": "84332cd3fc3fa043c060d567de4b79e855d14bc597f8c6d81a2e175e9106fe89"
+    },
+    "pygame/pygame/sprite.py": {
+      "bytes": 62133,
+      "sha256": "e04fe1c00f787494a2f09617c00392ae344ede1acbed5a5e90b96ea0cf0c498f"
+    },
+    "pygame/pygame/sprite.pyi": {
+      "bytes": 7606,
+      "sha256": "ba4d768eeafc05d1409ec6cf71d2cfee4a23e90d0ed193ee2aa3dc73a46aba72"
+    },
+    "pygame/pygame/surface.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 331809,
+      "sha256": "2ff1437d226644786c060f44406eb072f7694f18dd8f4663c8d89cbc69056cfd"
+    },
+    "pygame/pygame/surface.pyi": {
+      "bytes": 44551,
+      "sha256": "f1f926eb71b62df22d0eb9a0956c7d71ccc9f3fd3bb88b7cecf503f25705f7ac"
+    },
+    "pygame/pygame/surfarray.py": {
+      "bytes": 14967,
+      "sha256": "d13632e29b7718e707dbc605a28b8e7b3744cf95856f9257e638824a2b83606e"
+    },
+    "pygame/pygame/surfarray.pyi": {
+      "bytes": 1884,
+      "sha256": "b45317746b603ff7ae619cf02fddc98e6659add37813695e682a493cde912ca0"
+    },
+    "pygame/pygame/surflock.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 25625,
+      "sha256": "4132f8eb838c245fac06d2921245206bc688d841a908dbd55ae78d8525597951"
+    },
+    "pygame/pygame/surflock.pyi": {
+      "bytes": 122,
+      "sha256": "a7a1c57a34ef1f0d87c5250e0f8bd6f47a2500d45fbc61e300375187adec90a4"
+    },
+    "pygame/pygame/sysfont.py": {
+      "bytes": 17516,
+      "sha256": "b55327ea5558a7659d85278a515a6ade976cc5e2bac9bc95b794d3bbc2a9443e"
+    },
+    "pygame/pygame/system.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 29953,
+      "sha256": "b1a227d948011d62b7109f30d8b66c51564ec59afe12a7c2a941b8a9efdf0732"
+    },
+    "pygame/pygame/system.pyi": {
+      "bytes": 7128,
+      "sha256": "b406213eb85c5c027d42f10ad76cd22e16035ed26a34b2816b2fea440581d312"
+    },
+    "pygame/pygame/time.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 38289,
+      "sha256": "27f215568195119c25b35cc9b807e589883ed1b11ddfe5edfe409daf32e2d8c9"
+    },
+    "pygame/pygame/time.pyi": {
+      "bytes": 5910,
+      "sha256": "e3548f00e6d2e80eb6cb77df38ba9429acd6c0afb10abfb0efaec5ba7e81d0aa"
+    },
+    "pygame/pygame/transform.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 124937,
+      "sha256": "cbddfea3aea1303aed751731092f61c35c155ae594f7692709c98f8f0153c1c0"
+    },
+    "pygame/pygame/transform.pyi": {
+      "bytes": 19897,
+      "sha256": "975e8179cfc1d201e0f68bfb2f2384413a4cfee411acfabe791d3510e28e3855"
+    },
+    "pygame/pygame/typing.py": {
+      "bytes": 2049,
+      "sha256": "aa8103786e37f0a324611bbc220d95a8a521b3dca774a81ef2fcda6adf0caf05"
+    },
+    "pygame/pygame/typing.pyi": {
+      "bytes": 2049,
+      "sha256": "aa8103786e37f0a324611bbc220d95a8a521b3dca774a81ef2fcda6adf0caf05"
+    },
+    "pygame/pygame/version.py": {
+      "bytes": 2436,
+      "sha256": "5db4786ea2b2ef7be70f97ef83c4de7d71a1413b3fe70b8095eee3569ed708b0"
+    },
+    "pygame/pygame/version.pyi": {
+      "bytes": 646,
+      "sha256": "40c27349817d4883158df6d10581c0f68dcb54d7185f4c8b70bb4e039a029ff2"
+    },
+    "pygame/pygame/window.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 63953,
+      "sha256": "f0b62a78b0b2c8963efc0a0f21f704837cfd1ff538c566af7637cdcc6639097b"
+    },
+    "pygame/pygame/window.pyi": {
+      "bytes": 18313,
+      "sha256": "d9b7bfce2211dd0913579898764247d8cb4f5ebdb1ef2267cface8e27e6f06ae"
+    },
+    "pygame/pygame_ce-2.5.9.dist-info/METADATA": {
+      "bytes": 10992,
+      "sha256": "6a022a902857b500a94164168d5d5b75e15f7ebf4845778a8a5deb60062c0ea6"
+    },
+    "pygame/pygame_ce-2.5.9.dist-info/RECORD": {
+      "bytes": 50405,
+      "sha256": "0f3e662888e97e9ca770a734ef8fd28860ae0417d646b573903dc7a233421c5c"
+    },
+    "pygame/pygame_ce-2.5.9.dist-info/WHEEL": {
+      "bytes": 137,
+      "sha256": "dea2037170a4e7bec05e22b7a4389f3be804f54fcc61660682d0fbf202dadbf5"
+    },
+    "pygame/pygame_ce-2.5.9.dist-info/entry_points.txt": {
+      "bytes": 150,
+      "sha256": "dd80fbb2648eb2146c2a7b74bd61f4b63326d555e15a656509724e331765d554"
+    },
+    "pygame/pygame_ce.libs/libFLAC-e7027ec5.so.14.0.0": {
+      "bytes": 443905,
+      "sha256": "d51e7a815bdb9afcab407dde40e3725048b1da3ddfdb53182109419b1dc1da74"
+    },
+    "pygame/pygame_ce.libs/libSDL2-2-50d19f93.0.so.0.3200.10": {
+      "bytes": 2220241,
+      "sha256": "c06b44ea9167ca40fc48e641a613eb63b45729b1ecb2fc9a0dfa107086269f56"
+    },
+    "pygame/pygame_ce.libs/libSDL2_image-2-8d9ce0af.0.so.0.800.13": {
+      "bytes": 163089,
+      "sha256": "1531861fc9bdcb6a5bdec77e03612de77dbb1c5cd2455081ba81a449ebb55a16"
+    },
+    "pygame/pygame_ce.libs/libSDL2_mixer-2-481b7319.0.so.0.900.0": {
+      "bytes": 251169,
+      "sha256": "10b22eb51aa926a5607624907a686af093df23461bc932932ba89a6edac52211"
+    },
+    "pygame/pygame_ce.libs/libSDL2_ttf-2-284e37d6.0.so.0.2500.0": {
+      "bytes": 105521,
+      "sha256": "6ff0d9264afa210d84f76511a75670ccc453189d69916760282bab1816b2c7c6"
+    },
+    "pygame/pygame_ce.libs/libasound-2b3a3662.so.2.0.0": {
+      "bytes": 1199353,
+      "sha256": "4b1a17722a6edcbd3ef740bae149f3b4441a26d8f8b8e519c997e087a5b2fa49"
+    },
+    "pygame/pygame_ce.libs/libbrotlicommon-c828db13.so.1.2.1": {
+      "bytes": 144001,
+      "sha256": "8dd311b83376f742fed9a776b0ba8ab5907f6b8993069f0111e5ffff4e022bab"
+    },
+    "pygame/pygame_ce.libs/libbrotlidec-7b81e23f.so.1.2.1": {
+      "bytes": 66457,
+      "sha256": "faa83276762d17a7edbed6506c279ba59f3a02dad413c96e26ab4fe0295c3b91"
+    },
+    "pygame/pygame_ce.libs/libfluidsynth-c9041a6a.so.3.6.2": {
+      "bytes": 1350785,
+      "sha256": "ce79f45d8371bedf8c25b22e4bbdc14471c2aa36bcf307298d3624b3de04f9bc"
+    },
+    "pygame/pygame_ce.libs/libfreetype-c5cf1f3c.so.6.20.7": {
+      "bytes": 926921,
+      "sha256": "b70193aae84a86518d9752f6d8ed5d171bd952a2b25367ca01568933bc325ba9"
+    },
+    "pygame/pygame_ce.libs/libharfbuzz-9d51085f.so.0.61510.0": {
+      "bytes": 2015265,
+      "sha256": "68001e5ea502f74ab5a838c7574fb632bf497db7315ddd9e4485a0fc38227832"
+    },
+    "pygame/pygame_ce.libs/libjpeg-93d0ffe5.so.62.4.0": {
+      "bytes": 816817,
+      "sha256": "446193f06145664c2ec45b1cfbdcc414d792593ae22eb26fb2d0659060b83bb3"
+    },
+    "pygame/pygame_ce.libs/libmpg123-8b3c3c9e.so.0.49.4": {
+      "bytes": 389705,
+      "sha256": "69162fc3f2f9da7377197b75ccaa1fb7667aa04476e35c2a3283cdf252d34799"
+    },
+    "pygame/pygame_ce.libs/libogg-15db22d2.so.0.8.6": {
+      "bytes": 47145,
+      "sha256": "44d9a014d6e023ae3aec95e9a511de526d7f1ffdf2b7a7693a58c640db19dd30"
+    },
+    "pygame/pygame_ce.libs/libopus-ddd6afb9.so.0.11.1": {
+      "bytes": 417001,
+      "sha256": "1f406b3cef6a8d921a9cd0de41a186ca06ab16d56a26161489b75bb56e25b174"
+    },
+    "pygame/pygame_ce.libs/libopusfile-96d7a9c0.so.0.4.5": {
+      "bytes": 63193,
+      "sha256": "7b498bdbbc2ea7862ee3b27caed1b19898af32e689b3581d457bddcb2d5ba062"
+    },
+    "pygame/pygame_ce.libs/libpng16-8f201a7b.so.16.59.0": {
+      "bytes": 278001,
+      "sha256": "dc9b7a3e67eda177368f129a93cfa5e774ab3974a5ee7c842e41f08c445a8772"
+    },
+    "pygame/pygame_ce.libs/libportmidi-8a3ff27a.so.2.0.7": {
+      "bytes": 56049,
+      "sha256": "3919f03b5fb7452efa0c730e0749daa7f5be4b35d4d48a73c254f212c217bb2d"
+    },
+    "pygame/pygame_ce.libs/libsharpyuv-f86ac02c.so.0.1.2": {
+      "bytes": 29833,
+      "sha256": "8d27d6a11ff0e5185770258f2a344ccd62601d71adfa1d616a62536c7c8313e3"
+    },
+    "pygame/pygame_ce.libs/libsndfile-b31f7dcd.so.1.0.37": {
+      "bytes": 646945,
+      "sha256": "91b8b4c645fb1334f4d2d9affda18ba04d414e23f225872d5a0e51691d5495b1"
+    },
+    "pygame/pygame_ce.libs/libtiff-9370c332.so.6.3.0": {
+      "bytes": 639881,
+      "sha256": "e69035661648de5be76902fb0ec3730925eced9a635143e3131ac1dfea7fdb4e"
+    },
+    "pygame/pygame_ce.libs/libvorbis-3d07e502.so.0.4.9": {
+      "bytes": 248473,
+      "sha256": "b9b16a6c1855540bdead1eb44af02be9d1439d350c919cac685f7452c83bc411"
+    },
+    "pygame/pygame_ce.libs/libvorbisenc-263afe1b.so.2.0.12": {
+      "bytes": 709089,
+      "sha256": "618e8b9f9d6df9c204ae89259c8f4e675490d254ca52de9c06ae8a344538c9e3"
+    },
+    "pygame/pygame_ce.libs/libvorbisfile-07b6198b.so.3.3.8": {
+      "bytes": 54937,
+      "sha256": "d3dbbc6c683d871c198662f471a21826d2b4818e6308fa93f18e4926cb21adcc"
+    },
+    "pygame/pygame_ce.libs/libwavpack-59f0eb24.so.1.2.8": {
+      "bytes": 211849,
+      "sha256": "969b198f67d96c01ebeb021348ff81c8aba69e2c2d0d78d00ca0b0e526ada66f"
+    },
+    "pygame/pygame_ce.libs/libwebp-0c3b7151.so.7.2.0": {
+      "bytes": 419953,
+      "sha256": "1be063ab448a6797c5f22c615b211614db24848a9c79ddc8d9ccfdac9a17e805"
+    },
+    "pygame/pygame_ce.libs/libwebpdemux-cecf59a9.so.2.0.17": {
+      "bytes": 33649,
+      "sha256": "088c7d452765e0ea3859232d616f21868ae6fbea1eab00441e4e778af03d3bfc"
+    },
+    "pygame/pygame_ce.libs/libxmp-7107edfb.so.4.7.4": {
+      "bytes": 776241,
+      "sha256": "eccf73031a95c4b7e86b4f4791bd111c2f0607b0ba7b2450b92833cfd8582aff"
+    }
+  },
+  "system": {
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+      "bytes": 225672,
+      "sha256": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5"
+    },
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "bytes": 1995216,
+      "sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde"
+    },
+    "/usr/lib/x86_64-linux-gnu/libdl.so.2": {
+      "bytes": 14408,
+      "sha256": "295fa521a03cd2faa99974f378c9e23dd622021ec7d32bcad4f8ea61aec8a872"
+    },
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+      "bytes": 182856,
+      "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "bytes": 977112,
+      "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+    },
+    "/usr/lib/x86_64-linux-gnu/libpthread.so.0": {
+      "bytes": 14408,
+      "sha256": "85e21f7dba0394411d00959176fd18b470e575b0b05f1f4f41e5636802ce0500"
+    },
+    "/usr/lib/x86_64-linux-gnu/librt.so.1": {
+      "bytes": 14552,
+      "sha256": "7b7b84d1aedda0e0b2bdfc68844362782132180b8f02be1300e21e77572e514b"
+    },
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": {
+      "bytes": 2497768,
+      "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+    },
+    "/usr/lib/x86_64-linux-gnu/libz.so.1.3.1": {
+      "bytes": 125376,
+      "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd"
+    }
+  }
+}
