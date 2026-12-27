@@ -705,8 +705,8 @@ def run():
     l=t.l
     c=next((r for r in l.consumed if r[0]=="C"),None)
     d=next((r for r in l.consumed if r[0]=="D" and r[1]=="B"),None)
-    actual_changed=any(e["changed"] and e["actual_recomputed"] and "C" in e["native_center"][1]
-                       and "C" not in e["committed_center"][1] for e in t.b_sense_changes)
+    actual_changed=any(e["changed"] and e["actual_recomputed"] and e["native_center"][1]==("C",)
+                       and e["committed_center"][1]==("D",) for e in t.b_sense_changes)
     later_overlap=bool(c and d and any(e["overlap"] and c[2]<e["actual_tick"]<d[2] for e in t.overlaps))
     positive=bool(c and c[1]=="A" and d and actual_changed and later_overlap)
     emit_bounded(dict(kind="summary",result="E72_EMBODIED_UNIT_COMPLETE_PENDING_EXTERNAL_AUDIT",
