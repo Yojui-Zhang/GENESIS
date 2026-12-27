@@ -109,3 +109,5 @@ E33 單次限定工程修正已完成且不得再試；E38/E40 是長程計劃�
 5. **E26 規模效能：條件延期。** 有真大場景和測得瓶頸才優化，不先build scheduler/量子/渲染。
 
 既有 02 依使用者11:39指示不新增派工、不例行查核、不重複；原指派自行交付。正式 P1、J2、實庫、A–C 與 main 不動。所有未來 freeze 除 manifest 外，逐一以 AST/字面值對照硬編碼 digest 精確64hex和實際來源/wheel/member bytes，避免E33的審查疏漏。禁止先跑／import測試、擅自重試；原件與負結果保留。
+
+- **E70 預登記／NOT RUN：** [有限持續世界 session](https://github.com/Yojui-Zhang/GENESIS/blob/745f4bde54fc30593ded3cc3b95db512eff49d6a/research/rd01/native_session/PREREG.md)。新一個24真步上限/兩位獨立個體/三材質/有限Q14，當前合法四向感測、自主選擇、實際 native 解算/資源/死亡/回收，advance(8)及純status而非預設行為。三方反審另案 route-memory paper DEFER：真路徑可達但最近16步已辨識根，強簡單法tie；無自然所需共同返程，不強造見證。目標實用有限world loop，找自然決策缺口，未驗收認知。E71 只在E70真正觀察到可改變後續行動且強基準不足的缺口後預登；E72 長期歷史/路徑如有真任務源再開，不新增無意義實驗。
