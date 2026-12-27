@@ -1,0 +1,2 @@
+# E64 exact freeze — NOT RUN
+Original remote prereg f7b2fb258827e4132960f657b405d1913d293d8f and candidate2406843905ec9ea1a6ea8506539a7b3f56474554 verified; three independent exact static GO +root, no candidate/native run/import. SOURCE_SHA256 includes 123 full selected sources. Only after remote freeze confirmed, one project-free preflight followed by at most one fixed native cohort if preflight passes, then full raw independent audits and separate result/original custody. No changed law, scores, thresholds, main/formal/HOLD or redo.
