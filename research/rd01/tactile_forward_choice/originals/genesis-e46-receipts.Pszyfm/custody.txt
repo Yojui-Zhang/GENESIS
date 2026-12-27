@@ -1,0 +1,8 @@
+freeze=0ab607a546f6de569c1214b368f6fc298b30cdff
+remote_verified=0ab607a546f6de569c1214b368f6fc298b30cdff
+start_ns=1798365996712621571
+end_ns=1798365997765536192
+outer_elapsed_ns=1052914621
+exit=0
+UTC=2026-12-27T10:06:37Z
+command=taskset -c 0 timeout -s KILL 25s prlimit --core=0:0 --fsize=524288:524288 -- bash research/rd01/tactile_forward_choice/run_batch.sh OUT
