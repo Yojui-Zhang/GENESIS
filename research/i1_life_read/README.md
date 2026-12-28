@@ -129,3 +129,22 @@ A 的 112 次選擇中，符合條件的 14 步為 E120 根 0 的 1、5、20、2
 | 15、16 | 僅 W，15 已支付、16 後無回條 | 下次到期 18 未觀測，不能判活或死 |
 
 A 在這兩條規則間無分歧，B 共六筆分歧候選（含第 9 步兩筆），合為五種本人前史，僅一種有兩臂。等待規則只讀當前感測、存量與期限，已能產生差異。此來源可作期限決策的工程基準，不能用作反覆經驗修正證據。既有成對根分歧後不會自動再形成相同完整前史。若要取得第二次決策對照，需在另一個真實可選時點就地保存共同前綴，再從該處獨立比較，不要求分歧後的兩段私史重新相同。兩個時點若同根，仍不可當作兩個獨立泛化樣本。
+
+### 2026-12-29 · 第二次自然選擇的分支可行性
+
+**不放行。** 本次僅讀 Git 物件、解析欄位與重算摘要，未匯入研究分支程式、執行物理、還原舊會話或重跑 E123。拒絕直接移植的原因如下。
+
+| 實際入口 | 可保留 | 阻礙 |
+|---|---|---|
+| [Timeline v8](../../genesis_lite/world/timeline.py) 的 dump/load 與事件分支 | World、事件、快照、後端設定與回放預算 | E123 的 Session 不經此 Timeline。僅複製 World 遺漏獨立 Ledger、待釋放、本人回條和計數 |
+| [E108](https://github.com/Yojui-Zhang/GENESIS/tree/71dfb01/research/rd01/cross_owner_pending_cold) 的 checkpoint_contract.validate_checkpoint 與 experiment.restore | 已提交、未決策的切點，重建帶型別的處理與待釋放紀錄，驗證物資分區、世界與回條 | 只認 E107 來源第 9 拍、K 已耗盡、待第 10 拍釋放、固定支付與雙方移動。E110 60826ef、E111 30fa210 的驗證器同樣要求 E108-current-v1 這一切點 |
+| [E102](https://github.com/Yojui-Zhang/GENESIS/tree/114784c/research/rd01/learned_circuit_cold) | 16 bytes 私有關聯可跨正常重啟 | 第 28 拍指定電路任務，不含雙人維持帳本 |
+| [E123](https://github.com/Yojui-Zhang/GENESIS/blob/2911d73/research/rd01/deadline_local_recheck/experiment.py) | Session.step 在提交與回條完成後、下次選擇前有自然切點 | snapshot(l) 是帳本投影。Session 只從 make_world 初始化，兩人每步共用同一 policy。沒有完整分支恢復與單步干預入口 |
+
+**獨立靜態核對。** E108 originals/producer/checkpoint.json 長 12483 bytes，SHA-256 2885b233d15dcf16123362410c588ec937e88211496ffbf05ae224d3bdba815f，與 transfer.json 一致。重算 world、ledger、兩份 own 與 producer.log。取 tick 9 的 precommit、return，確認整列摘要等於 p_sha、r_sha，再依快照鍵投影匹配（11/11、9/22 欄）。整列、投影、rays、local 共六項符合 ANCHOR_PINS。不能用九欄摘要取代整列摘要。以 AST 比對 E123 Ledger 多 cadence、phase，Own 多 due_in。E108 要求 B 在第 9 拍向東、未到期、存量 1，E123 等待臂此時停留、已支付、存量 0。即使補欄位也不能共用該快照。
+
+**最小缺口與順序（尚未實作）**
+
+1. 僅在另准的全新隔離研究會話，使用原 Session 完成回條後、下一次 precommit 前的完整切點。保存世界、規則與版本、帳本及未結事件、兩人各自 Own/感測/可達性、行動與資源計數、終止狀態、來源摘要。從帳本重算期限。E123 策略無額外可學習私史，讀到的選擇函式無抽樣；不可宣稱能恢復任意學習器。未來若含私史、待更新或隨機源，須逐人綁定保存，無法還原即拒絕。
+2. 先以同動作雙副本驗世界、帳本、回條及下一到期一致；變造期限、待釋放來源、交換本人、重複結算皆須拒絕且不污染母狀態。隔離程序、輸出與計費，包含模組全域 raw_bytes，禁止對正式世界重送。只要可從同一新會話安全分叉即可，不需要通用跨版本存檔系統。
+3. 僅在自然合法分歧點變更 B 的**當步提案**，仍由原驗證及提交程序執行，其他個體與後續策略相同。第二機會沿預先固定的母線取件，對照後果不回灌。無第二次機會、提前終止或截尾如實列出。兩組同根對照仍只識別局部動作效果；證明經驗修正還須獨立的異早史與同近史對照。
