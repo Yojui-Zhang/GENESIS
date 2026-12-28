@@ -138,7 +138,7 @@ def observe(p,state):
             i=0 if s[4]==W else 2
             bit=1<<(s[4]-1)
             old=s[i]
-            if old and old!=direction:
+            if old and old!=direction and not s[9]&bit:
                 other=2-i
                 if s[other]:
                     s[9]|=3^bit  # other current effect UNKNOWN; keep prior dated fact
