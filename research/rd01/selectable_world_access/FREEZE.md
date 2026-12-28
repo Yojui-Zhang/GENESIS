@@ -1,0 +1,14 @@
+# E111 immutable single-consumer selectable-station source freeze (NOT RUN)
+Prereg d97af3c6c07e851455293e20e97ced779a4daa0e; candidate a90a305f8b08ec9fafa26d108d9f087dea9b554c.
+- native_variant.py byte-identical E110 e58d9bd4822807e4c46d34b349eb97ef1e42ceb52d03a2b251aaebca5301448c
+- access_contract.py b800c8188d89f102ff90322f01336f5c31c74ff16969dbea63ef9cd3ecaf9798
+- checkpoint_contract.py byte-identical E108 3a16fa714490ef6554d034ddf3107535cb095148da3c0733f8501d339da1dd94
+- experiment.py 80a7e9410f4d6ab73185418af00edf9c019b3b36db42d684c691ed5c22a0868b
+- run.py b1d9d5519f716948691d096c7a24c6567f3da2247dfc9e411bd453cae8312bee
+- run_batch.sh 31c7b43c63f4ec8da46300030162ade4708fdff6efa4142f0f098ca7d608b207
+- STATIC_BUDGET.md 6895ea1c5a01b2b581f1b4ec9833fa969633f8d2e045005d83c70e7ccaa9fee4
+- SOURCE_SHA256 99eccc756c979a15b12fd95fd4fbb3c3c65c479e0f8bbf633a19adcc9b63e9c2
+
+Three independent exact static reviewers and root PASS; exact native body/authority/actor E110, CP validator original E108, deep/restore exact AST. Before freeze, adversarial reviewer noted narrow prereg coverage: old access d333754c01802093e110c5df8f70fc18d61cf7400fc46bef4cbeabb6e4bf2a0d, old manifest9a5ab73b4bc2ab29d78eda687fcff4f447de9711813ed0d03ab63f0634e45051 not run; added only detached stale source_tick8 and malformed nonce '!' semantic rehash cases, exact reverse reconstruction of earlier SHA verified by 3+root, final 3+8 pure checks ≤2120<3500/4096 preflight. No actual source/native/driver changed. All126 final manifest source pins recomputed, 128 runtime regular files including manifest/.git only, old CP and command two exact RO data files separately, no old tape. Codex13 summary-only GO not exact source evidence.
+
+Actual one D child from exact archived E108 CP12483 SHA2885b233d15dcf16123362410c588ec937e88211496ffbf05ae224d3bdba815f. Same root canonical E110-access hash1383a7bc35f23277e2946c514411a77fff95e331c1eead09419167d84efa9cda, E111-caller-close-v1, target selected ONLY by root external independently sealed caller command after remote source freeze, strict enum/current OPEN/source/nonce/phase. Root creates one actual D command (bounded independent nonce), regular0400 O_EXCL fsync readback; older C and E108 references external only, E detached only, no actual extra arm or denial fabrication. Single preflight with three valid/eight rejected synthetic data contract checks, no project/native/actor effect, separate one actual max7 t10–16, no P17. Old material t10 gate exact, one selected access event after original release, generic actual private projection, existing current-only actor/authority; future outcome not pinned, T4 actual contention optional. Hard22528×7+32768+8192=198656, capture220000 and full originals≤1MiB, CPU0 AS512MiB FSIZE512KiB CORE/NPROC0 wall24+1 RO source/data no socket/exec/children. Remote freeze verified before issuing command, no replay or rerun. Main/formal/HOLD/02 unchanged.
