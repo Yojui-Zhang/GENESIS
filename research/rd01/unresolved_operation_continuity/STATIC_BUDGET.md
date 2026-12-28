@@ -1,0 +1,2 @@
+# E124 paper budget, NOT RUN
+Original E121 48 cut P2048 R6144 META32768 FINAL8192 =434176<448976. Original raw cap450000; exact added refusal/fallback/native effective data and final bounds need source proof before freeze, no loss of actual raw or increased outer/physical limits. Same original guard24+1s, one CPU0 AS512MiB CORE/NPROC0 FSIZE512KiB, frozen RO, no sockets/exec/children, source manifest and full original ≤1MiB. No code/actual author execution.
