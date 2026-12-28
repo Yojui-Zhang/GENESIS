@@ -1,0 +1,1 @@
+Paper budget E122 cap20, existing E107 H24, P4096/R8192/Own3072×2, META32768/FINAL8192 total409600<448976, max raw450000, originals≤1MiB. Exact row, source and active/retired contract proof pending candidate; no execution until full exact 4-way review/freeze.
