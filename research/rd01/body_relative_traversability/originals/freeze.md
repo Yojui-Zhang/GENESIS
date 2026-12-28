@@ -1,0 +1,12 @@
+# E112 immutable actual admission (NOT RUN)
+
+Remote prereg d7679371436e137189977ebbee968dbed7cdf763, candidate 54cc90baf4cdf8b3b1527ff14ddbbe097ae05157. Three independent exact static Dot reviews and root: science PASS, adversarial information/authority PASS, guard/resource/custody PASS. All 123 actual source pins rehashed, Python AST and bash syntax only, no preflight/project/native execution. Native solver/source unchanged; 6 actual geometry surfaces, x width-only difference, private own half + real local ray/gate, strict positive endpoint/swept, one shared native step, original independent select/commit and due-before-stock. Same-information simple current selector ties; analytic hypothetical same-mount B narrow only first direction, no actual comparative arm. F0–F3 bounded engineering only, F4 unattempted. No collision/injury/pain/IQ/learning claim. Hand A H1–4 N5–6 H7 collect C8/9 H10–12; B H1–4 E5–9 H10 collect D11/12; paid six, four grants, Q11, expected both r1 alive at right censor. Evaluator expectations only post-actual. Arithmetic clarification 26 packets ×12 rays=312 (same prereg bound). Independent mount estimate ~7545B <8192, R≤5750, P≤2196, owner≤2346, META≤23232, hard 311296<448976, raw cap350000, full originals logical/allocated ≤1MiB. Original worker guard CPU0 AS512MiB CORE/NPROC0 FSIZE512KiB, RO exact sparse source, socket/exec/children blocked, wall24+1. Exactly one project-free preflight then one actual from fresh detached remote-verified freeze; no rerun or geometry adjustment on failure. Save all raw evidence before independent 3+root audit. Main/formal/HOLD/02 unchanged.
+
+Exact candidate SHA256:
+88ea7fa9c14fde0783d4d6ef7b1ca18cea094c1f7b775af03d7abd1b6423f95b  research/rd01/body_relative_traversability/experiment.py
+f78dbf691aff8cd7f632588f034d1188875aefc50f73d1765cba7acda635e5c7  research/rd01/body_relative_traversability/run.py
+e5d42dc684a43347a659db7f1686ee32e985dd6daa19d9ab3925a9708c2b2a59  research/rd01/body_relative_traversability/run_batch.sh
+bd923d4f74e7aef74b6f5da74874486b2a42b8c2b0ab9efee7f00487b0bb0cdf  research/rd01/body_relative_traversability/STATIC_BUDGET.md
+a4b77b22e0fb3e76b9317a3d9c4cb9ec574b928fd2fa1770fd3bb61a14ed1971  research/rd01/body_relative_traversability/SOURCE_SHA256
+1bfc075f6dab2f7ac0df31c0d973ee421ca1de64bf9ef22aa6a3df23395ff6bb  research/rd01/body_relative_traversability/PREREG.md
+c8e7873c21498c902d60bb50cb9f1b0aad83ab2f379b678582467523c5f66a18  research/rd01/body_relative_traversability/SOURCE_ADMISSION.md
