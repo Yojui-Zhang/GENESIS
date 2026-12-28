@@ -371,7 +371,7 @@ def packet(w,l,rays,local,i,previous,maintenance,grant):
 
 def wide(c,p):
     half=float.fromhex(p.half[axial(c.direction)])
-    return all(r=="NO_RETURN" or half+4*Q<float.fromhex(r)<=RAY_RANGE for r in c.rays)
+    return all(r=="NO_RETURN" or half+4*Q+2**-46<float.fromhex(r)<=RAY_RANGE for r in c.rays)
 
 def select(p):
     assert type(p) is Own and p.alive and p.cap==CAP and 0<=p.reserve<=CAP
@@ -742,7 +742,7 @@ def run():
                       owner_pv_binding=dict(zip(OWNERS,range(2),strict=True)),material_order=MATERIALS,
                       ray_channel_order=CHANNELS,ray_offsets="negative own actual transverse half, zero, positive own actual transverse half",ray_range_q=64,
                       own_half="actual ReferenceGeometry half hex; same own source",
-                      clear_rule="all MISS or range > own axial half + 4q; local reach own axial half < center <= own axial half + 4q",
+                      clear_rule="all MISS or range > own axial half + 4q + 2^-46; local reach own axial half < center <= own axial half + 4q",
                       nonmaterial=IDS[4:],
                       ray_entry=["distance_hex_or_NO_RETURN","nearest_ids"],reach_entry=[
                       "center_unique_candidate_or_null","owner_rest","material_role","material_rest",
