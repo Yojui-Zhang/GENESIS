@@ -1,0 +1,6 @@
+1798429934150844356 verified consumer input digest=ead3edb6b821f50379cb2aacc1a2d334d1bbc8de0cb762e4108408d0946e084a
+1798429934152293836 preflight launch
+1798429934263966288 preflight wait_exit=0 capture_exit=0 bytes=122
+1798429934266984236 consumer launch
+1798429934874510640 consumer wait_exit=0 capture_exit=0 bytes=21198
+1798429934888232010 consumer batch complete custody_bytes_before_final_line=21644
