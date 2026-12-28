@@ -1,0 +1,19 @@
+X2 bounded evidence audit; 64 aggregate histories, not independent roots
+input_sha256 2cc5e995716b1701cbaf89c71ad0460efb4d579122ac8aa74f768dbee5da6f52
+d	histories	mass	mass_fraction	query	p_if_valid
+-2	4	163840	5/64	B	49/80
+-1	16	524288	1/4	B	19/32
+0	24	720896	11/32	AB	9/16
+1	16	524288	1/4	A	19/32
+2	4	163840	5/64	A	49/80
+sign	histories	mass	pooled_p_if_valid	hard_accuracy
+-1	20	688128	67/112	257/448
+0	24	720896	9/16	35/64
+1	20	688128	67/112	257/448
+hard_loss full/sign/fixed_A/fixed_B 223/512 223/512 29/64 29/64
+Brier full/sign/difference 10003/40960 7003/28672 9/286720
+coverage 3/4 query_fee 1
+paper same_sign_then_minus_one 0 1
+paper same_odds_then_fifo_LR_5/4 5/12 15/4
+paper state constructions bits: binary hard=1, fair sign=2, d warm=3, d passive=6, ordered two LR=6, warm+active differences=15
+NOT an actor, experiment, restart, minimum whole state, blind confirmation, or I1/I2 acceptance
