@@ -1,0 +1,12 @@
+# E113 immutable actual admission (NOT RUN)
+
+Remote prereg cb1d50a177fea1f236bf110ff8f069b01f72988f, candidate 9cbb0f1e551fa12c33b0c21bc62354256fde6d88. Independent science/adversarial/guard and root exact static GO, 123 source pins independently rehashed, AST/bash only, no native/preflight/project import. Native source, original select, Own and resource law exact E105; actual owner_decide one select and typed private FULL stationary H intent; coherent actual accepted track produces source-bound lease; live retained slot choice=None, never new track, select, or ordinary ACK; exact prior track validated, all actual projections continue; actual committed own paid CAP→CAP−1 triggers wake joined to single fresh projection, including immediate entry/wake. Source/body/peer independence, no timer/hidden information or shadow select. Expected cap13, 16 full selects/writes/ACK+10 retained passive, 5 entries/5 wakes (A12 zero passive), 28 own projections incl INIT,336 actual rays,6 paid,6 grants/1 denial, Q14 final r2/2 D1/E1 locks2 spent6. External E105 actual semantic comparison only, no old raw in worker, expected different hashes due actual retained track. Evaluator hand gate postactual only. P≤4116/R≤6747/owner≤2328, META≤25280, hard333824<448976, capture350000, original CPU0 AS512MiB CORE/NPROC0 FSIZE512KiB, RO source no socket/exec/children, wall24+1. Full originals logical/allocated≤1MiB. One project-free preflight and one actual from fresh detached remotely verified freeze, no retry after failure. Preserve raw then three+root independent audit. No sensor/energy/learning/biological sleep or formal milestone claim. Main/formal/HOLD/02 unchanged.
+
+Exact candidate SHA256:
+65fc236ef9923d273d1fad42be4fd0e43daaae7663f14a81b70da1088e98ede5  research/rd01/owner_driven_rest_wake/experiment.py
+87d9b54d8cd627cf732150644f080f0bd93aa56a86d0c9f22470498f730382cf  research/rd01/owner_driven_rest_wake/run.py
+8435685caf2177d29874ae5e412bfc4d9c4c83673a4d54f87c4e165dfaa81136  research/rd01/owner_driven_rest_wake/run_batch.sh
+9ede1341340d2d842de6a9b35ba9e0c3a068fda9048b8e38300a5f4f4b2b6a67  research/rd01/owner_driven_rest_wake/STATIC_BUDGET.md
+e3a8f45016b86f9c020943453f6aa473b44217d830b7417eda865e1a8b5d1704  research/rd01/owner_driven_rest_wake/SOURCE_SHA256
+5df1d9100861e2ecd76475015240b0b05ccccba8edd8f9f33e2aae6b1500f4c2  research/rd01/owner_driven_rest_wake/PREREG.md
+364fe7fffcb3eeee7f8c84fbb4c34ae16d3efd7ff8b5f573fc262918e8bf0552  research/rd01/owner_driven_rest_wake/SOURCE_ADMISSION.md
