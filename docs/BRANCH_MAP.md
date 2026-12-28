@@ -1,5 +1,19 @@
 # GENESIS 分支、實驗與資料導航
 
+## 12 月 28 日 · 依研究用途取件
+
+[Dot 交班](https://github.com/Yojui-Zhang/GENESIS/blob/653864b/docs/DOT_ES912_HANDOFF_20261228.md) · [生命原型邊界](https://github.com/Yojui-Zhang/GENESIS/blob/1b0e3c3/docs/I1_LIFE_PROTOTYPE_ENTRY.md)。以下為 origin/dot 研究提交，使用 git show SHA 查閱。保留原分支及反例，主線只納入[獨立回讀](../research/i1_life_read/README.md)。
+
+| 用途 | 提交與限制 |
+|---|---|
+| 學到關聯及重啟 | E101 b365fbd、E102 114784c。可作對照，指定目標未證自主形成 |
+| 身體、參與及控制歸還 | E112 44018d0、E118 cdca66a、E119 b9f5602。保留初敗與恢復，非真人驗收 |
+| 需求與共同機制 | E120 9f67784、E121 39c4a7e。簡則可平手。E122 b055517 保留 T3 負例 |
+| 重查、拒絕、共同世界 | E123 2911d73、E124 060e084、E125 792997c、E126 5af75ca。[離線檢視](https://github.com/Yojui-Zhang/GENESIS/blob/904e6a6/research/rd01/common_life_inspection/e126_evidence.html) |
+| 暫停未執行 | [E127 d51c6a7](https://github.com/Yojui-Zhang/GENESIS/blob/d51c6a7/research/rd01/born_participation/PAUSE_HANDOFF.md) 不作結果 |
+
+## 歷史快照
+
 2026-12-24 公開快照。起點為 main 58a110b，當時 GitHub 共 34 支，另增列後續主控研究。分支名連到封版檔案樹，短碼連到協議、結果或收件紀錄。以提交為準，勿直接在歷史分支續寫。33 支研究分支尖端當時均不在 main 的祖先鏈中。採納結論、挑選部分檔案、合併整支是三件不同的事。
 
 <a id="i1-transfer"></a>

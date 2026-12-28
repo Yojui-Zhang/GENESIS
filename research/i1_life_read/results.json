@@ -1,0 +1,140 @@
+{
+  "A": {
+    "decisions": 16,
+    "positives": 10,
+    "queries": [
+      {
+        "step": 10,
+        "simple": 3,
+        "actual": null
+      },
+      {
+        "step": 11,
+        "simple": 3,
+        "actual": null
+      },
+      {
+        "step": 12,
+        "simple": 3,
+        "actual": null
+      },
+      {
+        "step": 13,
+        "simple": 3,
+        "actual": null
+      },
+      {
+        "step": 14,
+        "simple": 1,
+        "actual": 1,
+        "votes": [
+          0,
+          -1
+        ],
+        "status": "AVAILABLE"
+      }
+    ],
+    "correct_wrong_unknown": {
+      "all": [
+        21,
+        0,
+        23
+      ],
+      "last": [
+        22,
+        2,
+        20
+      ],
+      "clear": [
+        0,
+        0,
+        44
+      ],
+      "near": [
+        34,
+        10,
+        0
+      ],
+      "absent": [
+        34,
+        10,
+        0
+      ]
+    }
+  },
+  "B": {
+    "decisions": 12,
+    "positives": 4,
+    "queries": [
+      {
+        "step": 6,
+        "simple": 1,
+        "actual": null
+      },
+      {
+        "step": 7,
+        "simple": 1,
+        "actual": null
+      }
+    ],
+    "correct_wrong_unknown": {
+      "all": [
+        8,
+        0,
+        12
+      ],
+      "last": [
+        8,
+        0,
+        12
+      ],
+      "clear": [
+        0,
+        0,
+        20
+      ],
+      "near": [
+        14,
+        6,
+        0
+      ],
+      "absent": [
+        16,
+        4,
+        0
+      ]
+    }
+  },
+  "C": {
+    "decisions": 13,
+    "positives": 12,
+    "queries": [],
+    "correct_wrong_unknown": {
+      "all": [
+        34,
+        1,
+        17
+      ],
+      "last": [
+        36,
+        3,
+        13
+      ],
+      "clear": [
+        0,
+        0,
+        52
+      ],
+      "near": [
+        46,
+        6,
+        0
+      ],
+      "absent": [
+        40,
+        12,
+        0
+      ]
+    }
+  }
+}

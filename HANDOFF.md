@@ -1,5 +1,9 @@
 # GENESIS 交接｜Dot 研發處與主控台
 
+**2026-12-28 更新**　主控接回。先看[本期順序](PROJECT_PLAN.md)與[分支證據](docs/BRANCH_MAP.md)。Dot 未連線，未派工。E126 僅收診斷及反例，E127 尚未執行。下一步查操作經驗能否改變有益行動。不重跑一次性試驗。以下保留前班程序，不自動啟動。
+
+## 12 月 25 日交接快照
+
 **主控在位，雙方交接已備妥，尚未派工。** [共用起點](#i1) · [Dot 研發處](#rd) · [主控台](#control) · [舊案限制](#dot)。 先讀 [AGENTS](AGENTS.md)、[當期主線](PROJECT_PLAN.md)、[分支、實驗與資料索引](docs/BRANCH_MAP.md) · [主控收件](RESEARCH_HISTORY.md#i1-evidence)。[AL-1.4](docs/ARCHITECTURE_LOCK.md) 與 [MAB-1.1](docs/REQUIREMENTS.md) 不變。前一班的派工與分支建立步驟已失效。
 
 <a id="i1"></a>
