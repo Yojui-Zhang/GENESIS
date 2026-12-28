@@ -240,12 +240,13 @@ def recovery(k,stream,prefs):
     new=1-initial
     start=reversal+(2 if case=="drift" else 0)
     test=stream.opportunities[2:]
-    for i in range(start,len(test)-1):
-        if prefs[i]==str(new) and prefs[i+1]==str(new):
-            # 1 or 2 old preferences is not evidence of anticipating reversal.
-            n=sum(x.due<=test[i+1].opened and not x.missing_receipt and x.disposition=="value" for x in test[start:i+2])
-            return n, int(n==0)
-    return None
+    def received(i):
+        return sum(x.due<=test[i].opened and not x.missing_receipt and x.disposition=="value" for x in test[start:i+1])
+    first=next((received(i) for i in range(start,len(test)) if prefs[i]==str(new)),None)
+    pair=next((received(i+1) for i in range(start,len(test)-1) if prefs[i]==prefs[i+1]==str(new)),None)
+    # Alignment is not necessarily a belief change: report pre-shift
+    # preference and whether fresh legitimate evidence was even available.
+    return dict(first=first,pair=pair,pre=prefs[start-1],old=str(initial),new=str(new))
 
 
 def sample(values):
@@ -338,10 +339,14 @@ def summarize(rows):
                                brier=counts["brier_sum"]/denom,coverage=1-counts["unknown"]/denom)
             if c in ("reverse","drift"):
                 options=recovery_agg[m,c]
-                accepted=[x for x in options if x is not None]
-                per_case[c].update(recovered=len(accepted),censored=len(options)-len(accepted),
-                                   recovery_median_valid_receipts=statistics.median([x[0] for x in accepted]) if accepted else None,
-                                   recovery_before_new_evidence=sum(x[1] for x in accepted))
+                first=[x["first"] for x in options if x["first"] is not None]
+                pair=[x["pair"] for x in options if x["pair"] is not None]
+                per_case[c].update(first_alignment=len(first),first_alignment_median_valid_receipts=statistics.median(first) if first else None,
+                                   first_before_new_evidence=first.count(0),two_alignment=len(pair),two_censored=len(options)-len(pair),
+                                   two_alignment_median_valid_receipts=statistics.median(pair) if pair else None,
+                                   two_before_new_evidence=pair.count(0),
+                                   already_favored_new=sum(x["pre"]==x["new"] for x in options),
+                                   two_after_old_with_new_evidence=sum(x["pre"]==x["old"] and x["pair"] is not None and x["pair"]>0 for x in options))
         diffs=[root_score(s,r,"full")-root_score(s,r,m) for s in d2.DEV for r in range(16)]
         root_values=[root_score(s,r,m) for s in d2.DEV for r in range(16)]
         report["policies"][m]=dict(cases=per_case,
