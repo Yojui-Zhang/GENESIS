@@ -153,7 +153,7 @@ def artificial_rows(n, cut):
         prior = hashes
 
 
-def check_prefix(n):
+def check_prefix(n, export=None):
     from dataclasses import replace
     from prefix import verify
 
@@ -195,7 +195,15 @@ def check_prefix(n):
                 continue
             raise AssertionError(f"accepted damaged stream {index}")
         assert codec.encode(n, cut) == original and n.raw_bytes == 0
-        assert handoff(stream).own == cut.own
+        verified = handoff(stream)
+        assert verified.own == cut.own
+        if export is not None:
+            pin = digest(codec.encode(n, verified))
+            written = codec.save(n, verified, export / f"{tick}.json")
+            assert written == pin
+            with (export / f"{tick}.pins").open("x") as f:
+                print(pin, digest(stream), file=f)
+            (export / f"{tick}.expected").write_bytes(codec.summary(n, verified))
         print("prefix", tick, len(stream), digest(stream), len(cases), "rejected")
 
 

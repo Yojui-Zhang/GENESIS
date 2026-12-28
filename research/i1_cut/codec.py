@@ -1,4 +1,4 @@
-"""F1 only. Detached data for the pinned E123 module, never a live Session."""
+"""Offline only. Detached data for the pinned E123 module, never a live Session."""
 from collections import Counter
 from dataclasses import dataclass
 from hashlib import sha256
@@ -162,3 +162,12 @@ def load(n, path, expected_sha, prefix_sha):
     with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as f:
         require(stat.S_ISREG(os.fstat(f.fileno()).st_mode), "not a regular file")
         return decode(n, f.read(LIMIT+1), expected_sha, prefix_sha)
+
+
+def summary(n, cut):
+    """Verifier output only. No actor receives this joint view."""
+    return n.canon(dict(cut=sha256(encode(n, cut)).hexdigest(),
+                        ledger=n.ledger_hash(cut.ledger), tick=cut.ledger.tick,
+                        world=n.whash(cut.world), charged=cut.raw_bytes,
+                        people=[n.h(n.own_data(p)) for p in cut.own],
+                        due=[n.due_in(cut.ledger, i) for i in range(2)]))
