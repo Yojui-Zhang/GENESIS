@@ -128,6 +128,77 @@ def check(n):
         print(tick, len(raw), pin, len(mutations)+4, "rejected")
 
 
+def artificial_rows(n, cut):
+    # Projected rows only. Intermediate hashes are synthetic, not a world history.
+    yield dict(kind="law", arm=cut.policy)
+    world, ledger = n.value(cut.world), {"fixture": True}
+    w, l = n.digest(world), n.h(ledger)
+    for t in range(cut.ledger.tick+1):
+        people = [p._replace(tick=t) for p in cut.own]
+        hashes = [n.h(n.own_data(p)) for p in people]
+        common = dict(tick=t, raw=n.raw(cut.world), own_sha256=hashes)
+        if not t:
+            yield dict(kind="mount", world=world, ledger=ledger, world_sha256=w, ledger_sha256=l, **common)
+        else:
+            link = dict(source_sha256=w, old_ledger_sha256=l, request_sha256=n.h(("request", t)))
+            choices = [dict(reason="LOCAL_AVAILABLE" if (t,i) in ((4,1),(5,0))
+                            else "NO_WIDTH_CLEAR") for i in range(2)]
+            yield dict(kind="precommit", tick=t, own_sha256=prior, choices=choices, **link)
+            l = n.ledger_hash(cut.ledger) if t == cut.ledger.tick else n.h(("ledger", t))
+            yield dict(kind="return", ledger_sha256=l, committed_world_sha256=w,
+                       native_return_sha256=w, locations=n.locations(cut.ledger), role_patch=[],
+                       **link, **common)
+        for i,p in enumerate(people):
+            yield n.Session.owner_row(t, i, p, cut.rays[i], cut.local[i], cut.local[i])
+        prior = hashes
+
+
+def check_prefix(n):
+    from dataclasses import replace
+    from prefix import verify
+
+    def digest(data):
+        return sha256(data).hexdigest()
+
+    for tick in (9, 10):
+        cut = fixture(n, tick)
+        original = codec.encode(n, cut)
+        lines = [n.canon(r)+b"\n" for r in artificial_rows(n, cut)]
+        stream = b"".join(lines)
+
+        def handoff(data, delta=0, pin=None, saved=None):
+            bound = replace(cut, raw_bytes=len(data)+delta, prefix_sha=saved or digest(data))
+            raw = codec.encode(n, bound)
+            return verify(n, raw, digest(raw), data, pin or bound.prefix_sha)
+
+        def change(index, **fields):
+            copy = lines[:]
+            copy[index] = n.canon(dict(json.loads(lines[index]), **fields))+b"\n"
+            return b"".join(copy)
+
+        assert handoff(stream).ledger == cut.ledger
+        cases = [
+            (stream, 0, "0"*64), (stream, 0, None, digest(stream[:-1])),
+            (stream, 1), (stream, -1), (stream[:-1],),
+            (b"".join(lines[:-1]),), (b"".join(lines[:6]+lines[7:]),),
+            (b"".join(lines[:-1]+[lines[-2]]),), (b"".join(lines[:-2]+lines[-2:][::-1]),),
+            (change(-1, tick=tick-1),), (change(4, source_sha256="0"*64),),
+            (change(-3, old_ledger_sha256="0"*64),), (change(-3, ledger_sha256="0"*64),),
+            (change(-1, own=dict(json.loads(lines[-1])["own"], due_in=99)),),
+            (change(-2, rays=[]),), (change(0, arm="C"),),
+            (change(5, request_sha256="0"*64),), (change(8, own_sha256=["0"*64]*2),),
+        ]
+        for index, args in enumerate(cases):
+            try:
+                handoff(*args)
+            except ValueError:
+                continue
+            raise AssertionError(f"accepted damaged stream {index}")
+        assert codec.encode(n, cut) == original and n.raw_bytes == 0
+        assert handoff(stream).own == cut.own
+        print("prefix", tick, len(stream), digest(stream), len(cases), "rejected")
+
+
 if __name__ == "__main__":
     if not __debug__ or not sys.flags.isolated:
         raise RuntimeError("use python -I -B without optimization")
@@ -136,3 +207,4 @@ if __name__ == "__main__":
         sys.path.insert(0, directory)
         import experiment
         check(experiment)
+        check_prefix(experiment)
