@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GENESIS E126 | Committed Evidence</title>
+<style>
+:root{color-scheme:dark;--bg:#111923;--panel:#182431;--line:#34485b;--text:#e9f2fa;--muted:#9fb5ca;--accent:#68d9b0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:22px}h1{font-size:25px;margin:0}h2{font-size:18px;margin:.25em 0}p{margin:.45em 0;color:var(--muted)}.tag{font-size:12px;color:var(--accent)}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}button,select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:6px 10px}button:disabled{opacity:.45}input[type=range]{flex:1;min-width:130px;accent-color:var(--accent)}.cols{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:14px;margin-bottom:12px;min-width:0}svg{width:100%;height:auto;max-height:330px;display:block;background:#101b26;border-radius:6px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}th{color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace;margin:.5em 0}ul{padding-left:18px}.hash{word-break:break-all;color:var(--muted)}.retired{color:#f4a77f}.alive{color:#68d9b0}.station{color:#b5c7e0}details{margin-top:8px}summary{cursor:pointer;color:var(--accent)}[hidden]{display:none!important}@media(max-width:720px){.cols{grid-template-columns:1fr}main{padding:14px}}
+</style>
+<main>
+<div class="tag">E126 · 17 COMMITTED STATES · OFFLINE EVIDENCE</div>
+<h1>GENESIS 共同生命世界｜實際證據檢視</h1>
+<p>Immutable recording, not a live world. 已封存的實際離散狀態，不含插值、推測、模擬或自主意識宣稱。資源 token 與 K 是抽象單位，非物理質量或能量。</p>
+<div class="controls">
+<button id="prev">◀</button><label for="tick">Tick</label><input id="tick" type="range" min="0" max="16" value="0" step="1"><strong id="tickLabel">0 / 16</strong><button id="next">▶</button>
+<label for="mode">檢視</label><select id="mode"><option value="eval">Evaluator / 全局證據</option><option value="A">Own · A</option><option value="B">Own · B</option><option value="C">Own · C</option></select>
+</div>
+<section id="eval">
+<div class="cols">
+<div class="panel"><h2>Physical state / 實際位置</h2><svg id="plot" viewBox="0 0 420 320" role="img" aria-label="Committed body positions in q units"></svg><p>A/B/C = individuals · L/R = stations · 灰橘虛線 = retained retired body</p><div id="roles"></div></div>
+<div class="panel"><h2>Q18 resource partition / 資源帳</h2><div id="partition"></div></div>
+</div>
+<div class="panel"><h2>Actual event order / 本切實際事件</h2><div id="events"></div><details><summary>Raw event fields / 原始事件欄位</summary><pre id="rawEvents"></pre></details></div>
+<div class="panel"><h2>Source references / 證據索引</h2><pre id="sources"></pre></div>
+</section>
+<section id="ownPanel" hidden><div class="panel"><h2 id="ownTitle">Own packet</h2><p>Only this owner's committed Own fields at the selected tick. 不顯示其他個體、全局資源、求解器或 evaluator 的隱藏欄位。本頁是離線檢視模式，並非安全隔離或執行中的個體介面。</p><pre id="own" aria-live="polite"></pre></div></section>
+<details class="panel" id="archivePanel"><summary>Immutable archive / 封存來源與範圍</summary><pre id="archive"></pre></details>
+</main>
+<script>
+"use strict";
+const data=/*__EVIDENCE__*/;
+const $=id=>document.getElementById(id);
+const ns="http://www.w3.org/2000/svg";
+function svg(tag,attrs,text){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e}
+function txt(tag,value,cls){const e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;return e}
+function table(headers,rows){const el=document.createElement("table"),hdr=el.insertRow();for(const h of headers)hdr.append(txt("th",h));for(const row of rows){const r=el.insertRow();for(const val of row)r.append(txt("td",val))}return el}
+const tokenSeq=seq=>seq.length?seq.join(", "):"—";
+function plot(f){
+ const el=$("plot");el.replaceChildren(); const cx=x=>210+x*4,cy=y=>200-y*4,colors={A:"#54d6aa",B:"#5aa8ff",C:"#d8b7ff",L:"#a8bfd6",R:"#a8bfd6"};
+ for(let v=-40;v<=40;v+=10){el.append(svg("line",{x1:cx(v),y1:20,x2:cx(v),y2:300,stroke:"#243749"}))}
+ for(let v=-20;v<=40;v+=10){el.append(svg("line",{x1:35,y1:cy(v),x2:385,y2:cy(v),stroke:"#243749"}))}
+ el.append(svg("line",{x1:35,y1:cy(0),x2:385,y2:cy(0),stroke:"#61798d"}),svg("line",{x1:cx(0),y1:20,x2:cx(0),y2:300,stroke:"#61798d"}));
+ for(const b of f.bodies){const [x,y]=b.xy;const color=b.role==="retired"?"#f4a77f":colors[b.id];el.append(svg("rect",{x:cx(x-8),y:cy(y+8),width:64,height:64,rx:3,fill:color,"fill-opacity":b.role==="retired"?0.09:0.16,stroke:color,"stroke-width":2,"stroke-dasharray":b.role==="retired"?"5 4":"none"}),svg("circle",{cx:cx(x),cy:cy(y),r:3,fill:color}),svg("text",{x:cx(x),y:cy(y)-8,fill:color,"font-size":14,"font-weight":"bold","text-anchor":"middle"},b.id));}
+ el.append(svg("text",{x:385,y:cy(0)+15,fill:"#a2b5c9","font-size":11},"+X"),svg("text",{x:cx(0)+6,y:18,fill:"#a2b5c9","font-size":11},"+Y"),svg("text",{x:12,y:311,fill:"#a2b5c9","font-size":11},"q = 1/64; each box half-size = 8q"));
+ $("roles").replaceChildren(table(["Body","State","x,y (q)","v (q/s)"],f.bodies.map(b=>[b.id,b.role, b.xy.join(", "),b.velocity_q_s.join(", ")])));
+}
+function partition(f){
+ const l=f.loc,names=l.roster.map(r=>r[0]),rows=names.map((id,i)=>[id+" reserve",tokenSeq(l.reserve[i]),l.reserve[i].length]);
+ names.forEach((id,i)=>rows.push([id+" lock",tokenSeq(l.locked[i]),l.locked[i].length]));
+ ["L","R",...names].forEach((id,i)=>rows.push([id+" available",tokenSeq(l.available[i]),l.available[i].length]));
+ rows.push(["L local waste",tokenSeq(l.waste),l.waste.length],["Offsite",tokenSeq(l.offsite),l.offsite.length],["Pending",l.pending?tokenSeq(l.pending[2]):"—",l.pending?l.pending[2].length:0]);
+ const total=rows.reduce((s,r)=>s+r[2],0);$("partition").replaceChildren(txt("p",`Q = ${total}/18 · K remaining ${l.k_remaining}/2 · K used ${l.k_used}`),table(["Location","Exact token IDs","N"],rows));
+}
+function events(f){
+ const list=document.createElement("ul"),add=t=>list.append(txt("li",t));
+ if(!f.pre)add("INIT — initial committed state, no actual native action.");
+ else{
+  for(const c of f.pre.choices)add(c.owner+": "+c.action+(c.direction?" "+c.direction:"")+" — "+c.reason+(c.reason==="ACTIVE_NEW_PERPENDICULAR_QUERY"?" (H effective; zero displacement)":""));
+  for(const e of f.events.due_events)add(e[0]+": "+e[1]+(e[5]?" · "+e[5][2]+" → "+e[5][4]:""));
+  for(const e of f.events.grant_events)add(e[1]+": "+e[3]+" from "+e[2]+(e[11]?" · "+e[11][4]:""));
+  for(const e of f.events.consent_events)add(e[1]+": consent "+e[2]);
+  const b=f.events.birth;if(b)add("BIRTH "+b[4]+" · parents "+b[2].join("+")+" · locks "+tokenSeq(b[7])+" · reserve "+tokenSeq(b[8]));
+  if(f.lifecycle)for(const r of f.lifecycle.delta.retirements)add("RETIRE "+r[1]+" · missed due; body retained");
+  for(const e of f.events.environment_events)add(e[0]==="PROCESS2"?"PROCESS2 · "+e[1][2].map(x=>x[2]).join(", "):"RELEASE · "+tokenSeq(e[1][3]));
+  if(f.lifecycle)for(const e of f.lifecycle.delta.body_releases)add("BODY_RELEASE "+e[1][1]+" · "+e[1][2]+" (prior retirement "+e[1][4]+")");
+ }
+ $("events").replaceChildren(list);
+ $("rawEvents").textContent=JSON.stringify({precommit:f.pre,events:f.events,lifecycle:f.lifecycle},null,2);
+ $("sources").textContent="actual.log line "+f.return_line+"\nworld SHA-256 "+f.world_sha+"\nledger SHA-256 "+f.ledger_sha+(f.pre?"\nprecommit line "+f.pre.line+"\nrequest SHA-256 "+f.pre.request_sha+"\nnative SHA-256 "+f.pre.native_sha:"")+(f.lifecycle?"\nlifecycle line "+f.lifecycle.line+"\nsha256 "+f.lifecycle.sha:"");
+}
+function refresh(){
+ const i=Number($("tick").value),f=data.frames[i],mode=$("mode").value;
+ $("tickLabel").textContent=i+" / 16";$("prev").disabled=i===0;$("next").disabled=i===16;
+ $("eval").hidden=mode!=="eval";$("archivePanel").hidden=mode!=="eval";$("ownPanel").hidden=mode==="eval";
+ if(mode==="eval"){plot(f);partition(f);events(f)}else{
+  const own=f.own[mode];$("ownTitle").textContent="Own "+mode+" · tick "+i;
+  $("own").textContent=own?"actual.log line "+own.line+"\nOwn SHA-256 "+own.sha+"\n"+JSON.stringify(own.own,null,2):"No actual Own packet at this tick / 此切無實際 Own 封包。";
+ }
+}
+$("archive").textContent="Actual SHA-256 "+data.actual_sha+"\nIndex SHA-256 "+data.index_sha+"\nFrozen source "+data.freeze+"\nResult commit "+data.result_commit+"\nActual 16 native updates, 41 choices, 44 Own packets, 3 lifecycle rows.\nSummary line "+data.summary_line+"\n"+data.summary.scope;
+$("tick").addEventListener("input",refresh);$("mode").addEventListener("change",refresh);
+$("prev").addEventListener("click",()=>{$("tick").value=Number($("tick").value)-1;refresh()});
+$("next").addEventListener("click",()=>{$("tick").value=Number($("tick").value)+1;refresh()});
+refresh();
+</script>
