@@ -22,11 +22,11 @@ def evidence(row, q):
     if q == 2:
         return ("not_asked",)
     if row[M] != "value":
-        return (row[M],)
+        return (None, None) if q == -1 else (row[M],)
     return row[S] if q == -1 else row[S][q]
 
 
-def evaluate(rows, memory, rule):
+def evaluate(rows, memory, rule, frozen_choice=None):
     """Upper bound using the exact measure, *not* an implemented decision-making actor.
     Choose the action BEFORE seeing its answer. Then condition on that action's answer alone.
     Integer masses by legal history, queried source and selected reply; every optimal tied
@@ -47,7 +47,10 @@ def evaluate(rows, memory, rule):
     for key, actions in bins.items():
         payoff = {q: sum(max(v) for v in groups.values()) for q, groups in actions.items()}
         best = max(payoff.values())
-        selected[key] = choices = tuple(q for q in options if rule == "random" or payoff[q] == best)
+        choices = (frozen_choice[key] if frozen_choice is not None else
+                   tuple(q for q in options if rule == "random" or payoff[q] == best))
+        assert choices and all(q in options for q in choices)
+        selected[key] = choices
         p = F(1, len(choices))
         for q in choices:
             total["good"] += p * good[key, q]  # evaluator labels only after the policy is fixed
@@ -114,6 +117,9 @@ def exact_check():
         ("passive-conflict", "last", "passive"): F(18, 32),
         ("passive-conflict", "empty", "passive"): F(1, 2),
     }
+    # Subgroups are revealed AFTER the expenditure. Condition forecasts on that reply,
+    # but do not reselect a source knowing we ended up in the missing/value subgroup.
+    joint = {mem: evaluate(atoms, mem, "best")[1] for mem in ("full", "last", "empty")}
     for group, data, rules in (("active-value", yes, ("best", "A", "B", "random", "unasked")),
                                 ("active-all", atoms, ("best", "A", "B", "random", "unasked")),
                                 ("active-missing", miss, ("best",)),
@@ -121,12 +127,15 @@ def exact_check():
                                 ("passive-all", atoms, ("passive",))):
         for rule in rules:
             for memory in ("full", "last", "empty") if rule in ("best", "passive") else ("full",):
-                val, choice = evaluate(data, memory, rule)
+                lock = joint[memory] if rule == "best" and group in ("active-value", "active-missing") else None
+                val, choice = evaluate(data, memory, rule, lock)
+                if lock is not None:
+                    assert choice == lock
                 if (group, memory, rule) in expected:
                     assert val["acc"] == expected[group, memory, rule]
                 if group == "active-missing":
                     assert val["cover"] == 0 and val["acc"] == F(1, 2) and val["fee"] == 1
-                if group == "active-value" and rule == "best":
+                if group in ("active-value", "active-missing") and rule == "best":
                     assert val["good"] == {"full": F(11, 16), "last": F(5, 8),
                                            "empty": F(1, 2)}[memory]
                     if memory == "full":
