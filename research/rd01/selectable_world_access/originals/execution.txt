@@ -1,0 +1,6 @@
+1798441481435247392 verified checkpoint=2885b233d15dcf16123362410c588ec937e88211496ffbf05ae224d3bdba815f command=45a931959444e03dbb5b37b0f16e52d79ae14def19a891815fbadeea7c0842f3
+1798441481441599902 preflight launch
+1798441481557843886 preflight wait_exit=0 capture_exit=0 bytes=1865
+1798441481562306801 actual launch
+1798441482150604305 actual wait_exit=0 capture_exit=0 bytes=59283
+1798441482160857911 consumer batch complete custody_bytes_before_final_line=61531
