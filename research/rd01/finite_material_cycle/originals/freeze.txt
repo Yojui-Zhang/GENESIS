@@ -1,0 +1,9 @@
+freeze=8e84cc17ffee1bd31fe7302718d00f064bb41b7f
+remote_main=fcbde6610abfccebcaf9d721c39286f4e956f990
+remote_freeze_verified=yes
+frozen_worktree_clean=yes
+files=125
+symlinks=0
+manifest_entries=123
+manifest_sha256=6e8600f598ae1da5f3381db784901a39675ef85d0a5b564e87aa7e913f181999
+actual_attempts=1
