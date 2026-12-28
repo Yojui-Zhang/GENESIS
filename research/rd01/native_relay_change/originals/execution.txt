@@ -1,0 +1,5 @@
+1798431374946578210 preflight launch
+1798431375038036108 preflight wait_exit=0 capture_exit=0 bytes=122
+1798431375042643504 actual launch
+1798431377501011350 actual wait_exit=0 capture_exit=0 bytes=169389
+1798431377511924940 batch complete custody_bytes_before_final_line=169716
