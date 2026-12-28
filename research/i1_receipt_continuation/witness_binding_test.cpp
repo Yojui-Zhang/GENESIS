@@ -209,7 +209,7 @@ void pinned_window_and_settlement() {
     reject(g,[&]{g.admit(a,true,0);});
     g.advance(2);
     // Mutate the external fixture, not the already pinned window.
-    a.timing={0,3,9,true,true};
+    a.timing={0,2,9,true,true};
     check(a.timing.value_at(0,2),"counterexample replacement window");
     reject(g,[&]{g.issue(s.ticket,s.source,wire::Value,1);});
     reject(g,[&]{g.advance(1);}); // no backdated packet or clock

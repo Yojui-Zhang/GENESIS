@@ -1,0 +1,7 @@
+T1 first fixture attempt, program 0920cf7539153e6ff22dc71d580fa94f9994179b
+compile: user=1.36 sys=0.11 wall=1.47 maxRSS_KiB=134872 exit=0
+unit: stdout empty (t1_attempt1_stdout.txt); stderr/tool return:
+HOLD: counterexample replacement window
+Command exited with non-zero status 1
+T1 unit user=0.00 sys=0.00 wall=0.00 maxRSS_KiB=3500 exit=1
+The replacement fixture erroneously had deadline3 from cut0, exceeding T0's permitted lease<=2; hence its own assertion, before invoking the new guard, correctly failed. The already preregistered wider window deadline2, from cut0, allows delivery at 2 but the original pinned deadline1 does not. Correct the fixture only, preserve program SHA and failure here; no scored data, threshold, or learner was changed.
