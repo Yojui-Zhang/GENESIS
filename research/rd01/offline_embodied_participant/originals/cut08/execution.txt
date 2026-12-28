@@ -1,0 +1,9 @@
+1798446825448000324 verified freeze=49a542e07dda731b5b57f8eb09e63174944d28c6 source=36c2415c31ba6aace4da8981189a66fcadc1e24a2fae22f4caffc0d59f953581 role=child
+1798446825449165930 preflight launch
+1798446825562122844 preflight wait_exit=0 capture_exit=0 bytes=1323
+1798446825565988474 actual launch
+1798446825999563986 actual wait_exit=0 capture_exit=0 bytes=13347
+1798446826002585820 extract start
+1798446826050618863 extract exit=0
+1798446826052566820 transfer digest=FINAL_NO_CHECKPOINT
+1798446826063283288 child batch complete custody_bytes_before_final_line=16539
