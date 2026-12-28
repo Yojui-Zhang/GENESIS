@@ -95,7 +95,8 @@ def run_one(binary, cwd, k, stream, policy):
                 tag, slot, gen, y = x.receipt("active")
                 line = f"E {slot} {gen}" if tag == "expire" else f"R {slot} {gen} {y}"
                 # Each line originates exclusively in the authorised event projection.
-                expected = int(y is not None and observed.pop(i))
+                had_observation = observed.pop(i)  # even expiry closes the supervisor slot
+                expected = int(y is not None and had_observation)
                 assert a.request(line) == f"OK {expected}"
                 valid += expected
                 warm += expected*int(x.warm)
