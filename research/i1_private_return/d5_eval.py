@@ -55,7 +55,8 @@ def run_one(binary, clock, cwd, k, stream, policy):
                 x = targets[i]
                 if tick != x.due: continue
                 tag, slot, gen, val = x.receipt('active')
-                expected = int(val is not None and pending.pop(i))
+                had = pending.pop(i)
+                expected = int(val is not None and had)
                 line = f'E {slot} {gen}' if tag == 'expire' else f'R {slot} {gen} {val}'
                 assert a.request(line) == f'OK {expected}'
                 feedback += 1; updates += expected
