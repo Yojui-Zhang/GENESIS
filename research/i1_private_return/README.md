@@ -19,3 +19,9 @@
 - **當前缺口與下一決策** 歷史同軌結果不能證明個體更早私史必要，也不能證明何時自行查證。D1 只比較指定來源的 Session 實際續行欄位與 F1 codec，找最小不可恢復欄位或靜態相符但尚未測的邊界；無完整續行證明則 HOLD，不擴建 codec。D2 專注同近史異早史及全合法回覆相同的異果對；來源/答覆不向代理洩漏隱藏機制。不同於 M04 的既有四場景固定查詢。無決策價值即停其設計。
 - **主機與費用** ES912 Linux x86_64；`g++` 9.4.0（C++17 可用性待 D3 編譯）、標準 `python3` 3.12.2、`taskset`/`timeout`/`prlimit` 有路徑、CPU allowed 0–11。執行器未授權沙箱報 bwrap 缺失而未起命令；授權環境有 `/usr/bin/bwrap` 0.4.0。原 `.venv/bin/python` 與 `/opt/venv/bin/python` 在本工作樹/指定路徑不存在，快取隔離的 Python 3.12.16 可報版本；套件版本/隔離功能未驗、不自行安裝。D2 起標準庫，原生執行單 CPU，需以有上限的命令運行。D0 沒有任何研究編譯/資料/舊實驗，故老批用量保持原值、不重置，當班實驗 CPU 0 s、暫存研究產物 0 B。D0-A/B/C 的 `/usr/bin/time` 靜態核對共 0.12 CPU s（最大 RSS 5020 KiB；預登、Git 網路等管理命令未計到實驗跑量），一次未起的沙箱命令另列。各段須逐次記錄含失敗或重試，全班額度不能按人乘增。
 - D0 檢查命令類別：`git status --short --branch`、`git rev-parse HEAD`、`git merge-base --is-ancestor 716b442 origin/main`、`git show origin/main:<上述文件>`、`git rev-parse 2911d73^{commit}`、`git ls-tree -r --name-only`、`command -v`、`python -V`、`bwrap --version`。僅既有文件與來源索引；不打開封存日誌、資料庫或權重。
+
+## D1 預登：同版續行資料映射（不實作、不執行）
+
+- 指定原碼 `2911d7397f338639f18eeb0fe9bf3d5ce64cc4dc:research/rd01/deadline_local_recheck/experiment.py`，及本班基準 `457beea:research/i1_cut/{codec.py,prefix.py,check.py,preflight.sh}`。可讀依賴的固定版本原碼和文件；只作靜態列舉，不 import、不初始化 Session、solver、不讀舊活資料、不產生新世界。
+- 逐項列出 Session constructor 與 step/read_guard/emit 的讀寫狀態、F1 編解碼欄位與解碼型別、狀態來源和復原拒絕條件。優先確認 (1) 建構不重發 mount，(2) 外層及模組累積費用分開且不能歸零，(3) 死亡/達上限、未結/遲到回條及部分 emit/異常提交，(4) 物理世界、ledger、pv、每人 Own、原步計數、待釋放、輸出前綴與綁定摘要。
+- 验收僅靜態證據：若發現首一不可恢復資料欄位或缺失入口，列原碼定位及最小拒絕（不寫第三套保存點）。若可恢復欄位均有，仍不視為已執行續行；不能證成完整同動作逐拍等價即 HOLD。既有工程檢查 68 個反例不重跑，F2/F3 維持未准。只做文件差異檢查。下一段 D2 不等待 F2。
