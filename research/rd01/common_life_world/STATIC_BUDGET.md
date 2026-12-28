@@ -1,0 +1,2 @@
+# E125 static paper envelope, NOT RUN
+Max16 native, 3 living/5 physical bodies, 1 actual possible birth, P4096 + R8192 + 3*Own4096=24576, 16*24576+32768 META+8192 FINAL=434176<448976. Exact actual full ordered source/template including one child append must fit bounded meta or R proof; no repeat raw history. Every complete row≤8192, raw capture450000, original archive≤1MiB, strict one preflight/actual 24+1s CPU0 AS512M NPROC0 CORE0 FSIZE512K RO no sockets/exec/children. Candidate exact static four-way proof required before freeze, no code or run yet.
