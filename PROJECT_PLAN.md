@@ -1,5 +1,12 @@
 # GENESIS 研發計畫
 
+## 2026-12-29 · I1 交棒與 I2 依賴
+
+發起人轉交後由 Dot 依[當期工作單](docs/DOT_I1_I2.md)在獨立支線執行。主控保留正式放行、收件與合併。優先判定早期私有經驗能否改變下一次求證並降低後續錯誤。停止人工存檔擴展。
+
+- **本班可執行**　D0–D1 接手及續行缺口靜態核對 → D2 可辨性 → D3 有界記憶 → D4 等費主動求證 → D5 喚醒 → D6 自我校準。X1 遷移及 X2 捷徑反證有條件接續。後段在簡則上的診斷不替代前段正例。
+- **待另准**　F2 同動作續行 → F3 局部干預。取得可重複自然回饋後，將合格離線候選接回同一個體，依 M、C、R 聯合確認 First Mind，再驗 I2 持久世界與操作閉環 First Genesis。兩階段都未通過。
+
 ## 2026-12-29 · I1 主控續研
 
 **被動運動回饋**　[單體巡行](research/i1_motion/README.md) 已把既有 Timeline 接到原生有界預測器，1200 步世界摘要與無讀取對照逐拍一致。保持速度勝出，停止此配置。指定巡行只作工程對照，未取得需求修正正例。
@@ -40,7 +47,7 @@
 
 **分工**　主控在位，Dot 尚未派工。雙方共用[交班起點](HANDOFF.md#i1)，發起人通知後才切換當班角色。[Dot 執行與自主續作](HANDOFF.md#rd) · [主控覆核與收件](HANDOFF.md#control) · [舊案限制](HANDOFF.md#dot) · [研究索引](docs/BRANCH_MAP.md#i1-transfer)。第二主機、GPU 不派工。交接中的判準只適用下一次離線開發對照，不能替代正式門檻。
 
-## 近期唯一排程
+## 方案 I 階段順序（本班以頁首工作單為準）
 
 | 階段 | 交付及前進條件 |
 |---|---|
@@ -59,7 +66,7 @@
 
 **M04 已收件**　Codex · f2fce44 → research/i1-m04-recheck · 本機單 CPU，[M04](docs/I1_M04.md) 等費增益 3.96 點，但漏翻 21.48% 超過 20%，主動排程不升級；同證據累積僅作對照。
 
-## 當期主線 · I1 私有觀測後的再次行動
+## I1 私有觀測後的再次行動（既有收件及限制）
 
 [主控收件與風險裁決](RESEARCH_HISTORY.md#i1-evidence) · [原任務書](https://github.com/Yojui-Zhang/GENESIS/blob/a72a268/PROJECT_PLAN.md)。接觸與派送僅限定工程收件。保留 AL-1.4、MAB-1.1、First Mind 全部門檻。**P1 [授權規約與反例](docs/I1_AUTHORITY.md)已取得科學與技術摘要反方意見。[終止式通訊](https://github.com/Yojui-Zhang/GENESIS/blob/e560207/docs/I1_INTENT_WIRE.md)限定通過。[活程序通訊](https://github.com/Yojui-Zhang/GENESIS/blob/3120237/docs/I1_LIVE_ROUND.md)已驗 3 與 60 輪、14 個負控。[舊請求反例](https://github.com/Yojui-Zhang/GENESIS/blob/d2fe441/docs/I1_REQUEST_REVIEW.md)否決直接沿用 v1 鍵。[記憶體判別](https://github.com/Yojui-Zhang/GENESIS/blob/f2f3c94/docs/I1_REQUEST_SCOPE.md)通過請求互拒與同根額度分類。[實例反例](https://github.com/Yojui-Zhang/GENESIS/blob/e5de3b0/docs/I1_INSTANCE_SCOPE.md)確認同配置可重現原摘要。限定採用新建識別，整庫還原仍不支援。[原鍵唯讀對帳](https://github.com/Yojui-Zhang/GENESIS/blob/d230029/docs/I1_RECONCILE.md)記憶體試件 14/14。結束零散判別，[單一交易整合裁決](docs/I1_AUTHORITY.md#p1-單一交易整合裁決)只收單一 Probe 接點。[712e458](https://github.com/Yojui-Zhang/GENESIS/blob/712e4584df990bafc8f4f7413909407c9efdf0c8/docs/I1_ROW_PATH.md) 已核 v1 共用列建構並取得 Gemini 設計反方。[Dot 收件與主控裁決](docs/I1_AUTHORITY.md#p1-v1-准入裁決)只保留隔離候選。[Dot 02](HANDOFF.md#dot) 已交付 C/R 監督候選，只有語法證據。一次性 A–C 已有條件授權，環境未准入，尚未執行。第二次作用未放行。** 暫停 EV 資料搜尋與額外成本工具。
 
