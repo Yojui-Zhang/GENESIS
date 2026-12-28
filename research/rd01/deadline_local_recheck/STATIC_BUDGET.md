@@ -1,0 +1,1 @@
+Paper max16 each role,≤34 Own/408 rays, P4096 R8192 Own4096×2, per-role≤368640+bounded lines<448976, capture450000 each; aggregate capped 25s, ≤1MiB logical+allocated including source/freeze/originals for both. Exact unchanged guard, source & row/role proof due before freeze, no candidate execution yet.
