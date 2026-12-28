@@ -15,10 +15,10 @@ from genesis_lite.world.timeline import Timeline, digest
 STEPS = 1200
 
 
-def patrol():
+def patrol(backend=ArticulatedPhysics):
     agent = AgentState(mode="patrol", waypoints=[(.6, 0, .5), (-.6, 0, .5)])
     body = Object(id="a", kind="sphere", agent=agent, position=(0, 0, .5))
-    return Timeline(World(definitions=builtin(), objects=[body]), ArticulatedPhysics(),
+    return Timeline(World(definitions=builtin(), objects=[body]), backend(),
                     Settings(checkpoint_interval=60))
 
 

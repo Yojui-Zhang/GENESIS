@@ -79,6 +79,9 @@ class ArticulatedPhysics(ReferencePhysics):
         if curve!='linear':self.options['curve']=curve
         self.contacts: list[Contact]=[]
 
+    def _observe_drive(self, velocity: float, command: float) -> None:
+        """Offline x-axis probe. Called before drive forces, without mutable state."""
+
     def _body(self,o: Object,w: World,time: float,dt: float) -> BodyState:
         d=w.definitions[o.kind];surfaces=[s for s in self.geometry.surfaces(o,d) if s.collision];n=3+len(d.joints)
         for j in d.joints:
@@ -104,7 +107,11 @@ class ArticulatedPhysics(ReferencePhysics):
             force[3+i]+=np.clip(j.stiffness*(target-motor.angle)-j.damping*motor.speed,-j.torque_limit,j.torque_limit)
         tracks=[k for k in o.motion if k.velocity is not None] if active else []
         if o.agent is not None:
-            desired=np.asarray(decide(o.agent,o.position,time,o.emotion,[x.position for x in w.objects if x.id!=o.id]));accel=(desired[:2]-qd[:2])/dt;accel*=min(1.,o.drive_acceleration/max(np.linalg.norm(accel),1e-12));force[:2]+=accel*o.mass
+            desired=np.asarray(decide(o.agent,o.position,time,o.emotion,[x.position for x in w.objects if x.id!=o.id]))
+            self._observe_drive(float(qd[0]), float(desired[0]))
+            accel=(desired[:2]-qd[:2])/dt
+            accel*=min(1.,o.drive_acceleration/max(np.linalg.norm(accel),1e-12))
+            force[:2]+=accel*o.mass
         elif tracks:
             wanted=np.asarray([sample_curve([k.time for k in tracks],[k.velocity[i] for k in tracks],elapsed,self.curve) for i in range(3)])
             accel=(wanted-qd[:3])/dt;accel*=min(1.,o.drive_acceleration/max(np.linalg.norm(accel),1e-12));force[:3]+=accel*o.mass
