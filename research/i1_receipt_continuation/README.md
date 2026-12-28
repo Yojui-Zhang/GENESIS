@@ -77,3 +77,11 @@
 首編user/sys1.36/.11、wall1.47s、RSS134872KiB、exit0；首單元user/sys/wall0.00（顯示精度）、RSS3500KiB、**exit1**；修正後編譯user/sys1.39/.09、wall1.48s、RSS135100KiB、exit0；修正版單元user/sys/wall0.00、RSS3556KiB、exit0。全段已量測2.95 CPU秒、最大觀測RSS135100KiB（低於事前編譯256MiB限；執行峰低於128MiB）；專屬暫存峰154048 B（兩版二進位，另566B成功與失敗小收據，不含歷史檔案），低於8MiB；讀／Git等管理與審核未作精密整機計量，不安裝、不下載、不GPU或第二主機。整班累計記時41.34+2.95=**44.29 CPU秒**，帳面餘7155.71秒，不可按人乘增或為耗滿而擴張。原成功 stdout 不覆寫、首敗收據保留，未再跑成功二進位。
 
 **交班與家族停損。** 這一輪 T0/T1 只排除了兩個受信前提下的局部工程可見穿透，不改前班結論。修補輪代/lease0/定稿匹配並不證自然自主認知、真實服務性能或同品質節能，不重跑D5。本家族停止新增人工 gate；下一個真正決策須由另准 F2 完整可信母線交付/獨立成本及合法切點，或由真合法來源新增可識別的自然需求及本人回饋證明，或者根獨立判定其他不重複的實質缺口；不從本fixture自簽正式通過、不開舊封存世界、不增加正式權威。僅本目錄新證物及README、獨立研究支線分段commit/push；交回根核對 HEAD/遠端及舊分支不變，非主線採納。
+
+## 續研支線正式交回｜只收兩項隔離工程候選，不啟下一人工 gate
+
+Base `8a3e32193afbeacb914ac20b743c5511453a8752`，續研支線 `dot/i1-continuation-20261229`；T0 預登3c8e874、程式302155c、分類/反例修正5fd56fe、結案 `bf2587ae94e790cd7580f657539b6ad615bc9855`（[t0_unit.txt](t0_unit.txt)，SHA256 ea94d54ab7d28267d103d7de9764baf74ad719c77befbf7eac96f6fab658eef2）：45原生原子拒＋11受信時間/准入拒、7合法grade，20B Book＋38B State，原子116B。T1 預登35cd0cd、程式0920cf7、失敗fixture修正79c675f、結果 `a341e9fa4ff27698c4805f4e1ea72dc3147a02ca`（[t1_result.txt](t1_result.txt)，SHA256 a9f21077f5e1024ef80bcdbdd58e8053495a6f7029c12a2e66e3eb02d46644a7；首失敗抄錄/空stdout另保存）兩T0分離API穿透、42原子拒、3預期HOLD、3合法grade；128B含transport，原子256B為本隔離實作，不是整機／正式runtime。已獨立覆核的限制：相等的離散時間 stamp 可以多次讀取，fixture 將它約定為同一同步 cut 並依程序次序；不證實體最小時槽內 subphase、實測送達/ACK/付款或跨程序/整庫rollback。Clock本身不認證來源，亦無跨會話唯一身份與外部交易 custody。兩段實際新增量測 T0 1.34 + T1 2.95=4.29 CPU秒；含前班整班44.29秒，不耗盡即造第三人工接口。
+
+在交回本段之前，以 `git diff --check 8a3e321...HEAD` 與差異核對：T0/T1 共8檔、867行新增，全部在 research/i1_receipt_continuation/，既有D2–D6證物、runtime、主線不動，暫存2進程二進位已清。遠端 `refs/heads/main=457beea838c33975fde96de752dfb9693c8d16e6`、`refs/heads/dot/i1-private-return=8a3e32193afbeacb914ac20b743c5511453a8752`，原 /home/6T_HDD/GENESIS_Model 仍 `dot/continuous-research-20261223 @ 8e91f31b54e2749b456e615b2ac1180e993b0f2d`、乾淨。續研支線最後提交後另由 git rev-parse/ls-remote 核對，不寫自引 SHA。不強推、不合併、不碰主線或其他工作樹。
+
+**下一個能改變裁決的外部證據不是更多本地 ACK fixture。** 主控若另行合法放行 F2，須先取得可信新 W 母線真實雙人存活 pending 切點，源端 Session.step 正常返回、完整最後 return+A/B 全被獨立收件、可信鏈/切點摘要、外部獨立逐項計費及失敗分母，且固定母線/還原入口、只走同動作一次的原限制；不得由本地 ticket/ACK、自述或人工存檔推定存在。若未取得此授權/custody，維持F2 HOLD；F3另准，且須有第二次自然合法選擇才能研究修正。T0/T1 局部接收候選不代表 F2、P1/J2、I1-M/C/R、First Mind、I2或正式因果能力通過，**本人工接口族到此停止，不另造T2**。新主線變更須根及正式權威獨立審查。
