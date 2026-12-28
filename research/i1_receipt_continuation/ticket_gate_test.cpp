@@ -50,14 +50,14 @@ static_assert(sizeof(Reader)==58 && sizeof(Reader)*2<=256);
 
 void check(bool ok,const char* why) { if(!ok) throw std::runtime_error(why); }
 bool same(Forecast a,Forecast b){return a.hard==b.hard && std::abs(a.p-b.p)<1e-12;}
-unsigned rejected=0, expected_grade=0;
+unsigned native_rejected=0, authority_rejected=0, expected_grade=0;
 template<typename F>
 void reject(Reader& r,F f) {
     const auto old=r.view();
     bool refused=false;
     try { f(); } catch(const std::invalid_argument&) { refused=true; }
     check(refused && r.view()==old,"missing/nonatomic refusal");
-    ++rejected;
+    ++native_rejected;
 }
 
 // This fixture's single bool represents a *trusted world admission witness*,
@@ -76,7 +76,7 @@ struct Offer {
 void deny_offer(Offer& gate,Reader& r,std::int64_t t,bool wake) {
     const auto old=r.view();
     check(!gate.begin(r,t,wake,0) && r.view()==old,"unwitnessed offer accepted");
-    ++rejected;
+    ++authority_rejected;
 }
 Submission admit(Offer& gate,Reader& r,std::int64_t t,int coin=0) {
     auto offer=gate.begin(r,t,true,coin);check(bool(offer),"expected admission");
@@ -134,7 +134,7 @@ void alpha_and_aba() {
     mirror.debit(x.ticket);
     check(x.source==a.source && same(mirror.issue(x.ticket,x.source,wire::Value,1),p),"renamed P1");
     mirror.ack(x.ticket);check(mirror.finish(x.ticket,1),"renamed grade1");++expected_grade;
-    auto y=mirror.offer(0,1); // only transport receives the legal lease
+    auto y=mirror.offer(2,1); // only transport receives the legitimate relative lease
     mirror.debit(y.ticket);
     check(y.source==b.source && same(mirror.issue(y.ticket,y.source,wire::Value,1),p2),"renamed P2");
     mirror.ack(y.ticket);check(mirror.finish(y.ticket,1),"renamed grade2");++expected_grade;
@@ -166,6 +166,7 @@ void protocol() {
     reject(r,[&]{r.debit(a.ticket);});
     r.ack(a.ticket);reject(r,[&]{r.ack(a.ticket);});
     auto b=r.offer(2,1);
+    reject(r,[&]{r.finish(a.ticket,1);}); // prior receipt blocked while new query unfinalised
     r.debit(b.ticket);
     check(same(r.issue(b.ticket,b.source,wire::Value,0),{0,.4375}),"second P before first receipt");
     r.ack(b.ticket);
@@ -173,10 +174,10 @@ void protocol() {
     auto old1=a.ticket; old1.slot=b.ticket.slot;
     reject(r,[&]{r.finish(old1,1);});
     reject(r,[&]{r.finish(b.ticket,9);});
-    check(r.finish(b.ticket,0),"out-of-order second first");++expected_grade;
+    check(r.finish(b.ticket,1),"out-of-order second first; actual mismatch is evidence");++expected_grade;
     check(r.finish(a.ticket,1),"first later");++expected_grade;
     State expected{Short};
-    learn(expected,Evidence{1,0,2});
+    learn(expected,Evidence{1,0,1});
     learn(expected,Evidence{1,2,0});
     check(r.model_view()==snapshot(expected),"only lawful own close order updates D4 memory");
     reject(r,[&]{r.finish(a.ticket,1);});
@@ -219,7 +220,7 @@ void deadlines_and_lost_c() {
     deny_offer(already_due,r,5,true);deny_offer(over,r,6,true);deny_offer(early,r,3,true);
     const wire::Timing y_first{0,2,1,true,true};
     check(!y_first.value_at(0,1) && !y_first.cutoff_unknown(0,2,true),"own result first must HOLD");
-    ++rejected;
+    ++authority_rejected;
     const auto before_model=r.model_view();
     // Already paid but transport has no confirmed C/timeout. Keep the pending
     // ticket and all original fees; do not make progress by fabricating ACK.
@@ -228,7 +229,7 @@ void deadlines_and_lost_c() {
     auto unchanged=r.view();
     check(!lose.timing.cutoff_unknown(9,9,true) && !lose.timing.cutoff_unknown(9,10,false),"unconfirmed timeout");
     check(r.view()==unchanged,"unconfirmed timeout mutated");
-    rejected+=2;
+    authority_rejected+=2;
     reject(r,[&]{r.offer(1,0);});
     reject(r,[&]{r.finish(b.ticket,0);});
     reject(r,[&]{r.finish(b.ticket,std::nullopt);});
@@ -245,7 +246,7 @@ void deadlines_and_lost_c() {
     Offer late{{14,15,18,true,true}};
     auto c=admit(late,r,15);r.debit(c.ticket);
     check(!late.timing.value_at(15,16) && late.timing.cutoff_unknown(15,15,true),"late zero-lease timing");
-    ++rejected;
+    ++authority_rejected;
     check(same(r.issue(c.ticket,c.source,wire::Timeout,-1),{-1,.5}),"late completion unknown");
     reject(r,[&]{r.issue(c.ticket,c.source,wire::Value,1);}); // late or duplicate payload
     r.ack(c.ticket);check(!own(r,c,late.timing,18,0),"late grade");
@@ -273,7 +274,7 @@ int main() {
         std::cout<<"ticket contract engineering controls only\n"
                  <<"Book bytes "<<sizeof(wire::Book)<<"; frozen D4 State "<<sizeof(State)
                  <<"; combined "<<sizeof(Reader)<<"; atomic twin "<<2*sizeof(Reader)<<"\n"
-                 <<"atomic/authority refusals "<<rejected<<"; valid own grades "<<expected_grade<<"\n"
+                 <<"native atomic refusals "<<native_rejected<<"; trusted fixture boundary refusals "<<authority_rejected<<"; valid own grades "<<expected_grade<<"\n"
                  <<"alpha-renaming / missed offer no ticket / bounded exhaustion / two pending / ACK / inclusive zero-cut PASS\n"
                  <<"no world, actor rerun, IPC, authentic external fee/custody, durable restart, arbitrarily delayed replay, or I1 acceptance\n";
     } catch(const std::exception& e) {
