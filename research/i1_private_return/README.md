@@ -237,3 +237,39 @@ ES912 g++ 9.4 / Python 3.12.2，單核無 GPU。編譯 user/sys .62/.06s、wall 
 - 每根保留 clock wake times、每題服務/漏失原因（無醒、結果先到、lease0、tag、其他；到合法窗口內已醒才可能分類介面限制）、服務時槽及 query/狀態/硬答/概率、feedback dispatch/更新、CPU 與容量。漏失優先：以全部16題核 `(錯+.5未知)/16`、Brier、覆蓋、費、遲於可服務窗、空喚醒（含無可服務、同題重複）、有效服務、檢測 tick、實際回條次數。服務時差以 p50/p95 槽計，未服務另報數與保守截尾量（deadline−open+1）分列，避免少服務看似快。逐 case/seed、最差根及48根（鏡像/機制同一根配對）報差。CPU 分臂包含監督、clock 每槽檢測、決策及回條處理（主機子進程 CPU，包含 Python 證據核算，非實機感測耗電），峰 RSS 監督/actor 子進程 max 量測；不把模擬槽或滴答數稱能耗/實機延遲。
 - 強反例與停損：機會間距>=3、deadline<=open+2，窗兩兩不相交；16次決策醒中每一次無有效服務（含空、重複或越窗）至少擠掉一個可服務機會。在 open 到 min(deadline-1,due-1) 的窗無任何裸警時，event 必漏，timer/hybrid 也不保證。先定各 case 漏失不增與能力不退才看成本；如任何退步、成本不等或接口資料無法合法處理，保留最低成本下界/最小一個反例及診斷，不調周期或擴大測量、不重跑。校準、時槽延遲和報告只反映凍結人工流，實機功耗未知。
 - 單核 ES912，C++17 clock 及 D4 reader，標準庫監督與離線可重算，不啟動其他試驗。事前小額度：編譯＋主評＋必要工程修正/只讀重算合計<=300 CPU s，384MiB 位址上限，單檔16MiB，專屬暫存總<=32MiB，整班額度7,200s。此時本班已量測24.61 CPU s；只提交本目錄必要程式與原始逐根收據，不能更動 D2–D4。主評每流/政策一次，不重跑舊批；失敗、拒絕、未測分列，不把喚醒後無值視為漏失感測或免費成功。主控獨立核對分支收據。
+
+### D5 結果｜裸警提高服務數，仍欠等品質、漏失與成本證據
+
+**裁決：不升級。** 預登 `6d63d96`，實作 `2dc1409`，首跑前靜態發現缺回條時短路未關槽，以 `a23b496` 改成無論有無值皆先關監督槽，未執行錯版、無重抽、未改策略/資料。實際用原 D4 short C++ reader，另加固定 C++17 local clock（`sizeof(Clock)<=8`，時鐘＋選擇策略、wake cap，不接收真開題或真期限；short 38 B 原狀、含原子備份76 B，合計<=84 B 常駐+工作狀態，不算獨立監督資料為個體私史）。每一原生 clock→監督才檢查合法窗口；只有實際服務的本地 slot 有 R/E，先答後更新。全部 1152 流×16題的時間、醒次、服務時點、費、位元與回條核算通過；無事後補答、不把缺值當錯、未跑 D4 舊批。
+
+| 每政策 6144個機會 | timer | event | hybrid |
+|---|---:|---:|---:|
+| 每槽檢測 | 26768 | 26768 | 26768 |
+| 決策 wake / 空 / 重複 / 介面或過期阻斷 | 6144 / 2352 / 0 / 1968 | 6064 / 944 / 728 / 656 | 6144 / 1544 / 672 / 480 |
+| 合法服務＝實付費＝事後 R/E dispatch | 1824 | 3736 | 3448 |
+| 其中有效位 / 拒 / 超時 | 1020 / 372 / 432 | 2058 / 818 / 860 | 1896 / 754 / 798 |
+| 合法有效回條更新（不含暖機） | 906 | 1848 | 1716 |
+| 漏失／無醒 N／結果已到 D／剩餘0 L／tag重用 T | 4320 / 2352 / 656 / 816 / 496 | 2408 / 1824 / 8 / 80 / 496 | 2696 / 2240 / 88 / 136 / 232 |
+| 漏失率 | .703125 | .391927 | .438802 |
+| 答對 / 錯 / 未知 | 562 / 458 / 5124 | 1166 / 892 / 4086 | 1056 / 840 / 4248 |
+| 主損失 ↓ | .491536 | .477702 | .482422 |
+| Brier ↓ / 覆蓋 | .249901 / .166016 | .248618 / .334961 | .249191 / .308594 |
+| 服務延遲 p50/p95 槽 | 0/1 | 0/0 | 0/0 |
+| 含漏失用截止+1截尾編碼 p50/p95 槽 | 2/3 | 0/3 | 0/3 |
+| 最差 48-root 聚合 loss / miss | .578125 / .9375 | .601563 / .625 | .59375 / .6875 |
+| 決策 wake + R/E update dispatch（非實體 CPU 喚醒） | 7968 | 9800 | 9592 |
+
+各機制均同時序、鏡像，三策略每 seed 的漏失差可由逐根原件重算。48 個獨立鍵控根先聚合左右及機制（非6144獨立樣本）。event−timer 的 miss 率差 −.311198 [−.359212,−.263184]，loss −.013835 [−.030565,+.002896]；hybrid−timer miss −.264323 [−.317033,−.211613]，loss −.009115 [−.025260,+.007031]。stable/reverse/drift/no_reply 的平均 loss：timer .492188/.486979/.486979/.5，event .469401/.468099/.473307/.5，hybrid .475260/.477865/.476563/.5。所有策略最差機制是 no_reply .5。event 在全組平均發問/服務最多，沒有在尾部最差根確立能力不退；hybrid 多耗備援空醒、漏失較 event 多。成本不等：各臂皆同 cap，**實際付費、覆蓋、回條 dispatch 不等**，故不能由較低平均 loss 證同費能力或省成本；根差 CI 也多跨0。`D4` 到每題皆有服務而 D5 三者都有漏失，不能稱同原能力。
+
+**最小反例及工程限制。** 窗口兩兩不重疊，服務數至多 decision wake−空/重複/阻斷，故 `miss>=16−wake+空/重複/阻斷`（本試件等號逐根成立）。裸警在 `29017,root0,stable,mirror0` 第5題（從0編）open21、deadline23、due26，合法 reader 窗為21/22，無警必漏；不是更聰明模型便能解。定時根 `29017,root1,stable,mirror0` 第3題 open14/deadline16/due15，醒16已見不到本題合法預測窗，不能把到期結果給未開題 actor。`29017,root0,stable,mirror0` 第11題 open46/deadline48/due51，醒48的剩餘期限=0，原 D4 Q 不支援而保守拒；屬介面限制、不偽造期限。`29017,root1,stable,mirror0` 第6題 open24/deadline26/due29，鐘在24醒但上次自己已結同槽相同輪代、其間漏題無合法更新，不能安全區分 slot reuse 或舊重放：記 T，不偷偷送漏題或清空（D3 任意 ABA 缺口實際影響排程）。表中 N/D/L/T 是每未服務題第一次相關禁止理由，Wakes 中空/重複/阻斷另按實際醒事件計；不得把有效感測但拒絕/超時無位元的付費服務重算為安排漏失。穩定流開啟有假警及漏警、尾段仍檢測；event/hybrid 的服務延遲0槽不是牽涉截尾情境的實機端到端延遲。所有結果只對這個合成時序有效。
+
+**費用、重算和限制。** [d5_roots.tsv](d5_roots.tsv) 1152 原始行，707049 B，SHA256 `295ed19c749549811dbd9ef6b1907ba10246a1684b12e23b63bc03a08221b32a`。`d5_clock.cpp` `5a0ca4b184c41240b074568e26be1872d5e04950978f701d633acd37ce3cc85d`；`d5_eval.py` `831e0d86632e8dd5a8cfe5ece76ecc7572892e4fb28b05af00a7bada6b25092f`；D4 reader 固定 SHA `4f7054525ddb721dc55e859a56ad88600ebb6764f50f8eef0bf50ca2ea6be0ad`。一次執行每臂 timer/event/hybrid 的本機 supervisor＋已收子程序 user/sys 分別 1.2634/.2675、1.3440/.3066、1.3336/.3035 s（同次執行的各臂差，含 clock 的26768次感測檢查、原生決策、receipt更新、進程啟停、監督評分部分工作，沒有除去 Python 人工模擬開銷），wall 2.295/2.400/2.389 s；各臂後 `getrusage` 累積主/子 RSS 峰 24032/24032、24824/24824、25352/25352 KiB（累積峰，不是各臂獨立 RSS 或實機 resident actor）。同次整體 CPU 4.35+.89=5.24s，wall7.51s，maxRSS29108KiB，含資料校驗及收據重算；兩次編譯 user/sys .58/.09、.30/.04，峰89384/65516 KiB；一次只讀 TSV 重算 .28/.02、wall .30s、RSS26684KiB，全部聚合與原 SHA 一致。全段計時**6.55 CPU s**、峰RSS89384 KiB，暫存清理前觀測56088 B（另707049 B結果，遠低於32MiB；採空 cwd、精簡 env，不視作真實世界權限隔離）。截至 D5 本班已量測31.16 CPU s、餘7168.84s；Git/人工時間未冒稱實驗 CPU。原始主評一次完成、沒有重跑，守預算。ES912 g++9.4、Python3 3.12.2；重現命令：
+
+    mkdir research/i1_private_return/.d5_run_tmp
+    /usr/bin/time -f 'user=%U sys=%S wall=%e maxRSS_KiB=%M exit=%x' taskset -c 0 prlimit --cpu=90 --as=402653184 --fsize=16777216 --core=0 -- timeout 100s g++ -std=c++17 -Wall -Wextra -Werror -pedantic -O2 research/i1_private_return/d4_reader.cpp -o research/i1_private_return/.d5_run_tmp/reader
+    /usr/bin/time -f 'user=%U sys=%S wall=%e maxRSS_KiB=%M exit=%x' taskset -c 0 prlimit --cpu=90 --as=402653184 --fsize=16777216 --core=0 -- timeout 100s g++ -std=c++17 -Wall -Wextra -Werror -pedantic -O2 research/i1_private_return/d5_clock.cpp -o research/i1_private_return/.d5_run_tmp/clock
+    /usr/bin/time -f 'user=%U sys=%S wall=%e maxRSS_KiB=%M exit=%x' taskset -c 0 prlimit --cpu=130 --as=402653184 --fsize=16777216 --core=0 -- timeout 180s python3 -B -S research/i1_private_return/d5_eval.py --binary research/i1_private_return/.d5_run_tmp/reader --clock research/i1_private_return/.d5_run_tmp/clock --output research/i1_private_return/d5_roots.tsv
+    # 主控只讀重算：不用 binary，不覆寫、不重新執行 actor
+    taskset -c 0 prlimit --cpu=30 --as=402653184 --fsize=16777216 --core=0 -- timeout 45s python3 -B -S research/i1_private_return/d5_eval.py --output research/i1_private_return/d5_roots.tsv
+
+**交接。** 低喚醒不等於低整機能耗；無真實瓦時計、待機實測及端到端延遲，I1-C 未通過。保留漏警、零期限與一次漏題後同代 tag 不可辨反例，暫不改 slot codec 或增測量工具、不調鐘週期、不重跑原批。D6 仍採凍結 D4 short 及 D2，同一合成目標只作自我誤差校準/求證診斷，勿以 D5 省時主張填補。
