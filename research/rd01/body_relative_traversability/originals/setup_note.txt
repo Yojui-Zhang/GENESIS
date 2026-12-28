@@ -1,0 +1,1 @@
+First host setup created pristine detached worktree; shell conditional syntax error before output directory/preflight/worker, zero native, no candidate invoked. Corrected host verification whitespace only. Sole actual is below.
