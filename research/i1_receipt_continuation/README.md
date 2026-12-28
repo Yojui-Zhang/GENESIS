@@ -45,3 +45,35 @@
 - P 一次形成固定16-byte canonical frame：session(u16 LE)、sequence(u16 LE)、slot、選源、reply kind、hard（未知2/0/1）、IEEE754 binary64 probability bits little-endian；傳輸 ACK 必須有受信接收完成見證、完整長度與全部內容恰匹配（含票），不是用本機形成 P 冒充外部實收；錯hard/p/kind/source、異票/half-frame/long-frame、無完整見證、重複及晚 ACK 原子拒，同票同 phase 不足。ACK 後本人 R/E 僅在原 pin due，無合法有效 bit/缺測不grade，僅以 Book grade 調原 D4 `learn`，原 live learning不重跑。原子副本及完整合約狀態明列；固定2筆傳輸記錄與個體 Book/State 分帳，兩者+暫存力求<=256B；超個體128B（含原子<=256）的私史邊界即停止，不把額外傳輸狀態當可讀記憶。有限時計範圍與IEEE754約束只供此 fixture。
 - 正負例：兩個舊穿透；(1) A 原窗口 pin 後即使外部物件換窗/新時間也不准 late C，可信deadline unknown 終止、late bit拒；(2) 真零期限同槽確認正例；另過期、排他、非同步、結果先到；(3) 同票錯P/半筆/無收件見證/異票/重複/late ACK 及時計回退，無ACK到due HOLD且不可重寫；(4) 可信 cutoff未確認拒、已付未知行政閉槽、late C與費保持；(5) 兩個不同due並存，借另一票窗口完成、提前R拒，合法亂序完成依D4 grade更新，其他未ACK時較早到期封閉。不得把測試輸入當自然 observation；足以擊穿/拒絕即可，無新政策矩陣。原子拒前後 Book/私史/傳輸 accepted bytes 逐項一致，可信 clock/HOLD推進另記。若須認證真外部時計、世界效果、半筆stdout實際傳輸或真付款才能證明，結論仍HOLD，不擴成一般IPC、正式交易或第三套保存點。
 - 僅單核、一次 C++17編譯及一次小型工程測試；CPU合計≤30s、執行RSS≤128MiB（含固定 D4 TU與新增有限 fixture 的編譯RSS事前上限256MiB，非全班上限放寬）、prlimit address384MiB、單輸出≤1MiB、專屬暫存≤8MiB；無GPU/外部服務/資料/套件。實作前凍結本頁，先預登→程式→單次驗證→原件/結果分段提交及核對遠端。只讀原件可核算，不重跑舊批、不為餘額開新工程族；若接口不能實質拒上述穿透則只交負例。
+
+### T1 結果｜原視窗、實付 cut 與完整 P 相符才可在本地接收
+
+**局部工程收件候選、到此停損。** 預登 `35cd0cd` → C++ `0920cf7` → 自檢失敗與合法寬窗修正 `79c675f`。首次主評 exit1，不掩蓋：替換用 fixture 從 cut0 設 deadline3，違反已鎖定 T0 lease≤2，因而在「替代寬窗」自身檢查失敗，未到待判定的新門檻。保存 [第一次空stdout](t1_attempt1_stdout.txt) 及[實際工具stderr/退出及費用抄錄](t1_attempt1.txt)。按根覆核，只將測試替代窗口的 deadline3 改為原預登合法 deadline2（原票deadline1、t2必晚不變），先提交再重編及執行一次；Gate、判準、舊D4 learner、其他 fixture、資料及原件均未變，修正版 exit0。
+
+**兩個具體舊接口穿透已確認，並非真實外部攻擊。** 舊 `Book/Timing` 只受任意外層 Timing：對 A 票（原deadline1、due5）的 t2 value，A 的檢查拒絕但換 B 寬窗（deadline2）檢查通過，舊 Book.issue(A)、ack(A)、finish(A) 產生 grade。另一舊零期限票（admit/query/C在t5、deadline5、due8）即使 fixture 的接收 P 內容錯、長度15而非16且時間t6已晚，舊 ack 只有 Ticket 參數並不檢查上述資料，仍能 ACK/grade。這證明舊分離API的信任假設不足以自證完整交付；沒有聲稱真 gateway 曾遭攻擊或已扣真實資源。
+
+| 已固定的局部正反例 | 實際收件 |
+|---|---|
+| 對 A 票外部 Timing 物件換成其他截止/due | 已綁原票原窗，t2 value 原子拒；可信確認無回覆據原deadline結唯一行政未知P，費1保留；無提前R、無晚值、無錯誤grade |
+| Inclusive lease0 + 同cut query/debit/value/完整ACK | 成功，首個 P 的完整 canonical frame 精確對應 9/16；非同步、排他、未醒及結果先到均拒；合法自身回條到原due才學 |
+| 同票錯P hard／概率／kind/選源、half/long frame、無真實完整接收旗標、錯session、重複ACK/借另一票frame | 原子拒絕；任何 P 內容差異不得視為已確認，亦不因內存已形成P而給回條 |
+| 已過原截止的 P 仍無完整ACK、回送舊時點 | 真時計已單調推進不回退；錯／晚ACK、重發P未知、重扣或再問均拒；到due封閉HOLD，無grade不退款 |
+| 不同兩原窗票、不同due、合法亂序到期 | 借他票due/提前R拒，先關較早合法回條、再關另一票，與原D4依合法收到順序學習相同；較早已 ACK 票到due而另一票仍未結時直接HOLD，禁止事後補交 |
+| 實付cut晚於原窗、時鐘負值/溢位、超有限會話窗 | 原子拒；未付款可合法退休該票，不能用重開消失費或新票冒充來源 |
+
+小型原生測試有 **2 個 T0 分離接口穿透、42 個 T1 原子拒絕、3 個預期 latched HOLD、3 個合法本人 grade**。唯一可信 unknown timeout 在原截止之外、本人結果之前行政完成收件，仍是已付失敗/未知而非準時有效服務，未更新 learner。有效P而錯/失 ACK 時保留原 P，不另形成第二個定稿。任何時鐘推進是獨立可信事件，原子拒絕比對的是當下已接納的 Book、model、固定transport及當前時計/HOLD，不會為了拒包撤銷現時點。T1的早拒／可信取消窗口沿同一 timely value guard/原 Book，這次沒有另跑 Refused/Cancelled 的完整正例矩陣；T0 既有證物仍獨立限定，不冒稱全種外部交付驗證。
+
+**容量與限制（根、另位原生 Dot 靜態反方無必停問題）。** 直接重用原20 B Book及38 B D4 State（合58 B），只新增固定2個32 B timing/phase/16-byte規範P witness（64 B，規範frame已含其中，不重複計）；session/本地受信有限時計/HOLD及對齊等6 B，使整個 isolated gateway 128 B、原子工作副本合計256 B（編譯期硬界）。沒有可讀歷史外存；函式臨時值、測試比較字串、送出的 frame 與程序開銷另列RSS，並不冒稱整個OS只使用256 B。Transport只給確定的合法來源配對正反 evidence，時間、票/session、截止、對照與其他未查資訊均不送入 D4 choose/posterior/learn。原名義18次 local admission 工程上界仍不能當成 D4/D6 任務16/8費的正式總額；未驗重啟及真實CLOCK／延遲／交易。
+
+**最強不可替代反例仍在信任邊界。** `TrustedOffer.consumed` 只綁每個物件；外部把同一事件複製成另一 `TrustedOffer` 或虛構 fresh identity，可向新票再次發放，無法由本機可見資料判別。同 session 重新建 Gateway 或回滾也會讓 ticket/time 重用；所謂完整接收旗標、單調時點、有效費及本人 Y 來源若由不可信外層偽造，也可能在所有有限本地條件上相符。測試用本機返回的精確 P frame 構造接收見證，只驗**受信輸入條件成立時**的匹配、時序及拒絕規約，不是實際外部交付、真 ACK、付款、身份認證、真時點、故障後 custody 或 durable checkpoint 證據。固定時間域0..65534、IEEE754及同槽同步是隔離試件契約，非通用實機時間。沒有可信來源身份，不另加 offer-id ledger 或假造外部交易/IPC/時鐘以自證。本地工程T0/T1不能填補D1/F2外部真實完整 commit/正常返回/獨立費用、D4主動學習或D5同品質成本及D6 R負例；正式 I1/I2、P1/J2等仍HOLD。
+
+**原始收據與費用。** [t1_result.txt](t1_result.txt) 566 B，SHA256 `a9f21077f5e1024ef80bcdbdd58e8053495a6f7029c12a2e66e3eb02d46644a7`；固定 `witness_binding_test.cpp` SHA256 `772ed2d80adce68d06403501d685314ea512306b8591da3b12d1ca1932c862ed`；失敗記錄 `t1_attempt1.txt` SHA256 `0a9b88fccfea31dd76ce272edf27d04c369538becbfa5d1eb27955cc4a0e029d`、原空stdout e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855。T0 header 與D4源碼固定SHA仍同預登，沒有引用或重跑舊 actor/資料。單核ES912、GCC9.4與標準C++17；執行一次錯版fixture及一次已提交單欄修正版，沒有重跑舊批、不開新認知機制。命令為：
+
+    mkdir research/i1_receipt_continuation/.t1_tmp
+    /usr/bin/time -f 'T1 compile user=%U sys=%S wall=%e maxRSS_KiB=%M exit=%x' taskset -c 0 prlimit --cpu=15 --as=402653184 --fsize=1048576 --core=0 -- timeout 20s g++ -std=c++17 -Wall -Wextra -Werror -pedantic -O2 research/i1_receipt_continuation/witness_binding_test.cpp -o research/i1_receipt_continuation/.t1_tmp/test
+    /usr/bin/time -f 'T1 unit user=%U sys=%S wall=%e maxRSS_KiB=%M exit=%x' taskset -c 0 prlimit --cpu=5 --as=402653184 --fsize=1048576 --core=0 -- timeout 10s research/i1_receipt_continuation/.t1_tmp/test
+    # 0920cf7為失敗版；79c675f修正後同命令用test2及不覆寫的t1_result.txt保留正式工程輸出。
+
+首編user/sys1.36/.11、wall1.47s、RSS134872KiB、exit0；首單元user/sys/wall0.00（顯示精度）、RSS3500KiB、**exit1**；修正後編譯user/sys1.39/.09、wall1.48s、RSS135100KiB、exit0；修正版單元user/sys/wall0.00、RSS3556KiB、exit0。全段已量測2.95 CPU秒、最大觀測RSS135100KiB（低於事前編譯256MiB限；執行峰低於128MiB）；專屬暫存峰154048 B（兩版二進位，另566B成功與失敗小收據，不含歷史檔案），低於8MiB；讀／Git等管理與審核未作精密整機計量，不安裝、不下載、不GPU或第二主機。整班累計記時41.34+2.95=**44.29 CPU秒**，帳面餘7155.71秒，不可按人乘增或為耗滿而擴張。原成功 stdout 不覆寫、首敗收據保留，未再跑成功二進位。
+
+**交班與家族停損。** 這一輪 T0/T1 只排除了兩個受信前提下的局部工程可見穿透，不改前班結論。修補輪代/lease0/定稿匹配並不證自然自主認知、真實服務性能或同品質節能，不重跑D5。本家族停止新增人工 gate；下一個真正決策須由另准 F2 完整可信母線交付/獨立成本及合法切點，或由真合法來源新增可識別的自然需求及本人回饋證明，或者根獨立判定其他不重複的實質缺口；不從本fixture自簽正式通過、不開舊封存世界、不增加正式權威。僅本目錄新證物及README、獨立研究支線分段commit/push；交回根核對 HEAD/遠端及舊分支不變，非主線採納。

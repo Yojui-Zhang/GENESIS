@@ -1,0 +1,6 @@
+T1 pinned timing and complete P receipt; local engineering only
+old separated-API penetrations 2; new atomic refusals 42; latched HOLD paths 3; legitimate own grades 3
+Book 20 B; model 38 B; transport binding 32 B x2; frame 16 B; combined gateway 128 B; atomic twin 256 B
+wrong-window / wrong-P / partial / late / backdate / lost ACK / due-first PASS
+unknown settlement nonservice and no grade; positive inclusive zero lease / two pinned windows PASS
+no trusted external source, real clock, external payment, IPC, durable restart, world, new policy or I1 acceptance
