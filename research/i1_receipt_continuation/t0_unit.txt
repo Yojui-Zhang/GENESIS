@@ -1,0 +1,5 @@
+ticket contract engineering controls only
+Book bytes 20; frozen D4 State 38; combined 58; atomic twin 116
+native atomic refusals 45; trusted fixture boundary refusals 11; valid own grades 7
+alpha-renaming / missed offer no ticket / bounded exhaustion / two pending / ACK / inclusive zero-cut PASS
+no world, actor rerun, IPC, authentic external fee/custody, durable restart, arbitrarily delayed replay, or I1 acceptance
