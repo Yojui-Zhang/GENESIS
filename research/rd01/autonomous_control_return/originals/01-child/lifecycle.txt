@@ -1,0 +1,4 @@
+1798455509696044374 outer launch remaining=24
+unregistered worktree entry
+1798455509727247255 outer exit=1 lifecycle_capture_exit=0 admitted_bytes=74
+root monotonic_active_ns=41794731 cumulative_active_ns=639128388 waited_exit=1
