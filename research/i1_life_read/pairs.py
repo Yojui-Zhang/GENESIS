@@ -1,4 +1,5 @@
 """Offline, same-role exact matches. No imports from the archived worlds."""
+from base64 import b64decode
 import json
 import subprocess
 from hashlib import sha256
@@ -17,7 +18,7 @@ def digest(value):
                              allow_nan=False).encode()).hexdigest()
 
 
-def read(case):
+def read(case, decisions=None):
     rev, name, expected = SOURCES[case]
     path = f"{rev}:research/rd01/{name}/originals/actual/actual.log"
     raw = subprocess.check_output(["git", "show", path])
@@ -25,7 +26,7 @@ def read(case):
     single = case == 120
     roles = "A" if single else "AB"
     traces = {}
-    current, pending = {}, {}
+    current, pending, inputs = {}, {}, {}
     for line in raw.splitlines():
         if not line.startswith(b"["):
             continue
@@ -44,6 +45,10 @@ def read(case):
                 assert key not in pending and current[key] == field(6)
                 assert row[1] == len(traces[key]) + 1
                 action, target, _reason = field(10)
+                if decisions is not None:
+                    packet, state = inputs[key]
+                    assert sha256(state).hexdigest() == field(7)
+                    decisions.setdefault(key, []).append((packet, state, (action, target)))
                 pending[key] = (action, target)
                 continue
             packet = field(7 if kind == "M" else 17)
@@ -55,6 +60,11 @@ def read(case):
             else:
                 assert packet[0] == row[1] == len(traces[key]) + 1
                 traces[key].append((current[key], pending.pop(key), receipt))
+            if decisions is not None:
+                slot = 9 if kind == "M" else 18
+                state = b64decode(field(slot), validate=True)
+                assert sha256(state).hexdigest() == field(slot + 1)
+                inputs[key] = packet, state
             current[key] = receipt
     assert not pending
     assert set(traces) == ({(0, "A"), (1, "A")} if single else {(0, "A"), (0, "B")})
