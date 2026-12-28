@@ -1,0 +1,12 @@
+1798454122140950015 outer launch remaining=18
+1798454122259239424 verified freeze=0305fabb11655026cccab9ea8369c02ba3e04c86 source=856df8c5d7365e7ca6f4c98e0ff21e483b20233cea9bd1c44640929d405aa6fe role=child
+1798454122260284110 preflight launch
+1798454122360900190 preflight wait_exit=0 capture_exit=0 bytes=1598
+1798454122365028125 actual launch
+1798454122772229715 actual wait_exit=0 capture_exit=0 bytes=26160
+1798454122776068391 extract start
+1798454122831980279 extract exit=0
+1798454122833658046 transfer digest=f8d9edb6bc474464993b6ebdf3267e7760189bd6b0f706d7e0cee08a4830f983
+1798454122847782653 child batch complete custody_bytes_before_final_line=43111
+1798454122855941726 outer exit=0 lifecycle_capture_exit=0 admitted_bytes=660
+root_monotonic_start=1924169018443 end=1924910396427 elapsed_ns=741377984 aggregate_ns=7444872491 wrapper_exit=0
