@@ -1,0 +1,77 @@
+{
+  "freeze": "07cf48474ec4045614e265e2829aa8cf0aba38f7",
+  "source_sha256": {
+    "reader": "4d554abd4f08585592d6a43057bc577dfe946bb45e32e83e4c0bf1ed98fd8ff6",
+    "supervisor": "ab52081b0c2851975fa30fdab0077da7fe36523170c9a2149ee648538d41dc6d",
+    "D2": "a765d8d06f7d935d3e7c1b63215bcd2aa4618f706e535381913baffda30b065b"
+  },
+  "command_path_note": "Checkout and interpreter path normalized to $WORKTREE and $PYTHON (CPython 3.12.16), all measured fields and original stdout/stderr unchanged.",
+  "phases": [
+    {
+      "label": "compile",
+      "command": [
+        "/usr/bin/taskset",
+        "-c",
+        "0",
+        "/usr/bin/prlimit",
+        "--cpu=30:30",
+        "--as=402653184:402653184",
+        "--fsize=262144:262144",
+        "--core=0:0",
+        "--",
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=1s",
+        "29s",
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-O2",
+        "$WORKTREE/research/i1_private_return/followup/.d9_run_tmp/d9_reader.cpp",
+        "-o",
+        "$WORKTREE/research/i1_private_return/followup/.d9_run_tmp/d9_reader"
+      ],
+      "exit_code": 0,
+      "user_s": 0.622396,
+      "sys_s": 0.281778,
+      "wall_s": 0.9114700279997123,
+      "max_rss_kib": 84560,
+      "sampled_output_and_tmp_bytes": 91326,
+      "censored": false
+    },
+    {
+      "label": "actual",
+      "command": [
+        "/usr/bin/taskset",
+        "-c",
+        "0",
+        "/usr/bin/prlimit",
+        "--cpu=30:30",
+        "--as=402653184:402653184",
+        "--fsize=262144:262144",
+        "--core=0:0",
+        "--",
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=1s",
+        "29s",
+        "$PYTHON",
+        "-I",
+        "-B",
+        "$WORKTREE/research/i1_private_return/followup/.d9_run_tmp/d9_supervisor.py",
+        "$WORKTREE/research/i1_private_return/followup/.d9_run_tmp/d9_reader",
+        "$WORKTREE/research/i1_private_return/followup/.d9_run_tmp/d2_data.py"
+      ],
+      "exit_code": 0,
+      "user_s": 0.033335,
+      "sys_s": 0.014743,
+      "wall_s": 0.05292876099974819,
+      "max_rss_kib": 13184,
+      "sampled_output_and_tmp_bytes": 49598,
+      "censored": false
+    }
+  ]
+}
