@@ -932,3 +932,6 @@ New read-only parallel findings:
 - Actual Gemini Auto summary-only two-round critique: rejected all bypasses; proposed repeated attribution/checklists, root rebutted already completed four-way F2/B1/T1 checks; final DEFER, primary Codex to review evidence disposition and seek truly new sources only.
 
 Nine-package queue pending actual Codex planning, **not yet assigned**. Initial review inputs: 01 F2 continuity vs archival deviation; 02 firsthand natural recurrent causal feedback source; 03 alternative independent lawful source and benchmark/stop definition. Each lane currently has no qualified new implementation; do not manufacture nine tests. The next actual work must be a genuinely new qualified scoped package, not re-run F2 (single consent exhausted), replay old experiments, re-open T0/T1, or lift F3. All formal HOLDs, main and original acceptance remain unchanged.
+
+### 2026-12-29 23:22 Taipei — primary review nine-slot v0.1
+[Current three-lane queue](DOT_THREE_LANE_QUEUE.md): actual Codex Astra Medium reviewed nine slots, only three A paper designs READY after novelty check. B/C HOLD/DEFER/conditional. Gemini Neon XHigh requested native es912 AGY, initial review complete; second reverse review pending. Main unchanged.
