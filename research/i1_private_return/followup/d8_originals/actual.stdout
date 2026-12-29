@@ -1,0 +1,63 @@
+D8 pure source-time and same-cut response admission; trusted context; no actor or fee
+G1 current inclusive endpoint before own result, synthetic C only
+O G1.endpoint open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 expected=0 actual=0
+C G1.exact_same_cut open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=0:1 actual=0:1
+G2 legal remaining controls and source-side refusals
+O G2.remaining1 open=46 deadline=48 due=51 now=47 current=1 eligible=1 served=0 result=0 expected=1 actual=1
+O G2.remaining2 open=46 deadline=48 due=51 now=46 current=1 eligible=1 served=0 result=0 expected=2 actual=2
+O G2.duration1_open open=46 deadline=47 due=51 now=46 current=1 eligible=1 served=0 result=0 expected=1 actual=1
+O G2.duration1_endpoint open=46 deadline=47 due=51 now=47 current=1 eligible=1 served=0 result=0 expected=0 actual=0
+O G2.early open=46 deadline=48 due=51 now=45 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.expired open=46 deadline=48 due=51 now=49 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.due_equal open=46 deadline=48 due=48 now=48 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.due_before_now open=46 deadline=48 due=47 now=48 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.due_before_open open=46 deadline=48 due=45 now=46 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.deadline_before_open open=46 deadline=45 due=51 now=46 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.duration0_invalid open=46 deadline=46 due=51 now=46 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.duration3_invalid open=46 deadline=49 due=51 now=46 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.missing_open open=- deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.missing_deadline open=46 deadline=- due=51 now=48 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.missing_due open=46 deadline=48 due=- now=48 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.missing_now open=46 deadline=48 due=51 now=- current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.no_current open=46 deadline=48 due=51 now=48 current=0 eligible=1 served=0 result=0 expected=- actual=-
+O G2.ineligible open=46 deadline=48 due=51 now=48 current=1 eligible=0 served=0 result=0 expected=- actual=-
+O G2.duplicate_offer open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=1 result=0 expected=- actual=-
+O G2.result_already open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=1 expected=- actual=-
+O G2.negative_open open=-1 deadline=1 due=2 now=0 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.negative_deadline open=0 deadline=-1 due=2 now=0 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.negative_due open=0 deadline=1 due=-1 now=0 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.negative_now open=0 deadline=1 due=2 now=-1 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.out_of_domain open=4294967294 deadline=4294967296 due=4294967297 now=4294967295 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.extreme_no_subtract open=-9223372036854775808 deadline=9223372036854775807 due=51 now=48 current=1 eligible=1 served=0 result=0 expected=- actual=-
+O G2.upper_legal open=4294967292 deadline=4294967294 due=4294967295 now=4294967294 current=1 eligible=1 served=0 result=0 expected=0 actual=0
+C G2.refused_no_bit open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=1 bit=- expected=1:- actual=1:-
+C G2.timeout_no_bit open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=2 bit=- expected=2:- actual=2:-
+C G2.value0 open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=0 expected=0:0 actual=0:0
+C G2.remaining1_same_cut open=46 deadline=48 due=51 now=47 current=1 eligible=1 served=0 result=0 accepted=1 issued=47 arrived=47 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=0:1 actual=0:1
+C G2.late open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=49 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.next_cut_even_inside_deadline open=46 deadline=48 due=51 now=47 current=1 eligible=1 served=0 result=0 accepted=1 issued=47 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.arrival_before_issuance open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=47 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.issued_not_admission_cut open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=47 arrived=47 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.after_result open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=1 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.no_current_context open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=0 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.unmatched_offer open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=0 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.unmatched_source open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=0 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.duplicate_reply open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=1 kind=0 bit=1 expected=reject actual=reject
+C G2.no_actual_issue open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=0 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.no_actual_reply open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=0 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.not_admitted open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=- issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.wrong_admitted_lease open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=1 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.invalid_admitted_offer open=46 deadline=48 due=51 now=48 current=1 eligible=0 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.due_equal_not_admitted open=46 deadline=48 due=48 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.unknown_issue_time open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=- arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.unknown_arrival_time open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=- rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.negative_issue_time open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=-1 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.invalid_arrival_domain open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=4294967296 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=1 expected=reject actual=reject
+C G2.absent_disposition open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=3 bit=- expected=reject actual=reject
+C G2.value_missing_bit open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=- expected=reject actual=reject
+C G2.value_invalid_negative open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=-1 expected=reject actual=reject
+C G2.value_invalid_high open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=0 bit=2 expected=reject actual=reject
+C G2.refused_illegal_bit open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=1 bit=1 expected=reject actual=reject
+C G2.timeout_illegal_bit open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=2 bit=1 expected=reject actual=reject
+C G2.invalid_disposition open=46 deadline=48 due=51 now=48 current=1 eligible=1 served=0 result=0 accepted=0 issued=48 arrived=48 rcurr=1 same_offer=1 same_source=1 did_issue=1 did_receive=1 rresult=0 dup=0 kind=99 bit=- expected=reject actual=reject
+PASS G1 G2; no historic response, lease extension, score, or runtime authority

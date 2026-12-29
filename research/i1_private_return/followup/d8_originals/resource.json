@@ -1,0 +1,68 @@
+{
+  "freeze": "66ac21de0000171e99cd9d92a7c183953565b494",
+  "source_sha256": "4bd7d5a704e23d0afcbe7def38b83d5417e14ac5ef64cac23770fbfe475bbd5c",
+  "command_path_note": "Absolute checkout path normalized to $WORKTREE, measurements unchanged.",
+  "phases": [
+    {
+      "label": "compile",
+      "command": [
+        "/usr/bin/taskset",
+        "-c",
+        "0",
+        "/usr/bin/prlimit",
+        "--cpu=30:30",
+        "--as=402653184:402653184",
+        "--fsize=262144:262144",
+        "--core=0:0",
+        "--",
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=1s",
+        "35s",
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-O2",
+        "$WORKTREE/research/i1_private_return/followup/d8_admission.cpp",
+        "-o",
+        "$WORKTREE/research/i1_private_return/followup/.d8_run_tmp/d8_admission"
+      ],
+      "exit_code": 0,
+      "user_s": 0.560062,
+      "sys_s": 0.17962399999999998,
+      "wall_s": 0.7443407860000661,
+      "max_rss_kib": 72600,
+      "sampled_output_and_tmp_bytes": 76690,
+      "censored": false
+    },
+    {
+      "label": "actual",
+      "command": [
+        "/usr/bin/taskset",
+        "-c",
+        "0",
+        "/usr/bin/prlimit",
+        "--cpu=30:30",
+        "--as=402653184:402653184",
+        "--fsize=262144:262144",
+        "--core=0:0",
+        "--",
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=1s",
+        "35s",
+        "$WORKTREE/research/i1_private_return/followup/.d8_run_tmp/d8_admission"
+      ],
+      "exit_code": 0,
+      "user_s": 0.003957,
+      "sys_s": 0.0,
+      "wall_s": 0.006726739999976417,
+      "max_rss_kib": 9088,
+      "sampled_output_and_tmp_bytes": 37762,
+      "censored": false
+    }
+  ]
+}
