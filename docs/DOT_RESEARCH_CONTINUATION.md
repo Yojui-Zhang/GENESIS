@@ -961,3 +961,7 @@ Owner explicitly directs Codex plan onward to mature GENESIS. [Queue](DOT_THREE_
 ### 2026-12-30 00:36 Taipei — v0.6 primary completed; three new design packages dispatched
 
 [Queue](DOT_THREE_LANE_QUEUE.md). RCM-1 active new-source construction design, not waiting for old data or re-auditing. Codex primary accepts owner direction and Gemini/Dot critique; formal gates unchanged. 01-R1 lawful renewable processing (finite raw, no mint), natural fourth demand and identical recent information with opposite supported decisions; 02-R1 causal receipt and strongest finite memory baseline; 03-R1 cost/expiry/custody paper design while display 03-D remains contingent on actual consumer. Three native Dots now assigned, no test or implementation performed. A1/A2 source-engineering/qualification remain owner-scoped pending sufficiently concrete design. Main unaffected.
+
+### RCM-1 A0 paper returns complete
+
+[Queue](DOT_THREE_LANE_QUEUE.md): 01-R1 physical-source reachability candidate only (new transaction/receipt law; A2 NOT ELIGIBLE), 02-R1 conditional 128B/256B candidate and analytic controls incl censored absence, 03-R1 full observation cadence DEFER optimization. Codex v0.7 and Gemini reverse review requested for minimal A1 decision; actual world/implementation permissions still pending.
