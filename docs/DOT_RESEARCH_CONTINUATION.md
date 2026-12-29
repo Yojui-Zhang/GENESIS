@@ -965,3 +965,7 @@ Owner explicitly directs Codex plan onward to mature GENESIS. [Queue](DOT_THREE_
 ### RCM-1 A0 paper returns complete
 
 [Queue](DOT_THREE_LANE_QUEUE.md): 01-R1 physical-source reachability candidate only (new transaction/receipt law; A2 NOT ELIGIBLE), 02-R1 conditional 128B/256B candidate and analytic controls incl censored absence, 03-R1 full observation cadence DEFER optimization. Codex v0.7 and Gemini reverse review requested for minimal A1 decision; actual world/implementation permissions still pending.
+
+### v0.7 — A1-S engineering scope ready for explicit owner decision
+
+[Queue](DOT_THREE_LANE_QUEUE.md): Codex primary and Gemini reverse review converge on finite integer work law rather than custom courier, two controlled cycles with output blocking/unclaimed stock and true censor semantics, 03-R1 optimization DEFER. Three Dots independently locked design and no-network/custody safeguards. No code or experiment performed. Request only single offline A1-S abstract-engineering validation under fixed resource and stop limits; A2/A3 and every formal HOLD unchanged. Main untouched.
