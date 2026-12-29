@@ -938,3 +938,6 @@ Nine-package queue pending actual Codex planning, **not yet assigned**. Initial 
 
 ### 2026-12-29 23:26 Taipei — three A designs closed
 [Current queue and exact A decisions](DOT_THREE_LANE_QUEUE.md): independent 01-A E117 mass/reversibility, 02-A delayed receipt origin window, 03-A actual motion prediction/wake bound all DEFER; no new source/actual. Gemini Neon XHigh first summary DEFER, second nine-slot review timed out (exit3, no substantive output). Return to actual Codex for new distinct directions.
+
+### 2026-12-29 23:34 Taipei — v0.2 distinct I2 work
+[Queue](DOT_THREE_LANE_QUEUE.md): Codex second review accepted A DEFER, proposed I2 pure memory history reachability; [prereg b4b85ac9](https://github.com/Yojui-Zhang/GENESIS/tree/b4b85ac9c5bb0927e2b606ccc399bcecdc95229c/research/i2_history_reachability) remote. Dot03 harness-only author, Dot02 static critique, Dot01 paper source novelty for 01-B′ HOLD. Gemini actual Neon XHigh reverse review pending.
