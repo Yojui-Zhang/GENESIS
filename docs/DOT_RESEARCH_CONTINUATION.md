@@ -935,3 +935,6 @@ Nine-package queue pending actual Codex planning, **not yet assigned**. Initial 
 
 ### 2026-12-29 23:22 Taipei — primary review nine-slot v0.1
 [Current three-lane queue](DOT_THREE_LANE_QUEUE.md): actual Codex Astra Medium reviewed nine slots, only three A paper designs READY after novelty check. B/C HOLD/DEFER/conditional. Gemini Neon XHigh requested native es912 AGY, initial review complete; second reverse review pending. Main unchanged.
+
+### 2026-12-29 23:26 Taipei — three A designs closed
+[Current queue and exact A decisions](DOT_THREE_LANE_QUEUE.md): independent 01-A E117 mass/reversibility, 02-A delayed receipt origin window, 03-A actual motion prediction/wake bound all DEFER; no new source/actual. Gemini Neon XHigh first summary DEFER, second nine-slot review timed out (exit3, no substantive output). Return to actual Codex for new distinct directions.
