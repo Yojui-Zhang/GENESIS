@@ -1,0 +1,1 @@
+Source-only preparation initial taskset -c0 rejected before Python; empty source/output verified; corrected taskset -c 0. No worker invoked.
