@@ -944,3 +944,6 @@ Nine-package queue pending actual Codex planning, **not yet assigned**. Initial 
 
 ### 2026-12-29 23:38 Taipei — isolation failed before any actual
 [03-B′ original failure 437a64ed](https://github.com/Yojui-Zhang/GENESIS/tree/437a64edc9ae2937fe0beb04570f5daa3237e797/research/i2_history_reachability): no Python, no baseline data, original retained. Owner asked bounded single guard correction. Dot01 source DEFER, Gemini actually reviewed. [Queue](DOT_THREE_LANE_QUEUE.md) updated.
+
+### 2026-12-29 23:43 Taipei — owner approved single guard correction
+Codex v0.3 concludes no extra lawful work, 01-B′ source authorization withdrawn, 03-B′ environmental only. Owner explicitly grants one scope-limited correction and continuation. [Authorization and guard prerequisites b1219a82](https://github.com/Yojui-Zhang/GENESIS/tree/b1219a82082f5c44c6a6da0467a0b919ea57eeab/research/i2_history_reachability). Test exact hashes unchanged; dual no-network restriction before interpreter and before fixture, no user/system state changes, original preserved. Guard author/reviews active, no corrected actual yet.
