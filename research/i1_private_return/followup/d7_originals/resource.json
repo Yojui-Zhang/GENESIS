@@ -1,0 +1,68 @@
+{
+  "freeze": "1dc658df58909a5dab5f7c82a88654991bf854f9",
+  "source_sha256": "5084669b909deb221a98fc7bf3fd0bdbef5f124837ec689c7d1cf3650ac207b7",
+  "phases": [
+    {
+      "label": "compile",
+      "command": [
+        "/usr/bin/taskset",
+        "-c",
+        "0",
+        "/usr/bin/prlimit",
+        "--cpu=30:30",
+        "--as=402653184:402653184",
+        "--fsize=262144:262144",
+        "--core=0:0",
+        "--",
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=1s",
+        "35s",
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-O2",
+        "$WORKTREE/research/i1_private_return/followup/d7_book.cpp",
+        "-o",
+        "$WORKTREE/research/i1_private_return/followup/.d7_run_tmp/d7_book"
+      ],
+      "exit_code": 0,
+      "user_s": 0.861806,
+      "sys_s": 0.189469,
+      "wall_s": 1.0576970960000835,
+      "max_rss_kib": 88736,
+      "sampled_output_and_tmp_bytes": 251760,
+      "censored": false
+    },
+    {
+      "label": "actual",
+      "command": [
+        "/usr/bin/taskset",
+        "-c",
+        "0",
+        "/usr/bin/prlimit",
+        "--cpu=30:30",
+        "--as=402653184:402653184",
+        "--fsize=262144:262144",
+        "--core=0:0",
+        "--",
+        "/usr/bin/timeout",
+        "--signal=TERM",
+        "--kill-after=1s",
+        "35s",
+        "$WORKTREE/research/i1_private_return/followup/.d7_run_tmp/d7_book"
+      ],
+      "exit_code": 0,
+      "user_s": 0.0044919999999999995,
+      "sys_s": 0.0,
+      "wall_s": 0.005677460999777395,
+      "max_rss_kib": 9088,
+      "sampled_output_and_tmp_bytes": 54899,
+      "censored": false
+    }
+  ],
+  "command_path_note": "Absolute checkout path normalized to $WORKTREE for portability; all measured fields and actual phase outputs unchanged."
+}
