@@ -135,7 +135,22 @@ class Timeline:
         e=Event.make(parent,self.tick,patch,cause)
         if apply(self.world,patch)!=w:raise ValueError('event patch roundtrip mismatch')
         if parent!=self.head:
-            name='history-'+self.head[:12];self.branches.setdefault(name,self.head);self.branch_ticks.setdefault(name,max(self.tick,self.path(self.head)[-1].tick))
+            base='history-'+self.head[:12]
+            pair=(self.head,max(self.tick,self.path(self.head)[-1].tick))
+            # Keep the legacy name when free. After a collision, reuse only
+            # an exact canonical numeric suffix, including one after a gap.
+            if base not in self.branches:
+                self.branches[base],self.branch_ticks[base]=pair
+            elif (self.branches[base],self.branch_ticks[base])!=pair and not any(
+                    isinstance(name,str) and name.startswith(base+'-')
+                    and (suffix:=name[len(base)+1:]).isascii()
+                    and suffix.isdecimal() and suffix[0]!='0'
+                    and (head,self.branch_ticks[name])==pair
+                    for name,head in self.branches.items()):
+                serial=1;name=f'{base}-{serial}'
+                while name in self.branches:
+                    serial+=1;name=f'{base}-{serial}'
+                self.branches[name],self.branch_ticks[name]=pair
         self.events.setdefault(e.id,e);self.head=e.id;self.world=w.model_copy(deep=True)
         if self.tick%self.settings.checkpoint_interval==0:self.snapshots[(self.head,self.tick)]=self.world.model_copy(deep=True)
     def bookmark(self,name:str)->None:
