@@ -950,3 +950,6 @@ Codex v0.3 concludes no extra lawful work, 01-B′ source authorization withdraw
 
 ### 2026-12-29 23:55 Taipei — 03-B′ bounded engineering close PASS
 [0614c395 close](https://github.com/Yojui-Zhang/GENESIS/tree/0614c3956040a6dd7570bd5f7a64534d5432af2d/research/i2_history_reachability); original fail437a64ed, approved guard freeze e42edb0f, corrected baseline370a24fb, candidate freeze21da1428, originals a48a3a06. Baseline43/5 exact, candidate55/55, all 27 non-map exports identical, independent four-way raw/consistency PASS, no rerun, no actual C++/world/full acceptance. Main unchanged; [queue](DOT_THREE_LANE_QUEUE.md) updated.
+
+### 2026-12-29 23:57 Taipei — v0.4 review accepted and closed
+Actual native Codex Astra Medium accepted [03-B′ 0614c395](https://github.com/Yojui-Zhang/GENESIS/tree/0614c3956040a6dd7570bd5f7a64534d5432af2d/research/i2_history_reachability) limited engineering, no merge. Actual Neon XHigh AGY summary critique complete; root corrects FS/PID misunderstanding and preserves untested ownership/real world/security boundaries; no new valid candidate. [Queue](DOT_THREE_LANE_QUEUE.md) v0.4. Continue quiet scheduled checks for genuine new work, no repeated research.
