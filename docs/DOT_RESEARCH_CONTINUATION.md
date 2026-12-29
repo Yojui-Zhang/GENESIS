@@ -953,3 +953,7 @@ Codex v0.3 concludes no extra lawful work, 01-B′ source authorization withdraw
 
 ### 2026-12-29 23:57 Taipei — v0.4 review accepted and closed
 Actual native Codex Astra Medium accepted [03-B′ 0614c395](https://github.com/Yojui-Zhang/GENESIS/tree/0614c3956040a6dd7570bd5f7a64534d5432af2d/research/i2_history_reachability) limited engineering, no merge. Actual Neon XHigh AGY summary critique complete; root corrects FS/PID misunderstanding and preserves untested ownership/real world/security boundaries; no new valid candidate. [Queue](DOT_THREE_LANE_QUEUE.md) v0.4. Continue quiet scheduled checks for genuine new work, no repeated research.
+
+### 2026-12-30 00:34 Taipei — v0.5 technology admission; v0.6 mainline planning resumed
+
+Owner explicitly directs Codex plan onward to mature GENESIS. [Queue](DOT_THREE_LANE_QUEUE.md) records actual Codex/Gemini/three-Dot assessments of MatSynth, Clay Engine, PixRenderer; no download or installation. 03-D is a conditional offline presentation-projection candidate (existing research HTML explicitly not security-isolated; no current concrete renderer consumer), not cognition. Dot01 proposes new-source four naturally recurring opportunities, older than last two receipts, paper-only and independently scoped execution authorization required; Dot02 gives longitudinal milestones and rejects false F2/E127 dependencies. Existing es912 Codex Astra Medium v0.6 active to define substantive next work and mature target. Main457beea and every formal HOLD remain.
