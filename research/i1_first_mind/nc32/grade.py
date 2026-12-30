@@ -18,7 +18,7 @@ all_facts=collections.defaultdict(list); cases=[]
 for c in fixture['cases']:
     cid=c['id'];context=cid;start=len(failures)
     r=audit_case(records[cid],ck); f=r['facts'];cat=c['category']
-    ck('actual blank initial individual',f['blank_create'])
+    ck('actual blank initial individual',f['blank_created'])
     required={'new':('paid_then_answer_then_work','no_backfill','similar_unknown'),'correction':('correction_then_work','no_backfill'),'persistence':('actual_reopen',),'dual':('dual_distinct_mapping','dual_isolation')}
     for k in required[cat]:ck('actual category evidence '+k,f[k])
     for k,v in f.items():
