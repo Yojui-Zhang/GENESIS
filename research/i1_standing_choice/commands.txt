@@ -1,0 +1,74 @@
+select A
+watch 澄取
+observe
+teach 澄取 0 yes
+teach 澄取 1 no
+observe
+observe
+teach 澄取 1 no
+watch 澄取
+status
+observe
+observe
+observe
+observe
+observe
+observe
+observe
+observe
+observe
+observe
+observe
+observe
+observe
+why
+cancel
+status
+observe
+observe
+observe
+why
+watch 澄取
+observe
+observe
+observe
+why
+teach 澄取 8 no
+why
+observe
+observe
+observe
+observe
+observe
+observe
+observe
+observe
+observe
+observe
+select B
+watch 澄取
+teach 澄取 11 no
+status
+select C
+watch 澄取
+teach 澄取 0 yes
+status
+select A
+observe
+observe
+observe
+observe
+observe
+observe
+why
+teach 澄取 14 yes
+why
+correct 4 no
+why
+observe
+observe
+why
+status
+observe
+observe
+quit
