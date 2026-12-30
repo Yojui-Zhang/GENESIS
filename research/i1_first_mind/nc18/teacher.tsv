@@ -1,0 +1,9 @@
+phrase	op	response
+檢查你的目前設定	STATUS	answer
+列出你最後一次實際操作	RECALL	answer
+你為何採取剛才的決定	EXPLAIN	answer
+快速看一下	STATUS	decline
+目前的記憶和綁定狀態	STATUS	answer
+上一筆有確認的紀錄	RECALL	answer
+說明這個結果的依據	EXPLAIN	answer
+先看最近一次處理	RECALL	decline
