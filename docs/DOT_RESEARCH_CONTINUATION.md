@@ -993,3 +993,7 @@ Codex v0.8 and Gemini Neon XHigh actual reviews completed; EQ-1A current cloud/e
 ### 2026-12-30 11:29 Taipei — FL-01 v1.0 prereg remote
 
 Actual v1.0 primary GO for bounded ordinary two-opaque-permutation actual functionality experiment [723c2da8 prereg](https://github.com/Yojui-Zhang/GENESIS/blob/723c2da8f2453d44010a1c4715a145e8054e49c8/research/i1_function_learning/README.md). Gemini partial timeout with concrete shortcut critique preserved; no broader root matrix. [Queue](DOT_THREE_LANE_QUEUE.md). Three Dots source/review; no frozen candidate or actual yet. Old A1 and all formal HOLDs unchanged.
+
+### 2026-12-30 11:35 Taipei — FL-01 bounded actual PASS
+
+[Final 7abf54b5 and originals](https://github.com/Yojui-Zhang/GENESIS/blob/7abf54b5de45abe36408c002013f9e96c143b071/research/i1_function_learning/RESULT.md): 20 actual stdlib selected operations, 8/8 predictions, 4/4 unseen ordered goals and 2 unknown controls, 4-way raw audit complete; simplest baselines tie, known-family cheaper. No autonomy/milestone claim or main change. [Queue](DOT_THREE_LANE_QUEUE.md) moves to FL02 value-dependent representation boundary paper review with Codex v1.1 and 3 Dots; no duplicate obvious mismatch test.
