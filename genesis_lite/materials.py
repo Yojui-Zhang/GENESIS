@@ -9,15 +9,10 @@ from torch import Tensor, nn
 import torch.nn.functional as F
 from .io import atomic_bytes
 from .schema import Strict, Material
+from .world.tonemap import srgb_to_linear as srgb_to_linear, linear_to_srgb as linear_to_srgb
 from pydantic import Field
 
 CHANNELS=8
-
-def srgb_to_linear(a: np.ndarray) -> np.ndarray:
-    return np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4)
-
-def linear_to_srgb(a: np.ndarray) -> np.ndarray:
-    a=np.clip(a,0,1);return np.where(a<=.0031308,12.92*a,1.055*a**(1/2.4)-.055)
 
 def normalize_maps(a: Tensor) -> Tensor:
     if a.ndim!=4 or a.shape[1]!=CHANNELS: raise ValueError('expected Bx8xHxW material')
