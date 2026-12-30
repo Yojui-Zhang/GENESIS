@@ -1,0 +1,5 @@
+GENESIS project license notice
+
+The existing GENESIS repository README states that no project license has been specified yet. Public visibility alone does not grant an open-source license. Contact the project author before reusing, modifying or redistributing the code. This package does not add or replace a license or make a grant of rights.
+
+Third-party software, models and datasets retain their own terms. This source-only package does not distribute a bundled third-party implementation or pretrained model. The normal executable links the system's OpenSSL libcrypto; that installed library retains its own terms. No other third-party rights are implied by this notice.
