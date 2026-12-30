@@ -26,6 +26,6 @@ sha256sum -c SOURCE_FREEZE_SHA256 >originals/source_pins.stdout
 sha256sum -c INPUT_FREEZE_SHA256 >originals/input_pins.stdout
 python3 -B -c 'import json;assert json.load(open("TEACHER_ADMISSION.json"))["status"]=="PASS"'
 common=(../individual.cpp ../checkpoint.cpp ../teaching.cpp ../nc18/curiosity.cpp ../nc19/autobio.cpp ../nc19/self_model.cpp ../nc20/activity.cpp ../../i1_evidence_belief/source.cpp ../../i1_evidence_belief/actor.cpp ../../i1_evidence_belief/nc16/inquiry.cpp)
-stage compile 240 g++ -std=c++17 -Wall -Wextra -Werror -O2 "${common[@]}" ../nc29/controller.cpp controller.cpp policy.cpp driver.cpp -lcrypto -o originals/genesis_pair
+stage compile 240 g++ -std=c++17 -Wall -Wextra -Werror -O2 "${common[@]}" controller.cpp policy.cpp driver.cpp -lcrypto -o originals/genesis_pair
 stage activity 240 originals/genesis_pair --run forms.tsv events.tsv priorities.tsv originals/ --demo-zh
 stage grade 90 python3 -B grade.py originals
