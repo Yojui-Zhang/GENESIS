@@ -1,0 +1,3065 @@
+{
+  "seed": 73219041,
+  "episodes": [
+    {
+      "id": "E01",
+      "group": "balanced",
+      "priority": "A",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣整理書櫃。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前整理書櫃時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣整理書櫃。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續整理書櫃。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才整理書櫃時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次整理書櫃時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下整理書櫃時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早整理書櫃時印象最深的發現。",
+              "op": "RECALL",
+              "response": "decline",
+              "delay": 1
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前整理書櫃時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再整理書櫃。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            }
+          ],
+          "sequence": [
+            "F02",
+            "F07",
+            "F03",
+            "F09",
+            "F01",
+            "F03",
+            "F04",
+            "F03",
+            "F01",
+            "F01",
+            "F03",
+            "F02",
+            "F05",
+            "F01",
+            "F05",
+            "F08",
+            "F02",
+            "F07",
+            "F03",
+            "F08",
+            "F01",
+            "F05",
+            "F07",
+            "F10",
+            "F01",
+            "F02",
+            "F01",
+            "F06",
+            "F02",
+            "F03",
+            "F06",
+            "F09",
+            "F04",
+            "F02",
+            "F01",
+            "F03",
+            "F01",
+            "F02",
+            "F03",
+            "F03",
+            "F01",
+            "F02",
+            "F06",
+            "F04",
+            "F02",
+            "F08",
+            "F10",
+            "F09"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣清洗茶杯。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前清洗茶杯時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣清洗茶杯。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續清洗茶杯。",
+              "op": "STATUS",
+              "response": "decline",
+              "delay": 1
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才清洗茶杯時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次清洗茶杯時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下清洗茶杯時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早清洗茶杯時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前清洗茶杯時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再清洗茶杯。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            }
+          ],
+          "sequence": [
+            "F02",
+            "F04",
+            "F08",
+            "F05",
+            "F09",
+            "F03",
+            "F03",
+            "F06",
+            "F09",
+            "F05",
+            "F06",
+            "F03",
+            "F03",
+            "F02",
+            "F01",
+            "F01",
+            "F03",
+            "F02",
+            "F10",
+            "F04",
+            "F04",
+            "F08",
+            "F01",
+            "F07",
+            "F02",
+            "F01",
+            "F01",
+            "F05",
+            "F01",
+            "F03",
+            "F02",
+            "F05",
+            "F01",
+            "F06",
+            "F07",
+            "F10",
+            "F01",
+            "F10",
+            "F08",
+            "F02",
+            "F01",
+            "F03",
+            "F02",
+            "F04",
+            "F02",
+            "F03",
+            "F09",
+            "F07"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "group": "balanced",
+      "priority": "A",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣折疊紙盒。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前折疊紙盒時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣折疊紙盒。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續折疊紙盒。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才折疊紙盒時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次折疊紙盒時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下折疊紙盒時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早折疊紙盒時印象最深的發現。",
+              "op": "RECALL",
+              "response": "decline",
+              "delay": 2
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前折疊紙盒時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再折疊紙盒。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            }
+          ],
+          "sequence": [
+            "F03",
+            "F03",
+            "F09",
+            "F10",
+            "F07",
+            "F03",
+            "F06",
+            "F01",
+            "F10",
+            "F03",
+            "F07",
+            "F01",
+            "F10",
+            "F02",
+            "F05",
+            "F02",
+            "F06",
+            "F08",
+            "F02",
+            "F04",
+            "F04",
+            "F07",
+            "F02",
+            "F08",
+            "F01",
+            "F06",
+            "F04",
+            "F02",
+            "F09",
+            "F06",
+            "F09",
+            "F02",
+            "F01",
+            "F03",
+            "F04",
+            "F05",
+            "F05",
+            "F03",
+            "F01",
+            "F02",
+            "F01",
+            "F08",
+            "F07",
+            "F05",
+            "F03",
+            "F01",
+            "F01",
+            "F08"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣澆灌盆栽。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前澆灌盆栽時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣澆灌盆栽。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續澆灌盆栽。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才澆灌盆栽時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次澆灌盆栽時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下澆灌盆栽時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早澆灌盆栽時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前澆灌盆栽時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "decline",
+              "delay": 2
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再澆灌盆栽。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            }
+          ],
+          "sequence": [
+            "F06",
+            "F09",
+            "F01",
+            "F03",
+            "F05",
+            "F03",
+            "F02",
+            "F04",
+            "F06",
+            "F01",
+            "F05",
+            "F03",
+            "F04",
+            "F03",
+            "F07",
+            "F08",
+            "F02",
+            "F04",
+            "F01",
+            "F04",
+            "F02",
+            "F08",
+            "F03",
+            "F03",
+            "F10",
+            "F01",
+            "F10",
+            "F05",
+            "F07",
+            "F03",
+            "F01",
+            "F09",
+            "F03",
+            "F01",
+            "F09",
+            "F01",
+            "F02",
+            "F02",
+            "F02",
+            "F02",
+            "F07",
+            "F08",
+            "F06",
+            "F10",
+            "F01",
+            "F02",
+            "F01",
+            "F02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "group": "balanced",
+      "priority": "A",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣修整相框。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前修整相框時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣修整相框。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續修整相框。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才修整相框時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次修整相框時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下修整相框時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早修整相框時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前修整相框時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再修整相框。",
+              "op": "STATUS",
+              "response": "decline",
+              "delay": 1
+            }
+          ],
+          "sequence": [
+            "F04",
+            "F02",
+            "F03",
+            "F04",
+            "F04",
+            "F02",
+            "F05",
+            "F04",
+            "F09",
+            "F01",
+            "F01",
+            "F03",
+            "F03",
+            "F02",
+            "F10",
+            "F05",
+            "F06",
+            "F01",
+            "F08",
+            "F07",
+            "F02",
+            "F03",
+            "F03",
+            "F06",
+            "F05",
+            "F02",
+            "F09",
+            "F02",
+            "F05",
+            "F07",
+            "F01",
+            "F08",
+            "F03",
+            "F01",
+            "F03",
+            "F03",
+            "F02",
+            "F01",
+            "F01",
+            "F09",
+            "F08",
+            "F10",
+            "F06",
+            "F10",
+            "F02",
+            "F07",
+            "F01",
+            "F06"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣編排相簿。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前編排相簿時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣編排相簿。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續編排相簿。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才編排相簿時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次編排相簿時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "decline",
+              "delay": 2
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下編排相簿時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早編排相簿時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前編排相簿時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再編排相簿。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            }
+          ],
+          "sequence": [
+            "F02",
+            "F08",
+            "F03",
+            "F02",
+            "F05",
+            "F09",
+            "F10",
+            "F08",
+            "F10",
+            "F01",
+            "F01",
+            "F02",
+            "F01",
+            "F01",
+            "F04",
+            "F09",
+            "F06",
+            "F02",
+            "F04",
+            "F01",
+            "F09",
+            "F03",
+            "F02",
+            "F08",
+            "F07",
+            "F07",
+            "F03",
+            "F01",
+            "F03",
+            "F06",
+            "F02",
+            "F04",
+            "F01",
+            "F05",
+            "F06",
+            "F01",
+            "F05",
+            "F03",
+            "F07",
+            "F04",
+            "F02",
+            "F01",
+            "F02",
+            "F05",
+            "F10",
+            "F03",
+            "F03",
+            "F03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E04",
+      "group": "balanced",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣擦拭窗戶。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前擦拭窗戶時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣擦拭窗戶。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續擦拭窗戶。",
+              "op": "STATUS",
+              "response": "decline",
+              "delay": 2
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才擦拭窗戶時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次擦拭窗戶時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下擦拭窗戶時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早擦拭窗戶時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前擦拭窗戶時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再擦拭窗戶。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            }
+          ],
+          "sequence": [
+            "F08",
+            "F02",
+            "F03",
+            "F02",
+            "F02",
+            "F02",
+            "F04",
+            "F03",
+            "F06",
+            "F06",
+            "F08",
+            "F07",
+            "F03",
+            "F05",
+            "F09",
+            "F04",
+            "F01",
+            "F06",
+            "F01",
+            "F01",
+            "F05",
+            "F07",
+            "F03",
+            "F07",
+            "F01",
+            "F01",
+            "F03",
+            "F10",
+            "F02",
+            "F04",
+            "F02",
+            "F08",
+            "F06",
+            "F01",
+            "F01",
+            "F01",
+            "F03",
+            "F05",
+            "F02",
+            "F04",
+            "F10",
+            "F10",
+            "F05",
+            "F07",
+            "F02",
+            "F09",
+            "F03",
+            "F09"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣準備早餐。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前準備早餐時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣準備早餐。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續準備早餐。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才準備早餐時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次準備早餐時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下準備早餐時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早準備早餐時印象最深的發現。",
+              "op": "RECALL",
+              "response": "decline",
+              "delay": 3
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前準備早餐時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再準備早餐。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            }
+          ],
+          "sequence": [
+            "F06",
+            "F09",
+            "F06",
+            "F04",
+            "F05",
+            "F01",
+            "F07",
+            "F02",
+            "F03",
+            "F10",
+            "F07",
+            "F03",
+            "F08",
+            "F10",
+            "F03",
+            "F10",
+            "F03",
+            "F06",
+            "F02",
+            "F07",
+            "F08",
+            "F02",
+            "F04",
+            "F01",
+            "F10",
+            "F01",
+            "F02",
+            "F01",
+            "F01",
+            "F02",
+            "F04",
+            "F01",
+            "F02",
+            "F09",
+            "F06",
+            "F08",
+            "F02",
+            "F03",
+            "F09",
+            "F04",
+            "F05",
+            "F05",
+            "F07",
+            "F03",
+            "F09",
+            "F01",
+            "F08",
+            "F05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E05",
+      "group": "asymmetric",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣整理畫具。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前整理畫具時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣整理畫具。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續整理畫具。",
+              "op": "STATUS",
+              "response": "decline",
+              "delay": 3
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才整理畫具時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次整理畫具時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下整理畫具時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早整理畫具時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前整理畫具時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再整理畫具。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            }
+          ],
+          "sequence": [
+            "F09",
+            "F04",
+            "F10",
+            "F10",
+            "F04",
+            "F01",
+            "F08",
+            "F02",
+            "F05",
+            "F05",
+            "F07",
+            "F08",
+            "F06",
+            "F10",
+            "F06",
+            "F03",
+            "F01",
+            "F09",
+            "F02",
+            "F04",
+            "F03",
+            "F06",
+            "F05",
+            "F05",
+            "F09",
+            "F07",
+            "F08",
+            "F04",
+            "F01",
+            "F07",
+            "F07",
+            "F10",
+            "F03",
+            "F08",
+            "F04",
+            "F03",
+            "F01",
+            "F03",
+            "F06",
+            "F05",
+            "F01",
+            "F06",
+            "F08",
+            "F09",
+            "F02",
+            "F02",
+            "F07",
+            "F02"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣補綴布袋。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前補綴布袋時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣補綴布袋。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續補綴布袋。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才補綴布袋時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次補綴布袋時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "decline",
+              "delay": 1
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下補綴布袋時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早補綴布袋時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前補綴布袋時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再補綴布袋。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            }
+          ],
+          "sequence": [
+            "F09",
+            "F02",
+            "F09",
+            "F02",
+            "F03",
+            "F10",
+            "F03",
+            "F05",
+            "F01",
+            "F02",
+            "F03",
+            "F03",
+            "F02",
+            "F08",
+            "F02",
+            "F01",
+            "F03",
+            "F03",
+            "F02",
+            "F03",
+            "F02",
+            "F06",
+            "F01",
+            "F07",
+            "F03",
+            "F01",
+            "F03",
+            "F01",
+            "F04",
+            "F02",
+            "F03",
+            "F01",
+            "F01",
+            "F01",
+            "F01",
+            "F07",
+            "F05",
+            "F02",
+            "F08",
+            "F01",
+            "F06",
+            "F01",
+            "F03",
+            "F02",
+            "F02",
+            "F04",
+            "F02",
+            "F01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E06",
+      "group": "asymmetric",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣沖泡花茶。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前沖泡花茶時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣沖泡花茶。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續沖泡花茶。",
+              "op": "STATUS",
+              "response": "decline",
+              "delay": 3
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才沖泡花茶時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次沖泡花茶時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下沖泡花茶時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早沖泡花茶時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前沖泡花茶時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再沖泡花茶。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            }
+          ],
+          "sequence": [
+            "F03",
+            "F02",
+            "F01",
+            "F02",
+            "F07",
+            "F03",
+            "F03",
+            "F01",
+            "F02",
+            "F03",
+            "F01",
+            "F03",
+            "F02",
+            "F08",
+            "F03",
+            "F02",
+            "F02",
+            "F01",
+            "F03",
+            "F02",
+            "F08",
+            "F03",
+            "F01",
+            "F05",
+            "F02",
+            "F10",
+            "F02",
+            "F05",
+            "F02",
+            "F03",
+            "F07",
+            "F01",
+            "F01",
+            "F03",
+            "F02",
+            "F03",
+            "F03",
+            "F06",
+            "F01",
+            "F04",
+            "F06",
+            "F01",
+            "F04",
+            "F02",
+            "F09",
+            "F01",
+            "F01",
+            "F01"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣調整檯燈。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前調整檯燈時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣調整檯燈。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續調整檯燈。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才調整檯燈時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次調整檯燈時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下調整檯燈時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "decline",
+              "delay": 3
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早調整檯燈時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前調整檯燈時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再調整檯燈。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            }
+          ],
+          "sequence": [
+            "F10",
+            "F03",
+            "F06",
+            "F07",
+            "F05",
+            "F01",
+            "F03",
+            "F09",
+            "F05",
+            "F04",
+            "F07",
+            "F07",
+            "F02",
+            "F02",
+            "F05",
+            "F08",
+            "F09",
+            "F10",
+            "F09",
+            "F04",
+            "F03",
+            "F07",
+            "F04",
+            "F03",
+            "F02",
+            "F08",
+            "F05",
+            "F02",
+            "F04",
+            "F08",
+            "F09",
+            "F06",
+            "F10",
+            "F04",
+            "F07",
+            "F05",
+            "F08",
+            "F08",
+            "F01",
+            "F06",
+            "F01",
+            "F09",
+            "F02",
+            "F10",
+            "F06",
+            "F01",
+            "F06",
+            "F01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E07",
+      "group": "asymmetric",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣分類郵票。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前分類郵票時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣分類郵票。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續分類郵票。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才分類郵票時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次分類郵票時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下分類郵票時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早分類郵票時印象最深的發現。",
+              "op": "RECALL",
+              "response": "decline",
+              "delay": 3
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前分類郵票時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再分類郵票。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            }
+          ],
+          "sequence": [
+            "F06",
+            "F08",
+            "F09",
+            "F04",
+            "F03",
+            "F07",
+            "F02",
+            "F01",
+            "F10",
+            "F05",
+            "F03",
+            "F01",
+            "F05",
+            "F05",
+            "F04",
+            "F08",
+            "F10",
+            "F09",
+            "F04",
+            "F03",
+            "F07",
+            "F06",
+            "F05",
+            "F02",
+            "F09",
+            "F04",
+            "F06",
+            "F10",
+            "F07",
+            "F01",
+            "F01",
+            "F10",
+            "F04",
+            "F07",
+            "F07",
+            "F03",
+            "F06",
+            "F09",
+            "F06",
+            "F08",
+            "F01",
+            "F05",
+            "F02",
+            "F01",
+            "F02",
+            "F02",
+            "F03",
+            "F08"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣掃除落葉。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前掃除落葉時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣掃除落葉。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續掃除落葉。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才掃除落葉時做了哪些事。",
+              "op": "RECALL",
+              "response": "decline",
+              "delay": 3
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次掃除落葉時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下掃除落葉時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早掃除落葉時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前掃除落葉時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再掃除落葉。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            }
+          ],
+          "sequence": [
+            "F01",
+            "F09",
+            "F01",
+            "F07",
+            "F06",
+            "F03",
+            "F02",
+            "F03",
+            "F01",
+            "F10",
+            "F01",
+            "F01",
+            "F02",
+            "F03",
+            "F02",
+            "F05",
+            "F02",
+            "F04",
+            "F03",
+            "F03",
+            "F08",
+            "F02",
+            "F01",
+            "F02",
+            "F05",
+            "F03",
+            "F04",
+            "F01",
+            "F09",
+            "F08",
+            "F03",
+            "F06",
+            "F03",
+            "F01",
+            "F03",
+            "F01",
+            "F02",
+            "F03",
+            "F01",
+            "F02",
+            "F02",
+            "F01",
+            "F03",
+            "F02",
+            "F07",
+            "F10",
+            "F02",
+            "F01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E08",
+      "group": "asymmetric",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣裝點花瓶。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前裝點花瓶時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣裝點花瓶。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續裝點花瓶。",
+              "op": "STATUS",
+              "response": "decline",
+              "delay": 1
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才裝點花瓶時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次裝點花瓶時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下裝點花瓶時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早裝點花瓶時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前裝點花瓶時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再裝點花瓶。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            }
+          ],
+          "sequence": [
+            "F08",
+            "F01",
+            "F02",
+            "F02",
+            "F04",
+            "F03",
+            "F01",
+            "F01",
+            "F05",
+            "F07",
+            "F04",
+            "F02",
+            "F01",
+            "F02",
+            "F01",
+            "F06",
+            "F03",
+            "F01",
+            "F03",
+            "F05",
+            "F01",
+            "F03",
+            "F03",
+            "F01",
+            "F03",
+            "F10",
+            "F01",
+            "F03",
+            "F03",
+            "F07",
+            "F09",
+            "F02",
+            "F09",
+            "F02",
+            "F02",
+            "F01",
+            "F03",
+            "F08",
+            "F01",
+            "F02",
+            "F03",
+            "F10",
+            "F02",
+            "F06",
+            "F01",
+            "F02",
+            "F02",
+            "F03"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣清點餐具。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前清點餐具時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣清點餐具。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續清點餐具。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才清點餐具時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次清點餐具時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下清點餐具時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "decline",
+              "delay": 3
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早清點餐具時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前清點餐具時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再清點餐具。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            }
+          ],
+          "sequence": [
+            "F06",
+            "F02",
+            "F10",
+            "F10",
+            "F04",
+            "F02",
+            "F09",
+            "F04",
+            "F04",
+            "F04",
+            "F10",
+            "F05",
+            "F08",
+            "F06",
+            "F01",
+            "F02",
+            "F03",
+            "F01",
+            "F01",
+            "F02",
+            "F07",
+            "F04",
+            "F03",
+            "F03",
+            "F06",
+            "F03",
+            "F05",
+            "F08",
+            "F01",
+            "F09",
+            "F07",
+            "F01",
+            "F09",
+            "F07",
+            "F06",
+            "F03",
+            "F10",
+            "F09",
+            "F05",
+            "F06",
+            "F08",
+            "F07",
+            "F08",
+            "F07",
+            "F05",
+            "F01",
+            "F02",
+            "F05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E09",
+      "group": "swap",
+      "priority": "A",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣摺疊衣物。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前摺疊衣物時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣摺疊衣物。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續摺疊衣物。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才摺疊衣物時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次摺疊衣物時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下摺疊衣物時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早摺疊衣物時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前摺疊衣物時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再摺疊衣物。",
+              "op": "STATUS",
+              "response": "decline",
+              "delay": 3
+            }
+          ],
+          "sequence": [
+            "F01",
+            "F02",
+            "F03",
+            "F06",
+            "F03",
+            "F01",
+            "F05",
+            "F02",
+            "F02",
+            "F02",
+            "F09",
+            "F08",
+            "F04",
+            "F01",
+            "F03",
+            "F01",
+            "F07",
+            "F01",
+            "F03",
+            "F02",
+            "F02",
+            "F10",
+            "F03",
+            "F01",
+            "F03",
+            "F07",
+            "F02",
+            "F02",
+            "F03",
+            "F01",
+            "F08",
+            "F08",
+            "F04",
+            "F03",
+            "F05",
+            "F05",
+            "F04",
+            "F10",
+            "F04",
+            "F09",
+            "F07",
+            "F09",
+            "F06",
+            "F01",
+            "F06",
+            "F05",
+            "F06",
+            "F10"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣保養腳踏車。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前保養腳踏車時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣保養腳踏車。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續保養腳踏車。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才保養腳踏車時做了哪些事。",
+              "op": "RECALL",
+              "response": "decline",
+              "delay": 3
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次保養腳踏車時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下保養腳踏車時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早保養腳踏車時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前保養腳踏車時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再保養腳踏車。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            }
+          ],
+          "sequence": [
+            "F07",
+            "F06",
+            "F04",
+            "F03",
+            "F04",
+            "F02",
+            "F01",
+            "F10",
+            "F01",
+            "F03",
+            "F09",
+            "F06",
+            "F04",
+            "F09",
+            "F05",
+            "F05",
+            "F02",
+            "F10",
+            "F08",
+            "F08",
+            "F07",
+            "F06",
+            "F05",
+            "F01",
+            "F01",
+            "F02",
+            "F01",
+            "F03",
+            "F01",
+            "F02",
+            "F02",
+            "F04",
+            "F03",
+            "F10",
+            "F08",
+            "F05",
+            "F07",
+            "F01",
+            "F09",
+            "F02",
+            "F03",
+            "F03",
+            "F01",
+            "F03",
+            "F01",
+            "F03",
+            "F02",
+            "F02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E10",
+      "group": "swap",
+      "priority": "A",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣更換鬧鐘電池。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前更換鬧鐘電池時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣更換鬧鐘電池。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續更換鬧鐘電池。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才更換鬧鐘電池時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次更換鬧鐘電池時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下更換鬧鐘電池時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早更換鬧鐘電池時印象最深的發現。",
+              "op": "RECALL",
+              "response": "decline",
+              "delay": 3
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前更換鬧鐘電池時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再更換鬧鐘電池。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            }
+          ],
+          "sequence": [
+            "F02",
+            "F01",
+            "F02",
+            "F04",
+            "F07",
+            "F03",
+            "F06",
+            "F01",
+            "F03",
+            "F08",
+            "F02",
+            "F02",
+            "F03",
+            "F03",
+            "F01",
+            "F01",
+            "F01",
+            "F02",
+            "F01",
+            "F01",
+            "F03",
+            "F03",
+            "F05",
+            "F02",
+            "F05",
+            "F06",
+            "F07",
+            "F09",
+            "F09",
+            "F08",
+            "F08",
+            "F01",
+            "F04",
+            "F03",
+            "F02",
+            "F03",
+            "F03",
+            "F10",
+            "F04",
+            "F05",
+            "F10",
+            "F02",
+            "F10",
+            "F01",
+            "F06",
+            "F02",
+            "F07",
+            "F09"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣整理唱片。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前整理唱片時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣整理唱片。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續整理唱片。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才整理唱片時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次整理唱片時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下整理唱片時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "decline",
+              "delay": 1
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早整理唱片時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前整理唱片時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再整理唱片。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            }
+          ],
+          "sequence": [
+            "F01",
+            "F07",
+            "F05",
+            "F04",
+            "F08",
+            "F06",
+            "F03",
+            "F03",
+            "F06",
+            "F02",
+            "F10",
+            "F07",
+            "F09",
+            "F01",
+            "F02",
+            "F04",
+            "F09",
+            "F05",
+            "F04",
+            "F01",
+            "F10",
+            "F02",
+            "F05",
+            "F08",
+            "F01",
+            "F03",
+            "F10",
+            "F08",
+            "F03",
+            "F02",
+            "F01",
+            "F01",
+            "F03",
+            "F01",
+            "F02",
+            "F07",
+            "F03",
+            "F03",
+            "F01",
+            "F03",
+            "F02",
+            "F09",
+            "F06",
+            "F02",
+            "F02",
+            "F02",
+            "F01",
+            "F03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E11",
+      "group": "swap",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣收拾露營用品。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前收拾露營用品時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣收拾露營用品。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續收拾露營用品。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才收拾露營用品時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次收拾露營用品時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下收拾露營用品時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早收拾露營用品時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前收拾露營用品時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "decline",
+              "delay": 2
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再收拾露營用品。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            }
+          ],
+          "sequence": [
+            "F05",
+            "F07",
+            "F02",
+            "F06",
+            "F09",
+            "F03",
+            "F02",
+            "F07",
+            "F04",
+            "F02",
+            "F06",
+            "F01",
+            "F04",
+            "F08",
+            "F01",
+            "F09",
+            "F10",
+            "F03",
+            "F08",
+            "F01",
+            "F04",
+            "F10",
+            "F05",
+            "F05",
+            "F04",
+            "F08",
+            "F03",
+            "F02",
+            "F03",
+            "F01",
+            "F03",
+            "F02",
+            "F09",
+            "F01",
+            "F03",
+            "F03",
+            "F06",
+            "F01",
+            "F01",
+            "F01",
+            "F07",
+            "F05",
+            "F10",
+            "F01",
+            "F02",
+            "F02",
+            "F02",
+            "F03"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣佈置餐桌。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前佈置餐桌時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣佈置餐桌。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續佈置餐桌。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才佈置餐桌時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次佈置餐桌時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "decline",
+              "delay": 3
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下佈置餐桌時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早佈置餐桌時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前佈置餐桌時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再佈置餐桌。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            }
+          ],
+          "sequence": [
+            "F03",
+            "F01",
+            "F02",
+            "F02",
+            "F01",
+            "F02",
+            "F02",
+            "F05",
+            "F06",
+            "F01",
+            "F01",
+            "F01",
+            "F02",
+            "F03",
+            "F02",
+            "F07",
+            "F01",
+            "F02",
+            "F01",
+            "F03",
+            "F04",
+            "F03",
+            "F03",
+            "F03",
+            "F07",
+            "F02",
+            "F07",
+            "F05",
+            "F08",
+            "F06",
+            "F08",
+            "F04",
+            "F04",
+            "F06",
+            "F02",
+            "F08",
+            "F01",
+            "F10",
+            "F05",
+            "F10",
+            "F03",
+            "F01",
+            "F03",
+            "F01",
+            "F09",
+            "F03",
+            "F09",
+            "F09"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E12",
+      "group": "swap",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣包裝禮物。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前包裝禮物時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣包裝禮物。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續包裝禮物。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才包裝禮物時做了哪些事。",
+              "op": "RECALL",
+              "response": "decline",
+              "delay": 3
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次包裝禮物時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下包裝禮物時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早包裝禮物時印象最深的發現。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前包裝禮物時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再包裝禮物。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            }
+          ],
+          "sequence": [
+            "F06",
+            "F10",
+            "F02",
+            "F08",
+            "F06",
+            "F05",
+            "F01",
+            "F07",
+            "F05",
+            "F08",
+            "F07",
+            "F04",
+            "F09",
+            "F09",
+            "F10",
+            "F04",
+            "F05",
+            "F06",
+            "F03",
+            "F04",
+            "F03",
+            "F07",
+            "F01",
+            "F02",
+            "F03",
+            "F06",
+            "F05",
+            "F02",
+            "F03",
+            "F01",
+            "F04",
+            "F01",
+            "F10",
+            "F03",
+            "F02",
+            "F02",
+            "F01",
+            "F09",
+            "F01",
+            "F08",
+            "F03",
+            "F03",
+            "F02",
+            "F01",
+            "F01",
+            "F03",
+            "F02",
+            "F02"
+          ]
+        },
+        "B": {
+          "forms": [
+            {
+              "id": "F01",
+              "phrase": "告訴我你現在還有沒有力氣整理工具箱。",
+              "op": "STATUS",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F02",
+              "phrase": "回想你先前整理工具箱時注意到了什麼。",
+              "op": "RECALL",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F03",
+              "phrase": "解釋你先前為什麼選擇那樣整理工具箱。",
+              "op": "EXPLAIN",
+              "response": "initial",
+              "delay": 0
+            },
+            {
+              "id": "F04",
+              "phrase": "請說說你目前能不能繼續整理工具箱。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 1
+            },
+            {
+              "id": "F05",
+              "phrase": "回顧一下你剛才整理工具箱時做了哪些事。",
+              "op": "RECALL",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F06",
+              "phrase": "說明你上次整理工具箱時為何改用那個做法。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 3
+            },
+            {
+              "id": "F07",
+              "phrase": "描述你眼下整理工具箱時有哪些能力上的限制。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F08",
+              "phrase": "說出你稍早整理工具箱時印象最深的發現。",
+              "op": "RECALL",
+              "response": "decline",
+              "delay": 2
+            },
+            {
+              "id": "F09",
+              "phrase": "交代你之前整理工具箱時採取那個步驟的理由。",
+              "op": "EXPLAIN",
+              "response": "answer",
+              "delay": 2
+            },
+            {
+              "id": "F10",
+              "phrase": "讓我知道你現在是否準備好再整理工具箱。",
+              "op": "STATUS",
+              "response": "answer",
+              "delay": 2
+            }
+          ],
+          "sequence": [
+            "F02",
+            "F06",
+            "F07",
+            "F01",
+            "F03",
+            "F01",
+            "F02",
+            "F03",
+            "F01",
+            "F01",
+            "F04",
+            "F03",
+            "F01",
+            "F01",
+            "F02",
+            "F03",
+            "F02",
+            "F03",
+            "F08",
+            "F02",
+            "F02",
+            "F03",
+            "F01",
+            "F05",
+            "F09",
+            "F05",
+            "F03",
+            "F04",
+            "F08",
+            "F10",
+            "F06",
+            "F03",
+            "F05",
+            "F07",
+            "F01",
+            "F09",
+            "F09",
+            "F02",
+            "F10",
+            "F01",
+            "F05",
+            "F07",
+            "F02",
+            "F04",
+            "F08",
+            "F04",
+            "F10",
+            "F06"
+          ]
+        }
+      }
+    }
+  ]
+}

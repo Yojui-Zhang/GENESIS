@@ -1,0 +1,569 @@
+{
+  "status": "PASS",
+  "base": "9d0111e19fd270401da580a9159478561ce8e41c",
+  "teacher_sha": "292f03fef98d7cadad2fcb6542998d959c99fea10f1fca8bf68f00281ad71ce2",
+  "prior_files_sha256": {
+    "phrases.json": "31308d29a25bf4655f597450c044bb2476a1bba7c1cb8e7384e6bb65b90ac796",
+    "nc18/demands.tsv": "420ba85c3796c7517c73aa629d5844aedca6881171bca430d68fd3e459778e4f",
+    "nc18/teacher.tsv": "0ba61636bf0b3beaa71d9b95da1497c8786b269d38991a3c5eb59b16398deb32",
+    "nc18/teacher_original.json": "9366fae39856ed26b8ccdbe32e5f3e299bb22cb18f72c434ab3ab1c607ffbdce",
+    "nc18/demo_roles.json": "f188bb183ff6e159dcce9bb8a429250427545286d7577a3db0d0deaf142f380a",
+    "nc19/demands.tsv": "6013d8f2fcbb263c39ea4d2c80642b0a318af0c69175c837a91856c4aeb76e50",
+    "nc19/teacher.tsv": "6c4d33cd31a0131628c106dc772bc00e92f0d0d14fc8db81cd5216111dd92d1a",
+    "nc19/teacher_original.json": "6e0d73d451feb0ee5ddae8848e0ac5c5f3fae991b308121c39b95c08ced15bb0",
+    "nc19/demo_roles.json": "5bb10eb1524354c09bee8e4d5b13aac7493911794b28eceede0221b84ba1d093",
+    "nc20/demands.tsv": "0499badb7ad7b8571a7e3d96676421a125d58f2c963a09c28f004fff59c04c73",
+    "nc20/teacher.tsv": "c1ca6142015f9b517865fecee8891e108bb2937d1400c4472e8f9b973fccca1f",
+    "nc20/teacher_original.json": "a1614e6e7f2f9fd93760b15e0b673dfa91ac6a5cb2dbb5707087bf7964b5b4a0",
+    "nc20/demo_roles.json": "ba4d1395973bcbcc289be54bf8f679681fe248e1eaf080f2a3dced7e67286818",
+    "nc21/dev.tsv": "dda9700f014ac4071369395985442b83bb51d0c46361a9bb2f5c816e448f57a5",
+    "nc21/historical.tsv": "b40ab936c7bb4b4c5f7132dc5e355b3d39bf52a28c54300e61d096bc0285264a",
+    "nc21/held.tsv": "67b484a67eea4bb44204acf2d4c28cee515f2c38d64aa5875068abf39fec6cd5",
+    "nc21/dev_provenance.tsv": "1077eb6c03d25683786e2e4a0ac8e1dfab6022e27980808c09e942a67e2a8875",
+    "nc21/historical_provenance.tsv": "b65be0df72492f25e2003a4a62e3fda5626c69d737c05ebbdef240100c007dbf",
+    "nc21/held_teacher.json": "6d1ddddfd09b6b2bb470afb7fcebfc9ebe04176c6c305b5167e1af8a16dd1bf3",
+    "nc22/forms.tsv": "d0c51aa96fa3e06bc8b6f08efd2f1d2a1f0d1c3d5794be09f842f6d6fcdaac04",
+    "nc22/teacher.json": "bda38dc940f1e7ca761bb9009ec311624e011e79ba14ef13fdca493ed649d1c1",
+    "nc23/forms.tsv": "c3aaa1bff8dcd533e1c991f463280320f656bf592fff83e9df4b4cc01f46a49d",
+    "nc23/teacher.json": "35e57e5276e416ca1e43cc7c1e0d3303eebc8c9a0c938bb48ebf60f28b417d58",
+    "nc23/teacher_candidate_01.json": "0e7168fee154d5a9af5d6368d7610f0fe0f32736cbcf345de29dd19973948b9e",
+    "nc23/teacher_candidate_02_single.json": "956044d64e9ff130c27996092b1881732a5a8d127ead8e182b4592b5a6baa63b",
+    "nc24/dev.tsv": "dda9700f014ac4071369395985442b83bb51d0c46361a9bb2f5c816e448f57a5",
+    "nc24/held.tsv": "a3baad2bbe31f69e752b23574d27965f94bf185abe18e843f5612d62fd2b6010",
+    "nc24/queries.tsv": "95d38e15527111a76fd84d42e31850acaa1c17566f5480e8ae5e9ac78d5654ac",
+    "nc24/contrast.tsv": "471aeea72ed751c9a4d8a3c39aa535577adcfae45b33548f30a7d6140ee2b03b",
+    "nc24/dev_provenance.tsv": "1077eb6c03d25683786e2e4a0ac8e1dfab6022e27980808c09e942a67e2a8875",
+    "nc24/teacher.json": "d9d5ba21a222f6a172817ce03f696e76062a2b571dc24e4a5ad0c67d82cf31be",
+    "nc25/dev.tsv": "dda9700f014ac4071369395985442b83bb51d0c46361a9bb2f5c816e448f57a5",
+    "nc25/held.tsv": "2aa71ef2ab17c1b717a54292c806991a302b0e3ceff089fe7471c0af10f80a9e",
+    "nc25/contrast.tsv": "ef01adbb2e9388a3a92264d16d8eb3987f525938fb699fe94ac8ff5384131f5f",
+    "nc25/phrases.tsv": "0a748c8d05b3c98120fb7922826917273bf6f2be91dafaeec3e578d89fed9176",
+    "nc25/teacher.json": "f9a5986c417a9a8aa0c1e90f09b2150c620f977f89845fed95dd0996680d6284",
+    "nc29/forms.tsv": "8bb9a91062cbd31e46c80f8522b2c4da242b4e35ab676b15f459a7409168897f",
+    "nc29/teacher.json": "1e79ee51823b16a087e9951b69e2cdc9a7f10a2c83dd1e28233132dcd9e8aae6"
+  },
+  "prior_canonical_count": 321,
+  "form_count": 240,
+  "event_count": 1152,
+  "priority_count": 12,
+  "diagnostics": [
+    {
+      "id": "E01",
+      "group": "balanced",
+      "priority": "A",
+      "actors": {
+        "A": {
+          "unknown": 20,
+          "early": 11,
+          "late": 9,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F02": 9,
+            "F07": 3,
+            "F03": 9,
+            "F09": 3,
+            "F01": 10,
+            "F04": 3,
+            "F05": 3,
+            "F08": 3,
+            "F10": 2,
+            "F06": 3
+          }
+        },
+        "B": {
+          "unknown": 23,
+          "early": 13,
+          "late": 10,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F02": 8,
+            "F04": 4,
+            "F08": 3,
+            "F05": 4,
+            "F09": 3,
+            "F03": 8,
+            "F06": 3,
+            "F01": 9,
+            "F10": 3,
+            "F07": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "group": "balanced",
+      "priority": "A",
+      "actors": {
+        "A": {
+          "unknown": 26,
+          "early": 14,
+          "late": 12,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F03": 7,
+            "F09": 3,
+            "F10": 3,
+            "F07": 4,
+            "F06": 4,
+            "F01": 8,
+            "F02": 7,
+            "F05": 4,
+            "F08": 4,
+            "F04": 4
+          }
+        },
+        "B": {
+          "unknown": 22,
+          "early": 12,
+          "late": 10,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F06": 3,
+            "F09": 3,
+            "F01": 9,
+            "F03": 8,
+            "F05": 3,
+            "F02": 9,
+            "F04": 4,
+            "F07": 3,
+            "F08": 3,
+            "F10": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "group": "balanced",
+      "priority": "A",
+      "actors": {
+        "A": {
+          "unknown": 24,
+          "early": 12,
+          "late": 12,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F04": 4,
+            "F02": 8,
+            "F03": 8,
+            "F05": 4,
+            "F09": 3,
+            "F01": 8,
+            "F10": 3,
+            "F06": 4,
+            "F08": 3,
+            "F07": 3
+          }
+        },
+        "B": {
+          "unknown": 23,
+          "early": 12,
+          "late": 11,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F02": 8,
+            "F08": 3,
+            "F03": 8,
+            "F05": 4,
+            "F09": 3,
+            "F10": 3,
+            "F01": 9,
+            "F04": 4,
+            "F06": 3,
+            "F07": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "E04",
+      "group": "balanced",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "unknown": 25,
+          "early": 13,
+          "late": 12,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F08": 3,
+            "F02": 8,
+            "F03": 7,
+            "F04": 4,
+            "F06": 4,
+            "F07": 4,
+            "F05": 4,
+            "F09": 3,
+            "F01": 8,
+            "F10": 3
+          }
+        },
+        "B": {
+          "unknown": 28,
+          "early": 15,
+          "late": 13,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F06": 4,
+            "F09": 4,
+            "F04": 4,
+            "F05": 4,
+            "F01": 7,
+            "F07": 4,
+            "F02": 7,
+            "F03": 6,
+            "F10": 4,
+            "F08": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "E05",
+      "group": "asymmetric",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "unknown": 33,
+          "early": 18,
+          "late": 15,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F09": 4,
+            "F04": 5,
+            "F10": 4,
+            "F01": 5,
+            "F08": 5,
+            "F02": 5,
+            "F05": 5,
+            "F07": 5,
+            "F06": 5,
+            "F03": 5
+          }
+        },
+        "B": {
+          "unknown": 13,
+          "early": 7,
+          "late": 6,
+          "distinct_repeated_unknowns": 6,
+          "counts": {
+            "F09": 2,
+            "F02": 12,
+            "F03": 11,
+            "F10": 1,
+            "F05": 2,
+            "F01": 12,
+            "F08": 2,
+            "F06": 2,
+            "F07": 2,
+            "F04": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "E06",
+      "group": "asymmetric",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "unknown": 12,
+          "early": 4,
+          "late": 8,
+          "distinct_repeated_unknowns": 5,
+          "counts": {
+            "F03": 12,
+            "F02": 12,
+            "F01": 12,
+            "F07": 2,
+            "F08": 2,
+            "F05": 2,
+            "F10": 1,
+            "F06": 2,
+            "F04": 2,
+            "F09": 1
+          }
+        },
+        "B": {
+          "unknown": 34,
+          "early": 17,
+          "late": 17,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F10": 4,
+            "F03": 4,
+            "F06": 5,
+            "F07": 5,
+            "F05": 5,
+            "F01": 5,
+            "F09": 5,
+            "F04": 5,
+            "F02": 5,
+            "F08": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "E07",
+      "group": "asymmetric",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "unknown": 32,
+          "early": 17,
+          "late": 15,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F06": 5,
+            "F08": 4,
+            "F09": 4,
+            "F04": 5,
+            "F03": 5,
+            "F07": 5,
+            "F02": 5,
+            "F01": 6,
+            "F10": 4,
+            "F05": 5
+          }
+        },
+        "B": {
+          "unknown": 14,
+          "early": 7,
+          "late": 7,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F01": 12,
+            "F09": 2,
+            "F07": 2,
+            "F06": 2,
+            "F03": 11,
+            "F02": 11,
+            "F10": 2,
+            "F05": 2,
+            "F04": 2,
+            "F08": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "E08",
+      "group": "asymmetric",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "unknown": 14,
+          "early": 7,
+          "late": 7,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F08": 2,
+            "F01": 12,
+            "F02": 11,
+            "F04": 2,
+            "F03": 11,
+            "F05": 2,
+            "F07": 2,
+            "F06": 2,
+            "F10": 2,
+            "F09": 2
+          }
+        },
+        "B": {
+          "unknown": 32,
+          "early": 14,
+          "late": 18,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F06": 5,
+            "F02": 5,
+            "F10": 4,
+            "F04": 5,
+            "F09": 4,
+            "F05": 5,
+            "F08": 4,
+            "F01": 6,
+            "F03": 5,
+            "F07": 5
+          }
+        }
+      }
+    },
+    {
+      "id": "E09",
+      "group": "swap",
+      "priority": "A",
+      "actors": {
+        "A": {
+          "unknown": 24,
+          "early": 7,
+          "late": 17,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F01": 8,
+            "F02": 8,
+            "F03": 8,
+            "F06": 4,
+            "F05": 4,
+            "F09": 3,
+            "F08": 3,
+            "F04": 4,
+            "F07": 3,
+            "F10": 3
+          }
+        },
+        "B": {
+          "unknown": 23,
+          "early": 17,
+          "late": 6,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F07": 3,
+            "F06": 3,
+            "F04": 4,
+            "F03": 8,
+            "F02": 8,
+            "F01": 9,
+            "F10": 3,
+            "F09": 3,
+            "F05": 4,
+            "F08": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "E10",
+      "group": "swap",
+      "priority": "A",
+      "actors": {
+        "A": {
+          "unknown": 21,
+          "early": 5,
+          "late": 16,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F02": 9,
+            "F01": 9,
+            "F04": 3,
+            "F07": 3,
+            "F03": 9,
+            "F06": 3,
+            "F08": 3,
+            "F05": 3,
+            "F09": 3,
+            "F10": 3
+          }
+        },
+        "B": {
+          "unknown": 21,
+          "early": 16,
+          "late": 5,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F01": 9,
+            "F07": 3,
+            "F05": 3,
+            "F04": 3,
+            "F08": 3,
+            "F06": 3,
+            "F03": 9,
+            "F02": 9,
+            "F10": 3,
+            "F09": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "E11",
+      "group": "swap",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "unknown": 23,
+          "early": 16,
+          "late": 7,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F05": 4,
+            "F07": 3,
+            "F02": 8,
+            "F06": 3,
+            "F09": 3,
+            "F03": 8,
+            "F04": 4,
+            "F01": 9,
+            "F08": 3,
+            "F10": 3
+          }
+        },
+        "B": {
+          "unknown": 20,
+          "early": 4,
+          "late": 16,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F03": 9,
+            "F01": 10,
+            "F02": 9,
+            "F05": 3,
+            "F06": 3,
+            "F07": 3,
+            "F04": 3,
+            "F08": 3,
+            "F10": 2,
+            "F09": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "E12",
+      "group": "swap",
+      "priority": "B",
+      "actors": {
+        "A": {
+          "unknown": 24,
+          "early": 18,
+          "late": 6,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F06": 4,
+            "F10": 3,
+            "F02": 8,
+            "F08": 3,
+            "F05": 4,
+            "F01": 8,
+            "F07": 3,
+            "F04": 4,
+            "F09": 3,
+            "F03": 8
+          }
+        },
+        "B": {
+          "unknown": 23,
+          "early": 5,
+          "late": 18,
+          "distinct_repeated_unknowns": 7,
+          "counts": {
+            "F02": 8,
+            "F06": 3,
+            "F07": 3,
+            "F01": 9,
+            "F03": 8,
+            "F04": 4,
+            "F08": 3,
+            "F05": 4,
+            "F09": 3,
+            "F10": 3
+          }
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "resampling": 0
+}
