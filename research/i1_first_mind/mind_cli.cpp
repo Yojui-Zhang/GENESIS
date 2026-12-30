@@ -1,10 +1,13 @@
-// NC20 same unified local individual CLI: bounded event-driven autonomous
+// NC21 same unified local individual CLI: tentative learned lexical transfer,
+// exact bindings remain the sole authority for phrase dispatch.
+// NC20: bounded event-driven autonomous
 // activity, teaching, autobiographical
 // summaries, prospective capability predictions, actual outcome counters.
 // Exact learned phrases only; all
 // actions invoke the shared in-session functional lane, with no old CLI
 // chaining, external network/model, free path command or restore replay.
 #include "individual.hpp"
+#include "nc21/model.hpp"
 #include <array>
 #include <chrono>
 #include <cstdint>
@@ -70,6 +73,22 @@ bool utf8(std::string_view s) noexcept {
             value=(value<<6)|(c&63u);
         }
         if(!value||value<min||value>0x10ffffu||(value>=0xd800u&&value<=0xdfffu))return false;
+    }
+    return true;
+}
+// Match the existing teaching lane's bounded UTF-8, control-free exact
+// phrase admission before considering a lexical candidate. Punctuation
+// and spaces inside a lawful phrase remain untouched for lookup.
+bool model_phrase(std::string_view phrase) noexcept {
+    if(phrase.empty()||phrase.size()>256||!utf8(phrase)||
+       phrase.find_first_not_of(' ')==std::string_view::npos)return false;
+    for(std::size_t i=0;i<phrase.size();++i) {
+        const auto c=static_cast<unsigned char>(phrase[i]);
+        if(c<0x20||c==0x7f)return false;
+        if(c==0xc2&&i+1<phrase.size()) {
+            const auto next=static_cast<unsigned char>(phrase[i+1]);
+            if(next>=0x80&&next<=0x9f)return false;
+        }
     }
     return true;
 }
@@ -243,6 +262,80 @@ void capability_json(const Capability& c) {
     }
     std::cout<<"}}";
 }
+static_assert(sizeof(nc21::Model)<=8*1024,"NC21 model exceeds frozen limit");
+struct FeatureCounts {
+    unsigned tokens=0,distinct=0,nonzero=0,collisions=0;
+};
+FeatureCounts counts(const nc21::Feature& f) noexcept {
+    return {f.unigram_bigram_tokens,f.distinct,f.nonzero,f.collisions};
+}
+void feature_fields(const FeatureCounts& f) {
+    std::cout<<",\"unigram_bigram_tokens\":"<<f.tokens<<",\"distinct\":"<<f.distinct
+             <<",\"nonzero\":"<<f.nonzero<<",\"collisions\":"<<f.collisions;
+}
+void model_json(const IndividualSession& s,const std::vector<nc21::Sample>& samples,
+                const nc21::Fit* fit,const std::array<FeatureCounts,MAX_BINDINGS>& features) {
+    const auto private_bytes=s.logical_bytes();
+    const auto combined=private_bytes+sizeof(nc21::Model);
+    std::cout<<"{\"available\":"<<boolean(fit!=nullptr);
+    field("source","current_own_accepted_bindings");
+    field("method","B4");
+    std::cout<<",\"feature_dim\":"<<nc21::DIM<<",\"parameters\":"<<nc21::PARAMETERS
+             <<",\"model_bytes\":"<<sizeof(nc21::Model)<<",\"sample_count\":";
+    if(fit)std::cout<<samples.size();
+    else std::cout<<"null";
+    std::cout<<",\"state_plus_model_bytes\":"<<combined<<",\"private_limit\":"<<PRIVATE_LIMIT
+             <<",\"within_private_limit\":"<<boolean(combined<=PRIVATE_LIMIT)
+             <<",\"persisted\":false";
+    // Logical model bytes above are not the fit's temporary working set.
+    // These ABI object sizes are separate, not peak allocation measurements.
+    std::cout<<",\"fit_object_bytes\":"<<sizeof(nc21::Fit)
+             <<",\"feature_object_bytes\":"<<sizeof(nc21::Feature);
+    field("before_sha",fit?fit->before_sha:std::string{},true);
+    field("after_sha",fit?fit->after_sha:std::string{},true);
+    std::cout<<",\"initial_loss\":";
+    if(fit)std::cout<<fit->initial_loss;
+    else std::cout<<"null";
+    std::cout<<",\"final_loss\":";
+    if(fit)std::cout<<fit->final_loss;
+    else std::cout<<"null";
+    std::cout<<",\"updates\":";
+    if(fit)std::cout<<fit->updates;
+    else std::cout<<"null";
+    std::cout<<",\"nonzero_weights\":";
+    if(fit)std::cout<<fit->nonzero_weights;
+    else std::cout<<"null";
+    std::cout<<",\"training_features\":";
+    if(fit) {
+        std::cout<<'[';
+        for(std::size_t i=0;i<samples.size();++i) {
+            if(i)std::cout<<',';
+            std::cout<<"{\"phrase\":";
+            text(samples[i].phrase);
+            field("op",op_name(samples[i].op));
+            feature_fields(features.at(i));
+            std::cout<<'}';
+        }
+        std::cout<<']';
+    } else std::cout<<"null";
+    std::cout<<'}';
+}
+void model_prediction_json(const nc21::Prediction& p,const FeatureCounts& f,double lexical) {
+    std::cout<<"{\"raw_op\":";
+    nullable(p.raw_op);
+    field("candidate",p.candidate,true);
+    field("score_semantics","uncalibrated_softmax_scores");
+    std::cout<<",\"score_order\":[\"STATUS\",\"RECALL\",\"EXPLAIN\"],\"scores\":[";
+    for(std::size_t i=0;i<p.scores.size();++i) {
+        if(i)std::cout<<',';
+        std::cout<<p.scores[i];
+    }
+    std::cout<<"],\"margin\":"<<p.margin<<",\"overlap\":"<<p.overlap
+             <<",\"lexical_overlap\":"<<lexical<<",\"abstain\":"<<boolean(p.abstain)
+             <<",\"features\":{\"kind\":\"query\"";
+    feature_fields(f);
+    std::cout<<"}}";
+}
 void experience_json(const Experience& e) {
     std::cout<<"{\"sequence\":"<<e.sequence;
     field("operation",e.operation);
@@ -362,6 +455,8 @@ const char* kind_zh(std::string_view s) noexcept {
     if(s=="activity_receipt")return "自主管理實際回執";
     if(s=="activity_end")return "本次喚醒結束";
     if(s=="needs")return "已觀測未知需求";
+    if(s=="model_candidate")return "未綁定語句候選";
+    if(s=="model")return "語句模型查閱";
     if(s=="help")return "操作說明";
     return "操作";
 }
@@ -416,6 +511,75 @@ class Console {
         belief(before);
         std::cout<<"}\n"<<std::flush;
         return static_cast<bool>(std::cout);
+    }
+    void model_report(const char* kind,const std::string* phrase,const char* command,
+                      const char* input_mode=nullptr) const {
+        if(!require_active(kind))return;
+        const auto prefix=[&](const std::string& status,std::string_view detail) {
+            head(kind,status,detail);
+            field("command",command);
+            if(phrase)field("phrase",*phrase);
+            if(input_mode)field("input_mode",input_mode);
+            std::cout<<",\"candidate_authority\":false,\"dispatched\":false,\"receipt\":null"
+                     <<",\"activity_wake\":false";
+        };
+        const auto unavailable=[&](const char* reason,std::string_view error={}) {
+            prefix("abstained","無可靠候選；不執行");
+            field("reason",reason);
+            if(!error.empty()&&error.size()<=256&&utf8(error))field("model_error",error);
+            std::cout<<",\"model\":";
+            model_json(*active_,{},nullptr,{});
+            std::cout<<",\"exact_binding\":null,\"prediction\":null}\n"<<std::flush;
+        };
+        if(phrase&&!model_phrase(*phrase)) {
+            unavailable("invalid_phrase");
+            return;
+        }
+        if(active_->logical_bytes()>PRIVATE_LIMIT-sizeof(nc21::Model)) {
+            unavailable("private_state_plus_model_limit");
+            return;
+        }
+        // No cache, previous checkpoint weights or external teacher logs.
+        // Rebuild from this individual's present accepted bindings only.
+        try {
+            const auto samples=nc21::effective_samples(*active_);
+            if(samples.size()>MAX_BINDINGS) {
+                unavailable("model_sample_bound");
+                return;
+            }
+            std::array<FeatureCounts,MAX_BINDINGS> diagnostics{};
+            for(std::size_t i=0;i<samples.size();++i)diagnostics[i]=counts(nc21::encode(samples[i].phrase));
+            const auto fit=nc21::train(samples);
+            nc21::Prediction prediction{};
+            FeatureCounts features{};
+            double lexical=0;
+            if(phrase) {
+                prediction=nc21::classify(4,samples,fit.model,*phrase);
+                features=counts(nc21::encode(*phrase));
+                lexical=nc21::lexical_overlap(*phrase,samples);
+            }
+            std::string detail="本個體目前有 "+std::to_string(samples.size())+" 筆有效教學；模型未保存";
+            if(phrase) {
+                detail=prediction.abstain?"保留未知、未執行":
+                    "字面模型候選 "+prediction.candidate+"；仍需教學確認，不執行";
+                if(!prediction.raw_op.empty())detail+="｜原始最高類別 "+prediction.raw_op+
+                    "，分數差 "+std::to_string(prediction.margin)+"（未校準）";
+            }
+            prefix(phrase&&prediction.abstain?"abstained":"accepted",detail);
+            field("reason",phrase?"lexical_candidate_only":"rebuilt_from_current_accepted_bindings");
+            if(std::string_view(command)=="explain")
+                field("method_note","Unicode unigram/bigram hashed features; fixed softmax fit and abstention thresholds; scores uncalibrated; exact binding alone authorizes dispatch");
+            std::cout<<",\"exact_binding\":null,\"model\":";
+            const auto precision=std::cout.precision(17);
+            model_json(*active_,samples,&fit,diagnostics);
+            std::cout<<",\"prediction\":";
+            if(phrase)model_prediction_json(prediction,features,lexical);
+            else std::cout<<"null";
+            std::cout.precision(precision);
+            std::cout<<"}\n"<<std::flush;
+        } catch(const std::exception& e) {
+            unavailable("model_rebuild_unavailable",e.what());
+        }
     }
     void activity_end(const char* trigger,unsigned applied,const std::string& reason) const {
         head("activity_end","accepted",reason);
@@ -581,6 +745,14 @@ public:
     }
     void learned(const std::string& phrase,const char* mode) {
         if(!require_active("ask"))return;
+        Op bound{};
+        if(!lookup(*active_,phrase,bound)) {
+            // Prospective lexical candidate only. Flush it BEFORE the
+            // unchanged FIRST curiosity action; never pass a predicted op
+            // into execution, teaching, goal, or activity decisions.
+            model_report("model_candidate",&phrase,"classify",mode);
+            if(!std::cout)return;
+        }
         const auto prior_observation=active_->curiosity.observation;
         const auto d=encounter(*active_,phrase,LearningPolicy::FIRST);
         if(d.action=="EXECUTE_KNOWN") {
@@ -695,6 +867,23 @@ public:
         capability_json(c);
         std::cout<<",\"dispatched\":false,\"receipt\":null}\n";
     }
+    void predict_phrase(const std::string& phrase) const {
+        if(!require_active("predict"))return;
+        Op bound{};
+        if(lookup(*active_,phrase,bound)) {
+            head("predict","accepted",std::string("已有精確綁定：")+op_zh(bound)+"，唯讀查閱");
+            field("command","phrase");
+            field("phrase",phrase);
+            field("exact_binding",op_name(bound));
+            std::cout<<",\"model\":null,\"prediction\":null,\"candidate_authority\":false"
+                     <<",\"dispatched\":false,\"receipt\":null,\"activity_wake\":false}\n";
+            return;
+        }
+        model_report("predict",&phrase,"phrase");
+    }
+    void model_status(bool explain) const {
+        model_report("model",nullptr,explain?"explain":"status");
+    }
     void ask(const std::string& scope,const std::string& key) {
         if(!require_active("ask"))return;
         const auto b=active_->belief.believe(scope,key);
@@ -803,7 +992,8 @@ public:
                    "\"budget 0|1\",\"auto\",\"stop\",\"curiosity budget 0..4\",\"curiosity on\","
                    "\"curiosity off\",\"pending\",\"answer <question-id> OP\",\"decline <question-id>\","
                    "\"cancel <question-id>\",\"experience [last]\",\"learned\",\"capability [OP]\","
-                   "\"predict OP\",\"activity on\",\"activity off\",\"activity status\",\"activity step\","
+                   "\"predict OP\",\"predict \\\"<phrase>\\\"\",\"model status\",\"model explain\","
+                   "\"activity on\",\"activity off\",\"activity status\",\"activity step\","
                    "\"activity run 1..8\",\"needs\",\"save\",\"close\",\"help\",\"quit\"],"
                    "\"operations\":[\"STATUS\",\"RECALL\",\"EXPLAIN\",\"VERIFY\",\"STOP\"]}\n";
     }
@@ -812,7 +1002,7 @@ bool directory(const char* path) {
     std::error_code ec;
     return fs::is_directory(fs::symlink_status(fs::path(path),ec))&&!ec;
 }
-int fail(const char* what){std::cerr<<"NC20_INVALID: "<<what<<'\n';return 1;}
+int fail(const char* what){std::cerr<<"NC21_INVALID: "<<what<<'\n';return 1;}
 } // namespace
 int main(int argc,char** argv) {
     const char* sources=nullptr;
@@ -938,8 +1128,18 @@ int main(int argc,char** argv) {
                 else c.syntax();
             }
         } else if(keyword=="predict") {
-            Op op{};
-            if(parse_op(std::string(tail),op))c.predict_only(op);
+            if(!tail.empty()&&tail.front()=='"') {
+                std::string phrase;
+                std::string_view rest;
+                if(!quoted(tail,phrase,rest)||!rest.empty())c.syntax();
+                else c.predict_phrase(phrase);
+            } else {
+                Op op{};
+                if(parse_op(std::string(tail),op))c.predict_only(op);
+                else c.syntax();
+            }
+        } else if(keyword=="model") {
+            if(tail=="status"||tail=="explain")c.model_status(tail=="explain");
             else c.syntax();
         } else if(keyword=="status"||keyword=="recall"||keyword=="why"||keyword=="auto"||
                   keyword=="stop"||keyword=="save"||keyword=="close"||keyword=="help"||keyword=="quit") {

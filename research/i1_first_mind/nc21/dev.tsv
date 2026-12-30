@@ -1,0 +1,13 @@
+phrase	op
+檢查你的目前設定	STATUS
+列出你最後一次實際操作	RECALL
+你為何採取剛才的決定	EXPLAIN
+目前的記憶和綁定狀態	STATUS
+上一筆有確認的紀錄	RECALL
+說明這個結果的依據	EXPLAIN
+先翻一下你自己的經驗紀錄	RECALL
+目前一切運作得怎麼樣	STATUS
+這個判斷是從哪裡來的	EXPLAIN
+把上一段經驗再帶我看一次	RECALL
+交代你剛剛為什麼那樣做	EXPLAIN
+目前有哪些設定生效	STATUS
