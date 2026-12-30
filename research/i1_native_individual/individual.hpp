@@ -142,5 +142,20 @@ public:
         state_ = {IndividualPhase::active, p.owner, p.tick, near, next_latch, c.action};
         return {StepStatus::selected, c};
     }
+
+    // Apply only to a valid candidate copy. The caller independently binds
+    // the actual confirmed action; this seam neither confirms nor executes it.
+    bool narrow_unconfirmed_query(const Individual& prior, bool query_detail_confirmed) noexcept {
+        if (state_.phase != IndividualPhase::active) return false;
+        if (prior.state_.phase != IndividualPhase::empty &&
+            (prior.state_.phase != IndividualPhase::active ||
+             prior.state_.owner != state_.owner ||
+             prior.state_.tick == std::numeric_limits<Tick>::max() ||
+             state_.tick != prior.state_.tick + 1)) return false;
+        // accept() already intersected the old latch with current close bits.
+        // Remove only newly proposed query bits if the detail is unconfirmed.
+        if (!query_detail_confirmed) state_.latch &= prior.state_.latch;
+        return true;
+    }
 };
 } // namespace genesis_nc
