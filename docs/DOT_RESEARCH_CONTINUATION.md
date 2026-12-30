@@ -1034,3 +1034,6 @@ Primary accepts 03-B′ and lightweight colorspace as separate adoption candidat
 
 ### 2026-12-30 12:52 Taipei — reversible source integration preview
 [Two-commit isolated candidate 8eb4b70b](https://github.com/Yojui-Zhang/GENESIS/tree/8eb4b70b25373f1384f12207f0ce090642fae4f7) contains exactly five approved source files, each matching original 03-B′ or colorspace candidate. Primary and reverse audits, separate source commit rollback. Not combined runtime acceptance, no new actual test, no change to main, source authority or PA-S0. Owner reaffirmed cycle of Codex planning/review, dispatch and audit, return, repeat.
+
+### 2026-12-30 12:54 Taipei — next actual-product source question
+Primary accepts source integration only, asks 03-H1 single static source check for legal history branch cursor/replay-budget restore chain, distinct from 03-B′ naming. Dot assigned, no code/actual yet, other formal HOLDs unchanged.
