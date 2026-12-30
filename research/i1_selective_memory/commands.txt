@@ -1,0 +1,78 @@
+select A
+next
+teach 澄取 0 yes
+watch 澄取
+teach 澄取 1 no
+next
+next
+clarify 澄取
+answer 1 no
+next
+next
+memory recent
+memory retained
+memory budget
+next
+next
+next
+next
+next
+next
+next
+next
+memory recent
+memory retained
+explain-retention
+next
+next
+next
+memory recent
+memory retained
+explain-retention
+next
+next
+next
+next
+next
+next
+teach 澄取 8 no
+next
+next
+next
+next
+next
+next
+memory recent
+memory retained
+explain-retention
+next
+next
+next
+next
+select B
+teach 澄取 11 no
+memory budget
+select C
+memory recent
+explain 澄取
+select A
+next
+next
+memory recent
+memory retained
+explain-retention
+next
+next
+next
+next
+teach 澄取 14 yes
+next
+next
+memory recent
+memory retained
+explain-retention
+next
+memory budget
+explain-retention
+next
+quit

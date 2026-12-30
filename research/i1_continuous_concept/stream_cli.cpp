@@ -2,6 +2,8 @@
 // enter the learner. On every successful next, classification precedes teaching.
 #include "continuous.hpp"
 #include "semantic.hpp"
+#include "../i1_selective_memory/selective_actor.hpp"
+#include <type_traits>
 #include <array>
 #include <cstring>
 #include <fstream>
@@ -40,8 +42,11 @@ struct Token {
     void set(Word w) noexcept {len=w.size();for(std::size_t i=0;i<len;++i)bytes[i]=w[i];}
 };
 struct Pending {std::uint32_t id{};Tick tick{};Token word{};};
+struct R4Tag {};
+template<class Book> struct ActorFor { using type=Continuous<4,Book>; };
+template<> struct ActorFor<R4Tag> { using type=SelectiveActor<>; };
 template<class Book> struct Session {
-    Continuous<4,Book> learner;
+    typename ActorFor<Book>::type learner;
     Token watched;
     std::optional<Pending> pending;
     explicit Session(OwnerId id):learner(id){}
@@ -132,6 +137,8 @@ template<class B> bool arrived(const char* mode,Session<B>& p,OwnerId owner,cons
              <<",\"pre_label_status\":\""<<name(result.status)<<"\",\"candidate_count\":"<<result.candidate_count
              <<",\"retained\":"<<m.size()<<",\"evicted\":"<<boolean(m.evicted())
              <<",\"query_eligible\":"<<boolean(eligible);
+    if constexpr(std::is_same_v<B,R4Tag>)
+        std::cout<<",\"recent_count\":"<<m.recent_size()<<",\"selected_retained_count\":"<<m.retained_size();
     pending_fields(p);end();
     return result.accepted;
 }
@@ -208,6 +215,7 @@ template<class B> void correct(const char* mode,Session<B>& p,std::uint32_t id,b
 template<class B> void explain(const char* mode,const Session<B>& p,Word w,std::optional<Tick> tick) {
     const auto& m=p.learner.memory();const auto& b=p.learner.book();const auto v=b.view(m,w);
     header("explain",mode,&p);word_field(w);view_fields(v);
+    if constexpr(std::is_same_v<B,R4Tag>)std::cout<<",\"retention_unresolved\":"<<boolean(b.unresolved(w));
     if(tick) {
         const auto* e=concept_detail::retained(m,*tick);std::size_t yes=0,no=0,unknown=0;
         for(std::size_t i=0;i<v.count;++i) {
@@ -235,6 +243,75 @@ template<class B> void explain(const char* mode,const Session<B>& p,Word w,std::
                      <<boolean(concept_detail::retained(m,x.source_tick)!=nullptr)<<'}';
         }
     std::cout<<']';pending_fields(p);end();
+}
+// Only the already retained OwnEvent may be displayed. No source file
+// lookup, future arrival, material identity or reconstructed forgotten data.
+void tick_or_null(const std::optional<Tick>& t){if(t)std::cout<<*t;else std::cout<<"null";}
+template<class M> bool contiguous(const M& m) {
+    for(std::size_t i=1;i<m.size();++i)
+        if(m.at(i-1).receipt_tick!=m.at(i).source_tick)return false;
+    return true;
+}
+template<class B> void memory_view(const char* mode,const Session<B>& p,Word which) {
+    const auto& m=p.learner.memory();
+    const std::size_t recent=[&](){
+        if constexpr(std::is_same_v<B,R4Tag>)return m.recent_size();
+        else return m.size();
+    }();
+    const std::size_t retained=m.size()-recent;
+    const bool complete=!m.evicted() && contiguous(m);
+    header("memory",mode,&p);std::cout<<",\"view\":";text(which);
+    std::cout<<",\"recent_count\":"<<recent<<",\"selected_retained_count\":"<<retained
+             <<",\"total_count\":"<<m.size()<<",\"evicted\":"<<boolean(m.evicted())
+             <<",\"captured_complete\":"<<boolean(complete);
+    if(which=="budget") {
+        std::cout<<",\"recent_capacity\":4,\"selected_capacity\":"
+                 <<(std::is_same_v<B,R4Tag>?2:0)<<",\"session_bytes\":"<<sizeof(p)
+                 <<",\"learner_bytes\":"<<sizeof(p.learner)<<",\"memory_bytes\":"<<sizeof(m)
+                 <<",\"book_bytes\":"<<sizeof(p.learner.book());
+    } else {
+        const bool older=which=="retained";
+        const auto n=older?retained:recent;
+        std::cout<<",\"view_complete\":"<<boolean(complete && n==m.size())<<",\"events\":[";
+        for(std::size_t i=0;i<n;++i) {
+            if(i)std::cout<<',';
+            const OwnEvent* e=nullptr;
+            if constexpr(std::is_same_v<B,R4Tag>)
+                e=older?&m.retained_at(i):&m.recent_at(i);
+            else e=&m.at(i); // n==0 for retained in an ordinary ring
+            std::cout<<"{\"kind\":\"own\"";event_fields(*e);std::cout<<'}';
+        }
+        std::cout<<']';
+    }
+    pending_fields(p);end();
+}
+template<class B> void explain_retention(const char* mode,const Session<B>& p) {
+    const auto& m=p.learner.memory();
+    header("explain-retention",mode,&p);
+    if constexpr(std::is_same_v<B,R4Tag>) {
+        const auto& r=p.learner.last_retention();
+        const auto& d=p.learner.last_decision();
+        const auto& b=p.learner.book();
+        std::size_t unresolved=0;for(std::size_t i=0;i<b.size();++i)unresolved+=b.unresolved(b.at(i).token());
+        std::cout<<",\"status\":\""<<(!r.accepted?"no_arrival":r.selection_called?(r.valid_selection?"selected":"invalid_selection"):"no_selection")
+                 <<"\",\"accepted\":"<<boolean(r.accepted)<<",\"selection_called\":"<<boolean(r.selection_called)
+                 <<",\"valid_selection\":"<<boolean(r.valid_selection)
+                 <<",\"evictee_tick\":";tick_or_null(r.evictee_tick);
+        std::cout<<",\"proposed_drop\":";tick_or_null(r.proposed_drop);
+        std::cout<<",\"dropped_tick\":";tick_or_null(r.dropped_tick);
+        std::cout<<",\"older_candidates\":"<<r.older_candidates
+                 <<",\"recent_count\":"<<m.recent_size()<<",\"selected_retained_count\":"<<m.retained_size()
+                 <<",\"lost_candidate_constraint_score\":";
+        if(r.selection_called && r.valid_selection)std::cout<<d.loss;else std::cout<<"null";
+        std::cout<<",\"contradictions_lost\":";
+        if(r.selection_called && r.valid_selection)std::cout<<d.contradictions_lost;else std::cout<<"null";
+        std::cout<<",\"scored_candidates\":"<<(r.selection_called?d.scored_candidates:0)
+                 <<",\"concept_views\":"<<(r.selection_called?d.concept_views:0)
+                 <<",\"unresolved_concepts\":"<<unresolved<<",\"retained_ticks\":[";
+        for(std::size_t i=0;i<m.retained_size();++i){if(i)std::cout<<',';std::cout<<m.retained_at(i).source_tick;}
+        std::cout<<']';
+    } else std::cout<<",\"status\":\"not_selective\",\"recent_count\":"<<m.size()<<",\"selected_retained_count\":0";
+    pending_fields(p);end();
 }
 template<class B> int run(const char* path,const char* mode) {
     std::ifstream stream(path);
@@ -266,7 +343,7 @@ template<class B> int run(const char* path,const char* mode) {
         if(cmd=="select" && n==2 && args[1].size()==1 && args[1][0]>='A' && args[1][0]<='C') {
             selected=people[std::size_t(args[1][0]-'A')];
             header("select",mode,selected);std::cout<<",\"status\":\"accepted\",\"persistent_bytes\":"<<sizeof(Session<B>)
-                <<",\"learner_bytes\":"<<sizeof(Continuous<4,B>);
+                <<",\"learner_bytes\":"<<sizeof(selected->learner);
             pending_fields(*selected);end();continue;
         }
         if(cmd=="next" && n==1) {
@@ -287,6 +364,10 @@ template<class B> int run(const char* path,const char* mode) {
         }
         if(!selected){error(mode,"select_owner_first",selected);continue;}
         auto& p=*selected;std::uint32_t id=0;bool mark=false;
+        if(cmd=="memory" && (n==1 || (n==2 && (args[1]=="recent" || args[1]=="retained" || args[1]=="budget")))) {
+            memory_view(mode,p,n==1?Word("budget"):Word(args[1]));continue;
+        }
+        if(cmd=="explain-retention" && n==1){explain_retention(mode,p);continue;}
         if(cmd=="answer" && n==3 && number(args[1],id) && label(args[2],mark)){answer(mode,p,id,mark);continue;}
         if(cmd=="correct" && n==3 && number(args[1],id) && label(args[2],mark)){correct(mode,p,id,mark);continue;}
         if((cmd=="teach" || cmd=="watch" || cmd=="clarify" || cmd=="explain") && n>=2) {
@@ -304,9 +385,10 @@ template<class B> int run(const char* path,const char* mode) {
 }
 } // namespace
 int main(int argc,char** argv) {
-    if(argc!=2 && argc!=3)return fail("expected events.tsv [M0|M1]");
+    if(argc!=2 && argc!=3)return fail("expected events.tsv [M0|M1|R4]");
     const Word mode=argc==3?argv[2]:"M0";
     if(mode=="M0")return run<ConceptBook>(argv[1],"M0");
     if(mode=="M1")return run<SemanticBook>(argv[1],"M1");
+    if(mode=="R4")return run<R4Tag>(argv[1],"R4");
     return fail("mode");
 }
