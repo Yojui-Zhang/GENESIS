@@ -189,9 +189,11 @@ def audit_case(records,ck):
                     s['attempted'].add(job['id']);s['binding_counts'][ph][out]+=1;s['binding_order'][ph]=len(s['attempted']);s['functions'][op][out]+=1;s['function_last'][op]=out;counts['work']+=1
                     if out=='accepted':s['valid'].add(job['id']);counts['valid_work']+=1
                     if out=='unknown' and op in ('RECALL','EXPLAIN'):facts['honest_unknown_work']=True;counts['unknown_work']+=1
-                    if s['answered'].get(ph)==op:facts['paid_then_answer_then_work']=True
+                    if s['answered'].get(ph)==op and out=='accepted':facts['paid_then_answer_then_work']=True
                     if s['corrected'].get(ph)==op:facts['correction_then_work']=True
-                    if job['id'] in s['restored_queue']:facts['carried_work_after_reopen']=True;s['restored_queue'].discard(job['id'])
+                    if job['id'] in s['restored_queue']:
+                        if out=='accepted':facts['carried_work_after_reopen']=True
+                        s['restored_queue'].discard(job['id'])
                 elif r['action']=='TEACH':
                     d=r['learning'];p=d['phrase'];q=f'{s["id"]}:{s["epoch"]}:{s["spent"]+1}'
                     ck('actual single paid existing unknown request, no phantom observation',p==teach==r['phrase'] and d['action']=='REQUEST_TEACHING' and d['question_id']==q and d['seen']==s['needs'][p]['seen'] and d['budget_before']==s['granted']-s['spent'] and d['budget_after']==d['budget_before']-1 and not s['pending'] and r['work_id']==0 and r['op'] is None and not r['functional']['status'] and not r['valid_work'])
