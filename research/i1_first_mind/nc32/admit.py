@@ -10,9 +10,11 @@ def basename(x):return bool(re.fullmatch(r'[A-Za-z0-9_.-]{1,128}',x)) and x not 
 CATEGORIES=('new','correction','persistence','dual')
 OPS={'STATUS','RECALL','EXPLAIN'};IDS={'A','B','test'};KNOWN={'create','choose','inspect','capabilities','experience','submit','teach','correct','answer','decline','grant','resume','pause','run','save','open','exit'}
 cs=j.get('cases',[]) if obj(j) else []
+ck(obj(j) and set(j)=={'cases'} and isinstance(cs,list),'exact case-file root schema')
 ck(len(cs)==8 and [c.get('id') for c in cs]==[f'C{i:02}' for i in range(1,9)],'exact eight ordered cases')
 ck(collections.Counter(c.get('category') for c in cs)==dict.fromkeys(CATEGORIES,2),'exact four category groups two each')
 for c in cs:
+    ck(obj(c) and set(c)=={'id','category','commands'},'exact case schema')
     cid=c['id'];cat=c['category'];steps=c.get('commands',[]);symbols=set();calls=[];status_count=collections.Counter();total_run=0;pending_restart=False;qbind=0;restarts=0;preds=0
     ck(isinstance(steps,list) and 1<=len(steps)<=32,cid+' <=32 commands')
     for k,v in enumerate(steps):
@@ -37,7 +39,7 @@ for c in cs:
             if x.startswith('$'):
                 ck(name in ('answer','decline') and i==1 and x[1:] in symbols,key+' actual earlier paid qid reference only')
         if 'bind_qid' in v:
-            s=v['bind_qid'];ck(isinstance(s,str) and bool(re.fullmatch(r'Q[1-9][0-9]?',s)) and s not in symbols and name=='run' and status=='accepted',key+' bind uniquely earlier actual paid native request');symbols.add(s);qbind+=1
+            s=v['bind_qid'];ck(isinstance(s,str) and bool(re.fullmatch(r'Q[1-9]',s)) and s not in symbols and name=='run' and status=='accepted',key+' bind uniquely earlier actual paid native request');symbols.add(s);qbind+=1
         if pending_restart:ck(name=='open' and status=='accepted',key+' real fresh process starts with checkpoint open');pending_restart=False
         if name in ('save','open') and len(send)>=2:ck(basename(send[1]),key+' basename-only checkpoint')
         if v.get('restart',False):ck(v['restart'] is True and name=='exit' and status=='accepted' and k+1<len(steps),key+' real explicit exit then restart');pending_restart=True;restarts+=1
