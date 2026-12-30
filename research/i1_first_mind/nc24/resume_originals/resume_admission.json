@@ -1,0 +1,1 @@
+{"prior_completed_stages": ["source_pins", "input_pins", "compile_baseline", "compile_boundary", "baseline"], "completed_stage_cpu": 30.69, "prior_outer_cpu": 30.759999999999998, "prior_outer_wall": 30.8, "remaining_cpu": 1769.24, "remaining_wall": 869.2, "model_unstarted": true, "no_recompile": true, "no_baseline_repeat": true}

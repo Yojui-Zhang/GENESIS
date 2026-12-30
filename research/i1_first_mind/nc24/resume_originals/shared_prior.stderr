@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/genesis-nc24-interface-20261231/research/i1_first_mind/nc24/guard.py", line 39, in <module>
+    if code!=0 or stop_reason!='normal_exit' or ru.ru_maxrss>rss_stop or ru.ru_utime+ru.ru_stime>cpu:sys.exit(1)
+                                                                                                     ^^^
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?
