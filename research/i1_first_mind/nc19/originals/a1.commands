@@ -1,0 +1,21 @@
+create A
+curiosity on
+curiosity budget 4
+你最近記下的經驗是什麼
+answer A:p103607.t195714481744571.s1:1 RECALL
+learned
+capability RECALL
+predict RECALL
+experience last
+你最近記下的經驗是什麼
+experience last
+why
+簡單講講吧
+decline A:p103607.t195714481744571.s1:2
+correct "你最近記下的經驗是什麼" EXPLAIN
+你最近記下的經驗是什麼
+learned
+status
+save
+close
+quit

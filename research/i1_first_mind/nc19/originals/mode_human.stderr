@@ -1,0 +1,15 @@
+[A] 建立個體：已接受（綁定 0、已確認經驗 0、教學餘額 0）
+[A] 主動教學：已接受（綁定 0、已確認經驗 0、教學餘額 0）
+[A] 主動教學：已接受（綁定 0、已確認經驗 0、教學餘額 1）
+[A] 輸入語句：未知｜需要教學，請回覆 answer A:p103610.t195714630374154.s1:1 OP，或 decline。（綁定 0、已確認經驗 0、教學餘額 0）
+[A] 回答教學：已接受｜已建立精確綁定，未回頭執行功能（綁定 1、已確認經驗 0、教學餘額 0）
+[A] 已學綁定：已接受｜精確語句對應與實際使用次數（綁定 1、已確認經驗 0、教學餘額 0）
+[A] 能力查閱：已接受｜回憶 B0:預計可用 B1:未知 B2:預計可用 B3:預計可用（綁定 1、已確認經驗 0、教學餘額 0）
+[A] 執行前預測：已接受｜回憶 B0:預計可用 B1:未知 B2:預計可用 B3:預計可用（綁定 1、已確認經驗 0、教學餘額 0）
+[A] 輸入語句：已接受｜回憶：actual own learning summary (not confirmed effect): learning_serial=1; phrase=你最近記下的經驗是什麼; action=REQUEST_TEACHING; cost=1; question_id=A:p103610.t195714630374154.s1:1; response=answer; new_op=RECALL（綁定 1、已確認經驗 0、教學餘額 0）
+[A] 自傳紀錄：已接受｜learning_serial=1; phrase=你最近記下的經驗是什麼; action=REQUEST_TEACHING; cost=1; question_id=A:p103610.t195714630374154.s1:1; response=answer; new_op=RECALL（綁定 1、已確認經驗 0、教學餘額 0）
+[A] 執行前預測：已接受｜狀態 B0:預計可用 B1:未知 B2:預計可用 B3:預計可用（綁定 1、已確認經驗 0、教學餘額 0）
+[A] 狀態：已接受｜狀態：identity=A; bindings=1; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=1226（綁定 1、已確認經驗 0、教學餘額 0）
+[A] 保存：已接受（綁定 1、已確認經驗 0、教學餘額 0）
+[未開啟] 關閉個體：已接受
+[未開啟] 結束：已接受

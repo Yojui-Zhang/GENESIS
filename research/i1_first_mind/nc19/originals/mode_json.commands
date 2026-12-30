@@ -1,0 +1,13 @@
+create A
+curiosity on
+curiosity budget 1
+你最近記下的經驗是什麼
+answer A:p103609.t195714593013969.s1:1 RECALL
+learned
+predict RECALL
+你最近記下的經驗是什麼
+experience last
+status
+save
+close
+quit
