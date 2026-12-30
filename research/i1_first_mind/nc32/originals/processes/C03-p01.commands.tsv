@@ -1,0 +1,17 @@
+create	B	flint03	Pine Counter
+resume
+teach	recite unopened drawer memory	RECALL
+submit	recite unopened drawer memory
+run	1
+submit	read the harbor register
+teach	read the harbor register	STATUS
+submit	read the harbor register
+run	1
+correct	read the harbor register	RECALL
+run	1
+submit	read the harbor register
+run	1
+correct	read the harbor register	RECALL
+submit	recite unopened drawer memory
+run	1
+exit

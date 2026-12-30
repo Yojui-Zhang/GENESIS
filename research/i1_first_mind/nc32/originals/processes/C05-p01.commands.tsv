@@ -1,0 +1,7 @@
+create	test	reed05	Moss Bench
+resume
+submit	show the copper tile inventory
+teach	show the copper tile inventory	STATUS
+submit	show the copper tile inventory
+save	reed-before-work.candidate
+exit

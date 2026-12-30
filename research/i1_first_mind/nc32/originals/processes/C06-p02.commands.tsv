@@ -1,0 +1,10 @@
+open	linen-pending.candidate	birch66
+resume
+answer	B:linen06:1	STATUS
+submit	fetch the evening inventory
+teach	fetch the evening inventory	STATUS
+run	1
+submit	fetch the evening inventory
+run	1
+run	1
+exit

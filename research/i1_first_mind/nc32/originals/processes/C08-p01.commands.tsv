@@ -1,0 +1,23 @@
+create	test	marsh08	Heather Room
+resume
+teach	review the glass cabinet	STATUS
+submit	review the glass cabinet
+run	1
+submit	consult the window log
+teach	consult the window log	EXPLAIN
+submit	consult the window log
+run	1
+create	A	clover88	Rowan Room
+resume
+submit	consult the window log
+teach	consult the window log	STATUS
+submit	consult the window log
+run	1
+unavailable
+choose	test
+run	1
+submit	consult the window log
+run	1
+choose	A
+run	1
+exit

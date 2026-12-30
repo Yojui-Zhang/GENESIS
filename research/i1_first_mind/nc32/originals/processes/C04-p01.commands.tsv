@@ -1,0 +1,17 @@
+create	A	silt04	Copper Shelf
+resume
+submit	display the orchard tally
+teach	display the orchard tally	STATUS
+submit	display the orchard tally
+run	1
+correct	display the orchard tally	EXPLAIN
+run	1
+submit	display the orchard tally
+run	1
+submit	open the blue notebook
+grant
+run	1
+answer	A:silt04:1	STATUS
+answer	A:silt04:1	RECALL
+run	1
+exit

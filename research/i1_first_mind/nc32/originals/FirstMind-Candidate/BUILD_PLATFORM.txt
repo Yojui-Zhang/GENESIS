@@ -1,0 +1,4 @@
+Build platform: Linux x86_64
+Compiler: g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+Normal native build: C++17 -Wall -Wextra -Werror -O2; linked system libcrypto. See BUILD.md.
+This is the measured build platform, not a guarantee of binary compatibility across distributions.

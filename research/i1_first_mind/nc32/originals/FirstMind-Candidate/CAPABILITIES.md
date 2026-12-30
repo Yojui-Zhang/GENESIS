@@ -1,0 +1,10 @@
+# Actual bounded capability surface
+
+- `create<TAB>A|B|test<TAB>epoch[<TAB>display-name]` creates a new blank native owner, optional second only on explicit user request. Display name is a bounded UTF-8 label, not authority, and cannot reset lifetime budgets. Maximum two owners. `choose<TAB>id` selects one.
+- `submit<TAB>phrase`: actual external observation. Unknown exact phrase is not guessed; known exact phrase queues one future passive work. Only actual later work receipts count as work. No retrospective execution.
+- `teach/correct<TAB>phrase<TAB>STATUS|RECALL|EXPLAIN`: explicitly user-provided exact mapping. Correction of queued same-phrase work is refused. `grant`: one explicit limited local teaching resource. `answer<TAB>real-qid<TAB>op` / `decline<TAB>real-qid`: only current actual pending native question. No hidden teacher or auto-response.
+- `run<TAB>N` (1–16) uses current lawful native work first, retained-need teaching second; stops idle without advancing activity time when neither is legal. No automatic acquisition or unknown-operation fallback. Native passive receipts may be `unknown` rather than invented content.
+- `inspect[<TAB>id]`, `capabilities`, `experience`: read-only actual state and native receipts/histories visible to the user operating the program. `pause<TAB>fresh_epoch`, `resume`: explicit activity authority.
+- `save<TAB>basename`, `open<TAB>basename<TAB>fresh_epochbase`: bounded atomic pair/individual candidate checkpoint, all restored owners paused; explicit resume. Old outstanding teaching authority expires with no resource refund, historical actual state is preserved. `exit`: actual process exit. A save is explicit; exit does not imply save.
+
+The normal executable uses unmodified existing native operations, isolated research-local runtime glue, not a new model. Unsupported commands return `rejected` or honest `unknown`; normal users cannot invoke test-only partial-save injection. All owner state exposed in JSON is for the operator; this is not a hardened multi-user confidentiality system.

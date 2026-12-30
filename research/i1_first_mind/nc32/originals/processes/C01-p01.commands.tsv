@@ -1,0 +1,13 @@
+create	A	amber01	Maple Desk
+resume
+submit	show the current lantern ledger
+grant
+run	1
+answer	A:amber01:1	STATUS
+run	1
+submit	show the current lantern ledger
+run	1
+submit	show the current lantern ledgers
+run	1
+unavailable
+exit

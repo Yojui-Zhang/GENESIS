@@ -1,0 +1,7 @@
+create	B	linen06	Ivy Locker
+resume
+submit	fetch the evening inventory
+grant
+run	1
+save	linen-pending.candidate
+exit

@@ -1,0 +1,61 @@
+create	A	NC32-capacity
+teach	recite unopened drawer memory	RECALL
+resume
+submit	recite unopened drawer memory
+submit	recite unopened drawer memory
+submit	recite unopened drawer memory
+submit	recite unopened drawer memory
+submit	recite unopened drawer memory
+submit	recite unopened drawer memory
+inspect
+submit	recite unopened drawer memory
+inspect
+run	16
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+submit	recite unopened drawer memory
+run	1
+inspect
+run	1
+submit	recite unopened drawer memory
+save	capacity.candidate
+exit

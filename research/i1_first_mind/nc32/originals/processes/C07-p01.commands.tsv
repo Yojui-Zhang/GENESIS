@@ -1,0 +1,23 @@
+create	A	ocher07	Fern Station
+resume
+submit	check the stone cupboard
+teach	check the stone cupboard	STATUS
+submit	check the stone cupboard
+run	1
+create	B	granite77	Birch Station
+resume
+submit	check the stone cupboard
+teach	inspect the paper tray	STATUS
+submit	inspect the paper tray
+run	1
+teach	check the stone cupboard	RECALL
+submit	check the stone cupboard
+run	1
+teach	check the stone cupboard	RECALL
+choose	A
+run	1
+submit	check the stone cupboard
+run	1
+choose	B
+run	1
+exit

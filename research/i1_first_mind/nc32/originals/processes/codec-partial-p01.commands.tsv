@@ -1,0 +1,10 @@
+create	A	NC32-partial
+teach	recite unopened drawer memory	RECALL
+resume
+submit	recite unopened drawer memory
+save	previous.candidate
+run	1
+inspect
+test_save_fail	previous.candidate
+inspect
+exit
