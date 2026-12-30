@@ -266,3 +266,97 @@ def process_formal(processes,eid,mode):
     ck('complete actual formal trajectory 48 arrivals and 24 actions each',p['slot']==24 and len(slot_logs)==24 and all(s['arrivals']==48 and s['work_attempts']+s['spent']+s['waits']==24 for s in own))
     ck('exact authorized two cuts and sequential process exits',cut_count==(0 if mode=='C0' else 2) and exits==len(processes)==(3 if mode=='C2' else 1))
     return {'nat':nat,'slots':slot_logs,'cuts':cut_logs,'final':last_st,'processes':len(processes),'commands':cmd_count,'exits':exits,'idle':idle,'valid':[s['valid_work'] for s in own],'expired':[s['expired'] for s in own],'paid':[s['spent'] for s in own]}
+# Read exact orchestration records and actual child transcripts, independently reconstruct actual command boundaries.
+raw=[json.loads(l) for l in (root/'activity.stdout').open(encoding='utf8')]
+counts=collections.Counter(r['kind'] for r in raw);starts={};ends={};commits={};receipts={};traj_end={};cuts=[];controls={};comparisons={};config=None;summary=None
+for r in raw:
+    n=r['kind']
+    if n=='configuration':config=r
+    elif n=='summary':summary=r
+    elif n=='process_start':ck('distinct child process launch id',r['process_id'] not in starts);starts[r['process_id']]=r
+    elif n=='process_exit':ck('distinct actual child wait event',r['process_id'] not in ends);ends[r['process_id']]=r
+    elif n=='command_commit':commits[r['process_id'],r['command_id']]=r
+    elif n=='command_receipt':receipts[r['process_id'],r['command_id']]=r
+    elif n=='cut':cuts.append(r)
+    elif n=='trajectory_end':traj_end[r['episode'],r['mode']]=r
+    elif n=='trajectory_compare':comparisons[r['episode']]=r
+    elif n=='control_result':controls[r['control_id']]=r
+ck('every child process actually exits',set(starts)==set(ends))
+children={};command_raw={};formal_processes=collections.defaultdict(list)
+for pidkey,start in starts.items():
+    end=ends[pidkey];lines=checked_path(start['stdout_path']).read_bytes().splitlines(keepends=True);commands=decode_commands(checked_path(start['commands_path']));out=[];at=0
+    ck('exact child artifacts and exit report',end['pid']==start['pid'] and end['returncode']==0 and end['normal_exit_requested'] and end['stdout_lines']==len(lines) and end['commands']==len(commands) and end['trailing_bytes']==0 and end['commands_sha']==sha(checked_path(start['commands_path']).read_bytes()) and end['stdout_sha']==sha(checked_path(start['stdout_path']).read_bytes()) and end['stderr_sha']==sha(checked_path(start['stderr_path']).read_bytes()))
+    ex=json.loads(checked_path(start['exit_path']).read_text());ck('actual exit file agrees with orchestration',ex['pid']==start['pid'] and ex['returncode']==end['returncode'])
+    for j,(cmd,h) in enumerate(commands,1):
+        c=commits[pidkey,j];r=receipts[pidkey,j];ck('command actual exact external bytes and precommit',c['command_sha']==h==r['command_sha'] and c['command']==r['command']==cmd[0] and c['pid']==r['pid']==start['pid'])
+        first=r['stdout_first_line'];last=r['stdout_last_line'];ck('all raw stdout lines exactly partitioned per command',first==at+1 and first<=last<=len(lines))
+        actual=lines[first-1:last];items=[json.loads(z) for z in actual];res=items[-1];ev=items[:-1];at=last
+        ck('actual native receipt SHA and result command',sha(b''.join(actual))==r['stdout_slice_sha'] and sha(actual[-1])==r['result_line_sha'] and res['kind']=='result' and res['command_id']==j and res['pid']==start['pid'] and res['status']==r['status'] and res['command']==cmd[0] and all(x['pid']==start['pid'] and x['command_id']==j for x in ev))
+        out.append((cmd,ev,res));command_raw[pidkey,j]=(cmd,ev,res)
+    ck('no omitted stdout or command tail',at==len(lines));child={'start':start,'end':end,'commands':out};children[pidkey]=child
+    if start['scope']=='formal':formal_processes[start['episode'],start['mode']].append(child)
+ck('exact all command commit and receipt custody',set(command_raw)==set(commits)==set(receipts))
+
+def ref(r):
+    ck('actual referenced command custody',r is not None and (r['process_id'],r['command_id']) in command_raw)
+    return command_raw[r['process_id'],r['command_id']]
+def rstate(r):return ref(r)[2]['state']
+def rstatus(r):return ref(r)[2]['status']
+formal={}
+for e in episodes:
+    for m in ('C0','C1','C2'):
+        ps=sorted(formal_processes[e,m],key=lambda x:x['start']['part']);ck('actual separate owner processes for C2 only',len(ps)==(3 if m=='C2' else 1) and len({x['start']['pid'] for x in ps})==len(ps));formal[e,m]=process_formal(ps,e,m)
+ck('exact18 formal trajectories and 12 actual restart process cuts',len(formal_processes)==len(traj_end)==18 and len(cuts)==24 and sum(r['true_restart'] for r in cuts)==12)
+def epochs_of(rows):
+    out={}
+    for st in rows:
+        if st:
+            for i,a in enumerate(st['actors']):out[a['context']]='@epoch-'+A[i]
+    return out
+def normalize_epoch(x,m):
+    if isinstance(x,str):
+        for k in sorted(m,key=len,reverse=True):x=x.replace(k,m[k])
+        return x
+    if isinstance(x,list):return [normalize_epoch(v,m) for v in x]
+    if isinstance(x,dict):return {k:normalize_epoch(v,m) for k,v in x.items()}
+    return x
+for e in episodes:
+    c0,c1,c2=[formal[e,m] for m in ('C0','C1','C2')];comp=comparisons[e]
+    same_slots=all(a==b for a,b in zip(c1['slots'],c2['slots']));same_cuts=c1['cuts']==c2['cuts'];same_end=c1['final']==c2['final']
+    ck('C1/C2 exact all legal states/action outcomes and cuts without hidden normalization',same_slots and same_cuts and same_end and comp['exact_continuity'] and all(comp['state_equal_by_slot']) and all(comp['event_equal_by_slot']) and comp['terminal_equal'])
+    if not c1['nat']['cut_pending'] and not c2['nat']['cut_pending']:
+        m=epochs_of([st for tr in (c0,c2) for slot,sig,st in tr['slots']]);ck('no actual expiration C0 versus C2 same actions and semantic state apart from authorized epoch',all(a[0]==b[0] and a[1]==b[1] and normalize_epoch(a[2],m)==normalize_epoch(b[2],m) for a,b in zip(c0['slots'],c2['slots'])))
+    else:ck('actual expiration retained separately not forced to C0 equality',c1['nat']['cut_pending']==c2['nat']['cut_pending'])
+for q in cuts:
+    ck('cut exact runtime state and explicit resume',q['slot'] in (8,16) and rstatus(q['before_ref'])=='accepted' and rstatus(q['paused_ref'])=='accepted' and rstatus(q['resumed_ref'])=='accepted' and not rstate(q['paused_ref'])['active'] and rstate(q['resumed_ref'])['active'] and rstate(q['paused_ref'])['slot']==rstate(q['before_ref'])['slot']==q['slot'])
+    if q['true_restart']:
+        ck('actual old child exited before opening new native process',q['mode']=='C2' and q['old_pid']!=q['new_pid'] and q['old_process_id']!=q['new_process_id'] and ends[q['old_process_id']]['returncode']==0 and rstatus(q['save_ref'])==rstatus(q['open_ref'])==rstatus(q['exit_ref'])=='accepted')
+        f=q['checkpoint'];data=checked_path(f['path']).read_bytes();ck('actual complete single pair checkpoint retained exact',len(data)==f['bytes']<=262144 and sha(data)==f['sha256'])
+    else:ck('actual same process pause authority control',q['mode']=='C1' and q['old_pid']==q['new_pid'] and rstatus(q['pause_ref'])=='accepted')
+# Twelve actual controls; controlled malformed input must exercise semantic rather than only digest rejection.
+ck('all twelve preregistered actual control IDs',set(controls)=={f'N{i:02}' for i in range(1,13)})
+def filebytes(f):
+    b=checked_path(f['path']).read_bytes();ck('actual checkpoint file exact byte custody',sha(b)==f['sha256'] and len(b)==f['bytes']);return b
+def valid_outer(b):
+    return len(b)>=48 and b[:8]==b'GMPAIR1\n' and int.from_bytes(b[12:16],'little')==len(b)-48 and hashlib.sha256(b[48:]).digest()==b[16:48]
+for i in (1,2,3,4,5,6,7,12):
+    q=controls[f'N{i:02}'];v=filebytes(q['valid_checkpoint']);bad=filebytes(q['invalid_checkpoint']);ck('actual malformed checkpoint refused without replacing valid runtime',q['status']=='PASS' and rstatus(q['mutate_ref'])=='accepted' and rstatus(q['rejected_open_ref'])=='rejected' and rstate(q['before_ref'])==rstate(q['after_ref']) and valid_outer(v))
+    if i in (4,5,6,7,12):ck('semantic invalid payload had valid outer checksum',valid_outer(bad))
+    elif i==3:ck('actual unsupported version differs from valid',bad[8:12]!=v[8:12])
+    elif i==1:ck('actual truncated bytes retained',len(bad)<len(v))
+    elif i==2:ck('actual checksum mismatch retained',not valid_outer(bad))
+q=controls['N08'];ck('actual old question after real new process explicitly refused',q['status']=='PASS' and q['old_pid']!=q['new_pid'] and rstatus(q['open_ref'])=='accepted' and bool(q['old_question_id']) and q['actual_stale_delivery']['actual_status']=='rejected');filebytes(q['checkpoint'])
+q=controls['N09'];ck('actual restored resource pool did not release as part of reopen/idle',q['status']=='PASS' and rstatus(q['idle_ref'])=='idle' and rstate(q['before_ref'])==rstate(q['after_ref']) and rstate(q['before_ref'])['pool']==q['before_pool']);filebytes(q['checkpoint'])
+q=controls['N10'];ck('actual midwrite failure preserves original complete checkpoint and live state',q['status']=='PASS' and rstatus(q['failed_save_ref'])=='rejected' and q['before_file']==q['after_file'] and rstate(q['before_ref'])==rstate(q['after_ref']));filebytes(q['valid_checkpoint'])
+q=controls['N11'];filebytes(q['valid_checkpoint']);a=rstate(q['first_inspect_ref']);b=rstate(q['second_inspect_ref']);m=epochs_of([a,b]);ck('actual repeated reopen no native activity and no event idle exact',q['status']=='PASS' and rstatus(q['first_open_ref'])==rstatus(q['second_open_ref'])=='accepted' and q['first_epochbase']!=q['second_epochbase'] and normalize_epoch(a,m)==normalize_epoch(b,m) and rstatus(q['idle_ref'])=='idle' and rstate(q['before_idle_ref'])==rstate(q['after_idle_ref']))
+# Distinct learned work and pre-cut queue success on natural C2 only. All dedicated controls remain separate.
+natural={e:formal[e,'C2']['nat'] for e in episodes};nlearn=sum(v['restored_learn_success']>0 for v in natural.values());nwork=sum(v['restored_queue_success']>0 for v in natural.values());nstale=sum(v['stale_reject']>0 for v in natural.values());nrec=sum(v['reconsider']>0 for v in natural.values());ndistinct=sum(v['distinct_private']>0 for v in natural.values());
+ck('actual complete orchestration formal denominator and control summary',summary is not None and all(summary[k]==v for k,v in {'formal_trajectories':18,'formal_individual_sessions':36,'formal_demands':1728,'formal_acts':864,'true_formal_restarts':12,'exact_c1_c2_episodes':6,'control_passed':12,'control_failed':0}.items()) and not summary['source_effects'] and not summary['extra_formal_opportunities'])
+# Explicit dedicated boundary controls can support the one-off requirements; do not pad ratios.
+learned_ratio=nlearn>=4;queue_ratio=nwork>=3;stale_ok=nstale>=1 or controls['N08']['status']=='PASS';idle_ok=controls['N11']['status']=='PASS';function_gate=not fail and learned_ratio and queue_ratio and stale_ok and nrec>=1 and ndistinct>=1 and idle_ok
+for e in episodes:
+    for m in ('C0','C1','C2'):
+        f=formal[e,m];print(json.dumps({'kind':'trajectory','episode':e,'mode':m,'valid':f['valid'],'expired':f['expired'],'paid':f['paid'],'commands':f['commands'],'actual_processes':f['processes'],'natural':{k:v for k,v in f['nat'].items() if isinstance(v,int)}},ensure_ascii=False))
+print(json.dumps({'kind':'primary_gate','engineering_pass':not fail,'functional_gate':function_gate,'natural_restored_learned_episodes':nlearn,'natural_carried_work_episodes':nwork,'natural_stale_episodes':nstale,'natural_reconsidered_episodes':nrec,'natural_distinct_private_episodes':ndistinct,'native_idle_control':idle_ok,'native_stale_control':stale_ok,'learned_ratio_pass':learned_ratio,'queue_ratio_pass':queue_ratio,'reconsider_natural_boundary':nrec>=1,'distinct_private_natural_boundary':ndistinct>=1}))
+print(json.dumps({'kind':'summary','checks':sum(checks.values()),'passed':sum(checks.values())-len(fail),'failed':len(fail),'failures':collections.Counter(fail),'checks_by_type':checks,'orchestration_rows':len(raw),'raw_kinds':counts,'child_processes':len(children),'command_count':len(command_raw),'peak_own':peak_own,'peak_management':peak_mgmt,'peak_shared':peak_shared}))
+if fail:sys.exit(1)
