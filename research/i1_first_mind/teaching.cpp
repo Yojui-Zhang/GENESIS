@@ -2,13 +2,14 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <cstddef>
 #include <limits>
 #include <stdexcept>
 #include <string_view>
 #include <utility>
 
 namespace fm17 {
-namespace detail { void trim_autobiography(IndividualSession&,std::size_t); }
+namespace detail { void trim_autobiography(IndividualSession&,std::size_t); bool valid_memory_policy(MemoryPolicy) noexcept; bool valid_memory(const IndividualSession&) noexcept; }
 namespace {
 constexpr std::size_t phrase_limit=256,reason_limit=2048;
 // Exact byte identity; validation only, never lowercase, trim, segment,
@@ -69,7 +70,32 @@ bool known_ref(const IndividualSession& s,const Source& identity){
 bool admissible(const IndividualSession& s){
     return valid_identity(s.identity)&&!s.pending&&s.bindings.size()<=MAX_BINDINGS&&
            s.experiences.size()<=MAX_EXPERIENCES&&s.logical_bytes()<=PRIVATE_LIMIT&&
-           s.goal.budget<=1;
+           s.goal.budget<=1&&detail::valid_memory(s);
+}
+bool passive(Op op){return op==Op::STATUS||op==Op::RECALL||op==Op::EXPLAIN;}
+std::size_t victim_index(const IndividualSession& s){
+    if(s.bindings.size()!=MAX_BINDINGS||s.memory_policy==MemoryPolicy::K0)return s.bindings.size();
+    std::size_t result=s.bindings.size();
+    for(std::size_t i=0;i<s.bindings.size();++i){
+        const auto& b=s.bindings[i];
+        if(!passive(b.op)||b.protected_binding||
+           (!s.curiosity.pending_id.empty()&&b.phrase==s.curiosity.pending_phrase))continue;
+        if(result==s.bindings.size()||(s.memory_policy==MemoryPolicy::K2&&b.last_used<s.bindings[result].last_used))result=i;
+    }
+    return result; // K1 admission order; K2 zero=never used, stable admission ties
+}
+bool stage_new_binding(IndividualSession& candidate,const std::string& phrase,Op op){
+    if(candidate.bindings.size()>=MAX_BINDINGS){
+        // Automatic replacement is passive on both sides. An explicit
+        // sensitive mapping can only enter free space or be corrected.
+        if(!passive(op))return false;
+        const auto index=victim_index(candidate);
+        if(index==candidate.bindings.size())return false;
+        candidate.bindings.erase(candidate.bindings.begin()+static_cast<std::ptrdiff_t>(index));
+    }
+    candidate.bindings.push_back({phrase,op});
+    detail::trim_autobiography(candidate,0);
+    return detail::valid_memory(candidate)&&candidate.logical_bytes()<=PRIVATE_LIMIT;
 }
 bool has_effect_room(const IndividualSession& s){
     return s.experiences.size()<MAX_EXPERIENCES&&s.sequence<std::numeric_limits<unsigned>::max();
@@ -135,6 +161,34 @@ bool parse_op(const std::string& text,Op& result){
     }
     return false;
 }
+std::string memory_policy_name(MemoryPolicy policy){
+    switch(policy){case MemoryPolicy::K0:return "K0";case MemoryPolicy::K1:return "K1";case MemoryPolicy::K2:return "K2";}
+    return "UNKNOWN";
+}
+std::string set_memory_policy(IndividualSession& s,MemoryPolicy policy){
+    if(!admissible(s)||!detail::valid_memory_policy(policy))return "rejected";
+    s.memory_policy=policy;return "accepted";
+}
+std::string set_memory_protection(IndividualSession& s,const std::string& phrase,bool protect){
+    if(!admissible(s)||!text_ok(phrase,phrase_limit)||phrase.find_first_not_of(' ')==std::string::npos)return "rejected";
+    const auto found=std::find_if(s.bindings.begin(),s.bindings.end(),[&](const Binding& b){return b.phrase==phrase;});
+    if(found==s.bindings.end())return "rejected";
+    found->protected_binding=protect;return "accepted";
+}
+std::string memory_victim(const IndividualSession& s){
+    if(!admissible(s))return {};
+    const auto index=victim_index(s);
+    return index==s.bindings.size()?std::string{}:s.bindings[index].phrase;
+}
+bool memory_can_learn(const IndividualSession& s,const std::string& phrase){
+    if(!admissible(s)||!text_ok(phrase,phrase_limit)||phrase.find_first_not_of(' ')==std::string::npos)return false;
+    if(std::any_of(s.bindings.begin(),s.bindings.end(),[&](const Binding& b){return b.phrase==phrase;}))return false;
+    // Forecast uses the same admission logic in an ephemeral copy. Op is
+    // a possible passive answer, not a guessed label, new fact, or promise
+    // that an incoming sensitive operation could replace a full binding.
+    auto candidate=s;
+    return stage_new_binding(candidate,phrase,Op::STATUS);
+}
 std::string teach(IndividualSession& s,const std::string& phrase,Op op,bool correction){
     if(!admissible(s)||!text_ok(phrase,phrase_limit)||phrase.find_first_not_of(' ')==std::string::npos||!valid_op(op))return "rejected";
     auto existing=std::find_if(s.bindings.begin(),s.bindings.end(),[&](const Binding& b){return b.phrase==phrase;});
@@ -152,10 +206,9 @@ std::string teach(IndividualSession& s,const std::string& phrase,Op op,bool corr
         if(next.logical_bytes()>PRIVATE_LIMIT)return "rejected";
         s=std::move(next);return "accepted";
     }
-    if(correction||s.bindings.size()>=MAX_BINDINGS)return "rejected";
-    auto candidate=s;candidate.bindings.push_back({phrase,op});
-    detail::trim_autobiography(candidate,0);
-    if(candidate.logical_bytes()>PRIVATE_LIMIT)return "rejected";
+    if(correction)return "rejected";
+    auto candidate=s;
+    if(!stage_new_binding(candidate,phrase,op))return "rejected";
     s=std::move(candidate);return "accepted";
 }
 bool lookup(const IndividualSession& s,const std::string& phrase,Op& op){

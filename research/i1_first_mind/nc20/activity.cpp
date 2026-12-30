@@ -8,6 +8,8 @@ namespace fm17 {
 namespace detail {
 bool valid_curiosity(const IndividualSession&);
 bool valid_autobiography(const IndividualSession&);
+bool valid_memory(const IndividualSession&) noexcept;
+bool can_request_existing(const IndividualSession&,const std::string&);
 bool valid_goal_token(std::string_view) noexcept;
 }
 namespace {
@@ -18,7 +20,7 @@ bool valid_policy(ActivityPolicy p) {
 }
 bool valid_session(const IndividualSession& s) {
     return valid_identity(s.identity)&&!s.pending&&s.activity.operations<=activity_limit&&
-           s.goal.budget<=1&&s.logical_bytes()<=PRIVATE_LIMIT&&detail::valid_curiosity(s)&&detail::valid_autobiography(s);
+           s.goal.budget<=1&&s.logical_bytes()<=PRIVATE_LIMIT&&detail::valid_curiosity(s)&&detail::valid_autobiography(s)&&detail::valid_memory(s);
 }
 std::size_t decision_bytes(const ActivityDecision& d) {
     return sizeof(ActivityState)+sizeof(ActivityDecision)+d.action.size()+1+d.phrase.size()+1+d.reason.size()+1;
@@ -74,14 +76,17 @@ ActivityDecision decide_next(const IndividualSession& s,ActivityPolicy policy) {
         return decision(s,policy,"VERIFY_GOAL","","explicit existing unused scoped goal has authorized budget");
     if(!s.curiosity.pending_id.empty())
         return decision(s,policy,"WAIT_RESPONSE","","one actual paid teaching question awaits response");
-    const UnknownNeed* oldest=nullptr;const UnknownNeed* frequent=nullptr;
+    const UnknownNeed* oldest=nullptr;const UnknownNeed* frequent=nullptr;bool blocked=false;
     for(const auto& n:s.curiosity.needs) {
         if(!eligible(s,n))continue;
+        if(!memory_can_learn(s,n.phrase)||
+           (s.curiosity.enabled&&!s.curiosity.epoch.empty()&&s.curiosity.remaining&&!detail::can_request_existing(s,n.phrase))){blocked=true;continue;}
         if(!oldest||n.first_seen<oldest->first_seen)oldest=&n;
         if(!frequent||n.seen>frequent->seen||
            (n.seen==frequent->seen&&n.first_seen<frequent->first_seen))frequent=&n;
     }
     if(!oldest) {
+        if(blocked)return decision(s,policy,"WAIT_RESOURCE","","retained needs have no lawful binding admission; no paid teaching request");
         if(s.goal.active&&!s.goal.used&&!s.goal.budget)
             return decision(s,policy,"WAIT_RESOURCE","","explicit unused goal lacks budget");
         return decision(s,policy,"QUIESCENT","","no eligible retained need or ready authorized goal");

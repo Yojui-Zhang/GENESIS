@@ -9,7 +9,8 @@ namespace fm17 {
 enum class Op { STATUS, RECALL, EXPLAIN, VERIFY, STOP };
 std::string op_name(Op);
 bool parse_op(const std::string&,Op&);
-struct Binding {std::string phrase; Op op=Op::STATUS; unsigned uses=0,successes=0,unresolved=0;};
+struct Binding {std::string phrase; Op op=Op::STATUS; unsigned uses=0,successes=0,unresolved=0; bool protected_binding=false; unsigned last_used=0;};
+enum class MemoryPolicy { K0, K1, K2 };
 struct Experience {unsigned sequence=0; std::string operation,outcome,detail;};
 struct Goal {std::string scope,key; unsigned budget=0; bool active=false,used=false;};
 // NC18: bounded private observed needs, independent of confirmed effect sequence.
@@ -46,9 +47,16 @@ struct IndividualSession {
  CuriosityState curiosity;
  Autobiography autobiography;
  ActivityState activity;
+ MemoryPolicy memory_policy=MemoryPolicy::K0;
+ unsigned memory_clock=0;
  std::size_t logical_bytes() const;
 };
 constexpr std::size_t PRIVATE_LIMIT=32*1024, CHECKPOINT_LIMIT=64*1024, MAX_BINDINGS=12, MAX_EXPERIENCES=32;
+std::string set_memory_policy(IndividualSession&,MemoryPolicy);
+std::string set_memory_protection(IndividualSession&,const std::string& phrase,bool protect);
+std::string memory_victim(const IndividualSession&);
+bool memory_can_learn(const IndividualSession&,const std::string&);
+std::string memory_policy_name(MemoryPolicy);
 bool valid_identity(const std::string&);
 IndividualSession create_individual(const std::string& id);
 // Transactional ordinary local file only; no external lookup or recovery logs.

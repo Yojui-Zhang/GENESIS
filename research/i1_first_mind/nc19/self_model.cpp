@@ -9,6 +9,7 @@ namespace detail {
 // Shared bounded autobiographic retention; ordinary effects must not be
 // prevented just to retain old non-active summaries.
 void trim_autobiography(IndividualSession&,std::size_t reserve);
+bool valid_memory(const IndividualSession&) noexcept;
 }
 namespace {
 constexpr unsigned counter_limit=65535;
@@ -22,7 +23,20 @@ std::string classification(const std::string& s){
 }
 bool session_ok(const IndividualSession& s){
     return valid_identity(s.identity)&&!s.pending&&s.bindings.size()<=MAX_BINDINGS&&
-           s.experiences.size()<=MAX_EXPERIENCES&&s.logical_bytes()<=PRIVATE_LIMIT&&s.goal.budget<=1;
+           s.experiences.size()<=MAX_EXPERIENCES&&s.logical_bytes()<=PRIVATE_LIMIT&&s.goal.budget<=1&&detail::valid_memory(s);
+}
+// Actual-dispatch use clock, not a prediction feature. Renumber current
+// positive ranks only at integer exhaustion; ordering and zero stay exact.
+void use_binding(IndividualSession& s,Binding& b){
+    if(s.memory_clock==std::numeric_limits<unsigned>::max()){
+        std::array<unsigned,MAX_BINDINGS> ranks{};std::size_t n=0;
+        for(const auto& x:s.bindings)if(x.last_used)ranks[n++]=x.last_used;
+        std::sort(ranks.begin(),ranks.begin()+n);
+        for(auto& x:s.bindings)if(x.last_used)
+            x.last_used=static_cast<unsigned>(std::lower_bound(ranks.begin(),ranks.begin()+n,x.last_used)-ranks.begin()+1);
+        s.memory_clock=static_cast<unsigned>(n);
+    }
+    b.last_used=++s.memory_clock;
 }
 bool can_append_effect(const IndividualSession& s){return s.experiences.size()<MAX_EXPERIENCES&&s.sequence<std::numeric_limits<unsigned>::max();}
 struct Current {std::string prediction,prerequisite,reason;};
@@ -89,7 +103,7 @@ void record_outcome(IndividualSession& s,Op op,const std::string& phrase,const R
     // Trusted native caller invokes once after actual execute. Do not
     // create an effect/learning summary, infer a phrase, or record a
     // prospective prediction as an outcome.
-    if(!valid_op(op)||receipt.operation!=op_name(op)||!receipt_status(receipt.status)||s.pending)return;
+    if(!valid_op(op)||receipt.operation!=op_name(op)||!receipt_status(receipt.status)||s.pending||!detail::valid_memory(s))return;
     auto next=s;auto& h=next.autobiography.functions[index(op)];
     if(h.attempts<counter_limit){
         ++h.attempts;
@@ -100,10 +114,13 @@ void record_outcome(IndividualSession& s,Op op,const std::string& phrase,const R
     h.last=receipt.status;
     if(!phrase.empty()){
         auto binding=std::find_if(next.bindings.begin(),next.bindings.end(),[&](const Binding& b){return b.phrase==phrase&&b.op==op;});
-        if(binding!=next.bindings.end()&&binding->uses<counter_limit){
-            ++binding->uses;
-            if(receipt.status=="accepted")++binding->successes;
-            else ++binding->unresolved;
+        if(binding!=next.bindings.end()){
+            use_binding(next,*binding);
+            if(binding->uses<counter_limit){
+                ++binding->uses;
+                if(receipt.status=="accepted")++binding->successes;
+                else ++binding->unresolved;
+            }
         }
     }
     // Logical counters saturate together with their conservation sums.

@@ -29,6 +29,21 @@ bool valid_text(std::string_view text,std::size_t limit,bool multiline,bool empt
     }
     return true;
 }
+bool valid_memory_policy(MemoryPolicy policy) noexcept {
+    return policy==MemoryPolicy::K0||policy==MemoryPolicy::K1||policy==MemoryPolicy::K2;
+}
+bool valid_memory(const IndividualSession& s) noexcept {
+    // At most 12 current bindings. No persistent victim log or hidden cache.
+    constexpr auto management=sizeof(MemoryPolicy)+sizeof(unsigned)+MAX_BINDINGS*(sizeof(bool)+sizeof(unsigned));
+    static_assert(management<=1024,"bounded memory management exceeds 1 KiB");
+    if(!valid_memory_policy(s.memory_policy)||s.bindings.size()>MAX_BINDINGS)return false;
+    for(std::size_t i=0;i<s.bindings.size();++i) {
+        const auto order=s.bindings[i].last_used;
+        if(order>s.memory_clock)return false;
+        if(order)for(std::size_t j=0;j<i;++j)if(s.bindings[j].last_used==order)return false;
+    }
+    return true;
+}
 bool valid_goal_token(std::string_view text) noexcept {
     if(text.empty()||text.size()>64)return false;
     for(char c:text)

@@ -12,6 +12,7 @@ namespace detail {
 bool valid_binding_phrase(std::string_view) noexcept;
 bool valid_goal_token(std::string_view) noexcept;
 bool valid_autobiography(const IndividualSession&);
+bool valid_memory(const IndividualSession&) noexcept;
 void trim_autobiography(IndividualSession&,std::size_t);
 }
 namespace {
@@ -92,7 +93,33 @@ void expire_curiosity_pending(IndividualSession& s) {
 namespace {
 bool valid_session(const IndividualSession& s) {
     return valid_identity(s.identity)&&!s.pending&&s.logical_bytes()<=PRIVATE_LIMIT&&
-           detail::valid_curiosity(s)&&detail::valid_autobiography(s);
+           detail::valid_curiosity(s)&&detail::valid_autobiography(s)&&detail::valid_memory(s);
+}
+// All request metadata/summary/admission is staged on a private copy. At
+// near capacity, even pending metadata must fit with a hypothetical binding.
+// No teacher call, external event or persistent cost occurs before commit.
+bool stage_request(IndividualSession& candidate,const std::string& phrase,
+                   const char* reason,LearningDecision& actual) {
+    auto& c=candidate.curiosity;
+    auto* n=find_need(c,phrase);
+    if(!valid_session(candidate)||!n||!n->seen||!n->first_seen||
+       (n->state!="unresolved"&&n->state!="expired")||!c.enabled||!c.remaining||
+       c.epoch.empty()||!c.pending_id.empty()||!memory_can_learn(candidate,phrase))return false;
+    const auto before=c.remaining;--c.remaining;++c.spent;++c.serial;
+    n->state="pending";c.pending_phrase=phrase;c.pending_id=question(candidate);
+    actual=decision("REQUEST_TEACHING",reason,phrase,n->seen,before,c.remaining,c.pending_id);
+    detail::trim_autobiography(candidate,0);
+    if(!valid_session(candidate))return false;
+    record_learning(candidate,actual);
+    return valid_session(candidate)&&memory_can_learn(candidate,phrase);
+}
+}
+namespace detail {
+bool can_request_existing(const IndividualSession& s,const std::string& phrase) {
+    if(!s.activity.enabled||s.activity.operations>=64)return false;
+    // Same staged capacity check as request_existing; discarded copy only.
+    auto candidate=s;LearningDecision unused;
+    return stage_request(candidate,phrase,"reconsider retained admitted need; no new observation",unused);
 }
 }
 void start_curiosity_session(IndividualSession& s,const std::string& epoch) {
@@ -172,11 +199,10 @@ LearningDecision encounter(IndividualSession& s,const std::string& phrase,Learni
         case LearningPolicy::SIMPLE_RESERVE:request=!(c.remaining<=2&&seen<2);break;
     }
     if(!request)return commit("RETAIN_UNKNOWN","fixed observed-needs policy chose not to spend");
-    --c.remaining;++c.spent;++c.serial;
-    n->state="pending";c.pending_phrase=phrase;c.pending_id=question(candidate);
-    // Actual input-triggered request creation and charge. A distinct
-    // activity route may reconsider an existing admitted need below.
-    return commit("REQUEST_TEACHING","ask teacher for one explicit mapping",c.pending_id);
+    auto paid=candidate;LearningDecision actual;
+    if(!stage_request(paid,phrase,"ask teacher for one explicit mapping",actual))
+        return commit("RETAIN_UNKNOWN","no lawful binding/request admission; no paid teaching request");
+    s=std::move(paid);return actual;
 }
 LearningDecision request_existing(IndividualSession& s,const std::string& phrase) {
     const auto before=s.curiosity.remaining;
@@ -188,21 +214,12 @@ LearningDecision request_existing(IndividualSession& s,const std::string& phrase
        !detail::valid_binding_phrase(phrase))return reject("no lawful activity teaching request");
     Op op=Op::STATUS;
     if(lookup(s,phrase,op))return reject("already known exact phrase; no activity execution");
-    auto candidate=s;
-    auto& c=candidate.curiosity;
-    auto* n=find_need(c,phrase);
-    if(!n||!n->seen||!n->first_seen||(n->state!="unresolved"&&n->state!="expired"))
-        return reject("no eligible already admitted need");
-    --c.remaining;++c.spent;++c.serial;
-    n->state="pending";c.pending_phrase=phrase;c.pending_id=question(candidate);
+    if(!memory_can_learn(s,phrase))return reject("no lawful binding admission; no paid teaching request");
+    auto candidate=s;LearningDecision actual;
     // No encounter, count/order increment, new need, invented demand,
     // binding, effect or inferred operation. This is a real paid question.
-    const auto actual=decision("REQUEST_TEACHING","reconsider retained admitted need; no new observation",
-                               phrase,n->seen,before,c.remaining,c.pending_id);
-    detail::trim_autobiography(candidate,0);
-    if(!valid_session(candidate))return reject("existing need request exceeds private bounds");
-    record_learning(candidate,actual);
-    if(!valid_session(candidate))return reject("existing need request summary invalid");
+    if(!stage_request(candidate,phrase,"reconsider retained admitted need; no new observation",actual))
+        return reject("no lawful retained need/request admission; no paid teaching request");
     s=std::move(candidate);return actual;
 }
 std::string respond(IndividualSession& s,const std::string& id,const std::string& response,Op op) {
