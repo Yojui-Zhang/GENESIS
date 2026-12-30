@@ -1,0 +1,29 @@
+{
+  "result": "NC06_BOUNDED_AUTOBIOGRAPHICAL_RECALL",
+  "expected": 96,
+  "actual": 96,
+  "matches": 96,
+  "missing": [],
+  "mismatches": [],
+  "coverage": {
+    "B0": {
+      "KNOWN": 7,
+      "UNKNOWN": 15,
+      "PARTIAL": 2
+    },
+    "B1": {
+      "KNOWN": 7,
+      "PARTIAL": 6,
+      "UNKNOWN": 11
+    },
+    "B2": {
+      "KNOWN": 9,
+      "PARTIAL": 6,
+      "UNKNOWN": 9
+    },
+    "B3": {
+      "KNOWN": 21,
+      "UNKNOWN": 3
+    }
+  }
+}
