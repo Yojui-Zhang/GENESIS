@@ -1,0 +1,30 @@
+{
+  "source_commit": "b216f116a986a61b661899f484c9e2c66e4e4453",
+  "blind_teacher": "nc25_blind_teacher, fork_turns=none, no repo or experiment method supplied",
+  "held": 30,
+  "private_pairs": 6,
+  "distinct_total_including_dev": 54,
+  "new_phrases": 42,
+  "canonical_overlaps": {
+    "nc24/held.tsv": [],
+    "nc24/queries.tsv": [],
+    "nc24/contrast.tsv": [],
+    "nc21/dev.tsv": [],
+    "nc21/held.tsv": [],
+    "nc21/historical.tsv": [],
+    "nc22/forms.tsv": [],
+    "nc23/forms.tsv": []
+  },
+  "old_item_count": {
+    "nc24/held.tsv": 38,
+    "nc24/queries.tsv": 38,
+    "nc24/contrast.tsv": 12,
+    "nc21/dev.tsv": 12,
+    "nc21/held.tsv": 36,
+    "nc21/historical.tsv": 5,
+    "nc22/forms.tsv": 18,
+    "nc23/forms.tsv": 14
+  },
+  "status": "PASS",
+  "resampling": 0
+}

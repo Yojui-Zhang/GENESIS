@@ -1,0 +1,7 @@
+id	private_phrase	op_a	op_b	paraphrase
+P01	月台邊的青檸便條	STATUS	RECALL	那張跟車站月台有關的青檸色小紙條
+P02	右口袋的銀色鯨魚	RECALL	EXPLAIN	放在右側衣袋裡的銀鯨小物
+P03	七樓窗前的紅豆鐘	EXPLAIN	STATUS	七樓靠窗那座以紅豆為名的鐘
+P04	星期四的紙船花園	STATUS	EXPLAIN	以週四和摺紙小船命名的園地
+P05	松果盒裡的紫色車票	RECALL	STATUS	收在松果容器中的紫色乘車券
+P06	雨傘柄上的三角星	EXPLAIN	RECALL	那把傘的握柄上呈三角形的星形標記
