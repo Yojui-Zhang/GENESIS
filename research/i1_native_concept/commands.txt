@@ -1,0 +1,22 @@
+select A
+memories
+ask 澄取 14
+teach 澄取 0 yes
+ask 澄取 14
+clarify 澄取
+teach 澄取 8 no
+teach 澄取 14 yes
+ask 澄取 15
+explain 澄取 13
+teach 試詞 0 yes
+teach 試詞 4 no
+ask 試詞 0
+correct 5 yes
+explain 試詞 0
+correct 5 no
+select B
+teach 澄取 0 yes
+select C
+concepts
+ask 澄取 14
+quit
