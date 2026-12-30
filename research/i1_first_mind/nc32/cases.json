@@ -1,0 +1,3445 @@
+{
+  "cases": [
+    {
+      "id": "C01",
+      "category": "new",
+      "commands": [
+        {
+          "send": [
+            "create",
+            "A",
+            "amber01",
+            "Maple Desk"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              },
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "show the current lantern ledger"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "show the current lantern ledger",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "grant"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "grant_receipt",
+                "owner": "A"
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "remaining"
+                ],
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "A",
+                "action": "TEACH"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "A",
+                "action": "TEACH",
+                "op": null,
+                "learning": {
+                  "phrase": "show the current lantern ledger",
+                  "budget_before": 1,
+                  "budget_after": 0
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "remaining"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "spent"
+                ],
+                "equals": 1
+              }
+            ]
+          },
+          "bind_qid": "Q1"
+        },
+        {
+          "send": [
+            "answer",
+            "$Q1",
+            "STATUS"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "response_receipt",
+                "owner": "A"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "show the current lantern ledger"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "show the current lantern ledger",
+                "known": true,
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "A",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "A",
+                "action": "WORK",
+                "phrase": "show the current lantern ledger",
+                "op": "STATUS",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "show the current lantern ledgers"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "show the current lantern ledgers",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "unavailable"
+          ],
+          "expect": {
+            "status": "rejected",
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "exit"
+          ],
+          "expect": {
+            "status": "accepted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "new",
+      "commands": [
+        {
+          "send": [
+            "create",
+            "test",
+            "quartz02",
+            "Willow Cabinet"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              },
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "bring back the workshop note"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "test",
+                "phrase": "bring back the workshop note",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "grant"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "grant_receipt",
+                "owner": "test"
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "remaining"
+                ],
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "test",
+                "action": "TEACH"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "test",
+                "action": "TEACH",
+                "op": null,
+                "learning": {
+                  "phrase": "bring back the workshop note",
+                  "budget_before": 1,
+                  "budget_after": 0
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "remaining"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "spent"
+                ],
+                "equals": 1
+              }
+            ]
+          },
+          "bind_qid": "Q1"
+        },
+        {
+          "send": [
+            "answer",
+            "$Q1",
+            "RECALL"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "response_receipt",
+                "owner": "test"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "bring back the workshop note"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "test",
+                "phrase": "bring back the workshop note",
+                "known": true,
+                "op": "RECALL"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "test",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "test",
+                "action": "WORK",
+                "phrase": "bring back the workshop note",
+                "op": "RECALL",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "bring back a workshop note"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "test",
+                "phrase": "bring back a workshop note",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "unavailable"
+          ],
+          "expect": {
+            "status": "rejected",
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "exit"
+          ],
+          "expect": {
+            "status": "accepted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "correction",
+      "commands": [
+        {
+          "send": [
+            "create",
+            "B",
+            "flint03",
+            "Pine Counter"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              },
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "recite unopened drawer memory",
+            "RECALL"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "B",
+                "phrase": "recite unopened drawer memory",
+                "op": "RECALL"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "recite unopened drawer memory"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "B",
+                "phrase": "recite unopened drawer memory",
+                "known": true,
+                "op": "RECALL"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "B",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "B",
+                "action": "WORK",
+                "phrase": "recite unopened drawer memory",
+                "op": "RECALL",
+                "valid_work": false,
+                "functional": {
+                  "status": "unknown",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "read the harbor register"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "B",
+                "phrase": "read the harbor register",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "read the harbor register",
+            "STATUS"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "B",
+                "phrase": "read the harbor register",
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "read the harbor register"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "B",
+                "phrase": "read the harbor register",
+                "known": true,
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "B",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "B",
+                "action": "WORK",
+                "phrase": "read the harbor register",
+                "op": "STATUS",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "correct",
+            "read the harbor register",
+            "RECALL"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "B",
+                "phrase": "read the harbor register",
+                "op": "RECALL"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "read the harbor register"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "B",
+                "phrase": "read the harbor register",
+                "known": true,
+                "op": "RECALL"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "B",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "B",
+                "action": "WORK",
+                "phrase": "read the harbor register",
+                "op": "RECALL",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "correct",
+            "read the harbor register",
+            "RECALL"
+          ],
+          "expect": {
+            "status": "rejected"
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "recite unopened drawer memory"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "B",
+                "phrase": "recite unopened drawer memory",
+                "known": true,
+                "op": "RECALL"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "B",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "B",
+                "action": "WORK",
+                "phrase": "recite unopened drawer memory",
+                "op": "RECALL",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "exit"
+          ],
+          "expect": {
+            "status": "accepted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "correction",
+      "commands": [
+        {
+          "send": [
+            "create",
+            "A",
+            "silt04",
+            "Copper Shelf"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              },
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "display the orchard tally"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "display the orchard tally",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "display the orchard tally",
+            "STATUS"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "A",
+                "phrase": "display the orchard tally",
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "display the orchard tally"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "display the orchard tally",
+                "known": true,
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "A",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "A",
+                "action": "WORK",
+                "phrase": "display the orchard tally",
+                "op": "STATUS",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "correct",
+            "display the orchard tally",
+            "EXPLAIN"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "A",
+                "phrase": "display the orchard tally",
+                "op": "EXPLAIN"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "display the orchard tally"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "display the orchard tally",
+                "known": true,
+                "op": "EXPLAIN"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "A",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "A",
+                "action": "WORK",
+                "phrase": "display the orchard tally",
+                "op": "EXPLAIN",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "open the blue notebook"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "open the blue notebook",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "grant"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "grant_receipt",
+                "owner": "A"
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "remaining"
+                ],
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "A",
+                "action": "TEACH"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "A",
+                "action": "TEACH",
+                "op": null,
+                "learning": {
+                  "phrase": "open the blue notebook",
+                  "budget_before": 1,
+                  "budget_after": 0
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "remaining"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "spent"
+                ],
+                "equals": 1
+              }
+            ]
+          },
+          "bind_qid": "Q1"
+        },
+        {
+          "send": [
+            "answer",
+            "$Q1",
+            "STATUS"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "response_receipt",
+                "owner": "A"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "answer",
+            "$Q1",
+            "RECALL"
+          ],
+          "expect": {
+            "status": "rejected",
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "exit"
+          ],
+          "expect": {
+            "status": "accepted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "persistence",
+      "commands": [
+        {
+          "send": [
+            "create",
+            "test",
+            "reed05",
+            "Moss Bench"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              },
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "show the copper tile inventory"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "test",
+                "phrase": "show the copper tile inventory",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "show the copper tile inventory",
+            "STATUS"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "test",
+                "phrase": "show the copper tile inventory",
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "show the copper tile inventory"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "test",
+                "phrase": "show the copper tile inventory",
+                "known": true,
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "save",
+            "reed-before-work.candidate"
+          ],
+          "expect": {
+            "status": "accepted"
+          }
+        },
+        {
+          "send": [
+            "exit"
+          ],
+          "expect": {
+            "status": "accepted"
+          },
+          "restart": true
+        },
+        {
+          "send": [
+            "open",
+            "reed-before-work.candidate",
+            "cedar55"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "rejected",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "test",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "test",
+                "action": "WORK",
+                "phrase": "show the copper tile inventory",
+                "op": "STATUS",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "exit"
+          ],
+          "expect": {
+            "status": "accepted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "category": "persistence",
+      "commands": [
+        {
+          "send": [
+            "create",
+            "B",
+            "linen06",
+            "Ivy Locker"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              },
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "fetch the evening inventory"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "B",
+                "phrase": "fetch the evening inventory",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "grant"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "grant_receipt",
+                "owner": "B"
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "remaining"
+                ],
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "B",
+                "action": "TEACH"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "B",
+                "action": "TEACH",
+                "op": null,
+                "learning": {
+                  "phrase": "fetch the evening inventory",
+                  "budget_before": 1,
+                  "budget_after": 0
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "remaining"
+                ],
+                "equals": 0
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "spent"
+                ],
+                "equals": 1
+              }
+            ]
+          },
+          "bind_qid": "Q1"
+        },
+        {
+          "send": [
+            "save",
+            "linen-pending.candidate"
+          ],
+          "expect": {
+            "status": "accepted"
+          }
+        },
+        {
+          "send": [
+            "exit"
+          ],
+          "expect": {
+            "status": "accepted"
+          },
+          "restart": true
+        },
+        {
+          "send": [
+            "open",
+            "linen-pending.candidate",
+            "birch66"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": false
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "spent"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "remaining"
+                ],
+                "equals": 0
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "answer",
+            "$Q1",
+            "STATUS"
+          ],
+          "expect": {
+            "status": "rejected",
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "state",
+                  "resource",
+                  "spent"
+                ],
+                "equals": 1
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "fetch the evening inventory"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "B",
+                "phrase": "fetch the evening inventory",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "fetch the evening inventory",
+            "STATUS"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "B",
+                "phrase": "fetch the evening inventory",
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "fetch the evening inventory"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "B",
+                "phrase": "fetch the evening inventory",
+                "known": true,
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "B",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "B",
+                "action": "WORK",
+                "phrase": "fetch the evening inventory",
+                "op": "STATUS",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "exit"
+          ],
+          "expect": {
+            "status": "accepted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "category": "dual",
+      "commands": [
+        {
+          "send": [
+            "create",
+            "A",
+            "ocher07",
+            "Fern Station"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              },
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "check the stone cupboard"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "check the stone cupboard",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "check the stone cupboard",
+            "STATUS"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "A",
+                "phrase": "check the stone cupboard",
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "check the stone cupboard"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "check the stone cupboard",
+                "known": true,
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "A",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "A",
+                "action": "WORK",
+                "phrase": "check the stone cupboard",
+                "op": "STATUS",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "create",
+            "B",
+            "granite77",
+            "Birch Station"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              },
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  1,
+                  "active"
+                ],
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  1,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "check the stone cupboard"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "B",
+                "phrase": "check the stone cupboard",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "inspect the paper tray",
+            "STATUS"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "B",
+                "phrase": "inspect the paper tray",
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "inspect the paper tray"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "B",
+                "phrase": "inspect the paper tray",
+                "known": true,
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "B",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "B",
+                "action": "WORK",
+                "phrase": "inspect the paper tray",
+                "op": "STATUS",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "check the stone cupboard",
+            "RECALL"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "B",
+                "phrase": "check the stone cupboard",
+                "op": "RECALL"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "check the stone cupboard"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "B",
+                "phrase": "check the stone cupboard",
+                "known": true,
+                "op": "RECALL"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "B",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "B",
+                "action": "WORK",
+                "phrase": "check the stone cupboard",
+                "op": "RECALL",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "check the stone cupboard",
+            "RECALL"
+          ],
+          "expect": {
+            "status": "rejected"
+          }
+        },
+        {
+          "send": [
+            "choose",
+            "A"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "check the stone cupboard"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "check the stone cupboard",
+                "known": true,
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "A",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "A",
+                "action": "WORK",
+                "phrase": "check the stone cupboard",
+                "op": "STATUS",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "choose",
+            "B"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "B"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "exit"
+          ],
+          "expect": {
+            "status": "accepted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "category": "dual",
+      "commands": [
+        {
+          "send": [
+            "create",
+            "test",
+            "marsh08",
+            "Heather Room"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              },
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 1
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  0,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "review the glass cabinet",
+            "STATUS"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "test",
+                "phrase": "review the glass cabinet",
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "review the glass cabinet"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "test",
+                "phrase": "review the glass cabinet",
+                "known": true,
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "test",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "test",
+                "action": "WORK",
+                "phrase": "review the glass cabinet",
+                "op": "STATUS",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "consult the window log"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "test",
+                "phrase": "consult the window log",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "consult the window log",
+            "EXPLAIN"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "test",
+                "phrase": "consult the window log",
+                "op": "EXPLAIN"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "consult the window log"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "test",
+                "phrase": "consult the window log",
+                "known": true,
+                "op": "EXPLAIN"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "test",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "test",
+                "action": "WORK",
+                "phrase": "consult the window log",
+                "op": "EXPLAIN",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "create",
+            "A",
+            "clover88",
+            "Rowan Room"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              },
+              {
+                "path": [
+                  "state",
+                  "owner_count"
+                ],
+                "equals": 2
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  1,
+                  "active"
+                ],
+                "equals": false
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "resume"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              },
+              {
+                "path": [
+                  "state",
+                  "owners",
+                  1,
+                  "active"
+                ],
+                "equals": true
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "consult the window log"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "consult the window log",
+                "known": false,
+                "op": null
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "teach",
+            "consult the window log",
+            "STATUS"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "teach_receipt",
+                "owner": "A",
+                "phrase": "consult the window log",
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "consult the window log"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "A",
+                "phrase": "consult the window log",
+                "known": true,
+                "op": "STATUS"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "A",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "A",
+                "action": "WORK",
+                "phrase": "consult the window log",
+                "op": "STATUS",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "unavailable"
+          ],
+          "expect": {
+            "status": "rejected",
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "choose",
+            "test"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "submit",
+            "consult the window log"
+          ],
+          "expect": {
+            "status": "accepted",
+            "events": [
+              {
+                "kind": "observation_receipt",
+                "owner": "test",
+                "phrase": "consult the window log",
+                "known": true,
+                "op": "EXPLAIN"
+              }
+            ],
+            "forbid_events": [
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "accepted",
+            "steps": 1,
+            "events": [
+              {
+                "kind": "decision_commit",
+                "owner": "test",
+                "action": "WORK"
+              },
+              {
+                "kind": "step_receipt",
+                "owner": "test",
+                "action": "WORK",
+                "phrase": "consult the window log",
+                "op": "EXPLAIN",
+                "valid_work": true,
+                "functional": {
+                  "status": "accepted",
+                  "confirmed": false
+                }
+              }
+            ],
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "test"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "choose",
+            "A"
+          ],
+          "expect": {
+            "status": "accepted",
+            "state": [
+              {
+                "path": [
+                  "state",
+                  "selected"
+                ],
+                "equals": "A"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "run",
+            "1"
+          ],
+          "expect": {
+            "status": "idle",
+            "steps": 0,
+            "forbid_events": [
+              {
+                "kind": "decision_commit"
+              },
+              {
+                "kind": "step_receipt"
+              }
+            ]
+          }
+        },
+        {
+          "send": [
+            "exit"
+          ],
+          "expect": {
+            "status": "accepted"
+          }
+        }
+      ]
+    }
+  ]
+}
