@@ -1,0 +1,11 @@
+TEACHER_GENERATOR.py: OK
+teacher.json: OK
+TEACHER_PROVENANCE.md: OK
+TEACHER_ADMISSION.json: OK
+forms.tsv: OK
+events.tsv: OK
+priorities.tsv: OK
+admission.time: OK
+admission.stdout: OK
+admission.stderr: OK
+admission.exit: OK

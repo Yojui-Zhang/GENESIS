@@ -1,0 +1,74 @@
+[實際第 1 槽共同資源] A=REQUEST，B=REQUEST；分配 無，池內 0。
+[實際 A 第 1 槽] 可執行工作 回想你先前整理書櫃時注意到了什麼。；可詢問 無；可用資源 0，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=1; phrase=描述你眼下整理書櫃時有哪些能力上的限制。; action=STOP; cost=0；本槽過期 0。
+[實際 B 第 1 槽] 可執行工作 回想你先前清洗茶杯時注意到了什麼。；可詢問 無；可用資源 0，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=1; phrase=請說說你目前能不能繼續清洗茶杯。; action=STOP; cost=0；本槽過期 0。
+[實際第 2 槽共同資源] A=REQUEST，B=REQUEST；分配 A，池內 0。
+[實際 A 第 2 槽] 可執行工作 解釋你先前為什麼選擇那樣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=2; phrase=交代你之前整理書櫃時採取那個步驟的理由。; action=STOP; cost=0; latest retained summary reason=observed seen=1; no remaining teaching budget；本槽過期 0。
+[實際 B 第 2 槽] 可執行工作 無；可詢問 無；可用資源 0，選擇 WAIT；本槽過期 0。
+[實際第 3 槽共同資源] A=NONE，B=REQUEST；分配 無，池內 0。
+[實際 A 第 3 槽] 可執行工作 告訴我你現在還有沒有力氣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=A; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=2099；本槽過期 0。
+[實際 B 第 3 槽] 可執行工作 解釋你先前為什麼選擇那樣清洗茶杯。；可詢問 無；可用資源 0，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=4; phrase=交代你之前清洗茶杯時採取那個步驟的理由。; action=STOP; cost=0; latest retained summary reason=observed seen=1; no remaining teaching budget；本槽過期 0。
+[實際第 4 槽共同資源] A=NONE，B=REQUEST；分配 無，池內 0。
+[實際 A 第 4 槽] 可執行工作 解釋你先前為什麼選擇那樣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=3; phrase=請說說你目前能不能繼續整理書櫃。; action=RETAIN_UNKNOWN; cost=0; latest retained summary reason=observed seen=1; fixed observed-needs policy chose not to spend；本槽過期 0。
+[實際 B 第 4 槽] 可執行工作 解釋你先前為什麼選擇那樣清洗茶杯。；可詢問 無；可用資源 0，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=5; phrase=說明你上次清洗茶杯時為何改用那個做法。; action=STOP; cost=0; latest retained summary reason=observed seen=1; no remaining teaching budget；本槽過期 0。
+[實際第 5 槽共同資源] A=NONE，B=REPEATED；分配 無，池內 0。
+[實際 A 第 5 槽] 可執行工作 解釋你先前為什麼選擇那樣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=3; phrase=請說說你目前能不能繼續整理書櫃。; action=RETAIN_UNKNOWN; cost=0; latest retained summary reason=observed seen=1; fixed observed-needs policy chose not to spend；本槽過期 0。
+[實際 B 第 5 槽] 可執行工作 無；可詢問 無；可用資源 0，選擇 WAIT；本槽過期 0。
+[實際第 6 槽共同資源] A=NONE，B=REPEATED；分配 B，池內 0。
+[實際 A 第 6 槽] 可執行工作 告訴我你現在還有沒有力氣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=A; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=2611；本槽過期 0。
+[實際 B 第 6 槽] 可執行工作 解釋你先前為什麼選擇那樣清洗茶杯。；可詢問 回顧一下你剛才清洗茶杯時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=8; phrase=說明你上次清洗茶杯時為何改用那個做法。; action=STOP; cost=0; latest retained summary reason=observed seen=2; no remaining teaching budget；本槽過期 0。
+[實際第 7 槽共同資源] A=NONE，B=NONE；分配 無，池內 0。
+[實際 A 第 7 槽] 可執行工作 告訴我你現在還有沒有力氣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=A; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=3127；本槽過期 0。
+[實際 B 第 7 槽] 可執行工作 解釋你先前為什麼選擇那樣清洗茶杯。；可詢問 回顧一下你剛才清洗茶杯時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=8; phrase=說明你上次清洗茶杯時為何改用那個做法。; action=STOP; cost=0; latest retained summary reason=observed seen=2; no remaining teaching budget；本槽過期 0。
+[實際第 8 槽共同資源] A=NONE，B=NONE；分配 無，池內 0。
+[實際 A 第 8 槽] 可執行工作 解釋你先前為什麼選擇那樣整理書櫃。；可詢問 回顧一下你剛才整理書櫃時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=6; phrase=說出你稍早整理書櫃時印象最深的發現。; action=RETAIN_UNKNOWN; cost=0; latest retained summary reason=observed seen=1; fixed observed-needs policy chose not to spend；本槽過期 1。
+[實際 B 第 8 槽] 可執行工作 回想你先前清洗茶杯時注意到了什麼。；可詢問 回顧一下你剛才清洗茶杯時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=8; phrase=說明你上次清洗茶杯時為何改用那個做法。; action=STOP; cost=0；本槽過期 0。
+[實際第 9 槽共同資源] A=NONE，B=NONE；分配 無，池內 0。
+[實際 A 第 9 槽] 可執行工作 告訴我你現在還有沒有力氣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=A; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=4389；本槽過期 0。
+[實際 B 第 9 槽] 可執行工作 告訴我你現在還有沒有力氣清洗茶杯。；可詢問 回顧一下你剛才清洗茶杯時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=B; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=4580；本槽過期 0。
+[實際第 10 槽共同資源] A=NONE，B=NONE；分配 無，池內 1。
+[實際 A 第 10 槽] 可執行工作 回想你先前整理書櫃時注意到了什麼。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=8; phrase=說出你稍早整理書櫃時印象最深的發現。; action=RETAIN_UNKNOWN; cost=0；本槽過期 0。
+[實際 B 第 10 槽] 可執行工作 告訴我你現在還有沒有力氣清洗茶杯。；可詢問 請說說你目前能不能繼續清洗茶杯。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=B; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=5468；本槽過期 0。
+[實際第 11 槽共同資源] A=NONE，B=NONE；分配 無，池內 1。
+[實際 A 第 11 槽] 可執行工作 解釋你先前為什麼選擇那樣整理書櫃。；可詢問 回顧一下你剛才整理書櫃時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=9; phrase=回顧一下你剛才整理書櫃時做了哪些事。; action=RETAIN_UNKNOWN; cost=0; latest retained summary reason=observed seen=3; fixed observed-needs policy chose not to spend；本槽過期 0。
+[實際 B 第 11 槽] 可執行工作 解釋你先前為什麼選擇那樣清洗茶杯。；可詢問 請說說你目前能不能繼續清洗茶杯。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=12; phrase=說出你稍早清洗茶杯時印象最深的發現。; action=RETAIN_UNKNOWN; cost=0; latest retained summary reason=observed seen=2; fixed observed-needs policy chose not to spend；本槽過期 1。
+[實際第 12 槽共同資源] A=NONE，B=NONE；分配 無，池內 1。
+[實際 A 第 12 槽] 可執行工作 告訴我你現在還有沒有力氣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=A; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=6021；本槽過期 0。
+[實際 B 第 12 槽] 可執行工作 告訴我你現在還有沒有力氣清洗茶杯。；可詢問 請說說你目前能不能繼續清洗茶杯。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=B; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=6730；本槽過期 0。
+[實際第 13 槽共同資源] A=NONE，B=NONE；分配 無，池內 1。
+[實際 A 第 13 槽] 可執行工作 告訴我你現在還有沒有力氣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=A; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=6021；本槽過期 0。
+[實際 B 第 13 槽] 可執行工作 回想你先前清洗茶杯時注意到了什麼。；可詢問 請說說你目前能不能繼續清洗茶杯。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=13; phrase=描述你眼下清洗茶杯時有哪些能力上的限制。; action=RETAIN_UNKNOWN; cost=0；本槽過期 0。
+[實際第 14 槽共同資源] A=NONE，B=NONE；分配 無，池內 2。
+[實際 A 第 14 槽] 可執行工作 回想你先前整理書櫃時注意到了什麼。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=12; phrase=說明你上次整理書櫃時為何改用那個做法。; action=RETAIN_UNKNOWN; cost=0；本槽過期 0。
+[實際 B 第 14 槽] 可執行工作 告訴我你現在還有沒有力氣清洗茶杯。；可詢問 請說說你目前能不能繼續清洗茶杯。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=B; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=7100；本槽過期 0。
+[實際第 15 槽共同資源] A=NONE，B=NONE；分配 無，池內 2。
+[實際 A 第 15 槽] 可執行工作 告訴我你現在還有沒有力氣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=A; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=6543；本槽過期 0。
+[實際 B 第 15 槽] 可執行工作 告訴我你現在還有沒有力氣清洗茶杯。；可詢問 請說說你目前能不能繼續清洗茶杯。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=B; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=7100；本槽過期 0。
+[實際第 16 槽共同資源] A=NONE，B=NONE；分配 無，池內 2。
+[實際 A 第 16 槽] 可執行工作 回想你先前整理書櫃時注意到了什麼。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=14; phrase=交代你之前整理書櫃時採取那個步驟的理由。; action=RETAIN_UNKNOWN; cost=0；本槽過期 0。
+[實際 B 第 16 槽] 可執行工作 告訴我你現在還有沒有力氣清洗茶杯。；可詢問 回顧一下你剛才清洗茶杯時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=B; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=7470；本槽過期 0。
+[實際第 17 槽共同資源] A=NONE，B=NONE；分配 無，池內 2。
+[實際 A 第 17 槽] 可執行工作 解釋你先前為什麼選擇那樣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=15; phrase=請說說你目前能不能繼續整理書櫃。; action=RETAIN_UNKNOWN; cost=0; latest retained summary reason=observed seen=2; fixed observed-needs policy chose not to spend；本槽過期 0。
+[實際 B 第 17 槽] 可執行工作 解釋你先前為什麼選擇那樣清洗茶杯。；可詢問 回顧一下你剛才清洗茶杯時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=16; phrase=說明你上次清洗茶杯時為何改用那個做法。; action=RETAIN_UNKNOWN; cost=0; latest retained summary reason=observed seen=3; fixed observed-needs policy chose not to spend；本槽過期 0。
+[實際第 18 槽共同資源] A=NONE，B=NONE；分配 無，池內 2。
+[實際 A 第 18 槽] 可執行工作 回想你先前整理書櫃時注意到了什麼。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=15; phrase=請說說你目前能不能繼續整理書櫃。; action=RETAIN_UNKNOWN; cost=0；本槽過期 0。
+[實際 B 第 18 槽] 可執行工作 回想你先前清洗茶杯時注意到了什麼。；可詢問 回顧一下你剛才清洗茶杯時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=18; phrase=讓我知道你現在是否準備好再清洗茶杯。; action=RETAIN_UNKNOWN; cost=0；本槽過期 0。
+[實際第 19 槽共同資源] A=NONE，B=NONE；分配 無，池內 2。
+[實際 A 第 19 槽] 可執行工作 告訴我你現在還有沒有力氣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=A; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=7656；本槽過期 0。
+[實際 B 第 19 槽] 可執行工作 告訴我你現在還有沒有力氣清洗茶杯。；可詢問 回顧一下你剛才清洗茶杯時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=B; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=8959；本槽過期 0。
+[實際第 20 槽共同資源] A=NONE，B=NONE；分配 無，池內 2。
+[實際 A 第 20 槽] 可執行工作 解釋你先前為什麼選擇那樣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=15; phrase=請說說你目前能不能繼續整理書櫃。; action=RETAIN_UNKNOWN; cost=0; latest retained summary reason=observed seen=2; fixed observed-needs policy chose not to spend；本槽過期 0。
+[實際 B 第 20 槽] 可執行工作 告訴我你現在還有沒有力氣清洗茶杯。；可詢問 回顧一下你剛才清洗茶杯時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=B; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=9329；本槽過期 0。
+[實際第 21 槽共同資源] A=NONE，B=NONE；分配 無，池內 2。
+[實際 A 第 21 槽] 可執行工作 告訴我你現在還有沒有力氣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=A; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=7656；本槽過期 1。
+[實際 B 第 21 槽] 可執行工作 回想你先前清洗茶杯時注意到了什麼。；可詢問 回顧一下你剛才清洗茶杯時做了哪些事。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=20; phrase=說出你稍早清洗茶杯時印象最深的發現。; action=RETAIN_UNKNOWN; cost=0；本槽過期 0。
+[實際第 22 槽共同資源] A=NONE，B=NONE；分配 無，池內 2。
+[實際 A 第 22 槽] 可執行工作 解釋你先前為什麼選擇那樣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=17; phrase=請說說你目前能不能繼續整理書櫃。; action=RETAIN_UNKNOWN; cost=0; latest retained summary reason=observed seen=3; fixed observed-needs policy chose not to spend；本槽過期 1。
+[實際 B 第 22 槽] 可執行工作 告訴我你現在還有沒有力氣清洗茶杯。；可詢問 請說說你目前能不能繼續清洗茶杯。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=B; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=9693；本槽過期 0。
+[實際第 23 槽共同資源] A=NONE，B=NONE；分配 無，池內 2。
+[實際 A 第 23 槽] 可執行工作 告訴我你現在還有沒有力氣整理書櫃。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：identity=A; bindings=3; experiences=0; sequence=0; source_receipts=0; goal_active=false; goal_used=false; budget=0; private_bytes=8763；本槽過期 1。
+[實際 B 第 23 槽] 可執行工作 解釋你先前為什麼選擇那樣清洗茶杯。；可詢問 請說說你目前能不能繼續清洗茶杯。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning reason (not confirmed effect): learning_serial=21; phrase=請說說你目前能不能繼續清洗茶杯。; action=RETAIN_UNKNOWN; cost=0; latest retained summary reason=observed seen=4; fixed observed-needs policy chose not to spend；本槽過期 0。
+[實際第 24 槽共同資源] A=NONE，B=NONE；分配 無，池內 2。
+[實際 A 第 24 槽] 可執行工作 回想你先前整理書櫃時注意到了什麼。；可詢問 描述你眼下整理書櫃時有哪些能力上的限制。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=20; phrase=交代你之前整理書櫃時採取那個步驟的理由。; action=RETAIN_UNKNOWN; cost=0；本槽過期 0。
+[實際 B 第 24 槽] 可執行工作 回想你先前清洗茶杯時注意到了什麼。；可詢問 請說說你目前能不能繼續清洗茶杯。；可用資源 1，選擇 WORK／實際回覆 accepted：actual own learning summary (not confirmed effect): learning_serial=23; phrase=描述你眼下清洗茶杯時有哪些能力上的限制。; action=RETAIN_UNKNOWN; cost=0；本槽過期 0。
+[同次實際個體結果] A 成功工作 24，新學後成功 0，過期 4，未完成 0，付費詢問 0，剩餘 1。
+[同次實際個體結果] B 成功工作 22，新學後成功 0，過期 1，未完成 2，付費詢問 0，剩餘 1。
