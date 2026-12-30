@@ -1,0 +1,12 @@
+CONTRACT.md: OK
+PREREG.md: OK
+scan_sources.py: OK
+SOURCE_NOTES.md: OK
+RUN_ADMISSION.sh: OK
+../../../AGENTS.md: OK
+../../../README.md: OK
+../../../HANDOFF.md: OK
+../../../PROJECT_PLAN.md: OK
+../../../docs/ARCHITECTURE_LOCK.md: OK
+../../../docs/I1_AUTHORITY.md: OK
+../../i1_cache_feedback/README.md: OK
