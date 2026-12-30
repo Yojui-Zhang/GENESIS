@@ -103,7 +103,7 @@ def final_counts(s):
 def audit_state(st,s):
     r=st['resource']
     ck('native grant4 conserved and no source/world effect',r['renewable'] and r['enabled'] and r['total_granted']==s['granted'] and r['remaining']==s['granted']-s['spent'] and r['spent']==r['serial']==s['spent'] and st['activity_enabled']==s['active'] and st['activity_operations']==s['spent'] and st['sequence']==st['evidence_order']==st['experience_count']==0 and not st['goal_active'] and not st['native_pending_effect'])
-    ck('native bounded actor and activity state bytes',0<st['own_bytes']<=32768 and 0<=st['management_bytes'] and st['management_bytes']<=8192)
+    ck('native bounded actor and activity state bytes',0<st['own_bytes']<=32768 and 0<=st['management_bytes'] and st['management_bytes']==st['controller_management_bytes']+st['buffer_bytes']==st['combined_management_bytes']<=8192 and st['policy_bytes']==0)
     ck('actual unknown observations and exact pending native id',r['observation']==s['unknown_obs'] and (r['pending_id'] or '')==(s['pending']['qid'] if s['pending'] else '') and (r['pending_phrase'] or '')==(s['pending']['phrase'] if s['pending'] else ''))
     ck('native exact own binding set',len(st['bindings'])==len(s['known']) and {b['phrase']:b['op'] for b in st['bindings']}==s['known'])
     for b in st['bindings']:
@@ -291,6 +291,7 @@ for r in raw:
     elif n=='trajectory_compare':comparisons[r['episode']]=r
     elif n=='control_result':controls[r['control_id']]=r
     elif n=='control_boundary':boundary=r
+ck('exact frozen NC31 configuration and native executable SHA',config is not None and all(config[k+'_sha']==sha(Path(k+'.tsv').read_bytes()) for k in ('forms','events','priorities')) and config['native_binary_sha']==sha((root/'genesis_mind').read_bytes()) and config['episodes']==6 and config['modes']==['C0','C1','C2'] and config['cuts']==[8,16] and config['pair_checkpoint_cap']==262144 and config['raw_cap']==128*1024*1024)
 ck('every child process actually exits',set(starts)==set(ends))
 children={};command_raw={};formal_processes=collections.defaultdict(list)
 for pidkey,start in starts.items():
@@ -357,9 +358,10 @@ for i in (1,2,3,4,5,6,7,12):
     elif i==2:ck('actual checksum mismatch retained',not valid_outer(bad))
 q=controls['N08'];d=q['actual_stale_delivery'];ck('actual old question after real new process explicitly refused',q['status']=='PASS' and q['old_pid']!=q['new_pid'] and rstatus(q['open_ref'])=='accepted' and bool(q['old_question_id']) and d['actual_status']=='rejected');filebytes(q['checkpoint'])
 old_events=ref(d['advance_ref'])[1];ck('actual stale native rejection confirmed from child receipt rather than summary',any(x['kind']=='response_receipt' and x['question_id']==q['old_question_id'] and x['status']=='rejected' for x in old_events))
-q=controls['N09'];ck('actual restored resource pool did not release as part of reopen/idle',q['status']=='PASS' and rstatus(q['idle_ref'])=='idle' and rstate(q['before_ref'])==rstate(q['after_ref']) and rstate(q['before_ref'])['pool']==q['before_pool']);filebytes(q['checkpoint'])
+q=controls['N09'];ck('actual restored resource pool did not release as part of reopen/idle',q['status']=='PASS' and rstatus(q['idle_ref'])=='idle' and not ref(q['idle_ref'])[1] and rstate(q['before_ref'])==rstate(q['after_ref']) and rstate(q['before_ref'])['pool']==q['before_pool']);filebytes(q['checkpoint'])
+np=rstate(q['next_actual_slot_ref'])['pool'];ck('next actual nonrelease slot preserved total and prior released grants',np==q['next_pool'] and np['slot']==3 and all(np[k]==q['before_pool'][k] for k in ('unreleased','pool','reserved_a','reserved_b','allocated_a','allocated_b','last_transfer_slot')))
 q=controls['N10'];ck('actual midwrite failure preserves original complete checkpoint and live state',q['status']=='PASS' and rstatus(q['failed_save_ref'])=='rejected' and q['before_file']==q['after_file'] and rstate(q['before_ref'])==rstate(q['after_ref']));filebytes(q['valid_checkpoint'])
-q=controls['N11'];filebytes(q['valid_checkpoint']);a=rstate(q['first_inspect_ref']);b=rstate(q['second_inspect_ref']);m=epochs_of([a,b]);ck('actual repeated reopen no native activity and no event idle exact',q['status']=='PASS' and rstatus(q['first_open_ref'])==rstatus(q['second_open_ref'])=='accepted' and q['first_epochbase']!=q['second_epochbase'] and normalize_epoch(a,m)==normalize_epoch(b,m) and rstatus(q['idle_ref'])=='idle' and rstate(q['before_idle_ref'])==rstate(q['after_idle_ref']))
+q=controls['N11'];filebytes(q['valid_checkpoint']);a=rstate(q['first_inspect_ref']);b=rstate(q['second_inspect_ref']);m=epochs_of([a,b]);ck('actual repeated reopen no native activity and no event idle exact',q['status']=='PASS' and rstatus(q['first_open_ref'])==rstatus(q['second_open_ref'])=='accepted' and q['first_epochbase']!=q['second_epochbase'] and normalize_epoch(a,m)==normalize_epoch(b,m) and rstatus(q['idle_ref'])=='idle' and not ref(q['idle_ref'])[1] and rstate(q['before_idle_ref'])==rstate(q['idle_ref'])==rstate(q['after_idle_ref']))
 # Separate predeclared isolated retained-need/private-binding evidence, never counted in natural ratios.
 reconsider_control=False;distinct_control=False
 ck('one bounded control boundary report',boundary is not None and boundary['control_id']=='N08-BOUNDARY' and boundary['engineering_only'])
@@ -369,7 +371,7 @@ if boundary is not None:
         reconsider_control=request is not None and request['question_id']!=boundary['old_question_id'] and request['phrase']==phrase and request['slot']==6 and phrase not in boundary['post_cut_arrivals_before_reconsideration'] and any(r['kind']=='step_receipt' and r['actor']=='A' and r['action']=='TEACH' and r['learning']['question_id']==request['question_id'] and r['learning']['phrase']==phrase for r in ref(request['advance_ref'])[1])
         ck('actual old retained need new paid question without reobservation',reconsider_control)
     if boundary['distinct_private_learned']:
-        term=rstate(boundary['terminal_inspect_ref']);reopened=rstate(controls['N11']['second_inspect_ref']);
+        term=rstate(boundary['terminal_inspect_ref']);reopened=rstate(controls['N11']['second_inspect_ref']);phrase=delivery['phrase']
         distinct_control=delivery is not None and delivery['actual_status']=='accepted' and any(r['kind']=='response_receipt' and r['actor']=='A' and r['question_id']==request['question_id'] and r['status']=='accepted' for r in ref(delivery['advance_ref'])[1]) and all(phrase in {z['phrase'] for z in st['actors'][0]['state']['bindings']} and phrase not in {z['phrase'] for z in st['actors'][1]['state']['bindings']} for st in (term,reopened))
         ck('actual separately retained private learned binding after repeated reopen',distinct_control)
 # Distinct learned work and pre-cut queue success on natural C2 only. All dedicated controls remain separate.
