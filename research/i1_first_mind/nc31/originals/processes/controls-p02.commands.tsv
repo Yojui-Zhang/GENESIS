@@ -1,0 +1,89 @@
+open	control-pending.pair	NC31-CTL-restored
+inspect
+resume
+inspect
+run
+inspect
+submit	A	回想一下你之前整理書架時留意到哪些情況。
+submit	A	回想一下你之前整理書架時留意到哪些情況。
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+advance
+submit	A	你先前決定如何整理書架時，有什麼考量？
+submit	A	你先前決定如何整理書架時，有什麼考量？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+advance
+respond	A	A:NC31-CTL-initial-A:1	answer	STATUS
+submit	A	告訴我你目前為整理書架準備好了哪些事。
+submit	A	告訴我你目前為整理書架準備好了哪些事。
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+advance
+submit	A	請描述你上次整理書架時自己的行動經過。
+submit	A	請描述你上次整理書架時自己的行動經過。
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+advance
+submit	A	在整理書架這件事上，你目前能做些什麼？
+submit	A	在整理書架這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+advance
+submit	A	在整理書架這件事上，你目前能做些什麼？
+submit	A	在整理書架這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+advance
+respond	A	A:NC31-CTL-restored-A:2	answer	STATUS
+submit	A	在整理書架這件事上，你目前能做些什麼？
+submit	A	在整理書架這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+advance
+inspect
+save	control-queue.pair
+inspect
+test_mutate	control-queue.pair	invalid-N01.pair	N01
+open	invalid-N01.pair	NC31-CTL-N01
+inspect
+inspect
+test_mutate	control-queue.pair	invalid-N02.pair	N02
+open	invalid-N02.pair	NC31-CTL-N02
+inspect
+inspect
+test_mutate	control-queue.pair	invalid-N03.pair	N03
+open	invalid-N03.pair	NC31-CTL-N03
+inspect
+inspect
+test_mutate	control-queue.pair	invalid-N04.pair	N04
+open	invalid-N04.pair	NC31-CTL-N04
+inspect
+inspect
+test_mutate	control-queue.pair	invalid-N05.pair	N05
+open	invalid-N05.pair	NC31-CTL-N05
+inspect
+inspect
+test_mutate	control-queue.pair	invalid-N06.pair	N06
+open	invalid-N06.pair	NC31-CTL-N06
+inspect
+inspect
+test_mutate	control-queue.pair	invalid-N07.pair	N07
+open	invalid-N07.pair	NC31-CTL-N07
+inspect
+inspect
+test_mutate	control-queue.pair	invalid-N12.pair	N12
+open	invalid-N12.pair	NC31-CTL-N12
+inspect
+inspect
+test_save_fail	control-partial.pair
+inspect
+open	control-queue.pair	NC31-CTL-open1
+inspect
+open	control-queue.pair	NC31-CTL-open2
+inspect
+resume
+inspect
+advance
+inspect
+exit

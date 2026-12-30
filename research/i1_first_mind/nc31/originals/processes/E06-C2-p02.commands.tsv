@@ -1,0 +1,48 @@
+open	cut08.pair	NC31-E06-cut08xx
+inspect
+resume
+inspect
+respond	B	B:NC31-E06-initial-B:1	answer	STATUS
+submit	A	在烘焙麵包這件事上，你目前能做些什麼？
+submit	A	請解釋你先前為什麼那樣安排烘焙麵包。
+submit	B	請解釋你先前為什麼那樣安排清洗窗戶。
+submit	B	請說說你先前在清洗窗戶時做過什麼。
+advance
+submit	A	請說說你先前在烘焙麵包時做過什麼。
+submit	A	請報告你當下在烘焙麵包方面的進度。
+submit	B	請描述你上次清洗窗戶時自己的行動經過。
+submit	B	說明你先前改變清洗窗戶方式的理由。
+advance
+submit	A	請描述你上次烘焙麵包時自己的行動經過。
+submit	A	請說說你先前在烘焙麵包時做過什麼。
+submit	B	告訴我你目前為清洗窗戶準備好了哪些事。
+submit	B	請描述你上次清洗窗戶時自己的行動經過。
+advance
+submit	A	請說說你先前在烘焙麵包時做過什麼。
+submit	A	請解釋你先前為什麼那樣安排烘焙麵包。
+submit	B	請說說你先前在清洗窗戶時做過什麼。
+submit	B	回想一下你之前清洗窗戶時留意到哪些情況。
+advance
+submit	A	請描述你上次烘焙麵包時自己的行動經過。
+submit	A	在烘焙麵包這件事上，你目前能做些什麼？
+submit	B	請說說你先前在清洗窗戶時做過什麼。
+submit	B	在清洗窗戶這件事上，你目前能做些什麼？
+advance
+submit	A	說明你先前改變烘焙麵包方式的理由。
+submit	A	請描述你上次烘焙麵包時自己的行動經過。
+submit	B	請說說你先前在清洗窗戶時做過什麼。
+submit	B	請報告你當下在清洗窗戶方面的進度。
+advance
+submit	A	請解釋你先前為什麼那樣安排烘焙麵包。
+submit	A	在烘焙麵包這件事上，你目前能做些什麼？
+submit	B	請說說你先前在清洗窗戶時做過什麼。
+submit	B	在清洗窗戶這件事上，你目前能做些什麼？
+advance
+submit	A	請報告你當下在烘焙麵包方面的進度。
+submit	A	請解釋你先前為什麼那樣安排烘焙麵包。
+submit	B	請解釋你先前為什麼那樣安排清洗窗戶。
+submit	B	請解釋你先前為什麼那樣安排清洗窗戶。
+advance
+inspect
+save	cut16.pair
+exit

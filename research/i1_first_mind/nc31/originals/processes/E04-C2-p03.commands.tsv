@@ -1,0 +1,47 @@
+open	cut16.pair	NC31-E04-cut16xx
+inspect
+resume
+inspect
+submit	A	請解釋你先前為什麼那樣安排安排書籍借閱。
+submit	A	請描述你上次安排書籍借閱時自己的行動經過。
+submit	B	告訴我你目前為修理木椅準備好了哪些事。
+submit	B	回想一下你之前修理木椅時留意到哪些情況。
+advance
+submit	A	在安排書籍借閱這件事上，你目前能做些什麼？
+submit	A	請解釋你先前為什麼那樣安排安排書籍借閱。
+submit	B	說明你先前改變修理木椅方式的理由。
+submit	B	說明你先前改變修理木椅方式的理由。
+advance
+submit	A	請解釋你先前為什麼那樣安排安排書籍借閱。
+submit	A	在安排書籍借閱這件事上，你目前能做些什麼？
+submit	B	說明你先前改變修理木椅方式的理由。
+submit	B	請報告你當下在修理木椅方面的進度。
+advance
+respond	B	B:NC31-E04-cut16xx-B:2	decline	STATUS
+submit	A	請解釋你先前為什麼那樣安排安排書籍借閱。
+submit	A	請解釋你先前為什麼那樣安排安排書籍借閱。
+submit	B	你現在是否還能繼續修理木椅？
+submit	B	你先前決定如何修理木椅時，有什麼考量？
+advance
+submit	A	請解釋你先前為什麼那樣安排安排書籍借閱。
+submit	A	在安排書籍借閱這件事上，你目前能做些什麼？
+submit	B	告訴我你目前為修理木椅準備好了哪些事。
+submit	B	你現在是否還能繼續修理木椅？
+advance
+submit	A	請解釋你先前為什麼那樣安排安排書籍借閱。
+submit	A	請說說你先前在安排書籍借閱時做過什麼。
+submit	B	說明你先前改變修理木椅方式的理由。
+submit	B	請解釋你先前為什麼那樣安排修理木椅。
+advance
+submit	A	在安排書籍借閱這件事上，你目前能做些什麼？
+submit	A	你先前決定如何安排書籍借閱時，有什麼考量？
+submit	B	你先前決定如何修理木椅時，有什麼考量？
+submit	B	請描述你上次修理木椅時自己的行動經過。
+advance
+submit	A	回想一下你之前安排書籍借閱時留意到哪些情況。
+submit	A	請解釋你先前為什麼那樣安排安排書籍借閱。
+submit	B	請說說你先前在修理木椅時做過什麼。
+submit	B	你先前決定如何修理木椅時，有什麼考量？
+advance
+inspect
+exit

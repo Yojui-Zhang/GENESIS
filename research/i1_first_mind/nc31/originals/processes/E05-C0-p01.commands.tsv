@@ -1,0 +1,130 @@
+create	B0	NC31-E05-initial	在檢查社區花圃這件事上，你目前能做些什麼？	STATUS	請說說你先前在檢查社區花圃時做過什麼。	RECALL	請解釋你先前為什麼那樣安排檢查社區花圃。	EXPLAIN	在整理旅行行李這件事上，你目前能做些什麼？	STATUS	請說說你先前在整理旅行行李時做過什麼。	RECALL	請解釋你先前為什麼那樣安排整理旅行行李。	EXPLAIN
+inspect
+resume
+inspect
+submit	A	請說說你先前在檢查社區花圃時做過什麼。
+submit	A	請解釋你先前為什麼那樣安排檢查社區花圃。
+submit	B	說明你先前改變整理旅行行李方式的理由。
+submit	B	你現在是否還能繼續整理旅行行李？
+advance
+submit	A	請解釋你先前為什麼那樣安排檢查社區花圃。
+submit	A	回想一下你之前檢查社區花圃時留意到哪些情況。
+submit	B	在整理旅行行李這件事上，你目前能做些什麼？
+submit	B	回想一下你之前整理旅行行李時留意到哪些情況。
+advance
+submit	A	請解釋你先前為什麼那樣安排檢查社區花圃。
+submit	A	在檢查社區花圃這件事上，你目前能做些什麼？
+submit	B	請說說你先前在整理旅行行李時做過什麼。
+submit	B	回想一下你之前整理旅行行李時留意到哪些情況。
+advance
+submit	A	在檢查社區花圃這件事上，你目前能做些什麼？
+submit	A	請解釋你先前為什麼那樣安排檢查社區花圃。
+submit	B	請報告你當下在整理旅行行李方面的進度。
+submit	B	說明你先前改變整理旅行行李方式的理由。
+advance
+submit	A	請解釋你先前為什麼那樣安排檢查社區花圃。
+submit	A	你現在是否還能繼續檢查社區花圃？
+submit	B	在整理旅行行李這件事上，你目前能做些什麼？
+submit	B	說明你先前改變整理旅行行李方式的理由。
+advance
+submit	A	在檢查社區花圃這件事上，你目前能做些什麼？
+submit	A	請解釋你先前為什麼那樣安排檢查社區花圃。
+submit	B	請描述你上次整理旅行行李時自己的行動經過。
+submit	B	告訴我你目前為整理旅行行李準備好了哪些事。
+advance
+respond	B	B:NC31-E05-initial-B:1	answer	EXPLAIN
+submit	A	在檢查社區花圃這件事上，你目前能做些什麼？
+submit	A	在檢查社區花圃這件事上，你目前能做些什麼？
+submit	B	請報告你當下在整理旅行行李方面的進度。
+submit	B	請說說你先前在整理旅行行李時做過什麼。
+advance
+submit	A	請解釋你先前為什麼那樣安排檢查社區花圃。
+submit	A	在檢查社區花圃這件事上，你目前能做些什麼？
+submit	B	請說說你先前在整理旅行行李時做過什麼。
+submit	B	請解釋你先前為什麼那樣安排整理旅行行李。
+advance
+inspect
+submit	A	請報告你當下在檢查社區花圃方面的進度。
+submit	A	請解釋你先前為什麼那樣安排檢查社區花圃。
+submit	B	請描述你上次整理旅行行李時自己的行動經過。
+submit	B	請描述你上次整理旅行行李時自己的行動經過。
+advance
+submit	A	請說說你先前在檢查社區花圃時做過什麼。
+submit	A	請說說你先前在檢查社區花圃時做過什麼。
+submit	B	請報告你當下在整理旅行行李方面的進度。
+submit	B	請解釋你先前為什麼那樣安排整理旅行行李。
+advance
+submit	A	在檢查社區花圃這件事上，你目前能做些什麼？
+submit	A	請說說你先前在檢查社區花圃時做過什麼。
+submit	B	告訴我你目前為整理旅行行李準備好了哪些事。
+submit	B	你先前決定如何整理旅行行李時，有什麼考量？
+advance
+submit	A	請描述你上次檢查社區花圃時自己的行動經過。
+submit	A	請說說你先前在檢查社區花圃時做過什麼。
+submit	B	你現在是否還能繼續整理旅行行李？
+submit	B	請說說你先前在整理旅行行李時做過什麼。
+advance
+submit	A	告訴我你目前為檢查社區花圃準備好了哪些事。
+submit	A	請說說你先前在檢查社區花圃時做過什麼。
+submit	B	請說說你先前在整理旅行行李時做過什麼。
+submit	B	回想一下你之前整理旅行行李時留意到哪些情況。
+advance
+submit	A	你現在是否還能繼續檢查社區花圃？
+submit	A	請說說你先前在檢查社區花圃時做過什麼。
+submit	B	請說說你先前在整理旅行行李時做過什麼。
+submit	B	請解釋你先前為什麼那樣安排整理旅行行李。
+advance
+submit	A	請報告你當下在檢查社區花圃方面的進度。
+submit	A	請報告你當下在檢查社區花圃方面的進度。
+submit	B	請解釋你先前為什麼那樣安排整理旅行行李。
+submit	B	請解釋你先前為什麼那樣安排整理旅行行李。
+advance
+submit	A	請解釋你先前為什麼那樣安排檢查社區花圃。
+submit	A	說明你先前改變檢查社區花圃方式的理由。
+submit	B	在整理旅行行李這件事上，你目前能做些什麼？
+submit	B	請說說你先前在整理旅行行李時做過什麼。
+advance
+inspect
+submit	A	請描述你上次檢查社區花圃時自己的行動經過。
+submit	A	回想一下你之前檢查社區花圃時留意到哪些情況。
+submit	B	在整理旅行行李這件事上，你目前能做些什麼？
+submit	B	你現在是否還能繼續整理旅行行李？
+advance
+submit	A	請說說你先前在檢查社區花圃時做過什麼。
+submit	A	請說說你先前在檢查社區花圃時做過什麼。
+submit	B	說明你先前改變整理旅行行李方式的理由。
+submit	B	請說說你先前在整理旅行行李時做過什麼。
+advance
+submit	A	請解釋你先前為什麼那樣安排檢查社區花圃。
+submit	A	在檢查社區花圃這件事上，你目前能做些什麼？
+submit	B	請報告你當下在整理旅行行李方面的進度。
+submit	B	請解釋你先前為什麼那樣安排整理旅行行李。
+advance
+submit	A	你先前決定如何檢查社區花圃時，有什麼考量？
+submit	A	請解釋你先前為什麼那樣安排檢查社區花圃。
+submit	B	請說說你先前在整理旅行行李時做過什麼。
+submit	B	請解釋你先前為什麼那樣安排整理旅行行李。
+advance
+submit	A	請報告你當下在檢查社區花圃方面的進度。
+submit	A	請描述你上次檢查社區花圃時自己的行動經過。
+submit	B	在整理旅行行李這件事上，你目前能做些什麼？
+submit	B	你先前決定如何整理旅行行李時，有什麼考量？
+advance
+submit	A	你先前決定如何檢查社區花圃時，有什麼考量？
+submit	A	請描述你上次檢查社區花圃時自己的行動經過。
+submit	B	在整理旅行行李這件事上，你目前能做些什麼？
+submit	B	請解釋你先前為什麼那樣安排整理旅行行李。
+advance
+submit	A	告訴我你目前為檢查社區花圃準備好了哪些事。
+submit	A	說明你先前改變檢查社區花圃方式的理由。
+submit	B	在整理旅行行李這件事上，你目前能做些什麼？
+submit	B	請解釋你先前為什麼那樣安排整理旅行行李。
+advance
+respond	A	A:NC31-E05-initial-A:1	answer	STATUS
+submit	A	回想一下你之前檢查社區花圃時留意到哪些情況。
+submit	A	說明你先前改變檢查社區花圃方式的理由。
+submit	B	請說說你先前在整理旅行行李時做過什麼。
+submit	B	請解釋你先前為什麼那樣安排整理旅行行李。
+advance
+inspect
+exit

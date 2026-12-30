@@ -1,0 +1,46 @@
+open	cut16.pair	NC31-E03-cut16xx
+inspect
+resume
+inspect
+submit	A	你現在是否還能繼續分類回收物？
+submit	A	告訴我你目前為分類回收物準備好了哪些事。
+submit	B	請說說你先前在調整室內燈光時做過什麼。
+submit	B	請報告你當下在調整室內燈光方面的進度。
+advance
+submit	A	告訴我你目前為分類回收物準備好了哪些事。
+submit	A	說明你先前改變分類回收物方式的理由。
+submit	B	請說說你先前在調整室內燈光時做過什麼。
+submit	B	請說說你先前在調整室內燈光時做過什麼。
+advance
+submit	A	請說說你先前在分類回收物時做過什麼。
+submit	A	告訴我你目前為分類回收物準備好了哪些事。
+submit	B	請說說你先前在調整室內燈光時做過什麼。
+submit	B	請解釋你先前為什麼那樣安排調整室內燈光。
+advance
+submit	A	請解釋你先前為什麼那樣安排分類回收物。
+submit	A	請說說你先前在分類回收物時做過什麼。
+submit	B	請解釋你先前為什麼那樣安排調整室內燈光。
+submit	B	在調整室內燈光這件事上，你目前能做些什麼？
+advance
+submit	A	請報告你當下在分類回收物方面的進度。
+submit	A	請解釋你先前為什麼那樣安排分類回收物。
+submit	B	請說說你先前在調整室內燈光時做過什麼。
+submit	B	請解釋你先前為什麼那樣安排調整室內燈光。
+advance
+submit	A	請說說你先前在分類回收物時做過什麼。
+submit	A	請描述你上次分類回收物時自己的行動經過。
+submit	B	請解釋你先前為什麼那樣安排調整室內燈光。
+submit	B	請說說你先前在調整室內燈光時做過什麼。
+advance
+submit	A	說明你先前改變分類回收物方式的理由。
+submit	A	請描述你上次分類回收物時自己的行動經過。
+submit	B	在調整室內燈光這件事上，你目前能做些什麼？
+submit	B	在調整室內燈光這件事上，你目前能做些什麼？
+advance
+submit	A	請描述你上次分類回收物時自己的行動經過。
+submit	A	回想一下你之前分類回收物時留意到哪些情況。
+submit	B	請解釋你先前為什麼那樣安排調整室內燈光。
+submit	B	請說說你先前在調整室內燈光時做過什麼。
+advance
+inspect
+exit

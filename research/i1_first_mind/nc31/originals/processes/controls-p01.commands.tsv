@@ -1,0 +1,15 @@
+create	B1	NC31-CTL-initial	在整理書架這件事上，你目前能做些什麼？	STATUS	請說說你先前在整理書架時做過什麼。	RECALL	請解釋你先前為什麼那樣安排整理書架。	EXPLAIN	在照顧陽台盆栽這件事上，你目前能做些什麼？	STATUS	請說說你先前在照顧陽台盆栽時做過什麼。	RECALL	請解釋你先前為什麼那樣安排照顧陽台盆栽。	EXPLAIN
+resume
+inspect
+submit	A	你現在是否還能繼續整理書架？
+submit	A	你現在是否還能繼續整理書架？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+advance
+submit	A	你現在是否還能繼續整理書架？
+submit	A	你現在是否還能繼續整理書架？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+submit	B	在照顧陽台盆栽這件事上，你目前能做些什麼？
+advance
+save	control-pending.pair
+exit
