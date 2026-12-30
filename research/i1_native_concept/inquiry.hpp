@@ -6,14 +6,14 @@ namespace genesis_nc {
 
 // Propose one locally informative question; do not label it or perform
 // any action. UNKNOWN remains compatible with both possible answers.
-template<class M>
-inline Inquiry clarify(const ConceptBook& book,const M& memory,
+template<class Book,class M>
+inline Inquiry clarify(const Book& book,const M& memory,
                        std::string_view word) noexcept {
     if (book.owner()==0 || book.owner()!=memory.owner() || memory.closed()) return {};
     const auto* entry=book.find(word);
-    if (!entry) return {};
+    if (!entry || entry->mark_count>=mark_limit) return {};
     const auto current=book.view(memory,word);
-    if (current.count==0) return {};
+    if (current.count<2) return {};
 
     Inquiry best{};
     std::size_t best_worst=current.count;

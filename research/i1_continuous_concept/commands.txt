@@ -1,0 +1,63 @@
+select A
+next
+teach 澄取 0 yes
+watch 澄取
+teach 澄取 1 no
+next
+next
+clarify 澄取
+answer 1 no
+next
+next
+clarify 澄取
+select B
+answer 2 no
+select A
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+answer 2 no
+explain 澄取 2
+next
+next
+next
+next
+next
+next
+teach 澄取 8 no
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+select B
+teach 澄取 11 no
+select C
+explain 澄取
+select A
+next
+next
+next
+next
+next
+next
+teach 澄取 14 yes
+next
+next
+explain 澄取 15
+next
+next
+quit
