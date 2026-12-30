@@ -1,0 +1,37 @@
+{
+  "source_sha": "35b2430f4bc0d03ad5283cb4ce8e1a41cd448e89381f9905aa0fc8891d65eb83",
+  "events_sha": "10240a216a5c6be34f979fb4da05d337b91a3ab9a3d5b490823290cd15a7b9c0",
+  "teacher_rows": [
+    {
+      "mark_id": 1,
+      "source_tick": 0,
+      "original_label": true,
+      "cli_line": 4
+    },
+    {
+      "mark_id": 2,
+      "source_tick": 1,
+      "original_label": false,
+      "cli_line": 8
+    },
+    {
+      "mark_id": 3,
+      "source_tick": 8,
+      "original_label": false,
+      "cli_line": 36
+    },
+    {
+      "mark_id": 4,
+      "source_tick": 14,
+      "original_label": true,
+      "cli_line": 64
+    }
+  ],
+  "correction": {
+    "mark_id": 4,
+    "source_tick": 14,
+    "original_label": true,
+    "current_label": false,
+    "cli_line": 66
+  }
+}
