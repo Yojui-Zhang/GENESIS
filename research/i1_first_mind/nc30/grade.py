@@ -166,7 +166,7 @@ def actor_semantic_sig(r,source):
     if n=='expiry_receipt':return (slot,source,n,tuple((w['id'],w['phrase'],w['due'],w['op']) for w in r['expired']))
     return None
 # Actual driver fields are prospectively reconciled at source freeze, before input.
-formal={};swap={};branches={};starts={};iv_end={};iv_none=set();controls=[];swap_reports={};config=None;summary=None;rawcounts=collections.Counter();by_pair={};plain={};model_snapshots={};pre_raw={};peak_own=peak_mgmt=peak_shared=0
+formal={};swap={};branches={};starts={};iv_end={};iv_none=set();controls=[];control_commits={};swap_reports={};config=None;summary=None;rawcounts=collections.Counter();by_pair={};plain={};model_snapshots={};pre_raw={};peak_own=peak_mgmt=peak_shared=0
 
 def update_peaks(st):
     global peak_own,peak_mgmt
@@ -219,7 +219,7 @@ def process_pair(ev,eid,k,scope,side=None):
                 if k=='B0':p['reserved_a' if RELEASE[slot]==0 else 'reserved_b']+=1
             audit_pool(r['pool'],p,actors);pair_phase='allocation'
         elif n=='allocation_commit':
-            v=allocation_view(p,actors,kind,slot);ck('actual bounded private signal and lawful allocation view',pair_phase=='allocation' and r['view']==v and r['tie_priority']==priority);audit_pool(r['pool'],p,actors)
+            v=allocation_view(p,actors,kind,slot);ck('actual bounded private signal and lawful allocation view',pair_phase=='allocation' and r['view']==v and r['tie_priority']==priority and r['allocator_policy']==kind);audit_pool(r['pool'],p,actors)
             legal=[v['can_receive'][i] and v['available'][i] and v['signals'][i]!='NONE' for i in range(2)]
             if all(legal):comp+=1
             if scope=='formal' and k=='B3' and eid not in model_snapshots and all(legal) and p['pool']==1 and v['signals'][0]!=v['signals'][1] and slot<=20:
@@ -229,7 +229,7 @@ def process_pair(ev,eid,k,scope,side=None):
             else:ck('ordinary allocation not forced',not r['forced'])
             ck('actual allocation matches prospective fixed strategy',r['recipient']==recipient);alloc_pre=(recipient,tie,v);pair_phase='allocation_receipt'
         elif n=='allocation_receipt':
-            ck('exact accepted actual allocation before any actor action',pair_phase=='allocation_receipt' and r['recipient']==alloc_pre[0] and r['transferred']==(alloc_pre[0]>=0));recipient,tie,v=alloc_pre
+            ck('exact accepted actual allocation before any actor action',pair_phase=='allocation_receipt' and r['recipient']==alloc_pre[0] and r['transferred']==(alloc_pre[0]>=0) and r['allocator_policy']==kind);recipient,tie,v=alloc_pre
             if recipient>=0:
                 actors[recipient]['granted']+=1;p['pool']-=1;p['allocated_a' if recipient==0 else 'allocated_b']+=1;p['last_transfer_slot']=slot
                 if k=='B0':p['reserved_a' if recipient==0 else 'reserved_b']-=1
@@ -276,6 +276,7 @@ for line in (root/'activity.stdout').open(encoding='utf8'):
     r=json.loads(line);n=r['kind'];scope=r.get('scope');rawcounts[n]+=1
     if n=='configuration':config=r
     elif n=='summary':summary=r
+    elif n=='control_commit':control_commits[r['control_id']]=r
     elif n=='control_check':controls.append(r)
     elif n=='swap_equivalence':swap_reports[r['episode']]=r
     elif n=='intervention_start':starts[r['episode']]=r
@@ -309,8 +310,11 @@ for eid,start in starts.items():
     fields=('valid_work','expired','newlearn_success','paid','uncompleted')
     deltas={k:[rr[i][k]-l[i][k] for i in range(2)] for k in fields}
     total={k:sum(v) for k,v in deltas.items()}
+    iv=iv_end[eid]
+    ck('branch actual completed counterfactual final counters and raw deltas',iv['left']==l and iv['right']==rr and all(iv[k+'_diff_by_actor_right_minus_left']==v and iv[k+'_diff_total_right_minus_left']==total[k] for k,v in deltas.items()) and iv['nonzero_total_valid_or_expired']==bool(total['valid_work'] or total['expired']) and iv['nonzero_individual_valid_or_expired']==any(deltas['valid_work']+deltas['expired']))
     causal.append({'episode':eid,'slot':start['slot'],'actor_deltas':deltas,'total_deltas':total,'nonzero_total':bool(total['valid_work'] or total['expired']),'nonzero_individual':any(deltas['valid_work']+deltas['expired'])})
-ck('each negative engineering control actually refused/verified',len(controls)>=6 and all(c['status']=='PASS' and c['before_sha']==c['after_sha'] for c in controls))
+control_ids={'C-wrong-owner','C-unripe-empty','C-wrong-reservation','C-wrong-recipient','C-invalid-index','C-already-available','C-double-slot','C-pending-direct','C-pending-pool'}
+ck('all nine actual negative control requests and rejections',len(controls)==9 and set(control_commits)=={c['control_id'] for c in controls}==control_ids and all(c['status']=='PASS' and not c['accepted'] and c['before_sha']==c['after_sha'] for c in controls))
 # All-demand denominators: actual arrival unknown, timely valid, failed/unknown attempts, expired, terminal queue.
 for (eid,k),result in formal.items():
     for v in result['stats']:
