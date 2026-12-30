@@ -1,0 +1,10 @@
+open A
+memory status
+model status
+close
+create B
+memory status
+model status
+save
+close
+quit

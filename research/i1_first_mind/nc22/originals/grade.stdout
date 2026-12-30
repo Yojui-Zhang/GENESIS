@@ -1,0 +1,5 @@
+{"policy": "K0", "Anew_acquired": 4, "Rold_T6": 8, "Rold_T8": 8, "Anew_retained_T6": 4, "Anew_retained_T8": 4, "U_useful": 26, "cost": 0, "relearn_success": 0, "corrections": 2}
+{"policy": "K1", "Anew_acquired": 10, "Rold_T6": 2, "Rold_T8": 2, "Anew_retained_T6": 10, "Anew_retained_T8": 10, "U_useful": 32, "cost": 2, "relearn_success": 2, "corrections": 1}
+{"policy": "K2", "Anew_acquired": 10, "Rold_T6": 7, "Rold_T8": 7, "Anew_retained_T6": 5, "Anew_retained_T8": 5, "U_useful": 28, "cost": 0, "relearn_success": 0, "corrections": 1}
+{"eval_checks": 1814, "eval_passed": 1814, "eval_failed": 0}
+{"checks": 211, "passed": 211, "failed": 0}

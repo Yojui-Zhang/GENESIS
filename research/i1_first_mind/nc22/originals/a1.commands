@@ -1,0 +1,57 @@
+create A
+memory status
+model status
+teach "你現在怎麼樣" STATUS
+teach "你之前做過什麼" RECALL
+teach "你為什麼這樣做" EXPLAIN
+teach "你目前的設定是什麼" STATUS
+teach "你還記得上次的經歷嗎" RECALL
+teach "你是怎麼下這個判斷的" EXPLAIN
+teach "你現在處於什麼狀態" STATUS
+teach "你剛才操作了什麼" RECALL
+teach "你這麼決定的原因是什麼" EXPLAIN
+teach "你目前開啟了哪些功能" STATUS
+teach "你以前遇過什麼情況" RECALL
+teach "你當時是怎麼想的" EXPLAIN
+memory status
+model status
+curiosity on
+curiosity budget 4
+ask "你現在運作得如何"
+memory policy K1
+memory protect "你現在怎麼樣"
+memory protect "你之前做過什麼"
+memory protect "你為什麼這樣做"
+memory protect "你目前的設定是什麼"
+memory protect "你還記得上次的經歷嗎"
+memory protect "你是怎麼下這個判斷的"
+memory protect "你現在處於什麼狀態"
+memory protect "你剛才操作了什麼"
+memory protect "你這麼決定的原因是什麼"
+memory protect "你目前開啟了哪些功能"
+memory protect "你以前遇過什麼情況"
+memory protect "你當時是怎麼想的"
+ask "你現在運作得如何"
+memory status
+memory unprotect "你之前做過什麼"
+ask "你現在運作得如何"
+decline A:p173099.t198818177844739.s1:1
+ask "你還記得昨天做的事嗎"
+cancel A:p173099.t198818177844739.s1:2
+ask "你為何選了這個做法"
+answer A:p173099.t198818177844739.s1:3 EXPLAIN
+memory status
+model status
+ask "你為何選了這個做法"
+curiosity off
+ask "你之前做過什麼"
+teach "你之前做過什麼" RECALL
+memory status
+ask "你為何選了這個做法"
+ask "你之前做過什麼"
+correct "你目前的設定是什麼" EXPLAIN
+model status
+memory status
+save
+close
+quit
