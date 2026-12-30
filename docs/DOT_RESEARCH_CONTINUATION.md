@@ -977,3 +977,7 @@ Owner explicitly directs Codex plan onward to mature GENESIS. [Queue](DOT_THREE_
 ### 2026-12-30 11:14 Taipei — v0.8 primary and reverse review complete
 
 Codex v0.8 and Gemini Neon XHigh actual reviews completed; EQ-1A current cloud/es912 `ENV_UNQUALIFIED`, no new probe or retry. A1 source is retained unverified, A2/A3 HOLD. Independent [02-R2A paper and nine slots](DOT_THREE_LANE_QUEUE.md) dispatched to three Dots to determine exact robust decisions and query value under censored own experience, not repeat the prior statistical bound or run a physical world.
+
+### 2026-12-30 11:16 Taipei — 02-R2A paper exact decision return
+
+[Queue](DOT_THREE_LANE_QUEUE.md) records all three independent Dot returns: finite empirical uncertainty is not future probability; minimax regret and maximin disagree, query can improve regret even when conditional interval straddles threshold, but no qualified actual query, conditional law or effect. Minimal fixed-horizon counts suffice in toy; no new memory module. Gemini follow-up critique pending; 02-R2B execution conditional/DEFER absent actual source, no formal gate changes.
