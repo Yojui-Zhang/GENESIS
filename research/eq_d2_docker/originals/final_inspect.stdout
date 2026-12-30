@@ -1,0 +1,292 @@
+[
+    {
+        "Id": "efacb260e40b3672815b7756c07b3ff5e00da383b69e2c1c4f90529e4dab6f1e",
+        "Created": "2026-12-30T08:02:04.097032022Z",
+        "Path": "/bin/bash",
+        "Args": [
+            "-c",
+            "ulimit -v 262144 && exec /opt/eq-runtime/bin/python3.12 -I -S -B /eq/probe.py"
+        ],
+        "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 1,
+            "Error": "",
+            "StartedAt": "2026-12-30T08:02:04.444575928Z",
+            "FinishedAt": "2026-12-30T08:02:05.023902494Z"
+        },
+        "Image": "sha256:8ea4cbcf3a26ffe08ba1fa548831bc318beb1a689e921b70c0c47cac329e96fd",
+        "ResolvConfPath": "/var/lib/docker/containers/efacb260e40b3672815b7756c07b3ff5e00da383b69e2c1c4f90529e4dab6f1e/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/efacb260e40b3672815b7756c07b3ff5e00da383b69e2c1c4f90529e4dab6f1e/hostname",
+        "HostsPath": "/var/lib/docker/containers/efacb260e40b3672815b7756c07b3ff5e00da383b69e2c1c4f90529e4dab6f1e/hosts",
+        "LogPath": "",
+        "Name": "/genesis-eqd2-20261230",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "/tmp/genesis-eq-d2-20261230/research/eq_d2_docker/originals/CID",
+            "LogConfig": {
+                "Type": "none",
+                "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "none",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges=true"
+            ],
+            "Tmpfs": {
+                "/scratch": "rw,noexec,nosuid,nodev,size=8m,nr_inodes=256,uid=65534,gid=65534,mode=0700"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 268435456,
+            "NanoCpus": 600000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "0",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 268435456,
+            "MemorySwappiness": 0,
+            "OomKillDisable": false,
+            "PidsLimit": 1,
+            "Ulimits": [
+                {
+                    "Name": "core",
+                    "Hard": 0,
+                    "Soft": 0
+                },
+                {
+                    "Name": "cpu",
+                    "Hard": 120,
+                    "Soft": 120
+                },
+                {
+                    "Name": "fsize",
+                    "Hard": 524288,
+                    "Soft": 524288
+                }
+            ],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "Mounts": [
+                {
+                    "Type": "bind",
+                    "Source": "/tmp/genesis-eqd1-runtime-20261230",
+                    "Target": "/opt/eq-runtime",
+                    "ReadOnly": true,
+                    "BindOptions": {
+                        "Propagation": "rprivate"
+                    }
+                },
+                {
+                    "Type": "bind",
+                    "Source": "/tmp/genesis-eq-d2-20261230/research/eq_d2_docker/probe.py",
+                    "Target": "/eq/probe.py",
+                    "ReadOnly": true,
+                    "BindOptions": {
+                        "Propagation": "rprivate"
+                    }
+                }
+            ],
+            "MaskedPaths": [
+                "/proc/asound",
+                "/proc/acpi",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware",
+                "/sys/devices/virtual/powercap",
+                "/sys/devices/system/cpu/cpu0/thermal_throttle",
+                "/sys/devices/system/cpu/cpu1/thermal_throttle",
+                "/sys/devices/system/cpu/cpu2/thermal_throttle",
+                "/sys/devices/system/cpu/cpu3/thermal_throttle",
+                "/sys/devices/system/cpu/cpu4/thermal_throttle",
+                "/sys/devices/system/cpu/cpu5/thermal_throttle",
+                "/sys/devices/system/cpu/cpu6/thermal_throttle",
+                "/sys/devices/system/cpu/cpu7/thermal_throttle",
+                "/sys/devices/system/cpu/cpu8/thermal_throttle",
+                "/sys/devices/system/cpu/cpu9/thermal_throttle",
+                "/sys/devices/system/cpu/cpu10/thermal_throttle",
+                "/sys/devices/system/cpu/cpu11/thermal_throttle"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "GraphDriver": {
+            "Data": {
+                "ID": "efacb260e40b3672815b7756c07b3ff5e00da383b69e2c1c4f90529e4dab6f1e",
+                "LowerDir": "/var/lib/docker/overlay2/fcd194595b23d40404670d55ee72c921fcfeb95f857c0546318a2a680ac70b7e-init/diff:/var/lib/docker/overlay2/4eecf0bd0ceded47a7ef4707ca83a20b36992aa9fee144ef98c58a13a764c00f/diff",
+                "MergedDir": "/var/lib/docker/overlay2/fcd194595b23d40404670d55ee72c921fcfeb95f857c0546318a2a680ac70b7e/merged",
+                "UpperDir": "/var/lib/docker/overlay2/fcd194595b23d40404670d55ee72c921fcfeb95f857c0546318a2a680ac70b7e/diff",
+                "WorkDir": "/var/lib/docker/overlay2/fcd194595b23d40404670d55ee72c921fcfeb95f857c0546318a2a680ac70b7e/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/tmp/genesis-eq-d2-20261230/research/eq_d2_docker/probe.py",
+                "Destination": "/eq/probe.py",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/tmp/genesis-eqd1-runtime-20261230",
+                "Destination": "/opt/eq-runtime",
+                "Mode": "",
+                "RW": false,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "efacb260e40b",
+            "Domainname": "",
+            "User": "65534:65534",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "NUMEXPR_NUM_THREADS=1",
+                "PATH=/opt/eq-runtime/bin:/usr/bin:/bin",
+                "LD_LIBRARY_PATH=/opt/eq-runtime/lib",
+                "OMP_NUM_THREADS=1",
+                "OPENBLAS_NUM_THREADS=1",
+                "MKL_NUM_THREADS=1",
+                "HOME=/scratch",
+                "TMPDIR=/scratch",
+                "LC_ALL=C",
+                "BLIS_NUM_THREADS=1",
+                "VECLIB_MAXIMUM_THREADS=1"
+            ],
+            "Cmd": [
+                "-c",
+                "ulimit -v 262144 && exec /opt/eq-runtime/bin/python3.12 -I -S -B /eq/probe.py"
+            ],
+            "Image": "sha256:8ea4cbcf3a26ffe08ba1fa548831bc318beb1a689e921b70c0c47cac329e96fd",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "/bin/bash"
+            ],
+            "OnBuild": null,
+            "Labels": {
+                "org.genesis.eq-d2.freeze": "31be585eb7d7f586ff318a59385f36715422467c01c19c2544aef546f2ea5c21",
+                "org.opencontainers.image.ref.name": "ubuntu",
+                "org.opencontainers.image.version": "22.04"
+            },
+            "StopTimeout": 1
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "none": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "MacAddress": "",
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "ff4f2e03083f3fa0535d4605f45962bd98128c9758aa2040068af1a24d3bd1a1",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        }
+    }
+]

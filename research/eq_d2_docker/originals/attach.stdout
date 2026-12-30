@@ -1,0 +1,22 @@
+{"affinity": [0], "apparmor": "docker-default (enforce)", "cap_eff": 0, "event": "process_before", "fds": ["0", "1", "2"], "gid": 65534, "no_new_privs": 1, "pid": 1, "seccomp": 2, "seccomp_filters": 1, "threads": 1, "uid": 65534}
+{"as": [268435456, 268435456], "core": [0, 0], "cpu": [120, 120], "event": "limits", "fsize": [524288, 524288]}
+{"event": "non_ro_sys_mount", "filesystem": "tmpfs", "flags": ["nodev", "noexec", "nosuid", "relatime", "rw"], "target": "/sys/fs/cgroup"}
+{"effective_write": false, "event": "synthetic_parent", "filesystem": "tmpfs", "flags": ["nodev", "noexec", "nosuid", "relatime", "rw"], "gid": 0, "mode": "0o755", "root_is_slash": true, "target": "/sys/fs/cgroup", "uid": 0}
+{"controllers": ["blkio"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "blkio"}
+{"controllers": ["cpu", "cpuacct"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "cpu,cpuacct"}
+{"controllers": ["cpuset"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "cpuset"}
+{"controllers": ["devices"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "devices"}
+{"controllers": ["freezer"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "freezer"}
+{"controllers": ["hugetlb"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "hugetlb"}
+{"controllers": ["memory"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "memory"}
+{"controllers": ["misc"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "misc"}
+{"controllers": ["net_cls", "net_prio"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "net_cls,net_prio"}
+{"controllers": ["perf_event"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "perf_event"}
+{"controllers": ["pids"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "pids"}
+{"controllers": ["rdma"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "rdma"}
+{"controllers": ["name=systemd"], "effective_write": false, "event": "synthetic_child", "filesystem": "cgroup", "flags": ["nodev", "noexec", "nosuid", "relatime", "ro"], "kind": "directory", "name": "systemd"}
+{"event": "synthetic_alias", "gid": 0, "kind": "symlink", "name": "cpu", "relative_target": "cpu,cpuacct", "uid": 0}
+{"event": "synthetic_alias", "gid": 0, "kind": "symlink", "name": "cpuacct", "relative_target": "cpu,cpuacct", "uid": 0}
+{"event": "synthetic_alias", "gid": 0, "kind": "symlink", "name": "net_cls", "relative_target": "net_cls,net_prio", "uid": 0}
+{"event": "synthetic_alias", "gid": 0, "kind": "symlink", "name": "net_prio", "relative_target": "net_cls,net_prio", "uid": 0}
+{"event": "failure", "exception": "RuntimeError", "location": "require", "message": "writable IPC mount"}
