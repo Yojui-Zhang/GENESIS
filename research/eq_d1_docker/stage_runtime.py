@@ -28,7 +28,7 @@ GUEST_GLIBC = frozenset({
 STD_EXCLUDE = {"site-packages", "test", "tests", "idlelib", "tkinter",
                "turtledemo", "ensurepip", "venv", "config-3.12-x86_64-linux-gnu"}
 DEV_EXTENSIONS = ("_test", "_ctypes_test", "_tkinter", "_sqlite3",
-                  "_curses", "_dbm", "_gdbm", "nis")
+                  "_curses", "_dbm", "_gdbm", "nis", "_crypt.")
 PACKAGES = (
     (BASE_SITE, "numpy", "numpy-2.1.3.dist-info", "2.1.3"),
     (BASE_SITE, "PIL", "pillow-11.1.0.dist-info", "11.1.0"),
