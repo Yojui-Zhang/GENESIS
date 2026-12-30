@@ -192,10 +192,11 @@ def process_pair(ev,eid,k,scope,side=None):
         audit_pool(start['pool'],p,actors)
     contexts=[x['context'] for x in start['actors']]
     ck('two own identities restricted and distinct context',all(x['actor']==x['owner']==A[i] and x['source_actor']==source[i] for i,x in enumerate(start['actors'])) and len(set(contexts))==2)
-    commits=[None,None];pending_arr=[None,None];expected=[None,None];native_last=[x['state'] for x in start['actors']];allocation=None;allocs=[];sigs=[];comp=0;alloc_pre=None
+    commits=[None,None];pending_arr=[None,None];expected=[None,None];native_last=[x['state'] for x in start['actors']];allocation=None;allocs=[];sigs=[];comp=0;alloc_pre=None;order=['B','A'] if swap_scope else ['A','B'];order_events=[]
     for r in ev[1:]:
         n=r['kind'];i=A.index(r['actor']) if r.get('actor') in A else None
         if i is not None:
+            order_events.append((n,A[i]))
             s=actors[i];key=(eid,source[i]);ck('actor real identity, source and epoch fixed',r['actor']==r['owner']==A[i] and r['source_actor']==source[i] and r['context']==contexts[i])
         if n=='slot_open':
             if pair_phase=='closed':slot+=1;pair_phase='observe'
@@ -253,6 +254,13 @@ def process_pair(ev,eid,k,scope,side=None):
             ck('actual actor opportunity closure',ph[i]=='slot_end' and r['slot']==slot);audit_counters(r['counters'],s);ck('actual actor outstanding schedule',exp_pending(r.get('external_pending'),s));ph[i]='end'
         elif n=='pair_slot_end':
             ck('both actual opportunities exactly completed',ph==['end','end'] and pair_phase=='act');audit_pool(r['pool'],p,actors);pair_phase='closed'
+            for q in ('decision_commit','step_receipt','expiry_receipt','slot_end'):ck('actual execution order relabelled', [a for x,a in order_events if x==q]==order)
+            if not first_branch:
+                ck('actual open and two arrivals actor order', [a for x,a in order_events if x=='slot_open']==order and [a for x,a in order_events if x=='observation_receipt']==[a for a in order for _ in range(2)])
+                responses=[j for j,(x,a) in enumerate(order_events) if x=='response_receipt'];arrivals_ix=[j for j,(x,a) in enumerate(order_events) if x=='arrival_commit']
+                ck('due responses delivered before either new arrival',not responses or max(responses)<min(arrivals_ix))
+            else:ck('branch forced slot has no replayed observations or responses',not any(x in ('slot_open','observation_receipt','arrival_commit','response_commit','response_receipt') for x,a in order_events))
+            order_events=[]
             if first_branch:kind='B2';first_branch=False
         elif n=='pair_end':
             ck('terminal pair complete exact denominators',slot==24 and pair_phase=='closed' and ph==['end','end'] and all(s['arrivals']==48 and s['work_attempts']+s['spent']+s['waits']==24 for s in actors));audit_pool(r['pool'],p,actors)
