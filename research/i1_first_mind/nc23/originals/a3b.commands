@@ -1,0 +1,16 @@
+open A
+resource status
+activity status
+answer A:p198687.t199962352077256.s1:7 RECALL
+activity on
+answer A:p198688.t199962541612894.s1:8 RECALL
+ask "你剛才完成了哪些事情？"
+resource status
+save
+close
+create B
+resource status
+resource grant 2
+save
+close
+quit

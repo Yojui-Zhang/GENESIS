@@ -1,0 +1,23 @@
+[A] 開啟個體：已接受（綁定 6、已確認經驗 0、教學餘額 3）
+[A] 教學資源授權：已接受｜可明確補充模式｜累計授權 G=10｜已支付 S=7，餘額 A=3，教學序號 7（綁定 6、已確認經驗 0、教學餘額 3）
+[A] 有限自主管理：已接受｜唯讀目前活動狀態；不執行（綁定 6、已確認經驗 0、教學餘額 3）
+[A] 回答教學：拒絕｜未執行原語句（綁定 6、已確認經驗 0、教學餘額 3）
+[A] 有限自主管理：已接受｜啟用有限事件喚醒（綁定 6、已確認經驗 0、教學餘額 3）
+[A] 自主管理決策：已接受｜REQUEST_TEACHING：FIFO earliest actual first observation; first_seen=7; seen=1; state=expired; owner=A; epoch=p198688.t199962541612894.s1; resource_mode=renewable; total_granted=10; remaining=3; evidence_order=0; effect_sequence=0; goal=/; goal_budget=0; goal_active=0; goal_used=0（綁定 6、已確認經驗 0、教學餘額 3）
+[A] 自主管理實際回執：已接受｜需要教學，請回覆 answer A:p198688.t199962541612894.s1:8 OP，或 decline。（綁定 6、已確認經驗 0、教學餘額 2）
+[A] 自主管理決策：已接受｜WAIT_RESPONSE：one actual paid teaching question awaits response; owner=A; epoch=p198688.t199962541612894.s1; resource_mode=renewable; total_granted=10; remaining=2; evidence_order=0; effect_sequence=0; goal=/; goal_budget=0; goal_active=0; goal_used=0（綁定 6、已確認經驗 0、教學餘額 2）
+[A] 本次喚醒結束：已接受｜WAIT_RESPONSE（綁定 6、已確認經驗 0、教學餘額 2）
+[A] 回答教學：已接受｜已建立精確綁定，未回頭執行功能（綁定 7、已確認經驗 0、教學餘額 2）
+[A] 自主管理決策：已接受｜QUIESCENT：no eligible retained need or ready authorized goal; owner=A; epoch=p198688.t199962541612894.s1; resource_mode=renewable; total_granted=10; remaining=2; evidence_order=0; effect_sequence=0; goal=/; goal_budget=0; goal_active=0; goal_used=0（綁定 7、已確認經驗 0、教學餘額 2）
+[A] 本次喚醒結束：已接受｜QUIESCENT（綁定 7、已確認經驗 0、教學餘額 2）
+[A] 執行前預測：已接受｜回憶 B0:預計可用 B1:預計可用 B2:預計可用 B3:預計可用（綁定 7、已確認經驗 0、教學餘額 2）
+[A] 輸入語句：已接受｜回憶：actual own learning summary (not confirmed effect): learning_serial=10; phrase=你剛才完成了哪些事情？; action=REQUEST_TEACHING; cost=1; question_id=A:p198688.t199962541612894.s1:8; response=answer; new_op=RECALL（綁定 7、已確認經驗 0、教學餘額 2）
+[A] 教學資源授權：已接受｜可明確補充模式｜累計授權 G=10｜已支付 S=8，餘額 A=2，教學序號 8（綁定 7、已確認經驗 0、教學餘額 2）
+[A] 保存：已接受（綁定 7、已確認經驗 0、教學餘額 2）
+[未開啟] 關閉個體：已接受
+[B] 建立個體：已接受｜舊式固定終身上限模式｜已支付 S=0，餘額 A=0，教學序號 0（綁定 0、已確認經驗 0、教學餘額 0）
+[B] 教學資源授權：已接受｜舊式固定終身上限模式｜已支付 S=0，餘額 A=0，教學序號 0（綁定 0、已確認經驗 0、教學餘額 0）
+[B] 教學資源授權：拒絕｜舊式固定終身上限模式｜已支付 S=0，餘額 A=0，教學序號 0｜未新增授權（綁定 0、已確認經驗 0、教學餘額 0）
+[B] 保存：已接受（綁定 0、已確認經驗 0、教學餘額 0）
+[未開啟] 關閉個體：已接受
+[未開啟] 結束：已接受

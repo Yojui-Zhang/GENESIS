@@ -1,0 +1,17 @@
+open A
+resource status
+activity status
+activity on
+resource grant 2
+answer A:p198687.t199962352077256.s1:5 EXPLAIN
+answer A:p198687.t199962352077256.s1:6 STATUS
+ask "你是基於什麼考量才這麼做？"
+ask "這個自主個體目前的感知範圍是多少公尺"
+resource status
+resource grant 4
+resource grant 1
+ask "你剛才完成了哪些事情？"
+resource status
+save
+close
+quit

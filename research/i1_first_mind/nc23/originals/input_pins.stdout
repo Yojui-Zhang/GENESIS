@@ -1,0 +1,9 @@
+teacher_candidate_01.json: OK
+TEACHER_ADMISSION_01.json: OK
+REJECTED_INPUT_01_SHA256: OK
+teacher_candidate_02_single.json: OK
+TEACHER_ADMISSION_02.json: OK
+teacher.json: OK
+forms.tsv: OK
+demands.tsv: OK
+TEACHER_PROVENANCE.md: OK

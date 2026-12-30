@@ -1,0 +1,30 @@
+create A renewable
+resource status
+resource grant 4
+resource grant 1
+resource grant -1
+resource grant 99999999999999999999999999
+resource grant abc
+curiosity budget 4
+curiosity on
+activity on
+ask "你現在忙嗎？"
+answer A:p198686.t199962164321347.s1:1 STATUS
+ask "你現在忙嗎？"
+ask "你還記得上次做過什麼嗎？"
+answer A:p198686.t199962164321347.s1:2 RECALL
+ask "你還記得上次做過什麼嗎？"
+ask "你為什麼會這樣選？"
+answer A:p198686.t199962164321347.s1:3 EXPLAIN
+ask "你為什麼會這樣選？"
+ask "你之前遇過這種情況嗎？"
+answer A:p198686.t199962164321347.s1:4 RECALL
+ask "你之前遇過這種情況嗎？"
+answer A:p198686.t199962164321347.s1:1 STATUS
+ask "你是基於什麼考量才這麼做？"
+ask "這個自主個體目前的感知範圍是多少公尺"
+activity status
+resource status
+save
+close
+quit
