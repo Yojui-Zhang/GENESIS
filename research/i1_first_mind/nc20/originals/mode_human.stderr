@@ -1,0 +1,25 @@
+[A] 建立個體：已接受（綁定 0、已確認經驗 0、教學餘額 0）
+[A] 主動教學：已接受（綁定 0、已確認經驗 0、教學餘額 0）
+[A] 主動教學：已接受（綁定 0、已確認經驗 0、教學餘額 2）
+[A] 有限自主管理：已接受｜啟用有限事件喚醒（綁定 0、已確認經驗 0、教學餘額 2）
+[A] 自主管理決策：已接受｜QUIESCENT：no eligible retained need or ready authorized goal; owner=A; epoch=p127634.t196778618960863.s1; remaining=2; evidence_order=0; effect_sequence=0; goal=/; goal_budget=0; goal_active=0; goal_used=0（綁定 0、已確認經驗 0、教學餘額 2）
+[A] 本次喚醒結束：已接受｜QUIESCENT（綁定 0、已確認經驗 0、教學餘額 2）
+[A] 輸入語句：未知｜需要教學，請回覆 answer A:p127634.t196778618960863.s1:1 OP，或 decline。（綁定 0、已確認經驗 0、教學餘額 1）
+[A] 自主管理決策：已接受｜WAIT_RESPONSE：one actual paid teaching question awaits response; owner=A; epoch=p127634.t196778618960863.s1; remaining=1; evidence_order=0; effect_sequence=0; goal=/; goal_budget=0; goal_active=0; goal_used=0（綁定 0、已確認經驗 0、教學餘額 1）
+[A] 本次喚醒結束：已接受｜WAIT_RESPONSE（綁定 0、已確認經驗 0、教學餘額 1）
+[A] 輸入語句：未知｜未執行功能：one prior teaching question still outstanding（綁定 0、已確認經驗 0、教學餘額 1）
+[A] 自主管理決策：已接受｜WAIT_RESPONSE：one actual paid teaching question awaits response; owner=A; epoch=p127634.t196778618960863.s1; remaining=1; evidence_order=0; effect_sequence=0; goal=/; goal_budget=0; goal_active=0; goal_used=0（綁定 0、已確認經驗 0、教學餘額 1）
+[A] 本次喚醒結束：已接受｜WAIT_RESPONSE（綁定 0、已確認經驗 0、教學餘額 1）
+[A] 回答教學：已接受｜已建立精確綁定，未回頭執行功能（綁定 1、已確認經驗 0、教學餘額 1）
+[A] 自主管理決策：已接受｜REQUEST_TEACHING：FIFO earliest actual first observation; first_seen=2; seen=1; state=unresolved; owner=A; epoch=p127634.t196778618960863.s1; remaining=1; evidence_order=0; effect_sequence=0; goal=/; goal_budget=0; goal_active=0; goal_used=0（綁定 1、已確認經驗 0、教學餘額 1）
+[A] 自主管理實際回執：已接受｜需要教學，請回覆 answer A:p127634.t196778618960863.s1:2 OP，或 decline。（綁定 1、已確認經驗 0、教學餘額 0）
+[A] 自主管理決策：已接受｜WAIT_RESPONSE：one actual paid teaching question awaits response; owner=A; epoch=p127634.t196778618960863.s1; remaining=0; evidence_order=0; effect_sequence=0; goal=/; goal_budget=0; goal_active=0; goal_used=0（綁定 1、已確認經驗 0、教學餘額 0）
+[A] 本次喚醒結束：已接受｜WAIT_RESPONSE（綁定 1、已確認經驗 0、教學餘額 0）
+[A] 回答教學：已接受｜已建立精確綁定，未回頭執行功能（綁定 2、已確認經驗 0、教學餘額 0）
+[A] 自主管理決策：已接受｜QUIESCENT：no eligible retained need or ready authorized goal; owner=A; epoch=p127634.t196778618960863.s1; remaining=0; evidence_order=0; effect_sequence=0; goal=/; goal_budget=0; goal_active=0; goal_used=0（綁定 2、已確認經驗 0、教學餘額 0）
+[A] 本次喚醒結束：已接受｜QUIESCENT（綁定 2、已確認經驗 0、教學餘額 0）
+[A] 有限自主管理：已接受｜唯讀目前活動狀態；不執行（綁定 2、已確認經驗 0、教學餘額 0）
+[A] 已觀測未知需求：已接受｜唯讀已觀測未知需求（綁定 2、已確認經驗 0、教學餘額 0）
+[A] 保存：已接受（綁定 2、已確認經驗 0、教學餘額 0）
+[未開啟] 關閉個體：已接受
+[未開啟] 結束：已接受

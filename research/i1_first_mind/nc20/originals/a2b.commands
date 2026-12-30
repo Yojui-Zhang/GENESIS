@@ -1,0 +1,17 @@
+open A
+activity status
+pending
+needs
+answer A:p127555.t196777803200932.s1:4 STATUS
+activity step
+activity on
+save
+close
+create B
+needs
+pending
+activity status
+answer A:p127555.t196777803200932.s1:4 STATUS
+save
+close
+quit
