@@ -1,0 +1,5 @@
+start
+auto 12
+status
+why
+stop
