@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "/workspace/scratch/5690ade5151e/genesis-cloud-i2-history-restore-budget-01/research/i2_history_restore_budget/probe.py",
+    "C"
+  ],
+  "exit": 0,
+  "launcher_maxrss_kib": 46212,
+  "launcher_system_s": 0.149643,
+  "launcher_user_s": 0.059717,
+  "manifest_sha256": "291c245761975467cea484a622b4d1faab2fc44012e054501c3fd2c8e8445bb8",
+  "peak_sampled_logical_allocated": [
+    160284,
+    184320
+  ],
+  "problem": null,
+  "role": "C",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b5c78c826423a1fbb9d8042f3fc40848bc4d0452dd4003c65399fbdad78bc98d",
+  "wall_seconds": 0.24925532099996417,
+  "worker_maxrss_kib": 46212,
+  "worker_system_s": 0.044503,
+  "worker_user_s": 0.190095
+}
