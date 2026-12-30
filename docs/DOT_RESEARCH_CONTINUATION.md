@@ -1037,3 +1037,6 @@ Primary accepts 03-B′ and lightweight colorspace as separate adoption candidat
 
 ### 2026-12-30 12:54 Taipei — next actual-product source question
 Primary accepts source integration only, asks 03-H1 single static source check for legal history branch cursor/replay-budget restore chain, distinct from 03-B′ naming. Dot assigned, no code/actual yet, other formal HOLDs unchanged.
+
+### 2026-12-30 12:56 Taipei — 03-H1 source return
+One static legitimate public chain shows load may accept a nonrestorable bookmark under legal max_ticks/checkpoint settings. Exact prior/after save chain and shared-budget contract pinned in queue. Returned to existing Codex primary for minimal lawful offline design; no runtime, database or world step executed.
