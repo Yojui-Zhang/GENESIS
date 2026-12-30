@@ -1,0 +1,28 @@
+goal_cli.cpp: In function 'bool {anonymous}::number({anonymous}::Word, uint32_t&)':
+goal_cli.cpp:76:5: error: this 'if' clause does not guard... [-Werror=misleading-indentation]
+   76 |     if(w.empty())return false;v=0;
+      |     ^~
+goal_cli.cpp:76:31: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   76 |     if(w.empty())return false;v=0;
+      |                               ^
+goal_cli.cpp:78:9: error: this 'if' clause does not guard... [-Werror=misleading-indentation]
+   78 |         if(v>(std::numeric_limits<std::uint32_t>::max()-d)/10)return false;v=v*10+d;}
+      |         ^~
+goal_cli.cpp:78:76: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   78 |         if(v>(std::numeric_limits<std::uint32_t>::max()-d)/10)return false;v=v*10+d;}
+      |                                                                            ^
+goal_cli.cpp: In function 'void {anonymous}::goal_read({anonymous}::Person&, {anonymous}::Word)':
+goal_cli.cpp:164:13: error: this 'if' clause does not guard... [-Werror=misleading-indentation]
+  164 |             if(i)std::cout<<',';const auto t=s.tasks[i];const auto e=concept_detail::retained(p.learner.memory(),t);
+      |             ^~
+goal_cli.cpp:164:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  164 |             if(i)std::cout<<',';const auto t=s.tasks[i];const auto e=concept_detail::retained(p.learner.memory(),t);
+      |                                 ^~~~~
+goal_cli.cpp: In function 'int main(int, char**)':
+goal_cli.cpp:258:9: error: this 'if' clause does not guard... [-Werror=misleading-indentation]
+  258 |         if(!n)continue;if(n==args.size()){error(p,"command_syntax");continue;}
+      |         ^~
+goal_cli.cpp:258:24: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+  258 |         if(!n)continue;if(n==args.size()){error(p,"command_syntax");continue;}
+      |                        ^~
+cc1plus: all warnings being treated as errors
