@@ -8,7 +8,7 @@ from typing import BinaryIO, Iterator
 
 
 @contextmanager
-def _writer(path: Path) -> Iterator[BinaryIO]:
+def _writer(path: Path, *, replace: bool = True) -> Iterator[BinaryIO]:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, name = tempfile.mkstemp(dir=path.parent, suffix='.tmp')
     try:
@@ -16,13 +16,16 @@ def _writer(path: Path) -> Iterator[BinaryIO]:
             yield f
             f.flush()
             os.fsync(f.fileno())
-        os.replace(name, path)
+        if replace:
+            os.replace(name, path)
+        else:
+            os.link(name, path)
     finally:
         Path(name).unlink(missing_ok=True)
 
 
-def atomic_bytes(path: Path, data: bytes) -> None:
-    with _writer(path) as stream:
+def atomic_bytes(path: Path, data: bytes, *, replace: bool = True) -> None:
+    with _writer(path, replace=replace) as stream:
         stream.write(data)
 
 

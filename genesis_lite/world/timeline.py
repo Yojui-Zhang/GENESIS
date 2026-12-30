@@ -1,11 +1,59 @@
 from __future__ import annotations
+from bisect import bisect_right
 from copy import deepcopy
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Callable
-import hashlib, json, math
+import hashlib, json, math, os, warnings
 from .contracts import World
 from .physics import PhysicsBackend
 from ..config import Settings
+from ..io import atomic_bytes
+
+
+def history_budget(data: dict, max_ticks: int) -> tuple[str, int | None]:
+    """Conservative solver-step bound for a trusted live dump, not validation."""
+    frames: dict[str, list[int]] = {}
+    for row in data['keyframes']:
+        tick = row['tick']
+        if tick > max_ticks:
+            return 'BUDGET_EXCEEDED', None
+        frames.setdefault(row['head'], []).append(tick)
+
+    targets = {(head, data['branch_ticks'][name]) for name, head in data['branches'].items()}
+    targets.add((data['head'], data['tick']))
+    if any(tick > max_ticks for _, tick in targets):
+        return 'BUDGET_EXCEEDED', None
+
+    # Same-head verified frames telescope. Ignore cross-head ancestor savings
+    # and other periodic replay hints; this is an upper, not a lower, bound.
+    upper = 0
+    for ticks in frames.values():
+        ticks.sort()
+        upper += ticks[-1]
+    for head, tick in targets:
+        ticks = frames.get(head, [])
+        i = bisect_right(ticks, tick)
+        upper += tick - (ticks[i - 1] if i else 0)
+    return ('BUDGET_FIT' if upper <= max_ticks else 'BUDGET_UNKNOWN'), upper
+
+
+def save_timeline_json(path: Path, data: dict, max_ticks: int) -> None:
+    """Guard ordinary JSON save; an unqualified history may be archived once."""
+    status, upper = history_budget(data, max_ticks)
+    # Test the directory entry, including a dangling symlink, not its target.
+    exists = os.path.lexists(path)
+    if status != 'BUDGET_FIT':
+        reason = ('a required tick exceeds the replay budget' if status == 'BUDGET_EXCEEDED'
+                  else f'cannot prove fit within the replay budget (upper bound {upper})')
+        message = (f'{status}: {reason}; max_ticks={max_ticks}. '
+                   'Use a new path to archive or explicitly increase the trusted replay budget.')
+        if exists:
+            raise ValueError(message)
+        warnings.warn(message + ' The archive is not certified restorable under this budget.',
+                      RuntimeWarning, stacklevel=2)
+    atomic_bytes(path, json.dumps(data, ensure_ascii=False, indent=2).encode(),
+                 replace=exists)
 
 
 def digest(value:Any)->str:
