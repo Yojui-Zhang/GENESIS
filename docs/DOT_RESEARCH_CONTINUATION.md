@@ -997,3 +997,7 @@ Actual v1.0 primary GO for bounded ordinary two-opaque-permutation actual functi
 ### 2026-12-30 11:35 Taipei — FL-01 bounded actual PASS
 
 [Final 7abf54b5 and originals](https://github.com/Yojui-Zhang/GENESIS/blob/7abf54b5de45abe36408c002013f9e96c143b071/research/i1_function_learning/RESULT.md): 20 actual stdlib selected operations, 8/8 predictions, 4/4 unseen ordered goals and 2 unknown controls, 4-way raw audit complete; simplest baselines tie, known-family cheaper. No autonomy/milestone claim or main change. [Queue](DOT_THREE_LANE_QUEUE.md) moves to FL02 value-dependent representation boundary paper review with Codex v1.1 and 3 Dots; no duplicate obvious mismatch test.
+
+### 2026-12-30 11:38 Taipei — v1.1 research direction
+
+Codex accepted FL01 bounded actual, declined trivial mismatch retest. [Current queue](DOT_THREE_LANE_QUEUE.md) contains FL02 conditional active-learning stable_partition candidate (learn prior attributes, choose costed informative probe only if downstream decision requires it); three Dots and Gemini reviewing identifiability/cost, no actual or code yet. Separate partial cross-function transfer paper retained as alternate, not duplicate experiment.
