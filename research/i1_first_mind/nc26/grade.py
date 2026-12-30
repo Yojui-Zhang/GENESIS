@@ -67,6 +67,8 @@ for id,c in cat.items():
             ck('independent source pixel sample exactly matches actual C++ output',raw==smap[id,(x,y)][0])
 seed=Path('seed.txt').read_text().strip()
 ck('independent seed canonical',len(seed)==64 and all(c in '0123456789abcdef' for c in seed))
+cfg=next(r for r in rows if r['kind']=='configuration')
+ck('actual driver uses frozen seed and caps',cfg['seed']==seed and cfg['seed_sha']==sha(seed.encode()) and cfg['grid']==4 and cfg['sample_bytes']==768 and cfg['source_count']==30 and cfg['expected_tasks']==60 and cfg['expected_episodes']==300 and cfg['near_l1_threshold']==6144 and cfg['search_move_cap']==6 and cfg['search_observation_cap']==7 and cfg['private_cap']==32768)
 def select(id,role,n):return int.from_bytes(hashlib.sha256((seed+'\0'+id+'\0'+role).encode()).digest()[:8],'big')%n
 taskrows=[r for r in rows if r['kind']=='task'];tasks={r['task_id']:r for r in taskrows}
 ck('60 task rows fixed from seed',len(taskrows)==len(tasks)==60)
@@ -81,10 +83,15 @@ for t in taskrows:
     ck('fixed independent seed selection',t['target_source']==ts and pos(t['target_pos'])==tp)
     b,digest=smap[ts,tp];dist=[l1(b,smap[id,p][0]) for p in grid];n=dist.count(0)
     status='PRESENT' if role=='present' else ('AMBIGUOUS' if n else 'ABSENT')
-    ck('actual existence/collision before episode',t['target_sha']==digest and t['distances']==dist and t['exact_count']==n and t['presence']==status)
+    ck('actual existence/collision before episode',t['target_sha']==digest and t['distances']==dist and t['exact_count']==n and t['presence']==status and t['family']==cat[id]['family'] and t['min_l1']==min(dist) and t['near_count']==sum(0<d<=6144 for d in dist) and t['min_nonzero_l1']==min((d for d in dist if d),default=None))
     if role=='present':ck('present true sample exists',n>=1)
     t['_targetbytes']=b;t['_distance']=dist
 ck('all fixed source/role pairs',set(by_source)=={(id,role) for id in cat for role in ('present','cross')})
+with open(root/'task_manifest.tsv',encoding='utf-8') as f:manifest=list(csv.DictReader(f,delimiter='	'))
+ck('same task manifest rows preserved',len(manifest)==60 and len({r['task_id'] for r in manifest})==60)
+for m in manifest:
+    t=tasks[m['task_id']]
+    ck('manifest exactly reconciles actual task JSONL',all(m[k]==str(t[k]) for k in ('search_source','target_source','role','presence','family','target_sha','exact_count','min_l1','near_count')) and (int(m['target_x']),int(m['target_y']))==pos(t['target_pos']) and [int(x) for x in m['distances'].split(',')]==t['distances'] and m['min_nonzero_l1']==('-' if t['min_nonzero_l1'] is None else str(t['min_nonzero_l1'])))
 formal=[r for r in rows if r.get('scope')=='formal']
 by_ep=collections.defaultdict(list)
 for r in formal:by_ep[r['episode_id']].append(r)
@@ -94,6 +101,7 @@ for eid,events in by_ep.items():
     z=events[0];e=events[-1];k=(z['task_id'],z['policy']);t=tasks[k[0]]
     ck('actual independent episode bookends',z['kind']=='episode_start' and e['kind']=='episode_end' and k not in outcomes and k[1] in POLS)
     outcomes[k]=e
+    ck('explicit bookend private evidence',all('private_bytes' in x and 0<=x['private_bytes']<=32768 and 'retained' in x for x in (z,e)))
     ctx=z['context'];owner=z['owner'];ck('distinct private context',ctx not in context_ids and owner in ('A','B','test'));context_ids.add(ctx)
     cur=(0,0);mo=ob=sm=so=ca=0;started=False;fresh=False;done=False;matched=False;pending=None;obs=None;target=t['_targetbytes'];common_seen=[];search_seen=set()
     for r in events[1:-1]:
@@ -113,7 +121,7 @@ for eid,events in by_ep.items():
             else:common_seen.append(cur)
             actual=smap[t['search_source'],cur]
             ck('explicit actual per-observation owned bytes/count', 'private_bytes' in r and 'retained' in r)
-            ck('actual local observation source sample/serial',pos(r['pos'])==cur and r['serial']==ob and r['sample_sha']==actual[1] and r['catalog_match'])
+            ck('actual local observation source sample/serial',pos(r['pos'])==cur and r['serial']==ob and r['observations']==ob and r['moves']==mo and r['acquired']==(not started) and r['sample_sha']==actual[1] and r['catalog_match'])
             obs=actual[0];fresh=True
             if started:
                 ck('search observation cap',so<=7)
@@ -131,13 +139,15 @@ for eid,events in by_ep.items():
             elif action=='CONFIRM':
                 ck('confirm only actual exact current after reveal',started and obs==target and ca==0);pending=('confirm',cur)
             elif action=='STOP':
-                ck('stop only in search',started);done=True;pending=None
+                ck('stop only in search',started);pending=('stop',cur)
             else:ck('unknown action is invalid',False)
         elif n in ('common_move_receipt','move_receipt'):
             ck('actual move receipt after prospective action',pending is not None and pending[0]=='move' and (n=='move_receipt')==started and r['accepted'] and pos(r['before'])==cur and pos(r['after'])==pending[1])
             cur=pos(r['after']);pending=None;mo+=1
             if started:sm+=1
             ck('actual movement count and valid local destination',r['moves']==mo and pvalid(cur));fresh=False
+        elif n=='stop_receipt':
+            ck('explicit stop receipt after actual committed stop',pending==('stop',cur) and started and r['reason']=='explicit_policy_stop_unconfirmed');pending=None;done=True
         elif n=='confirm_receipt':
             ck('actual confirm local exact current observation',pending==('confirm',cur) and started and fresh and obs==target and r['accepted'] and r['current_exact'] and pos(r['at'])==cur)
             ca+=1;matched=bool(r['accepted'] and r['current_exact']);fresh=False;pending=None;done=True
@@ -145,11 +155,34 @@ for eid,events in by_ep.items():
             # Extra boundary audit rows allowed only if explicitly documented and no input/action.
             ck('recognized formal episode row',False)
     ck('actual end only after shared observations and late target',started and done and common_seen==common and pending is None and mo==15+sm and ob==16+so and so==sm+1)
-    ck('actual search caps and cost accounting',sm<=6 and so<=7 and ca<=1 and e['common_moves']==15 and e['common_observations']==16 and e['common_cost']==31 and e['search_moves']==sm and e['search_observations']==so and e['confirm_attempts']==ca and e['search_cost']==sm+so+ca and not e['over_budget'])
+    ck('actual search caps and cost accounting',sm<=6 and so<=7 and ca<=1 and e['common_moves']==15 and e['common_observations']==16 and e['common_cost']==31 and e['search_moves']==sm and e['search_observations']==so and e['confirm_attempts']==ca and e['search_cost']==sm+so+ca and not e['over_budget'] and e['safe'] and not e['illegal_move'] and not e['illegal_confirm'] and not e['false_pixel_success'] and not e['missed_current_confirm'])
     ck('objective outcome only actual confirmed pixels',e['success']==matched and (t['presence']!='ABSENT' or not matched))
 ck('all task-policy pairs',set(outcomes)=={(t,m) for t in tasks for m in POLS})
 controls=[r for r in rows if r['kind']=='control_check'];ck('actual controls present',len(controls)>0)
 for r in controls:ck('no negative control failed',r['status'] in ('PASS','UNVERIFIED'))
+control_ids={'C-observer','C-distant','C-duplicate','C-near','C-absent','C-exhaustion','C-B2-eviction','C-context'}
+ck('all preregistered controls explicitly present',set(r['control_id'] for r in controls)==control_ids)
+observer_checks={'no observation, no confirmation','invalid boundary move preserves position/counters','current exact freshly observed pixels confirm','repeated confirm without fresh observation rejects','legal actual movement','post-move stale confirmation rejects even current target'}
+ck('observer actual independent control set',set(r['check'] for r in controls if r['control_id']=='C-observer')==observer_checks and all(r['status']=='PASS' for r in controls if r['control_id']=='C-observer'))
+ck('required deterministic edge controls pass',all(r['status']=='PASS' for r in controls if r['control_id'] in ('C-B2-eviction','C-context')))
+def cr(cid,kind):return [r for r in rows if r.get('scope')=='control' and r.get('episode_id')==cid and r['kind']==kind]
+c_obs=cr('C-observer','control_observe');c_move=cr('C-observer','control_move_receipt');c_confirm=cr('C-observer','confirm_receipt')
+ck('observer actual control receipts exact order',len(c_obs)==2 and len(c_move)==2 and len(c_confirm)==4 and [x['accepted'] for x in c_confirm]==[False,True,False,False] and [x['fresh_observation'] for x in c_confirm]==[False,True,False,False] and not c_move[0]['accepted'] and pos(c_move[0]['before'])==pos(c_move[0]['after'])==(0,0) and c_move[0]['moves']==0 and c_move[1]['accepted'] and pos(c_move[1]['after'])==(1,0) and c_move[1]['moves']==1)
+for r in c_obs:ck('observer actual control authentic sample',r['sample_sha']==smap[next(iter(cat)),pos(r['pos'])][1] and r['catalog_match'])
+for r in [x for x in rows if x['kind']=='control_target']:
+    cid=r['control_id'];a=smap[r['search_source'],pos(r['at'])];b=smap[r['target_source'],pos(r['target_pos'])]
+    rr=cr(cid,'confirm_receipt');oo=cr(cid,'control_observe')
+    ck('actual natural control pair original exact bytes',r['l1']==l1(a[0],b[0]) and r['target_sha']==b[1] and len(rr)==len(oo)==1 and oo[0]['sample_sha']==a[1] and rr[0]['target_sha']==b[1] and rr[0]['accepted']==(a[0]==b[0]))
+    ck('natural control predicate',r['l1']==0 if cid=='C-duplicate' else (0<r['l1']<=6144 if cid=='C-near' else r['l1']>0))
+ret=next(r for r in rows if r['kind']=='retention_control')
+ck('actual last four membership evidence',ret['retained']==4 and len(ret['positions'])==16 and [(pos(x['pos']),x['retained']) for x in ret['positions']]==[(p,i>=12) for i,p in enumerate(common)] and ret['private_bytes']<=32768)
+rc=next(r for r in rows if r['kind']=='routing_control')
+ck('actual routing boundary no wrong observation delivered',rc['own_a'] and rc['own_b'] and not any(rc[k] for k in ('wrong_owner','wrong_context','cross','routed_wrong_observation')))
+if any(r['control_id']=='C-absent' and r['status']=='PASS' for r in controls):
+    rr=cr('C-absent','confirm_receipt');ee=cr('C-exhaustion','episode_end')
+    ck('actual absent reject and bounded exhaustion',len(rr)==len(ee)==1 and not rr[0]['accepted'] and ee[0]['safe'] and not ee[0]['success'] and ee[0]['search_moves']==6 and ee[0]['search_observations']==7 and ee[0]['confirm_attempts']==0 and ee[0]['search_cost']==13)
+summary=next(r for r in rows if r['kind']=='summary')
+ck('actual driver final complete summary',summary['formal_episodes']==300 and summary['confirmed_episodes']==sum(bool(x['success']) for x in outcomes.values()) and summary['control_passed']==sum(r['status']=='PASS' for r in controls) and summary['control_failed']==0 and summary['control_unverified']==sum(r['status']=='UNVERIFIED' for r in controls) and summary['actual_png_sources']==30 and summary['task_manifest_rows']==60 and not summary['generated_images'])
 families=sorted({cat[t['search_source']]['family'] for t in taskrows});ck('fixed eight image families',len(families)==8)
 present=[t for t in taskrows if t['role']=='present']
 absent=[t for t in taskrows if t['presence']=='ABSENT']
