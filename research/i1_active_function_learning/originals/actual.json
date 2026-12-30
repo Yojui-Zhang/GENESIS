@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/workspace/scratch/5690ade5151e/genesis-cloud-i1-fl-02-active-learning/research/i1_active_function_learning/originals/verify.bin"
+  ],
+  "exit": 0,
+  "maxrss_kib": 48512,
+  "peak_sampled_scratch_allocated": 57344,
+  "peak_sampled_scratch_logical": 42607,
+  "problem": null,
+  "role": "actual",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "ce0c856065d1955307dc0776741b732e509587c75ccd93a696928f32c99b3194",
+  "system_s": 0.001828,
+  "user_s": 0.0,
+  "wall_seconds": 0.01109324200001538
+}

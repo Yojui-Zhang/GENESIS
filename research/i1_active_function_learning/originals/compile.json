@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/g++",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-O2",
+    "verify.cpp",
+    "-o",
+    "/workspace/scratch/5690ade5151e/genesis-cloud-i1-fl-02-active-learning/research/i1_active_function_learning/originals/verify.bin"
+  ],
+  "exit": 0,
+  "maxrss_kib": 79884,
+  "peak_sampled_scratch_allocated": 118784,
+  "peak_sampled_scratch_logical": 114336,
+  "problem": null,
+  "role": "compile",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "system_s": 0.186173,
+  "user_s": 0.6846289999999999,
+  "wall_seconds": 0.9072964350000348
+}
