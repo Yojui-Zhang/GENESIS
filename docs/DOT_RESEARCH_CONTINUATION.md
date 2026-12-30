@@ -1001,3 +1001,7 @@ Actual v1.0 primary GO for bounded ordinary two-opaque-permutation actual functi
 ### 2026-12-30 11:38 Taipei — v1.1 research direction
 
 Codex accepted FL01 bounded actual, declined trivial mismatch retest. [Current queue](DOT_THREE_LANE_QUEUE.md) contains FL02 conditional active-learning stable_partition candidate (learn prior attributes, choose costed informative probe only if downstream decision requires it); three Dots and Gemini reviewing identifiability/cost, no actual or code yet. Separate partial cross-function transfer paper retained as alternate, not duplicate experiment.
+
+### 2026-12-30 11:43 Taipei — FL02-A pre-registration
+
+[FL02-A e3567d85](https://github.com/Yojui-Zhang/GENESIS/blob/e3567d8521935af5f2ce0f019f96492683a63922/research/i1_active_function_learning/README.md) remote ordinary offline fixed eight-case design, generic belief and choose/skip interface, actual selected input only. Three Dot exact paper review completes, Gemini timed out without output; root bounded source-interface GO, no algorithm-superiority claim. Authoring active, no compile/actual; no main or HOLD change.
