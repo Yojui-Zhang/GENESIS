@@ -1,4 +1,6 @@
-// NC21 same unified local individual CLI: tentative learned lexical transfer,
+// NC22 same unified local individual CLI: explicit, bounded memory policy
+// and actual functional-forgetting disclosure; legacy rejection by default.
+// NC21: tentative learned lexical transfer,
 // exact bindings remain the sole authority for phrase dispatch.
 // NC20: bounded event-driven autonomous
 // activity, teaching, autobiographical
@@ -366,6 +368,81 @@ void activity_json(const ActivityState& s) {
     std::cout<<"{\"enabled\":"<<boolean(s.enabled)<<",\"operations\":"<<s.operations
              <<",\"logical_bytes\":"<<sizeof(ActivityState)<<'}';
 }
+void binding_json(const Binding& b,std::size_t admission_index) {
+    std::cout<<"{\"phrase\":";
+    text(b.phrase);
+    field("op",op_name(b.op));
+    std::cout<<",\"uses\":"<<b.uses<<",\"successes\":"<<b.successes
+             <<",\"unresolved\":"<<b.unresolved<<",\"admission_index\":"<<admission_index
+             <<",\"protected_binding\":"<<boolean(b.protected_binding)
+             <<",\"last_used\":"<<b.last_used<<'}';
+}
+void memory_json(const IndividualSession& s) {
+    std::cout<<"{\"policy\":";
+    text(memory_policy_name(s.memory_policy));
+    std::cout<<",\"clock\":"<<s.memory_clock<<",\"count\":"<<s.bindings.size()
+             <<",\"capacity\":"<<MAX_BINDINGS<<",\"full\":"<<boolean(s.bindings.size()>=MAX_BINDINGS);
+    field("eligible_victim",memory_victim(s),true);
+    // Exact added field sizes, not an ABI or allocation peak estimate.
+    std::cout<<",\"metadata_field_bytes\":"<<sizeof(s.memory_policy)+sizeof(s.memory_clock)+
+                                      s.bindings.size()*(sizeof(bool)+sizeof(unsigned))
+             <<",\"functional_forgetting_only\":true,\"historical_records_may_retain\":true}";
+}
+const Binding* find_binding(const std::vector<Binding>& items,std::string_view phrase) noexcept {
+    for(const auto& b:items)if(b.phrase==phrase)return &b;
+    return nullptr;
+}
+// This comparison is limited to the bounded actual before/after binding
+// vectors of one command. No forgotten mapping is cached for use later.
+struct MemoryDelta {
+    const Binding* admitted=nullptr;
+    const Binding* evicted=nullptr;
+    std::size_t admitted_index=0,evicted_index=0,admitted_count=0,evicted_count=0;
+};
+MemoryDelta memory_delta(const std::vector<Binding>& before,const std::vector<Binding>& after) noexcept {
+    MemoryDelta d{};
+    for(std::size_t i=0;i<before.size();++i) {
+        if(!find_binding(after,before[i].phrase)) {
+            ++d.evicted_count;
+            d.evicted=&before[i];
+            d.evicted_index=i+1;
+        }
+    }
+    for(std::size_t i=0;i<after.size();++i) {
+        if(!find_binding(before,after[i].phrase)) {
+            ++d.admitted_count;
+            d.admitted=&after[i];
+            d.admitted_index=i+1;
+        }
+    }
+    return d;
+}
+void memory_change_json(const MemoryDelta& d,std::size_t prior_count,std::size_t after_count,
+                        const std::string& victim_before,const std::optional<bool>& possible_before,
+                        std::string_view requested_phrase) {
+    std::cout<<",\"memory_change\":{\"prior_count\":"<<prior_count<<",\"after_count\":"<<after_count
+             <<",\"capacity_full_before\":"<<boolean(prior_count>=MAX_BINDINGS)
+             <<",\"full_without_eligible_before\":"<<boolean(prior_count>=MAX_BINDINGS&&victim_before.empty());
+    field("eligible_victim_before",victim_before,true);
+    field("requested_phrase",requested_phrase,true);
+    std::cout<<",\"admission_possible_before\":";
+    if(possible_before)std::cout<<boolean(*possible_before);
+    else std::cout<<"null";
+    std::cout<<",\"admitted_count\":"<<d.admitted_count<<",\"evicted_count\":"<<d.evicted_count
+             <<",\"admitted\":";
+    if(d.admitted_count==1)binding_json(*d.admitted,d.admitted_index);
+    else std::cout<<"null";
+    std::cout<<",\"evicted\":";
+    if(d.evicted_count==1)binding_json(*d.evicted,d.evicted_index);
+    else std::cout<<"null";
+    std::cout<<",\"functional_forgetting_only\":true}";
+}
+std::string memory_change_description(const MemoryDelta& d,const std::string& fallback) {
+    if(d.evicted_count==1&&d.admitted_count==1)
+        return fallback+"；功能綁定已移除："+d.evicted->phrase+"，新綁定："+d.admitted->phrase+
+               "。不是歷史紀錄完全刪除";
+    return fallback;
+}
 void state_fields(const IndividualSession& s) {
     field("identity",s.identity);
     std::cout<<",\"sequence\":"<<s.sequence<<",\"evidence_order\":"<<s.evidence_order
@@ -373,14 +450,11 @@ void state_fields(const IndividualSession& s) {
              <<",\"bindings\":[";
     for(std::size_t i=0;i<s.bindings.size();++i) {
         if(i)std::cout<<',';
-        const auto& b=s.bindings[i];
-        std::cout<<"{\"phrase\":";
-        text(b.phrase);
-        field("op",op_name(b.op));
-        std::cout<<",\"uses\":"<<b.uses<<",\"successes\":"<<b.successes
-                 <<",\"unresolved\":"<<b.unresolved<<'}';
+        binding_json(s.bindings[i],i+1);
     }
-    std::cout<<"],\"experience_count\":"<<s.experiences.size()<<",\"experiences\":[";
+    std::cout<<"],\"memory\":";
+    memory_json(s);
+    std::cout<<",\"experience_count\":"<<s.experiences.size()<<",\"experiences\":[";
     for(std::size_t i=0;i<s.experiences.size();++i) {
         if(i)std::cout<<',';
         experience_json(s.experiences[i]);
@@ -457,6 +531,7 @@ const char* kind_zh(std::string_view s) noexcept {
     if(s=="needs")return "已觀測未知需求";
     if(s=="model_candidate")return "未綁定語句候選";
     if(s=="model")return "語句模型查閱";
+    if(s=="memory")return "有限功能記憶管理";
     if(s=="help")return "操作說明";
     return "操作";
 }
@@ -691,7 +766,7 @@ public:
     void create(const std::string& id) {
         if(active_||!identity(id)||!valid_identity(id)){reject("create","close_or_valid_identity_required");return;}
         std::error_code ec;
-        const auto path=fs::path(checkpoints_)/(id+".fm17");
+        const auto path=fs::path(checkpoints_)/(id+".fm22");
         const auto old=fs::symlink_status(path,ec);
         // A corrupt, symlink, directory or valid existing checkpoint is
         // never overwritten by create in the dedicated single-session dir.
@@ -736,11 +811,17 @@ public:
     void teach(const std::string& phrase,Op op,bool correction) {
         const char* kind=correction?"correct":"teach";
         if(!require_active(kind))return;
+        const auto before=active_->bindings;
+        const auto victim=memory_victim(*active_);
+        const std::optional<bool> possible=correction?std::nullopt:
+            std::optional<bool>{memory_can_learn(*active_,phrase)};
         const auto result=fm17::teach(*active_,phrase,op,correction);
-        head(kind,result);
+        const auto change=memory_delta(before,active_->bindings);
+        head(kind,result,memory_change_description(change,correction?"精確綁定更正":"明確教學"));
         field("phrase",phrase);
         field("op",op_name(op));
         std::cout<<",\"correction\":"<<boolean(correction);
+        memory_change_json(change,before.size(),active_->bindings.size(),victim,possible,phrase);
         finish_event(kind,result=="accepted");
     }
     void learned(const std::string& phrase,const char* mode) {
@@ -796,6 +877,34 @@ public:
         std::cout<<",\"requested_budget\":"<<n;
         finish_event("curiosity_budget",result=="accepted"&&previous!=active_->curiosity.remaining);
     }
+    void memory_status() const {
+        if(!require_active("memory"))return;
+        const auto victim=memory_victim(*active_);
+        std::string detail="目前策略 "+memory_policy_name(active_->memory_policy)+"，"+
+            std::to_string(active_->bindings.size())+"/"+std::to_string(MAX_BINDINGS)+" 筆功能綁定";
+        if(!victim.empty())detail+="；若合法新教學需要替換，候選："+victim;
+        else if(active_->bindings.size()>=MAX_BINDINGS)detail+="；已滿且無合法替換候選";
+        head("memory","accepted",detail);
+        field("command","status");
+        std::cout<<",\"dispatched\":false,\"receipt\":null,\"activity_wake\":false}\n";
+    }
+    void memory_policy(MemoryPolicy policy) {
+        if(!require_active("memory"))return;
+        const auto result=set_memory_policy(*active_,policy);
+        head("memory",result,"明確選擇功能記憶策略；不執行或自動替換");
+        field("command","policy");
+        field("requested_policy",memory_policy_name(policy));
+        std::cout<<",\"dispatched\":false,\"receipt\":null,\"activity_wake\":false}\n";
+    }
+    void memory_protection(const std::string& phrase,bool protect) {
+        if(!require_active("memory"))return;
+        const auto result=set_memory_protection(*active_,phrase,protect);
+        head("memory",result,protect?"明確保護既有功能綁定":"明確解除既有功能綁定的手動保護");
+        field("command",protect?"protect":"unprotect");
+        field("phrase",phrase);
+        std::cout<<",\"protect\":"<<boolean(protect)
+                 <<",\"dispatched\":false,\"receipt\":null,\"activity_wake\":false}\n";
+    }
     void pending_question() const {
         if(!require_active("pending"))return;
         head("pending","accepted");
@@ -804,14 +913,21 @@ public:
     }
     void respond_question(const std::string& id,const std::string& action,Op op=Op::STATUS) {
         if(!require_active(action.c_str()))return;
+        const auto before=active_->bindings;
+        const auto victim=memory_victim(*active_);
+        const auto phrase=id==active_->curiosity.pending_id?active_->curiosity.pending_phrase:std::string{};
+        const std::optional<bool> possible=action=="answer"&&!phrase.empty()?
+            std::optional<bool>{memory_can_learn(*active_,phrase)}:std::nullopt;
         const auto result=respond(*active_,id,action,op);
-        head(action.c_str(),result,result=="accepted"&&action=="answer"?
-             "已建立精確綁定，未回頭執行功能":"未執行原語句");
+        const auto change=memory_delta(before,active_->bindings);
+        head(action.c_str(),result,memory_change_description(change,result=="accepted"&&action=="answer"?
+             "已建立精確綁定，未回頭執行功能":"未執行原語句"));
         field("question_id",id);
         field("op",action=="answer"?op_name(op):std::string{},true);
         // A response can update only the binding/question state. It must
         // not dispatch the phrase, execute the operation, or fake a receipt.
         std::cout<<",\"dispatched\":false,\"receipt\":null";
+        memory_change_json(change,before.size(),active_->bindings.size(),victim,possible,phrase);
         finish_event(action.c_str(),result=="accepted");
     }
     void experience_report(bool last) const {
@@ -993,6 +1109,7 @@ public:
                    "\"curiosity off\",\"pending\",\"answer <question-id> OP\",\"decline <question-id>\","
                    "\"cancel <question-id>\",\"experience [last]\",\"learned\",\"capability [OP]\","
                    "\"predict OP\",\"predict \\\"<phrase>\\\"\",\"model status\",\"model explain\","
+                   "\"memory status\",\"memory policy K0|K1|K2\",\"memory protect \\\"<phrase>\\\"\",\"memory unprotect \\\"<phrase>\\\"\","
                    "\"activity on\",\"activity off\",\"activity status\",\"activity step\","
                    "\"activity run 1..8\",\"needs\",\"save\",\"close\",\"help\",\"quit\"],"
                    "\"operations\":[\"STATUS\",\"RECALL\",\"EXPLAIN\",\"VERIFY\",\"STOP\"]}\n";
@@ -1002,7 +1119,7 @@ bool directory(const char* path) {
     std::error_code ec;
     return fs::is_directory(fs::symlink_status(fs::path(path),ec))&&!ec;
 }
-int fail(const char* what){std::cerr<<"NC21_INVALID: "<<what<<'\n';return 1;}
+int fail(const char* what){std::cerr<<"NC22_INVALID: "<<what<<'\n';return 1;}
 } // namespace
 int main(int argc,char** argv) {
     const char* sources=nullptr;
@@ -1141,6 +1258,24 @@ int main(int argc,char** argv) {
         } else if(keyword=="model") {
             if(tail=="status"||tail=="explain")c.model_status(tail=="explain");
             else c.syntax();
+        } else if(keyword=="memory") {
+            if(tail=="status")c.memory_status();
+            else {
+                const auto boundary=tail.find_first_of(" \t");
+                const auto command=tail.substr(0,boundary);
+                const auto arg=boundary==std::string_view::npos?std::string_view{}:trim(tail.substr(boundary+1));
+                if(command=="policy") {
+                    if(arg=="K0")c.memory_policy(MemoryPolicy::K0);
+                    else if(arg=="K1")c.memory_policy(MemoryPolicy::K1);
+                    else if(arg=="K2")c.memory_policy(MemoryPolicy::K2);
+                    else c.syntax();
+                } else if(command=="protect"||command=="unprotect") {
+                    std::string phrase;
+                    std::string_view rest;
+                    if(!quoted(arg,phrase,rest)||!rest.empty())c.syntax();
+                    else c.memory_protection(phrase,command=="protect");
+                } else c.syntax();
+            }
         } else if(keyword=="status"||keyword=="recall"||keyword=="why"||keyword=="auto"||
                   keyword=="stop"||keyword=="save"||keyword=="close"||keyword=="help"||keyword=="quit") {
             if(!tail.empty())c.syntax();
