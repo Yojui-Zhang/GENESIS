@@ -1,0 +1,7 @@
+phrase	op	response
+現在保留了哪些東西	STATUS	answer
+你最近記下的經驗是什麼	RECALL	answer
+把你判斷的理由講清楚	EXPLAIN	answer
+讓我確認你的狀態	STATUS	answer
+剛才的經過再講一次	RECALL	answer
+簡單講講吧	EXPLAIN	decline
