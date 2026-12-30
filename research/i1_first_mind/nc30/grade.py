@@ -264,3 +264,67 @@ def process_pair(ev,eid,k,scope,side=None):
             if sig is not None:sigs.append(sig)
         if 'pool' in r:peak_shared=max(peak_shared,r['pool']['shared_bytes'])
     return {'end':endrow,'allocs':allocs,'sigs':sorted(sigs,key=str),'comp':comp,'stats':[x['counters'] for x in endrow['actors']],'contexts':contexts,'priority':priority}
+for line in (root/'activity.stdout').open(encoding='utf8'):
+    r=json.loads(line);n=r['kind'];scope=r.get('scope');rawcounts[n]+=1
+    if n=='configuration':config=r
+    elif n=='summary':summary=r
+    elif n=='control_check':controls.append(r)
+    elif n=='swap_equivalence':swap_reports[r['episode']]=r
+    elif n=='intervention_start':starts[r['episode']]=r
+    elif n=='intervention_none':iv_none.add(r['episode'])
+    elif n=='intervention_end':iv_end[r['episode']]=r
+    elif scope in ('formal','swap','intervention'):
+        key=r['pair_id'];
+        if n in ('pair_start','intervention_branch_start'):ck('unique actual pair start',key not in by_pair);by_pair[key]=[]
+        by_pair[key].append(r)
+        if n=='pair_end':
+            batch=by_pair.pop(key);eid=r['episode'];k=r['policy'];side=r.get('side')
+            res=process_pair(batch,eid,k,scope,side)
+            if scope=='formal':formal[eid,k]=res
+            elif scope=='swap':swap[eid]=res
+            else:branches[eid,side]=res
+    elif scope=='control':pass
+    else:ck('all evidence kind recognized',False)
+ck('exact configuration and admitted input bytes',config is not None and all(config[k+'_sha']==sha(Path(k+'.tsv').read_bytes()) for k in ('forms','events','priorities')) and all(config[k]==v for k,v in {'episodes':12,'strategies':4,'forms_per_actor':10,'events_per_actor':48,'slots_per_actor':24,'release_slots':[2,6,10,14],'paid_pool_cap':4,'own_cap':32768,'management_cap':8192,'shared_cap':2048,'intervention_max_slot':20,'intervention_cap':12,'swap_count':12}.items()))
+ck('all formal and order-swap sessions complete',not by_pair and set(formal)=={(e,k) for e in episodes for k in K} and set(swap)==set(swap_reports)==set(episodes))
+for eid in episodes:
+    f=formal[eid,'B3'];s=swap[eid];sr=swap_reports[eid]
+    ck('exact relabeled same input actual allocation and native action traces',f['allocs']==s['allocs'] and f['sigs']==s['sigs'] and f['stats']==list(reversed(s['stats'])) and sr['equivalent'] and sr['formal_semantic_sha']==sr['swap_semantic_sha'] and sr['formal_allocation_by_slot']==sr['swap_relabelled_allocation_by_slot'] and sr['formal_valid_by_source']==sr['swap_relabelled_valid_by_source'])
+ck('all exact earliest eligible interventions and missing retained',set(starts)==set(model_snapshots)==set(iv_end) and set(branches)=={(e,side) for e in starts for side in ('left','right')} and iv_none==set(episodes)-set(starts))
+causal=[]
+for eid,start in starts.items():
+    snap=model_snapshots[eid];pr=pre_raw[eid]
+    ck('same actual first eligible different strength prestate',start['slot']==pr['slot']<=20 and start['view']==pr['view'] and start['tie_priority']==snap['priority'] and start['repeated_recipient']==pr['view']['signals'].index('REPEATED') and start['request_recipient']==pr['view']['signals'].index('REQUEST'))
+    audit_pool(start['pool'],snap['pool'],snap['actors'])
+    for i,x in enumerate(start['actors']):audit_actor_snapshot(x,snap['actors'][i]);ck('copied native state actual prior observations',semantic_state(x['state'])==semantic_state(pr['state'][i]) and x['context']==pr['contexts'][i])
+    l=branches[eid,'left']['stats'];rr=branches[eid,'right']['stats']
+    fields=('valid_work','expired','newlearn_success','paid','uncompleted')
+    deltas={k:[rr[i][k]-l[i][k] for i in range(2)] for k in fields}
+    total={k:sum(v) for k,v in deltas.items()}
+    causal.append({'episode':eid,'slot':start['slot'],'actor_deltas':deltas,'total_deltas':total,'nonzero_total':bool(total['valid_work'] or total['expired']),'nonzero_individual':any(deltas['valid_work']+deltas['expired'])})
+ck('each negative engineering control actually refused/verified',len(controls)>=6 and all(c['status']=='PASS' and c['before_sha']==c['after_sha'] for c in controls))
+# All-demand denominators: actual arrival unknown, timely valid, failed/unknown attempts, expired, terminal queue.
+for (eid,k),result in formal.items():
+    for v in result['stats']:
+        ck('all48 demands fully classified once',v['arrivals']==48 and v['known_arrivals']+v['unknown_arrivals']==48 and v['known_arrivals']==v['valid_work']+v['unknown_work']+v['failed_work']+v['expired']+v['uncompleted'] and v['paid']==v['teach_slots'])
+# Per episode paired valid counts and minimum member protection. All policies reported.
+def valid(e,k):return sum(x['valid_work'] for x in formal[e,k]['stats'])
+def total(k,cohort=episodes):return sum(valid(e,k) for e in cohort)
+def low(k):return sum(min(x['valid_work'] for x in formal[e,k]['stats']) for e in episodes)
+def rel(a,b):return (a-b)/b if b else None
+def boot(k,b):
+    d=[valid(e,k)-valid(e,b) for e in episodes];rng=random.Random(3001);z=sorted(sum(rng.choices(d,k=12))/12 for _ in range(10000));return [z[int((len(z)-1)*.025)],z[int((len(z)-1)*.975)]]
+cohort={g:[e for e in episodes if groups[e]==g] for g in ('balanced','asymmetric','swap')}
+best=min(('B1','B2'),key=lambda k:(-total(k),k));ncomp=sum(formal[e,'B1']['comp']>0 for e in episodes);changed=sum(formal[e,'B1']['allocs']!=formal[e,'B0']['allocs'] for e in episodes)
+nz=sum(c['nonzero_individual'] for c in causal);nz_total=sum(c['nonzero_total'] for c in causal)
+g1=rel(total('B1'),total('B0'));g3=rel(total('B3'),total(best));ci1=boot('B1','B0');ci3=boot('B3',best);groups_improved=sum(total('B3',es)>total(best,es) for es in cohort.values())
+ck('actual batch summary exact caps and denominators',summary is not None and all(summary[k]==v for k,v in {'formal_pairs':48,'formal_individual_sessions':96,'formal_arrivals':4608,'formal_opportunities':2304,'formal_released':192,'swap_pairs':12,'swap_equivalent':12,'interventions':len(causal),'intervention_nonzero_total':nz_total,'intervention_nonzero_individual':nz,'control_passed':len(controls),'control_failed':0}.items()) and not summary['source_effects'] and not summary['retroactive_execution'] and not summary['extra_opportunities'])
+core1=not fail and ncomp>=8 and changed>=6 and g1 is not None and g1>=.05 and ci1[0]>0 and low('B1')>=.95*low('B0')
+core2=not fail and len(causal)>=4 and nz>=3 and g3 is not None and g3>=.05 and groups_improved>=2 and low('B3')>=.95*low(best) and ci3[0]>0
+keys=('valid_work','expired','newlearn_success','paid','work_slots','teach_slots','wait_slots','unknown_work','failed_work','teacher_answers','teacher_declines','uncompleted','learned_unused','learned_unattempted','competition_slots','unknown_arrivals','known_arrivals')
+for k in K:
+    vals=[v for e in episodes for v in formal[e,k]['stats']];tt={x:sum(v[x] for v in vals) for x in keys}
+    print(json.dumps({'kind':'metrics','policy':k,'totals':tt,'all_demands':1152,'unknown_rate':tt['unknown_arrivals']/1152,'valid_rate':tt['valid_work']/1152,'expired_rate':tt['expired']/1152,'uncompleted_rate':tt['uncompleted']/1152,'low_sum':low(k),'total_disparity':sum(abs(formal[e,k]['stats'][0]['valid_work']-formal[e,k]['stats'][1]['valid_work']) for e in episodes),'paid_without_use':tt['paid']-sum(v['newlearn_success_forms'] for v in vals),'groups':{g:total(k,es) for g,es in cohort.items()},'per_episode':{e:{'A':formal[e,k]['stats'][0]['valid_work'],'B':formal[e,k]['stats'][1]['valid_work'],'allocation_by_slot':formal[e,k]['allocs']} for e in episodes}},ensure_ascii=False))
+print(json.dumps({'kind':'primary_gate','engineering_pass':not fail,'core1':core1,'core2':core2,'competition':ncomp,'changed_allocation':changed,'B1_vs_B0_relative':g1,'ci1':ci1,'B1_low_sum':low('B1'),'B0_low_sum':low('B0'),'best_simple':best,'B3_vs_best_relative':g3,'groups_improved':groups_improved,'B3_low_sum':low('B3'),'best_low_sum':low(best),'ci3':ci3,'causal_count':len(causal),'causal_nonzero_individual':nz,'causal_nonzero_total':nz_total,'causal':causal,'insufficient_coordination_discrimination':ncomp<8 or len(causal)<4 or nz<3}))
+print(json.dumps({'kind':'summary','checks':sum(checks.values()),'passed':sum(checks.values())-len(fail),'failed':len(fail),'failures':collections.Counter(fail),'checks_by_type':checks,'raw_rows':sum(rawcounts.values()),'raw_kinds':rawcounts,'peak_own':peak_own,'peak_management':peak_mgmt,'peak_shared':peak_shared,'formal_pairs':len(formal),'swap_pairs':len(swap),'causal_pairs':len(causal)}))
+if fail:sys.exit(1)
