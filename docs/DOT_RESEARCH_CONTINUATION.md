@@ -981,3 +981,7 @@ Codex v0.8 and Gemini Neon XHigh actual reviews completed; EQ-1A current cloud/e
 ### 2026-12-30 11:16 Taipei — 02-R2A paper exact decision return
 
 [Queue](DOT_THREE_LANE_QUEUE.md) records all three independent Dot returns: finite empirical uncertainty is not future probability; minimax regret and maximin disagree, query can improve regret even when conditional interval straddles threshold, but no qualified actual query, conditional law or effect. Minimal fixed-horizon counts suffice in toy; no new memory module. Gemini follow-up critique pending; 02-R2B execution conditional/DEFER absent actual source, no formal gate changes.
+
+### 2026-12-30 11:19 Taipei — 02-R2A paper closed by actual Gemini reverse review
+
+[Queue](DOT_THREE_LANE_QUEUE.md) adds lawful randomized-query sensitivity c<99/800, independently confirms exact analysis, records selection/transport/delay/receipt qualification limitations. No implementation without qualified source. Native Codex v0.9 planning running; no duplicated A1 or prior experiments.
