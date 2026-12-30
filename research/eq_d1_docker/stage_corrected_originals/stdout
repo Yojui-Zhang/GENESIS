@@ -1,0 +1,2 @@
+{"cap": 536870912, "conservative_reserve": 17207296, "event": "precheck", "files": 1304, "guest_native": ["ld-linux-x86-64.so.2", "libc.so.6", "libdl.so.2", "libm.so.6", "libpthread.so.0", "librt.so.1", "libutil.so.1"], "logical": 152587754, "rounded": 155619328}
+{"allocated": 156569600, "event": "staged", "files": 1304, "logical": 153536097, "manifest_sha256": "b71e8ded9797cc29827c5698007358b4518363bd396a3bb40120c4484d713849", "result": "STAGED_NOT_GUEST_QUALIFIED", "root": "/tmp/genesis-eqd1-runtime-20261230"}
