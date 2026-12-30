@@ -1,0 +1,2 @@
+299008	originals
+434176	corpus_B
