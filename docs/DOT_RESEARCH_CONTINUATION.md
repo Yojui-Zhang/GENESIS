@@ -1040,3 +1040,6 @@ Primary accepts source integration only, asks 03-H1 single static source check f
 
 ### 2026-12-30 12:56 Taipei — 03-H1 source return
 One static legitimate public chain shows load may accept a nonrestorable bookmark under legal max_ticks/checkpoint settings. Exact prior/after save chain and shared-budget contract pinned in queue. Returned to existing Codex primary for minimal lawful offline design; no runtime, database or world step executed.
+
+### 2026-12-30 13:04 Taipei — SeedWorld research and 03-H1 continuing
+[SeedWorld comparison](DOT_SEEDWORLD_REVIEW_20261230.md) completed joint primary/reverse: external visual candidate, no immediate model or world-core replacement. [03-H1 exact prereg da91dc37](https://github.com/Yojui-Zhang/GENESIS/blob/da91dc37e5703f4a1a1c5cdfdc7ab00090e91c66/research/i2_history_restore_budget/README.md) primary GO with no extra permanent named cache, ordinary inert-stub B/C each once, three Dot source reviews, Gemini H1 timeout without output. Source harness authoring, no actual or candidate source change yet.
