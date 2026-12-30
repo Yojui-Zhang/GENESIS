@@ -1,0 +1,13 @@
+open
+ask 世界歷史回放與分支
+search
+inspect 1
+why
+next
+ask world history replay and branches
+search
+inspect 1
+why
+next
+status
+stop
