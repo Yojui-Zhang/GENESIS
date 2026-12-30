@@ -172,9 +172,15 @@ def event_sig(r):
     if n=='expiry_receipt':return (slot,actor,n,tuple((w['id'],w['phrase'],w['due'],w['op']) for w in r['expired']))
     if n=='allocation_receipt':return (slot,None,n,r['recipient'],r['transferred'])
     return None
+def check_resource_receipt(q,s):
+    ck('actual resource receipt conserved and exact live native authorization',q['total_granted']==s['granted'] and q['remaining']==s['granted']-s['spent'] and q['spent']==q['serial']==s['spent'] and q['epoch']==s['epoch'] and q['observation']==s['unknown_obs'] and (q['pending_id'] or '')==(s['pending']['qid'] if s['pending'] else '') and (q['pending_phrase'] or '')==(s['pending']['phrase'] if s['pending'] else ''))
 def process_advance(ev,eid,own,p,buffers,responses,nat,after_cut):
     global peak_own,peak_mgmt,peak_shared
-    slot=p['slot']+1;ph=['open','open'];rc=[None,None];ac=[None,None];dc=[None,None];views=[None,None];observed=[0,0];received=[0,0];poolphase='observe';alloc=None;order=[];sigs=[]
+    slot=p['slot']+1
+    for i,s in enumerate(own):
+        due=[q['qid'] for q in list(s['stale'].values())+([s['pending']] if s['pending'] else []) if q['due']==slot]
+        ck('all actual due authorized/stale external responses submitted once',sorted(due)==sorted(q['question_id'] for q in responses[i]))
+    ph=['open','open'];rc=[None,None];ac=[None,None];dc=[None,None];views=[None,None];observed=[0,0];received=[0,0];poolphase='observe';alloc=None;order=[];sigs=[]
     for r in ev:
         n=r['kind'];i=A.index(r['actor']) if r.get('actor') in A else None
         ck('actual event belongs to current logical opportunity',r['slot']==slot)
@@ -187,7 +193,7 @@ def process_advance(ev,eid,own,p,buffers,responses,nat,after_cut):
             if pending and qid==pending['qid']:
                 ck('valid actual teacher only scheduled same due',pending['due']==slot and r['response']==pending['response'] and r.get('op')==(pending['op'] if pending['response']=='answer' else None) and r['status']=='accepted');response(s,key,{'question_id':qid,'phrase':pending['phrase'],'due':slot,'response':r['response'],'op':r.get('op')},r)
             else:ck('stale old native answer rejected with no payment or knowledge',qid in s['stale'] and r['status']=='rejected' and s['stale'][qid]['due']==slot);nat['stale_reject']+=1
-            received[i]+=1;ph[i]='ready';rc[i]=None
+            check_resource_receipt(r['resource'],s);received[i]+=1;ph[i]='ready';rc[i]=None
         elif n=='arrival_commit':ck('actual explicit current arrival not invented or replayed',ph[i]=='ready' and received[i]==len(responses[i]) and observed[i]<2 and r['event_id']==s['arrivals']+1 and r['phrase']==buffers[i][observed[i]]);ac[i]=r;ph[i]='observation'
         elif n=='observation_receipt':
             q=ac[i];ck('exact real observation matches committed phrase',ph[i]=='observation' and r['event_id']==q['event_id'] and r['phrase']==q['phrase']);arrive(s,key,r['event_id'],r['phrase'],r);observed[i]+=1;ph[i]='observed' if observed[i]==2 else 'ready';ac[i]=None
@@ -202,7 +208,10 @@ def process_advance(ev,eid,own,p,buffers,responses,nat,after_cut):
         elif n=='allocation_receipt':
             ck('actual allocation receipt exact and not auto-spent',poolphase=='transfer' and r['recipient']==alloc and r['transferred']==(alloc>=0) and r['tie_priority']==0)
             if alloc>=0:own[alloc]['granted']+=1;p['pool']-=1;p['reserved_a' if alloc==0 else 'reserved_b']-=1;p['allocated_a' if alloc==0 else 'allocated_b']+=1;p['last_transfer_slot']=slot
-            poolcheck(r['pool'],p,own);poolphase='act';ph=['decision','decision']
+            poolcheck(r['pool'],p,own)
+            for j,q in enumerate(r['actor_resources']):
+                ck('actual post-transfer resource owner',q['actor']==q['owner']==A[j] and q['context']==own[j]['epoch']);check_resource_receipt(q['resource'],own[j])
+            poolphase='act';ph=['decision','decision']
         elif n=='decision_commit':
             ck('own fixed B2 prospective decision after native grant',poolphase=='act' and ph[i]=='decision');v=audit_view(r['view'],s);act='WORK' if v['work_legal'] else 'TEACH' if v['teach_legal'] else 'WAIT';ck('fixed actual B2 only',r['action']==act);views[i]=v;dc[i]=r;ph[i]='step'
         elif n=='step_receipt':
