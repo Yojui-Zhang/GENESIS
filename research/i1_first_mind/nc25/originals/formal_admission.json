@@ -1,0 +1,1 @@
+{"native_preflight_cpu": 34.55, "native_preflight_wall": 34.6, "model_cpu_cap": 720, "model_wall_cap": 480, "post_native_cpu_cap_each": 25, "remaining_total_cpu": 865.45, "remaining_total_wall": 565.4, "qualification_cost_eligible": true, "no_recompile": true}

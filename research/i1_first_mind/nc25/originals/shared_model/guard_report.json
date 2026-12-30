@@ -1,0 +1,22 @@
+{
+  "mode": "formal",
+  "exit": 0,
+  "reason": "child_exit",
+  "child_signal": null,
+  "elapsed_s": 19.274383977986872,
+  "user_cpu_s": 52.769607,
+  "system_cpu_s": 0.7350749999999999,
+  "observed_rss_kib": 1632408,
+  "actual_maxrss_kib": 1632408,
+  "cpu_limit_s": 720,
+  "wall_limit_s": 480,
+  "as_limit_bytes": 12884901888,
+  "rss_stop_kib": 8388608,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_visible": false
+}

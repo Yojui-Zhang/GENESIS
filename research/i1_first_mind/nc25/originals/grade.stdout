@@ -1,0 +1,6 @@
+{"method": "P0", "raw_correct": 0, "accepted_correct": 0, "negative_accepted": 0, "denial_accepted": 0, "wrong_positive": 0, "macro_f1": 0, "abstain": 30}
+{"method": "P1", "raw_correct": 7, "accepted_correct": 7, "negative_accepted": 4, "denial_accepted": 2, "wrong_positive": 2, "macro_f1": 0.43121693121693117, "abstain": 17}
+{"method": "P2", "raw_correct": 10, "accepted_correct": 6, "negative_accepted": 3, "denial_accepted": 0, "wrong_positive": 0, "macro_f1": 0.4386724386724386, "abstain": 21}
+{"method": "P3", "raw_correct": 14, "accepted_correct": 7, "negative_accepted": 6, "denial_accepted": 1, "wrong_positive": 1, "macro_f1": 0.3057644110275689, "abstain": 16}
+{"method": "P4", "raw_correct": 10, "accepted_correct": 4, "negative_accepted": 0, "denial_accepted": 0, "wrong_positive": 0, "macro_f1": 0.31746031746031744, "abstain": 26}
+{"checks": 1363, "passed": 1363, "failed": 0, "native_checks": 52, "native_unverified": 0}

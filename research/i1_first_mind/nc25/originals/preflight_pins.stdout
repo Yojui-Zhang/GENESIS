@@ -1,0 +1,17 @@
+preflight_originals/compile_boundary.stderr: OK
+preflight_originals/compile_boundary.stdout: OK
+preflight_originals/compile_boundary.time: OK
+preflight_originals/compile_eval.stderr: OK
+preflight_originals/compile_eval.stdout: OK
+preflight_originals/compile_eval.time: OK
+preflight_originals/contract.stderr: OK
+preflight_originals/contract.stdout: OK
+preflight_originals/contract.time: OK
+preflight_originals/exit: OK
+preflight_originals/nc25_boundary: OK
+preflight_originals/nc25_eval: OK
+preflight_originals/outer.stderr: OK
+preflight_originals/outer.stdout: OK
+preflight_originals/outer.time: OK
+preflight_originals/pins.stdout: OK
+preflight_originals/stages.tsv: OK
