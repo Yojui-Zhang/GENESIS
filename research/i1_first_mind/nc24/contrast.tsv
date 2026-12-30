@@ -1,0 +1,7 @@
+id	private_phrase	op_a	op_b	paraphrase
+P01	翻開藍傘頁	STATUS	RECALL	把咱們約好的藍傘那一頁給我看看。
+P02	亮出銅鈴卡	RECALL	EXPLAIN	讓我瞧瞧之前約定的那張銅鈴卡。
+P03	開啟松果盒	EXPLAIN	STATUS	用一下我們私下取名的松果盒。
+P04	拿出月牙籤	STATUS	EXPLAIN	請把咱倆約定的月牙籤翻出來。
+P05	展開白鹿卷	RECALL	STATUS	我想看看我們稱作白鹿的那一卷。
+P06	出示綠豆牌	EXPLAIN	RECALL	把那塊有私人約定的綠豆牌給我瞧瞧。
