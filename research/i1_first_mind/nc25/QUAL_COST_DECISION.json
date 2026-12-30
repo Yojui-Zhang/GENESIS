@@ -1,0 +1,8 @@
+{
+  "model_inputs": 54,
+  "max_actual_cpu_s": 4.872233663,
+  "conservative_total_cpu_s": 485.8900345055,
+  "reserved_native_cpu_s": 150,
+  "conservative_total_wall_s": 216.9758433705,
+  "status": "CONTEXTUAL_COST_ELIGIBLE"
+}
