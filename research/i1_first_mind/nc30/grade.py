@@ -167,4 +167,100 @@ def actor_semantic_sig(r,source):
     return None
 # Actual driver fields are prospectively reconciled at source freeze, before input.
 formal={};swap={};branches={};starts={};iv_end={};iv_none=set();controls=[];swap_reports={};config=None;summary=None;rawcounts=collections.Counter();by_pair={};plain={};model_snapshots={};pre_raw={};peak_own=peak_mgmt=peak_shared=0
-# Remaining protocol processing is added after driver source has been integrated.
+
+def update_peaks(st):
+    global peak_own,peak_mgmt
+    peak_own=max(peak_own,st['own_bytes']);peak_mgmt=max(peak_mgmt,st['combined_management_bytes']);
+def audit_actor_snapshot(x,s,terminal=False):
+    audit_state(x['state'],s);update_peaks(x['state']);audit_counters(x['counters'],s,terminal)
+    ck('actor actual private outstanding and uncompleted queue',exp_pending(x.get('external_pending'),s) and {w['id']:w for w in x['uncompleted']}==s['queue'])
+def process_pair(ev,eid,k,scope,side=None):
+    global peak_shared
+    start=ev[0];endrow=ev[-1];swap_scope=scope=='swap';source=['B','A'] if swap_scope else ['A','B'];forced=None;kind=k
+    if scope=='intervention':
+        saved=model_snapshots[eid];actors,p,priority,source=copy.deepcopy(saved['actors']),copy.deepcopy(saved['pool']),saved['priority'],saved['source']
+        for i,x in enumerate(start['actors']):audit_actor_snapshot(x,actors[i])
+        audit_pool(start['pool'],p,actors)
+        par=starts[eid]
+        ck('actual exact visible two-native prestate clone',start['prestate_sha']==par['prestate_sha'] and start['view']==par['view'] and start['tie_priority']==par['tie_priority']==priority and all(semantic_state(a['state'])==semantic_state(b['state']) and a['counters']==b['counters'] and a['external_pending']==b['external_pending'] and a['context']==b['context'] for a,b in zip(start['actors'],par['actors'])))
+        forced=start['forced_recipient'];ck('actual intervention forced allocation correct',forced==par['repeated_recipient' if side=='left' else 'request_recipient'])
+        slot=p['slot'];ph=['observed','observed'];pair_phase='allocation';first_branch=True
+    else:
+        actors=[new_state((eid,x)) for x in source];p=initial_pool();priority=(1-priorities[eid]) if swap_scope else priorities[eid];slot=0;ph=['end','end'];pair_phase='closed';first_branch=False
+        ck('new independent pair scope and source contexts',start['kind']=='pair_start' and start['priority']==priority and start['actor_order']==(['B','A'] if swap_scope else ['A','B']))
+        for i,x in enumerate(start['actors']):audit_actor_snapshot(x,actors[i])
+        audit_pool(start['pool'],p,actors)
+    contexts=[x['context'] for x in start['actors']]
+    ck('two own identities restricted and distinct context',all(x['actor']==x['owner']==A[i] and x['source_actor']==source[i] for i,x in enumerate(start['actors'])) and len(set(contexts))==2)
+    commits=[None,None];pending_arr=[None,None];expected=[None,None];native_last=[x['state'] for x in start['actors']];allocation=None;allocs=[];sigs=[];comp=0;alloc_pre=None
+    for r in ev[1:]:
+        n=r['kind'];i=A.index(r['actor']) if r.get('actor') in A else None
+        if i is not None:
+            s=actors[i];key=(eid,source[i]);ck('actor real identity, source and epoch fixed',r['actor']==r['owner']==A[i] and r['source_actor']==source[i] and r['context']==contexts[i])
+        if n=='slot_open':
+            if pair_phase=='closed':slot+=1;pair_phase='observe'
+            ck('next actual actor opportunity',pair_phase=='observe' and ph[i]=='end' and r['slot']==slot==s['slot']+1)
+            s['slot']+=1;ph[i]='response_due' if s['pending'] and s['pending']['due']==slot else 'arrival'
+        elif n=='response_commit':
+            ck('native due teacher commit before actor arrivals',ph[i]=='response_due');commits[i]=r['response'];ph[i]='response_receipt'
+        elif n=='response_receipt':
+            ck('teacher receipt exact committed content',ph[i]=='response_receipt' and r['response']==commits[i]);response(s,key,commits[i],r);commits[i]=None;ph[i]='arrival'
+        elif n=='arrival_commit':
+            ck('externally supplied current arrival first',ph[i]=='arrival' and r['event_id']==s['arrivals']+1);pending_arr[i]=r;ph[i]='observation'
+        elif n=='observation_receipt':
+            ck('exact actor observation receipt follows commitment',ph[i]=='observation' and all(r[z]==pending_arr[i][z] for z in ('event_id','form_id','phrase')) and r['form_id']==seq[key][r['event_id']-1]);arrive(s,key,r['event_id'],r['phrase'],r);pending_arr[i]=None;ph[i]='observed' if s['arrivals']%2==0 else 'arrival'
+        elif n=='release_commit':
+            ck('both actual actors observed before fixed release',ph==['observed','observed'] and pair_phase=='observe' and r['slot']==slot);audit_pool(r['pool'],p,actors);pair_phase='release'
+        elif n=='release_receipt':
+            ck('actual release receipt one per slot',pair_phase=='release');p['slot']=slot
+            if slot in RELEASE:
+                p['unreleased']-=1;p['pool']+=1
+                if k=='B0':p['reserved_a' if RELEASE[slot]==0 else 'reserved_b']+=1
+            audit_pool(r['pool'],p,actors);pair_phase='allocation'
+        elif n=='allocation_commit':
+            v=allocation_view(p,actors,kind,slot);ck('actual bounded private signal and lawful allocation view',pair_phase=='allocation' and r['view']==v and r['tie_priority']==priority);audit_pool(r['pool'],p,actors)
+            legal=[v['can_receive'][i] and v['available'][i] and v['signals'][i]!='NONE' for i in range(2)]
+            if all(legal):comp+=1
+            if scope=='formal' and k=='B3' and eid not in model_snapshots and all(legal) and p['pool']==1 and v['signals'][0]!=v['signals'][1] and slot<=20:
+                model_snapshots[eid]={'actors':copy.deepcopy(actors),'pool':copy.deepcopy(p),'priority':priority,'source':source.copy()};pre_raw[eid]={'view':v,'state':native_last.copy(),'slot':slot,'contexts':contexts.copy()}
+            recipient,tie=choose_allocation(kind,v,priority)
+            if forced is not None:ck('only first legal different strength forced allocation',r['forced'] and all(legal) and v['signals'][0]!=v['signals'][1] and forced in (0,1));recipient=forced;tie=False;forced=None
+            else:ck('ordinary allocation not forced',not r['forced'])
+            ck('actual allocation matches prospective fixed strategy',r['recipient']==recipient);alloc_pre=(recipient,tie,v);pair_phase='allocation_receipt'
+        elif n=='allocation_receipt':
+            ck('exact accepted actual allocation before any actor action',pair_phase=='allocation_receipt' and r['recipient']==alloc_pre[0] and r['transferred']==(alloc_pre[0]>=0));recipient,tie,v=alloc_pre
+            if recipient>=0:
+                actors[recipient]['granted']+=1;p['pool']-=1;p['allocated_a' if recipient==0 else 'allocated_b']+=1;p['last_transfer_slot']=slot
+                if k=='B0':p['reserved_a' if recipient==0 else 'reserved_b']-=1
+                if tie:priority=1-recipient
+            audit_pool(r['pool'],p,actors);ck('allocator tie updates only actual successful ties',r['tie_priority']==priority)
+            # actor_resources is two actual native resource ledgers in A/B order
+            for j,q in enumerate(r['actor_resources']):
+                ss=actors[j];q=q.get('resource',q)
+                ck('native post-grant exact private conservation',q['total_granted']==ss['granted'] and q['spent']==ss['spent'] and q['remaining']==ss['granted']-ss['spent'])
+            allocs.append(recipient if not swap_scope or recipient==-1 else 1-recipient);pair_phase='act';ph=['decision','decision'];alloc_pre=None
+        elif n=='decision_commit':
+            ck('own decision only after allocation',pair_phase=='act' and ph[i]=='decision');v=audit_view(r['view'],s);expected[i]=v
+            if v['work_legal'] and v['teach_legal']:s['competition']+=1
+            act='WORK' if v['work_legal'] else 'TEACH' if v['teach_legal'] else 'WAIT'
+            ck('fixed native internal B2 work-first',r['action']==act);commits[i]=r;ph[i]='step'
+        elif n=='step_receipt':
+            ck('actual native actor step follows B2 decision',ph[i]=='step' and r['action']==commits[i]['action']);action(s,key,A[i],commits[i]['action'],expected[i],r,contexts[i])
+            ck('actual successful work only accepted, learned attempt separate',r['valid_work']==(r['action']=='WORK' and r['functional']['status']=='accepted') and r['newly_learned_work']==(r['action']=='WORK' and r['phrase'] in s['learned']))
+            ck('actual native outstanding schedule only after payment',exp_pending(r.get('external_pending'),s));ph[i]='expiry';commits[i]=None
+        elif n=='expiry_receipt':ck('expiry after exactly one actual activity',ph[i]=='expiry');expire(s,r['expired']);ph[i]='slot_end'
+        elif n=='slot_end':
+            ck('actual actor opportunity closure',ph[i]=='slot_end' and r['slot']==slot);audit_counters(r['counters'],s);ck('actual actor outstanding schedule',exp_pending(r.get('external_pending'),s));ph[i]='end'
+        elif n=='pair_slot_end':
+            ck('both actual opportunities exactly completed',ph==['end','end'] and pair_phase=='act');audit_pool(r['pool'],p,actors);pair_phase='closed'
+            if first_branch:kind='B2';first_branch=False
+        elif n=='pair_end':
+            ck('terminal pair complete exact denominators',slot==24 and pair_phase=='closed' and ph==['end','end'] and all(s['arrivals']==48 and s['work_attempts']+s['spent']+s['waits']==24 for s in actors));audit_pool(r['pool'],p,actors)
+            for j,x in enumerate(r['actors']):audit_actor_snapshot(x,actors[j],True)
+        else:ck('recognized actual pair evidence',False)
+        if i is not None and 'state' in r:audit_state(r['state'],s);update_peaks(r['state']);native_last[i]=r['state']
+        if i is not None:
+            sig=actor_semantic_sig(r,source[i]);
+            if sig is not None:sigs.append(sig)
+        if 'pool' in r:peak_shared=max(peak_shared,r['pool']['shared_bytes'])
+    return {'end':endrow,'allocs':allocs,'sigs':sorted(sigs,key=str),'comp':comp,'stats':[x['counters'] for x in endrow['actors']],'contexts':contexts,'priority':priority}
