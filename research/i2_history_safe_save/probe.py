@@ -99,15 +99,20 @@ def save_case(role, scratch, label, data, cap, status, upper, exists, io, timeli
             actual_classification = timeline.history_budget(data, cap)
         except Exception as exc:
             classification_error = exc
-        after_classification = legacy(data)
+        input_error = None
+        try:
+            after_classification = legacy(data)
+        except Exception as exc:
+            input_error, after_classification = exc, None
         if (classification_error is not None or actual_classification != (status, upper)
                 or after_classification != before_input):
             emit("classification_failure", label=label, fixture=json.loads(before_input),
                  max_ticks=cap, expected_status=status, expected_upper=upper,
                  actual_classification=repr(actual_classification),
                  exception=exception_data(classification_error),
+                 input_serialization_exception=exception_data(input_error),
                  input_ordered_before_sha256=legacy_sha,
-                 input_ordered_after_sha256=sha(after_classification),
+                 input_ordered_after_sha256=None if after_classification is None else sha(after_classification),
                  input_unchanged=(before_input == after_classification))
             raise RuntimeError(label + " classification failed before save")
         action = lambda: timeline.save_timeline_json(path, data, cap)
