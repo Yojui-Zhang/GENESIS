@@ -1031,3 +1031,6 @@ Explicit owner approval recorded, [exact preflight](DOT_PA_S0_PROSPECTIVE.md) st
 
 ### 2026-12-30 12:45 Taipei — selective candidate main-controller review
 Primary accepts 03-B′ and lightweight colorspace as separate adoption candidates, no formal merge. Legacy 3D-nearest→XY avoidance needs actual vertically qualified local geometry, DEFER PA-S1; no artificial defect test. Owner-authorized second workstation unreachable before login; no eligible alternate PA-S0 environment. [Current checkpoint](DOT_CURRENT_CHECKPOINT.md) holds all exact recovery links.
+
+### 2026-12-30 12:52 Taipei — reversible source integration preview
+[Two-commit isolated candidate 8eb4b70b](https://github.com/Yojui-Zhang/GENESIS/tree/8eb4b70b25373f1384f12207f0ce090642fae4f7) contains exactly five approved source files, each matching original 03-B′ or colorspace candidate. Primary and reverse audits, separate source commit rollback. Not combined runtime acceptance, no new actual test, no change to main, source authority or PA-S0. Owner reaffirmed cycle of Codex planning/review, dispatch and audit, return, repeat.
