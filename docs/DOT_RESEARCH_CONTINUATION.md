@@ -1019,3 +1019,6 @@ Primary v1.3 accepted independent rebuttal, withdraws conditional PA1 executable
 
 ### 2026-12-30 12:05 Taipei — PA-S0 model-reviewed concrete prospective spec
 [PA-S0 exact paper proposal](DOT_PA_S0_PROSPECTIVE.md) finalized by primary and reverse review, 7 finite distinct roots, 14 outer steps/28 substeps, 160 actual surface-hit calls if separately authorized; preforce local source only and zero effect on legacy runtime. Paper GO, source code/actual HOLD and no formal change. No code or test executed.
+
+### 2026-12-30 12:34 Taipei — PA-S0 approved, environment not qualified
+Explicit owner approval recorded, [exact preflight](DOT_PA_S0_PROSPECTIVE.md) stops before code/import/actual, no one-time run exercised. Missing aggregate proof and main render→materials→torch dependency. No host change, no repeated probe. Separate headless dependency repair review proceeds under normal offline scope, not the held PA source.
