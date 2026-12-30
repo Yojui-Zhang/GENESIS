@@ -207,6 +207,14 @@ class Timeline:
             t.snapshots[(head, tick)] = expected
         t.branches=dict(data['branches']);t.branch_ticks=dict(data.get('branch_ticks',{}));[t.path(h) for h in t.branches.values()]
         if set(t.branch_ticks)!=set(t.branches) or any(not isinstance(x,int) or x<0 for x in t.branch_ticks.values()):raise ValueError('invalid branch cursor')
-        t.head, t.tick = data['head'], data['tick']
-        t.world = t._replay(t.tick, t.head, allow_current=False, charge=charge)
+        active = (data['tick'], data['head'])
+        targets = {(tick, t.branches[name]) for name, tick in t.branch_ticks.items()}
+        targets.add(active)
+        for tick, head in sorted(targets):
+            if (tick, head) == active:
+                active_world = t._replay(tick, head, allow_current=False, charge=charge)
+            else:
+                t._replay(tick, head, allow_current=False, charge=charge)
+        t.tick, t.head = active
+        t.world = active_world
         return t
