@@ -1,0 +1,16 @@
+--- TEACHER_GENERATOR.py	2026-12-31 04:14:15.051524178 +0800
++++ TEACHER_GENERATOR_CORRECTED.py	2026-12-31 04:16:21.678648613 +0800
+@@ -81,11 +81,9 @@
+ 
+ fixture = {"seed": SEED, "episodes": [episode(n) for n in range(1, 7)]}
+ out = Path(__file__).with_name("teacher.json")
+-with out.open("x", encoding="utf-8", newline="
+-") as handle:
++with out.open("x", encoding="utf-8", newline="\n") as handle:
+     json.dump(fixture, handle, ensure_ascii=False, indent=2)
+-    handle.write("
+-")
++    handle.write("\n")
+ 
+ for item in (Path(__file__), out):
+     raw = item.read_bytes()
