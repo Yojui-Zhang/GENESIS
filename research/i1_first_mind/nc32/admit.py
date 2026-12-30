@@ -15,7 +15,7 @@ ck(len(cs)==8 and [c.get('id') for c in cs]==[f'C{i:02}' for i in range(1,9)],'e
 ck(collections.Counter(c.get('category') for c in cs)==dict.fromkeys(CATEGORIES,2),'exact four category groups two each')
 for c in cs:
     ck(obj(c) and set(c)=={'id','category','commands'},'exact case schema')
-    cid=c['id'];cat=c['category'];steps=c.get('commands',[]);symbols=set();calls=[];status_count=collections.Counter();total_run=0;pending_restart=False;qbind=0;restarts=0;preds=0
+    cid=c['id'];cat=c['category'];steps=c.get('commands',[]);symbols=set();saved_names=set();calls=[];status_count=collections.Counter();total_run=0;pending_restart=False;qbind=0;restarts=0;preds=0
     ck(isinstance(steps,list) and 1<=len(steps)<=32,cid+' <=32 commands')
     for k,v in enumerate(steps):
         if not obj(v):ck(False,cid+' invalid command object');continue
@@ -42,6 +42,9 @@ for c in cs:
             s=v['bind_qid'];ck(isinstance(s,str) and bool(re.fullmatch(r'Q[1-9]',s)) and s not in symbols and name=='run' and status=='accepted',key+' bind uniquely earlier actual paid native request');symbols.add(s);qbind+=1
         if pending_restart:ck(name=='open' and status=='accepted',key+' real fresh process starts with checkpoint open');pending_restart=False
         if name in ('save','open') and len(send)>=2:ck(basename(send[1]),key+' basename-only checkpoint')
+        if name=='save' and status=='accepted' and len(send)==2:
+            ck(send[1] not in saved_names,key+' unique formal checkpoint basename for complete original custody');saved_names.add(send[1])
+        if name=='open' and status=='accepted' and len(send)==3:ck(send[1] in saved_names,key+' actual prior admitted save basename')
         if v.get('restart',False):ck(v['restart'] is True and name=='exit' and status=='accepted' and k+1<len(steps),key+' real explicit exit then restart');pending_restart=True;restarts+=1
         elif name=='exit':ck(k==len(steps)-1 and status=='accepted',key+' final actual clean exit')
         if name=='create' and status=='accepted':ck(len(send) in (3,4) and send[1] in IDS,key+' valid legal user identity')
