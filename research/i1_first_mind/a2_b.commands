@@ -1,0 +1,18 @@
+open A
+status
+回想我親身經歷過的事
+告訴我現在的狀況
+查證缺少的依據
+幫我回顧自己的經歷
+ask architecture mainline
+停止目前的目標
+save
+close
+create B
+status
+回想我親身經歷過的事
+teach "回想我親身經歷過的事" STATUS
+回想我親身經歷過的事
+save
+close
+quit

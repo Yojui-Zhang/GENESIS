@@ -1,0 +1,28 @@
+create A
+status
+teach "回想我親身經歷過的事" RECALL
+回想我親身經歷過的事
+teach "告訴我現在的狀況" STATUS
+告訴我現在的狀況
+teach "查證缺少的依據" VERIFY
+teach "說說我最近做過的事情" RECALL
+teach "停止目前的目標" STOP
+幫我回顧自己的經歷
+teach "回想我親身經歷過的事" STATUS
+回想我親身經歷過的事
+correct "告訴我現在的狀況" EXPLAIN
+告訴我現在的狀況
+learn AL12
+learn AL14
+ask architecture mainline
+goal architecture mainline
+budget 1
+查證缺少的依據
+recall
+why
+status
+查證缺少的依據
+說說我最近做過的事情
+save
+close
+quit
