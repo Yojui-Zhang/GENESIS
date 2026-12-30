@@ -1,0 +1,68 @@
+select A
+next
+teach 澄取 0 yes
+teach 澄取 1 no
+next
+next
+teach 澄取 1 no
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+goal latest 澄取 0,1,8
+goal status
+goal clarify
+goal cancel
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+select B
+goal latest 澄取
+select C
+goal status
+select A
+next
+next
+next
+next
+next
+next
+next
+next
+goal latest 澄取 0,1,8,14
+goal status
+goal clarify
+teach 澄取 15 yes
+goal cancel
+teach 澄取 14 yes
+goal latest 澄取 0,1,8,14
+goal resolve
+goal status
+correct 3 no
+goal status
+goal cancel
+next
+next
+quit
