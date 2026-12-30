@@ -1,0 +1,17 @@
+PREREG.md: OK
+evidence.hpp: OK
+source.cpp: OK
+actor.cpp: OK
+cli.cpp: OK
+project_sources.py: OK
+grade_cli.py: OK
+commands.txt: OK
+ACTOR_NOTES.md: OK
+CASE_EXPECTATIONS.md: OK
+SOURCE_NOTES.md: OK
+RUN_FROZEN.sh: OK
+sources/AL12.md: OK
+sources/AL13.md: OK
+sources/AL13C.md: OK
+sources/AL14.md: OK
+sources/PLAN14.md: OK
