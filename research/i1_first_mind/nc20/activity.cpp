@@ -29,6 +29,8 @@ std::string stamp(const IndividualSession& s) {
     // Identity/session and relevant visible resource/goal state are part
     // of the rechecked commitment, not hidden prediction features.
     return "; owner="+s.identity+"; epoch="+s.curiosity.epoch+
+           "; resource_mode="+(s.curiosity.renewable?"renewable":"legacy")+
+           "; total_granted="+std::to_string(s.curiosity.total_granted)+
            "; remaining="+std::to_string(s.curiosity.remaining)+
            "; evidence_order="+std::to_string(s.evidence_order)+
            "; effect_sequence="+std::to_string(s.sequence)+

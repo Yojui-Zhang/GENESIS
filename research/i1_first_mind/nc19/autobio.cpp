@@ -43,8 +43,18 @@ bool valid_question_id(const IndividualSession& s,const std::string& id) {
     const auto prefix=s.identity+":";
     if(id.size()>80||id.rfind(prefix,0)!=0)return false;
     const auto end=id.find(':',prefix.size());
-    if(end==std::string::npos||end+2!=id.size())return false;
-    if(id[end+1]<'1'||id[end+1]>'4'||unsigned(id[end+1]-'0')>s.curiosity.spent)return false;
+    if(end==std::string::npos||end+1>=id.size())return false;
+    const auto suffix=std::string_view(id).substr(end+1);
+    if(suffix.empty()||suffix.size()>2||suffix.front()<'1'||suffix.front()>'9')return false;
+    unsigned serial=0;
+    for(char digit:suffix){
+        if(digit<'0'||digit>'9')return false;
+        serial=serial*10+static_cast<unsigned>(digit-'0');
+    }
+    const unsigned cap=s.curiosity.renewable?16u:4u;
+    if(serial>cap||serial>s.curiosity.spent)return false;
+    // Prior valid epochs may appear in historical summaries, never as
+    // current reply authority; respond still checks only exact pending ID.
     return detail::valid_goal_token(std::string_view(id).substr(prefix.size(),end-prefix.size()));
 }
 bool accepted_action(const std::string& action) {

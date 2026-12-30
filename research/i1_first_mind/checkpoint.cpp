@@ -32,8 +32,9 @@ constexpr std::array<unsigned char,8> old_magic{{'F','M','1','7','C','P','1','\n
 constexpr std::array<unsigned char,8> old_magic2{{'F','M','1','7','C','P','2','\n'}};
 constexpr std::array<unsigned char,8> old_magic3{{'F','M','1','7','C','P','3','\n'}};
 constexpr std::array<unsigned char,8> old_magic4{{'F','M','1','7','C','P','4','\n'}};
-constexpr std::array<unsigned char,8> magic{{'F','M','1','7','C','P','5','\n'}};
-constexpr std::uint32_t schema=5;
+constexpr std::array<unsigned char,8> old_magic5{{'F','M','1','7','C','P','5','\n'}};
+constexpr std::array<unsigned char,8> magic{{'F','M','1','7','C','P','6','\n'}};
+constexpr std::uint32_t schema=6;
 constexpr std::size_t header_size=magic.size()+4+4+SHA256_DIGEST_LENGTH;
 void require(bool value,const char* message) {
     if(!value)throw std::runtime_error(message);
@@ -184,6 +185,7 @@ Bytes encode(const IndividualSession& s) {
     body.flag(s.goal.active);body.flag(s.goal.used);body.str(s.last_reason);
     const auto& c=s.curiosity;
     body.flag(c.enabled);body.u32(c.remaining);body.u32(c.spent);body.u32(c.observation);body.u32(c.serial);
+    body.flag(c.renewable);body.u32(c.total_granted);
     body.str(c.epoch);body.str(c.pending_id);body.str(c.pending_phrase);
     body.u32(static_cast<std::uint32_t>(c.needs.size()));
     for(const auto& n:c.needs){body.str(n.phrase);body.str(n.state);body.u32(n.seen);body.u32(n.last_seen);body.u32(n.first_seen);}
@@ -211,6 +213,7 @@ IndividualSession decode(const Bytes& file,const std::string& expected) {
     require(!std::equal(old_magic2.begin(),old_magic2.end(),file.begin()),"unsupported checkpoint schema 2; no implicit import");
     require(!std::equal(old_magic3.begin(),old_magic3.end(),file.begin()),"unsupported checkpoint schema 3; no implicit import");
     require(!std::equal(old_magic4.begin(),old_magic4.end(),file.begin()),"unsupported checkpoint schema 4; no implicit import");
+    require(!std::equal(old_magic5.begin(),old_magic5.end(),file.begin()),"unsupported checkpoint schema 5; no implicit import");
     require(std::equal(magic.begin(),magic.end(),file.begin()),"checkpoint header invalid");
     Reader head{file,magic.size()};
     require(head.u32()==schema,"unsupported checkpoint schema");
@@ -249,6 +252,7 @@ IndividualSession decode(const Bytes& file,const std::string& expected) {
     s.goal.active=r.flag();s.goal.used=r.flag();s.last_reason=r.str(2048);
     auto& c=s.curiosity;
     c.enabled=r.flag();c.remaining=r.u32();c.spent=r.u32();c.observation=r.u32();c.serial=r.u32();
+    c.renewable=r.flag();c.total_granted=r.u32();
     c.epoch=r.str(64);c.pending_id=r.str(80);c.pending_phrase=r.str(256);
     const auto nn=r.u32();require(nn<=8,"checkpoint unknown-needs count exceeded");
     for(unsigned i=0;i<nn;++i) {
@@ -280,7 +284,7 @@ std::filesystem::path target_path(const std::string& directory,const std::string
     require(valid_identity(id),"invalid checkpoint filename identity");
     const std::filesystem::path dir(directory);
     require(!std::filesystem::is_symlink(dir)&&std::filesystem::is_directory(dir),"checkpoint directory not trusted regular directory");
-    return dir/(id+".fm22");
+    return dir/(id+".fm23");
 }
 void safe_target(const std::string& path) {
     struct stat st{};

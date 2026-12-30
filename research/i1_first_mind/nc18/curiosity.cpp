@@ -17,7 +17,8 @@ void trim_autobiography(IndividualSession&,std::size_t);
 }
 namespace {
 constexpr std::size_t max_needs=8,curiosity_limit=4*1024;
-constexpr unsigned lifetime_limit=4;
+constexpr unsigned lifetime_limit=4,available_limit=4,renewable_total_limit=16;
+static_assert(sizeof(bool)+sizeof(unsigned)<=256,"resource metadata exceeds bounded field payload");
 bool accepted_state(const std::string& state) {
     return state=="unresolved"||state=="pending"||
            state=="declined"||state=="cancelled"||state=="expired";
@@ -50,10 +51,15 @@ namespace detail {
 // It is not an independent source of claims, labels, or future demands.
 bool valid_curiosity(const IndividualSession& s) {
     const auto& c=s.curiosity;
-    if(c.spent>lifetime_limit||c.remaining>lifetime_limit-c.spent||c.serial!=c.spent||
-       c.needs.size()>max_needs||c.logical_bytes()>curiosity_limit)return false;
+    // Renewable grants are conserved exactly: G=S+A. Legacy has no
+    // grant ledger (G=0 sentinel) and retains its original lifetime cap.
+    if(c.serial!=c.spent||c.needs.size()>max_needs||c.logical_bytes()>curiosity_limit)return false;
+    if(c.renewable) {
+        if(c.total_granted>renewable_total_limit||c.spent>c.total_granted||
+           c.remaining>available_limit||c.remaining!=c.total_granted-c.spent)return false;
+    }else if(c.total_granted||c.spent>lifetime_limit||c.remaining>lifetime_limit-c.spent)return false;
     if(c.epoch.empty()) {
-        return !c.enabled&&!c.remaining&&!c.spent&&!c.observation&&
+        return !c.enabled&&!c.remaining&&!c.spent&&!c.total_granted&&!c.observation&&
                c.needs.empty()&&c.pending_id.empty()&&c.pending_phrase.empty();
     }
     if(!valid_goal_token(c.epoch))return false;
@@ -133,10 +139,23 @@ void start_curiosity_session(IndividualSession& s,const std::string& epoch) {
     s=std::move(candidate);
 }
 std::string curiosity_budget(IndividualSession& s,unsigned n) {
-    if(!valid_session(s)||s.curiosity.epoch.empty()||n>lifetime_limit-s.curiosity.spent)return "rejected";
+    if(!valid_session(s)||s.curiosity.epoch.empty()||s.curiosity.renewable||
+       n>lifetime_limit-s.curiosity.spent)return "rejected";
     // Explicit remaining allowance may change within the lifetime cap,
     // but no grant, close, restore or reply ever resets spent or serial.
     s.curiosity.remaining=n;
+    return "accepted";
+}
+std::string grant_curiosity(IndividualSession& s,const std::string& expected_identity,unsigned amount) {
+    const auto& c=s.curiosity;
+    if(!valid_session(s)||expected_identity!=s.identity||c.epoch.empty()||!c.renewable||
+       !amount||amount>available_limit||amount>available_limit-c.remaining||
+       amount>renewable_total_limit-c.total_granted)return "rejected";
+    // All fields are fixed-size and the invariants were checked before
+    // this one explicit whole grant. No partial fill, event wake, refund,
+    // observation, teaching, binding update or activity is implied here.
+    s.curiosity.total_granted+=amount;
+    s.curiosity.remaining+=amount;
     return "accepted";
 }
 std::string curiosity_enable(IndividualSession& s,bool on) {

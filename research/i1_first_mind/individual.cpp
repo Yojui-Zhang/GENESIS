@@ -60,9 +60,9 @@ bool valid_binding_phrase(std::string_view phrase) noexcept {
 bool valid_identity(const std::string& id) {
     return id=="A"||id=="B"||id=="test";
 }
-IndividualSession create_individual(const std::string& id) {
+IndividualSession create_individual(const std::string& id,bool renewable) {
     if(!valid_identity(id))throw std::runtime_error("invalid individual identity");
-    IndividualSession out{};out.identity=id;return out;
+    IndividualSession out{};out.identity=id;out.curiosity.renewable=renewable;return out;
 }
 std::size_t IndividualSession::logical_bytes() const {
     // Logical payload, not allocator capacity, RSS, or transient copies.

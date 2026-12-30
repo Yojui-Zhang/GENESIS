@@ -17,6 +17,7 @@ struct Goal {std::string scope,key; unsigned budget=0; bool active=false,used=fa
 struct UnknownNeed {std::string phrase,state; unsigned seen=0,last_seen=0,first_seen=0;};
 struct CuriosityState {
  bool enabled=false; unsigned remaining=0,spent=0,observation=0,serial=0;
+ bool renewable=false; unsigned total_granted=0;
  std::string epoch,pending_id,pending_phrase;
  std::vector<UnknownNeed> needs;
  std::size_t logical_bytes() const;
@@ -58,7 +59,7 @@ std::string memory_victim(const IndividualSession&);
 bool memory_can_learn(const IndividualSession&,const std::string&);
 std::string memory_policy_name(MemoryPolicy);
 bool valid_identity(const std::string&);
-IndividualSession create_individual(const std::string& id);
+IndividualSession create_individual(const std::string& id,bool renewable=false);
 // Transactional ordinary local file only; no external lookup or recovery logs.
 void save_checkpoint(const std::string& directory,const IndividualSession&);
 IndividualSession load_checkpoint(const std::string& directory,const std::string& id);
@@ -76,6 +77,8 @@ LearningDecision request_existing(IndividualSession&,const std::string& phrase);
 // Epoch is caller-provided unique open/session token; old pending authority expires, no auto action.
 void start_curiosity_session(IndividualSession&,const std::string& epoch);
 std::string curiosity_budget(IndividualSession&,unsigned n);
+// Explicit operator-only resource transfer, no learned or autonomous grant.
+std::string grant_curiosity(IndividualSession&,const std::string& expected_identity,unsigned amount);
 std::string curiosity_enable(IndividualSession&,bool on);
 LearningDecision encounter(IndividualSession&,const std::string& phrase,LearningPolicy policy);
 std::string respond(IndividualSession&,const std::string& question_id,const std::string& response,Op op=Op::STATUS);
