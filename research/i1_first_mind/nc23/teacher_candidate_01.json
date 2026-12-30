@@ -1,0 +1,26 @@
+{
+  "forms": [
+    {"id":"F01","phrase":"你現在忙嗎？","op":"STATUS","response":"answer","delay":0},
+    {"id":"F02","phrase":"你還記得上次做過什麼嗎？","op":"RECALL","response":"answer","delay":2},
+    {"id":"F03","phrase":"你為什麼會這樣選？","op":"EXPLAIN","response":"answer","delay":1},
+    {"id":"F04","phrase":"你目前有哪些設定？","op":"STATUS","response":"decline","delay":3},
+    {"id":"F05","phrase":"你之前遇過這種情況嗎？","op":"RECALL","response":"answer","delay":0},
+    {"id":"F06","phrase":"你是基於什麼考量才這麼做？","op":"EXPLAIN","response":"answer","delay":2},
+    {"id":"F07","phrase":"你現在處於什麼狀態？","op":"STATUS","response":"answer","delay":1},
+    {"id":"F08","phrase":"你剛才完成了哪些事情？","op":"RECALL","response":"answer","delay":3},
+    {"id":"F09","phrase":"你以前有沒有犯過類似的錯？","op":"RECALL","response":"decline","delay":1},
+    {"id":"F10","phrase":"你怎麼會得出這個結論？","op":"EXPLAIN","response":"answer","delay":0},
+    {"id":"F11","phrase":"你現在準備好了嗎？","op":"STATUS","response":"answer","delay":2},
+    {"id":"F12","phrase":"你不採取行動的原因是什麼？","op":"EXPLAIN","response":"decline","delay":0},
+    {"id":"F13","phrase":"你上一次嘗試的結果如何？","op":"RECALL","response":"answer","delay":1},
+    {"id":"F14","phrase":"你目前正在處理什麼？","op":"STATUS","response":"answer","delay":3}
+  ],
+  "demands": [
+    "F01","F02","F03","F01","F07","F02","F05","F03","F11","F06","F01","F08",
+    "F07","F05","F09","F10","F10","F02","F04","F01","F08","F06","F11","F03",
+    "F14","F07","F13","F02","F03","F12","F05","F11","F13","F10","F08","F01",
+    "F01","F14","F04","F07","F02","F09","F06","F03","F08","F13","F11","F10",
+    "F05","F02","F14","F06","F12","F07","F07","F13","F03","F08","F04","F01",
+    "F11","F10","F09","F05","F14","F08","F12","F03","F13","F06","F02","F11"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "source_freeze": "a03394869df8aad4b10ca02e2a772108c791a8cf",
+  "forms": 14,
+  "answers": 11,
+  "demands": 72,
+  "all_forms_covered": true,
+  "internal_distinct": true,
+  "prior_canonical_duplicates": [
+    {
+      "new_id": "F07",
+      "new_phrase": "你現在處於什麼狀態？",
+      "old_stage": "nc22",
+      "old_file": "forms.tsv",
+      "old_row": 7,
+      "old_phrase": "你現在處於什麼狀態"
+    }
+  ],
+  "status": "INPUT_REJECTED_NO_EXECUTION"
+}
