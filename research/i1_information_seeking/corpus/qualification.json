@@ -1,0 +1,22 @@
+{
+  "clean_bytes": 932753,
+  "cross_families": 9,
+  "docs": 98,
+  "eligible": true,
+  "exclusions": {
+    "same_sha_or_family": 1,
+    "sensitive_pattern": 1
+  },
+  "other_target_families": 36,
+  "raw_link_rows": 218,
+  "result": "SOURCE_QUALIFIED",
+  "source": "8e216297d7736b065371602a444f202473611ea9",
+  "source_bytes": 1023656,
+  "split_counts": {
+    "cross": 30,
+    "dev": 67,
+    "same": 23
+  },
+  "tasks": 120,
+  "unique_targets": 45
+}
