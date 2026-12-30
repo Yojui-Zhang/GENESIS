@@ -11,6 +11,8 @@ namespace fm17 {
 namespace detail {
 bool valid_binding_phrase(std::string_view) noexcept;
 bool valid_goal_token(std::string_view) noexcept;
+bool valid_autobiography(const IndividualSession&);
+void trim_autobiography(IndividualSession&,std::size_t);
 }
 namespace {
 constexpr std::size_t max_needs=8,curiosity_limit=4*1024;
@@ -80,6 +82,7 @@ void expire_curiosity_pending(IndividualSession& s) {
     auto* need=find_need(c,c.pending_phrase);
     if(!need||need->state!="pending")throw std::runtime_error("invalid pending learning need");
     need->state="expired";
+    expire_learning_question(s,c.pending_id);
     c.pending_id.clear();
     c.pending_phrase.clear();
 }
@@ -87,7 +90,7 @@ void expire_curiosity_pending(IndividualSession& s) {
 namespace {
 bool valid_session(const IndividualSession& s) {
     return valid_identity(s.identity)&&!s.pending&&s.logical_bytes()<=PRIVATE_LIMIT&&
-           detail::valid_curiosity(s);
+           detail::valid_curiosity(s)&&detail::valid_autobiography(s);
 }
 }
 void start_curiosity_session(IndividualSession& s,const std::string& epoch) {
@@ -96,6 +99,7 @@ void start_curiosity_session(IndividualSession& s,const std::string& epoch) {
     auto candidate=s;
     detail::expire_curiosity_pending(candidate);
     candidate.curiosity.epoch=epoch;
+    detail::trim_autobiography(candidate,0);
     if(!valid_session(candidate))throw std::runtime_error("curiosity session exceeds private bounds");
     s=std::move(candidate);
 }
@@ -114,6 +118,7 @@ std::string curiosity_enable(IndividualSession& s,bool on) {
         auto* n=find_need(c,c.pending_phrase);
         if(!n||n->state!="pending")return "rejected";
         n->state="cancelled";
+        record_response(candidate,c.pending_id,"cancel","");
         c.pending_id.clear();c.pending_phrase.clear();
     }
     c.enabled=on;
@@ -141,8 +146,11 @@ LearningDecision encounter(IndividualSession& s,const std::string& phrase,Learni
     ++c.observation;++n->seen;n->last_seen=c.observation;
     const unsigned seen=n->seen;
     const auto commit=[&](const char* action,const char* reason,const std::string& id=std::string{}) {
+        detail::trim_autobiography(candidate,0);
         if(!valid_session(candidate))return reject("learning state capacity exceeded; no change");
         auto result=decision(action,reason,phrase,seen,before,c.remaining,id);
+        record_learning(candidate,result);
+        if(!valid_session(candidate))return reject("learning summary state invalid; no change");
         s=std::move(candidate);return result;
     };
     if(!c.pending_id.empty())
@@ -185,7 +193,9 @@ std::string respond(IndividualSession& s,const std::string& id,const std::string
         if(taught==needs.end())return "rejected";
         needs.erase(taught); // resolved binding no longer occupies an unknown-needs slot
     }else n->state=response=="decline"?"declined":"cancelled";
+    record_response(candidate,id,response,response=="answer"?op_name(op):std::string{});
     candidate.curiosity.pending_id.clear();candidate.curiosity.pending_phrase.clear();
+    detail::trim_autobiography(candidate,0);
     if(!valid_session(candidate))return "rejected";
     s=std::move(candidate);return "accepted";
 }

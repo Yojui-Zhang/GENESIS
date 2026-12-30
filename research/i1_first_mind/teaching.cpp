@@ -8,6 +8,7 @@
 #include <utility>
 
 namespace fm17 {
+namespace detail { void trim_autobiography(IndividualSession&,std::size_t); }
 namespace {
 constexpr std::size_t phrase_limit=256,reason_limit=2048;
 // Exact byte identity; validation only, never lowercase, trim, segment,
@@ -100,7 +101,12 @@ std::string acquired_detail(const nc15::Evidence& e,const nc15::BeliefView& befo
 }
 void finish_reason(IndividualSession& candidate,const std::string& reason){
     candidate.last_reason=safe_reason(reason,"actual operation outcome; detailed reason outside private bound");
+    detail::trim_autobiography(candidate,0);
     if(candidate.logical_bytes()>PRIVATE_LIMIT)throw std::runtime_error("private session capacity exceeded");
+}
+void remember_effect(IndividualSession& candidate,const std::string& name,const std::string& text){
+    detail::trim_autobiography(candidate,sizeof(Experience)+name.size()+1+std::string("confirmed").size()+1+text.size()+1);
+    remember(candidate,name,"confirmed",text);
 }
 // Failure after verified dispatch may consume budget, but never changes
 // a belief or manufactures a successful own receipt. Keep bounded reason
@@ -135,11 +141,20 @@ std::string teach(IndividualSession& s,const std::string& phrase,Op op,bool corr
     if(existing!=s.bindings.end()){
         if(existing->op==op)return "unchanged";
         if(!correction)return "conflict";
-        // Replacing an enum does not add payload or an experience.
-        existing->op=op;return "accepted";
+        // The exact correction is a learning summary, not a confirmed
+        // source/world effect. New mapping has its own fresh use counters.
+        auto next=s;const auto position=static_cast<std::size_t>(existing-s.bindings.begin());
+        const auto old=next.bindings[position].op;
+        next.bindings[position].op=op;
+        next.bindings[position].uses=0;next.bindings[position].successes=0;next.bindings[position].unresolved=0;
+        record_correction(next,phrase,old,op);
+        detail::trim_autobiography(next,0);
+        if(next.logical_bytes()>PRIVATE_LIMIT)return "rejected";
+        s=std::move(next);return "accepted";
     }
     if(correction||s.bindings.size()>=MAX_BINDINGS)return "rejected";
     auto candidate=s;candidate.bindings.push_back({phrase,op});
+    detail::trim_autobiography(candidate,0);
     if(candidate.logical_bytes()>PRIVATE_LIMIT)return "rejected";
     s=std::move(candidate);return "accepted";
 }
@@ -166,7 +181,7 @@ Receipt learn_source(IndividualSession& s,const std::string& directory,const std
         const auto after=candidate.belief.believe(e.effective_scope,e.claim_key);
         const auto detail=acquired_detail(e,before,after,id);
         finish_reason(candidate,detail);
-        remember(candidate,name,"confirmed",detail);
+        remember_effect(candidate,name,detail);
         if(candidate.logical_bytes()>PRIVATE_LIMIT)throw std::runtime_error("private session capacity exceeded");
         auto r=receipt("accepted",name,detail,true);r.source_id=id;views(r,before,after);
         s=std::move(candidate);return r;
@@ -189,20 +204,26 @@ Receipt execute(IndividualSession& s,Op op,const std::string& directory,const Co
     }
     if(op==Op::RECALL){
         const auto last=std::find_if(s.experiences.rbegin(),s.experiences.rend(),[](const Experience& e){return e.outcome=="confirmed";});
-        if(last==s.experiences.rend())return receipt("unknown",name,"no confirmed own experience");
+        if(last==s.experiences.rend()){
+            const auto learning=recall_learning(s);
+            if(learning.empty())return receipt("unknown",name,"no confirmed own experience or retained learning summary");
+            return receipt("accepted",name,"actual own learning summary (not confirmed effect): "+learning);
+        }
         return receipt("accepted",name,"sequence="+std::to_string(last->sequence)+"; operation="+last->operation+
                        "; outcome="+last->outcome+"; detail="+last->detail);
     }
     if(op==Op::EXPLAIN){
-        if(s.last_reason.empty())return receipt("unknown",name,"no recorded own decision reason");
-        auto r=receipt("accepted",name,s.last_reason);goal_view(r,s);return r;
+        const auto reason=s.last_reason.empty()?explain_learning(s):s.last_reason;
+        if(reason.empty())return receipt("unknown",name,"no recorded own effect or learning reason");
+        auto r=receipt("accepted",name,s.last_reason.empty()?"actual own learning reason (not confirmed effect): "+reason:reason);
+        goal_view(r,s);return r;
     }
     if(op==Op::STOP){
         if(!s.goal.active||!has_effect_room(s))return receipt("rejected",name,"no active goal or private experience capacity reached");
         auto candidate=s;candidate.goal.active=false;
         const std::string detail="stopped active goal "+s.goal.scope+"/"+s.goal.key+"; no source operation";
         try{
-            finish_reason(candidate,detail);remember(candidate,name,"confirmed",detail);
+            finish_reason(candidate,detail);remember_effect(candidate,name,detail);
             if(candidate.logical_bytes()>PRIVATE_LIMIT)throw std::runtime_error("private session capacity exceeded");
             auto r=receipt("accepted",name,detail,true);goal_view(r,candidate);s=std::move(candidate);return r;
         }catch(const std::exception&){return receipt("rejected",name,"stop effect not committed within private state bound");}
@@ -246,7 +267,7 @@ Receipt execute(IndividualSession& s,Op op,const std::string& directory,const Co
         const auto after=candidate.belief.believe(candidate.goal.scope,candidate.goal.key);
         const auto detail=acquired_detail(e,before,after,b.id);
         finish_reason(candidate,d.need.status+": "+d.reason+"; "+detail);
-        remember(candidate,name,"confirmed",detail);
+        remember_effect(candidate,name,detail);
         if(candidate.logical_bytes()>PRIVATE_LIMIT)throw std::runtime_error("private session capacity exceeded");
         auto r=receipt("accepted",name,detail,true);r.handle=d.handle;r.source_id=b.id;r.cost=cost;views(r,before,after);
         s=std::move(candidate);return r;

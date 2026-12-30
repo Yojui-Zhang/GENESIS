@@ -1,4 +1,5 @@
-// NC18 same unified local individual CLI with bounded teaching requests.
+// NC19 same unified local individual CLI: teaching, autobiographical
+// summaries, prospective capability predictions, actual outcome counters.
 // Exact learned phrases only; all
 // actions invoke the shared in-session functional lane, with no old CLI
 // chaining, external network/model, free path command or restore replay.
@@ -191,6 +192,62 @@ void learning_json(const LearningDecision& d) {
     std::cout<<",\"seen\":"<<d.seen<<",\"budget_before\":"<<d.budget_before
              <<",\"budget_after\":"<<d.budget_after<<'}';
 }
+constexpr std::array<Op,5> all_ops{Op::STATUS,Op::RECALL,Op::EXPLAIN,Op::VERIFY,Op::STOP};
+void summary_json(const LearningSummary& x) {
+    std::cout<<"{\"serial\":"<<x.serial<<",\"cost\":"<<x.cost;
+    field("phrase",x.phrase);
+    field("question_id",x.question_id,true);
+    field("action",x.action);
+    field("response",x.response,true);
+    field("old_op",x.old_op,true);
+    field("new_op",x.new_op,true);
+    field("reason",x.reason);
+    std::cout<<'}';
+}
+void function_json(Op op,const FunctionHistory& h) {
+    std::cout<<"{\"op\":";
+    text(op_name(op));
+    std::cout<<",\"attempts\":"<<h.attempts<<",\"successes\":"<<h.successes
+             <<",\"unresolved\":"<<h.unresolved<<",\"rejected\":"<<h.rejected;
+    field("last",h.last,true);
+    std::cout<<'}';
+}
+void autobiography_json(const Autobiography& a) {
+    std::cout<<"{\"serial\":"<<a.serial<<",\"dropped\":"<<a.dropped
+             <<",\"logical_bytes\":"<<a.logical_bytes()<<",\"summary_count\":"<<a.summaries.size()
+             <<",\"summaries\":[";
+    for(std::size_t i=0;i<a.summaries.size();++i) {
+        if(i)std::cout<<',';
+        summary_json(a.summaries[i]);
+    }
+    std::cout<<"],\"functions\":[";
+    for(std::size_t i=0;i<all_ops.size();++i) {
+        if(i)std::cout<<',';
+        function_json(all_ops[i],a.functions[i]);
+    }
+    std::cout<<"]}";
+}
+void capability_json(const Capability& c) {
+    std::cout<<"{\"known\":"<<boolean(c.known)<<",\"previously_succeeded\":"<<boolean(c.previously_succeeded)
+             <<",\"previously_unresolved\":"<<boolean(c.previously_unresolved);
+    field("prerequisite",c.prerequisite);
+    field("history",c.history);
+    field("reason",c.reason);
+    std::cout<<",\"predictions\":{";
+    for(std::size_t i=0;i<c.predictions.size();++i) {
+        if(i)std::cout<<',';
+        std::cout<<"\"B"<<i<<"\":";
+        text(c.predictions[i]);
+    }
+    std::cout<<"}}";
+}
+void experience_json(const Experience& e) {
+    std::cout<<"{\"sequence\":"<<e.sequence;
+    field("operation",e.operation);
+    field("outcome",e.outcome);
+    field("detail",e.detail);
+    std::cout<<'}';
+}
 void state_fields(const IndividualSession& s) {
     field("identity",s.identity);
     std::cout<<",\"sequence\":"<<s.sequence<<",\"evidence_order\":"<<s.evidence_order
@@ -202,17 +259,13 @@ void state_fields(const IndividualSession& s) {
         std::cout<<"{\"phrase\":";
         text(b.phrase);
         field("op",op_name(b.op));
-        std::cout<<'}';
+        std::cout<<",\"uses\":"<<b.uses<<",\"successes\":"<<b.successes
+                 <<",\"unresolved\":"<<b.unresolved<<'}';
     }
     std::cout<<"],\"experience_count\":"<<s.experiences.size()<<",\"experiences\":[";
     for(std::size_t i=0;i<s.experiences.size();++i) {
         if(i)std::cout<<',';
-        const auto& e=s.experiences[i];
-        std::cout<<"{\"sequence\":"<<e.sequence;
-        field("operation",e.operation);
-        field("outcome",e.outcome);
-        field("detail",e.detail);
-        std::cout<<'}';
+        experience_json(s.experiences[i]);
     }
     std::cout<<"],\"goal\":";
     goal_json(s.goal);
@@ -221,16 +274,86 @@ void state_fields(const IndividualSession& s) {
     records(s.belief.inspected());
     std::cout<<",\"curiosity\":";
     curiosity_json(s.curiosity);
+    std::cout<<",\"self_logical_bytes\":"<<s.autobiography.logical_bytes()+3*sizeof(unsigned)*s.bindings.size()
+             <<",\"autobiography\":";
+    autobiography_json(s.autobiography);
 }
 void closed_state(const IndividualSession& s) {
     std::cout<<",\"closed_state\":{\"open\":false";
     state_fields(s);
     std::cout<<'}';
 }
+const char* op_zh(Op op) noexcept {
+    switch(op) {
+        case Op::STATUS:return "狀態";
+        case Op::RECALL:return "回憶";
+        case Op::EXPLAIN:return "解釋";
+        case Op::VERIFY:return "查證";
+        case Op::STOP:return "停止目標";
+    }
+    return "未知功能";
+}
+const char* status_zh(std::string_view s) noexcept {
+    if(s=="accepted")return "已接受";
+    if(s=="unknown"||s=="UNKNOWN")return "未知";
+    if(s=="rejected")return "拒絕";
+    if(s=="failed")return "失敗";
+    if(s=="abstained")return "保留不確定";
+    if(s=="conflict")return "衝突";
+    if(s=="supported")return "有依據";
+    if(s=="out_of_scope")return "範圍不符";
+    if(s=="unchanged")return "未變更";
+    if(s=="SUCCESS")return "預計可用";
+    if(s=="UNAVAILABLE")return "前提不足";
+    return "未確認";
+}
+const char* kind_zh(std::string_view s) noexcept {
+    if(s=="create")return "建立個體";
+    if(s=="open")return "開啟個體";
+    if(s=="close")return "關閉個體";
+    if(s=="quit")return "結束";
+    if(s=="save")return "保存";
+    if(s=="prediction")return "執行前預測";
+    if(s=="ask")return "輸入語句";
+    if(s=="teach"||s=="correct")return "語句教導";
+    if(s=="answer")return "回答教學";
+    if(s=="decline"||s=="cancel")return "拒答／取消";
+    if(s=="experience")return "自傳紀錄";
+    if(s=="learned")return "已學綁定";
+    if(s=="capability"||s=="predict")return "能力查閱";
+    if(s=="curiosity"||s=="pending")return "主動教學";
+    if(s=="commit")return "取得前提交";
+    if(s=="recall")return "回憶";
+    if(s=="why")return "解釋";
+    if(s=="status")return "狀態";
+    if(s=="goal"||s=="budget")return "目標設定";
+    if(s=="learn")return "來源取得";
+    if(s=="auto")return "自主查證";
+    if(s=="stop")return "停止目標";
+    if(s=="help")return "操作說明";
+    return "操作";
+}
+std::string prediction_description(Op op,const Capability& c) {
+    std::string out=op_zh(op);
+    for(std::size_t i=0;i<c.predictions.size();++i) {
+        out+=" B"+std::to_string(i)+":"+status_zh(c.predictions[i]);
+    }
+    return out;
+}
 class Console {
     const std::string sources_,checkpoints_;
+    const bool human_;
     std::optional<IndividualSession> active_;
-    void head(const char* kind,const std::string& status) const {
+    void human_line(const char* kind,const std::string& status,std::string_view detail) const {
+        if(!human_)return;
+        std::cerr<<"["<<(active_?active_->identity:"未開啟")<<"] "<<kind_zh(kind)<<"："<<status_zh(status);
+        if(!detail.empty())std::cerr<<"｜"<<detail;
+        if(active_)std::cerr<<"（綁定 "<<active_->bindings.size()<<"、已確認經驗 "<<active_->experiences.size()
+                            <<"、教學餘額 "<<active_->curiosity.remaining<<"）";
+        std::cerr<<'\n'<<std::flush;
+    }
+    void head(const char* kind,const std::string& status,std::string_view detail={}) const {
+        human_line(kind,status,detail);
         std::cout<<"{\"kind\":";
         text(kind);
         field("status",status);
@@ -239,7 +362,7 @@ class Console {
         else std::cout<<",\"identity\":null,\"sequence\":null,\"evidence_order\":null,\"logical_bytes\":null";
     }
     void reject(const char* kind,const char* reason) const {
-        head(kind,"rejected");
+        head(kind,"rejected",reason);
         field("reason",reason);
         std::cout<<"}\n";
     }
@@ -265,11 +388,27 @@ class Console {
     void execute_op(const char* kind,Op op,std::string_view phrase={},const char* mode="direct",
                     const LearningDecision* learning=nullptr) {
         if(!require_active(kind))return;
+        // The explicit named function is known; this is not a prediction
+        // for an unbound phrase. Commit ALL four prospective predictions
+        // with the current own state before the single actual dispatch.
+        const auto prospective=fm17::predict(*active_,op,true);
+        head("prediction","accepted",prediction_description(op,prospective));
+        field("trigger",kind);
+        field("input_mode",mode);
+        field("phrase",phrase,true);
+        field("op",op_name(op));
+        std::cout<<",\"capability\":";
+        capability_json(prospective);
+        std::cout<<",\"dispatched\":false,\"receipt\":null}\n"<<std::flush;
+        if(!std::cout)return; // no execution without a committed prediction
         const auto r=execute(*active_,op,sources_,
             [&](const InquiryDecision& d,const BeliefView& b,unsigned budget) {
                 return commit(kind,phrase,d,b,budget);
             });
-        head(kind,r.status);
+        // Exactly one actual receipt updates the self-model; never call
+        // execute again to obtain a prediction, history or explanation.
+        record_outcome(*active_,op,std::string(phrase),r);
+        head(kind,r.status,std::string(op_zh(op))+"："+r.detail);
         field("input_mode",mode);
         field("phrase",phrase,true);
         std::cout<<",\"dispatched\":true,\"receipt\":";
@@ -281,7 +420,8 @@ class Console {
         std::cout<<"}\n";
     }
 public:
-    Console(const std::string& sources,const std::string& checkpoints):sources_(sources),checkpoints_(checkpoints){}
+    Console(const std::string& sources,const std::string& checkpoints,bool human):
+        sources_(sources),checkpoints_(checkpoints),human_(human){}
     void syntax() const {reject("error","command_syntax");}
     void create(const std::string& id) {
         if(active_||!identity(id)||!valid_identity(id)){reject("create","close_or_valid_identity_required");return;}
@@ -339,7 +479,7 @@ public:
     }
     void learned(const std::string& phrase,const char* mode) {
         if(!require_active("ask"))return;
-        const auto d=encounter(*active_,phrase,LearningPolicy::RESERVE);
+        const auto d=encounter(*active_,phrase,LearningPolicy::FIRST);
         if(d.action=="EXECUTE_KNOWN") {
             Op op{};
             if(lookup(*active_,phrase,op)) {
@@ -350,7 +490,10 @@ public:
             field("reason","known_binding_mismatch");
         } else if(d.action=="REQUEST_TEACHING"||d.action=="DEFER"||
                   d.action=="RETAIN_UNKNOWN"||d.action=="STOP") {
-            head("ask","unknown");
+            const auto detail=d.action=="REQUEST_TEACHING"?
+                std::string("需要教學，請回覆 answer ")+d.question_id+" OP，或 decline。":
+                std::string("未執行功能：")+d.reason;
+            head("ask","unknown",detail);
         } else {
             head("ask","rejected");
             field("reason","invalid_learning_action");
@@ -384,17 +527,71 @@ public:
     void respond_question(const std::string& id,const std::string& action,Op op=Op::STATUS) {
         if(!require_active(action.c_str()))return;
         const auto result=respond(*active_,id,action,op);
-        head(action.c_str(),result);
+        head(action.c_str(),result,result=="accepted"&&action=="answer"?
+             "已建立精確綁定，未回頭執行功能":"未執行原語句");
         field("question_id",id);
         field("op",action=="answer"?op_name(op):std::string{},true);
         // A response can update only the binding/question state. It must
         // not dispatch the phrase, execute the operation, or fake a receipt.
         std::cout<<",\"dispatched\":false,\"receipt\":null}\n";
     }
+    void experience_report(bool last) const {
+        if(!require_active("experience"))return;
+        const auto latest=recall_learning(*active_);
+        const auto explanation=explain_learning(*active_);
+        head("experience","accepted",latest.empty()?"尚無教學摘要":latest);
+        field("selection",last?"last":"all");
+        field("learning_recall",latest,true);
+        field("learning_explain",explanation,true);
+        std::cout<<",\"last_learning\":";
+        if(active_->autobiography.summaries.empty())std::cout<<"null";
+        else summary_json(active_->autobiography.summaries.back());
+        std::cout<<",\"last_confirmed_effect\":";
+        if(active_->experiences.empty())std::cout<<"null";
+        else experience_json(active_->experiences.back());
+        std::cout<<",\"dispatched\":false,\"receipt\":null}\n";
+    }
+    void learned_list() const {
+        if(!require_active("learned"))return;
+        head("learned","accepted","精確語句對應與實際使用次數");
+        std::cout<<",\"binding_count\":"<<active_->bindings.size()
+                 <<",\"dispatched\":false,\"receipt\":null}\n";
+    }
+    bool has_binding(Op op) const {
+        for(const auto& b:active_->bindings)if(b.op==op)return true;
+        return false;
+    }
+    void capability_report(std::optional<Op> only) const {
+        if(!require_active("capability"))return;
+        head("capability","accepted",only?op_zh(*only):"五項既有功能的目前前提與自身回執");
+        std::cout<<",\"capabilities\":[";
+        bool first=true;
+        for(const auto op:all_ops) {
+            if(only&&op!=*only)continue;
+            const auto c=fm17::predict(*active_,op,true);
+            if(!first)std::cout<<',';
+            first=false;
+            std::cout<<"{\"op\":";
+            text(op_name(op));
+            std::cout<<",\"has_binding\":"<<boolean(has_binding(op))<<",\"capability\":";
+            capability_json(c);
+            std::cout<<'}';
+        }
+        std::cout<<"],\"dispatched\":false,\"receipt\":null}\n";
+    }
+    void predict_only(Op op) const {
+        if(!require_active("predict"))return;
+        const auto c=fm17::predict(*active_,op,true);
+        head("predict","accepted",prediction_description(op,c));
+        field("op",op_name(op));
+        std::cout<<",\"has_binding\":"<<boolean(has_binding(op))<<",\"capability\":";
+        capability_json(c);
+        std::cout<<",\"dispatched\":false,\"receipt\":null}\n";
+    }
     void ask(const std::string& scope,const std::string& key) {
         if(!require_active("ask"))return;
         const auto b=active_->belief.believe(scope,key);
-        head("ask",b.status);
+        head("ask",b.status,b.value.empty()?b.reason:b.value);
         field("input_mode","direct");
         field("scope",scope);
         field("key",key);
@@ -467,7 +664,8 @@ public:
                    "\"recall\",\"why\",\"learn <source-id>\",\"goal <scope> <key>\","
                    "\"budget 0|1\",\"auto\",\"stop\",\"curiosity budget 0..4\",\"curiosity on\","
                    "\"curiosity off\",\"pending\",\"answer <question-id> OP\",\"decline <question-id>\","
-                   "\"cancel <question-id>\",\"save\",\"close\",\"help\",\"quit\"],"
+                   "\"cancel <question-id>\",\"experience [last]\",\"learned\",\"capability [OP]\","
+                   "\"predict OP\",\"save\",\"close\",\"help\",\"quit\"],"
                    "\"operations\":[\"STATUS\",\"RECALL\",\"EXPLAIN\",\"VERIFY\",\"STOP\"]}\n";
     }
 };
@@ -475,14 +673,28 @@ bool directory(const char* path) {
     std::error_code ec;
     return fs::is_directory(fs::symlink_status(fs::path(path),ec))&&!ec;
 }
-int fail(const char* what){std::cerr<<"NC18_INVALID: "<<what<<'\n';return 1;}
+int fail(const char* what){std::cerr<<"NC19_INVALID: "<<what<<'\n';return 1;}
 } // namespace
 int main(int argc,char** argv) {
-    if(argc!=3||!directory(argv[1])||!directory(argv[2]))return fail("expected trusted sources and dedicated checkpoint directories");
-    // Live operator receives every complete JSONL response without
-    // waiting for a pipe to fill, including dynamically created IDs.
+    const char* sources=nullptr;
+    const char* checkpoints=nullptr;
+    bool human=false;
+    if(argc==3) {
+        sources=argv[1];checkpoints=argv[2];
+    } else if(argc==4) {
+        const std::string_view first=argv[1],last=argv[3];
+        if(first=="--human"||first=="--json") {
+            human=first=="--human";sources=argv[2];checkpoints=argv[3];
+        } else if(last=="--human"||last=="--json") {
+            human=last=="--human";sources=argv[1];checkpoints=argv[2];
+        }
+    }
+    if(!sources||!checkpoints||!directory(sources)||!directory(checkpoints))
+        return fail("expected trusted sources and dedicated checkpoint directories [--human|--json]");
+    // The structured stream is identical in both modes; only human mode
+    // adds concise Traditional Chinese diagnostics on stderr.
     std::cout<<std::unitbuf;
-    Console c(argv[1],argv[2]);
+    Console c(sources,checkpoints,human);
     char line[1024];
     while(true) {
         if(!std::cin.getline(line,sizeof line)) {
@@ -560,6 +772,23 @@ int main(int argc,char** argv) {
         } else if(keyword=="pending") {
             if(!tail.empty())c.syntax();
             else c.pending_question();
+        } else if(keyword=="experience") {
+            if(tail.empty()||tail=="last")c.experience_report(tail=="last");
+            else c.syntax();
+        } else if(keyword=="learned") {
+            if(tail.empty())c.learned_list();
+            else c.syntax();
+        } else if(keyword=="capability") {
+            if(tail.empty())c.capability_report(std::nullopt);
+            else {
+                Op op{};
+                if(parse_op(std::string(tail),op))c.capability_report(op);
+                else c.syntax();
+            }
+        } else if(keyword=="predict") {
+            Op op{};
+            if(parse_op(std::string(tail),op))c.predict_only(op);
+            else c.syntax();
         } else if(keyword=="status"||keyword=="recall"||keyword=="why"||keyword=="auto"||
                   keyword=="stop"||keyword=="save"||keyword=="close"||keyword=="help"||keyword=="quit") {
             if(!tail.empty())c.syntax();

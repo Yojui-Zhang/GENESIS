@@ -5,6 +5,7 @@
 
 namespace fm17 {
 namespace detail {
+void trim_autobiography(IndividualSession&,std::size_t);
 // Strict scalar UTF-8. Newline/tab are allowed only in explicitly
 // multiline receipt/provenance text, not in a learned phrase or token.
 bool valid_text(std::string_view text,std::size_t limit,bool multiline,bool empty_ok) noexcept {
@@ -52,7 +53,8 @@ std::size_t IndividualSession::logical_bytes() const {
     // Logical payload, not allocator capacity, RSS, or transient copies.
     // The embedded Actor object is already included in sizeof(*this).
     std::size_t bytes=sizeof(*this)+belief.logical_bytes()-sizeof(nc15::Actor)
-                     +curiosity.logical_bytes()-sizeof(CuriosityState);
+                     +curiosity.logical_bytes()-sizeof(CuriosityState)
+                     +autobiography.logical_bytes()-sizeof(Autobiography);
     for(const auto* text:{&identity,&goal.scope,&goal.key,&last_reason})bytes+=text->size()+1;
     for(const auto& b:bindings)bytes+=sizeof(Binding)+b.phrase.size()+1;
     for(const auto& e:experiences)
@@ -67,12 +69,15 @@ void remember(IndividualSession& individual,const std::string& operation,
        !detail::valid_text(outcome,64,false,false)||
        !detail::valid_text(detail_text,2048,true,true))
         throw std::runtime_error("confirmed experience invalid or capacity exhausted");
-    const auto current=individual.logical_bytes();
     const auto additional=sizeof(Experience)+operation.size()+1+outcome.size()+1+detail_text.size()+1;
+    auto candidate=individual;
+    detail::trim_autobiography(candidate,additional);
+    const auto current=candidate.logical_bytes();
     if(current>PRIVATE_LIMIT||additional>PRIVATE_LIMIT-current)
         throw std::runtime_error("confirmed experience exceeds private bound");
-    Experience record{individual.sequence+1,operation,outcome,detail_text};
-    individual.experiences.push_back(std::move(record));
-    ++individual.sequence;
+    Experience record{candidate.sequence+1,operation,outcome,detail_text};
+    candidate.experiences.push_back(std::move(record));
+    ++candidate.sequence;
+    individual=std::move(candidate);
 }
 }
