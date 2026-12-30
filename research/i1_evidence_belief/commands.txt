@@ -1,0 +1,32 @@
+status
+inspect
+ask architecture mainline
+learn AL12
+believe architecture mainline
+believe world mainline
+believe architecture missing_claim
+learn AL13
+believe architecture mainline
+review architecture mainline AL-1.2
+learn AL13C
+believe architecture mainline
+history architecture mainline
+learn AL14
+why architecture mainline
+review architecture mainline AL-1.3
+review architecture mainline AL-1.2
+learn PLAN14
+believe research_plan first_mind_sequence
+believe architecture mainline
+believe research_plan missing_claim
+learn AL12
+believe architecture mainline
+history architecture mainline
+inspect
+learn AL99
+why architecture mainline
+believe world mainline
+believe architecture missing_claim
+review architecture mainline AL-9.9
+status
+quit

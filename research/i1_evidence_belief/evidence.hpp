@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 #include <string>
 #include <vector>
 namespace nc15 {
@@ -15,6 +16,9 @@ struct BeliefView { std::string status, value, reason; std::vector<Evidence> sup
 class Actor {
  std::vector<Evidence> records_;
  unsigned order_=0;
+ // Record index+1 by first-encounter scope/key. B1 arrival order is
+ // intentionally independent of immutable first-observed source custody.
+ std::array<std::size_t,8> latest_{};
 public:
  void learn(const Bundle& bundle);
  BeliefView believe(const std::string& scope,const std::string& key) const;
