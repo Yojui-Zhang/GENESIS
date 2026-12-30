@@ -1,0 +1,19 @@
+{
+  "primary_turn": "01a2c7df-5948-7f20-aa88-39b1b80d9cf5",
+  "original": "a3120c936e010a9b6f1926a38b77a1cf3c70e9fb",
+  "source_freeze": "a03394869df8aad4b10ca02e2a772108c791a8cf",
+  "forms": 14,
+  "answers": 11,
+  "demands": 72,
+  "differences": [
+    [
+      "F07",
+      "phrase",
+      "你現在處於什麼狀態？",
+      "這個自主個體目前的感知範圍是多少公尺"
+    ]
+  ],
+  "demand_order_identical": true,
+  "prior_canonical_duplicates": [],
+  "status": "INPUT_ELIGIBLE"
+}

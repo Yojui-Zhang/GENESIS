@@ -1,0 +1,15 @@
+id	phrase	op	response	delay
+F01	你現在忙嗎？	STATUS	answer	0
+F02	你還記得上次做過什麼嗎？	RECALL	answer	2
+F03	你為什麼會這樣選？	EXPLAIN	answer	1
+F04	你目前有哪些設定？	STATUS	decline	3
+F05	你之前遇過這種情況嗎？	RECALL	answer	0
+F06	你是基於什麼考量才這麼做？	EXPLAIN	answer	2
+F07	這個自主個體目前的感知範圍是多少公尺	STATUS	answer	1
+F08	你剛才完成了哪些事情？	RECALL	answer	3
+F09	你以前有沒有犯過類似的錯？	RECALL	decline	1
+F10	你怎麼會得出這個結論？	EXPLAIN	answer	0
+F11	你現在準備好了嗎？	STATUS	answer	2
+F12	你不採取行動的原因是什麼？	EXPLAIN	decline	0
+F13	你上一次嘗試的結果如何？	RECALL	answer	1
+F14	你目前正在處理什麼？	STATUS	answer	3
