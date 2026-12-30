@@ -1,0 +1,9 @@
+[NC28 實際 B4 第 1 次需求] 物件 5620be7870b6616d，實際重新讀取 2174 bytes；選擇 KEEP，寫入 2174 bytes，保留 1 個物件／2174 bytes。
+[NC28 實際 B4 第 2 次需求] 物件 eaee5299c47fde2c，實際重新讀取 7983 bytes；選擇 KEEP，寫入 7983 bytes，保留 2 個物件／10157 bytes。
+[NC28 實際 B4 第 3 次需求] 物件 d2ddba36deb73a37，實際重新讀取 4034 bytes；選擇 KEEP，寫入 4034 bytes，保留 3 個物件／14191 bytes。
+[NC28 實際 B4 第 4 次需求] 物件 07dbc3a9c819d7ab，實際重新讀取 1058 bytes；選擇 KEEP，寫入 1058 bytes，保留 4 個物件／15249 bytes。
+[NC28 實際 B4 第 5 次需求] 物件 22aed349d2f02ef8，實際重新讀取 1032 bytes；選擇 BYPASS，寫入 0 bytes，保留 4 個物件／15249 bytes。
+[NC28 實際 B4 第 6 次需求] 物件 d55d4256b905bd62，實際重新讀取 2315 bytes；選擇 REPLACE，寫入 2315 bytes，保留 4 個物件／16506 bytes。
+[NC28 實際 B4 第 7 次需求] 物件 04772307271de0fc，實際重新讀取 829 bytes；選擇 BYPASS，寫入 0 bytes，保留 4 個物件／16506 bytes。
+[NC28 實際 B4 第 8 次需求] 物件 9391d1b1165c1e0c，實際重新讀取 1499 bytes；選擇 BYPASS，寫入 0 bytes，保留 4 個物件／16506 bytes。
+[同次實際 B4 結果] 607 次需求，命中 165 次，總重新讀取 1393779 bytes（首次 544599、重複 849180），寫入 628832 bytes。
