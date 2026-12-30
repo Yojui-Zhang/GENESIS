@@ -1016,3 +1016,6 @@ Primary v1.2 and three native Dots identify real legacy globally visible neighbo
 
 ### 2026-12-30 11:55 Taipei — I1-PA review closed, exact next dependency
 Primary v1.3 accepted independent rebuttal, withdraws conditional PA1 executable GO. Single Articulated prospective PA-S0 source needs new isolated world source authorization; actual S1/S2 depend on it or separately authorized outcomes. 03-B′ already audited 55/55 selective adoption candidate accepted by primary, no main merge/no retest. [Current recovery checkpoint](DOT_CURRENT_CHECKPOINT.md) supersedes old summary headings; full [history](DOT_THREE_LANE_QUEUE.md) remains. Next check for genuine new source/admission or concrete independent integration need; do not manufacture tests or request routine approvals.
+
+### 2026-12-30 12:05 Taipei — PA-S0 model-reviewed concrete prospective spec
+[PA-S0 exact paper proposal](DOT_PA_S0_PROSPECTIVE.md) finalized by primary and reverse review, 7 finite distinct roots, 14 outer steps/28 substeps, 160 actual surface-hit calls if separately authorized; preforce local source only and zero effect on legacy runtime. Paper GO, source code/actual HOLD and no formal change. No code or test executed.
