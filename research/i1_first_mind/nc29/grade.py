@@ -128,7 +128,7 @@ def audit_state(st,s):
 def audit_counters(c,s,terminal=False):
     wait=s['max_wait']
     if terminal:wait=max([wait]+[24-w['arrived'] for w in s['queue'].values()])
-    check={'arrivals':s['arrivals'],'known_arrivals':s['known_arrivals'],'unknown_arrivals':s['unknown_arrivals'],'unknown_unadmitted':s['unknown_unadmitted'],'native_unknown_observations':s['unknown_obs'],'work_slots':s['work_attempts'],'teach_slots':s['spent'],'wait_slots':s['waits'],'competition_slots':s['competition'],'valid_work':s['valid_work'],'expired':s['expired'],'unknown_work':s['unknown_work'],'failed_work':s['rejected_work'],'newlearn_success':s['newlearn_success'],'paid':s['spent'],'max_wait':wait,'teacher_answers':s['answers'],'teacher_declines':s['declines'],'teacher_rejected':0,'uncompleted':len(s['queue']),'learned_unused':len(s['learned']-s['used']),'learned_unattempted':len(s['learned']-s['learned_attempted']),'learned_count':len(s['learned']),'newlearn_success_forms':len(s['used'])}
+    check={'arrivals':s['arrivals'],'known_arrivals':s['known_arrivals'],'unknown_arrivals':s['unknown_arrivals'],'unknown_unadmitted':s['unknown_unadmitted'],'native_unknown_observations':s['unknown_obs'],'work_slots':s['work_attempts'],'teach_slots':s['spent'],'wait_slots':s['waits'],'competition_slots':s['competition'],'valid_work':s['valid_work'],'expired':s['expired'],'unknown_work':s['unknown_work'],'failed_work':s['rejected_work'],'newlearn_success':s['newlearn_success'],'paid':s['spent'],'max_wait':wait,'teacher_answers':s['answers'],'teacher_declines':s['declines'],'teacher_rejected':0,'uncompleted':len(s['queue']) if terminal else 0,'learned_unused':len(s['learned']-s['used']) if terminal else 0,'learned_unattempted':len(s['learned']-s['learned_attempted']) if terminal else 0,'learned_count':len(s['learned']),'newlearn_success_forms':len(s['used'])}
     ck('actual independently reconstructed counters',all(c[k]==v for k,v in check.items()))
     for k,source in [('work_by_op','work_by_op'),('valid_by_op','op_succ'),('newlearn_valid_by_op','newlearn_valid_by_op'),('initial_valid_by_op','initial_valid_by_op')]:
         ck('actual per-operation counters',all(c[k][op]==s[source][op] for op in C))
@@ -137,11 +137,13 @@ def audit_counters(c,s,terminal=False):
     return check
 # Form input is synthetic independent operator work demand, not actual human demand.
 formal={};branches={};starts={};branch_starts={};iv_ends={};iv_none=set();rawcounts=collections.Counter();config=None;summary=None
-pre_model={};pre_raw={};formal_stats={};branch_stats={};peak_own=0;peak_mgmt=0
+pre_model={};pre_raw={};pre_actor={};formal_stats={};branch_stats={};peak_own=0;peak_mgmt=0
 def external_pending_equal(x,s):
     p=s['pending']
     if p is None:return x is None
     return x is not None and x['question_id']==p['qid'] and x['phrase']==p['phrase'] and x['due']==p['due'] and x['response']==p['response'] and x.get('op')==(p['op'] if p['response']=='answer' else None)
+def semantic_state(st):
+    return {k:v for k,v in st.items() if k not in ('management_bytes','combined_management_bytes')}
 def process(events,eid,k,side=None,parent=None):
     global peak_own,peak_mgmt
     z=events[0];last=events[-1];epoch=z['context'];owner=z['owner']
@@ -152,9 +154,10 @@ def process(events,eid,k,side=None,parent=None):
     else:
         s=copy.deepcopy(pre_model[eid]);ck('actual branch begins at copied native prestate',z['kind']=='intervention_branch_start' and z['slot']==s['slot'] and epoch==starts[eid]['context'] and owner=='A' and z['prestate_sha']==starts[eid]['prestate_sha'])
         audit_state(z['state'],s);audit_counters(z['counters'],s)
+        ck('full visible copied semantic native prestate',semantic_state(z['state'])==semantic_state(starts[eid]['state']) and z['counters']==starts[eid]['counters'] and z['view']==starts[eid]['view'] and z['external_pending']==starts[eid]['external_pending'] and z['first_action']==('WORK' if side=='left' else 'TEACH'))
         ck('copied external response schedule exactly same',external_pending_equal(z.get('external_pending'),s))
         phase='decision';forced='WORK' if side=='left' else 'TEACH'
-    seen_first=False;commit=None;expected=None;pending_arrival=None
+    seen_first=False;commit=None;expected=None;pending_arrival=None;last_obs=None
     for r in events[1:]:
         n=r['kind']
         ck('actual actor context and group fixed',r['episode']==eid and r['group']==groups[eid] and r['policy']==k and r['owner']==owner and r['context']==epoch)
@@ -169,19 +172,20 @@ def process(events,eid,k,side=None,parent=None):
             commit=r['response'];phase='response_receipt'
         elif n=='response_receipt':
             ck('native response receipt follows commit',phase=='response_receipt')
+            ck('actual response content echoed exactly',r['response']==commit)
             response(s,eid,commit,r);audit_state(r['state'],s);phase='arrival';commit=None
         elif n=='arrival_commit':
             ck('actual external next arrival before receipt',phase=='arrival' and r['event_id']==s['arrivals']+1);pending_arrival=r;phase='observation'
         elif n=='observation_receipt':
             ck('actual observation after exact arrival commitment',phase=='observation' and r['event_id']==pending_arrival['event_id'] and r['form_id']==pending_arrival['form_id'] and r['phrase']==pending_arrival['phrase'] and r['form_id']==seq[eid][r['event_id']-1])
-            arrive(s,eid,r['event_id'],r['phrase'],r);audit_state(r['state'],s);pending_arrival=None;phase='decision' if s['arrivals']%2==0 else 'arrival'
+            arrive(s,eid,r['event_id'],r['phrase'],r);audit_state(r['state'],s);last_obs=r['state'];pending_arrival=None;phase='decision' if s['arrivals']%2==0 else 'arrival'
         elif n=='decision_commit':
             ck('one prospective activity after exactly2 observations',phase=='decision' and s['arrivals']==s['slot']*2)
             expected=audit_view(r['view'],s)
             both=expected['work_legal'] and expected['teach_legal']
+            if both and forced is None:s['competition']+=1
             if side is None and k=='B4' and both and s['slot']<=20 and eid not in pre_model:
-                pre_model[eid]=copy.deepcopy(s);pre_raw[eid]=r
-            if both:s['competition']+=1
+                pre_model[eid]=copy.deepcopy(s);pre_raw[eid]=r;pre_actor[eid]=last_obs
             expected_action,rot=choose(k,expected['work_legal'],expected['teach_legal'],expected['due_now'],expected['recent_count'],s['rotation'])
             if forced is not None:
                 expected_action=forced;forced=None
@@ -193,7 +197,7 @@ def process(events,eid,k,side=None,parent=None):
             action(s,eid,k,commit['action'],expected,r,epoch)
             ck('actual after-step teacher pending matched only from paid receipt',external_pending_equal(r.get('external_pending'),s))
             ck('score only actual accepted timely work',r['valid_work']==(commit['action']=='WORK' and r['functional']['status']=='accepted'))
-            ck('actual newly learned work score',r['newly_learned_work']==(commit['action']=='WORK' and r['functional']['status']=='accepted' and r['phrase'] in s['learned']))
+            ck('actual newly learned work score',r['newly_learned_work']==(commit['action']=='WORK' and r['phrase'] in s['learned']))
             audit_state(r['state'],s);phase='expiry';commit=None
         elif n=='expiry_receipt':
             ck('expiry only after one actual activity',phase=='expiry');expire(s,r['expired']);audit_state(r['state'],s);phase='end'
@@ -226,13 +230,14 @@ for line in (root/'activity.stdout').open(encoding='utf8'):
         if n=='session_end':
             branch_stats[key]=process(branches.pop(key),key[0],'B4',key[1])[1]
     elif n=='summary':summary=r
+ck('actual input/config exact frozen caps',config is not None and config['forms_sha']==sha(Path('forms.tsv').read_bytes()) and config['events_sha']==sha(Path('events.tsv').read_bytes()) and all(config[k]==v for k,v in {'episodes':12,'strategies':5,'forms_per_episode':10,'events_per_episode':48,'slots_per_episode':24,'paid_cap':4,'own_cap':32768,'management_cap':8192,'intervention_max_slot':20,'intervention_cap':12,'diff_sign':'right TEACH minus left WORK'}.items()))
 ck('all 60 independent native sessions complete',not formal and len(formal_stats)==60 and set(formal_stats)=={(eid,k) for eid in forms for k in K})
 ck('exact first eligible B4 intervention selected once',set(starts)==set(pre_model) and len(starts)<=12 and iv_none==set(forms)-set(starts) and set(iv_ends)==set(starts) and not branches and set(branch_stats)=={(eid,side) for eid in starts for side in ('left','right')})
 diffs=[]
 for eid,start in starts.items():
     p=pre_raw[eid]
     ck('actual first native B4 opportunity source view frozen',start['slot']==pre_model[eid]['slot']<=20 and start['view']==p['view'] and start['left_first_action']=='WORK' and start['right_first_action']=='TEACH')
-    audit_state(start['state'],pre_model[eid]);ck('same actual native prestate/source pending schedule',external_pending_equal(start.get('external_pending'),pre_model[eid]))
+    audit_state(start['state'],pre_model[eid]);audit_counters(start['counters'],pre_model[eid]);ck('actual copied prestate matches prior native observation',semantic_state(start['state'])==semantic_state(pre_actor[eid]));ck('same actual native prestate/source pending schedule',external_pending_equal(start.get('external_pending'),pre_model[eid]))
     left=branch_stats[eid,'left'];right=branch_stats[eid,'right'];iv=iv_ends[eid]
     ck('actual paired native clone final counters',iv['left']==left and iv['right']==right)
     delta={k:right[k]-left[k] for k in ('valid_work','expired','newlearn_success','paid','max_wait','uncompleted')}
