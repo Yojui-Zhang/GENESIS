@@ -27,5 +27,6 @@ sha256sum -c INPUT_FREEZE_SHA256 >originals/input_pins.stdout
 python3 -B -c 'import json;assert json.load(open("CASE_ADMISSION.json"))["status"]=="PASS"'
 common=(../individual.cpp ../checkpoint.cpp ../teaching.cpp ../nc18/curiosity.cpp ../nc19/autobio.cpp ../nc19/self_model.cpp ../nc20/activity.cpp ../../i1_evidence_belief/source.cpp ../../i1_evidence_belief/actor.cpp ../../i1_evidence_belief/nc16/inquiry.cpp ../nc31/controller.cpp)
 stage compile 240 g++ -std=c++17 -Wall -Wextra -Werror -O2 "${common[@]}" controller.cpp checkpoint.cpp runtime.cpp main.cpp -lcrypto -o originals/genesis_mind
+stage package 20 bash PACKAGE.sh
 stage activity 300 python3 -B experiment.py originals/genesis_mind cases.json originals/
 stage grade 90 python3 -B grade.py originals

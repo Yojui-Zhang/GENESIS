@@ -50,6 +50,7 @@ for c in cs:
     if cat=='new':ck(qbind>=1,cid+' actual paid request must be bound')
     if cat=='persistence':ck(restarts>=1,cid+' genuine cross-process requested')
     if cat=='dual':ck(calls.count('create')>=2,cid+' explicit independent second owner')
+ck(any(v.get('send', [''])[0]=='teach' and v.get('expect',{}).get('status')=='accepted' for c in cs for v in c.get('commands',[]) if isinstance(v,dict)), 'one explicitly accepted teaching phrase for fixed boundary controls')
 report={'status':'PASS' if not errors else 'REJECT','cases_sha256':hashlib.sha256(raw).hexdigest(),'case_count':len(cs),'diagnostics':diag,'errors':errors,'resampling':0,'source_checked_only':True}
 Path('CASE_ADMISSION.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({'status':report['status'],'cases':len(cs),'errors':errors},ensure_ascii=False))
