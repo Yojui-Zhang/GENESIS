@@ -73,9 +73,12 @@ bool parse_event(const char* line,OwnerId& owner,OwnEvent& e){
     return true;
 }
 bool number(Word w,std::uint32_t& v){
-    if(w.empty())return false;v=0;
+    if(w.empty())return false;
+    v=0;
     for(char c:w){if(c<'0'||c>'9')return false;const auto d=unsigned(c-'0');
-        if(v>(std::numeric_limits<std::uint32_t>::max()-d)/10)return false;v=v*10+d;}
+        if(v>(std::numeric_limits<std::uint32_t>::max()-d)/10)return false;
+        v=v*10+d;
+    }
     return true;
 }
 bool label(Word w,bool& value){if(w=="yes"){value=true;return true;}if(w=="no"){value=false;return true;}return false;}
@@ -161,7 +164,9 @@ void goal_read(Person& p,Word op){
         const auto& s=*p.goal.scope;
         std::cout<<",\"task_evidence\":[";
         for(std::size_t i=0;i<s.task_count;++i){
-            if(i)std::cout<<',';const auto t=s.tasks[i];const auto e=concept_detail::retained(p.learner.memory(),t);
+            if(i)std::cout<<',';
+            const auto t=s.tasks[i];
+            const auto e=concept_detail::retained(p.learner.memory(),t);
             std::cout<<"{\"source_tick\":"<<t<<",\"retained\":"<<boolean(e!=nullptr)
                      <<",\"concept_status\":\""<<concept_names[code(p.learner.book().ask(p.learner.memory(),s.token(),t))]<<"\"}";
         }
@@ -255,7 +260,8 @@ int main(int argc,char** argv){
         if(bytes<0||std::memchr(line,0,static_cast<std::size_t>(bytes))){error(p,"invalid_command_bytes");continue;}
         std::istringstream input(line);std::array<std::string,5> args{};std::size_t n=0;
         while(n<args.size()&&input>>args[n])++n;
-        if(!n)continue;if(n==args.size()){error(p,"command_syntax");continue;}
+        if(!n)continue;
+        if(n==args.size()){error(p,"command_syntax");continue;}
         const Word cmd=args[0];
         if(cmd=="quit"&&n==1){header("quit",p);std::cout<<",\"arrivals\":"<<seen;end();break;}
         if(cmd=="select"&&n==2&&args[1].size()==1&&args[1][0]>='A'&&args[1][0]<='C'){
