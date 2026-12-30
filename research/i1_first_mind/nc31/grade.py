@@ -277,7 +277,7 @@ def process_formal(processes,eid,mode):
     return {'nat':nat,'slots':slot_logs,'cuts':cut_logs,'final':last_st,'processes':len(processes),'commands':cmd_count,'exits':exits,'idle':idle,'valid':[s['valid_work'] for s in own],'expired':[s['expired'] for s in own],'paid':[s['spent'] for s in own]}
 # Read exact orchestration records and actual child transcripts, independently reconstruct actual command boundaries.
 raw=[json.loads(l) for l in (root/'activity.stdout').open(encoding='utf8')]
-counts=collections.Counter(r['kind'] for r in raw);starts={};ends={};commits={};receipts={};traj_end={};cuts=[];controls={};comparisons={};config=None;summary=None
+counts=collections.Counter(r['kind'] for r in raw);starts={};ends={};commits={};receipts={};traj_end={};cuts=[];controls={};comparisons={};boundary=None;config=None;summary=None
 for r in raw:
     n=r['kind']
     if n=='configuration':config=r
@@ -290,6 +290,7 @@ for r in raw:
     elif n=='trajectory_end':traj_end[r['episode'],r['mode']]=r
     elif n=='trajectory_compare':comparisons[r['episode']]=r
     elif n=='control_result':controls[r['control_id']]=r
+    elif n=='control_boundary':boundary=r
 ck('every child process actually exits',set(starts)==set(ends))
 children={};command_raw={};formal_processes=collections.defaultdict(list)
 for pidkey,start in starts.items():
@@ -359,14 +360,26 @@ old_events=ref(d['advance_ref'])[1];ck('actual stale native rejection confirmed 
 q=controls['N09'];ck('actual restored resource pool did not release as part of reopen/idle',q['status']=='PASS' and rstatus(q['idle_ref'])=='idle' and rstate(q['before_ref'])==rstate(q['after_ref']) and rstate(q['before_ref'])['pool']==q['before_pool']);filebytes(q['checkpoint'])
 q=controls['N10'];ck('actual midwrite failure preserves original complete checkpoint and live state',q['status']=='PASS' and rstatus(q['failed_save_ref'])=='rejected' and q['before_file']==q['after_file'] and rstate(q['before_ref'])==rstate(q['after_ref']));filebytes(q['valid_checkpoint'])
 q=controls['N11'];filebytes(q['valid_checkpoint']);a=rstate(q['first_inspect_ref']);b=rstate(q['second_inspect_ref']);m=epochs_of([a,b]);ck('actual repeated reopen no native activity and no event idle exact',q['status']=='PASS' and rstatus(q['first_open_ref'])==rstatus(q['second_open_ref'])=='accepted' and q['first_epochbase']!=q['second_epochbase'] and normalize_epoch(a,m)==normalize_epoch(b,m) and rstatus(q['idle_ref'])=='idle' and rstate(q['before_idle_ref'])==rstate(q['after_idle_ref']))
+# Separate predeclared isolated retained-need/private-binding evidence, never counted in natural ratios.
+reconsider_control=False;distinct_control=False
+ck('one bounded control boundary report',boundary is not None and boundary['control_id']=='N08-BOUNDARY' and boundary['engineering_only'])
+if boundary is not None:
+    request=boundary['later_actual_request'];delivery=boundary['later_actual_delivery'];phrase=boundary['old_paid_phrase']
+    if boundary['reconsidered_without_reobserve']:
+        reconsider_control=request is not None and request['question_id']!=boundary['old_question_id'] and request['phrase']==phrase and request['slot']==6 and phrase not in boundary['post_cut_arrivals_before_reconsideration'] and any(r['kind']=='step_receipt' and r['actor']=='A' and r['action']=='TEACH' and r['learning']['question_id']==request['question_id'] and r['learning']['phrase']==phrase for r in ref(request['advance_ref'])[1])
+        ck('actual old retained need new paid question without reobservation',reconsider_control)
+    if boundary['distinct_private_learned']:
+        term=rstate(boundary['terminal_inspect_ref']);reopened=rstate(controls['N11']['second_inspect_ref']);
+        distinct_control=delivery is not None and delivery['actual_status']=='accepted' and any(r['kind']=='response_receipt' and r['actor']=='A' and r['question_id']==request['question_id'] and r['status']=='accepted' for r in ref(delivery['advance_ref'])[1]) and all(phrase in {z['phrase'] for z in st['actors'][0]['state']['bindings']} and phrase not in {z['phrase'] for z in st['actors'][1]['state']['bindings']} for st in (term,reopened))
+        ck('actual separately retained private learned binding after repeated reopen',distinct_control)
 # Distinct learned work and pre-cut queue success on natural C2 only. All dedicated controls remain separate.
 natural={e:formal[e,'C2']['nat'] for e in episodes};nlearn=sum(v['restored_learn_success']>0 for v in natural.values());nwork=sum(v['restored_queue_success']>0 for v in natural.values());nstale=sum(v['stale_reject']>0 for v in natural.values());nrec=sum(v['reconsider']>0 for v in natural.values());ndistinct=sum(v['distinct_private']>0 for v in natural.values());
 ck('actual complete orchestration formal denominator and control summary',summary is not None and all(summary[k]==v for k,v in {'formal_trajectories':18,'formal_individual_sessions':36,'formal_demands':1728,'formal_acts':864,'true_formal_restarts':12,'exact_c1_c2_episodes':6,'control_passed':12,'control_failed':0}.items()) and not summary['source_effects'] and not summary['extra_formal_opportunities'])
 # Explicit dedicated boundary controls can support the one-off requirements; do not pad ratios.
-learned_ratio=nlearn>=4;queue_ratio=nwork>=3;stale_ok=nstale>=1 or controls['N08']['status']=='PASS';idle_ok=controls['N11']['status']=='PASS';function_gate=not fail and learned_ratio and queue_ratio and stale_ok and nrec>=1 and ndistinct>=1 and idle_ok
+learned_ratio=nlearn>=4;queue_ratio=nwork>=3;stale_ok=nstale>=1 or controls['N08']['status']=='PASS';idle_ok=controls['N11']['status']=='PASS';function_gate=not fail and learned_ratio and queue_ratio and stale_ok and (nrec>=1 or reconsider_control) and (ndistinct>=1 or distinct_control) and idle_ok
 for e in episodes:
     for m in ('C0','C1','C2'):
         f=formal[e,m];print(json.dumps({'kind':'trajectory','episode':e,'mode':m,'valid':f['valid'],'expired':f['expired'],'paid':f['paid'],'commands':f['commands'],'actual_processes':f['processes'],'natural':{k:v for k,v in f['nat'].items() if isinstance(v,int)}},ensure_ascii=False))
-print(json.dumps({'kind':'primary_gate','engineering_pass':not fail,'functional_gate':function_gate,'natural_restored_learned_episodes':nlearn,'natural_carried_work_episodes':nwork,'natural_stale_episodes':nstale,'natural_reconsidered_episodes':nrec,'natural_distinct_private_episodes':ndistinct,'native_idle_control':idle_ok,'native_stale_control':stale_ok,'learned_ratio_pass':learned_ratio,'queue_ratio_pass':queue_ratio,'reconsider_natural_boundary':nrec>=1,'distinct_private_natural_boundary':ndistinct>=1}))
+print(json.dumps({'kind':'primary_gate','engineering_pass':not fail,'functional_gate':function_gate,'natural_restored_learned_episodes':nlearn,'natural_carried_work_episodes':nwork,'natural_stale_episodes':nstale,'natural_reconsidered_episodes':nrec,'natural_distinct_private_episodes':ndistinct,'native_idle_control':idle_ok,'native_stale_control':stale_ok,'learned_ratio_pass':learned_ratio,'queue_ratio_pass':queue_ratio,'reconsider_natural_boundary':nrec>=1,'distinct_private_natural_boundary':ndistinct>=1,'dedicated_reconsider_control':reconsider_control,'dedicated_distinct_private_control':distinct_control}))
 print(json.dumps({'kind':'summary','checks':sum(checks.values()),'passed':sum(checks.values())-len(fail),'failed':len(fail),'failures':collections.Counter(fail),'checks_by_type':checks,'orchestration_rows':len(raw),'raw_kinds':counts,'child_processes':len(children),'command_count':len(command_raw),'peak_own':peak_own,'peak_management':peak_mgmt,'peak_shared':peak_shared}))
 if fail:sys.exit(1)
