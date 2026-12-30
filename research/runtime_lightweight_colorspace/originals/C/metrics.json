@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "/workspace/scratch/5690ade5151e/genesis-cloud-runtime-lightweight-colorspace-01/research/runtime_lightweight_colorspace/probe.py",
+    "C"
+  ],
+  "exit": 0,
+  "launcher_maxrss_kib": 46216,
+  "launcher_system_s": 0.10779799999999999,
+  "launcher_user_s": 0.073879,
+  "manifest_sha256": "e259fa089fa984d1e9da42fd92cfa44abc10edac16f5798c1b078b9ff4419bf1",
+  "peak_sampled_logical_allocated": [
+    37572,
+    61440
+  ],
+  "problem": null,
+  "role": "C",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "de46277c28ad474be8a0f7630fa9564c3113e4965c67706ebffe25482594f2c3",
+  "wall_seconds": 0.2289929219999749,
+  "worker_maxrss_kib": 46216,
+  "worker_system_s": 0.026895,
+  "worker_user_s": 0.19018
+}
