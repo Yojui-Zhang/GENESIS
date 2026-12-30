@@ -1,0 +1,9 @@
+teacher.json: OK
+TEACHER_PROVENANCE.md: OK
+TEACHER_ADMISSION.json: OK
+forms.tsv: OK
+events.tsv: OK
+admission.time: OK
+admission.stdout: OK
+admission.stderr: OK
+admission.exit: OK
