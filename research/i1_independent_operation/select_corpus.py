@@ -112,7 +112,7 @@ def check_content(raw):
 def gather():
     # Read *metadata* from the pinned tree and only cat-file regular
     # admitted candidate blobs (never symlinks, submodules or assets).
-    tree = git("ls-tree", "-r", "-l", "-z", SOURCE)
+    tree = git("ls-tree", "--full-tree", "-r", "-l", "-z", SOURCE)
     rejected = Counter()
     candidates = []
     for row in tree.split(b"\0"):
