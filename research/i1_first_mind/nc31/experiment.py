@@ -478,7 +478,7 @@ def record_cut(ar, child, run_id, e, mode, slot, teacher):
     prior = child.command(["inspect"], "before_cut_inspect", slot)
     before = actual_state(prior)
     need(before["slot"] == slot and before["active"], "cut must begin with actual closed active state")
-    epoch = f"NC31-{e}-cut{slot:02d}"
+    epoch = f"NC31-{e}-cut{slot:02d}xx"  # same byte length as initial; only authorized epoch token changes
     pending_before = current_pending(before)
     schedule = [dict(q) for q in teacher.schedule]
     old = child
