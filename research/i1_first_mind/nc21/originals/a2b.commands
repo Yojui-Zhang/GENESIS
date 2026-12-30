@@ -1,0 +1,9 @@
+open A
+model status
+close
+create B
+model status
+predict "你現在的精力還剩多少？"
+save
+close
+quit

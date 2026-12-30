@@ -1,0 +1,21 @@
+create A
+model status
+teach "檢查你的目前設定" STATUS
+teach "列出你最後一次實際操作" RECALL
+teach "你為何採取剛才的決定" EXPLAIN
+teach "目前的記憶和綁定狀態" STATUS
+teach "上一筆有確認的紀錄" RECALL
+teach "說明這個結果的依據" EXPLAIN
+model status
+predict "你現在的精力還剩多少？"
+curiosity on
+curiosity budget 1
+ask "你現在的精力還剩多少？"
+answer A:p150118.t197792605725930.s1:1 STATUS
+model status
+ask "你現在的精力還剩多少？"
+correct "檢查你的目前設定" RECALL
+model status
+save
+close
+quit
