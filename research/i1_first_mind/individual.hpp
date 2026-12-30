@@ -2,13 +2,14 @@
 #include "../i1_evidence_belief/evidence.hpp"
 #include "../i1_evidence_belief/nc16/inquiry.hpp"
 #include <functional>
+#include <array>
 #include <string>
 #include <vector>
 namespace fm17 {
 enum class Op { STATUS, RECALL, EXPLAIN, VERIFY, STOP };
 std::string op_name(Op);
 bool parse_op(const std::string&,Op&);
-struct Binding {std::string phrase; Op op=Op::STATUS;};
+struct Binding {std::string phrase; Op op=Op::STATUS; unsigned uses=0,successes=0,unresolved=0;};
 struct Experience {unsigned sequence=0; std::string operation,outcome,detail;};
 struct Goal {std::string scope,key; unsigned budget=0; bool active=false,used=false;};
 // NC18: bounded private observed needs, independent of confirmed effect sequence.
@@ -21,6 +22,15 @@ struct CuriosityState {
 };
 enum class LearningPolicy {NEVER,FIRST,SECOND,RESERVE,SIMPLE_RESERVE};
 struct LearningDecision {std::string action,reason,phrase,question_id; unsigned seen=0,budget_before=0,budget_after=0;};
+struct LearningSummary {unsigned serial=0,cost=0; std::string phrase,question_id,action,response,old_op,new_op,reason;};
+struct FunctionHistory {unsigned attempts=0,successes=0,unresolved=0,rejected=0; std::string last;};
+struct Autobiography {
+ unsigned serial=0,dropped=0;
+ std::vector<LearningSummary> summaries;
+ std::array<FunctionHistory,5> functions{};
+ std::size_t logical_bytes() const;
+};
+struct Capability {bool known=false,previously_succeeded=false,previously_unresolved=false; std::string prerequisite,history,reason; std::array<std::string,4> predictions;};
 struct IndividualSession {
  std::string identity;
  unsigned sequence=0,evidence_order=0;
@@ -31,6 +41,7 @@ struct IndividualSession {
  std::string last_reason;
  bool pending=false;
  CuriosityState curiosity;
+ Autobiography autobiography;
  std::size_t logical_bytes() const;
 };
 constexpr std::size_t PRIVATE_LIMIT=32*1024, CHECKPOINT_LIMIT=64*1024, MAX_BINDINGS=12, MAX_EXPERIENCES=32;
@@ -49,6 +60,15 @@ std::string curiosity_budget(IndividualSession&,unsigned n);
 std::string curiosity_enable(IndividualSession&,bool on);
 LearningDecision encounter(IndividualSession&,const std::string& phrase,LearningPolicy policy);
 std::string respond(IndividualSession&,const std::string& question_id,const std::string& response,Op op=Op::STATUS);
+// Learning activity and actual function outcomes are distinct from confirmed world/source effects.
+void record_learning(IndividualSession&,const LearningDecision&);
+void record_response(IndividualSession&,const std::string& id,const std::string& response,const std::string& op);
+void record_correction(IndividualSession&,const std::string& phrase,Op old_op,Op new_op);
+void expire_learning_question(IndividualSession&,const std::string& id);
+std::string recall_learning(const IndividualSession&);
+std::string explain_learning(const IndividualSession&);
+Capability predict(const IndividualSession&,Op,bool known);
+void record_outcome(IndividualSession&,Op,const std::string& phrase,const Receipt&);
 std::string teach(IndividualSession&,const std::string& phrase,Op,bool correction);
 bool lookup(const IndividualSession&,const std::string& phrase,Op&);
 Receipt learn_source(IndividualSession&,const std::string& directory,const std::string& id);
