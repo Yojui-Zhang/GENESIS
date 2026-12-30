@@ -1,0 +1,1 @@
+{"budget_limited": false, "counts": {"cross_md": 7, "same_cpp": 6, "same_py": 6, "train_cpp": 18, "train_py": 18}, "eligible_unique_by_domain": {"cpp": 94, "md": 7, "py": 95}, "exclusions": {"ambiguous_generated_or_license": 3, "same_sha_or_family": 26, "sensitive_pattern": 5, "size": 2}, "selected": 55, "source": "8e216297d7736b065371602a444f202473611ea9", "total_bytes": 309314}
