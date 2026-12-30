@@ -153,3 +153,116 @@ def read_jsonl_bytes(p):
     return [(json.loads(line),sha(line)) for line in p.read_bytes().splitlines(keepends=True)]
 def decode_commands(p):
     return [(l.decode('utf8').rstrip('\n').split('\t'),sha(l)) for l in p.read_bytes().splitlines(keepends=True)]
+# Formal native pair reconstruction from independently admitted external input.
+peak_own=peak_mgmt=peak_shared=0
+def audit_result_state(st,own,p,buffers,responses):
+    global peak_own,peak_mgmt,peak_shared
+    ck('runtime actor and pool exact closed result',st['allocator']=='B0' and st['slot']==p['slot'] and st['active']==all(s['active'] for s in own) and st['tie_priority']==0 and len(st['actors'])==2)
+    poolcheck(st['pool'],p,own);peak_shared=max(peak_shared,st['pool']['shared_bytes'])
+    for i,x in enumerate(st['actors']):
+        ck('actual own identity and legal epoch in every result',x['actor']==x['owner']==A[i] and x['context']==own[i]['epoch']);audit_state(x['state'],own[i]);peak_own=max(peak_own,x['state']['own_bytes']);peak_mgmt=max(peak_mgmt,x['state']['management_bytes'])
+    ck('actual buffered inputs no hidden additions',len(st['buffers'])==2 and all(x['actor']==A[i] and x['arrivals']==buffers[i] and x['responses']==responses[i] for i,x in enumerate(st['buffers'])))
+def actor_state_or_none(r):
+    st=r.get('state');return st if isinstance(st,dict) and 'resource' in st else None
+def event_sig(r):
+    n=r['kind'];actor=r.get('actor');slot=r.get('slot')
+    if n=='observation_receipt':return (slot,actor,n,r['event_id'],r['phrase'],r['known'],r.get('op'),r.get('due'),r['native']['action'],r['native']['seen'])
+    if n=='step_receipt':return (slot,actor,n,r['action'],r['work_id'],r['phrase'],r.get('op'),r['functional']['status'],r['learning']['action'],r['learning']['phrase'],r['valid_work'])
+    if n=='response_receipt':return (slot,actor,n,r['response'],r.get('op'),r['status'])
+    if n=='expiry_receipt':return (slot,actor,n,tuple((w['id'],w['phrase'],w['due'],w['op']) for w in r['expired']))
+    if n=='allocation_receipt':return (slot,None,n,r['recipient'],r['transferred'])
+    return None
+def process_advance(ev,eid,own,p,buffers,responses,nat,after_cut):
+    global peak_own,peak_mgmt,peak_shared
+    slot=p['slot']+1;ph=['open','open'];rc=[None,None];ac=[None,None];dc=[None,None];views=[None,None];observed=[0,0];received=[0,0];poolphase='observe';alloc=None;order=[];sigs=[]
+    for r in ev:
+        n=r['kind'];i=A.index(r['actor']) if r.get('actor') in A else None
+        ck('actual event belongs to current logical opportunity',r['slot']==slot)
+        if i is not None:
+            s=own[i];key=(eid,A[i]);order.append((n,A[i]));ck('actual owner identity and current fresh epoch',r['actor']==r['owner']==A[i] and r['context']==s['epoch'])
+        if n=='slot_open':ck('one actual next native open per actor',ph[i]=='open' and slot==s['slot']+1);s['slot']=slot;ph[i]='ready'
+        elif n=='response_commit':ck('explicit external due submission before arrival',ph[i]=='ready' and received[i]<len(responses[i]) and all(r[k]==responses[i][received[i]][k] for k in ('question_id','response','op')));rc[i]=r;ph[i]='response'
+        elif n=='response_receipt':
+            q=rc[i];ck('actual native response exact external submission',ph[i]=='response' and all(r[k]==q[k] for k in ('question_id','response','op')));pending=s['pending'];qid=r['question_id']
+            if pending and qid==pending['qid']:
+                ck('valid actual teacher only scheduled same due',pending['due']==slot and r['response']==pending['response'] and r.get('op')==(pending['op'] if pending['response']=='answer' else None) and r['status']=='accepted');response(s,key,{'question_id':qid,'phrase':pending['phrase'],'due':slot,'response':r['response'],'op':r.get('op')},r)
+            else:ck('stale old native answer rejected with no payment or knowledge',qid in s['stale'] and r['status']=='rejected' and s['stale'][qid]['due']==slot);nat['stale_reject']+=1
+            received[i]+=1;ph[i]='ready';rc[i]=None
+        elif n=='arrival_commit':ck('actual explicit current arrival not invented or replayed',ph[i]=='ready' and received[i]==len(responses[i]) and observed[i]<2 and r['event_id']==s['arrivals']+1 and r['phrase']==buffers[i][observed[i]]);ac[i]=r;ph[i]='observation'
+        elif n=='observation_receipt':
+            q=ac[i];ck('exact real observation matches committed phrase',ph[i]=='observation' and r['event_id']==q['event_id'] and r['phrase']==q['phrase']);arrive(s,key,r['event_id'],r['phrase'],r);observed[i]+=1;ph[i]='observed' if observed[i]==2 else 'ready';ac[i]=None
+            if after_cut:nat['seen_since_cut'][i].add(r['phrase'])
+        elif n=='release_commit':ck('both actual actor observations before shared release',ph==['observed','observed'] and poolphase=='observe');poolcheck(r['pool'],p,own);poolphase='release'
+        elif n=='release_receipt':
+            ck('actual fixed release after commit',poolphase=='release');p['slot']=slot
+            if slot in RELEASE:p['unreleased']-=1;p['pool']+=1;p['reserved_a' if RELEASE[slot]==0 else 'reserved_b']+=1
+            poolcheck(r['pool'],p,own);poolphase='alloc'
+        elif n=='allocation_commit':
+            v,recipient=choose_B0(p,own);ck('actual fixed reference reservation choice and limited private signal',poolphase=='alloc' and r['view']==v and r['recipient']==recipient and r['tie_priority']==0);poolcheck(r['pool'],p,own);alloc=recipient;poolphase='transfer'
+        elif n=='allocation_receipt':
+            ck('actual allocation receipt exact and not auto-spent',poolphase=='transfer' and r['recipient']==alloc and r['transferred']==(alloc>=0) and r['tie_priority']==0)
+            if alloc>=0:own[alloc]['granted']+=1;p['pool']-=1;p['reserved_a' if alloc==0 else 'reserved_b']-=1;p['allocated_a' if alloc==0 else 'allocated_b']+=1;p['last_transfer_slot']=slot
+            poolcheck(r['pool'],p,own);poolphase='act';ph=['decision','decision']
+        elif n=='decision_commit':
+            ck('own fixed B2 prospective decision after native grant',poolphase=='act' and ph[i]=='decision');v=audit_view(r['view'],s);act='WORK' if v['work_legal'] else 'TEACH' if v['teach_legal'] else 'WAIT';ck('fixed actual B2 only',r['action']==act);views[i]=v;dc[i]=r;ph[i]='step'
+        elif n=='step_receipt':
+            q=dc[i];ck('actual native activity receipt follows commitment',ph[i]=='step' and r['action']==q['action']);action(s,key,A[i],q['action'],views[i],r,s['epoch']);good=r['action']=='WORK' and r['functional']['status']=='accepted';ck('real effective work only actual accepted timely receipt',r['valid_work']==good)
+            if after_cut and good:
+                if r['phrase'] in nat['prior_learned'][i]:nat['restored_learn_success']+=1
+                if r['work_id'] in nat['prior_queue'][i]:nat['restored_queue_success']+=1
+            if after_cut and r['action']=='TEACH' and r['phrase'] in nat['prior_needs'][i] and r['phrase'] not in nat['seen_since_cut'][i]:nat['reconsider']+=1
+            ph[i]='expiry';dc[i]=None
+        elif n=='expiry_receipt':ck('actual expiry only after native action',ph[i]=='expiry');expire(s,r['expired']);ph[i]='slot_end'
+        elif n=='slot_end':ck('actual actor closes single opportunity',ph[i]=='slot_end');ph[i]='end'
+        elif n=='pair_slot_end':ck('actual both native actors close slot',ph==['end','end'] and poolphase=='act');poolcheck(r['pool'],p,own);poolphase='closed'
+        else:ck('recognized actual native advance evidence',False)
+        st=actor_state_or_none(r)
+        if i is not None and st is not None:audit_state(st,s);peak_own=max(peak_own,st['own_bytes']);peak_mgmt=max(peak_mgmt,st['management_bytes'])
+        if 'pool' in r:peak_shared=max(peak_shared,r['pool']['shared_bytes'])
+        sig=event_sig(r)
+        if sig is not None:sigs.append(sig)
+    ck('real slots exactly 2 observations, one activity each, all supplied replies',observed==[2,2] and received==[len(x) for x in responses] and poolphase=='closed' and ph==['end','end'])
+    for q in ('slot_open','decision_commit','step_receipt','expiry_receipt','slot_end'):ck('actual ordered actor events',[a for x,a in order if x==q]==list(A))
+    return sigs
+def cut_capture(nat,own):
+    nat['prior_learned']=[set(s['learned']) for s in own];nat['prior_queue']=[set(s['queue']) for s in own];nat['prior_needs']=[set(p for p,n in s['needs'].items() if n['state'] in ('unresolved','expired','pending')) for s in own];nat['seen_since_cut']=[set(),set()]
+    if any(s['pending'] for s in own):nat['cut_pending']+=1
+    if any(s['learned'] for s in own):nat['distinct_private']+=1
+def process_formal(processes,eid,mode):
+    own=None;p=None;buffers=[[],[]];responses=[[],[]];nat={'restored_learn_success':0,'restored_queue_success':0,'reconsider':0,'cut_pending':0,'stale_reject':0,'distinct_private':0,'prior_learned':[set(),set()],'prior_queue':[set(),set()],'prior_needs':[set(),set()],'seen_since_cut':[set(),set()]};after_cut=False;cut_count=0;slot_logs=[];cut_logs=[];last_st=None;cmd_count=0;exits=0;idle=0
+    for part,pr in enumerate(processes):
+        for cmd,ev,res in pr['commands']:
+            cmd_count+=1;name=cmd[0];status=res['status'];st=res.get('state')
+            if name=='create':
+                ck('formal new pair exact one creation',own is None and part==0 and status=='accepted' and cmd[1]=='B0');own,p=new_model(eid,cmd[2]);expect=[]
+                for a in A:
+                    for f in forms[eid,a].values():
+                        if f['response']=='initial':expect.extend((f['phrase'],f['op']))
+                ck('exact frozen initial native explicit mappings',cmd[3:]==expect)
+            elif name=='open':
+                ck('actual C2 new process restores exactly at cut',mode=='C2' and part in (1,2) and status=='accepted' and own is not None and p['slot']==8*part and not any(buffers+responses));cut_capture(nat,own);cut_count+=1;after_cut=True
+                for i,s in enumerate(own):epoch_switch(s,cmd[2]+'-'+A[i])
+            elif name=='pause':
+                ck('actual C1 same process pauses exact cut only',mode=='C1' and status=='accepted' and p['slot'] in (8,16) and not any(buffers+responses));cut_capture(nat,own);cut_count+=1;after_cut=True
+                for i,s in enumerate(own):epoch_switch(s,cmd[1]+'-'+A[i])
+            elif name=='resume':
+                ck('explicit actual resume only authorized paused state',status=='accepted' and not any(s['active'] for s in own))
+                for s in own:s['active']=True
+            elif name=='submit':
+                i=A.index(cmd[1]);s=own[i];ck('exact frozen next external demand submit',status=='accepted' and len(buffers[i])<2 and cmd[2]==forms[eid,A[i]][seq[eid,A[i]][s['arrivals']+len(buffers[i])]]['phrase']);buffers[i].append(cmd[2])
+            elif name=='respond':
+                i=A.index(cmd[1]);s=own[i];q=s['pending'] if s['pending'] and s['pending']['qid']==cmd[2] else s['stale'].get(cmd[2]);ck('actual externally due response fixed by input, including stale',q is not None and q['due']==p['slot']+1 and q['response']==cmd[3] and (cmd[3]=='decline' or q['op']==cmd[4]) and status=='accepted');responses[i].append({'question_id':cmd[2],'response':cmd[3],'op':None if cmd[3]=='decline' else cmd[4]})
+            elif name in ('advance','run'):
+                if status=='idle':ck('no event means no autonomous busy work or time',not ev and st==last_st);idle+=1
+                else:
+                    ck('one actual native slot only from complete supplied four inputs',status=='accepted' and all(s['active'] for s in own) and [len(x) for x in buffers]==[2,2]);sig=process_advance(ev,eid,own,p,buffers,responses,nat,after_cut);buffers=[[],[]];responses=[[],[]];slot_logs.append((p['slot'],sig,copy.deepcopy(st)))
+            elif name=='save':ck('actual C2 checkpoint save at exact completed cut',mode=='C2' and status=='accepted' and p['slot'] in (8,16) and not any(buffers+responses) and st==last_st)
+            elif name=='inspect':ck('inspect never consumes native time',status=='accepted' and (last_st is None or st==last_st))
+            elif name=='exit':ck('actual process exit leaves no buffered input',status=='accepted' and not any(buffers+responses));exits+=1
+            else:ck('formal contains only authorized runtime commands',False)
+            if st is not None:
+                audit_result_state(st,own,p,buffers,responses);last_st=copy.deepcopy(st)
+                if name in ('open','pause','resume') and p['slot'] in (8,16):cut_logs.append((p['slot'],'paused' if name in ('open','pause') else 'resumed',copy.deepcopy(st)))
+    ck('complete actual formal trajectory 48 arrivals and 24 actions each',p['slot']==24 and len(slot_logs)==24 and all(s['arrivals']==48 and s['work_attempts']+s['spent']+s['waits']==24 for s in own))
+    ck('exact authorized two cuts and sequential process exits',cut_count==(0 if mode=='C0' else 2) and exits==len(processes)==(3 if mode=='C2' else 1))
+    return {'nat':nat,'slots':slot_logs,'cuts':cut_logs,'final':last_st,'processes':len(processes),'commands':cmd_count,'exits':exits,'idle':idle,'valid':[s['valid_work'] for s in own],'expired':[s['expired'] for s in own],'paid':[s['spent'] for s in own]}
