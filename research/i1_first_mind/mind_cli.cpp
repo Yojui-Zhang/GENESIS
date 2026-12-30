@@ -1,8 +1,10 @@
-// NC17 unified local individual CLI. Exact learned phrases only; all
+// NC18 same unified local individual CLI with bounded teaching requests.
+// Exact learned phrases only; all
 // actions invoke the shared in-session functional lane, with no old CLI
 // chaining, external network/model, free path command or restore replay.
 #include "individual.hpp"
 #include <array>
+#include <chrono>
 #include <cstdint>
 #include <cstring>
 #include <exception>
@@ -14,6 +16,7 @@
 #include <string>
 #include <string_view>
 #include <utility>
+#include <unistd.h>
 
 namespace {
 using namespace fm17;
@@ -69,6 +72,22 @@ bool utf8(std::string_view s) noexcept {
     return true;
 }
 bool identity(std::string_view id) noexcept {return id=="A"||id=="B";}
+bool question_token(std::string_view s) noexcept {
+    if(s.empty()||s.size()>128)return false;
+    for(char c:s) {
+        if(!((c>='A'&&c<='Z')||(c>='a'&&c<='z')||(c>='0'&&c<='9')||
+             c=='_'||c=='-'||c=='.'||c==':'))return false;
+    }
+    return true;
+}
+std::string fresh_epoch() {
+    // Per-open token, distinct across the tested fresh processes and
+    // repeated opens. This is not a cryptographic identity claim.
+    static unsigned long long serial=0;
+    const auto ticks=std::chrono::steady_clock::now().time_since_epoch().count();
+    return "p"+std::to_string(static_cast<long long>(::getpid()))+
+           ".t"+std::to_string(ticks)+".s"+std::to_string(++serial);
+}
 std::string_view trim(std::string_view s) noexcept {
     while(!s.empty()&&(s.front()==' '||s.front()=='\t'))s.remove_prefix(1);
     while(!s.empty()&&(s.back()==' '||s.back()=='\t'))s.remove_suffix(1);
@@ -146,6 +165,32 @@ void receipt_json(const Receipt& r) {
     field("source_id",r.source_id,true);
     std::cout<<",\"cost\":"<<r.cost<<",\"confirmed\":"<<boolean(r.confirmed)<<'}';
 }
+void curiosity_json(const CuriosityState& c) {
+    std::cout<<"{\"enabled\":"<<boolean(c.enabled)<<",\"remaining\":"<<c.remaining
+             <<",\"spent\":"<<c.spent<<",\"observation\":"<<c.observation<<",\"serial\":"<<c.serial;
+    field("epoch",c.epoch,true);
+    field("pending_id",c.pending_id,true);
+    field("pending_phrase",c.pending_phrase,true);
+    std::cout<<",\"logical_bytes\":"<<c.logical_bytes()<<",\"need_count\":"<<c.needs.size()<<",\"needs\":[";
+    for(std::size_t i=0;i<c.needs.size();++i) {
+        if(i)std::cout<<',';
+        const auto& n=c.needs[i];
+        std::cout<<"{\"phrase\":";
+        text(n.phrase);
+        field("state",n.state);
+        std::cout<<",\"seen\":"<<n.seen<<",\"last_seen\":"<<n.last_seen<<'}';
+    }
+    std::cout<<"]}";
+}
+void learning_json(const LearningDecision& d) {
+    std::cout<<"{\"action\":";
+    text(d.action);
+    field("reason",d.reason);
+    field("phrase",d.phrase);
+    field("question_id",d.question_id,true);
+    std::cout<<",\"seen\":"<<d.seen<<",\"budget_before\":"<<d.budget_before
+             <<",\"budget_after\":"<<d.budget_after<<'}';
+}
 void state_fields(const IndividualSession& s) {
     field("identity",s.identity);
     std::cout<<",\"sequence\":"<<s.sequence<<",\"evidence_order\":"<<s.evidence_order
@@ -174,6 +219,8 @@ void state_fields(const IndividualSession& s) {
     field("last_reason",s.last_reason,true);
     std::cout<<",\"known_sources\":";
     records(s.belief.inspected());
+    std::cout<<",\"curiosity\":";
+    curiosity_json(s.curiosity);
 }
 void closed_state(const IndividualSession& s) {
     std::cout<<",\"closed_state\":{\"open\":false";
@@ -215,7 +262,8 @@ class Console {
         std::cout<<"}\n"<<std::flush;
         return static_cast<bool>(std::cout);
     }
-    void execute_op(const char* kind,Op op,std::string_view phrase={},const char* mode="direct") {
+    void execute_op(const char* kind,Op op,std::string_view phrase={},const char* mode="direct",
+                    const LearningDecision* learning=nullptr) {
         if(!require_active(kind))return;
         const auto r=execute(*active_,op,sources_,
             [&](const InquiryDecision& d,const BeliefView& b,unsigned budget) {
@@ -226,6 +274,10 @@ class Console {
         field("phrase",phrase,true);
         std::cout<<",\"dispatched\":true,\"receipt\":";
         receipt_json(r);
+        if(learning) {
+            std::cout<<",\"learning_decision\":";
+            learning_json(*learning);
+        }
         std::cout<<"}\n";
     }
 public:
@@ -241,6 +293,7 @@ public:
         if(old.type()!=fs::file_type::not_found){reject("create","checkpoint_exists_or_unavailable");return;}
         try {
             auto blank=create_individual(id);
+            start_curiosity_session(blank,fresh_epoch());
             save_checkpoint(checkpoints_,blank);
             active_=std::move(blank);
             head("create","accepted");
@@ -253,6 +306,7 @@ public:
         try {
             auto restored=load_checkpoint(checkpoints_,id);
             if(restored.identity!=id||restored.pending){reject("open","checkpoint_identity_or_pending");return;}
+            start_curiosity_session(restored,fresh_epoch());
             active_=std::move(restored);
             head("open","accepted");
             field("requested_identity",id);
@@ -285,15 +339,57 @@ public:
     }
     void learned(const std::string& phrase,const char* mode) {
         if(!require_active("ask"))return;
-        Op op{};
-        if(!lookup(*active_,phrase,op)) {
+        const auto d=encounter(*active_,phrase,LearningPolicy::RESERVE);
+        if(d.action=="EXECUTE_KNOWN") {
+            Op op{};
+            if(lookup(*active_,phrase,op)) {
+                execute_op("ask",op,phrase,mode,&d);
+                return;
+            }
+            head("ask","rejected");
+            field("reason","known_binding_mismatch");
+        } else if(d.action=="REQUEST_TEACHING"||d.action=="DEFER"||
+                  d.action=="RETAIN_UNKNOWN"||d.action=="STOP") {
             head("ask","unknown");
-            field("input_mode",mode);
-            field("phrase",phrase);
-            std::cout<<",\"dispatched\":false,\"receipt\":null}\n";
-            return;
+        } else {
+            head("ask","rejected");
+            field("reason","invalid_learning_action");
         }
-        execute_op("ask",op,phrase,mode);
+        field("input_mode",mode);
+        field("phrase",phrase);
+        std::cout<<",\"dispatched\":false,\"receipt\":null,\"learning_decision\":";
+        learning_json(d);
+        std::cout<<"}\n";
+    }
+    void curiosity_toggle(bool on) {
+        if(!require_active("curiosity"))return;
+        const auto result=curiosity_enable(*active_,on);
+        head("curiosity",result);
+        field("command",on?"on":"off");
+        std::cout<<"}\n";
+    }
+    void curiosity_set_budget(unsigned n) {
+        if(!require_active("curiosity"))return;
+        const auto result=curiosity_budget(*active_,n);
+        head("curiosity",result);
+        field("command","budget");
+        std::cout<<",\"requested_budget\":"<<n<<"}\n";
+    }
+    void pending_question() const {
+        if(!require_active("pending"))return;
+        head("pending","accepted");
+        field("active_question_id",active_->curiosity.pending_id,true);
+        std::cout<<"}\n";
+    }
+    void respond_question(const std::string& id,const std::string& action,Op op=Op::STATUS) {
+        if(!require_active(action.c_str()))return;
+        const auto result=respond(*active_,id,action,op);
+        head(action.c_str(),result);
+        field("question_id",id);
+        field("op",action=="answer"?op_name(op):std::string{},true);
+        // A response can update only the binding/question state. It must
+        // not dispatch the phrase, execute the operation, or fake a receipt.
+        std::cout<<",\"dispatched\":false,\"receipt\":null}\n";
     }
     void ask(const std::string& scope,const std::string& key) {
         if(!require_active("ask"))return;
@@ -369,7 +465,9 @@ public:
                    "\"teach \\\"<phrase>\\\" OP\",\"correct \\\"<phrase>\\\" OP\","
                    "\"ask \\\"<phrase>\\\"\",\"ask <scope> <key>\",\"<exact raw phrase>\","
                    "\"recall\",\"why\",\"learn <source-id>\",\"goal <scope> <key>\","
-                   "\"budget 0|1\",\"auto\",\"stop\",\"save\",\"close\",\"help\",\"quit\"],"
+                   "\"budget 0|1\",\"auto\",\"stop\",\"curiosity budget 0..4\",\"curiosity on\","
+                   "\"curiosity off\",\"pending\",\"answer <question-id> OP\",\"decline <question-id>\","
+                   "\"cancel <question-id>\",\"save\",\"close\",\"help\",\"quit\"],"
                    "\"operations\":[\"STATUS\",\"RECALL\",\"EXPLAIN\",\"VERIFY\",\"STOP\"]}\n";
     }
 };
@@ -377,10 +475,13 @@ bool directory(const char* path) {
     std::error_code ec;
     return fs::is_directory(fs::symlink_status(fs::path(path),ec))&&!ec;
 }
-int fail(const char* what){std::cerr<<"NC17_INVALID: "<<what<<'\n';return 1;}
+int fail(const char* what){std::cerr<<"NC18_INVALID: "<<what<<'\n';return 1;}
 } // namespace
 int main(int argc,char** argv) {
     if(argc!=3||!directory(argv[1])||!directory(argv[2]))return fail("expected trusted sources and dedicated checkpoint directories");
+    // Live operator receives every complete JSONL response without
+    // waiting for a pipe to fill, including dynamically created IDs.
+    std::cout<<std::unitbuf;
     Console c(argv[1],argv[2]);
     char line[1024];
     while(true) {
@@ -439,6 +540,26 @@ int main(int argc,char** argv) {
             std::string scope,key,extra;
             if(!(in>>scope>>key)||in>>extra||!token(scope)||!token(key))c.syntax();
             else c.goal(scope,key);
+        } else if(keyword=="curiosity") {
+            if(tail=="on"||tail=="off")c.curiosity_toggle(tail=="on");
+            else {
+                std::istringstream in{std::string(tail)};
+                std::string name,n,extra;
+                if(!(in>>name>>n)||in>>extra||name!="budget"||n.size()!=1||n[0]<'0'||n[0]>'4')c.syntax();
+                else c.curiosity_set_budget(static_cast<unsigned>(n[0]-'0'));
+            }
+        } else if(keyword=="answer"||keyword=="decline"||keyword=="cancel") {
+            if(keyword=="answer") {
+                std::istringstream in{std::string(tail)};
+                std::string id,operation,extra;
+                Op op{};
+                if(!(in>>id>>operation)||in>>extra||!question_token(id)||!parse_op(operation,op))c.syntax();
+                else c.respond_question(id,"answer",op);
+            } else if(!question_token(tail))c.syntax();
+            else c.respond_question(std::string(tail),std::string(keyword));
+        } else if(keyword=="pending") {
+            if(!tail.empty())c.syntax();
+            else c.pending_question();
         } else if(keyword=="status"||keyword=="recall"||keyword=="why"||keyword=="auto"||
                   keyword=="stop"||keyword=="save"||keyword=="close"||keyword=="help"||keyword=="quit") {
             if(!tail.empty())c.syntax();

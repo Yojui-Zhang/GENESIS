@@ -51,7 +51,8 @@ IndividualSession create_individual(const std::string& id) {
 std::size_t IndividualSession::logical_bytes() const {
     // Logical payload, not allocator capacity, RSS, or transient copies.
     // The embedded Actor object is already included in sizeof(*this).
-    std::size_t bytes=sizeof(*this)+belief.logical_bytes()-sizeof(nc15::Actor);
+    std::size_t bytes=sizeof(*this)+belief.logical_bytes()-sizeof(nc15::Actor)
+                     +curiosity.logical_bytes()-sizeof(CuriosityState);
     for(const auto* text:{&identity,&goal.scope,&goal.key,&last_reason})bytes+=text->size()+1;
     for(const auto& b:bindings)bytes+=sizeof(Binding)+b.phrase.size()+1;
     for(const auto& e:experiences)

@@ -1,0 +1,192 @@
+#include "../individual.hpp"
+#include <algorithm>
+#include <cstdint>
+#include <limits>
+#include <set>
+#include <stdexcept>
+#include <string_view>
+#include <utility>
+
+namespace fm17 {
+namespace detail {
+bool valid_binding_phrase(std::string_view) noexcept;
+bool valid_goal_token(std::string_view) noexcept;
+}
+namespace {
+constexpr std::size_t max_needs=8,curiosity_limit=4*1024;
+constexpr unsigned lifetime_limit=4;
+bool accepted_state(const std::string& state) {
+    return state=="unresolved"||state=="pending"||
+           state=="declined"||state=="cancelled"||state=="expired";
+}
+std::string question(const IndividualSession& s) {
+    return s.identity+":"+s.curiosity.epoch+":"+std::to_string(s.curiosity.serial);
+}
+UnknownNeed* find_need(CuriosityState& c,const std::string& phrase) {
+    auto found=std::find_if(c.needs.begin(),c.needs.end(),[&](const UnknownNeed& n){return n.phrase==phrase;});
+    return found==c.needs.end()?nullptr:&*found;
+}
+bool valid_policy(LearningPolicy policy) {
+    return policy==LearningPolicy::NEVER||policy==LearningPolicy::FIRST||
+           policy==LearningPolicy::SECOND||policy==LearningPolicy::RESERVE||
+           policy==LearningPolicy::SIMPLE_RESERVE;
+}
+LearningDecision decision(const char* action,const char* reason,const std::string& phrase,
+                          unsigned seen,unsigned before,unsigned after,const std::string& id={}) {
+    return {action,reason,phrase,id,seen,before,after};
+}
+}
+std::size_t CuriosityState::logical_bytes() const {
+    std::size_t bytes=sizeof(*this);
+    for(const auto* s:{&epoch,&pending_id,&pending_phrase})bytes+=s->size()+1;
+    for(const auto& n:needs)bytes+=sizeof(UnknownNeed)+n.phrase.size()+1+n.state.size()+1;
+    return bytes;
+}
+namespace detail {
+// The checkpoint uses the same admission invariant before/after restore.
+// It is not an independent source of claims, labels, or future demands.
+bool valid_curiosity(const IndividualSession& s) {
+    const auto& c=s.curiosity;
+    if(c.spent>lifetime_limit||c.remaining>lifetime_limit-c.spent||c.serial!=c.spent||
+       c.needs.size()>max_needs||c.logical_bytes()>curiosity_limit)return false;
+    if(c.epoch.empty()) {
+        return !c.enabled&&!c.remaining&&!c.spent&&!c.observation&&
+               c.needs.empty()&&c.pending_id.empty()&&c.pending_phrase.empty();
+    }
+    if(!valid_goal_token(c.epoch))return false;
+    if(c.pending_id.empty()!=c.pending_phrase.empty())return false;
+    if(!c.pending_id.empty()&&(!c.enabled||!c.spent||c.pending_id!=question(s)))return false;
+    std::set<std::string> phrases;
+    std::set<unsigned> orders;
+    std::uint64_t count=0;
+    unsigned pending=0,questioned=0;
+    for(const auto& n:c.needs) {
+        if(!valid_binding_phrase(n.phrase)||!accepted_state(n.state)||
+           !phrases.insert(n.phrase).second||!n.seen||n.seen>n.last_seen||
+           n.last_seen>c.observation||!orders.insert(n.last_seen).second)return false;
+        count+=n.seen;
+        if(n.state!="unresolved")++questioned;
+        if(n.state=="pending") {
+            ++pending;
+            if(n.phrase!=c.pending_phrase)return false;
+        }
+    }
+    return count<=c.observation&&questioned<=c.spent&&
+           pending==(c.pending_id.empty()?0u:1u);
+}
+void expire_curiosity_pending(IndividualSession& s) {
+    auto& c=s.curiosity;
+    if(c.pending_id.empty())return;
+    auto* need=find_need(c,c.pending_phrase);
+    if(!need||need->state!="pending")throw std::runtime_error("invalid pending learning need");
+    need->state="expired";
+    c.pending_id.clear();
+    c.pending_phrase.clear();
+}
+}
+namespace {
+bool valid_session(const IndividualSession& s) {
+    return valid_identity(s.identity)&&!s.pending&&s.logical_bytes()<=PRIVATE_LIMIT&&
+           detail::valid_curiosity(s);
+}
+}
+void start_curiosity_session(IndividualSession& s,const std::string& epoch) {
+    if(!valid_session(s)||!detail::valid_goal_token(epoch)||epoch==s.curiosity.epoch)
+        throw std::runtime_error("invalid or reused curiosity session epoch");
+    auto candidate=s;
+    detail::expire_curiosity_pending(candidate);
+    candidate.curiosity.epoch=epoch;
+    if(!valid_session(candidate))throw std::runtime_error("curiosity session exceeds private bounds");
+    s=std::move(candidate);
+}
+std::string curiosity_budget(IndividualSession& s,unsigned n) {
+    if(!valid_session(s)||s.curiosity.epoch.empty()||n>lifetime_limit-s.curiosity.spent)return "rejected";
+    // Explicit remaining allowance may change within the lifetime cap,
+    // but no grant, close, restore or reply ever resets spent or serial.
+    s.curiosity.remaining=n;
+    return "accepted";
+}
+std::string curiosity_enable(IndividualSession& s,bool on) {
+    if(!valid_session(s)||s.curiosity.epoch.empty())return "rejected";
+    auto candidate=s;
+    auto& c=candidate.curiosity;
+    if(!on&&!c.pending_id.empty()) {
+        auto* n=find_need(c,c.pending_phrase);
+        if(!n||n->state!="pending")return "rejected";
+        n->state="cancelled";
+        c.pending_id.clear();c.pending_phrase.clear();
+    }
+    c.enabled=on;
+    if(!valid_session(candidate))return "rejected";
+    s=std::move(candidate);return "accepted";
+}
+LearningDecision encounter(IndividualSession& s,const std::string& phrase,LearningPolicy policy) {
+    const unsigned before=s.curiosity.remaining;
+    const auto reject=[&](const char* reason){return decision("RETAIN_UNKNOWN",reason,phrase,0,before,before);};
+    if(!valid_session(s)||!detail::valid_binding_phrase(phrase)||!valid_policy(policy))return reject("invalid learning encounter");
+    Op known=Op::STATUS;
+    if(lookup(s,phrase,known))
+        return decision("EXECUTE_KNOWN","exact previously taught binding; explicit input only",phrase,0,before,before);
+    if(s.curiosity.epoch.empty())return reject("no active curiosity session epoch");
+    auto candidate=s;
+    auto& c=candidate.curiosity;
+    auto* n=find_need(c,phrase);
+    if(!n) {
+        if(c.needs.size()>=max_needs)
+            return decision("RETAIN_UNKNOWN","bounded unknown-needs capacity exhausted; no eviction",phrase,0,before,before);
+        c.needs.push_back({phrase,"unresolved",0,0});n=&c.needs.back();
+    }
+    if(c.observation==std::numeric_limits<unsigned>::max()||n->seen==std::numeric_limits<unsigned>::max())
+        return reject("unknown observation order exhausted");
+    ++c.observation;++n->seen;n->last_seen=c.observation;
+    const unsigned seen=n->seen;
+    const auto commit=[&](const char* action,const char* reason,const std::string& id=std::string{}) {
+        if(!valid_session(candidate))return reject("learning state capacity exceeded; no change");
+        auto result=decision(action,reason,phrase,seen,before,c.remaining,id);
+        s=std::move(candidate);return result;
+    };
+    if(!c.pending_id.empty())
+        return commit("DEFER","one prior teaching question still outstanding",
+                      n->state=="pending"?c.pending_id:std::string{});
+    if(n->state=="declined"||n->state=="cancelled")
+        return commit("RETAIN_UNKNOWN","prior refusal or cancellation; no inferred label or repeated solicitation");
+    if(!c.enabled)return commit("RETAIN_UNKNOWN","curiosity disabled");
+    if(!c.remaining)return commit("STOP","no remaining teaching budget");
+    bool request=false;
+    switch(policy) {
+        case LearningPolicy::NEVER:break;
+        case LearningPolicy::FIRST:request=true;break;
+        case LearningPolicy::SECOND:request=seen>=2;break;
+        case LearningPolicy::RESERVE:request=c.remaining>2||seen>=2;break;
+        case LearningPolicy::SIMPLE_RESERVE:request=!(c.remaining<=2&&seen<2);break;
+    }
+    if(!request)return commit("RETAIN_UNKNOWN","fixed observed-needs policy chose not to spend");
+    --c.remaining;++c.spent;++c.serial;
+    n->state="pending";c.pending_phrase=phrase;c.pending_id=question(candidate);
+    // This is the only request creation path, and the only teaching
+    // budget charge. No code path guesses or executes an operation here.
+    return commit("REQUEST_TEACHING","ask teacher for one explicit mapping",c.pending_id);
+}
+std::string respond(IndividualSession& s,const std::string& id,const std::string& response,Op op) {
+    if(!valid_session(s)||id.empty()||id!=s.curiosity.pending_id||
+       (response!="answer"&&response!="decline"&&response!="cancel"))return "rejected";
+    auto candidate=s;auto& c=candidate.curiosity;
+    auto* n=find_need(c,c.pending_phrase);
+    if(!n||n->state!="pending")return "rejected";
+    if(response=="answer") {
+        Op existing=Op::STATUS;
+        if(lookup(candidate,n->phrase,existing))return "rejected";
+        const auto phrase=n->phrase;
+        // Existing explicit teaching interface, never execute(). teach()
+        // may replace candidate, so reacquire the need pointer afterward.
+        if(teach(candidate,phrase,op,false)!="accepted")return "rejected";
+        auto& needs=candidate.curiosity.needs;
+        const auto taught=std::find_if(needs.begin(),needs.end(),[&](const UnknownNeed& x){return x.phrase==phrase&&x.state=="pending";});
+        if(taught==needs.end())return "rejected";
+        needs.erase(taught); // resolved binding no longer occupies an unknown-needs slot
+    }else n->state=response=="decline"?"declined":"cancelled";
+    candidate.curiosity.pending_id.clear();candidate.curiosity.pending_phrase.clear();
+    if(!valid_session(candidate))return "rejected";
+    s=std::move(candidate);return "accepted";
+}
+} // namespace fm17

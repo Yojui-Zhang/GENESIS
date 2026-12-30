@@ -21,11 +21,14 @@ namespace detail {
 bool valid_text(std::string_view,std::size_t,bool,bool) noexcept;
 bool valid_goal_token(std::string_view) noexcept;
 bool valid_binding_phrase(std::string_view) noexcept;
+bool valid_curiosity(const IndividualSession&);
+void expire_curiosity_pending(IndividualSession&);
 }
 namespace {
 using Bytes=std::vector<unsigned char>;
-constexpr std::array<unsigned char,8> magic{{'F','M','1','7','C','P','1','\n'}};
-constexpr std::uint32_t schema=1;
+constexpr std::array<unsigned char,8> old_magic{{'F','M','1','7','C','P','1','\n'}};
+constexpr std::array<unsigned char,8> magic{{'F','M','1','7','C','P','2','\n'}};
+constexpr std::uint32_t schema=2;
 constexpr std::size_t header_size=magic.size()+4+4+SHA256_DIGEST_LENGTH;
 void require(bool value,const char* message) {
     if(!value)throw std::runtime_error(message);
@@ -141,6 +144,7 @@ std::vector<nc15::Evidence> validate_session(const IndividualSession& s) {
         require(e.observed_order==++order&&sources.emplace(e.source_reference,e.source_revision).second,
                 "checkpoint repeated or unordered source acquisition");
     }
+    require(detail::valid_curiosity(s),"checkpoint curiosity state invalid");
     require(s.logical_bytes()<=PRIVATE_LIMIT,"checkpoint exceeds private bound");
     return records;
 }
@@ -170,6 +174,11 @@ Bytes encode(const IndividualSession& s) {
     for(const auto& e:records)encode_evidence(body,e);
     body.str(s.goal.scope);body.str(s.goal.key);body.u32(s.goal.budget);
     body.flag(s.goal.active);body.flag(s.goal.used);body.str(s.last_reason);
+    const auto& c=s.curiosity;
+    body.flag(c.enabled);body.u32(c.remaining);body.u32(c.spent);body.u32(c.observation);body.u32(c.serial);
+    body.str(c.epoch);body.str(c.pending_id);body.str(c.pending_phrase);
+    body.u32(static_cast<std::uint32_t>(c.needs.size()));
+    for(const auto& n:c.needs){body.str(n.phrase);body.str(n.state);body.u32(n.seen);body.u32(n.last_seen);}
     require(body.data.size()<=CHECKPOINT_LIMIT-header_size,"checkpoint file cap exceeded");
     Writer file;file.data.insert(file.data.end(),magic.begin(),magic.end());
     file.u32(schema);file.u32(static_cast<std::uint32_t>(body.data.size()));
@@ -178,8 +187,9 @@ Bytes encode(const IndividualSession& s) {
     return file.data;
 }
 IndividualSession decode(const Bytes& file,const std::string& expected) {
-    require(file.size()>=header_size&&file.size()<=CHECKPOINT_LIMIT&&
-            std::equal(magic.begin(),magic.end(),file.begin()),"checkpoint header invalid or truncated");
+    require(file.size()>=header_size&&file.size()<=CHECKPOINT_LIMIT,"checkpoint header invalid or truncated");
+    require(!std::equal(old_magic.begin(),old_magic.end(),file.begin()),"unsupported checkpoint schema 1; no implicit import");
+    require(std::equal(magic.begin(),magic.end(),file.begin()),"checkpoint header invalid");
     Reader head{file,magic.size()};
     require(head.u32()==schema,"unsupported checkpoint schema");
     const auto n=head.u32();
@@ -214,9 +224,19 @@ IndividualSession decode(const Bytes& file,const std::string& expected) {
     }
     s.goal.scope=r.str(64);s.goal.key=r.str(64);s.goal.budget=r.u32();
     s.goal.active=r.flag();s.goal.used=r.flag();s.last_reason=r.str(2048);
+    auto& c=s.curiosity;
+    c.enabled=r.flag();c.remaining=r.u32();c.spent=r.u32();c.observation=r.u32();c.serial=r.u32();
+    c.epoch=r.str(64);c.pending_id=r.str(80);c.pending_phrase=r.str(256);
+    const auto nn=r.u32();require(nn<=8,"checkpoint unknown-needs count exceeded");
+    for(unsigned i=0;i<nn;++i) {
+        UnknownNeed n;n.phrase=r.str(256);n.state=r.str(16);n.seen=r.u32();n.last_seen=r.u32();
+        c.needs.push_back(std::move(n));
+    }
     require(r.at==payload.size(),"checkpoint has trailing payload data");
+    (void)validate_session(s); // verify stored pending metadata before expiring it
+    detail::expire_curiosity_pending(s);
     (void)validate_session(s);
-    return s; // Only the fully validated local candidate is published.
+    return s; // old question authority is expired; no action or cost on restore
 }
 std::filesystem::path target_path(const std::string& directory,const std::string& id) {
     require(valid_identity(id),"invalid checkpoint filename identity");

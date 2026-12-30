@@ -6,7 +6,7 @@ state=root/'state';state.mkdir()
 class Process:
     def __init__(self,name):
         self.name=name;self.log=(root/(name+'.stdout')).open('wb');self.cmd=(root/(name+'.commands')).open('w',encoding='utf-8');self.err=(root/(name+'.stderr')).open('wb')
-        self.p=subprocess.Popen([str(exe),'../i1_evidence_belief/sources',str(state)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.err)
+        self.p=subprocess.Popen([str(exe),'../../i1_evidence_belief/sources',str(state)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self.err)
     def __enter__(self):return self
     def send(self,s):
         self.cmd.write(s+'\n');self.cmd.flush();self.p.stdin.write((s+'\n').encode());self.p.stdin.flush();line=self.p.stdout.readline();self.log.write(line);self.log.flush()
