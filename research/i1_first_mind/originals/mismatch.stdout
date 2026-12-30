@@ -1,0 +1,3 @@
+{"kind":"open","status":"rejected","open":false,"global_current_claim":false,"identity":null,"sequence":null,"evidence_order":null,"logical_bytes":null,"requested_identity":"B","reason":"checkpoint_invalid_or_unavailable","checkpoint_error":"checkpoint identity mismatch"}
+{"kind":"status","status":"accepted","open":false,"global_current_claim":false,"identity":null,"sequence":null,"evidence_order":null,"logical_bytes":null}
+{"kind":"quit","status":"accepted","open":false,"global_current_claim":false,"identity":null,"sequence":null,"evidence_order":null,"logical_bytes":null}
