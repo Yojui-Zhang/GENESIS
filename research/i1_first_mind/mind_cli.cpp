@@ -1,4 +1,6 @@
-// NC22 same unified local individual CLI: explicit, bounded memory policy
+// NC23 same unified local individual CLI: explicit bounded renewable
+// teaching resource, legacy mode default; no implicit grants or refund.
+// NC22: explicit, bounded memory policy
 // and actual functional-forgetting disclosure; legacy rejection by default.
 // NC21: tentative learned lexical transfer,
 // exact bindings remain the sole authority for phrase dispatch.
@@ -188,9 +190,53 @@ void receipt_json(const Receipt& r) {
     field("source_id",r.source_id,true);
     std::cout<<",\"cost\":"<<r.cost<<",\"confirmed\":"<<boolean(r.confirmed)<<'}';
 }
+struct ResourceSnapshot {
+    bool renewable=false;
+    unsigned granted=0,spent=0,remaining=0,serial=0;
+};
+ResourceSnapshot resource_snapshot(const CuriosityState& c) noexcept {
+    return {c.renewable,c.total_granted,c.spent,c.remaining,c.serial};
+}
+void resource_json(const ResourceSnapshot& r) {
+    std::cout<<"{\"mode\":";
+    text(r.renewable?"renewable":"legacy");
+    std::cout<<",\"G\":";
+    if(r.renewable)std::cout<<r.granted;
+    else std::cout<<"null"; // legacy has no cumulative grant ledger
+    std::cout<<",\"S\":"<<r.spent<<",\"A\":"<<r.remaining<<",\"D\":";
+    if(r.renewable)std::cout<<0;
+    else std::cout<<"null";
+    std::cout<<",\"serial\":"<<r.serial<<",\"remaining_cap\":4,\"single_grant_cap\":";
+    if(r.renewable)std::cout<<4;
+    else std::cout<<"null";
+    std::cout<<",\"total_grant_cap\":";
+    if(r.renewable)std::cout<<16;
+    else std::cout<<"null";
+    std::cout<<",\"lifetime_cap\":"<<(r.renewable?16:4)<<",\"conservation\":";
+    if(r.renewable)std::cout<<boolean(static_cast<std::uint64_t>(r.granted)==
+                                    static_cast<std::uint64_t>(r.spent)+r.remaining);
+    else std::cout<<"null";
+    std::cout<<",\"serial_matches_spent\":"<<boolean(r.serial==r.spent)
+             <<",\"metadata_field_bytes\":"<<sizeof(bool)+sizeof(unsigned)<<'}';
+}
+std::string resource_description(const ResourceSnapshot& r) {
+    return std::string(r.renewable?"可明確補充模式":"舊式固定終身上限模式")+
+        (r.renewable?"｜累計授權 G="+std::to_string(r.granted):std::string{})+
+        "｜已支付 S="+std::to_string(r.spent)+"，餘額 A="+std::to_string(r.remaining)+
+        "，教學序號 "+std::to_string(r.serial);
+}
+void resource_transition(const ResourceSnapshot& before,const ResourceSnapshot& after) {
+    std::cout<<",\"resource_before\":";
+    resource_json(before);
+    std::cout<<",\"resource_after\":";
+    resource_json(after);
+}
 void curiosity_json(const CuriosityState& c) {
     std::cout<<"{\"enabled\":"<<boolean(c.enabled)<<",\"remaining\":"<<c.remaining
-             <<",\"spent\":"<<c.spent<<",\"observation\":"<<c.observation<<",\"serial\":"<<c.serial;
+             <<",\"spent\":"<<c.spent<<",\"observation\":"<<c.observation<<",\"serial\":"<<c.serial
+             <<",\"renewable\":"<<boolean(c.renewable)<<",\"total_granted\":";
+    if(c.renewable)std::cout<<c.total_granted;
+    else std::cout<<"null";
     field("epoch",c.epoch,true);
     field("pending_id",c.pending_id,true);
     field("pending_phrase",c.pending_phrase,true);
@@ -466,6 +512,8 @@ void state_fields(const IndividualSession& s) {
     records(s.belief.inspected());
     std::cout<<",\"curiosity\":";
     curiosity_json(s.curiosity);
+    std::cout<<",\"resource\":";
+    resource_json(resource_snapshot(s.curiosity));
     std::cout<<",\"self_logical_bytes\":"<<s.autobiography.logical_bytes()+3*sizeof(unsigned)*s.bindings.size()
              <<",\"autobiography\":";
     autobiography_json(s.autobiography);
@@ -532,6 +580,7 @@ const char* kind_zh(std::string_view s) noexcept {
     if(s=="model_candidate")return "未綁定語句候選";
     if(s=="model")return "語句模型查閱";
     if(s=="memory")return "有限功能記憶管理";
+    if(s=="resource")return "教學資源授權";
     if(s=="help")return "操作說明";
     return "操作";
 }
@@ -763,21 +812,22 @@ public:
     Console(const std::string& sources,const std::string& checkpoints,bool human):
         sources_(sources),checkpoints_(checkpoints),human_(human){}
     void syntax() const {reject("error","command_syntax");}
-    void create(const std::string& id) {
+    void create(const std::string& id,bool renewable=false) {
         if(active_||!identity(id)||!valid_identity(id)){reject("create","close_or_valid_identity_required");return;}
         std::error_code ec;
-        const auto path=fs::path(checkpoints_)/(id+".fm22");
+        const auto path=fs::path(checkpoints_)/(id+".fm23");
         const auto old=fs::symlink_status(path,ec);
         // A corrupt, symlink, directory or valid existing checkpoint is
         // never overwritten by create in the dedicated single-session dir.
         if(old.type()!=fs::file_type::not_found){reject("create","checkpoint_exists_or_unavailable");return;}
         try {
-            auto blank=create_individual(id);
+            auto blank=create_individual(id,renewable);
             start_curiosity_session(blank,fresh_epoch());
             save_checkpoint(checkpoints_,blank);
             active_=std::move(blank);
-            head("create","accepted");
+            head("create","accepted",resource_description(resource_snapshot(active_->curiosity)));
             field("requested_identity",id);
+            field("requested_mode",renewable?"renewable":"legacy");
             std::cout<<"}\n";
         } catch(const std::exception&) {reject("create","checkpoint_create_failed");}
     }
@@ -870,12 +920,50 @@ public:
     }
     void curiosity_set_budget(unsigned n) {
         if(!require_active("curiosity"))return;
-        const auto previous=active_->curiosity.remaining;
+        const auto before=resource_snapshot(active_->curiosity);
         const auto result=curiosity_budget(*active_,n);
-        head("curiosity",result);
+        const auto after=resource_snapshot(active_->curiosity);
+        head("curiosity",result,before.renewable?
+             "補充模式不接受舊式餘額重設指令":resource_description(after));
         field("command","budget");
         std::cout<<",\"requested_budget\":"<<n;
-        finish_event("curiosity_budget",result=="accepted"&&previous!=active_->curiosity.remaining);
+        resource_transition(before,after);
+        finish_event("curiosity_budget",result=="accepted"&&before.remaining!=after.remaining);
+    }
+    void resource_status() const {
+        if(!require_active("resource"))return;
+        head("resource","accepted",resource_description(resource_snapshot(active_->curiosity)));
+        field("command","status");
+        std::cout<<",\"dispatched\":false,\"receipt\":null,\"activity_wake\":false}\n";
+    }
+    void resource_grant(std::string_view raw_amount) {
+        if(!require_active("resource"))return;
+        const auto before=resource_snapshot(active_->curiosity);
+        // Only canonical one-byte decimal 1..4. No parsing overflow,
+        // negative/leading-zero/plus/other forms or partial admission.
+        const bool valid=raw_amount.size()==1&&raw_amount[0]>='1'&&raw_amount[0]<='4';
+        const unsigned amount=valid?static_cast<unsigned>(raw_amount[0]-'0'):0;
+        // The active exact identity is the sole recipient of an explicit
+        // operator grant. No route through Op, learned binding or model.
+        const auto expected_identity=active_->identity;
+        const auto result=valid?grant_curiosity(*active_,expected_identity,amount):std::string("rejected");
+        const auto after=resource_snapshot(active_->curiosity);
+        head("resource",result,resource_description(after)+(result=="accepted"?
+             "｜本次明確授權 "+std::to_string(amount):"｜未新增授權"));
+        field("command","grant");
+        field("requested_identity",expected_identity);
+        field("requested_amount_text",raw_amount);
+        std::cout<<",\"requested_amount\":";
+        if(valid)std::cout<<amount;
+        else std::cout<<"null";
+        field("reason",!valid?"invalid_grant_amount":result=="accepted"?
+              "explicit_operator_grant":"grant_rejected_by_resource_rules");
+        resource_transition(before,after);
+        std::cout<<",\"dispatched\":false,\"receipt\":null";
+        // Grant itself cannot choose a demand or execute any function.
+        // The existing real bounded wake acts only after the accepted
+        // operator resource event has been emitted and flushed.
+        finish_event("resource_grant",result=="accepted");
     }
     void memory_status() const {
         if(!require_active("memory"))return;
@@ -1101,11 +1189,12 @@ public:
     }
     void help() const {
         head("help","accepted");
-        std::cout<<",\"commands\":[\"create A|B\",\"open A|B\",\"status\","
+        std::cout<<",\"commands\":[\"create A|B [legacy|renewable]\",\"open A|B\",\"status\","
                    "\"teach \\\"<phrase>\\\" OP\",\"correct \\\"<phrase>\\\" OP\","
                    "\"ask \\\"<phrase>\\\"\",\"ask <scope> <key>\",\"<exact raw phrase>\","
                    "\"recall\",\"why\",\"learn <source-id>\",\"goal <scope> <key>\","
                    "\"budget 0|1\",\"auto\",\"stop\",\"curiosity budget 0..4\",\"curiosity on\","
+                   "\"resource status\",\"resource grant 1..4\","
                    "\"curiosity off\",\"pending\",\"answer <question-id> OP\",\"decline <question-id>\","
                    "\"cancel <question-id>\",\"experience [last]\",\"learned\",\"capability [OP]\","
                    "\"predict OP\",\"predict \\\"<phrase>\\\"\",\"model status\",\"model explain\","
@@ -1119,7 +1208,7 @@ bool directory(const char* path) {
     std::error_code ec;
     return fs::is_directory(fs::symlink_status(fs::path(path),ec))&&!ec;
 }
-int fail(const char* what){std::cerr<<"NC22_INVALID: "<<what<<'\n';return 1;}
+int fail(const char* what){std::cerr<<"NC23_INVALID: "<<what<<'\n';return 1;}
 } // namespace
 int main(int argc,char** argv) {
     const char* sources=nullptr;
@@ -1185,12 +1274,17 @@ int main(int argc,char** argv) {
                 if(!(in>>scope>>key)||in>>extra||!token(scope)||!token(key))c.syntax();
                 else c.ask(scope,key);
             }
-        } else if(keyword=="create"||keyword=="open"||keyword=="learn"||keyword=="budget") {
+        } else if(keyword=="create") {
+            const auto boundary=tail.find_first_of(" \t");
+            const auto id=tail.substr(0,boundary);
+            const auto mode=boundary==std::string_view::npos?std::string_view{}:trim(tail.substr(boundary+1));
+            if(!token(id)||(!mode.empty()&&mode!="legacy"&&mode!="renewable"))c.syntax();
+            else c.create(std::string(id),mode=="renewable");
+        } else if(keyword=="open"||keyword=="learn"||keyword=="budget") {
             if(keyword=="budget") {
                 if(tail=="0"||tail=="1")c.budget(tail=="1"?1u:0u);
                 else c.syntax();
             } else if(!token(tail))c.syntax();
-            else if(keyword=="create")c.create(std::string(tail));
             else if(keyword=="open")c.open(std::string(tail));
             else c.learn(std::string(tail));
         } else if(keyword=="goal") {
@@ -1198,6 +1292,15 @@ int main(int argc,char** argv) {
             std::string scope,key,extra;
             if(!(in>>scope>>key)||in>>extra||!token(scope)||!token(key))c.syntax();
             else c.goal(scope,key);
+        } else if(keyword=="resource") {
+            if(tail=="status")c.resource_status();
+            else {
+                const auto boundary=tail.find_first_of(" \t");
+                const auto command=tail.substr(0,boundary);
+                const auto arg=boundary==std::string_view::npos?std::string_view{}:trim(tail.substr(boundary+1));
+                if(command=="grant")c.resource_grant(arg);
+                else c.syntax();
+            }
         } else if(keyword=="curiosity") {
             if(tail=="on"||tail=="off")c.curiosity_toggle(tail=="on");
             else {
