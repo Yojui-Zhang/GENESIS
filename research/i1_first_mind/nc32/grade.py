@@ -20,13 +20,13 @@ for c in fixture['cases']:
     ck('actual frozen raw expectation and transcript pass for case',cid in raw_summary['valid_case_ids'])
     r=audit_case(records[cid],ck); f=r['facts'];cat=c['category']
     ck('actual blank initial individual',f['blank_created'])
-    required={'new':('paid_then_answer_then_work','no_backfill','similar_unknown'),'correction':('correction_then_work','no_backfill'),'persistence':('actual_reopen',),'dual':('dual_distinct_mapping','dual_isolation')}
+    required={'new':('paid_then_answer_then_work','no_backfill','similar_unknown'),'correction':('correction_then_work','no_backfill'),'persistence':('actual_reopen','post_reopen_work'),'dual':('dual_distinct_mapping','dual_isolation','dual_actual_work_and_initial_unknown')}
     for k in required[cat]:ck('actual category evidence '+k,f[k])
     for k,v in f.items():
         if v:all_facts[k].append(cid)
     cases.append({'id':cid,'category':cat,'status':'PASS' if len(failures)==start else 'FAIL','facts':f,'counts':r['counts'],'peak_own':r['peak_own'],'peak_activity':r['peak_activity'],'peak_shared':r['peak_shared']})
 context='batch'
-for k in ('honest_unknown_work','stale_or_wrong_qid_rejected','carried_work_after_reopen','idle_stable'):
+for k in ('honest_unknown_work','stale_or_wrong_qid_rejected','carried_work_after_reopen','stale_after_reopen','idle_stable'):
     ck('required cross-case actual evidence '+k,bool(all_facts[k]))
 context='controls';audit_controls(root,controls,resolve,ck)
 context='package';audit_package(root,ck)

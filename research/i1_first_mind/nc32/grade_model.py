@@ -8,10 +8,10 @@ import copy
 OPS=('STATUS','RECALL','EXPLAIN')
 STATUSES={'accepted','unknown','abstained','failed','rejected'}
 CAPS={'max_owners':2,'max_slots_per_owner':24,'max_arrivals_per_owner':48,'session_total_grant':4,'max_available_grant_per_owner':1,'max_run_steps':16,'queue_cap':6,'native_lifetime_grant':16,'native_remaining':4,'native_activity_operations':64,'own_bytes':32768,'management_bytes':8192,'shared_bytes':2048,'checkpoint_bytes':262144}
-FACTS=('blank_created','paid_then_answer_then_work','no_backfill','similar_unknown','correction_then_work','honest_unknown_work','stale_or_wrong_qid_rejected','actual_reopen','carried_work_after_reopen','dual_distinct_mapping','dual_isolation','idle_stable')
+FACTS=('blank_created','paid_then_answer_then_work','no_backfill','similar_unknown','correction_then_work','honest_unknown_work','stale_or_wrong_qid_rejected','actual_reopen','carried_work_after_reopen','dual_distinct_mapping','dual_isolation','dual_actual_work_and_initial_unknown','post_reopen_work','stale_after_reopen','idle_stable')
 
 def owner(identity,epoch,label):
-    return dict(id=identity,epoch=epoch,label=label,active=False,slot=0,arrivals=0,granted=0,spent=0,unknown_obs=0,known={},needs={},recent=collections.deque(maxlen=12),queue={},pending=None,known_ids=set(),attempted=set(),valid=set(),expired=set(),unknown_ids={},binding_counts={},binding_order={},functions=collections.defaultdict(collections.Counter),function_last={},summaries={},summary_serial=0,retained=set(),answered={},corrected={},restored_queue=set())
+    return dict(id=identity,epoch=epoch,label=label,active=False,slot=0,arrivals=0,granted=0,spent=0,unknown_obs=0,known={},needs={},recent=collections.deque(maxlen=12),queue={},pending=None,known_ids=set(),attempted=set(),valid=set(),expired=set(),unknown_ids={},binding_counts={},binding_order={},functions=collections.defaultdict(collections.Counter),function_last={},summaries={},summary_serial=0,retained=set(),answered={},corrected={},restored_queue=set(),reopened=False,expired_reopen_qids=set(),work_seen=set())
 
 def mask(ids):return sum(1<<(i-1) for i in ids)
 def _record(s,entry):
@@ -128,7 +128,9 @@ def audit_case(records,ck):
             restored,selected=copy.deepcopy(saved[sent[1]])
             ck('live open does not remove or roll back owner resource/chronology',all(a in restored and restored[a]['granted']>=z['granted'] and restored[a]['spent']>=z['spent'] and restored[a]['slot']>=z['slot'] and restored[a]['arrivals']>=z['arrivals'] and restored[a]['label']==z['label'] for a,z in owners.items()))
             owners=restored
-            for a,z in owners.items():expire_epoch(z,sent[2]+'-'+a);z['restored_queue']=set(z['queue']) if cross_process else set()
+            for a,z in owners.items():
+                if cross_process and z['pending']:z['expired_reopen_qids'].add(z['pending']['qid'])
+                expire_epoch(z,sent[2]+'-'+a);z['restored_queue']=set(z['queue']) if cross_process else set();z['reopened']=cross_process
             counts['opens']+=1
             if cross_process:facts['actual_reopen']=True;counts['fresh_reopens']+=1
         elif cmd=='submit':
@@ -147,7 +149,7 @@ def audit_case(records,ck):
                 if status=='accepted':
                     p,op=sent[1:];old=s['known'].get(p);ck('lawful passive mapping admission only',op in OPS and ((cmd=='teach' and old is None and len(s['known'])<12) or (cmd=='correct' and old is not None and old!=op and not any(q['phrase']==p for q in s['queue'].values()))) and (not s['pending'] or p!=s['pending']['phrase']))
                     if cmd=='correct':
-                        _record(s,dict(cost=0,phrase=p,question_id='',action='CORRECTION',response='corrected',old_op=old,new_op=op,reason='explicit replacement of the exact private mapping'));s['corrected'][p]=op;counts['corrections']+=1
+                        _record(s,dict(cost=0,phrase=p,question_id='',action='CORRECTION',response='corrected',old_op=old,new_op=op,reason='explicit replacement of the exact private mapping'));s['corrected'][p]=op if (p,old) in s['work_seen'] else None;counts['corrections']+=1
                     else:counts['direct_teaches']+=1
                     if p in s['unknown_ids'].values():facts['no_backfill']=True
                     _bind(s,p,op)
@@ -164,7 +166,9 @@ def audit_case(records,ck):
                         if p in s['unknown_ids'].values():facts['no_backfill']=True
                     else:s['needs'][p]['state']='declined';_reply(s,q,'decline');counts['declines']+=1
                     s['pending']=None
-                elif q is None or q['qid']!=sent[1]:facts['stale_or_wrong_qid_rejected']=True;counts['stale_rejected']+=1
+                elif q is None or q['qid']!=sent[1]:
+                    facts['stale_or_wrong_qid_rejected']=True;counts['stale_rejected']+=1
+                    if sent[1] in s['expired_reopen_qids']:facts['stale_after_reopen']=True
                 resource(r['resource'],s)
             else:ck('accepted response requires actual native receipt',status!='accepted')
         elif cmd=='grant':
@@ -186,6 +190,8 @@ def audit_case(records,ck):
                     job=s['queue'].pop(r['work_id']);ph=job['phrase'];op=job['op'];f=r['functional'];out=f['status'];
                     ck('actual same-owner timely unique known work and real passive receipt',job==work and job['arrived']<=t<=job['due'] and r['phrase']==ph and r['op']==op==s['known'][ph] and r['work_id'] not in s['attempted']|s['expired'] and f['operation']==op and out in STATUSES and not f['confirmed'] and f['cost']==0 and not f['source_id'] and not f['handle'] and not r['learning']['question_id'])
                     ck('valid work requires actual native accepted result',r['valid_work']==(out=='accepted'))
+                    s['work_seen'].add((ph,op));
+                    if s['reopened']:facts['post_reopen_work']=True
                     s['attempted'].add(job['id']);s['binding_counts'][ph][out]+=1;s['binding_order'][ph]=len(s['attempted']);s['functions'][op][out]+=1;s['function_last'][op]=out;counts['work']+=1
                     if out=='accepted':s['valid'].add(job['id']);counts['valid_work']+=1
                     if out=='unknown' and op in ('RECALL','EXPLAIN'):facts['honest_unknown_work']=True;counts['unknown_work']+=1
@@ -218,4 +224,5 @@ def audit_case(records,ck):
         if len(owners)==2:
             a,b=owners.values()
             if any(b['known'].get(p) is not None and b['known'][p]!=op for p,op in a['known'].items()):facts['dual_distinct_mapping']=True
+            if any(p in b['unknown_ids'].values() and b['known'].get(p) is not None and b['known'][p]!=op and (p,op) in a['work_seen'] and (p,b['known'][p]) in b['work_seen'] for p,op in a['known'].items()):facts['dual_actual_work_and_initial_unknown']=True
     return dict(counts=dict(counts),facts=facts,peak_own=peak_own,peak_activity=peak_activity,peak_shared=peak_shared,final_state=prev)
