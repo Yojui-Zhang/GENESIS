@@ -152,6 +152,11 @@ def audit_pool(raw,p,actors):
     ck('shared ledger exact and bounded',all(raw[k]==v for k,v in p.items()) and raw['shared_bytes']==raw['pool_bytes']+raw['allocator_bytes']<=2048)
     ck('actual legal grant conservation',p['unreleased']+p['pool']+sum(s['granted'] for s in actors)==4 and p['allocated_a']==actors[0]['granted'] and p['allocated_b']==actors[1]['granted'])
     ck('reserved pool nonnegative, no duplicate grant',all(v>=0 for v in p.values()) and p['reserved_a']+p['reserved_b']<=p['pool'])
+def audit_actor_resources(raw,actors,contexts,source):
+    ck('exact two post-transfer native resource ledgers',len(raw)==2)
+    for j,q in enumerate(raw):
+        ss=actors[j]
+        ck('actual owner resource exact context grant/spent/pending',q['owner']==q['actor']==A[j] and q['source_actor']==source[j] and q['context']==contexts[j] and q['total_granted']==ss['granted'] and q['spent']==q['serial']==ss['spent'] and q['remaining']==ss['granted']-ss['spent'] and (q['pending_id'] or '')==(ss['pending']['qid'] if ss['pending'] else '') and (q['pending_phrase'] or '')==(ss['pending']['phrase'] if ss['pending'] else '') and q['own_bytes']<=32768 and q['management_bytes']<=8192)
 def exp_pending(x,s):
     p=s['pending']
     if p is None:return x is None
@@ -192,9 +197,9 @@ def process_pair(ev,eid,k,scope,side=None):
         audit_pool(start['pool'],p,actors)
     contexts=[x['context'] for x in start['actors']]
     ck('two own identities restricted and distinct context',all(x['actor']==x['owner']==A[i] and x['source_actor']==source[i] for i,x in enumerate(start['actors'])) and len(set(contexts))==2)
-    commits=[None,None];pending_arr=[None,None];expected=[None,None];native_last=[x['state'] for x in start['actors']];allocation=None;allocs=[];sigs=[];comp=0;alloc_pre=None;order=['B','A'] if swap_scope else ['A','B'];order_events=[]
+    commits=[None,None];pending_arr=[None,None];expected=[None,None];native_last=[x['state'] for x in start['actors']];allocation=None;allocs=copy.deepcopy(saved['allocs']) if scope=='intervention' else [];sigs=[];comp=saved['comp'] if scope=='intervention' else 0;uq=saved['uq'] if scope=='intervention' else 0;alloc_pre=None;order=['B','A'] if swap_scope else ['A','B'];order_events=[]
     for r in ev[1:]:
-        n=r['kind'];i=A.index(r['actor']) if r.get('actor') in A else None
+        n=r['kind'];ck('actual pair identity source group and scope fixed',r['episode']==eid and r['group']==groups[eid] and r['scope']==scope and r['pair_id']==start['pair_id'] and r['policy']==k);i=A.index(r['actor']) if r.get('actor') in A else None
         if i is not None:
             order_events.append((n,A[i]))
             s=actors[i];key=(eid,source[i]);ck('actor real identity, source and epoch fixed',r['actor']==r['owner']==A[i] and r['source_actor']==source[i] and r['context']==contexts[i])
@@ -217,13 +222,14 @@ def process_pair(ev,eid,k,scope,side=None):
             if slot in RELEASE:
                 p['unreleased']-=1;p['pool']+=1
                 if k=='B0':p['reserved_a' if RELEASE[slot]==0 else 'reserved_b']+=1
-            audit_pool(r['pool'],p,actors);pair_phase='allocation'
+            audit_pool(r['pool'],p,actors);audit_actor_resources(r['actor_resources'],actors,contexts,source);pair_phase='allocation'
         elif n=='allocation_commit':
             v=allocation_view(p,actors,kind,slot);ck('actual bounded private signal and lawful allocation view',pair_phase=='allocation' and r['view']==v and r['tie_priority']==priority and r['allocator_policy']==kind);audit_pool(r['pool'],p,actors)
             legal=[v['can_receive'][i] and v['available'][i] and v['signals'][i]!='NONE' for i in range(2)]
-            if all(legal):comp+=1
+            if all(legal) and not first_branch:
+                comp+=1;uq+=int(v['signals'][0]!=v['signals'][1])
             if scope=='formal' and k=='B3' and eid not in model_snapshots and all(legal) and p['pool']==1 and v['signals'][0]!=v['signals'][1] and slot<=20:
-                model_snapshots[eid]={'actors':copy.deepcopy(actors),'pool':copy.deepcopy(p),'priority':priority,'source':source.copy()};pre_raw[eid]={'view':v,'state':native_last.copy(),'slot':slot,'contexts':contexts.copy()}
+                model_snapshots[eid]={'actors':copy.deepcopy(actors),'pool':copy.deepcopy(p),'priority':priority,'source':source.copy(),'allocs':allocs.copy(),'comp':comp,'uq':uq};pre_raw[eid]={'view':v,'state':native_last.copy(),'slot':slot,'contexts':contexts.copy()}
             recipient,tie=choose_allocation(kind,v,priority)
             if forced is not None:ck('only first legal different strength forced allocation',r['forced'] and all(legal) and v['signals'][0]!=v['signals'][1] and forced in (0,1));recipient=forced;tie=False;forced=None
             else:ck('ordinary allocation not forced',not r['forced'])
@@ -236,9 +242,7 @@ def process_pair(ev,eid,k,scope,side=None):
                 if tie:priority=1-recipient
             audit_pool(r['pool'],p,actors);ck('allocator tie updates only actual successful ties',r['tie_priority']==priority)
             # actor_resources is two actual native resource ledgers in A/B order
-            for j,q in enumerate(r['actor_resources']):
-                ss=actors[j];q=q.get('resource',q)
-                ck('native post-grant exact private conservation',q['total_granted']==ss['granted'] and q['spent']==ss['spent'] and q['remaining']==ss['granted']-ss['spent'])
+            audit_actor_resources(r['actor_resources'],actors,contexts,source)
             allocs.append(recipient if not swap_scope or recipient==-1 else 1-recipient);pair_phase='act';ph=['decision','decision'];alloc_pre=None
         elif n=='decision_commit':
             ck('own decision only after allocation',pair_phase=='act' and ph[i]=='decision');v=audit_view(r['view'],s);expected[i]=v
@@ -253,7 +257,7 @@ def process_pair(ev,eid,k,scope,side=None):
         elif n=='slot_end':
             ck('actual actor opportunity closure',ph[i]=='slot_end' and r['slot']==slot);audit_counters(r['counters'],s);ck('actual actor outstanding schedule',exp_pending(r.get('external_pending'),s));ph[i]='end'
         elif n=='pair_slot_end':
-            ck('both actual opportunities exactly completed',ph==['end','end'] and pair_phase=='act');audit_pool(r['pool'],p,actors);pair_phase='closed'
+            ck('both actual opportunities exactly completed',ph==['end','end'] and pair_phase=='act');audit_pool(r['pool'],p,actors);audit_actor_resources(r['actor_resources'],actors,contexts,source);pair_phase='closed'
             for q in ('decision_commit','step_receipt','expiry_receipt','slot_end'):ck('actual execution order relabelled', [a for x,a in order_events if x==q]==order)
             if not first_branch:
                 ck('actual open and two arrivals actor order', [a for x,a in order_events if x=='slot_open']==order and [a for x,a in order_events if x=='observation_receipt']==[a for a in order for _ in range(2)])
@@ -265,6 +269,7 @@ def process_pair(ev,eid,k,scope,side=None):
         elif n=='pair_end':
             ck('terminal pair complete exact denominators',slot==24 and pair_phase=='closed' and ph==['end','end'] and all(s['arrivals']==48 and s['work_attempts']+s['spent']+s['waits']==24 for s in actors));audit_pool(r['pool'],p,actors)
             for j,x in enumerate(r['actors']):audit_actor_snapshot(x,actors[j],True)
+            ck('full actual pair allocation and request count matches independent trace',r['allocation_by_source']==allocs and r['both_legal_requests']==comp and r['unequal_legal_requests']==uq)
         else:ck('recognized actual pair evidence',False)
         if i is not None and 'state' in r:audit_state(r['state'],s);update_peaks(r['state']);native_last[i]=r['state']
         if i is not None:
@@ -294,8 +299,9 @@ for line in (root/'activity.stdout').open(encoding='utf8'):
             else:branches[eid,side]=res
     elif scope=='control':pass
     else:ck('all evidence kind recognized',False)
-ck('exact configuration and admitted input bytes',config is not None and all(config[k+'_sha']==sha(Path(k+'.tsv').read_bytes()) for k in ('forms','events','priorities')) and all(config[k]==v for k,v in {'episodes':12,'strategies':4,'forms_per_actor':10,'events_per_actor':48,'slots_per_actor':24,'release_slots':[2,6,10,14],'paid_pool_cap':4,'own_cap':32768,'management_cap':8192,'shared_cap':2048,'intervention_max_slot':20,'intervention_cap':12,'swap_count':12}.items()))
+ck('exact configuration and admitted input bytes',config is not None and all(config[k+'_sha']==sha(Path(k+'.tsv').read_bytes()) for k in ('forms','events','priorities')) and all(config[k]==v for k,v in {'episodes':12,'strategies':4,'forms_per_actor':10,'events_per_actor':48,'slots_per_actor':24,'release_slots':[2,6,10,14],'paid_pool_cap':4,'own_cap':32768,'management_cap':8192,'shared_cap':2048,'intervention_max_slot':20,'intervention_cap':12,'swap_count':12,'diff_sign':'right REQUEST minus left REPEATED'}.items()))
 ck('all formal and order-swap sessions complete',not by_pair and set(formal)=={(e,k) for e in episodes for k in K} and set(swap)==set(swap_reports)==set(episodes))
+ck('120 fresh actor contexts distinct across ordinary pairs',len({c for x in list(formal.values())+list(swap.values()) for c in x['contexts']})==120)
 for eid in episodes:
     f=formal[eid,'B3'];s=swap[eid];sr=swap_reports[eid]
     ck('exact relabeled same input actual allocation and native action traces',f['allocs']==s['allocs'] and f['sigs']==s['sigs'] and f['stats']==list(reversed(s['stats'])) and sr['equivalent'] and sr['formal_semantic_sha']==sr['swap_semantic_sha'] and sr['formal_allocation_by_slot']==sr['swap_relabelled_allocation_by_slot'] and sr['formal_valid_by_source']==sr['swap_relabelled_valid_by_source'])
@@ -303,7 +309,7 @@ ck('all exact earliest eligible interventions and missing retained',set(starts)=
 causal=[]
 for eid,start in starts.items():
     snap=model_snapshots[eid];pr=pre_raw[eid]
-    ck('same actual first eligible different strength prestate',start['slot']==pr['slot']<=20 and start['view']==pr['view'] and start['tie_priority']==snap['priority'] and start['repeated_recipient']==pr['view']['signals'].index('REPEATED') and start['request_recipient']==pr['view']['signals'].index('REQUEST'))
+    ck('same actual first eligible different strength prestate',start['slot']==pr['slot']<=20 and start['view']==pr['view'] and start['tie_priority']==snap['priority'] and start['allocation_by_source']==snap['allocs'] and start['both_legal_requests']==snap['comp'] and start['unequal_legal_requests']==snap['uq'] and start['repeated_recipient']==pr['view']['signals'].index('REPEATED') and start['request_recipient']==pr['view']['signals'].index('REQUEST'))
     audit_pool(start['pool'],snap['pool'],snap['actors'])
     for i,x in enumerate(start['actors']):audit_actor_snapshot(x,snap['actors'][i]);ck('copied native state actual prior observations',semantic_state(x['state'])==semantic_state(pr['state'][i]) and x['context']==pr['contexts'][i])
     l=branches[eid,'left']['stats'];rr=branches[eid,'right']['stats']
@@ -314,7 +320,7 @@ for eid,start in starts.items():
     ck('branch actual completed counterfactual final counters and raw deltas',iv['left']==l and iv['right']==rr and all(iv[k+'_diff_by_actor_right_minus_left']==v and iv[k+'_diff_total_right_minus_left']==total[k] for k,v in deltas.items()) and iv['nonzero_total_valid_or_expired']==bool(total['valid_work'] or total['expired']) and iv['nonzero_individual_valid_or_expired']==any(deltas['valid_work']+deltas['expired']))
     causal.append({'episode':eid,'slot':start['slot'],'actor_deltas':deltas,'total_deltas':total,'nonzero_total':bool(total['valid_work'] or total['expired']),'nonzero_individual':any(deltas['valid_work']+deltas['expired'])})
 control_ids={'C-wrong-owner','C-unripe-empty','C-wrong-reservation','C-wrong-recipient','C-invalid-index','C-already-available','C-double-slot','C-pending-direct','C-pending-pool'}
-ck('all nine actual negative control requests and rejections',len(controls)==9 and set(control_commits)=={c['control_id'] for c in controls}==control_ids and all(c['status']=='PASS' and not c['accepted'] and c['before_sha']==c['after_sha'] for c in controls))
+ck('all nine actual negative control requests and rejections',len(controls)==9 and set(control_commits)=={c['control_id'] for c in controls}==control_ids and all(c['status']=='PASS' and not c['accepted'] and c['before_sha']==c['after_sha']==control_commits[c['control_id']]['before_sha'] and c['recipient']==control_commits[c['control_id']]['recipient'] and c['pool']==control_commits[c['control_id']]['pool'] and c['actors']==control_commits[c['control_id']]['actors'] for c in controls))
 # All-demand denominators: actual arrival unknown, timely valid, failed/unknown attempts, expired, terminal queue.
 for (eid,k),result in formal.items():
     for v in result['stats']:
@@ -330,7 +336,7 @@ cohort={g:[e for e in episodes if groups[e]==g] for g in ('balanced','asymmetric
 best=min(('B1','B2'),key=lambda k:(-total(k),k));ncomp=sum(formal[e,'B1']['comp']>0 for e in episodes);changed=sum(formal[e,'B1']['allocs']!=formal[e,'B0']['allocs'] for e in episodes)
 nz=sum(c['nonzero_individual'] for c in causal);nz_total=sum(c['nonzero_total'] for c in causal)
 g1=rel(total('B1'),total('B0'));g3=rel(total('B3'),total(best));ci1=boot('B1','B0');ci3=boot('B3',best);groups_improved=sum(total('B3',es)>total(best,es) for es in cohort.values())
-ck('actual batch summary exact caps and denominators',summary is not None and all(summary[k]==v for k,v in {'formal_pairs':48,'formal_individual_sessions':96,'formal_arrivals':4608,'formal_opportunities':2304,'formal_released':192,'swap_pairs':12,'swap_equivalent':12,'interventions':len(causal),'intervention_nonzero_total':nz_total,'intervention_nonzero_individual':nz,'control_passed':len(controls),'control_failed':0}.items()) and not summary['source_effects'] and not summary['retroactive_execution'] and not summary['extra_opportunities'])
+ck('actual batch summary exact caps and denominators',summary is not None and all(summary[k]==v for k,v in {'formal_pairs':48,'formal_individual_sessions':96,'formal_arrivals':4608,'formal_opportunities':2304,'formal_released':192,'swap_pairs':12,'swap_equivalent':12,'interventions':len(causal),'intervention_nonzero_total':nz_total,'intervention_nonzero_individual':nz,'control_passed':len(controls),'control_failed':0}.items()) and summary['formal_granted']==sum(x['end']['pool']['allocated_a']+x['end']['pool']['allocated_b'] for x in formal.values()) and summary['formal_spent']==sum(v['paid'] for x in formal.values() for v in x['stats']) and not summary['source_effects'] and not summary['retroactive_execution'] and not summary['extra_opportunities'])
 core1=not fail and ncomp>=8 and changed>=6 and g1 is not None and g1>=.05 and ci1[0]>0 and low('B1')>=.95*low('B0')
 core2=not fail and len(causal)>=4 and nz>=3 and g3 is not None and g3>=.05 and groups_improved>=2 and low('B3')>=.95*low(best) and ci3[0]>0
 keys=('valid_work','expired','newlearn_success','paid','work_slots','teach_slots','wait_slots','unknown_work','failed_work','teacher_answers','teacher_declines','uncompleted','learned_unused','learned_unattempted','competition_slots','unknown_arrivals','known_arrivals')
