@@ -1,0 +1,29 @@
+{
+  "forms": [
+    {"id":"F01","phrase":"你現在怎麼樣","op":"STATUS"},
+    {"id":"F02","phrase":"你之前做過什麼","op":"RECALL"},
+    {"id":"F03","phrase":"你為什麼這樣做","op":"EXPLAIN"},
+    {"id":"F04","phrase":"你目前的設定是什麼","op":"STATUS"},
+    {"id":"F05","phrase":"你還記得上次的經歷嗎","op":"RECALL"},
+    {"id":"F06","phrase":"你是怎麼下這個判斷的","op":"EXPLAIN"},
+    {"id":"F07","phrase":"你現在處於什麼狀態","op":"STATUS"},
+    {"id":"F08","phrase":"你剛才操作了什麼","op":"RECALL"},
+    {"id":"F09","phrase":"你這麼決定的原因是什麼","op":"EXPLAIN"},
+    {"id":"F10","phrase":"你目前開啟了哪些功能","op":"STATUS"},
+    {"id":"F11","phrase":"你以前遇過什麼情況","op":"RECALL"},
+    {"id":"F12","phrase":"你當時是怎麼想的","op":"EXPLAIN"},
+    {"id":"F13","phrase":"你現在運作得如何","op":"STATUS"},
+    {"id":"F14","phrase":"你還記得昨天做的事嗎","op":"RECALL"},
+    {"id":"F15","phrase":"你為何選了這個做法","op":"EXPLAIN"},
+    {"id":"F16","phrase":"你目前使用哪種模式","op":"STATUS"},
+    {"id":"F17","phrase":"你上一次是怎麼操作的","op":"RECALL"},
+    {"id":"F18","phrase":"你的判斷依據是什麼","op":"EXPLAIN"}
+  ],
+  "T2_use":["F01","F04","F02","F03","F01","F08","F05","F03","F06","F07","F01","F02","F08","F03","F05","F01","F04","F06","F02","F07"],
+  "T3_use":["F10","F01","F09","F03","F11","F02","F12","F05","F10","F01","F09","F08"],
+  "T4_use":["F13","F01","F14","F18","F16","F03","F17","F10","F15","F02","F18","F05","F13","F12","F16","F14"],
+  "T5_correct":[{"id":"F04","op":"EXPLAIN"},{"id":"F11","op":"STATUS"}],
+  "T5_use":["F01","F11","F04","F16","F03","F14","F11","F18"],
+  "T8_relearn":["F05","F07"],
+  "T8_use":["F05","F13","F07","F03"]
+}
