@@ -321,6 +321,9 @@ for eid,start in starts.items():
     causal.append({'episode':eid,'slot':start['slot'],'actor_deltas':deltas,'total_deltas':total,'nonzero_total':bool(total['valid_work'] or total['expired']),'nonzero_individual':any(deltas['valid_work']+deltas['expired'])})
 control_ids={'C-wrong-owner','C-unripe-empty','C-wrong-reservation','C-wrong-recipient','C-invalid-index','C-already-available','C-double-slot','C-pending-direct','C-pending-pool'}
 ck('all nine actual negative control requests and rejections',len(controls)==9 and set(control_commits)=={c['control_id'] for c in controls}==control_ids and all(c['status']=='PASS' and not c['accepted'] and c['before_sha']==c['after_sha']==control_commits[c['control_id']]['before_sha'] and c['recipient']==control_commits[c['control_id']]['recipient'] and c['pool']==control_commits[c['control_id']]['pool'] and c['actors']==control_commits[c['control_id']]['actors'] for c in controls))
+double=control_commits['C-double-slot'];pending=control_commits['C-pending-pool']
+ck('double-slot control not confounded by depleted supply or recipient',double['pool']['pool']==1 and double['pool']['slot']==double['pool']['last_transfer_slot'] and double['actors'][1]['can_receive'] and double['actors'][1]['remaining']==0)
+ck('pending-owner real control with remaining shared supply',pending['pool']['pool']==1 and bool(pending['actors'][0]['pending_id']) and not pending['actors'][0]['can_receive'])
 # All-demand denominators: actual arrival unknown, timely valid, failed/unknown attempts, expired, terminal queue.
 for (eid,k),result in formal.items():
     for v in result['stats']:
