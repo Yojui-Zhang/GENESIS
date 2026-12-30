@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/workspace/scratch/5690ade5151e/genesis-cloud-i1-fl-01-composition/research/i1_function_learning/originals/verify.bin"
+  ],
+  "exit": 0,
+  "maxrss_kib": 48508,
+  "peak_sampled_scratch_allocated": 69632,
+  "peak_sampled_scratch_logical": 55186,
+  "problem": null,
+  "role": "actual",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d41b354defc9a1967e55d686ba9fb4745f4b7e3d32caa53ef946b26287f335c8",
+  "system_s": 0.004275,
+  "user_s": 0.0,
+  "wall_seconds": 0.011006661000010354
+}
