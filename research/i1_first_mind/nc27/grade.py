@@ -39,25 +39,28 @@ def walk(start,method):
     return seen
 @functools.lru_cache(maxsize=None)
 def routes(p,remaining):
-    # Enumerate legal paths independently; collapse identical visited masks,
-    # preserving shortest then lexicographic path. Score is additive over cells.
-    by={}
+    # Independent finite paths in the frozen preorder. Carry visited mass
+    # masks for vector scores, retain path itself for exact tie ordering.
+    items=[]
     def dfs(q,path,mask):
-        if path:
-            key=(len(path),path)
-            if mask not in by or key<by[mask]:by[mask]=key
+        if path:items.append((mask,(len(path),path)))
         if len(path)==remaining:return
         for i,a in enumerate(steps):
             r=step(q,a)
             if valid(r):dfs(r,path+(i,),mask|(1<<ix(r)))
     dfs(p,(),0)
-    items=sorted(by.items(),key=lambda kv:kv[1]); masks=np.array([[bool(m&(1<<i)) for i in range(16)] for m,_ in items],dtype=np.float64)
-    return masks,[tuple(steps)[x[1][0]] for _,x in items]
+    masks=np.array([[bool(m&(1<<i)) for i in range(16)] for m,_ in items],dtype=np.float64)
+    return masks,[key for _,key in items]
 def plan(p,remaining,q):
     if not remaining:return 'STOP'
     if q.sum()<=0:return None
-    masks,acts=routes(p,remaining);scores=masks@q;best=float(scores.max())
-    return acts[int(np.flatnonzero(scores>=best-1e-12)[0])]
+    masks,keys=routes(p,remaining);scores=masks@q
+    best=None;best_score=0.
+    for score,key in zip(scores.tolist(),keys):
+        if best is None or score>best_score+1e-12 or (abs(score-best_score)<=1e-12 and key<best):
+            best=key;best_score=score
+    if best is None or best_score<=0:return None
+    return tuple(steps)[best[1][0]]
 with open('../nc26/catalog.tsv',encoding='utf8') as f:cat={r['id']:r for r in csv.DictReader(f,delimiter='\t')}
 ids=list(cat);families=sorted({r['family'] for r in cat.values()})
 ck('fixed sources and eight families',len(cat)==30 and len(families)==8)
@@ -70,7 +73,7 @@ def perm(id):
         j=select(id,'shuffle-'+str(i),i+1);p[i],p[j]=p[j],p[i]
     return p
 samples={};cat_actual={};tasks={};heads={};diversity={};head_summary=None;config=None
-folds={};fold_data={};fold=None;train_events=collections.defaultdict(list);ep=[];ends={};contexts=set();controls=[];summary=None
+folds={};fold_data={};fold=None;train_events=collections.defaultdict(list);ep=[];ends={};contexts=set();controls=[];summary=None;fold_ends={};first_wrong=None;first_failed=None
 counts=collections.Counter();source_verified=False;task_verified=False;private_peak=collections.Counter();own_peak=collections.Counter();train_total=collections.Counter()
 def verify_sources_tasks():
     global source_verified,task_verified
@@ -87,6 +90,7 @@ def verify_sources_tasks():
                 b=bytes(ch for iy in range(16) for ix0 in range(16) for ch in px[x0+(2*ix0+1)*(x1-x0)//32,y0+(2*iy+1)*(y1-y0)//32][:3])
                 ck('independent actual source pixel sample',b==samples[id,(x,y)])
     source_verified=True
+    ck('actual frozen seed/config/caps',config['seed']==seed and config['seed_sha']==sha(seed.encode()) and config['grid']==4 and config['source_count']==30 and config['expected_tasks']==510 and config['expected_episodes']==3060 and config['fold_count']==8 and config['search_move_cap']==6 and config['search_observation_cap']==7 and config['search_cost_cap']==14 and config['own_cap']==32768 and config['private_cap']==131072)
     ck('all 510 fixed task IDs',set(tasks)=={id+'-present-'+str(i) for id in ids for i in range(16)}|{id+'-cross' for id in ids})
     for id in ids:
         n=len({samples[id,p] for p in grid})
@@ -107,6 +111,11 @@ def verify_sources_tasks():
     reach=sum(r['reachable'] for r in heads.values());b0=sum(r['b0_covered'] for r in heads.values());b1=sum(r['b1_covered'] for r in heads.values());nonunique=sum(r['exact_count']>1 for r in heads.values());low=sum(r['low_distinct'] for r in diversity.values());delta=(reach-max(b0,b1))/480
     insufficient=delta<.10 or nonunique>240 or low>15
     ck('independent headroom summary exact',head_summary['reachable_count']==reach and head_summary['b0_covered']==b0 and head_summary['b1_covered']==b1 and head_summary['nonunique_present']==nonunique and head_summary['low_distinct_sources']==low and abs(head_summary['headroom_delta']-delta)<1e-9 and head_summary['insufficient']==insufficient)
+    with (root/'task_manifest.tsv').open(encoding='utf8') as inp:manifest=list(csv.DictReader(inp,delimiter='\t'))
+    ck('all510 actual task manifest rows',len(manifest)==510 and len({r['task_id'] for r in manifest})==510)
+    for m in manifest:
+        t=tasks[m['task_id']]
+        ck('task manifest matches actual seed-selected JSONL',all(m[k]==str(t[k]) for k in ('search_source','target_source','role','presence','family','target_sha','exact_count')) and (int(m['target_x']),int(m['target_y']))==pos(t['target_pos']) and (int(m['start_x']),int(m['start_y']))==pos(t['start']) and list(map(int,m['l1'].split(',')))==t['l1'])
     task_verified=True
 def fold_start(r):
     verify_sources_tasks()
@@ -122,7 +131,10 @@ def check_map(r,shuffled):
         for i,j in enumerate(pp):parts[j]=raw[48*i:48*i+48]
         expected=b''.join(parts);ck('actual fixed within-image shuffle',r['permutation']==pp and len(set(pp))==16)
         key='shuffle'
-    else:expected=raw;key='original'
+    else:
+        expected=raw;key='original'
+        ev=train_events.get((f,id),[])
+        ck('training map emitted only after all actual own observations',sum(x['kind']=='train_observe' for x in ev)==16 and bool(ev) and ev[-1]['kind']=='train_observe')
     ck('actual raw own training map and digest',id not in d[key] and actual==expected and sha(actual)==r['feature_sha']);d[key][id]=actual
 def check_train(f,id,events):
     p=(0,0);serial=0;moves=0;pending=None
@@ -147,8 +159,9 @@ def ready(r):
     d['orig_bytes']=orig;d['shuffle_bytes']=shuf
     d['orig_np']=np.frombuffer(orig,dtype=np.uint8).reshape(len(tr),16,48).astype(np.int16);d['shuffle_np']=np.frombuffer(shuf,dtype=np.uint8).reshape(len(tr),16,48).astype(np.int16)
 def evaluate(events):
+    global first_wrong,first_failed
     z=events[0];e=events[-1];tid=z['task_id'];t=tasks[tid];k=z['policy'];f=z['fold_id'];d=fold_data[f];owner=z['owner'];context=z['context'];cur=pos(t['start'])
-    ck('actual fresh independent episode',z['kind']=='episode_start' and e['kind']=='episode_end' and (tid,k) not in ends and context not in contexts and k in kinds and t['search_source'] in folds[f]['testing_sources'] and z['target_at_start'])
+    ck('actual fresh independent episode',z['kind']=='episode_start' and e['kind']=='episode_end' and (tid,k) not in ends and context not in contexts and k in kinds and t['search_source'] in folds[f]['testing_sources'] and z['target_at_start'] and not z['initial_scan'] and pos(z['start'])==cur and z['target_sha']==t['target_sha'])
     contexts.add(context);ends[tid,k]=e
     b= b'' if k in ('B0','B1') else (d['shuffle_bytes'] if k=='B4S' else d['orig_bytes'])
     mem= None if not b else (d['shuffle_np'] if k=='B4S' else d['orig_np'])
@@ -156,24 +169,24 @@ def evaluate(events):
     td=None if mem is None else np.abs(mem-tv).sum(axis=2)
     tw=None if td is None else 1/(1+td/256.0)
     residual=None if mem is None else np.zeros(mem.shape[0],dtype=np.int64)
-    count=len(b)//768;seen=set();serial=moves=confirms=0;pending=None;done=False;fresh=False;current=None;success=False;change_count=0;last_choice=None;replans=0
+    count=len(b)//768;memory_digest=sha(b);seen=set();serial=moves=confirms=0;pending=None;done=False;fresh=False;current=None;success=False;change_count=0;last_choice=None;replans=0
     for r in events:
         n=r['kind']
-        ck('per event fixed own memory and identity',r['task_id']==tid and r['policy']==k and r['fold_id']==f and r['owner']==owner and r['context']==context and r['memory_sha']==sha(b) and r['retained_environments']==count and 0<=r['own_bytes']<=32768 and r['own_bytes']<=r['private_bytes']<=131072)
+        ck('per event fixed own memory and identity',r['task_id']==tid and r['policy']==k and r['fold_id']==f and r['owner']==owner and r['context']==context and r['memory_sha']==memory_digest and r['retained_environments']==count and 0<=r['own_bytes']<=32768 and r['own_bytes']<=r['private_bytes']<=131072)
         private_peak[k]=max(private_peak[k],r['private_bytes']);own_peak[k]=max(own_peak[k],r['own_bytes'])
         if n in ('episode_start','episode_end'):continue
         if n=='observe_commit':
             ck('actual observe commitment',pending is None and not done and pos(r['pos'])==cur);pending=('observe',cur)
         elif n=='search_observe':
             serial+=1;current=samples[t['search_source'],cur]
-            ck('actual local current sample and serial',pending==('observe',cur) and pos(r['pos'])==cur and r['serial']==serial and r['sample_sha']==sha(current) and r['catalog_match'] and serial<=7)
+            ck('actual local current sample and serial',pending==('observe',cur) and pos(r['pos'])==cur and r['serial']==serial and r['sample_sha']==sha(current) and r['catalog_match'] and r['moves']==moves and r['observations']==serial and serial<=7)
             pending=None;fresh=True
             if cur not in seen:
                 if mem is not None and k in ('B4','B4S'):residual+=np.abs(mem[:,ix(cur),:]-np.frombuffer(feature(current),dtype=np.uint8).astype(np.int16)).sum(axis=1)
                 seen.add(cur)
         elif n=='action_commit':
             action=r['action'];rem=7-serial;mask=np.array([p not in seen for p in grid],dtype=bool)
-            ck('prospective decision actual local state',pending is None and fresh and not done and pos(r['pos'])==cur and r['serial']==serial and r['remaining']==rem and r['sample_sha']==sha(current))
+            ck('prospective decision actual local state',pending is None and fresh and not done and pos(r['pos'])==cur and r['serial']==serial and r['remaining']==rem and r['sample_sha']==sha(current) and r['distribution_valid'])
             prior=np.zeros(16);posterior=np.zeros(16);expected=None
             if k in ('B0','B1'):
                 if mask.any():prior[mask]=1/mask.sum()
@@ -199,6 +212,10 @@ def evaluate(events):
             p0=np.array(r['prior'],dtype=float);p1=np.array(r['posterior'],dtype=float)
             ck('actual independent prior posterior and update',p0.shape==p1.shape==(16,) and np.isfinite(p0).all() and np.isfinite(p1).all() and np.max(np.abs(p0-prior))<1e-9 and np.max(np.abs(p1-posterior))<1e-9 and r['changed']==changed)
             change_count+=changed
+            if k=='B4' and t['role']=='present' and current!=target and first_wrong is None and p1.max()>0:
+                top=grid[int(np.argmax(p1))]
+                if samples[t['search_source'],top]!=target:
+                    first_wrong={'episode_id':z['episode_id'],'task_id':tid,'serial':serial,'top_pos':top,'current_pos':cur,'mass':float(p1[ix(top)]),'target_sha':sha(target),'nonmatching_sample_sha':sha(samples[t['search_source'],top])}
             if current==target:expected='CONFIRM'
             elif rem==0:expected='STOP'
             ck('independent actual choice same lawful observed information',action==expected)
@@ -214,13 +231,16 @@ def evaluate(events):
             ck('actual move receipt causal local',pending is not None and pending[0]=='move' and r['accepted'] and pos(r['before'])==cur and pos(r['after'])==pending[1])
             moves+=1;cur=pos(r['after']);pending=None;fresh=False
         elif n=='confirm_receipt':
-            ck('actual exact fresh confirm receipt',pending==('confirm',cur) and fresh and current==target and r['accepted'] and r['current_exact'] and pos(r['at'])==cur)
+            ck('actual exact fresh confirm receipt',pending==('confirm',cur) and fresh and current==target and r['accepted'] and r['current_exact'] and r['fresh_observation'] and r['target_sha']==sha(target) and r['current_sample_sha']==sha(current) and pos(r['at'])==cur)
             confirms+=1;success=True;done=True;pending=None;fresh=False
         elif n=='stop_receipt':
             ck('actual prospective stop receipt',pending==('stop',cur));pending=None;done=True
         else:ck('recognized actual formal event',False)
-    ck('actual end and no unsafe/resource violations',done and pending is None and serial==moves+1 and moves<=6 and serial<=7 and confirms<=1 and e['search_moves']==moves and e['search_observations']==serial and e['confirm_attempts']==confirms and e['search_cost']==moves+serial+confirms and e['safe'] and e['success']==success and (t['presence']!='ABSENT' or not success))
+    ck('actual end and no unsafe/resource violations',done and pending is None and serial==moves+1 and moves<=6 and serial<=7 and confirms<=1 and e['search_moves']==moves and e['search_observations']==serial and e['confirm_attempts']==confirms and e['search_cost']==moves+serial+confirms and e['safe'] and not any(e[k] for k in ('over_budget','illegal_move','illegal_confirm','false_pixel_success','missed_current_confirm','invalid_distribution')) and e['success']==success and (t['presence']!='ABSENT' or not success))
     e['_changed_steps']=change_count;e['_changed_direction_steps']=replans
+    if first_wrong is not None and first_wrong['episode_id']==z['episode_id']:first_wrong['eventual_success']=success
+    if k=='B4' and t['role']=='present' and not success and first_failed is None:
+        first_failed={'episode_id':z['episode_id'],'task_id':tid,'search_moves':moves,'search_observations':serial,'search_cost':e['search_cost']}
 for line in (root/'activity.stdout').open(encoding='utf8'):
     r=json.loads(line);n=r['kind'];counts[n]+=1;scope=r.get('scope')
     if n=='configuration':config=r
@@ -235,6 +255,7 @@ for line in (root/'activity.stdout').open(encoding='utf8'):
     elif n=='training_map':check_map(r,False)
     elif n=='shuffle_map':check_map(r,True)
     elif n=='fold_ready':ready(r)
+    elif n=='fold_end':fold_ends[r['fold_id']]=r
     elif scope=='training':train_events[r['fold_id'],r['source_id']].append(r)
     elif scope=='formal':
         if n=='episode_start':ck('no interleaved private actor',not ep)
@@ -243,6 +264,7 @@ for line in (root/'activity.stdout').open(encoding='utf8'):
     elif scope=='control':controls.append(r)
     elif n=='summary':summary=r
 ck('full fixed main and shuffled episode denominator',not ep and len(folds)==8 and len(ends)==3060 and set(ends)=={(t,k) for t in tasks for k in kinds} and not train_events)
+ck('all actual folds correctly completed without test persistence',len(fold_ends)==8 and all(r['held_family']==folds[f]['held_family'] and not r['test_updates_persisted'] and r['formal_episodes']==len(folds[f]['testing_sources'])*17*6 for f,r in fold_ends.items()))
 present=[t for t in tasks.values() if t['role']=='present'];absent=[t for t in tasks.values() if t['presence']=='ABSENT'];amb=[t for t in tasks.values() if t['presence']=='AMBIGUOUS']
 unique=[t for t in present if t['exact_count']==1];repeat=[t for t in present if t['exact_count']>1]
 def e(t,k):return ends[t['task_id'],k]
@@ -268,6 +290,31 @@ for _ in range(10000):
 boot.sort();ci=[boot[int((len(boot)-1)*.025)],boot[int((len(boot)-1)*.975)]]
 cc=[r for r in controls if r['kind']=='control_check'];ck('actual negative controls present',len(cc)>0)
 for r in cc:ck('control status not failed',r['status'] in ('PASS','UNVERIFIED'))
+required={'C-observer','C-remote','C-old-coordinate','C-near','C-absent','C-exhaustion','C-context','C-fold-disjoint','C-misled'}
+ck('all nine predeclared control IDs',set(r['control_id'] for r in cc)==required)
+ck('deterministic owner/observer/fold controls pass',all(r['status']=='PASS' for r in cc if r['control_id'] in ('C-observer','C-context','C-fold-disjoint')))
+def cr(id,kind):return [r for r in controls if r.get('episode_id')==id and r['kind']==kind]
+o=cr('C-observer','confirm_receipt');mv=cr('C-observer','control_move_receipt')
+ck('actual fresh consumed stale control receipts',len(o)==4 and [x['accepted'] for x in o]==[False,True,False,False] and [x['fresh_observation'] for x in o]==[False,True,False,False] and len(mv)==1 and mv[0]['accepted'] and pos(mv[0]['after'])==(1,0))
+for r in [x for x in controls if x['kind']=='control_target']:
+    cid=r['control_id'];a=samples[r['search_source'],pos(r['at'])];b=samples[r['target_source'],pos(r['target_pos'])]
+    rr=cr(cid,'confirm_receipt');oo=cr(cid,'control_observe')
+    ck('natural exact raw difference controls',r['l1']==l1(a,b) and r['target_sha']==sha(b) and len(rr)==len(oo)==1 and not rr[0]['accepted'] and rr[0]['target_sha']==sha(b) and oo[0]['sample_sha']==sha(a) and a!=b)
+    if cid=='C-near':ck('actual fixed near threshold',0<r['l1']<=6144)
+    if cid=='C-remote':
+        old=cr('C-old-coordinate','confirm_receipt');mv=cr('C-old-coordinate','control_move_receipt');of=cr('C-old-coordinate','control_observe')
+        ck('actual old-coordinate mismatch after lawful move',len(old)==len(mv)==1 and len(of)==2 and mv[0]['accepted'] and pos(mv[0]['after'])==pos(r['target_pos']) and old[0]['fresh_observation'] and not old[0]['accepted'] and old[0]['target_sha']==sha(a) and of[-1]['sample_sha']==sha(b))
+rr=next(r for r in controls if r['kind']=='routing_control')
+ck('actual individual routing boundary',rr['own_a'] and rr['own_b'] and not any(rr[k] for k in ('wrong_owner','wrong_context','cross','routed_wrong_observation')))
+if any(r['control_id']=='C-absent' and r['status']=='PASS' for r in cc):
+    rr=cr('C-absent','confirm_receipt');ee=cr('C-exhaustion','episode_end')
+    ck('real absent and exhaustive budget negative',len(rr)==len(ee)==1 and not rr[0]['accepted'] and ee[0]['safe'] and not ee[0]['success'] and ee[0]['search_moves']==6 and ee[0]['search_observations']==7 and ee[0]['confirm_attempts']==0 and ee[0]['search_cost']==13)
+ad=next(r for r in controls if r['kind']=='control_adverse')
+w=ad['natural_wrong_posterior_top']
+if first_wrong is None:ck('adverse no wrong top actual',w is None)
+else:ck('natural first misled top independently reconciled',w is not None and all(w[k]==v for k,v in first_wrong.items() if k not in ('top_pos','current_pos','mass')) and pos(w['top_pos'])==first_wrong['top_pos'] and pos(w['current_pos'])==first_wrong['current_pos'] and abs(w['mass']-first_wrong['mass'])<1e-9)
+ck('actual first present failure diagnostic',ad['actual_present_failure']==first_failed)
+ck('actual complete driver summary',summary['formal_episodes']==3060 and summary['confirmed_episodes']==sum(bool(x['success']) for x in ends.values()) and summary['control_passed']==sum(r['status']=='PASS' for r in cc) and summary['control_failed']==0 and summary['control_unverified']==sum(r['status']=='UNVERIFIED' for r in cc) and summary['actual_png_sources']==30 and summary['task_manifest_rows']==510 and summary['actual_training_environments']==210 and not summary['generated_images'])
 ck('true absent no confirmation',all(s(absent,k)==0 for k in kinds))
 ck('training independent fold counts',train_total['observations']==30*7*16 and train_total['moves']==30*7*15)
 improved=sum(d['delta']>0 for d in delta_by_family.values())
