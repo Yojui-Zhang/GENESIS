@@ -64,8 +64,10 @@ bool valid_curiosity(const IndividualSession& s) {
     unsigned pending=0,questioned=0;
     for(const auto& n:c.needs) {
         if(!valid_binding_phrase(n.phrase)||!accepted_state(n.state)||
-           !phrases.insert(n.phrase).second||!n.seen||n.seen>n.last_seen||
-           n.last_seen>c.observation||!orders.insert(n.last_seen).second)return false;
+           !phrases.insert(n.phrase).second||!n.seen||!n.first_seen||n.first_seen>n.last_seen||
+           n.seen>n.last_seen-n.first_seen+1||n.last_seen>c.observation||
+           !orders.insert(n.first_seen).second||
+           (n.last_seen!=n.first_seen&&!orders.insert(n.last_seen).second))return false;
         count+=n.seen;
         if(n.state!="unresolved")++questioned;
         if(n.state=="pending") {
@@ -139,11 +141,12 @@ LearningDecision encounter(IndividualSession& s,const std::string& phrase,Learni
     if(!n) {
         if(c.needs.size()>=max_needs)
             return decision("RETAIN_UNKNOWN","bounded unknown-needs capacity exhausted; no eviction",phrase,0,before,before);
-        c.needs.push_back({phrase,"unresolved",0,0});n=&c.needs.back();
+        c.needs.push_back({phrase,"unresolved",0,0,0});n=&c.needs.back();
     }
     if(c.observation==std::numeric_limits<unsigned>::max()||n->seen==std::numeric_limits<unsigned>::max())
         return reject("unknown observation order exhausted");
     ++c.observation;++n->seen;n->last_seen=c.observation;
+    if(n->seen==1)n->first_seen=c.observation;
     const unsigned seen=n->seen;
     const auto commit=[&](const char* action,const char* reason,const std::string& id=std::string{}) {
         detail::trim_autobiography(candidate,0);
@@ -171,9 +174,36 @@ LearningDecision encounter(IndividualSession& s,const std::string& phrase,Learni
     if(!request)return commit("RETAIN_UNKNOWN","fixed observed-needs policy chose not to spend");
     --c.remaining;++c.spent;++c.serial;
     n->state="pending";c.pending_phrase=phrase;c.pending_id=question(candidate);
-    // This is the only request creation path, and the only teaching
-    // budget charge. No code path guesses or executes an operation here.
+    // Actual input-triggered request creation and charge. A distinct
+    // activity route may reconsider an existing admitted need below.
     return commit("REQUEST_TEACHING","ask teacher for one explicit mapping",c.pending_id);
+}
+LearningDecision request_existing(IndividualSession& s,const std::string& phrase) {
+    const auto before=s.curiosity.remaining;
+    const auto reject=[&](const char* reason) {
+        return decision("RETAIN_UNKNOWN",reason,phrase,0,before,before);
+    };
+    if(!valid_session(s)||!s.activity.enabled||s.activity.operations>=64||
+       !s.curiosity.enabled||!before||s.curiosity.epoch.empty()||!s.curiosity.pending_id.empty()||
+       !detail::valid_binding_phrase(phrase))return reject("no lawful activity teaching request");
+    Op op=Op::STATUS;
+    if(lookup(s,phrase,op))return reject("already known exact phrase; no activity execution");
+    auto candidate=s;
+    auto& c=candidate.curiosity;
+    auto* n=find_need(c,phrase);
+    if(!n||!n->seen||!n->first_seen||(n->state!="unresolved"&&n->state!="expired"))
+        return reject("no eligible already admitted need");
+    --c.remaining;++c.spent;++c.serial;
+    n->state="pending";c.pending_phrase=phrase;c.pending_id=question(candidate);
+    // No encounter, count/order increment, new need, invented demand,
+    // binding, effect or inferred operation. This is a real paid question.
+    const auto actual=decision("REQUEST_TEACHING","reconsider retained admitted need; no new observation",
+                               phrase,n->seen,before,c.remaining,c.pending_id);
+    detail::trim_autobiography(candidate,0);
+    if(!valid_session(candidate))return reject("existing need request exceeds private bounds");
+    record_learning(candidate,actual);
+    if(!valid_session(candidate))return reject("existing need request summary invalid");
+    s=std::move(candidate);return actual;
 }
 std::string respond(IndividualSession& s,const std::string& id,const std::string& response,Op op) {
     if(!valid_session(s)||id.empty()||id!=s.curiosity.pending_id||

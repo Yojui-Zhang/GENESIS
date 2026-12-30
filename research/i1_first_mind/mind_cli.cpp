@@ -1,4 +1,5 @@
-// NC19 same unified local individual CLI: teaching, autobiographical
+// NC20 same unified local individual CLI: bounded event-driven autonomous
+// activity, teaching, autobiographical
 // summaries, prospective capability predictions, actual outcome counters.
 // Exact learned phrases only; all
 // actions invoke the shared in-session functional lane, with no old CLI
@@ -179,7 +180,8 @@ void curiosity_json(const CuriosityState& c) {
         std::cout<<"{\"phrase\":";
         text(n.phrase);
         field("state",n.state);
-        std::cout<<",\"seen\":"<<n.seen<<",\"last_seen\":"<<n.last_seen<<'}';
+        std::cout<<",\"seen\":"<<n.seen<<",\"last_seen\":"<<n.last_seen
+                 <<",\"first_seen\":"<<n.first_seen<<'}';
     }
     std::cout<<"]}";
 }
@@ -248,6 +250,29 @@ void experience_json(const Experience& e) {
     field("detail",e.detail);
     std::cout<<'}';
 }
+const char* activity_policy_name(ActivityPolicy p) noexcept {
+    switch(p) {
+        case ActivityPolicy::FIFO:return "FIFO";
+        case ActivityPolicy::FREQUENCY:return "FREQUENCY";
+        case ActivityPolicy::FAIR:return "FAIR";
+    }
+    return "INVALID";
+}
+void activity_decision_json(const ActivityDecision& d) {
+    std::cout<<"{\"action\":";
+    text(d.action);
+    field("phrase",d.phrase,true);
+    field("reason",d.reason);
+    field("policy",activity_policy_name(d.policy));
+    const auto logical=sizeof(ActivityState)+sizeof(ActivityDecision)+d.action.size()+1+
+                       d.phrase.size()+1+d.reason.size()+1;
+    std::cout<<",\"observation\":"<<d.observation<<",\"spent\":"<<d.spent
+             <<",\"operations\":"<<d.operations<<",\"logical_bytes\":"<<logical<<'}';
+}
+void activity_json(const ActivityState& s) {
+    std::cout<<"{\"enabled\":"<<boolean(s.enabled)<<",\"operations\":"<<s.operations
+             <<",\"logical_bytes\":"<<sizeof(ActivityState)<<'}';
+}
 void state_fields(const IndividualSession& s) {
     field("identity",s.identity);
     std::cout<<",\"sequence\":"<<s.sequence<<",\"evidence_order\":"<<s.evidence_order
@@ -277,6 +302,8 @@ void state_fields(const IndividualSession& s) {
     std::cout<<",\"self_logical_bytes\":"<<s.autobiography.logical_bytes()+3*sizeof(unsigned)*s.bindings.size()
              <<",\"autobiography\":";
     autobiography_json(s.autobiography);
+    std::cout<<",\"activity\":";
+    activity_json(s.activity);
 }
 void closed_state(const IndividualSession& s) {
     std::cout<<",\"closed_state\":{\"open\":false";
@@ -330,6 +357,11 @@ const char* kind_zh(std::string_view s) noexcept {
     if(s=="learn")return "來源取得";
     if(s=="auto")return "自主查證";
     if(s=="stop")return "停止目標";
+    if(s=="activity")return "有限自主管理";
+    if(s=="activity_decision")return "自主管理決策";
+    if(s=="activity_receipt")return "自主管理實際回執";
+    if(s=="activity_end")return "本次喚醒結束";
+    if(s=="needs")return "已觀測未知需求";
     if(s=="help")return "操作說明";
     return "操作";
 }
@@ -385,6 +417,70 @@ class Console {
         std::cout<<"}\n"<<std::flush;
         return static_cast<bool>(std::cout);
     }
+    void activity_end(const char* trigger,unsigned applied,const std::string& reason) const {
+        head("activity_end","accepted",reason);
+        field("trigger",trigger);
+        field("reason",reason);
+        std::cout<<",\"applied\":"<<applied<<"}\n"<<std::flush;
+    }
+    void wake(const char* trigger,unsigned limit=8) {
+        if(!active_||!limit||limit>8)return;
+        unsigned applied=0;
+        while(applied<limit) {
+            const auto d=decide_next(*active_,ActivityPolicy::FIFO);
+            head("activity_decision","accepted",d.action+"："+d.reason);
+            field("trigger",trigger);
+            std::cout<<",\"applied\":"<<applied<<",\"decision\":";
+            activity_decision_json(d);
+            const bool verify=d.action=="VERIFY_GOAL";
+            const bool query=d.action=="REQUEST_TEACHING";
+            std::cout<<",\"capability\":";
+            if(verify)capability_json(fm17::predict(*active_,Op::VERIFY,true));
+            else std::cout<<"null";
+            std::cout<<"}\n"<<std::flush;
+            if(!std::cout)return; // no effect without a committed prospective decision
+            if(!verify&&!query) {
+                if(d.action=="WAIT_RESPONSE"||d.action=="WAIT_RESOURCE"||
+                   d.action=="QUIESCENT"||d.action=="STOPPED")
+                    activity_end(trigger,applied,d.action);
+                else activity_end(trigger,applied,"INVALID_DECISION");
+                return; // waits/stops never apply, execute or spend
+            }
+            // apply_activity owns the one real operation and, for VERIFY,
+            // the confirmed receipt's self-model accounting. No duplicate
+            // execute/record_outcome or original phrase replay here.
+            const auto r=apply_activity(*active_,d,sources_,
+                [&](const InquiryDecision& q,const BeliefView& before,unsigned budget) {
+                    return commit("activity",{},q,before,budget);
+                });
+            ++applied;
+            const auto detail=!r.learning.question_id.empty()?
+                std::string("需要教學，請回覆 answer ")+r.learning.question_id+" OP，或 decline。":
+                !r.functional.operation.empty()?r.functional.detail:r.reason;
+            head("activity_receipt",r.status,detail);
+            field("trigger",trigger);
+            field("action",d.action);
+            field("reason",r.reason);
+            std::cout<<",\"applied\":"<<applied<<",\"progressed\":"<<boolean(r.progressed)<<",\"learning\":";
+            if(r.learning.action.empty())std::cout<<"null";
+            else learning_json(r.learning);
+            std::cout<<",\"functional\":";
+            if(r.functional.operation.empty())std::cout<<"null";
+            else receipt_json(r.functional);
+            std::cout<<"}\n"<<std::flush;
+            if(!std::cout)return;
+            if(!r.progressed) {
+                activity_end(trigger,applied,"NO_PROGRESS");
+                return;
+            }
+        }
+        activity_end(trigger,applied,"STEP_LIMIT");
+    }
+    void finish_event(const char* trigger,bool changed) {
+        const bool triggered=changed&&active_&&active_->activity.enabled;
+        std::cout<<",\"activity_wake\":"<<boolean(triggered)<<"}\n"<<std::flush;
+        if(triggered&&std::cout)wake(trigger);
+    }
     void execute_op(const char* kind,Op op,std::string_view phrase={},const char* mode="direct",
                     const LearningDecision* learning=nullptr) {
         if(!require_active(kind))return;
@@ -401,6 +497,7 @@ class Console {
         capability_json(prospective);
         std::cout<<",\"dispatched\":false,\"receipt\":null}\n"<<std::flush;
         if(!std::cout)return; // no execution without a committed prediction
+        const auto prior_goal=active_->goal;
         const auto r=execute(*active_,op,sources_,
             [&](const InquiryDecision& d,const BeliefView& b,unsigned budget) {
                 return commit(kind,phrase,d,b,budget);
@@ -417,7 +514,11 @@ class Console {
             std::cout<<",\"learning_decision\":";
             learning_json(*learning);
         }
-        std::cout<<"}\n";
+        // Passive actual functional reads increment existing use counters
+        // but are explicitly not autonomous wake events.
+        const bool changed=r.confirmed||prior_goal.active!=active_->goal.active||
+                           prior_goal.used!=active_->goal.used||prior_goal.budget!=active_->goal.budget;
+        finish_event("functional_receipt",changed);
     }
 public:
     Console(const std::string& sources,const std::string& checkpoints,bool human):
@@ -475,10 +576,12 @@ public:
         head(kind,result);
         field("phrase",phrase);
         field("op",op_name(op));
-        std::cout<<",\"correction\":"<<boolean(correction)<<"}\n";
+        std::cout<<",\"correction\":"<<boolean(correction);
+        finish_event(kind,result=="accepted");
     }
     void learned(const std::string& phrase,const char* mode) {
         if(!require_active("ask"))return;
+        const auto prior_observation=active_->curiosity.observation;
         const auto d=encounter(*active_,phrase,LearningPolicy::FIRST);
         if(d.action=="EXECUTE_KNOWN") {
             Op op{};
@@ -502,21 +605,24 @@ public:
         field("phrase",phrase);
         std::cout<<",\"dispatched\":false,\"receipt\":null,\"learning_decision\":";
         learning_json(d);
-        std::cout<<"}\n";
+        finish_event("unknown_demand",active_->curiosity.observation!=prior_observation);
     }
     void curiosity_toggle(bool on) {
         if(!require_active("curiosity"))return;
+        const auto previous=active_->curiosity.enabled;
         const auto result=curiosity_enable(*active_,on);
         head("curiosity",result);
         field("command",on?"on":"off");
-        std::cout<<"}\n";
+        finish_event("curiosity_toggle",result=="accepted"&&previous!=active_->curiosity.enabled);
     }
     void curiosity_set_budget(unsigned n) {
         if(!require_active("curiosity"))return;
+        const auto previous=active_->curiosity.remaining;
         const auto result=curiosity_budget(*active_,n);
         head("curiosity",result);
         field("command","budget");
-        std::cout<<",\"requested_budget\":"<<n<<"}\n";
+        std::cout<<",\"requested_budget\":"<<n;
+        finish_event("curiosity_budget",result=="accepted"&&previous!=active_->curiosity.remaining);
     }
     void pending_question() const {
         if(!require_active("pending"))return;
@@ -533,7 +639,8 @@ public:
         field("op",action=="answer"?op_name(op):std::string{},true);
         // A response can update only the binding/question state. It must
         // not dispatch the phrase, execute the operation, or fake a receipt.
-        std::cout<<",\"dispatched\":false,\"receipt\":null}\n";
+        std::cout<<",\"dispatched\":false,\"receipt\":null";
+        finish_event(action.c_str(),result=="accepted");
     }
     void experience_report(bool last) const {
         if(!require_active("experience"))return;
@@ -608,7 +715,7 @@ public:
         field("requested_source",id);
         std::cout<<",\"receipt\":";
         receipt_json(r);
-        std::cout<<"}\n";
+        finish_event("manual_source",r.confirmed);
     }
     void goal(const std::string& scope,const std::string& key) {
         if(!require_active("goal"))return;
@@ -618,7 +725,7 @@ public:
         if(candidate.logical_bytes()>PRIVATE_LIMIT){reject("goal","private_state_bound");return;}
         active_=std::move(candidate);
         head("goal","accepted");
-        std::cout<<"}\n";
+        finish_event("goal",true);
     }
     void budget(unsigned n) {
         if(!require_active("budget"))return;
@@ -626,12 +733,43 @@ public:
             reject("budget","goal_inactive_used_or_budget_exceeds_one");
             return;
         }
+        const auto previous=active_->goal.budget;
         active_->goal.budget=n;
         head("budget","accepted");
-        std::cout<<"}\n";
+        finish_event("goal_budget",previous!=n);
     }
     void automatic(){execute_op("auto",Op::VERIFY);}
     void stop(){execute_op("stop",Op::STOP);}
+    void activity_toggle(bool on) {
+        if(!require_active("activity"))return;
+        const auto r=set_activity(*active_,on);
+        head("activity",r,on?"啟用有限事件喚醒":"暫停自主管理");
+        field("command",on?"on":"off");
+        const bool run=on&&r=="accepted"&&active_->activity.enabled;
+        std::cout<<",\"activity_wake\":"<<boolean(run)<<"}\n"<<std::flush;
+        if(run&&std::cout)wake("activity_on");
+    }
+    void activity_status() const {
+        if(!require_active("activity"))return;
+        const auto next=decide_next(*active_,ActivityPolicy::FIFO);
+        head("activity","accepted","唯讀目前活動狀態；不執行");
+        field("command","status");
+        std::cout<<",\"preview_only\":true,\"next_preview\":";
+        activity_decision_json(next);
+        std::cout<<",\"activity_wake\":false}\n";
+    }
+    void activity_run(unsigned n,bool step) {
+        if(!require_active("activity"))return;
+        head("activity","accepted","明確有界喚醒");
+        field("command",step?"step":"run");
+        std::cout<<",\"limit\":"<<n<<",\"activity_wake\":true}\n"<<std::flush;
+        if(std::cout)wake(step?"activity_step":"activity_run",n);
+    }
+    void needs_report() const {
+        if(!require_active("needs"))return;
+        head("needs","accepted","唯讀已觀測未知需求");
+        std::cout<<",\"need_count\":"<<active_->curiosity.needs.size()<<",\"activity_wake\":false}\n";
+    }
     void save() {
         if(!require_active("save"))return;
         if(active_->pending){reject("save","pending_action");return;}
@@ -665,7 +803,8 @@ public:
                    "\"budget 0|1\",\"auto\",\"stop\",\"curiosity budget 0..4\",\"curiosity on\","
                    "\"curiosity off\",\"pending\",\"answer <question-id> OP\",\"decline <question-id>\","
                    "\"cancel <question-id>\",\"experience [last]\",\"learned\",\"capability [OP]\","
-                   "\"predict OP\",\"save\",\"close\",\"help\",\"quit\"],"
+                   "\"predict OP\",\"activity on\",\"activity off\",\"activity status\",\"activity step\","
+                   "\"activity run 1..8\",\"needs\",\"save\",\"close\",\"help\",\"quit\"],"
                    "\"operations\":[\"STATUS\",\"RECALL\",\"EXPLAIN\",\"VERIFY\",\"STOP\"]}\n";
     }
 };
@@ -673,7 +812,7 @@ bool directory(const char* path) {
     std::error_code ec;
     return fs::is_directory(fs::symlink_status(fs::path(path),ec))&&!ec;
 }
-int fail(const char* what){std::cerr<<"NC19_INVALID: "<<what<<'\n';return 1;}
+int fail(const char* what){std::cerr<<"NC20_INVALID: "<<what<<'\n';return 1;}
 } // namespace
 int main(int argc,char** argv) {
     const char* sources=nullptr;
@@ -769,6 +908,19 @@ int main(int argc,char** argv) {
                 else c.respond_question(id,"answer",op);
             } else if(!question_token(tail))c.syntax();
             else c.respond_question(std::string(tail),std::string(keyword));
+        } else if(keyword=="activity") {
+            if(tail=="on"||tail=="off")c.activity_toggle(tail=="on");
+            else if(tail=="status")c.activity_status();
+            else if(tail=="step")c.activity_run(1,true);
+            else {
+                std::istringstream in{std::string(tail)};
+                std::string verb,n,extra;
+                if(!(in>>verb>>n)||in>>extra||verb!="run"||n.size()!=1||n[0]<'1'||n[0]>'8')c.syntax();
+                else c.activity_run(static_cast<unsigned>(n[0]-'0'),false);
+            }
+        } else if(keyword=="needs") {
+            if(tail.empty())c.needs_report();
+            else c.syntax();
         } else if(keyword=="pending") {
             if(!tail.empty())c.syntax();
             else c.pending_question();

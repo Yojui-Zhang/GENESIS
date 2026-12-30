@@ -51,7 +51,8 @@ IndividualSession create_individual(const std::string& id) {
 }
 std::size_t IndividualSession::logical_bytes() const {
     // Logical payload, not allocator capacity, RSS, or transient copies.
-    // The embedded Actor object is already included in sizeof(*this).
+    // Embedded Actor/Curiosity/Autobiography headers and fixed ActivityState
+    // are already included in sizeof(*this); activity has no dynamic payload.
     std::size_t bytes=sizeof(*this)+belief.logical_bytes()-sizeof(nc15::Actor)
                      +curiosity.logical_bytes()-sizeof(CuriosityState)
                      +autobiography.logical_bytes()-sizeof(Autobiography);

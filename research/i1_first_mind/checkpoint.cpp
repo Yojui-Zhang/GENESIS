@@ -29,8 +29,9 @@ namespace {
 using Bytes=std::vector<unsigned char>;
 constexpr std::array<unsigned char,8> old_magic{{'F','M','1','7','C','P','1','\n'}};
 constexpr std::array<unsigned char,8> old_magic2{{'F','M','1','7','C','P','2','\n'}};
-constexpr std::array<unsigned char,8> magic{{'F','M','1','7','C','P','3','\n'}};
-constexpr std::uint32_t schema=3;
+constexpr std::array<unsigned char,8> old_magic3{{'F','M','1','7','C','P','3','\n'}};
+constexpr std::array<unsigned char,8> magic{{'F','M','1','7','C','P','4','\n'}};
+constexpr std::uint32_t schema=4;
 constexpr std::size_t header_size=magic.size()+4+4+SHA256_DIGEST_LENGTH;
 void require(bool value,const char* message) {
     if(!value)throw std::runtime_error(message);
@@ -148,6 +149,7 @@ std::vector<nc15::Evidence> validate_session(const IndividualSession& s) {
     }
     require(detail::valid_curiosity(s),"checkpoint curiosity state invalid");
     require(detail::valid_autobiography(s),"checkpoint autobiography state invalid");
+    require(s.activity.operations<=64&&sizeof(ActivityState)<=2*1024,"checkpoint activity state invalid");
     require(s.logical_bytes()<=PRIVATE_LIMIT,"checkpoint exceeds private bound");
     return records;
 }
@@ -181,7 +183,7 @@ Bytes encode(const IndividualSession& s) {
     body.flag(c.enabled);body.u32(c.remaining);body.u32(c.spent);body.u32(c.observation);body.u32(c.serial);
     body.str(c.epoch);body.str(c.pending_id);body.str(c.pending_phrase);
     body.u32(static_cast<std::uint32_t>(c.needs.size()));
-    for(const auto& n:c.needs){body.str(n.phrase);body.str(n.state);body.u32(n.seen);body.u32(n.last_seen);}
+    for(const auto& n:c.needs){body.str(n.phrase);body.str(n.state);body.u32(n.seen);body.u32(n.last_seen);body.u32(n.first_seen);}
     const auto& a=s.autobiography;
     body.u32(a.serial);body.u32(a.dropped);body.u32(static_cast<std::uint32_t>(a.summaries.size()));
     for(const auto& x:a.summaries) {
@@ -191,6 +193,7 @@ Bytes encode(const IndividualSession& s) {
     for(const auto& f:a.functions) {
         body.u32(f.attempts);body.u32(f.successes);body.u32(f.unresolved);body.u32(f.rejected);body.str(f.last);
     }
+    body.flag(s.activity.enabled);body.u32(s.activity.operations);
     require(body.data.size()<=CHECKPOINT_LIMIT-header_size,"checkpoint file cap exceeded");
     Writer file;file.data.insert(file.data.end(),magic.begin(),magic.end());
     file.u32(schema);file.u32(static_cast<std::uint32_t>(body.data.size()));
@@ -202,6 +205,7 @@ IndividualSession decode(const Bytes& file,const std::string& expected) {
     require(file.size()>=header_size&&file.size()<=CHECKPOINT_LIMIT,"checkpoint header invalid or truncated");
     require(!std::equal(old_magic.begin(),old_magic.end(),file.begin()),"unsupported checkpoint schema 1; no implicit import");
     require(!std::equal(old_magic2.begin(),old_magic2.end(),file.begin()),"unsupported checkpoint schema 2; no implicit import");
+    require(!std::equal(old_magic3.begin(),old_magic3.end(),file.begin()),"unsupported checkpoint schema 3; no implicit import");
     require(std::equal(magic.begin(),magic.end(),file.begin()),"checkpoint header invalid");
     Reader head{file,magic.size()};
     require(head.u32()==schema,"unsupported checkpoint schema");
@@ -243,7 +247,7 @@ IndividualSession decode(const Bytes& file,const std::string& expected) {
     c.epoch=r.str(64);c.pending_id=r.str(80);c.pending_phrase=r.str(256);
     const auto nn=r.u32();require(nn<=8,"checkpoint unknown-needs count exceeded");
     for(unsigned i=0;i<nn;++i) {
-        UnknownNeed n;n.phrase=r.str(256);n.state=r.str(16);n.seen=r.u32();n.last_seen=r.u32();
+        UnknownNeed n;n.phrase=r.str(256);n.state=r.str(16);n.seen=r.u32();n.last_seen=r.u32();n.first_seen=r.u32();
         c.needs.push_back(std::move(n));
     }
     auto& a=s.autobiography;
@@ -257,11 +261,13 @@ IndividualSession decode(const Bytes& file,const std::string& expected) {
     for(auto& f:a.functions) {
         f.attempts=r.u32();f.successes=r.u32();f.unresolved=r.u32();f.rejected=r.u32();f.last=r.str(16);
     }
+    s.activity.enabled=r.flag();s.activity.operations=r.u32();
     require(r.at==payload.size(),"checkpoint has trailing payload data");
     (void)validate_session(s); // verify stored pending metadata before expiring it
     detail::expire_curiosity_pending(s);
+    s.activity.enabled=false; // a true process reopen always requires explicit new enable
     (void)validate_session(s);
-    return s; // old question authority is expired; no action or cost on restore
+    return s; // old question expired and activity paused; no action, replay or cost
 }
 std::filesystem::path target_path(const std::string& directory,const std::string& id) {
     require(valid_identity(id),"invalid checkpoint filename identity");

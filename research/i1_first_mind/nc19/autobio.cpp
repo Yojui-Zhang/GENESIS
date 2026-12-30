@@ -146,8 +146,12 @@ void record_learning(IndividualSession& s,const LearningDecision& d) {
        d.budget_after!=s.curiosity.remaining)return;
     const auto n=std::find_if(s.curiosity.needs.begin(),s.curiosity.needs.end(),
                             [&](const UnknownNeed& x){return x.phrase==d.phrase;});
-    if(n==s.curiosity.needs.end()||n->seen!=d.seen||n->last_seen!=s.curiosity.observation)return;
     const bool request=d.action=="REQUEST_TEACHING";
+    if(n==s.curiosity.needs.end()||n->seen!=d.seen||
+       (!request&&n->last_seen!=s.curiosity.observation))return;
+    // A real paid pending request may reconsider an older admitted need;
+    // the exact budget/ID/state below still proves request custody. All
+    // non-request observation summaries require the actual latest event.
     if(request) {
         if(d.budget_before!=d.budget_after+1||d.question_id.empty()||
            d.question_id!=s.curiosity.pending_id||d.phrase!=s.curiosity.pending_phrase||
@@ -161,7 +165,7 @@ void record_learning(IndividualSession& s,const LearningDecision& d) {
         x.phrase=d.phrase;x.action=d.action;x.question_id=d.question_id;
         x.cost=request?1u:0u;
         if(request)x.response="pending";
-        x.reason="observed seen="+std::to_string(d.seen)+"; "+d.reason;
+        x.reason=(d.reason.rfind("reconsider retained",0)==0?"retained seen=":"observed seen=")+std::to_string(d.seen)+"; "+d.reason;
         if(!detail::valid_text(x.reason,512,false,false))x.reason="accepted observed learning decision";
         append(s,std::move(x));
     }catch(const std::exception&){drop_new(s.autobiography);}
