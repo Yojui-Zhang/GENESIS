@@ -1,0 +1,59 @@
+# A1-S: finite-work processor contract | preregistration
+
+**Scope.** Owner's explicit one-time A1-S abstract verification approval, 12/30 11:02 Taipei (message `Sentinel_746a48ed7cb08191a3d54b8f5fe416ea`). Independent branch
+`dot/i1-rcm-a1-processor` based on main `457beea838c33975fde96de752dfb9693c8d16e6`. This is an offline C++17 source/receipt engineering candidate only. No native world, physical solver, old experiments, learner, generated dataset, real action, live DB/IPC/GPU, P1/J2, F2/F3, E127, formal acceptance, or main change. Only the one preregistered run after exact independent review, remote freeze and root's approved isolation/resource gate; no autonomous retry. At authoring, no compile, import or execution has occurred.
+
+## Decision and exact references
+
+A1-S asks whether one finite source can conservatively deliver two serial raw input tokens under actual abstract transaction/custody rules, separate from a locally observing individual's history. If any primary assertion fails, retain negative and stop. A successful candidate does not establish a real physical source, learning, First Mind or First Genesis.
+
+- `9f677842da7521438bd2d5c62d9e28c76a5f81d6:research/rd01/life_driven_mechanism/experiment.py` (E120) supplies the pattern of a current source-qualified accepted actuation and a later actual own effect; not authorization to rerun or to claim this new source is a native gate.
+- `f289f59d5ca9d9d42612acef397e4d080d34b0e4:research/rd01/cross_owner_material_cycle/experiment.py` (E107) supplies finite raw-material FIFO custody and release after old grants.
+- `2911d7397f338639f18eeb0fe9bf3d5ce64cc4dc:research/rd01/deadline_local_recheck/experiment.py` L761–801 (E123) executes old reserve payment before old grant; reserve>0 before due pays one and remains alive even at zero afterward; no reserve before due causes terminal and suppresses grant. L810–829 uses a single fixed two-token batch and one-cut release, not a reusable variable-work processor.
+- `5af75ca6cdeb3271c5195a0f8700cf675999f5c0:research/rd01/common_life_body_return/RESULT.md` (E126) retains exact finite material provenance. `747df69e8a941db765699d1b747779bc7c510b28:research/i1_private_return/followup/README.md` and `8a3e32193afbeacb914ac20b743c5511453a8752` preserve natural-source barriers and strong baseline limitations. This A1-S neither extends nor replays those results.
+
+## Exact minimal semantics
+
+One input FIFO, one active token, one output slot; single source and single owner. Abstract initial token partition Q=4: owner reserve R=1, body lock L=4, raw FIFO [X=2 (work 1), Y=3 (work 2)], output/active/paid empty. Reserve capacity 2; throughput c=1; finite source work capacity C=3. Source work is an abstract accounting quantity, **not** physical energy/chemistry. No input replenishment or recycling. The controlled source does not make choices. Maximum 16 accepted cuts per sequence; due every four accepted cuts, ordinary requests do not add hidden steps.
+
+Trusted manually supplied action and freshness cut are structurally checked. Hold/Leave/Return have quantity 0 and no claim key; Start/Claim each request exactly one. Start requires alive and local, empty active and output slots, real raw input, positive finite head workload affordable by remaining C, no reused activation handle. Claim requires current locally qualified old output, live owner, reserve space and exact fresh claim key (32+current cut), not the original activation handle. Bad/stale/nonlocal/occupied/exhausted commands are atomic refusals: no elapsed cut, work, payment or observation. Only a subsequent admitted command (e.g. Hold or Leave) advances old independent work. No real world tick occurs anywhere in A1. Freshness keys are only a finite trusted local contract, not security against malicious callers. No public writable internal state; evaluator receives a detached Snapshot, which is not an actor view.
+
+One accepted cut, in order:
+1. Commit current abstract local-presence change for Leave/Return, advance cut; old due consumes oldest reserve to inert sink or terminates if reserve was zero. A same-cut terminal suppresses start/claim; no further owner action.
+2. Resolve only old local available output grant into reserve, clearing its exact original activation provenance; no grant from work completed later in the same cut.
+3. Progress only the old active input by (u=min(w,c,C)); decrement remaining work and C. When work reaches zero, move the **same** token and its originating activation handle to persistent output. No automatic grant, expiry, timeout or recycle. Occupied output prevents starting another input. Work already admitted proceeds independently of owner departure; stop after any terminal cut (no further owner callback or seeded continuation).
+4. A newly admitted Start locks one raw FIFO token in active state and allocates local handle 1 then 2; no same-cut work. The requester sees the fresh local observation state Tracking(handle, elapsed=0), not input type/work/remaining capacity. Starts after claim are fresh separate cuts.
+
+Tracking elapsed counts verified continuously local exposure. Complete is first emitted only when locally observing the new output; this completed private record may subsequently persist. Any departure or terminal while tracking permanently censors the observation at the last verified local elapsed; not a negative completion or invented timestamp. Previously accepted source work can complete and leave output while the owner is away. Remote/terminal stock is unknown (255) and no claim key; return reveals only fresh current stock, not elapsed or past completion. Complete/Censored is retained until next fresh Start. Cut/claim keys belong to trusted source binding only; this A1 has no policy or learner. Raw IDs, workloads/C, source state and authority records remain evaluator-only.
+
+## Frozen controlled sequence (normal setup)
+
+| Cut | Input / observed source transition | C | Reserve | Output / observation |
+|---:|---|---:|---|---|
+| 0 | mount local | 3 | R | none / None |
+| 1 | Start X, handle1, no work | 3 | R | none / Tracking1,0 |
+| 2 | Hold, old work 1 completes X | 2 | R | X / Complete1,1 |
+| 2* | Start rejection: Y and C remain but output occupied | 2 | R | X unchanged |
+| 3 | fresh Claim X | 2 | R,X | none / Complete1,1 |
+| 4 | Hold, old due pays R | 2 | X | none / Complete1,1 |
+| 5 | Start Y, handle2, no work | 2 | X | none / Tracking2,0 |
+| 6 | Hold, old work1, Y remains active w1 | 1 | X | none / Tracking2,1 |
+| 7 | Leave, old work1 completes Y | 0 | X | Y persists / Censored2,1, remote stock unknown |
+| 8 | Return, old due pays X, alive at reserve0 | 0 | empty | Y visible / Censored2,1 unchanged |
+| 8* | Claim using stale activation handle2 rejected | 0 | empty | Y unchanged |
+| 9 | fresh Claim Y using current key | 0 | Y | none / Censored2,1 unchanged |
+| 9* | Start rejected (raw/credit exhausted) | 0 | Y | unchanged |
+
+Twelve primary proof topics: conserved exact token partition, fresh local activation/one token/no same-cut work, bounded work and finite capacity, exact output+observed completion, persistent output blocks activation, one fresh grant with reserve cap, ordered due and zero-after-pay live, distinct serial reuse after claim, censor of local observation on departure, away completion without remote receipt, return current stock and fresh claim without latency backfill, exhaustion/refusal atomicity. Harness additionally isolates only relevant negative directions (stale/invalid/nonlocal command, empty raw, insufficient capacity, reserve-zero terminal preceding old claim, output persistence, no reissue). Controlled negative mounts are explicitly separate abstract fixtures: EmptyRaw has X/Y in inert sink (not asserted prior actual payments), InsufficientCapacity reverses FIFO to Y,X with C1, ZeroReserve has R in inert sink. No arbitrary snapshot injection. The verifier must preserve all original positive/negative/unknown results and compare the actual complete rows independently against these contracts before any upgrade.
+
+Root freeze shall pin this source, unchanged independent harness, exact guard and stricter recorded limits before one execution. Original worktree study only; no external data, pip/install, sockets, physical solver, GPU, database or IPC. One CPU; every accepted sequence <=16 cuts; aggregate cumulative run wall <=295 s plus <=5 s cleanup; 96 MiB address space per process, maximum five concurrent processes including launcher/bwrap and each direct compiler stage, aggregate <=480 MiB; each regular capture <=512 KiB, scratch <=64 MiB, final archive logical and allocated <=8 MiB. Root must verify the direct native C++ compile guard in a source-independent preflight only, freeze exact source/harness/guard before one candidate execution, and stop for any harness mismatch. Original DOC_I1_I2 maxima remain upper bounds, not additional authority. If isolation, data custody or exact gate fails, stop and retain original attempts.
+
+## Status
+
+Source authored; no execution and no result yet. A2 requires independently qualified physical input/work/actual own observations and separate authorization; no synthetic E/L timing labels, sample-generation, automatic scope extension or A3/learner. No formal milestone upgrade.
+
+### Guard qualification and concrete execution caps
+
+Existing cloud environment, no host configuration changes. No accessible aggregate cgroup; do **not** equate RSS with a single process's AS. Apply hard 96 MiB AS to the parent before Python startup and every descendant; single CPU0, two phases each 140 s wall plus 20 s total margin (300 CPU s even under full utilization), core0, CPU hard290 s per process, FSIZE512 KiB per regular output. Sequential direct cc1plus/as/ld from the installed GCC 14.2 driver plan; no g++ driver or collect2 process chain. Installed bwrap 0.12.0: upstream [exact implementation](https://raw.githubusercontent.com/containers/bubblewrap/v0.12.0/bubblewrap.c#L2870) initial clone; [`--as-pid-1` disables extra init fork](https://raw.githubusercontent.com/containers/bubblewrap/v0.12.0/bubblewrap.c#L3205-L3261), seccomp applied before initial command exec. No external namespace descriptors/sync/lock mounts; conservative five live processes ×96 MiB=480 MiB plus separate no other role execution, monitor records process count; this is a structural bound with an actual source-free capability probe, not an RSS measurement. No fork/clone/execveat/sockets/io_uring allowed in isolated tools; native trusted entry closes initial execve and verifies isolation before fixture. Compiler tools trusted pinned local binaries only, no plugins. RO root and individual RO files, private PID/IPC, 1 MiB bounded tmpfs, individually bound output files, no host workspace or credentials. Parent freeze verifies exact file/tool hashes. Fresh `originals/` prevents repeated compile; `ACTUAL_ONCE` exclusive marker prevents second scientific execution. Compile-ready exact binary digest recorded before invocation and rechecked. All captures remain even on failure. No privilege or environment retries; no action if guard qualification cannot establish the bound.
+
+Final static resource review narrows the launch phases: each is externally bounded with `taskset -c 0 prlimit --as=100663296:100663296 --cpu=290:290 --fsize=524288:524288 --core=0:0 --nofile=1024:1024 -- timeout --signal=TERM --kill-after=1s 145s /usr/bin/python3 -I -S -B launch_a1.py compile|run`. Two ≤146s phases plus ≤8s overhead within CPU300s; the timeout is the additional capped process, internal parent plus bwrap/child observed bound ≤4 and conservative total ≤5. External logs retained in the same study and counted with all originals. Internal 140s deadline remains stricter. Any launch/qualification failure terminates this approved attempt; no subsequent stage or retry, even if the fixture never begins.
