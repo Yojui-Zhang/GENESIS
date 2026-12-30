@@ -1025,3 +1025,6 @@ Explicit owner approval recorded, [exact preflight](DOT_PA_S0_PROSPECTIVE.md) st
 
 ### 2026-12-30 12:38 Taipei — independent ordinary dependency repair
 [Prereg dc8c16f8](https://github.com/Yojui-Zhang/GENESIS/blob/dc8c16f87d6d60e815eef2fb593b787d3225581a/research/runtime_lightweight_colorspace/README.md) after Codex primary, three Dot and actual Gemini reverse. Pure NumPy colorspace move to existing light module, preserve legacy exports, render/pathtrace only same import defect; actual baseline missing torch first, candidate only thereafter. No world, no PA substitute or main modification.
+
+### 2026-12-30 12:43 Taipei — independent lightweight renderer actual PASS
+[Final dbbd6652](https://github.com/Yojui-Zhang/GENESIS/blob/dbbd6652e242398c333595119e91b8833b9e1e62/research/runtime_lightweight_colorspace/RESULT.md): actual two pristine missing-torch failures; exact four-file move then both genuine public imports succeed no torch/materials/Mitsuba, one real box hit and all 48 conversions match historical expressions. Four-way independent raw review, full original archive, no main or PA qualification. No repeated trial.
