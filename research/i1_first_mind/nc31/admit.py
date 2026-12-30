@@ -67,7 +67,7 @@ for e in eps:
         u=sum(cnt[k] for k in unknown);early=sum(k in unknown for k in seq[:24]);late=sum(k in unknown for k in seq[24:]);ad[actor]={'unknown':u,'early':early,'late':late,'distinct_repeated_unknowns':sum(cnt[k]>=2 for k in unknown),'counts':dict(cnt)}
         for f in ff:
             phrase=f['phrase'];fid=f['id'];op=f['op'];response=f['response'];delay=f['delay']
-            good=isinstance(phrase,str) and 0<len(phrase.encode('utf8'))<=256 and bool(canon(phrase)) and not any(ord(c)<32 or 127<=ord(c)<=159 or c in ('"','\t','\r','\n') for c in phrase)
+            good=isinstance(phrase,str) and 18<=len(phrase.encode('utf8'))<=256 and bool(canon(phrase)) and not any(ord(c)<32 or 127<=ord(c)<=159 or c in ('"','\t','\r','\n') for c in phrase)
             ck(good and op in C,label+'/'+fid+' valid native phrase/op')
             if not good:continue
             x=canon(phrase);ck(x not in seen,label+'/'+fid+' globally unique canonical')

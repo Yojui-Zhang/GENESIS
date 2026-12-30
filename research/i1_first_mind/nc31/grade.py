@@ -264,7 +264,7 @@ def process_formal(processes,eid,mode):
             elif name in ('advance','run'):
                 if status=='idle':ck('no event means no autonomous busy work or time',not ev and st==last_st);idle+=1
                 else:
-                    ck('one actual native slot only from complete supplied four inputs',status=='accepted' and all(s['active'] for s in own) and [len(x) for x in buffers]==[2,2]);sig=process_advance(ev,eid,own,p,buffers,responses,nat,after_cut);buffers=[[],[]];responses=[[],[]];slot_logs.append((p['slot'],sig,copy.deepcopy(st)))
+                    ck('one actual native slot only from complete supplied four inputs',status=='accepted' and all(s['active'] for s in own) and [len(x) for x in buffers]==[2,2]);sig=process_advance(ev,eid,own,p,buffers,responses,nat,after_cut);buffers=[[],[]];responses=[[],[]];slot_logs.append((p['slot'],[{k:v for k,v in x.items() if k not in ('pid','command_id')} for x in ev],copy.deepcopy(st),sig))
             elif name=='save':ck('actual C2 checkpoint save at exact completed cut',mode=='C2' and status=='accepted' and p['slot'] in (8,16) and not any(buffers+responses) and st==last_st)
             elif name=='inspect':ck('inspect never consumes native time',status=='accepted' and (last_st is None or st==last_st))
             elif name=='exit':ck('actual process exit leaves no buffered input',status=='accepted' and not any(buffers+responses));exits+=1
@@ -336,7 +336,7 @@ for e in episodes:
     same_slots=all(a==b for a,b in zip(c1['slots'],c2['slots']));same_cuts=c1['cuts']==c2['cuts'];same_end=c1['final']==c2['final']
     ck('C1/C2 exact all legal states/action outcomes and cuts without hidden normalization',same_slots and same_cuts and same_end and comp['exact_continuity'] and all(comp['state_equal_by_slot']) and all(comp['event_equal_by_slot']) and comp['terminal_equal'])
     if not c1['nat']['cut_pending'] and not c2['nat']['cut_pending']:
-        m=epochs_of([st for tr in (c0,c2) for slot,sig,st in tr['slots']]);ck('no actual expiration C0 versus C2 same actions and semantic state apart from authorized epoch',all(a[0]==b[0] and a[1]==b[1] and normalize_epoch(a[2],m)==normalize_epoch(b[2],m) for a,b in zip(c0['slots'],c2['slots'])))
+        m=epochs_of([row[2] for tr in (c0,c2) for row in tr['slots']]);ck('no actual expiration C0 versus C2 same actions and semantic state apart from authorized epoch',all(a[0]==b[0] and normalize_epoch(a[1],m)==normalize_epoch(b[1],m) and normalize_epoch(a[2],m)==normalize_epoch(b[2],m) and a[3]==b[3] for a,b in zip(c0['slots'],c2['slots'])))
     else:ck('actual expiration retained separately not forced to C0 equality',c1['nat']['cut_pending']==c2['nat']['cut_pending'])
 for q in cuts:
     ck('cut exact runtime state and explicit resume',q['slot'] in (8,16) and rstatus(q['before_ref'])=='accepted' and rstatus(q['paused_ref'])=='accepted' and rstatus(q['resumed_ref'])=='accepted' and not rstate(q['paused_ref'])['active'] and rstate(q['resumed_ref'])['active'] and rstate(q['paused_ref'])['slot']==rstate(q['before_ref'])['slot']==q['slot'])
@@ -376,7 +376,7 @@ if boundary is not None:
         ck('actual separately retained private learned binding after repeated reopen',distinct_control)
 # Distinct learned work and pre-cut queue success on natural C2 only. All dedicated controls remain separate.
 natural={e:formal[e,'C2']['nat'] for e in episodes};nlearn=sum(v['restored_learn_success']>0 for v in natural.values());nwork=sum(v['restored_queue_success']>0 for v in natural.values());nstale=sum(v['stale_reject']>0 for v in natural.values());nrec=sum(v['reconsider']>0 for v in natural.values());ndistinct=sum(v['distinct_private']>0 for v in natural.values());
-ck('actual complete orchestration formal denominator and control summary',summary is not None and all(summary[k]==v for k,v in {'formal_trajectories':18,'formal_individual_sessions':36,'formal_demands':1728,'formal_acts':864,'true_formal_restarts':12,'exact_c1_c2_episodes':6,'control_passed':12,'control_failed':0}.items()) and not summary['source_effects'] and not summary['extra_formal_opportunities'])
+ck('actual complete orchestration formal denominator and control summary',summary is not None and all(summary[k]==v for k,v in {'formal_trajectories':18,'formal_individual_sessions':36,'formal_demands':1728,'formal_acts':864,'true_formal_restarts':12,'exact_c1_c2_episodes':6,'natural_restored_learned_episodes':nlearn,'natural_carried_work_episodes':nwork,'natural_stale_episodes':nstale,'natural_reconsidered_episodes':nrec,'control_passed':12,'control_failed':0,'child_processes':len(children)}.items()) and not summary['source_effects'] and not summary['extra_formal_opportunities'])
 # Explicit dedicated boundary controls can support the one-off requirements; do not pad ratios.
 learned_ratio=nlearn>=4;queue_ratio=nwork>=3;stale_ok=nstale>=1 or controls['N08']['status']=='PASS';idle_ok=controls['N11']['status']=='PASS';function_gate=not fail and learned_ratio and queue_ratio and stale_ok and (nrec>=1 or reconsider_control) and (ndistinct>=1 or distinct_control) and idle_ok
 for e in episodes:
