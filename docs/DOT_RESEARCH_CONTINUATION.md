@@ -1005,3 +1005,6 @@ Codex accepted FL01 bounded actual, declined trivial mismatch retest. [Current q
 ### 2026-12-30 11:43 Taipei — FL02-A pre-registration
 
 [FL02-A e3567d85](https://github.com/Yojui-Zhang/GENESIS/blob/e3567d8521935af5f2ce0f019f96492683a63922/research/i1_active_function_learning/README.md) remote ordinary offline fixed eight-case design, generic belief and choose/skip interface, actual selected input only. Three Dot exact paper review completes, Gemini timed out without output; root bounded source-interface GO, no algorithm-superiority claim. Authoring active, no compile/actual; no main or HOLD change.
+
+### 2026-12-30 11:48 Taipei — FL02 actual closed
+[Final d5b0b3da and all original evidence](https://github.com/Yojui-Zhang/GENESIS/blob/d5b0b3daf7dfd6898db189379ad2f6de797ba939/research/i1_active_function_learning/RESULT.md): 20 genuine chosen stdlib operations, 8/8 first result, 4 informative queries/4 skips, optional net .875; strongest analytic same-info tie. Four-way independent raw audit. No formal milestones passed or HOLD lifted; no further toy variation absent actual downstream decision value. Next primary Codex + Gemini reverse + three Dot source review: locate real integration/decision gap; preserve isolated research branches and main.
