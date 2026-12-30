@@ -1,7 +1,7 @@
 from __future__ import annotations
 from pathlib import Path
 from typing import Protocol
-import importlib.util,hashlib,json,sys
+import importlib.util,hashlib,sys
 import torch
 from PIL import Image
 from .config import Settings
@@ -12,11 +12,10 @@ from .world.geometry import ReferenceGeometry
 from .world.articulated import ArticulatedPhysics,Kinematics
 from .world.render import ReferenceRenderer,Renderer
 from .world.physics import PhysicsBackend
-from .world.timeline import Timeline
+from .world.timeline import Timeline,save_timeline_json
 from .materials import NativeModel,MaterialRecord,commit_maps,spatial_features,lock_albedo_mean
 from .emotion import EmotionExpert
 from .memory import MemoryManager
-from .io import atomic_bytes
 
 
 def physics_backend(name:str,options:dict|None=None)->PhysicsBackend:
@@ -145,7 +144,7 @@ class Runtime:
         if path.suffix.lower() in ('.db','.sqlite','.sqlite3'):
             from .world.journal import save_journal
             save_journal(path,self.timeline)
-        else:atomic_bytes(path,json.dumps(self.timeline.dump(),ensure_ascii=False,indent=2).encode())
+        else:save_timeline_json(path,self.timeline.dump(),self.settings.max_ticks)
     def load_data(self,data:dict)->None:
         if data.get('version')==8:
             # Replaying an untrusted branch updates contact lists and solver
