@@ -1,0 +1,13 @@
+open
+learn AL12
+learn AL14
+ask architecture mainline
+goal architecture mainline
+budget 1
+auto
+why
+history architecture mainline
+status
+auto
+stop
+quit
