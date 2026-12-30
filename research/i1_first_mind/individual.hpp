@@ -11,6 +11,16 @@ bool parse_op(const std::string&,Op&);
 struct Binding {std::string phrase; Op op=Op::STATUS;};
 struct Experience {unsigned sequence=0; std::string operation,outcome,detail;};
 struct Goal {std::string scope,key; unsigned budget=0; bool active=false,used=false;};
+// NC18: bounded private observed needs, independent of confirmed effect sequence.
+struct UnknownNeed {std::string phrase,state; unsigned seen=0,last_seen=0;};
+struct CuriosityState {
+ bool enabled=false; unsigned remaining=0,spent=0,observation=0,serial=0;
+ std::string epoch,pending_id,pending_phrase;
+ std::vector<UnknownNeed> needs;
+ std::size_t logical_bytes() const;
+};
+enum class LearningPolicy {NEVER,FIRST,SECOND,RESERVE,SIMPLE_RESERVE};
+struct LearningDecision {std::string action,reason,phrase,question_id; unsigned seen=0,budget_before=0,budget_after=0;};
 struct IndividualSession {
  std::string identity;
  unsigned sequence=0,evidence_order=0;
@@ -20,6 +30,7 @@ struct IndividualSession {
  Goal goal;
  std::string last_reason;
  bool pending=false;
+ CuriosityState curiosity;
  std::size_t logical_bytes() const;
 };
 constexpr std::size_t PRIVATE_LIMIT=32*1024, CHECKPOINT_LIMIT=64*1024, MAX_BINDINGS=12, MAX_EXPERIENCES=32;
@@ -32,6 +43,12 @@ IndividualSession load_checkpoint(const std::string& directory,const std::string
 void remember(IndividualSession&,const std::string& operation,const std::string& outcome,const std::string& detail);
 struct Receipt {std::string status,operation,detail,before_status,before_value,after_status,after_value,handle,source_id; unsigned cost=0; bool confirmed=false;};
 using Commit=std::function<bool(const nc16::InquiryDecision&,const nc15::BeliefView&,unsigned)>;
+// Epoch is caller-provided unique open/session token; old pending authority expires, no auto action.
+void start_curiosity_session(IndividualSession&,const std::string& epoch);
+std::string curiosity_budget(IndividualSession&,unsigned n);
+std::string curiosity_enable(IndividualSession&,bool on);
+LearningDecision encounter(IndividualSession&,const std::string& phrase,LearningPolicy policy);
+std::string respond(IndividualSession&,const std::string& question_id,const std::string& response,Op op=Op::STATUS);
 std::string teach(IndividualSession&,const std::string& phrase,Op,bool correction);
 bool lookup(const IndividualSession&,const std::string& phrase,Op&);
 Receipt learn_source(IndividualSession&,const std::string& directory,const std::string& id);
