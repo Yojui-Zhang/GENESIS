@@ -1,5 +1,7 @@
 # GENESIS Dot 研發續接索引
 
+**目前續接入口（2026-12-30 11:55）：[DOT_CURRENT_CHECKPOINT.md](DOT_CURRENT_CHECKPOINT.md)**。以下為歷史保存。
+
 **2026-12-29 17:23 臺北：發起人恢復自動續研。主控最新 main `457beea`，es912 D0–D6/X2 結案 `8a3e321`，新 01 支線 `dot/i1-private-return-followup`。以下昨晚暫停資訊為歷史。以 [主控當期工作單](https://github.com/Yojui-Zhang/GENESIS/blob/457beea838c33975fde96de752dfb9693c8d16e6/docs/DOT_I1_I2.md) 與末段為準；F2/F3/E127 仍 HOLD。**
 
 **2026-12-28 22:53 臺北：發起人要求暫停。先讀 [es912 Codex 最新分析交接](DOT_ES912_HANDOFF_20261228.md)。01 自動續研及代理已停止，E127 只保存未執行 WIP；後續必須由發起人重新指示。**
@@ -1011,3 +1013,6 @@ Codex accepted FL01 bounded actual, declined trivial mismatch retest. [Current q
 
 ### 2026-12-30 11:53 Taipei — I1-PA exact source seam
 Primary v1.2 and three native Dots identify real legacy globally visible neighbor positions at articulated.py:110 and mujoco_backend.py:103. A0 unsigned delayed scalar range and E126 committed surface rays cannot reconstruct same-substep center displacements (exact paper counterexamples). [Queue](DOT_THREE_LANE_QUEUE.md) pins source and nine dependency slots. Actual PA implementation DEFER until qualified own source/clock and meaningful consumer; v1.3 primary rebuttal ongoing. Gemini reverse completed, root rejected unrelated software patch-gate and duplicate analysis. No artificial replacement, no new actual or main/HOLD changes.
+
+### 2026-12-30 11:55 Taipei — I1-PA review closed, exact next dependency
+Primary v1.3 accepted independent rebuttal, withdraws conditional PA1 executable GO. Single Articulated prospective PA-S0 source needs new isolated world source authorization; actual S1/S2 depend on it or separately authorized outcomes. 03-B′ already audited 55/55 selective adoption candidate accepted by primary, no main merge/no retest. [Current recovery checkpoint](DOT_CURRENT_CHECKPOINT.md) supersedes old summary headings; full [history](DOT_THREE_LANE_QUEUE.md) remains. Next check for genuine new source/admission or concrete independent integration need; do not manufacture tests or request routine approvals.
