@@ -9,10 +9,9 @@ from .contracts import World
 from .geometry import GeometryBackend, ReferenceGeometry, Surface
 from .mesh import torus_hit
 from .sdf import sdf_hit
-from ..materials import srgb_to_linear,linear_to_srgb
 from .appearance import load_hdr,sample_hdr,direct_brdf,sample_map
 from .shading import primitive_frame, mapped_normal, mesh_frame_hit, candidate_rays
-from .tonemap import filmic
+from .tonemap import filmic, srgb_to_linear, linear_to_srgb
 
 class Renderer(Protocol):
     def render(self, world: World, width: int, height: int) -> Image.Image: ...

@@ -7,8 +7,7 @@ from .contracts import World
 from .geometry import ReferenceGeometry,Surface
 from .sdf import SDFNode
 from ..schema import Material
-from ..materials import linear_to_srgb
-from .tonemap import filmic
+from .tonemap import filmic, linear_to_srgb
 
 
 def mesh_arrays(s:Surface,resolution:int=48)->tuple[np.ndarray,np.ndarray,np.ndarray|None]:
