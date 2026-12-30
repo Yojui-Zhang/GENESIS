@@ -1028,3 +1028,6 @@ Explicit owner approval recorded, [exact preflight](DOT_PA_S0_PROSPECTIVE.md) st
 
 ### 2026-12-30 12:43 Taipei — independent lightweight renderer actual PASS
 [Final dbbd6652](https://github.com/Yojui-Zhang/GENESIS/blob/dbbd6652e242398c333595119e91b8833b9e1e62/research/runtime_lightweight_colorspace/RESULT.md): actual two pristine missing-torch failures; exact four-file move then both genuine public imports succeed no torch/materials/Mitsuba, one real box hit and all 48 conversions match historical expressions. Four-way independent raw review, full original archive, no main or PA qualification. No repeated trial.
+
+### 2026-12-30 12:45 Taipei — selective candidate main-controller review
+Primary accepts 03-B′ and lightweight colorspace as separate adoption candidates, no formal merge. Legacy 3D-nearest→XY avoidance needs actual vertically qualified local geometry, DEFER PA-S1; no artificial defect test. Owner-authorized second workstation unreachable before login; no eligible alternate PA-S0 environment. [Current checkpoint](DOT_CURRENT_CHECKPOINT.md) holds all exact recovery links.
