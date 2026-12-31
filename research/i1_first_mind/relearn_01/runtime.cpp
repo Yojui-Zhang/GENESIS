@@ -83,7 +83,7 @@ void Runtime::validate()const{
     if(!owner_)return;
     const auto& o=*owner_;const auto& s=o.state();const auto& q=s.curiosity;
     require(o.own_bytes()+sizeof(*this)<=fm17::PRIVATE_LIMIT&&o.management_bytes()<=nc32::MANAGEMENT_LIMIT&&q.total_granted==0&&q.spent==0&&q.remaining==0&&q.pending_id.empty()&&s.sequence==0&&s.evidence_order==0&&s.experiences.empty()&&s.belief.inspected().empty()&&!s.goal.active&&!s.pending&&s.memory_policy==fm17::MemoryPolicy::K0,"RELEARN-01 no resource/source/world authority or private overflow");
-    require(o.current_slot()<=nc32::OPPORTUNITY_LIMIT&&o.seen_arrivals()<=nc32::ARRIVAL_LIMIT&&learner_->demonstration_count()<=Learner::demo_limit&&ledger_->matches(o)&&ledger_->size()<=8&&ledger_->size()>=ledger_->historical_demo_count()&&ledger_->current_demo_count()==learner_->demonstration_count()&&generation_==o.state().bindings.size()+ledger_->size()+ledger_->boundaries()&&ledger_->epoch_generation()<=generation_,"RELEARN-01 actual horizon or evidence cap exceeded");
+    require(s.bindings.size()<=3&&o.current_slot()<=nc32::OPPORTUNITY_LIMIT&&o.seen_arrivals()<=nc32::ARRIVAL_LIMIT&&learner_->demonstration_count()<=Learner::demo_limit&&ledger_->matches(o)&&ledger_->size()<=8&&ledger_->size()>=ledger_->historical_demo_count()&&ledger_->current_demo_count()==learner_->demonstration_count()&&generation_==o.state().bindings.size()+ledger_->size()+ledger_->boundaries()&&ledger_->epoch_generation()<=generation_,"RELEARN-01 actual horizon or evidence cap exceeded");
     for(unsigned i=0;i<count_;++i)require(proposals_[i].id==i+1&&proposals_[i].generation<=generation_,"RELEARN-01 immutable proposal identity invalid");
 }
 void Runtime::event(const char* k,const char* role,unsigned part,unsigned slot)const{
@@ -185,6 +185,8 @@ Result Runtime::command(const std::vector<std::string>& f,unsigned id){
         if(generation_==std::numeric_limits<unsigned>::max())return reject("mapping generation horizon exhausted");
         fm17::Op op=fm17::Op::STATUS;
         if(f.size()!=3||!nc31::valid_input_phrase(f[1])||!fm17::parse_op(f[2],op)||!passive(op)||fm17::op_name(op)!=f[2])return reject("explicit teaching requires bounded exact phrase and STATUS/RECALL/EXPLAIN");
+        if(name=="teach"&&o.state().bindings.size()>=3)return reject("fixed three-binding study scope already full");
+        if(name=="correct"&&o.state().bindings.size()!=3)return reject("actual corrective learning requires three existing bindings");
         const auto old=name=="correct"?binding_ref(o,f[1]):std::optional<BindingRef>{};
         if(name=="correct"&&(!old||old->op==op||!ledger_->can_admit(o)))return reject("actual correction or bounded evidence admission unavailable");
         event("teach_commit",name.c_str(),0,o.current_slot());field("operation",name);field("phrase",f[1]);field("op",f[2]);end();

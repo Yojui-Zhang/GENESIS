@@ -186,7 +186,7 @@ Ledger Ledger::restore(const nc32::Owner& o,compose_01::Learner& blank,const std
             require(learner.add_demo({r.token1,r.token2},{r.actual[0].op,r.actual[1].op})&&
                 r.mask_after==learner.candidate_mask()&&r.transition==change(r.mask_before,r.mask_after),"RELEARN impossible receipt-derived candidate/transition");
         }else if(r.kind==Kind::CORRECTION){
-            require(r.transition==Transition::CORRECTION&&r.mask_after==0x0fff&&r.correction_binding<s.bindings.size()&&
+            require(s.bindings.size()==3&&r.transition==Transition::CORRECTION&&r.mask_after==0x0fff&&r.correction_binding<s.bindings.size()&&
                 r.generation_before>=i+epoch_switches+r.correction_binding+1u&&passive(r.old_op)&&passive(r.new_op)&&r.old_op!=r.new_op&&
                 mappings[r.correction_binding]==r.old_op&&r.correction_summary_serial==corrections+1&&corrections<hist.summaries.size(),"RELEARN invalid correction generation or source");
             const auto& a=hist.summaries[corrections];const auto& b=s.bindings[r.correction_binding];
