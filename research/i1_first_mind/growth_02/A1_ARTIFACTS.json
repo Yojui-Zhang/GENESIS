@@ -1,0 +1,50 @@
+[
+  {
+    "project": "minigrid",
+    "version": "3.4.0",
+    "filename": "minigrid-3.4.0-py3-none-any.whl",
+    "sha256": "ae96a3435fd05598bd4ac6dc97992a86613295c8677208dc137731bd3e0d332c",
+    "size": 148461,
+    "url": "https://files.pythonhosted.org/packages/e9/69/5b31bc909242ff9fd459741e9b146a86475c55609cceb6a90caa01770935/minigrid-3.4.0-py3-none-any.whl"
+  },
+  {
+    "project": "gymnasium",
+    "version": "1.2.3",
+    "filename": "gymnasium-1.2.3-py3-none-any.whl",
+    "sha256": "e6314bba8f549c7fdcc8677f7cd786b64908af6e79b57ddaa5ce1825bffb5373",
+    "size": 952113,
+    "url": "https://files.pythonhosted.org/packages/56/d3/ea5f088e3638dbab12e5c20d6559d5b3bdaeaa1f2af74e526e6815836285/gymnasium-1.2.3-py3-none-any.whl"
+  },
+  {
+    "project": "pygame-ce",
+    "version": "2.5.6",
+    "filename": "pygame_ce-2.5.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "6ed8163e389d5dfcf7817458792c4eaeb96a50393d63a9c4d3384eb2b8944123",
+    "size": 12554647,
+    "url": "https://files.pythonhosted.org/packages/c1/83/0236e258d9f9b40fcef4f14eb5cf461df569a6022f9c052a73b3c28a8422/pygame_ce-2.5.6-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  {
+    "project": "cloudpickle",
+    "version": "3.1.2",
+    "filename": "cloudpickle-3.1.2-py3-none-any.whl",
+    "sha256": "9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a",
+    "size": 22228,
+    "url": "https://files.pythonhosted.org/packages/88/39/799be3f2f0f38cc727ee3b4f1445fe6d5e4133064ec2e4115069418a5bb6/cloudpickle-3.1.2-py3-none-any.whl"
+  },
+  {
+    "project": "farama-notifications",
+    "version": "0.0.4",
+    "filename": "Farama_Notifications-0.0.4-py3-none-any.whl",
+    "sha256": "14de931035a41961f7c056361dc7f980762a143d05791ef5794a751a2caf05ae",
+    "size": 2511,
+    "url": "https://files.pythonhosted.org/packages/05/2c/ffc08c54c05cdce6fbed2aeebc46348dbe180c6d2c541c7af7ba0aa5f5f8/Farama_Notifications-0.0.4-py3-none-any.whl"
+  },
+  {
+    "project": "typing-extensions",
+    "version": "4.14.1",
+    "filename": "typing_extensions-4.14.1-py3-none-any.whl",
+    "sha256": "d1e1e3b58374dc93031d6eda2420a48ea44a36c2b4766a4fdeb3710755731d76",
+    "size": 43906,
+    "url": "https://files.pythonhosted.org/packages/b5/00/d631e67a838026495268c2f6884f3711a15a9a2a96cd244fdaea53b823fb/typing_extensions-4.14.1-py3-none-any.whl"
+  }
+]
