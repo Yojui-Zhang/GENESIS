@@ -147,11 +147,11 @@ Result Runtime::command(const std::vector<std::string>& f,unsigned id){
     if(name=="propose"){
         if(f.size()!=3)return reject("propose requires two opaque tokens");
         const auto p=tokens(f[1],f[2]);const auto prediction=p?l.prediction(*p):Prediction{Status::REJECTED,std::nullopt,l.candidate_count()};const auto exact=p?l.exact(*p):Prediction{Status::REJECTED,std::nullopt,0};
-        const bool invalidated=bool(p)&&ledger_->invalidated();
+        const bool invalidated=bool(p)&&(ledger_->invalidated()||(l.demonstration_count()!=0&&!binding_scope_current()));
         unsigned new_id=0;bool available=true;
         if(!invalidated&&prediction.status==Status::KNOWN&&prediction.sequence){
             const auto first=primitive_ref(o,(*prediction.sequence)[0]),second=primitive_ref(o,(*prediction.sequence)[1]);
-            available=bool(first)&&bool(second)&&count_<proposals_.size();
+            available=authority_current()&&bool(first)&&bool(second)&&count_<proposals_.size();
             if(available){new_id=count_+1;proposals_[count_++]={new_id,generation_,*p,RefSeq{*first,*second},false};}
         }
         event("prediction","propose",0,o.current_slot());field("token1",f[1]);field("token2",f[2]);field("status",invalidated?"INVALIDATED":status_name(prediction.status));opseq("sequence",invalidated?std::optional<OpSeq>{}:prediction.sequence);field("historical_status",status_name(prediction.status));opseq("historical_sequence",prediction.sequence);flag("authority_current",authority_current());field("b0_status",status_name(exact.status));opseq("b0_sequence",exact.sequence);num("candidates",prediction.candidates);num("arrivals",o.seen_arrivals());if(new_id)field("proposal_id",proposal_id(new_id));else nullfield("proposal_id");end();
@@ -166,7 +166,7 @@ Result Runtime::command(const std::vector<std::string>& f,unsigned id){
         const auto index=static_cast<unsigned>(f[1][1]-'1');
         if(index>=count_)return reject("unknown frozen proposal ID");
         auto& p=proposals_[index];
-        if(ledger_->invalidated()||p.used||p.generation!=generation_||!can_execute(o,p.refs,2))return reject("stale, used, or insufficient full two-step current proposal authority");
+        if(!authority_current()||p.used||p.generation!=generation_||!can_execute(o,p.refs,2))return reject("stale, used, or insufficient full two-step current proposal authority");
         event("confirm_commit","confirm",0,o.current_slot());field("proposal_id",f[1]);refseq(p.refs);end();
         const auto r=execute(o,p.refs,2,hooks("confirm"));require(r.status=="accepted"&&r.actual.size()==2,"actual committed confirmation incomplete; stop without reexecution");
         p.used=true;unsigned valid=0;for(const auto& step:r.actual)valid+=step.receipt.functional.status=="accepted"?1u:0u;

@@ -47,7 +47,8 @@ public:
     // Correlate new exact binding and genuine native correction summary;
     // do not modify the learner or past evidence.
     bool record_correction(const nc32::Owner&,const compose_01::Learner&,compose_01::BindingRef old,unsigned generation_before);
-    bool invalidated() const noexcept{return count_&&records_[count_-1].kind==Kind::CORRECTION;}
+    // This bounded research scope has no reauthorization mechanism after correction.
+    bool invalidated() const noexcept{for(std::size_t i=0;i<count_;++i)if(records_[i].kind==Kind::CORRECTION)return true;return false;}
     std::size_t size() const noexcept{return count_;}
     std::size_t dropped() const noexcept{return 0;}
     const Record& at(std::size_t i) const{return records_.at(i<count_?i:capacity);}
