@@ -21,8 +21,14 @@ namespace {
 namespace fs=std::filesystem;
 using Bytes=std::vector<unsigned char>;
 constexpr std::array<unsigned char,10> magic{{'G','M','B','R','I','D','G','E','1','\n'}};
+constexpr std::array<unsigned char,8> lifetime_magic{{'G','M','L','I','F','E','1','\n'}};
 constexpr std::uint32_t version=1;
-constexpr std::size_t header=magic.size()+8+SHA256_DIGEST_LENGTH;
+using Profile=nc32::LifetimeProfile;
+bool is_lifetime(Profile p) noexcept{return p==Profile::A26||p==Profile::B24x2;}
+std::string_view envelope_magic(Profile p) noexcept{
+    return is_lifetime(p)?std::string_view(reinterpret_cast<const char*>(lifetime_magic.data()),lifetime_magic.size()):std::string_view(reinterpret_cast<const char*>(magic.data()),magic.size());
+}
+std::size_t envelope_header(Profile p) noexcept{return envelope_magic(p).size()+8+SHA256_DIGEST_LENGTH;}
 void require(bool ok,const char* why){if(!ok)throw std::runtime_error(why);}
 struct Writer {
     Bytes data;
@@ -72,16 +78,17 @@ Record read_record(Reader& r){
     }}else{x.correction_binding=static_cast<std::uint8_t>(r.u8());x.old_op=read_op(r);x.new_op=read_op(r);x.correction_summary_serial=r.u32();}
     return x;
 }
-Bytes pack(const Wire& x){
+Bytes pack(const Wire& x,Profile profile){
     Writer body;body.str(x.owner,4);body.str(x.epoch,64);for(const auto& t:x.tokens)body.str(t,32);
     body.u32(x.generation);body.u32(x.boundaries);body.u32(x.epoch_generation);body.blob(x.native);
     require(x.records.size()<=Ledger::capacity,"BRIDGE-02 record cap");body.u8(static_cast<unsigned>(x.records.size()));for(const auto& r:x.records)write_record(body,r);
-    require(body.data.size()<=CHECKPOINT_LIMIT-header,"BRIDGE-02 complete checkpoint exceeds 256 KiB");
-    Writer out;out.data.insert(out.data.end(),magic.begin(),magic.end());out.u32(version);out.u32(static_cast<std::uint32_t>(body.data.size()));
+    require(body.data.size()<=CHECKPOINT_LIMIT-envelope_header(profile),"BRIDGE-02 complete checkpoint exceeds 256 KiB");
+    const auto expected=envelope_magic(profile);Writer out;out.data.insert(out.data.end(),expected.begin(),expected.end());out.u32(version);out.u32(static_cast<std::uint32_t>(body.data.size()));
     const auto h=digest(body.data);out.data.insert(out.data.end(),h.begin(),h.end());out.data.insert(out.data.end(),body.data.begin(),body.data.end());return out.data;
 }
-Wire unpack(const Bytes& file){
-    require(file.size()>=header&&file.size()<=CHECKPOINT_LIMIT&&std::equal(magic.begin(),magic.end(),file.begin()),"BRIDGE-02 invalid header/magic/size");Reader h{file,magic.size()};
+Wire unpack(const Bytes& file,Profile profile){
+    const auto expected=envelope_magic(profile);const auto header=envelope_header(profile);
+    require(file.size()>=header&&file.size()<=CHECKPOINT_LIMIT&&std::equal(expected.begin(),expected.end(),file.begin()),"BRIDGE-02 invalid header/magic/size");Reader h{file,expected.size()};
     require(h.u32()==version&&h.u32()==file.size()-header,"BRIDGE-02 version/length mismatch");
     const Bytes payload(file.begin()+static_cast<std::ptrdiff_t>(header),file.end());const auto hash=digest(payload);
     require(std::equal(hash.begin(),hash.end(),file.begin()+static_cast<std::ptrdiff_t>(h.at)),"BRIDGE-02 SHA256 mismatch");Reader r{payload};Wire x;
@@ -89,8 +96,9 @@ Wire unpack(const Bytes& file){
     const auto n=r.u8();require(n<=Ledger::capacity,"BRIDGE-02 evidence count cap");for(unsigned i=0;i<n;++i)x.records.push_back(read_record(r));
     require(r.at==payload.size(),"BRIDGE-02 illegal trailing extension");return x;
 }
-fs::path safe_parent(const fs::path& p){
-    require(!p.empty()&&p.has_filename()&&p.extension()==".bridge"&&p.filename()!=".bridge","BRIDGE-02 wrong research checkpoint extension");
+fs::path safe_parent(const fs::path& p,Profile profile){
+    const auto ext=is_lifetime(profile)?".lifetime":".bridge";
+    require(!p.empty()&&p.has_filename()&&p.extension()==ext&&p.filename()!=ext,"BRIDGE-02 wrong research checkpoint extension");
     const auto parent=p.has_parent_path()?p.parent_path():fs::path(".");
     require(fs::is_directory(fs::symlink_status(parent)),"BRIDGE-02 checkpoint parent not regular directory");return parent;
 }
@@ -129,30 +137,31 @@ public:
     ~Stage(){(void)::unlink((dir_/"native.candidate").c_str());(void)::rmdir(dir_.c_str());}
     fs::path nested() const{return dir_/"native.candidate";}
 };
-Restored restore_wire(const Wire& x,const fs::path& parent,const std::string& expected_owner){
+Restored restore_wire(const Wire& x,const fs::path& parent,const std::string& expected_owner,Profile profile){
     require(fm17::valid_identity(expected_owner)&&x.owner==expected_owner,"BRIDGE-02 expected owner mismatch");
-    Stage stage(parent);atomic_write(stage.nested(),x.native,false,false);const auto snapshot=nc32::load_candidate(stage.nested());
+    Stage stage(parent);atomic_write(stage.nested(),x.native,false,false);const auto snapshot=is_lifetime(profile)?nc32::load_lifetime_candidate(stage.nested(),profile):nc32::load_candidate(stage.nested());
     require(snapshot.owners.size()==1&&snapshot.selected==0,"BRIDGE-02 exactly one native owner required");
-    nc32::Owner owner(snapshot.owners[0]);require(owner.identity()==x.owner&&owner.context()==x.epoch&&!owner.active(),"BRIDGE-02 nested native owner/epoch/pause mismatch");
+    nc32::Owner owner(snapshot.owners[0]);require(owner.profile()==profile&&owner.identity()==x.owner&&owner.context()==x.epoch&&!owner.active(),"BRIDGE-02 nested native owner/epoch/pause mismatch");
     const std::array<std::string_view,3> names{{x.tokens[0],x.tokens[1],x.tokens[2]}};compose_01::Learner learner(names);
     auto ledger=Ledger::restore(owner,learner,x.records,x.generation,x.boundaries,x.epoch_generation);
     return {std::move(owner),std::move(learner),std::move(ledger),x.generation};
 }
 }
 void save(const fs::path& p,const nc32::Owner& owner,const compose_01::Learner& learner,const Ledger& ledger,unsigned generation,bool partial){
-    const auto parent=safe_parent(p);ledger.validate(owner,learner,generation);const bool replace=target_exists(p);
+    const auto profile=owner.profile();const auto parent=safe_parent(p,profile);ledger.validate(owner,learner,generation);const bool replace=target_exists(p);
     // A prior legitimate snapshot of the same owner is the only permitted
     // replacement. Other-owner, malformed, symlink, or arbitrary files stay untouched.
-    if(replace)(void)restore_wire(unpack(read_file(p,CHECKPOINT_LIMIT)),parent,owner.identity());
-    Stage stage(parent);nc32::CandidateSnapshot native;native.owners.push_back(owner.snapshot());nc32::save_candidate(stage.nested(),native);
+    if(replace)(void)restore_wire(unpack(read_file(p,CHECKPOINT_LIMIT),profile),parent,owner.identity(),profile);
+    Stage stage(parent);nc32::CandidateSnapshot native;native.owners.push_back(owner.snapshot());
+    if(is_lifetime(profile))nc32::save_lifetime_candidate(stage.nested(),native,profile);else nc32::save_candidate(stage.nested(),native);
     Wire w;w.owner=owner.identity();w.epoch=owner.context();w.generation=generation;w.boundaries=ledger.boundaries();w.epoch_generation=ledger.epoch_generation();
     for(std::uint8_t j=0;j<3;++j)w.tokens[j]=std::string(learner.token_name(j));
     for(std::size_t j=0;j<ledger.size();++j)w.records.push_back(ledger.at(j));
     w.native=read_file(stage.nested(),nc32::CANDIDATE_CHECKPOINT_LIMIT);
-    atomic_write(p,pack(w),replace,partial);
+    atomic_write(p,pack(w,profile),replace,partial);
 }
-Restored load(const fs::path& p,const std::string& expected_owner,const std::string& fresh_epoch){
-    const auto parent=safe_parent(p);auto restored=restore_wire(unpack(read_file(p,CHECKPOINT_LIMIT)),parent,expected_owner);
+Restored load(const fs::path& p,const std::string& expected_owner,const std::string& fresh_epoch,Profile profile){
+    const auto parent=safe_parent(p,profile);auto restored=restore_wire(unpack(read_file(p,CHECKPOINT_LIMIT),profile),parent,expected_owner,profile);
     require(!fresh_epoch.empty()&&fresh_epoch!=restored.owner.context()&&restored.generation<std::numeric_limits<unsigned>::max(),
         "BRIDGE-02 fresh open epoch/generation required");
     // Owner.pause is existing native epoch/explicit disabled activity authority.
@@ -163,14 +172,23 @@ Restored load(const fs::path& p,const std::string& expected_owner,const std::str
     return restored;
 }
 void negative_copy(const fs::path& src,const fs::path& dst){
-    const auto parent=safe_parent(src);(void)safe_parent(dst);
+    const auto profile=Profile::Legacy24;const auto parent=safe_parent(src,profile);(void)safe_parent(dst,profile);
     require(!target_exists(dst),"BRIDGE-02 negative control destination exists");
-    auto w=unpack(read_file(src,CHECKPOINT_LIMIT));
-    const auto actual=restore_wire(w,parent,w.owner); // validates genuine source first
+    auto w=unpack(read_file(src,CHECKPOINT_LIMIT),profile);
+    const auto actual=restore_wire(w,parent,w.owner,profile); // validates genuine source first
     auto record=std::find_if(w.records.begin(),w.records.end(),[](const Record& r){return r.kind==Kind::DEMO;});
     require(record!=w.records.end()&&record->actual[0].work_id>2&&actual.owner.seen_arrivals()>=2&&
         !(actual.owner.known_mask()&(std::uint64_t{1}<<1)),"BRIDGE-02 no demonstrated prior unknown arrival for semantic control");
     record->actual[0].work_id=2; // deliberately invalid actual evidence: native snapshot bytes untouched
-    atomic_write(dst,pack(w),false,false);
+    atomic_write(dst,pack(w,profile),false,false);
+}
+void negative_retired_copy(const fs::path& src,const fs::path& dst){
+    const auto profile=Profile::B24x2;const auto parent=safe_parent(src,profile);(void)safe_parent(dst,profile);
+    require(!target_exists(dst),"LIFETIME-01 negative control destination exists");
+    auto w=unpack(read_file(src,CHECKPOINT_LIMIT),profile);(void)restore_wire(w,parent,w.owner,profile);
+    Stage previous(parent),changed(parent);atomic_write(previous.nested(),w.native,false,false);
+    nc32::negative_lifetime_retired_copy(previous.nested(),changed.nested());
+    w.native=read_file(changed.nested(),nc32::CANDIDATE_CHECKPOINT_LIMIT);
+    atomic_write(dst,pack(w,profile),false,false);
 }
 }

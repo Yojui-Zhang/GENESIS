@@ -42,6 +42,7 @@ class Runtime {
     };
     static_assert(sizeof(BridgeState)+sizeof(std::unique_ptr<BridgeState>)+alignof(std::unique_ptr<BridgeState>)<=2048,"BRIDGE-02 extra private state exceeds bound");
     bool bridge_mode_=false;
+    LifetimeProfile lifetime_profile_=LifetimeProfile::Legacy24;
     std::unique_ptr<BridgeState> bridge_;
     static constexpr std::size_t bridge_bytes=sizeof(BridgeState)+sizeof(std::unique_ptr<BridgeState>)+alignof(std::unique_ptr<BridgeState>);
     std::optional<CommandResult> bridge_command(const std::vector<std::string>&,bool test_mode,bool& actual_commit);
@@ -69,7 +70,7 @@ class Runtime {
 public:
     Runtime()=default;
 #ifdef GENESIS_BRIDGE_02
-    explicit Runtime(bool bridge_mode):bridge_mode_(bridge_mode){}
+    explicit Runtime(bool bridge_mode,LifetimeProfile profile=LifetimeProfile::Legacy24):bridge_mode_(bridge_mode),lifetime_profile_(profile){}
 #endif
     CommandResult command(const std::vector<std::string>& fields,bool test_mode,unsigned command_id);
     void print_result(const std::string& command,const CommandResult&,unsigned command_id) const;

@@ -56,6 +56,18 @@ void native_view(const View& v){std::cout<<"{\"slot\":"<<v.slot;flag("work_legal
 void resource(const fm17::CuriosityState& q){
     std::cout<<"{\"renewable\":"<<(q.renewable?"true":"false");flag("enabled",q.enabled);num("total_granted",q.total_granted);num("remaining",q.remaining);num("spent",q.spent);num("serial",q.serial);num("observation",q.observation);field("pending_id",q.pending_id);field("pending_phrase",q.pending_phrase);field("epoch",q.epoch);std::cout<<'}';
 }
+#ifdef GENESIS_BRIDGE_02
+bool lifetime_mode(LifetimeProfile p) noexcept{return p!=LifetimeProfile::Legacy24;}
+const char* lifetime_name(LifetimeProfile p) noexcept{
+    switch(p){case LifetimeProfile::A26:return "A26";case LifetimeProfile::B24x2:return "B24x2";case LifetimeProfile::Legacy24:return "Legacy24";}return "INVALID";
+}
+void lifetime_values(const Owner& o){
+    const auto& r=o.retired();num("segment",o.segment());num("local_slot",o.local_slot());num("local_arrivals",o.local_arrivals());num("opportunity_end",o.opportunity_end());num("global_slot",o.current_slot());num("global_arrivals",o.seen_arrivals());
+    std::cout<<",\"retired\":{\"switched\":"<<(r.switched?"true":"false");num("arrivals",r.arrivals);num("spent",r.spent);num("granted",r.granted);num("observation",r.observation);num("known_mask",r.known_mask);num("attempted_mask",r.attempted_mask);num("valid_mask",r.valid_mask);num("expired_mask",r.expired_mask);std::cout<<'}';
+    std::cout<<",\"current\":{\"known_mask\":"<<o.local_known_mask();num("attempted_mask",o.local_attempted_mask());num("valid_mask",o.local_valid_mask());num("expired_mask",o.local_expired_mask());std::cout<<'}';
+    num("metadata_bytes",LIFETIME_METADATA_WIRE_BYTES);num("metadata_memory_bytes",sizeof(LifetimeProfile)+sizeof(RetiredCut));num("metadata_limit",512);
+}
+#endif
 }
 void Runtime::actor_state(const Owner& c) const{
     const auto& s=c.state();const auto& q=s.curiosity;const auto mg=c.management_bytes();
@@ -85,7 +97,7 @@ void Runtime::validate() const{
     unsigned sum=0;
     for(std::size_t i=0;i<count_;++i){
         require(owners_[i]!=nullptr,"missing actual owner");const auto& o=*owners_[i];const auto& q=o.state().curiosity;
-        require(fm17::valid_identity(o.identity())&&o.current_slot()<=max_slots&&o.seen_arrivals()<=max_arrivals&&q.renewable&&q.remaining<=1&&q.spent<=q.total_granted&&q.remaining==q.total_granted-q.spent&&o.own_bytes()<=own_cap&&o.management_bytes()<=management_cap,"actual individual authority or capacity invalid");
+        require(fm17::valid_identity(o.identity())&&o.current_slot()<=o.opportunity_end()&&o.seen_arrivals()<=max_arrivals&&q.renewable&&q.remaining<=1&&q.spent<=q.total_granted&&q.remaining==q.total_granted-q.spent&&o.own_bytes()<=own_cap&&o.management_bytes()<=management_cap,"actual individual authority or capacity invalid");
         for(std::size_t j=0;j<i;++j)require(owners_[j]->identity()!=o.identity(),"duplicate native owner");
         sum+=q.total_granted;
     }
@@ -104,17 +116,18 @@ void Runtime::event(const char* k,const Owner& o,unsigned slot) const{
 }
 void Runtime::state() const{
     if(!count_){std::cout<<"null";return;}validate();
-    unsigned profile_grants=max_grants,profile_owners=2;
+    unsigned profile_grants=max_grants,profile_owners=2,profile_slots=max_slots;
 #ifdef GENESIS_BRIDGE_02
-    if(bridge_mode_){profile_grants=1;profile_owners=1;}
+    if(bridge_mode_){profile_grants=1;profile_owners=1;if(lifetime_mode(lifetime_profile_))profile_slots=26;}
 #endif
     std::cout<<"{\"selected\":";quote(owners_[selected_]->identity());num("owner_count",count_);num("session_granted",granted());num("session_remaining_grants",profile_grants-granted());num("shared_bytes",sizeof(*this));
-    std::cout<<",\"caps\":{\"max_owners\":"<<profile_owners<<",\"max_slots_per_owner\":24,\"max_arrivals_per_owner\":48,\"session_total_grant\":"<<profile_grants<<",\"max_available_grant_per_owner\":1,\"max_run_steps\":16,\"queue_cap\":6,\"native_lifetime_grant\":16,\"native_remaining\":4,\"native_activity_operations\":64,\"own_bytes\":32768,\"management_bytes\":8192,\"shared_bytes\":2048,\"checkpoint_bytes\":262144},\"owners\":[";
+    std::cout<<",\"caps\":{\"max_owners\":"<<profile_owners<<",\"max_slots_per_owner\":"<<profile_slots<<",\"max_arrivals_per_owner\":48,\"session_total_grant\":"<<profile_grants<<",\"max_available_grant_per_owner\":1,\"max_run_steps\":16,\"queue_cap\":6,\"native_lifetime_grant\":16,\"native_remaining\":4,\"native_activity_operations\":64,\"own_bytes\":32768,\"management_bytes\":8192,\"shared_bytes\":2048,\"checkpoint_bytes\":262144},\"owners\":[";
     for(std::size_t i=0;i<count_;++i){if(i)std::cout<<',';const auto& o=*owners_[i];const auto& q=o.state().curiosity;
-        std::cout<<"{\"owner\":";quote(o.identity());field("display_name",o.display_name());field("context",o.context());flag("active",o.active());field("status_zh",!o.active()?"已暫停，需明確恢復":o.current_slot()>=max_slots?"活動上限已達，可儲存":o.seen_arrivals()>=max_arrivals?"需求接收上限已達，仍可處理合法待辦":q.pending_id.empty()?"已啟用，等待合法輸入或工作":"等待操作者回覆實際詢問");std::cout<<",\"state\":";actor_state(o);std::cout<<'}';}
+        std::cout<<"{\"owner\":";quote(o.identity());field("display_name",o.display_name());field("context",o.context());flag("active",o.active());field("status_zh",!o.active()?"已暫停，需明確恢復":o.current_slot()>=o.opportunity_end()?"活動上限已達，可儲存":o.seen_arrivals()>=max_arrivals?"需求接收上限已達，仍可處理合法待辦":q.pending_id.empty()?"已啟用，等待合法輸入或工作":"等待操作者回覆實際詢問");std::cout<<",\"state\":";actor_state(o);std::cout<<'}';}
     std::cout<<']';
 #ifdef GENESIS_BRIDGE_02
     if(bridge_mode_){std::cout<<",\"bridge\":";bridge_state();}
+    if(lifetime_mode(lifetime_profile_)){const auto& o=*owners_[selected_];std::cout<<",\"lifetime\":{\"profile\":";quote(lifetime_name(o.profile()));lifetime_values(o);std::cout<<'}';}
 #endif
     std::cout<<'}';
 }
@@ -130,7 +143,7 @@ CommandResult Runtime::run(const std::vector<std::string>& f){
     auto& o=selected();if(!o.active())return reject("selected individual paused; explicitly resume first","個體已暫停，請先執行 resume。");
     unsigned steps=0;
     for(;steps<n;++steps){
-        if(o.current_slot()>=max_slots)break;
+        if(o.current_slot()>=o.opportunity_end())break;
         const auto v=o.view();if(!v.work_legal&&!v.teach_legal)break;
         require(v.slot==o.current_slot()+1,"invalid actual prospective activity opportunity");
         const auto a=v.work_legal?Action::WORK:Action::TEACH;
@@ -142,7 +155,7 @@ CommandResult Runtime::run(const std::vector<std::string>& f){
         require(r.accepted&&r.action==a&&o.current_slot()==v.slot,"actual committed native action failed");
         const auto expired=o.expire();event("expiry_receipt",o,v.slot);std::cout<<",\"expired\":";work_array(expired);end();validate();
     }
-    if(!steps)return idle(o.current_slot()>=max_slots?"effective 24 activity opportunities exhausted; save remains available":"no lawful current known work or paid teaching opportunity; no time advance",o.current_slot()>=max_slots?"已達活動步數上限，仍可儲存。":"目前無合法工作或付費詢問；時間與狀態不變。");
+    if(!steps)return idle(o.current_slot()>=o.opportunity_end()?(o.opportunity_end()==24?"effective 24 activity opportunities exhausted; save remains available":"effective 26 activity opportunities exhausted; save remains available"):"no lawful current known work or paid teaching opportunity; no time advance",o.current_slot()>=o.opportunity_end()?"已達活動步數上限，仍可儲存。":"目前無合法工作或付費詢問；時間與狀態不變。");
     return okay(steps==n?"requested actual activity steps completed":"bounded activity stopped at lawful idle or effective limit",steps==n?"已完成指定的實際活動步數。":"已執行可用活動，在無合法工作或達上限時停止。",steps);
 }
 CommandResult Runtime::command(const std::vector<std::string>& f,bool test_mode,unsigned id){
@@ -207,7 +220,7 @@ CommandResult Runtime::command(const std::vector<std::string>& f,bool test_mode,
             return okay(cmd=="save"?"actual atomic candidate checkpoint saved":"unexpected injected save returned success",cmd=="save"?"已儲存實際個體及待辦；不執行額外活動。":"測試注入未使儲存失敗，須視為測試異常。");
         }
         if(cmd=="resume"){
-            require(f.size()==1,"resume takes no arguments");require(!o.active(),"selected individual already active");require(o.current_slot()<max_slots,"effective activity horizon completed");o.resume();actual_commit=true;validate();return okay("explicit selected individual enable; no automatic activity","個體已恢復啟用；尚未自動執行任何工作。");
+            require(f.size()==1,"resume takes no arguments");require(!o.active(),"selected individual already active");require(o.current_slot()<o.opportunity_end(),"effective activity horizon completed");o.resume();actual_commit=true;validate();return okay("explicit selected individual enable; no automatic activity","個體已恢復啟用；尚未自動執行任何工作。");
         }
         if(cmd=="pause"){
             require(f.size()==2&&token(f[1],64),"pause requires a bounded fresh epoch token");require(o.active(),"selected individual already paused");require(f[1]!=o.context(),"fresh epoch must differ from current authority");o.pause(f[1]);actual_commit=true;validate();return okay("selected individual paused, old pending authorization expired without refund","已暫停個體，舊詢問權限失效且已使用資源不退還。");
@@ -321,14 +334,14 @@ void bridge_opseq(const char* key,const std::optional<OpSeq>& value){
 void bridge_actualseq(const Execution& e){
     std::cout<<",\"sequence\":[";for(std::size_t i=0;i<e.actual.size();++i){if(i)std::cout<<',';quote(fm17::op_name(e.actual[i].receipt.op));}std::cout<<']';
 }
-bool legal_bridge_file(std::string_view name){
-    constexpr std::string_view ext=".bridge";
+bool legal_bridge_file(std::string_view name,LifetimeProfile profile){
+    const std::string_view ext=lifetime_mode(profile)?".lifetime":".bridge";
     if(name.size()<=ext.size()||name.size()>64||name.substr(name.size()-ext.size())!=ext)return false;
     const auto base=name.substr(0,name.size()-ext.size());for(char c:base)if(!((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='_'||c=='-'))return false;
     return !base.empty();
 }
-fs::path bridge_path(const std::string& name,bool existing){
-    require(legal_bridge_file(name),"bridge checkpoint requires safe .bridge basename");
+fs::path bridge_path(const std::string& name,bool existing,LifetimeProfile profile){
+    require(legal_bridge_file(name,profile),"bridge/lifetime checkpoint requires its exact safe typed basename");
     const auto p=checkpoint_path(name);if(existing)require(fs::is_regular_file(fs::symlink_status(p)),"bridge checkpoint does not exist");return p;
 }
 void bridge_checkpoint_event(const char* kind,unsigned id,std::string_view operation,std::string_view name,std::string_view requested_owner,std::string_view fresh_epoch,std::string_view owner,std::string_view context,std::string_view destination,std::string_view status){
@@ -338,7 +351,7 @@ void bridge_checkpoint_event(const char* kind,unsigned id,std::string_view opera
 void Runtime::bridge_validate() const{
     require(count_<=1&&bool(bridge_)==bool(count_),"bridge requires exactly one selected own state");if(!count_)return;
     const auto& o=*owners_[0];const auto& x=*bridge_;const auto& s=o.state();const auto& q=s.curiosity;
-    require(o.own_bytes()+bridge_bytes<=own_cap&&q.total_granted<=1&&s.bindings.size()<=3&&x.proposal_count<=x.proposals.size()&&x.ledger.matches(o)&&x.ledger.size()<=bridge_02::Ledger::capacity&&x.generation==s.bindings.size()+x.ledger.size()+x.ledger.boundaries()&&x.ledger.epoch_generation()<=x.generation&&x.ledger.current_demo_count()==x.learner.demonstration_count(),"bridge private, generation or actual own evidence bounds invalid");
+    require(o.profile()==lifetime_profile_&&o.own_bytes()+bridge_bytes<=own_cap&&q.total_granted<=1&&s.bindings.size()<=3&&x.proposal_count<=x.proposals.size()&&x.ledger.matches(o)&&x.ledger.size()<=bridge_02::Ledger::capacity&&x.generation==s.bindings.size()+x.ledger.size()+x.ledger.boundaries()&&x.ledger.epoch_generation()<=x.generation&&x.ledger.current_demo_count()==x.learner.demonstration_count(),"bridge private, generation or actual own evidence bounds invalid");
     if(x.ledger.size())require(paid_settled(o)&&!s.autobiography.dropped,"bridge learned records require original settled paid history and exact retained provenance");
     for(unsigned i=0;i<x.proposal_count;++i)require(x.proposals[i].id==i+1&&x.proposals[i].generation<=x.generation,"invalid bound frozen bridge proposal");
 }
@@ -350,7 +363,7 @@ const char* Runtime::bridge_stage() const{
     return x.learner.candidate_count()==1?"CONFIRMED":"PARTIAL";
 }
 bool Runtime::bridge_authority() const{
-    const auto& o=*owners_[0];return o.active()&&bridge_->ledger.matches(o)&&paid_settled(o)&&!o.state().autobiography.dropped&&bridge_02::binding_scope_current(o)&&std::string_view(bridge_stage())=="CONFIRMED"&&o.queue().empty()&&o.current_slot()<=OPPORTUNITY_LIMIT-2&&o.seen_arrivals()<=ARRIVAL_LIMIT-2;
+    const auto& o=*owners_[0];return o.active()&&bridge_->ledger.matches(o)&&paid_settled(o)&&!o.state().autobiography.dropped&&bridge_02::binding_scope_current(o)&&std::string_view(bridge_stage())=="CONFIRMED"&&o.queue().empty()&&o.current_slot()<=o.opportunity_end()-2&&o.seen_arrivals()<=ARRIVAL_LIMIT-2;
 }
 bool Runtime::bridge_proposal_current(const FrozenBridge& f) const{
     if(f.used||f.generation!=bridge_->generation||!bridge_authority())return false;
@@ -397,7 +410,7 @@ void Runtime::bridge_state() const{
     num("ledger_count",x.ledger.size());num("ledger_dropped",x.ledger.dropped());
     flag("ledger_invalidated",std::string_view(bridge_stage())=="INVALIDATED");std::cout<<",\"ledger\":[";for(std::size_t j=0;j<x.ledger.size();++j){if(j)std::cout<<',';bridge_record(x.ledger.at(j));}std::cout<<']';
     num("learner_bytes",l.logical_bytes());num("ledger_bytes",x.ledger.logical_bytes());num("proposal_bytes",sizeof(x.proposals));num("additional_private_bytes",bridge_bytes);num("total_own_bytes",o.own_bytes()+bridge_bytes);
-    std::cout<<",\"caps\":{\"ledger_cap\":"<<bridge_02::Ledger::capacity<<",\"max_proposals\":9,\"additional_private_bytes\":2048,\"effective_grant\":1,\"max_slots\":24,\"max_arrivals\":48}}";
+    std::cout<<",\"caps\":{\"ledger_cap\":"<<bridge_02::Ledger::capacity<<",\"max_proposals\":9,\"additional_private_bytes\":2048,\"effective_grant\":1,\"max_slots\":"<<(lifetime_mode(lifetime_profile_)?26:24)<<",\"max_arrivals\":48}}";
 }
 CommandResult Runtime::bridge_query(const std::vector<std::string>& f) const{
     const bool recall=f[0]=="recall";if(f.size()!=2&&!(recall&&f.size()==3))return reject("recall OWNER [ID] or explain OWNER requires exact own scope");
@@ -421,30 +434,41 @@ std::optional<CommandResult> Runtime::bridge_command(const std::vector<std::stri
     if(cmd=="create"){
         require(!count_&&(f.size()==6||f.size()==7)&&fm17::valid_identity(f[1])&&token(f[2],64),"bridge create requires a single fresh legal owner, epoch, three opaque tokens and optional display label");
         if(f.size()==7)require(f[6].size()<=128&&nc31::valid_input_phrase(f[6]),"invalid bounded UTF8 display label");
-        Learner l(std::array<std::string_view,3>{f[3],f[4],f[5]});auto o=std::make_unique<Owner>(f[1],f[2],f.size()==7?f[6]:f[1]);auto x=std::make_unique<BridgeState>(std::move(l),bridge_02::Ledger(*o));
+        Learner l(std::array<std::string_view,3>{f[3],f[4],f[5]});auto o=std::make_unique<Owner>(f[1],f[2],f.size()==7?f[6]:f[1],lifetime_profile_);auto x=std::make_unique<BridgeState>(std::move(l),bridge_02::Ledger(*o));
         require(!o->active()&&!o->state().curiosity.total_granted&&o->state().bindings.empty()&&o->own_bytes()+bridge_bytes<=own_cap,"bridge owner must be actual blank paused within bound");
         owners_[0]=std::move(o);bridge_=std::move(x);count_=1;selected_=0;actual_commit=true;validate();return okay("actual blank single bridge owner; finite opaque tokens, no learned mapping or resource","已建立單一空白橋接個體；沒有預先教導對應、順序、經驗或資源。");
     }
     if(cmd=="open"){
-        require(!count_&&f.size()==4&&fm17::valid_identity(f[2])&&token(f[3],64),"bridge open requires blank process, .bridge basename, expected owner and fresh epoch");const auto p=bridge_path(f[1],true);
+        require(!count_&&f.size()==4&&fm17::valid_identity(f[2])&&token(f[3],64),"bridge/lifetime open requires blank process, exact typed basename, expected owner and fresh epoch");const auto p=bridge_path(f[1],true,lifetime_profile_);
         bridge_checkpoint_event("checkpoint_commit",command_id_,cmd,f[1],f[2],f[3],"","","","");
         try{
-            auto restored=bridge_02::load(p,f[2],f[3]);require(restored.owner.identity()==f[2]&&restored.owner.context()==f[3]&&!restored.owner.active()&&restored.owner.own_bytes()+bridge_bytes<=own_cap&&restored.owner.management_bytes()<=management_cap&&restored.ledger.matches(restored.owner),"bridge restored owner or freshness invalid");
+            auto restored=bridge_02::load(p,f[2],f[3],lifetime_profile_);require(restored.owner.identity()==f[2]&&restored.owner.context()==f[3]&&!restored.owner.active()&&restored.owner.own_bytes()+bridge_bytes<=own_cap&&restored.owner.management_bytes()<=management_cap&&restored.ledger.matches(restored.owner),"bridge restored owner or freshness invalid");
             auto o=std::make_unique<Owner>(std::move(restored.owner));auto x=std::make_unique<BridgeState>(std::move(restored.learner),std::move(restored.ledger),restored.generation);
             owners_[0]=std::move(o);bridge_=std::move(x);count_=1;selected_=0;validate();
         }catch(const std::exception&){owners_[0].reset();bridge_.reset();count_=0;selected_=0;bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],f[2],f[3],"","","","rejected");return reject("bridge checkpoint invalid, wrong owner or semantic mismatch; no actual owner opened");}
         actual_commit=true;bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],f[2],f[3],owners_[0]->identity(),owners_[0]->context(),"","accepted");return okay("actual own checkpoint restored paused with new epoch; no native replay, refund or authority reuse","已恢復自己實際存檔並建立新權限時段，仍暫停；沒有重播、退款或自動運行。");
     }
-    if(cmd=="test_copy"){
-        require(test_mode&&f.size()==3,"test_copy requires explicit test mode and source/destination .bridge basenames");const auto source=bridge_path(f[1],true),dest=bridge_path(f[2],false);require(!fs::exists(fs::symlink_status(dest)),"negative checkpoint copy must be new and distinct");
+    if(cmd=="test_copy"||cmd=="test_negative_retired"){
+        const bool retired=cmd=="test_negative_retired";
+        require(test_mode&&f.size()==3&&(retired?lifetime_profile_==LifetimeProfile::B24x2:!lifetime_mode(lifetime_profile_)),"isolated test copy requires explicit test mode and matching research profile");const auto source=bridge_path(f[1],true,lifetime_profile_),dest=bridge_path(f[2],false,lifetime_profile_);require(!fs::exists(fs::symlink_status(dest)),"negative checkpoint copy must be new and distinct");
         bridge_checkpoint_event("checkpoint_commit",command_id_,cmd,f[1],"","","","",f[2],"");
-        try{bridge_02::negative_copy(source,dest);}catch(const std::exception&){bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],"","","","",f[2],"rejected");return reject("bridge isolated negative copy rejected");}
+        try{if(retired)bridge_02::negative_retired_copy(source,dest);else bridge_02::negative_copy(source,dest);}catch(const std::exception&){bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],"","","","",f[2],"rejected");return reject("bridge isolated negative copy rejected");}
         actual_commit=true;bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],"","","","",f[2],"accepted");return okay("isolated semantic-negative file copy written; source unchanged","已建立獨立語義不一致測試副本；原存檔未修改。");
     }
     if(cmd=="test_save_fail")return reject("bridge mode uses only test_partial_save, not native candidate save injection");
     if(cmd=="exit")return {};
     require(count_==1&&bool(bridge_),"create or open a bridge individual first");auto& o=selected();auto& x=*bridge_;auto& l=x.learner;
     if(cmd=="recall"||cmd=="explain")return bridge_query(f);
+    if(cmd=="switch"){
+        require(f.size()==1&&lifetime_mode(lifetime_profile_),"switch requires explicit lifetime research mode and no arguments");
+        bridge_event("lifetime_switch_commit","switch",0,o.current_slot());field("profile",lifetime_name(o.profile()));lifetime_values(o);end();
+        const bool accepted=o.switch_segment();
+        if(accepted){actual_commit=true;require(x.proposal_count==0,"lifetime switch requires prior pause clearing all live proposals");validate();}
+        const char* reason=accepted?"actual closed retired prefix retained; second segment paused":!o.queue().empty()?"nonempty actual work queue prevents segment switch":o.segment()!=0?"already switched; no additional segment":o.active()?"explicit pause before switch required":"exact closed first 24-slot cutoff required";
+        bridge_event("lifetime_switch_receipt","switch",0,o.current_slot());field("profile",lifetime_name(o.profile()));lifetime_values(o);field("status",accepted?"accepted":"rejected");field("reason",reason);end();
+        if(!accepted)return reject(reason,"區段切換未通過；沒有增加活動、資源或變更歷史。");
+        return okay(reason,"已保留第一區段實際歷史，進入第二區段但仍暫停；須明確恢復。");
+    }
     if(cmd=="pause"){
         require(f.size()==2&&token(f[1],64)&&o.active()&&f[1]!=o.context()&&x.generation<std::numeric_limits<unsigned>::max(),"bridge pause requires active owner and genuinely new bounded epoch");const auto prior=o.context();const auto generation=x.generation,discarded=x.proposal_count;
         bridge_event("pause_commit","pause",0,o.current_slot());field("old_context",prior);field("new_context",f[1]);num("discarded_proposals",discarded);num("generation_before",generation);end();
@@ -453,7 +477,7 @@ std::optional<CommandResult> Runtime::bridge_command(const std::vector<std::stri
     }
     if(cmd=="save"||cmd=="test_partial_save"){
         const auto& q=o.state().curiosity;const bool bootstrap=!x.ledger.size()&&!q.total_granted&&!q.spent&&!q.remaining&&q.pending_id.empty()&&q.pending_phrase.empty();
-        require(f.size()==2&&(cmd=="save"||test_mode)&&!o.active()&&(bootstrap||paid_settled(o))&&o.queue().empty(),"bridge save requires explicitly paused closed blank/unpaid or settled paid owner and test permission if applicable");const auto p=bridge_path(f[1],false);
+        require(f.size()==2&&(cmd=="save"||test_mode)&&!o.active()&&(bootstrap||paid_settled(o))&&o.queue().empty(),"bridge save requires explicitly paused closed blank/unpaid or settled paid owner and test permission if applicable");const auto p=bridge_path(f[1],false,lifetime_profile_);
         bridge_checkpoint_event("checkpoint_commit",command_id_,cmd,f[1],o.identity(),"",o.identity(),o.context(),"","");
         try{bridge_02::save(p,o,l,x.ledger,x.generation,cmd=="test_partial_save");}catch(const std::exception&){bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],o.identity(),"",o.identity(),o.context(),"","rejected");return reject("bridge save rejected or injected partial write; prior state and valid file retained");}
         actual_commit=true;bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],o.identity(),"",o.identity(),o.context(),"","accepted");return okay(cmd=="save"?"actual bounded own bridge checkpoint saved":"unexpected partial save returned success; test did not pass",cmd=="save"?"實際橋接個體與學習證據已儲存；沒有額外活動。":"部分寫入測試未拒絕，須視為異常。");

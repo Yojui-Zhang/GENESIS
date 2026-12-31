@@ -38,7 +38,7 @@ Transition change(std::uint16_t before,std::uint16_t after) noexcept{
     return Transition::REDUCED;
 }
 bool receipt_valid(const nc32::Owner& owner,const compose_01::NativeStep& x) {
-    if(x.owner!=owner.identity()||x.epoch!=owner.context()||!x.work_id||x.work_id>nc32::ARRIVAL_LIMIT||!x.slot||x.slot>nc32::OPPORTUNITY_LIMIT||
+    if(x.owner!=owner.identity()||x.epoch!=owner.context()||!x.work_id||x.work_id>nc32::ARRIVAL_LIMIT||!x.slot||x.slot>owner.opportunity_end()||
        !compose_01::binding_current(owner,x.binding)||owner.state().bindings[x.binding.index].phrase!=x.phrase||!x.expired.empty())return false;
     const auto& o=x.observation;const auto& r=x.receipt;const auto& f=r.functional;
     if(!o.known||o.id!=x.work_id||o.slot!=x.slot||o.due!=x.slot+2||o.op!=x.binding.op||o.phrase!=x.phrase||o.native.action!="EXECUTE_KNOWN"||
@@ -87,7 +87,7 @@ unsigned Ledger::historical_demo_count() const noexcept{
     unsigned n=0;for(std::size_t i=0;i<count_;++i)if(records_[i].kind==Kind::DEMO)++n;return n;
 }
 bool Ledger::monotonic(const nc32::Owner& o,const compose_01::Learner& l,unsigned gen) const noexcept{
-    if(!can_admit(o)||gen!=o.state().bindings.size()+count_+boundaries_||gen==std::numeric_limits<unsigned>::max()||!o.queue().empty()||o.current_slot()>nc32::OPPORTUNITY_LIMIT||o.seen_arrivals()>nc32::ARRIVAL_LIMIT)return false;
+    if(!can_admit(o)||gen!=o.state().bindings.size()+count_+boundaries_||gen==std::numeric_limits<unsigned>::max()||!o.queue().empty()||o.current_slot()>o.opportunity_end()||o.seen_arrivals()>nc32::ARRIVAL_LIMIT)return false;
     if(l.demonstration_count()!=current_demo_count())return false;
     if(!count_)return l.candidate_mask()==0x0fffu;
     const auto& last=records_[count_-1];return gen>=last.generation_after&&o.current_slot()>=last.observed_slot&&o.seen_arrivals()>=last.observed_arrivals&&l.candidate_mask()==last.mask_after;

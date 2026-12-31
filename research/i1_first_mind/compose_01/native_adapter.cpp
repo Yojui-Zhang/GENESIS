@@ -38,7 +38,7 @@ bool closed(const nc32::Owner& owner) noexcept{
     try{(void)owner.snapshot();return true;}catch(...){return false;}
 }
 bool can_execute_mode(const nc32::Owner& owner,const RefSeq& refs,unsigned count,bool paid) noexcept{
-    if(count==0||count>2||!owner.active()||!owner.queue().empty()||owner.current_slot()>nc32::OPPORTUNITY_LIMIT-count||owner.seen_arrivals()>nc32::ARRIVAL_LIMIT-count)return false;
+    if(count==0||count>2||!owner.active()||!owner.queue().empty()||owner.current_slot()>owner.opportunity_end()-count||owner.seen_arrivals()>nc32::ARRIVAL_LIMIT-count)return false;
     const auto& q=owner.state().curiosity;
     if(paid){
         if(!q.total_granted||q.total_granted!=q.spent||q.remaining||!q.pending_id.empty()||!q.pending_phrase.empty()||!closed(owner))return false;

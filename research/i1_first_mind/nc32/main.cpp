@@ -14,10 +14,12 @@ std::vector<std::string> split(const std::string& line){
 }
 int main(int argc,char** argv){
 #ifdef GENESIS_BRIDGE_02
-    const bool bridge=argc>=2&&std::string_view(argv[1])=="--bridge";
-    const bool test=(!bridge&&argc==2&&std::string_view(argv[1])=="--test")||(bridge&&argc==3&&std::string_view(argv[2])=="--test");
-    if(argc!=1&&!(bridge&&(argc==2||test))&&!(!bridge&&test)){std::cerr<<"usage: first_mind_candidate [--bridge] [--test] (stdin TSV; dedicated cwd)\n";return 2;}
-    nc32::Runtime runtime(bridge);
+    const std::string_view requested=argc>=2?std::string_view(argv[1]):std::string_view{};
+    const auto profile=requested=="--lifetime-a26"?nc32::LifetimeProfile::A26:requested=="--lifetime-b"?nc32::LifetimeProfile::B24x2:nc32::LifetimeProfile::Legacy24;
+    const bool bridge=requested=="--bridge"||profile!=nc32::LifetimeProfile::Legacy24;
+    const bool test=(!bridge&&argc==2&&requested=="--test")||(bridge&&argc==3&&std::string_view(argv[2])=="--test");
+    if(argc!=1&&!(bridge&&(argc==2||test))&&!(!bridge&&test)){std::cerr<<"usage: first_mind_candidate [--bridge|--lifetime-a26|--lifetime-b] [--test] (stdin TSV; dedicated cwd)\n";return 2;}
+    nc32::Runtime runtime(bridge,profile);
 #else
     const bool test=argc==2&&std::string_view(argv[1])=="--test";
     if(argc!=1&&!test){std::cerr<<"usage: first_mind_candidate [--test] (stdin TSV; dedicated cwd)\n";return 2;}
