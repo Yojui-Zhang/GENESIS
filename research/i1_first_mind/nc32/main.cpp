@@ -13,9 +13,17 @@ std::vector<std::string> split(const std::string& line){
 }
 }
 int main(int argc,char** argv){
+#ifdef GENESIS_BRIDGE_02
+    const bool bridge=argc>=2&&std::string_view(argv[1])=="--bridge";
+    const bool test=(!bridge&&argc==2&&std::string_view(argv[1])=="--test")||(bridge&&argc==3&&std::string_view(argv[2])=="--test");
+    if(argc!=1&&!(bridge&&(argc==2||test))&&!(!bridge&&test)){std::cerr<<"usage: first_mind_candidate [--bridge] [--test] (stdin TSV; dedicated cwd)\n";return 2;}
+    nc32::Runtime runtime(bridge);
+#else
     const bool test=argc==2&&std::string_view(argv[1])=="--test";
     if(argc!=1&&!test){std::cerr<<"usage: first_mind_candidate [--test] (stdin TSV; dedicated cwd)\n";return 2;}
-    nc32::Runtime runtime;std::string line;line.reserve(8192);unsigned id=0;
+    nc32::Runtime runtime;
+#endif
+    std::string line;line.reserve(8192);unsigned id=0;
     for(;;){
         // Bounded storage even for an overlong rejected input line. Reading
         // a line is never a native activity or a virtual-time advance.
