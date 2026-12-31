@@ -1,0 +1,3 @@
+actual_source_and_originals_allocated_before_manifest_bytes=1748992
+raw_allocation_bytes=1650688
+complete_allocated_bytes=1757184 status=PASS
