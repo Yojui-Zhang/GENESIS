@@ -1,0 +1,1 @@
+Primary actual turn01a2ca05-d12b-7490-8f85-4c5aa643f366 authorized one read-only audit correction only, rename inner q references and separate grade.json output path. Original native/grade/fixture/raw unchanged; no candidate recompilation or new actual activity.

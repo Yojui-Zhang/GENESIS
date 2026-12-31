@@ -1,0 +1,17 @@
+--- grade.py	2026-12-31 10:52:13.936229398 +0800
++++ grade_audit_c1.py	2026-12-31 10:56:49.401991916 +0800
+@@ -30,7 +30,7 @@
+     for capture,cl,refkey in [('query_capture',('recall','explain'),'query_ref'),('demo_capture',('demo','demo_partial'),'demo_ref'),('native_work_capture',('work',),'work_ref'),('proposal_capture',('propose',),'propose_ref'),('correction_capture',('correct',),'correction_ref'),('stale_confirmation',('confirm',),'confirm_ref')]:
+         caps=[x for _,x in by[capture] if x['case_id']==cid];expected=[r for r in rows if r[0][0] in cl];ck('actual '+capture+' complete unique refs',[resolve(x[refkey]) for x in caps]==expected)
+         for x in caps:
+-            q=resolve(x[refkey]);prev=resolve(x['prior_ref']);idx=next(i for i,z in enumerate(rows) if z[2]['command_id']==q[2]['command_id']);ck('actual captured prior timestamp immediately preceding command',idx>0 and rows[idx-1]==prev)
++            captured_command=resolve(x[refkey]);prev=resolve(x['prior_ref']);idx=next(i for i,z in enumerate(rows) if z[2]['command_id']==captured_command[2]['command_id']);ck('actual captured prior timestamp immediately preceding command',idx>0 and rows[idx-1]==prev)
+     for _,x in by['query_capture']:
+         if x['case_id']!=cid:continue
+         prior=resolve(x['prior_ref']);actual=resolve(x['query_ref']);qrow=ev(actual,'experience_receipt');ck('exact actual structured read-only query capture and no evidence increase',qrow==x['receipt'] and prior[2]['state']==actual[2]['state'] and x['unchanged_state'] and actual[2]['steps']==0 and actual[0][0].upper()==x['query'] and actual[0][1]==x['requested_owner'] and (len(actual[0])==2 and x['requested_sequence'] is None and x['invalid_sequence'] is None or len(actual[0])==3 and ((x['requested_sequence'] is not None and actual[0][2]==str(x['requested_sequence']) and x['invalid_sequence'] is None) or (x['requested_sequence'] is None and actual[0][2]==x['invalid_sequence']))))
+@@ -72,4 +72,4 @@
+ ck('actual formal historical evidence value versus latest-only, not algorithm superiority',baseline['formal']['explain_b1_exact']<baseline['formal']['explain_count'] and baseline['formal']['historical_recall']>0)
+ ck('genuine same final private history explains distinct actual first evidence',all(metrics[cid]['explain_b3_exact']==metrics[cid]['explain_count'] and any(x['query']=='EXPLAIN' and x['evidence_ids']==[1,2,3] and x['b3_exact'] for x in metrics[cid]['query_rows']) for cid in ('C05','C06')))
+ status='PASS' if not failures else 'FAIL';report={'status':status,'gate':'GROUNDED_AUTOBIOGRAPHICAL_LEARNING_EVIDENCE' if status=='PASS' else 'NOT_PASS','checks':sum(checks.values()),'failed':len(failures),'failures':failures,'check_classes':dict(checks),'metrics':metrics,'baseline':baseline,'formal':dict(actual_agg['formal'],query_statuses=dict(query_agg['formal'])),'controls':dict(actual_agg['control'],query_statuses=dict(query_agg['control'])),'raw':raw,'actual_user':False,'formal_first_mind':False}
+-(root/'grade.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:report[k] for k in ('status','checks','failed','formal','controls','baseline')},ensure_ascii=False));sys.exit(0 if not failures else 1)
++(Path(sys.argv[2])/'grade.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:report[k] for k in ('status','checks','failed','formal','controls','baseline')},ensure_ascii=False));sys.exit(0 if not failures else 1)
