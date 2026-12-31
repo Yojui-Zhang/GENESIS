@@ -155,11 +155,11 @@ void execute_control(Scope scope,Owner& o,const RefSeq& rs,compose_01::PaidHisto
 int main(){
     try{
         emit(obj({{"kind",q("config")},{"protocol",q("BRIDGE-01-v1")},{"scope",q("isolated native paid-history bridge")},{"recall_phrase",q(recall_phrase)},{"explain_phrase",q(explain_phrase)},{"status_phrase",q(status_phrase)},{"other_phrase",q(other_phrase)},{"formal_grant",n(1)},{"max_slots",n(nc32::OPPORTUNITY_LIMIT)},{"max_arrivals",n(nc32::ARRIVAL_LIMIT)},{"own_limit",n(fm17::PRIVATE_LIMIT)},{"management_limit",n(nc32::MANAGEMENT_LIMIT)}}));
-        const auto initial=paid("SETUP","A","bridge-formal");const auto rs=refs(initial);
-        // Three counterfactual local copies of one actual completed setup,
-        // never persistent identities or transferable usable resources.
-        Owner b0(initial),b1(initial),b2(initial);
-        envelope("branch_start","B0",b0,rs);envelope("execute_commit","B0",b0,rs);const auto old=compose_01::execute(b0,rs,2,hooks("B0",b0));end_branch("B0",b0,old);
+        auto initial=paid("SETUP","A","bridge-formal");const auto rs=refs(initial);
+        // Exact source owner is B0; only two counterfactual local copies
+        // for B1/B2, neither persistent identity nor transferable resource.
+        Owner b1(initial),b2(initial);
+        envelope("branch_start","B0",initial,rs);envelope("execute_commit","B0",initial,rs);const auto old=compose_01::execute(initial,rs,2,hooks("B0",initial));end_branch("B0",initial,old);
         envelope("branch_start","B1",b1,rs);envelope("execute_commit","B1",b1,rs);const auto manual=bridge_01::direct(b1,rs,hooks("B1",b1));end_branch("B1",b1,manual);
         envelope("branch_start","B2",b2,rs);auth_event("B2",b2,"authorize_commit",rs,false);
         auto permit=compose_01::authorize_paid_history(b2,b2.identity(),b2.context(),rs);auth_event("B2",b2,"authorize_receipt",rs,permit.has_value());
