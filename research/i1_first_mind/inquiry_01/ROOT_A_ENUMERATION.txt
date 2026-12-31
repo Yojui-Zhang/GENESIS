@@ -1,0 +1,13 @@
+closure_size_distribution [(1, 12), (2, 24), (4, 9), (12, 1)]
+partial_target_aggregate {'partial_target_states': 216, 'with_some_singleton_query': 216, 'with_nonuniform_query_outcomes': 216, 'with_mixed_success': 216, 'B2_sum': Fraction(1593, 14)}
+closure (2, False, 7, 4) {'count': 108} example ((0, 1), (0, 1), ((0, 2), (1, 2), (2, 0), (2, 1)), {(0, 0): 2, (0, 2): 1, (1, 1): 2, (1, 2): 1, (2, 0): 1, (2, 1): 1, (2, 2): 2})
+closure (2, True, 8, 5) {'count': 36} example ((0, 3), (1, 1), ((0, 1), (0, 2), (1, 0), (2, 0), (2, 2)), {(0, 0): 2, (0, 1): 1, (0, 2): 1, (1, 0): 1, (1, 2): 2, (2, 0): 1, (2, 1): 2, (2, 2): 1})
+closure (4, False, 7, 2) {'count': 36} example ((0, 1, 2, 3), (0, 1), ((0, 2), (2, 0)), {(0, 0): 4, (0, 2): 1, (1, 1): 2, (1, 2): 2, (2, 0): 1, (2, 1): 2, (2, 2): 2})
+closure (4, False, 7, 4) {'count': 18} example ((0, 1, 2, 3), (1, 2), ((0, 1), (0, 2), (1, 0), (2, 0)), {(0, 0): 4, (0, 1): 1, (0, 2): 1, (1, 0): 1, (1, 1): 2, (2, 0): 1, (2, 2): 2})
+closure (4, True, 8, 4) {'count': 18} example ((0, 1, 2, 3), (1, 1), ((0, 1), (0, 2), (1, 0), (2, 0)), {(0, 0): 4, (0, 1): 1, (0, 2): 1, (1, 0): 1, (1, 2): 2, (2, 0): 1, (2, 1): 2, (2, 2): 2})
+one_demo ('DISTINCT', 'DISTINCT', 2, 7, 4, 5, 4) {'count': 288}
+one_demo ('DISTINCT', 'SELF', 2, 8, 5, 6, 5) {'count': 144}
+one_demo ('SELF', 'DISTINCT', 4, 7, 2, 6, 2) {'count': 144}
+one_demo ('SELF', 'DISTINCT', 4, 7, 4, 6, 4) {'count': 72}
+one_demo ('SELF', 'SELF', 4, 8, 4, 7, 4) {'count': 72}
+one_demo_weighted_exact_B2 720 29/56
