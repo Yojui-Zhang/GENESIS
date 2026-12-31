@@ -1,0 +1,16 @@
+# LEARNING-READINESS-01 — prospective contract
+
+Primary actual v7.0 turn 01a2caaf-7ebe-7ab2-86ec-0a55ae0a8654; fixed v0.2 source 3c6a30619aaa8e808665db9de5892ef042cc70fc. LIFETIME-01 engineering PASS but no advantage and production DEFER, do not use it as base.
+
+## Hypothesis and actual gate
+Bridge allows up to three exact bindings, native teaching selection may use a larger native capacity. Possible defect: paid active question cannot be answered because Bridge capacity full, or intervening direct teach takes last position after paid request. Source conjecture only; first exact original B0 actual once. Freeze driver, grader, classification, actual input intents before baseline. Only real native paid ask followed by actual matching answer and proven rejection/stranded pending supports defect. If neither R2/R3 admits defect, close, no candidate. No synthetic state/receipt, no changed teacher answers, no favorable fixture edits after B0. B0 originals immutable before candidate edits. B2 one actual candidate batch only if real defect; same literal external intents and conditionally reply only to actual qid. No forced response when candidate does not ask.
+
+R1 normal fresh owner two direct legal bindings, unknown third, grant1, run actual query, actual matching answer, resubmit real learned STATUS and execute.
+R2 fresh owner three legal bindings, fourth unknown, grant1, run actual decision; if requests, answer exact qid, retain actual acceptance/rejection. Regardless, real known STATUS continues. Check unknown retained, no fake grant/refund; B2 capacity full no paid waste.
+R3 fresh owner two direct bindings, unknown target, grant1, actual native query, attempt intervening actual other direct teach through normal command, then answer exact qid; if intermediate already refused preserve, no bypass. B2 protect last required pending place. Continue real learned use where lawful. No fake successful work. Maximum8 actual opportunities/owner and one grant. No private individuals.
+
+## Minimal conditional repair
+Prefer exact Bridge-side profile admission before actual paid teaching, pending existing authority protection, no new learning algorithm, no new capacity, format, reset, refund or authority; preserve known WORK and legitimate unknown, ordinary nonbridge and old release unaffected. Distinguish no learning space/budget, teacher decline and lack of knowledge; do not make all UNKNOWN refusal or use fake idle cycles. B1 analytic never-teach avoids cost but fails R1. B2 preserve R1 function, no full-space paid ask/unacceptable answer, no legal pending lost position, no refund/new resource/delete/unauthorized actual work or idle advancement, known STATUS remains real. No claim consciousness or general learning advantage.
+
+## Resources
+Single core, B0 complete batch CPU60s, B2 complete batch90s, combined wall240s, AS512MiB, full allocated24MiB, Own32KiB, management8KiB, grant1 each, max8 actual activity each. B0 and conditional B2 once each. Freeze exact baseline source and input/grader pins, preserve all raw logs and failure observations, no rerun/resample. Three independent raw-only reviews. No main, AL-1.4, delivered v0.2, private Genesis-01 or existing HOLD changes.
