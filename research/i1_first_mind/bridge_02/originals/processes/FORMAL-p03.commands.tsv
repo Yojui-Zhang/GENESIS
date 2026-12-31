@@ -1,0 +1,6 @@
+open	mind.bridge	A	bridge-formal-r2
+recall	A	1
+recall	A	6
+explain	A
+inspect
+exit

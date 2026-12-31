@@ -1,0 +1,15 @@
+open	mind.bridge	A	bridge-formal-r1
+recall	A	1
+explain	A
+confirm	P5:bridge-formal-0:2
+resume
+demonstrate	X	Y	顯示我的目前狀態	回想我的實際學習紀錄
+demonstrate	X	Z	顯示我的目前狀態	說明我現在的實際理由
+recall	A	6
+explain	A
+propose	Y	Z
+confirm	P11:bridge-formal-r1:1
+confirm	P11:bridge-formal-r1:1
+pause	bridge-formal-p2
+save	mind.bridge
+exit

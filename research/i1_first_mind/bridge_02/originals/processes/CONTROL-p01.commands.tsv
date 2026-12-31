@@ -1,0 +1,24 @@
+create	A	bridge-control-0	X	Y	Z
+teach	回想我的實際學習紀錄	RECALL
+teach	說明我現在的實際理由	EXPLAIN
+resume
+submit	回想我的實際學習紀錄
+run	1
+submit	顯示我的目前狀態
+grant
+run	1
+answer	A:bridge-control-0:1	STATUS
+submit	顯示我的目前狀態
+run	1
+submit	這個問題尚未學會
+inspect
+demonstrate	X	Y	顯示我的目前狀態	回想我的實際學習紀錄
+demonstrate	X	Z	顯示我的目前狀態	說明我現在的實際理由
+pause	bridge-control-p1
+save	control.bridge
+test_copy	control.bridge	bad.bridge
+resume
+correct	回想我的實際學習紀錄	EXPLAIN
+pause	bridge-control-p2
+test_partial_save	control.bridge
+exit

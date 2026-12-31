@@ -1,0 +1,3 @@
+source_and_raw_allocation_before_manifest=1716224
+raw_allocated_bytes=1536000
+complete_allocated_bytes=1728512 status=PASS

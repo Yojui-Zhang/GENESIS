@@ -1,0 +1,31 @@
+create	A	bridge-formal-0	X	Y	Z
+teach	回想我的實際學習紀錄	RECALL
+teach	說明我現在的實際理由	EXPLAIN
+resume
+submit	回想我的實際學習紀錄
+run	1
+submit	顯示我的目前狀態
+grant
+run	1
+answer	A:bridge-formal-0:1	STATUS
+submit	顯示我的目前狀態
+run	1
+submit	這個問題尚未學會
+inspect
+demonstrate	X	Y	顯示我的目前狀態	回想我的實際學習紀錄
+demonstrate	X	Z	顯示我的目前狀態	說明我現在的實際理由
+recall	A	1
+explain	A
+propose	Y	Z
+confirm	P5:bridge-formal-0:1
+propose	Y	Z
+correct	回想我的實際學習紀錄	EXPLAIN
+demonstrate	X	Y	顯示我的目前狀態	回想我的實際學習紀錄
+confirm	P5:bridge-formal-0:2
+correct	說明我現在的實際理由	RECALL
+propose	Y	Z
+recall	A	1
+explain	A
+pause	bridge-formal-p1
+save	mind.bridge
+exit

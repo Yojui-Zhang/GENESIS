@@ -1,0 +1,6 @@
+open	control.bridge	B	bridge-control-wrong
+open	bad.bridge	A	bridge-control-bad
+open	control.bridge	A	bridge-control-r1
+recall	A	1
+inspect
+exit
