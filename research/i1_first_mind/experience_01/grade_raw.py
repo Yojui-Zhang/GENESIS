@@ -46,5 +46,5 @@ def audit_raw(root,fixture,ck):
     def resolve(ref):
         key=(ref['process_id'],ref['command_id']);need('actual referenced exact retained command',key in commands);ck('actual full receipt reference metadata',ref=={k:v for k,v in receipts[key].items() if k!='kind'});return commands[key]
     exact_cases={cid:[commands[x] for x in xs] for cid,xs in ordered.items()};ck('formal 8 distinct case denominator and no more than 4 independent controls',set(formal)<=set(exact_cases) and len(exact_cases)-len(formal)<=4 and len(starts)==len(exact_cases))
-    controls={x['control_id']:x for _,x in by['control_result']};ck('each control unique',len(controls)==len(by['control_result']))
+    control_rows=[x for _,x in by['case_end'] if x['scope']=='control'];controls={x['case_id']:x for x in control_rows};ck('each actual control end unique',len(controls)==len(control_rows))
     return exact_cases,controls,resolve,by,{'actual_rows':len(rows),'activity_bytes':len(b),'activity_sha256':sha(b),'actual_children':len(starts),'command_count':len(commands),'native_kinds':dict(native_kinds),'driver_summary':summ,'configuration':config}
