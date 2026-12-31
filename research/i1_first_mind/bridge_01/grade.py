@@ -107,13 +107,15 @@ def audit_branch(rows, scope, cfg, prior, answered):
     ck('fixed current actual refs', start['refs'] == expected_refs)
     native = events_in(rows, scope, 'native_event')
     if scope == 'B0':
-        ck('actual legacy rejects without native hook or state change', end['execution']['status'] == 'rejected' and not end['execution']['steps'] and not native and start['state'] == end['state'])
+        commit = one(rows,'execute_commit',scope)
+        ck('actual legacy rejects without native hook or state change', end['execution']['status'] == 'rejected' and not end['execution']['steps'] and not native and start['state'] == commit['state'] == end['state'] and commit['refs']==expected_refs and rows.index(start)<rows.index(commit)<rows.index(end))
         return end
     if scope == 'B2':
         ac=one(rows,'authorize_commit',scope); ar=one(rows,'authorize_receipt',scope)
         ck('actual candidate consent before dispatch and no issue-time owner mutation', not ac['permit_present'] and ar['permit_present'] and ac['state'] == ar['state'] == start['state'] and ar['refs'] == expected_refs and ar['expected_owner'] == prior['owner'] and ar['expected_epoch'] == prior['context'])
     commit = one(rows,'execute_commit',scope)
     ck('prospective branch commit actual state before native hooks', commit['state'] == start['state'] and commit['refs'] == expected_refs and rows.index(start) < rows.index(commit) < rows.index(native[0]))
+    if scope=='B2':ck('actual explicit permission issued before prospective execution',rows.index(start)<rows.index(ac)<rows.index(ar)<rows.index(commit))
     ck('two complete actual commit/receipt sequences', [(r['part'],r['event']) for r in native] == [(i,x) for i in (1,2) for x in WORK_EVENTS])
     prior_state=start['state']; direct_steps=[]
     for i,(op,phrase) in enumerate([('RECALL',cfg['recall_phrase']),('EXPLAIN',cfg['explain_phrase'])],1):
