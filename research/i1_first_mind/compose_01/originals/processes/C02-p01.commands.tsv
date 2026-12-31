@@ -1,0 +1,22 @@
+create	A	ep-C02-bb908e128bbfcb6e6ac4e745a3d7	murito	xedibedu	kegade
+teach	Show the state that applies now for tiwasuboko-C02-s.	STATUS
+teach	Find the earlier record associated with luvaki-C02-r.	RECALL
+teach	Give the reasoning behind the result for texobego-C02-e.	EXPLAIN
+resume
+demo	murito	xedibedu	Show the state that applies now for tiwasuboko-C02-s.	Give the reasoning behind the result for texobego-C02-e.
+demo	xedibedu	kegade	Give the reasoning behind the result for texobego-C02-e.	Find the earlier record associated with luvaki-C02-r.
+demo	murito	kegade	Show the state that applies now for tiwasuboko-C02-s.	Find the earlier record associated with luvaki-C02-r.
+propose	kegade	murito
+propose	xedibedu	murito
+propose	murito	murito
+propose	kegade	kegade
+propose	xedibedu	xedibedu
+propose	kegade	xedibedu
+confirm	P1
+confirm	P2
+confirm	P3
+confirm	P4
+confirm	P5
+confirm	P6
+inspect
+exit

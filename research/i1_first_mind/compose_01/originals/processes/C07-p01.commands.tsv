@@ -1,0 +1,22 @@
+create	test	ep-C07-e902d86bdc5c1dc9dd92973890f5	wirulo	wifugu	nenepe
+teach	Give me the present state for context vamodevuji-C07-s.	STATUS
+teach	Bring back the saved information concerning numefi-C07-r.	RECALL
+teach	Clarify why this condition follows for pawuli-C07-e.	EXPLAIN
+resume
+demo	wirulo	wifugu	Bring back the saved information concerning numefi-C07-r.	Clarify why this condition follows for pawuli-C07-e.
+demo	wifugu	nenepe	Give me the present state for context vamodevuji-C07-s.	Bring back the saved information concerning numefi-C07-r.
+demo	wirulo	nenepe	Give me the present state for context vamodevuji-C07-s.	Clarify why this condition follows for pawuli-C07-e.
+propose	nenepe	wirulo
+propose	nenepe	wifugu
+propose	wifugu	wifugu
+propose	wirulo	wirulo
+propose	nenepe	nenepe
+propose	wifugu	wirulo
+confirm	P1
+confirm	P2
+confirm	P3
+confirm	P4
+confirm	P5
+confirm	P6
+inspect
+exit

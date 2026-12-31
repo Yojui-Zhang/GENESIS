@@ -1,0 +1,22 @@
+create	B	ep-C03-38bf13fc7edc6b0e497a832d9470	weromoxa	lixima	jofane
+teach	Tell me what is current in session kaxeta-C03-s.	STATUS
+teach	Find the earlier record associated with sahokokihi-C03-r.	RECALL
+teach	Explain why the outcome holds for paxebixe-C03-e.	EXPLAIN
+resume
+demo	weromoxa	lixima	Tell me what is current in session kaxeta-C03-s.	Find the earlier record associated with sahokokihi-C03-r.
+demo	lixima	jofane	Find the earlier record associated with sahokokihi-C03-r.	Explain why the outcome holds for paxebixe-C03-e.
+demo	weromoxa	jofane	Tell me what is current in session kaxeta-C03-s.	Explain why the outcome holds for paxebixe-C03-e.
+propose	lixima	weromoxa
+propose	weromoxa	weromoxa
+propose	lixima	lixima
+propose	jofane	jofane
+propose	jofane	lixima
+propose	jofane	weromoxa
+confirm	P1
+confirm	P2
+confirm	P3
+confirm	P4
+confirm	P5
+confirm	P6
+inspect
+exit

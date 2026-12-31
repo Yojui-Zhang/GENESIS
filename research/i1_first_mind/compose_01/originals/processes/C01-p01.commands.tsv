@@ -1,0 +1,22 @@
+create	A	ep-C01-c140fb20ac06950295cf0d23ee84	murito	xedibedu	kegade
+teach	Give me the present state for context zivinohe-C01-s.	STATUS
+teach	Find the earlier record associated with xojari-C01-r.	RECALL
+teach	Describe the reason for the result in context fukoluha-C01-e.	EXPLAIN
+resume
+demo	murito	xedibedu	Give me the present state for context zivinohe-C01-s.	Find the earlier record associated with xojari-C01-r.
+demo	xedibedu	kegade	Describe the reason for the result in context fukoluha-C01-e.	Give me the present state for context zivinohe-C01-s.
+demo	murito	kegade	Describe the reason for the result in context fukoluha-C01-e.	Find the earlier record associated with xojari-C01-r.
+propose	kegade	murito
+propose	xedibedu	xedibedu
+propose	xedibedu	murito
+propose	kegade	xedibedu
+propose	kegade	kegade
+propose	murito	murito
+confirm	P1
+confirm	P2
+confirm	P3
+confirm	P4
+confirm	P5
+confirm	P6
+inspect
+exit

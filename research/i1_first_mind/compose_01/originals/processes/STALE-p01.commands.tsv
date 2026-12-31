@@ -1,0 +1,14 @@
+create	A	C01-CTL-STALE	murito	xedibedu	kegade
+teach	Give me the present state for context zivinohe-C01-s.	STATUS
+teach	Find the earlier record associated with xojari-C01-r.	RECALL
+teach	Describe the reason for the result in context fukoluha-C01-e.	EXPLAIN
+resume
+demo	murito	xedibedu	Give me the present state for context zivinohe-C01-s.	Find the earlier record associated with xojari-C01-r.
+demo	xedibedu	kegade	Describe the reason for the result in context fukoluha-C01-e.	Give me the present state for context zivinohe-C01-s.
+demo	murito	kegade	Describe the reason for the result in context fukoluha-C01-e.	Find the earlier record associated with xojari-C01-r.
+propose	xedibedu	murito
+correct	Find the earlier record associated with xojari-C01-r.	EXPLAIN
+inspect
+confirm	P1
+inspect
+exit

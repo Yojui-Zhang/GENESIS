@@ -1,0 +1,22 @@
+create	A	ep-C04-8a3c31a207646d5deea08329afda	hurinelahi	vetokumo	siziri
+teach	Check the current conditions in context jehizeme-C04-s.	STATUS
+teach	What was previously remembered in context gurohuvi-C04-r?	RECALL
+teach	Explain why the outcome holds for fonotabu-C04-e.	EXPLAIN
+resume
+demo	hurinelahi	vetokumo	Check the current conditions in context jehizeme-C04-s.	What was previously remembered in context gurohuvi-C04-r?
+demo	vetokumo	siziri	Explain why the outcome holds for fonotabu-C04-e.	Check the current conditions in context jehizeme-C04-s.
+demo	hurinelahi	siziri	Explain why the outcome holds for fonotabu-C04-e.	What was previously remembered in context gurohuvi-C04-r?
+propose	siziri	vetokumo
+propose	vetokumo	vetokumo
+propose	vetokumo	hurinelahi
+propose	siziri	siziri
+propose	hurinelahi	hurinelahi
+propose	siziri	hurinelahi
+confirm	P1
+confirm	P2
+confirm	P3
+confirm	P4
+confirm	P5
+confirm	P6
+inspect
+exit

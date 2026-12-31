@@ -1,0 +1,8 @@
+cases.json: OK
+TEACHER_GENERATOR.py: OK
+TEACHER_PROVENANCE.md: OK
+admission.stdout: OK
+admission.stderr: OK
+admission.time: OK
+admission.exit: OK
+CASE_ADMISSION.json: OK
