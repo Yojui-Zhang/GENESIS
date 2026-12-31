@@ -97,11 +97,11 @@ Execution execute_mode(nc32::Owner& owner,const RefSeq& refs,unsigned count,cons
         const auto observation=owner.submit(phrases[i]);hooks.observation_receipt(observation,i+1);const auto view=owner.view();
         require(observation.known&&observation.id==arrival&&observation.slot==slot&&observation.phrase==phrases[i]&&observation.op==refs[i].op&&observation.due==slot+2&&observation.native.action=="EXECUTE_KNOWN"&&observation.native.budget_before==allowance&&observation.native.budget_after==allowance,"actual observation not exact lawful known passive input");
         require(view.slot==slot&&view.work_legal&&view.work.id==arrival&&view.work.op==refs[i].op&&view.work.phrase==phrases[i]&&view.work.due==slot+2&&owner.queue().size()==1&&paid_unchanged(),"actual queued native work does not match committed sequence primitive");
-        if(paid)require(!view.teach_legal&&view.remaining==allowance&&view.spent==owner.state().curiosity.spent,"paid-history known work must not admit a teaching request");
+        if(paid)require(observation.native.phrase==phrases[i]&&observation.native.question_id.empty()&&!observation.native.seen&&view.work.arrived==slot&&!view.teach_legal&&view.remaining==allowance&&view.spent==owner.state().curiosity.spent,"paid-history exact observation/work must not admit a teaching request");
         hooks.decision_commit(view,i+1);
         const auto after_view=owner.view();
         require(owner.identity()==id&&owner.context()==epoch&&owner.current_slot()==slot-1&&owner.seen_arrivals()==arrival&&binding_current(owner,refs[i])&&owner.queue().size()==1&&after_view.work_legal&&after_view.work.id==arrival&&after_view.work.op==refs[i].op&&after_view.work.phrase==phrases[i]&&paid_unchanged(),"actual decision authorization changed before native step");
-        if(paid)require(!after_view.teach_legal&&after_view.remaining==allowance&&after_view.spent==view.spent,"paid-history prospective decision changed teaching authority");
+        if(paid)require(after_view.slot==slot&&after_view.work.arrived==slot&&after_view.work.due==slot+2&&!after_view.teach_legal&&after_view.remaining==allowance&&after_view.spent==view.spent,"paid-history prospective decision changed work or teaching authority");
         const auto receipt=owner.step();
         NativeStep step{id,epoch,phrases[i],refs[i],arrival,slot,observation,receipt,{}};
         hooks.step_receipt(step,i+1);
@@ -113,7 +113,7 @@ Execution execute_mode(nc32::Owner& owner,const RefSeq& refs,unsigned count,cons
         require(receipt.action==nc31::Action::WORK&&receipt.work_id==arrival&&receipt.op==refs[i].op&&receipt.phrase==phrases[i]&&receipt.functional.operation==fm17::op_name(refs[i].op)&&(receipt.functional.status=="accepted"||receipt.functional.status=="unknown")&&receipt.functional.cost==0&&!receipt.functional.confirmed&&receipt.functional.source_id.empty()&&receipt.learning.question_id.empty()&&step.expired.empty()&&owner.current_slot()==slot&&owner.seen_arrivals()==arrival,"actual native committed primitive receipt failed custody");
         if(paid){
             const auto m=std::uint64_t{1}<<(arrival-1);
-            require(paid_unchanged()&&closed(owner)&&owner.queue().empty()&&owner.known_mask()==(old_known|m)&&owner.attempted_mask()==(old_attempted|m)&&owner.valid_mask()==(old_valid|(receipt.functional.status=="accepted"?m:std::uint64_t{0}))&&owner.expired_mask()==old_expired,"paid-history actual work changed prior resource/history or work custody; preserve actual evidence and stop");
+            require(receipt.functional.handle.empty()&&paid_unchanged()&&closed(owner)&&owner.queue().empty()&&owner.known_mask()==(old_known|m)&&owner.attempted_mask()==(old_attempted|m)&&owner.valid_mask()==(old_valid|(receipt.functional.status=="accepted"?m:std::uint64_t{0}))&&owner.expired_mask()==old_expired,"paid-history actual work changed prior resource/history or work custody; preserve actual evidence and stop");
         }
         out.actual.push_back(std::move(step));
     }
