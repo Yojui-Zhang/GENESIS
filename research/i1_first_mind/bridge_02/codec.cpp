@@ -173,4 +173,42 @@ void negative_copy(const fs::path& src,const fs::path& dst){
     record->actual[0].work_id=2; // deliberately invalid actual evidence: native snapshot bytes untouched
     atomic_write(dst,pack(w),false,false);
 }
+void negative_resource_copy(const fs::path& src,const fs::path& dst){
+    const auto parent=safe_parent(src);(void)safe_parent(dst);
+    require(!target_exists(dst),"BRIDGE-02 resource-negative destination exists");
+    auto w=unpack(read_file(src,CHECKPOINT_LIMIT));
+    const auto actual=restore_wire(w,parent,w.owner); // full existing native and ledger validation first
+    const auto& owner=actual.owner;const auto& s=owner.state();const auto& q=s.curiosity;
+    require(w.records.empty()&&!owner.active()&&owner.current_slot()==0&&owner.seen_arrivals()==0&&s.bindings.size()==2&&
+        q.enabled&&q.renewable&&q.total_granted==1&&!q.spent&&q.remaining==1&&!q.serial&&!q.observation&&q.pending_id.empty()&&q.pending_phrase.empty()&&
+        !s.activity.operations&&!s.autobiography.serial&&q.needs.empty(),"BRIDGE-02 resource-negative copy requires genuine unused-grant S1 shape");
+    // These are existing envelopes, not an alternative load or writable
+    // owner representation. The validated S1 has no source/effect records.
+    constexpr std::size_t nested_header=48;
+    const auto envelope=[](const Bytes& bytes,std::string_view tag,unsigned schema){
+        require(tag.size()==8&&bytes.size()>=nested_header&&std::equal(tag.begin(),tag.end(),bytes.begin()),"BRIDGE-02 resource-negative nested magic");
+        Reader h{bytes,8};require(h.u32()==schema&&h.u32()==bytes.size()-nested_header,"BRIDGE-02 resource-negative nested schema/length");
+        const Bytes body(bytes.begin()+nested_header,bytes.end());const auto hash=digest(body);
+        require(std::equal(hash.begin(),hash.end(),bytes.begin()+16),"BRIDGE-02 resource-negative nested source hash");
+    };
+    const auto rehash=[](Bytes& bytes){const Bytes body(bytes.begin()+nested_header,bytes.end());const auto hash=digest(body);std::copy(hash.begin(),hash.end(),bytes.begin()+16);};
+    envelope(w.native,"GMCAND1\n",1);
+    Reader c{w.native,nested_header};require(c.u8()==1&&c.u8()==0&&c.str(4)==owner.identity()&&c.str(128)==owner.display_name(),"BRIDGE-02 resource-negative native owner prefix");
+    auto native=c.blob();const auto native_offset=c.at-native.size();
+    envelope(native,"FM17CP6\n",6);
+    Reader n{native,nested_header};require(n.str(4)==owner.identity()&&!n.u32()&&!n.u32()&&!n.u8(),"BRIDGE-02 resource-negative effectless prefix");
+    require(n.u32()==s.bindings.size(),"BRIDGE-02 resource-negative binding count");
+    for(const auto& b:s.bindings){
+        require(n.str(256)==b.phrase&&n.u8()==static_cast<unsigned>(b.op)&&n.u32()==b.uses&&n.u32()==b.successes&&n.u32()==b.unresolved&&
+            n.u8()==static_cast<unsigned>(b.protected_binding)&&n.u32()==b.last_used,"BRIDGE-02 resource-negative verified binding prefix");
+    }
+    require(!n.u32()&&!n.u32()&&n.str(64).empty()&&n.str(64).empty()&&!n.u32()&&!n.u8()&&!n.u8()&&n.str(2048).empty(),"BRIDGE-02 resource-negative no source or goal prefix");
+    require(n.u8()==1&&n.u32()==1&&!n.u32()&&!n.u32()&&!n.u32()&&n.u8()==1,"BRIDGE-02 resource-negative exact existing resource prefix");
+    const auto grant_offset=n.at;require(n.u32()==1,"BRIDGE-02 resource-negative original grant not one");
+    // The only semantic field changed: G=0, S=0, A=1 is inconsistent.
+    // Preserve every other byte of the existing payload and rehash all layers.
+    std::fill_n(native.begin()+static_cast<std::ptrdiff_t>(grant_offset),4,0);
+    rehash(native);std::copy(native.begin(),native.end(),w.native.begin()+static_cast<std::ptrdiff_t>(native_offset));rehash(w.native);
+    atomic_write(dst,pack(w),false,false);
+}
 }

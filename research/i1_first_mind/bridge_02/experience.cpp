@@ -159,15 +159,33 @@ Ledger Ledger::restore(const nc32::Owner& o,compose_01::Learner& blank,const std
     // order); a slot is spent+rank(attempted IDs <= that arrival ID).
     const bool bootstrap=records.empty()&&!q.total_granted&&!q.spent&&!q.remaining&&!q.serial&&
         q.pending_id.empty()&&q.pending_phrase.empty()&&!s.activity.operations&&!correction_count(o);
-    require(!o.active()&&epoch_token(o.context())&&o.queue().empty()&&(bootstrap||paid_profile(o))&&
+    // Empty typed evidence may persist lawful native life without a paid
+    // answer. This never admits a demo/correction or gives skill authority.
+    // Retain the existing strict paid-answer path, including empty answered
+    // histories, and require actual retained settlement for declined/expired.
+    bool closed_life=false;
+    if(records.empty()&&q.renewable&&q.enabled&&q.total_granted==1&&q.spent<=1&&
+       q.remaining==1-q.spent&&q.serial==q.spent&&s.activity.operations==q.spent&&
+       q.pending_id.empty()&&q.pending_phrase.empty()&&!hist.dropped&&!correction_count(o)){
+        const fm17::LearningSummary* request=nullptr;unsigned requests=0;
+        for(const auto& a:hist.summaries)if(a.action=="REQUEST_TEACHING"){++requests;request=&a;}
+        if(!q.spent)closed_life=!requests;
+        else if(requests==1&&request->cost==1&&!request->question_id.empty()&&request->old_op.empty()&&request->new_op.empty()&&
+                (request->response=="decline"||request->response=="expired")){
+            const auto expected=request->response=="decline"?"declined":"expired";
+            closed_life=std::any_of(q.needs.begin(),q.needs.end(),[&](const auto& n){return n.phrase==request->phrase&&n.state==expected;})&&
+                std::none_of(s.bindings.begin(),s.bindings.end(),[&](const auto& b){return b.phrase==request->phrase;});
+        }
+    }
+    require(!o.active()&&epoch_token(o.context())&&o.queue().empty()&&(bootstrap||closed_life||paid_profile(o))&&
         o.known_mask()==(o.attempted_mask()|o.expired_mask())&&s.last_reason.empty()&&s.belief.inspected().empty(),
-        "BRIDGE-02 snapshot outside closed bootstrap or paid-history passive-work scope");
+        "BRIDGE-02 snapshot outside closed lawful native-life or paid-history passive-work scope");
     require(records.size()<=capacity&&s.bindings.size()<=3&&std::uint64_t(s.bindings.size())+records.size()+boundaries==generation&&
         ((boundaries==0&&epoch_generation==0)||(boundaries>0&&epoch_generation>=boundaries&&epoch_generation<=generation)),"BRIDGE-02 invalid generation/boundary accounting");
     require(blank.candidate_mask()==0x0fff&&blank.demonstration_count()==0,"BRIDGE-02 reconstruction must begin at finite prior");
-    // Unpaid no-record bootstrap cannot acquire any compound authority.
+    // No-record native-only state cannot acquire any compound authority.
     // The native closed state is already verified by Owner and its codec.
-    if(bootstrap){out.boundaries_=boundaries;out.epoch_generation_=epoch_generation;return out;}
+    if(bootstrap||closed_life){out.boundaries_=boundaries;out.epoch_generation_=epoch_generation;return out;}
     auto learner=blank;
     std::array<fm17::Op,fm17::MAX_BINDINGS> mappings{};
     for(std::size_t j=0;j<s.bindings.size();++j){require(passive(s.bindings[j].op),"BRIDGE-02 forbidden binding");mappings[j]=s.bindings[j].op;}

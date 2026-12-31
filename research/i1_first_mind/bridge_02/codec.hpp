@@ -18,4 +18,7 @@ Restored load(const std::filesystem::path&,const std::string& expected_owner,con
 // Isolated control only: preserve nested actual native bytes and all source
 // evidence except a first demo work-ID reassigned to a prior unknown hole.
 void negative_copy(const std::filesystem::path& src,const std::filesystem::path& dst);
+// Isolated test: real saved unused grant, then deliberately inconsistent
+// total_granted=0 with remaining=1, all envelope hashes recomputed.
+void negative_resource_copy(const std::filesystem::path& src,const std::filesystem::path& dst);
 }

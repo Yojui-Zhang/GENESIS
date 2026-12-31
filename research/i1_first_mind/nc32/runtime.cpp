@@ -462,6 +462,13 @@ std::optional<CommandResult> Runtime::bridge_command(const std::vector<std::stri
         try{bridge_02::negative_copy(source,dest);}catch(const std::exception&){bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],"","","","",f[2],"rejected");return reject("bridge isolated negative copy rejected");}
         actual_commit=true;bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],"","","","",f[2],"accepted");return okay("isolated semantic-negative file copy written; source unchanged","已建立獨立語義不一致測試副本；原存檔未修改。");
     }
+    if(cmd=="test_negative_resource"){
+        require(test_mode&&!count_&&f.size()==3,"test_negative_resource requires an isolated empty test process and source/destination .bridge basenames");
+        const auto source=bridge_path(f[1],true),dest=bridge_path(f[2],false);require(!fs::exists(fs::symlink_status(dest)),"negative checkpoint copy must be new and distinct");
+        bridge_checkpoint_event("checkpoint_commit",command_id_,cmd,f[1],"","","","",f[2],"");
+        try{bridge_02::negative_resource_copy(source,dest);}catch(const std::exception&){bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],"","","","",f[2],"rejected");return reject("bridge isolated resource-inconsistent copy rejected");}
+        actual_commit=true;bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],"","","","",f[2],"accepted");return okay("isolated rehashed resource-inconsistent file written; source unchanged","已建立獨立的資源不一致測試副本並重算校驗；原存檔未修改。");
+    }
     if(cmd=="test_save_fail")return reject("bridge mode uses only test_partial_save, not native candidate save injection");
     if(cmd=="exit")return {};
     require(count_==1&&bool(bridge_),"create or open a bridge individual first");auto& o=selected();auto& x=*bridge_;auto& l=x.learner;
@@ -473,8 +480,10 @@ std::optional<CommandResult> Runtime::bridge_command(const std::vector<std::stri
         x.generation=generation+1;x.proposals={};x.proposal_count=0;actual_commit=true;validate();bridge_event("pause_receipt","pause",0,o.current_slot());field("old_context",prior);field("new_context",o.context());num("discarded_proposals",discarded);num("generation_before",generation);num("generation_after",x.generation);field("status","accepted");end();return okay("actual owner paused with new epoch; cleared live proposals, historical records unchanged","已暫停並更換當前權限時段；舊提案失效，歷史證據保持不變。");
     }
     if(cmd=="save"||cmd=="test_partial_save"){
-        const auto& q=o.state().curiosity;const bool bootstrap=!x.ledger.size()&&!q.total_granted&&!q.spent&&!q.remaining&&q.pending_id.empty()&&q.pending_phrase.empty();
-        require(f.size()==2&&(cmd=="save"||test_mode)&&!o.active()&&(bootstrap||paid_settled(o))&&o.queue().empty(),"bridge save requires explicitly paused closed blank/unpaid or settled paid owner and test permission if applicable");const auto p=bridge_path(f[1],false);
+        const auto& q=o.state().curiosity;const bool native_only=!x.ledger.size()&&q.pending_id.empty()&&q.pending_phrase.empty();
+        // Persistence admission is distinct from demo/confirm authority.
+        // Ledger::validate checks exact closed native history before writing.
+        require(f.size()==2&&(cmd=="save"||test_mode)&&!o.active()&&(native_only||paid_settled(o))&&o.queue().empty(),"bridge save requires explicitly paused closed native life or settled paid evidence and test permission if applicable");const auto p=bridge_path(f[1],false);
         bridge_checkpoint_event("checkpoint_commit",command_id_,cmd,f[1],o.identity(),"",o.identity(),o.context(),"","");
         try{bridge_02::save(p,o,l,x.ledger,x.generation,cmd=="test_partial_save");}catch(const std::exception&){bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],o.identity(),"",o.identity(),o.context(),"","rejected");return reject("bridge save rejected or injected partial write; prior state and valid file retained");}
         actual_commit=true;bridge_checkpoint_event("checkpoint_receipt",command_id_,cmd,f[1],o.identity(),"",o.identity(),o.context(),"","accepted");return okay(cmd=="save"?"actual bounded own bridge checkpoint saved":"unexpected partial save returned success; test did not pass",cmd=="save"?"實際橋接個體與學習證據已儲存；沒有額外活動。":"部分寫入測試未拒絕，須視為異常。");
