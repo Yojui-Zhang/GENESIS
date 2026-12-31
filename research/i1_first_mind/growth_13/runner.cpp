@@ -85,7 +85,7 @@ void lessons(Log&log,Slots&slots,Flags&f,int j){
         if(issue){z.sent=true;z.index=int(lines.size());int id=z.index+1+16*j;lines.push_back({id,m.word,m.near,z.req.scene});issuers.push_back(i);}
         log.row("request",",\"owner\":",m.owner,",\"world\":",z.req.world,",\"stage_live\":",j?4:1,",\"public_id\":",z.sent?lines.back().id:0,",\"word\":\"",m.word,"\",\"step\":",z.req.step,",\"cost\":",z.req.cost,",\"hash\":\"",z.req.observation,"\",\"scene\":",scene(z.req.scene));
     }
-    auto points=exchange(log,lines);
+    auto points=eval11::exchange(log,lines);
     if(!f.foreign&&issuers.size()>=2){auto&a=slots[issuers[0]],&b=slots[issuers[1]];auto fp=a.x->knowledge().fingerprint();bool reject=rejects([&](){a.x->reply({b.req,points[b.index]});});ctrl(log,"foreign_teacher",a.m->owner,reject&&a.x->knowledge().fingerprint()==fp);f.foreign=true;}
     for(auto&z:slots){
         auto&x=*z.x;auto&m=*z.m;auto&c=x.carry();int answer=z.sent?points[z.index]:0;
