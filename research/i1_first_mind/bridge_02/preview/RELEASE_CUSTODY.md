@@ -1,0 +1,1 @@
+Primary v6.8 accepted exact previously-tested binary and package; actual compilation evidence originals/compile.time and binary hash, platform metadata in package gathered at packaging only. No rebuild, native execution or actual state in package.
