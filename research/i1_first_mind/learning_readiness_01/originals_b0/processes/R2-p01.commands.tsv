@@ -1,0 +1,13 @@
+create	A	readiness-R2	X	Y	Z
+teach	回想我的實際學習紀錄	RECALL
+teach	說明我現在的實際理由	EXPLAIN
+teach	顯示我的目前狀態	STATUS
+resume
+submit	這個問題尚未學會
+grant
+run	1
+answer	A:readiness-R2:1	STATUS
+submit	顯示我的目前狀態
+run	1
+inspect
+exit
