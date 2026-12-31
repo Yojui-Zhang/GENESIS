@@ -1,0 +1,3 @@
+Packaging platform: Linux x86_64
+Installed compiler (packaging only): g++ (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+Actual STATE-CONTINUITY-01 tested build: -DGENESIS_BRIDGE_02 -std=c++17 -Wall -Wextra -Werror -O2 -lcrypto; no rebuild for this package.
