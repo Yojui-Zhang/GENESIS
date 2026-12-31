@@ -1,0 +1,18 @@
+create	A	C01-EXP-CTL-BLANK	CEare5j7XurGB4Y0	rALkQRul3lUSxouo	yHlTJ7O65K7pE24t
+teach	An amber leaf floats across the pond.	STATUS
+teach	The wooden bridge spans a narrow brook.	RECALL
+teach	The quiet garden holds a clay jar.	EXPLAIN
+resume
+recall	A
+recall	A
+explain	A
+explain	A
+recall	A	8
+work	The wooden bridge spans a narrow brook.
+work	The quiet garden holds a clay jar.
+recall	A
+recall	A
+explain	A
+explain	A
+inspect
+exit

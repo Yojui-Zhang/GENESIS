@@ -1,0 +1,38 @@
+create	A	eff4a0d09e787d81b505d96b79beda7-8	G1RTsVzyvXcPrP3j	RctMRGBsIlVhZr5a	Uds30L87wAgDDjnD
+teach	Copper rain marks the window.	STATUS
+teach	A red kite drifts above the meadow.	RECALL
+teach	A silver moth circles the porch.	EXPLAIN
+resume
+work	A red kite drifts above the meadow.
+work	A silver moth circles the porch.
+recall	A
+explain	A
+demo	G1RTsVzyvXcPrP3j	Uds30L87wAgDDjnD	A red kite drifts above the meadow.	A silver moth circles the porch.
+recall	A	1
+explain	A
+demo	RctMRGBsIlVhZr5a	Uds30L87wAgDDjnD	A red kite drifts above the meadow.	Copper rain marks the window.
+recall	A	2
+explain	A
+demo	G1RTsVzyvXcPrP3j	RctMRGBsIlVhZr5a	Copper rain marks the window.	A silver moth circles the porch.
+recall	A	3
+explain	A
+work	A red kite drifts above the meadow.
+work	A silver moth circles the porch.
+recall	A
+recall	A
+explain	A
+explain	A
+recall	A	1
+propose	RctMRGBsIlVhZr5a	G1RTsVzyvXcPrP3j
+correct	A silver moth circles the porch.	STATUS
+recall	A	4
+recall	A	1
+recall	A
+recall	A
+explain	A
+explain	A
+confirm	P1
+propose	RctMRGBsIlVhZr5a	G1RTsVzyvXcPrP3j
+work	A red kite drifts above the meadow.
+inspect
+exit

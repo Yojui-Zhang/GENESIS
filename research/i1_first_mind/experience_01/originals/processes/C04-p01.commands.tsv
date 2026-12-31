@@ -1,0 +1,23 @@
+create	A	e2fa02e74455652ec59addf93ef42ca-4	BFgARGEgnWXO4kZf	jFr50QOjnWSivGZi	oOv4gU1TkIaVZhNr
+teach	Distant bells echo above the hillside.	STATUS
+teach	A warm ember glows inside the hearth.	RECALL
+teach	A blue ribbon lies beneath a book.	EXPLAIN
+resume
+work	A warm ember glows inside the hearth.
+work	A blue ribbon lies beneath a book.
+recall	A
+explain	A
+demo	BFgARGEgnWXO4kZf	oOv4gU1TkIaVZhNr	A blue ribbon lies beneath a book.	A warm ember glows inside the hearth.
+recall	A	1
+explain	A
+propose	BFgARGEgnWXO4kZf	jFr50QOjnWSivGZi
+propose	oOv4gU1TkIaVZhNr	BFgARGEgnWXO4kZf
+work	A warm ember glows inside the hearth.
+work	A blue ribbon lies beneath a book.
+recall	A
+recall	A
+explain	A
+explain	A
+recall	A	1
+inspect
+exit

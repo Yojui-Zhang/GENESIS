@@ -1,0 +1,27 @@
+create	B	eb99205f202e70db7617a8bc505c6ba-2	v92UBG8bAlLysmP6	pg8aKZgBU4Wj1woO	TtjP38IkfPCOwS5e
+teach	The cellar door has a round handle.	STATUS
+teach	Soft wool covers the cedar bench.	RECALL
+teach	The orchard gate opens toward dusk.	EXPLAIN
+resume
+work	Soft wool covers the cedar bench.
+work	The orchard gate opens toward dusk.
+recall	B
+explain	B
+demo	pg8aKZgBU4Wj1woO	TtjP38IkfPCOwS5e	The cellar door has a round handle.	The orchard gate opens toward dusk.
+recall	B	1
+explain	B
+demo	v92UBG8bAlLysmP6	pg8aKZgBU4Wj1woO	Soft wool covers the cedar bench.	The cellar door has a round handle.
+recall	B	2
+explain	B
+demo	v92UBG8bAlLysmP6	TtjP38IkfPCOwS5e	Soft wool covers the cedar bench.	The orchard gate opens toward dusk.
+recall	B	3
+explain	B
+work	Soft wool covers the cedar bench.
+work	The orchard gate opens toward dusk.
+recall	B
+recall	B
+explain	B
+explain	B
+recall	B	1
+inspect
+exit

@@ -1,0 +1,25 @@
+create	test	ecafdb4954dd8c55ebaa1143c636625-7	l0MYXaGcv7TuIUxX	E0Bhtstb79Ct1qFs	gSiTzskqXFqtxwn8
+teach	The old clock sits next to a candle.	STATUS
+teach	A small shell catches the afternoon light.	RECALL
+teach	A brass key lies on the linen mat.	EXPLAIN
+resume
+work	A small shell catches the afternoon light.
+work	A brass key lies on the linen mat.
+recall	test
+explain	test
+demo	l0MYXaGcv7TuIUxX	E0Bhtstb79Ct1qFs	A small shell catches the afternoon light.	A brass key lies on the linen mat.
+recall	test	1
+explain	test
+demo	l0MYXaGcv7TuIUxX	E0Bhtstb79Ct1qFs	A brass key lies on the linen mat.	A small shell catches the afternoon light.
+recall	test	2
+explain	test
+propose	l0MYXaGcv7TuIUxX	gSiTzskqXFqtxwn8
+work	A small shell catches the afternoon light.
+work	A brass key lies on the linen mat.
+recall	test
+recall	test
+explain	test
+explain	test
+recall	test	1
+inspect
+exit

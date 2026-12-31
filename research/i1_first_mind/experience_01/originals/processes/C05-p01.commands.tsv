@@ -1,0 +1,27 @@
+create	B	e52bcbf8efbc2b3a7603142cb2de865-5	H6TGcXWcG0g1ADxq	VIoALuWdS1V3Wbrv	YgrQUln9omf97fh9
+teach	A white pebble rests on the ledge.	STATUS
+teach	The empty basket stands by the steps.	RECALL
+teach	The pale lantern rests beside a bowl.	EXPLAIN
+resume
+work	The empty basket stands by the steps.
+work	The pale lantern rests beside a bowl.
+recall	B
+explain	B
+demo	H6TGcXWcG0g1ADxq	VIoALuWdS1V3Wbrv	A white pebble rests on the ledge.	The empty basket stands by the steps.
+recall	B	1
+explain	B
+demo	VIoALuWdS1V3Wbrv	YgrQUln9omf97fh9	The empty basket stands by the steps.	The pale lantern rests beside a bowl.
+recall	B	2
+explain	B
+demo	H6TGcXWcG0g1ADxq	YgrQUln9omf97fh9	A white pebble rests on the ledge.	The pale lantern rests beside a bowl.
+recall	B	3
+explain	B
+work	The empty basket stands by the steps.
+work	The pale lantern rests beside a bowl.
+recall	B
+recall	B
+explain	B
+explain	B
+recall	B	1
+inspect
+exit

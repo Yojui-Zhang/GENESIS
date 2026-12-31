@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/genesis-experience-01-20261231/research/i1_first_mind/experience_01/grade.py", line 59, in <module>
+    ck('normal formal owner recalls actual admitted own history',any(x['query']=='RECALL' and x['status']=='CONFIRMED' and x['record'] is not None for x in q))
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/genesis-experience-01-20261231/research/i1_first_mind/experience_01/grade.py", line 59, in <genexpr>
+    ck('normal formal owner recalls actual admitted own history',any(x['query']=='RECALL' and x['status']=='CONFIRMED' and x['record'] is not None for x in q))
+                                                                     ~^^^^^^^^^
+TypeError: list indices must be integers or slices, not str

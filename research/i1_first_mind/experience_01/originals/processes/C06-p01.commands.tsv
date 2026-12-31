@@ -1,0 +1,27 @@
+create	B	e0d4eab4984ef525a56741eddb07997-6	H6TGcXWcG0g1ADxq	VIoALuWdS1V3Wbrv	YgrQUln9omf97fh9
+teach	Two sparrows wait beside the fence.	STATUS
+teach	Three small stones border the path.	RECALL
+teach	The moon lights a winding trail.	EXPLAIN
+resume
+work	Three small stones border the path.
+work	The moon lights a winding trail.
+recall	B
+explain	B
+demo	H6TGcXWcG0g1ADxq	YgrQUln9omf97fh9	Two sparrows wait beside the fence.	The moon lights a winding trail.
+recall	B	1
+explain	B
+demo	H6TGcXWcG0g1ADxq	VIoALuWdS1V3Wbrv	Two sparrows wait beside the fence.	Three small stones border the path.
+recall	B	2
+explain	B
+demo	VIoALuWdS1V3Wbrv	YgrQUln9omf97fh9	Three small stones border the path.	The moon lights a winding trail.
+recall	B	3
+explain	B
+work	Three small stones border the path.
+work	The moon lights a winding trail.
+recall	B
+recall	B
+explain	B
+explain	B
+recall	B	1
+inspect
+exit

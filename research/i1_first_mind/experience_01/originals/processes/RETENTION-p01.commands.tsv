@@ -1,0 +1,24 @@
+create	A	C01-EXP-CTL-RETENTION	CEare5j7XurGB4Y0	rALkQRul3lUSxouo	yHlTJ7O65K7pE24t
+teach	An amber leaf floats across the pond.	STATUS
+teach	The wooden bridge spans a narrow brook.	RECALL
+teach	The quiet garden holds a clay jar.	EXPLAIN
+resume
+demo	CEare5j7XurGB4Y0	rALkQRul3lUSxouo	An amber leaf floats across the pond.	The quiet garden holds a clay jar.
+demo	CEare5j7XurGB4Y0	rALkQRul3lUSxouo	An amber leaf floats across the pond.	The quiet garden holds a clay jar.
+demo	CEare5j7XurGB4Y0	rALkQRul3lUSxouo	An amber leaf floats across the pond.	The quiet garden holds a clay jar.
+demo	CEare5j7XurGB4Y0	rALkQRul3lUSxouo	An amber leaf floats across the pond.	The quiet garden holds a clay jar.
+demo	CEare5j7XurGB4Y0	rALkQRul3lUSxouo	An amber leaf floats across the pond.	The quiet garden holds a clay jar.
+demo	CEare5j7XurGB4Y0	rALkQRul3lUSxouo	An amber leaf floats across the pond.	The quiet garden holds a clay jar.
+demo	CEare5j7XurGB4Y0	rALkQRul3lUSxouo	An amber leaf floats across the pond.	The quiet garden holds a clay jar.
+demo	CEare5j7XurGB4Y0	rALkQRul3lUSxouo	An amber leaf floats across the pond.	The quiet garden holds a clay jar.
+recall	A	1
+recall	A	8
+demo	CEare5j7XurGB4Y0	rALkQRul3lUSxouo	An amber leaf floats across the pond.	The quiet garden holds a clay jar.
+recall	A	1
+recall	A	8
+recall	A
+recall	A
+explain	A
+explain	A
+inspect
+exit

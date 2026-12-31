@@ -1,0 +1,23 @@
+create	test	e90f053e89e8a4b3c3153ea65378720-3	eA1H3bhXUc4z7xS7	MZDzgqW9BtchIeXS	ZFo3BOW2TnIl3rh5
+teach	A folded cloth shelters an empty cup.	STATUS
+teach	The north shelf carries a glass vase.	RECALL
+teach	A clear bead reflects the morning.	EXPLAIN
+resume
+work	The north shelf carries a glass vase.
+work	A clear bead reflects the morning.
+recall	test
+explain	test
+demo	MZDzgqW9BtchIeXS	ZFo3BOW2TnIl3rh5	A folded cloth shelters an empty cup.	The north shelf carries a glass vase.
+recall	test	1
+explain	test
+propose	eA1H3bhXUc4z7xS7	MZDzgqW9BtchIeXS
+propose	ZFo3BOW2TnIl3rh5	MZDzgqW9BtchIeXS
+work	The north shelf carries a glass vase.
+work	A clear bead reflects the morning.
+recall	test
+recall	test
+explain	test
+explain	test
+recall	test	1
+inspect
+exit
