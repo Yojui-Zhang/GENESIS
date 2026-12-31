@@ -1,6 +1,7 @@
 #pragma once
 #include "../nc32/controller.hpp"
 #include <array>
+#include <cstddef>
 #include <cstdint>
 #include <functional>
 #include <optional>
@@ -37,4 +38,35 @@ struct Execution {std::string status,reason;std::vector<NativeStep> actual;};
 // operator work/incomplete demo, count2 complete demo/confirmed proposal.
 bool can_execute(const nc32::Owner&,const RefSeq&,unsigned count) noexcept;
 Execution execute(nc32::Owner&,const RefSeq&,unsigned count,const NativeHooks&);
+
+// BRIDGE-01 research opt-in only. This ephemeral one-use consent is not
+// a native grant, persistent identity, learner, or new operation executor.
+// It binds the exact existing owner object and current observable stamp.
+class PaidHistoryPermit {
+public:
+    PaidHistoryPermit(const PaidHistoryPermit&)=delete;
+    PaidHistoryPermit& operator=(const PaidHistoryPermit&)=delete;
+    PaidHistoryPermit(PaidHistoryPermit&&) noexcept;
+    PaidHistoryPermit& operator=(PaidHistoryPermit&&)=delete;
+    bool used() const noexcept{return !stamp_.has_value();}
+private:
+    struct Stamp {
+        const nc32::Owner* owner=nullptr;
+        std::string identity,epoch;
+        RefSeq refs{};
+        std::array<std::string,2> phrases;
+        unsigned slot=0,arrivals=0,memory_clock=0,summary_serial=0,summary_dropped=0;
+        unsigned granted=0,spent=0,remaining=0,serial=0,observation=0,operations=0;
+        std::size_t binding_count=0;
+    };
+    explicit PaidHistoryPermit(Stamp);
+    std::optional<Stamp> stamp_;
+    friend std::optional<PaidHistoryPermit> authorize_paid_history(const nc32::Owner&,std::string_view,std::string_view,const RefSeq&);
+    friend Execution execute_paid_history(nc32::Owner&,PaidHistoryPermit&,const NativeHooks&);
+};
+// Explicit consent for exactly current RECALL then EXPLAIN. No native
+// mutation on issue/refusal. A valid permit is consumed before first
+// prospective arrival hook; later failure stops, never refunds/replays.
+std::optional<PaidHistoryPermit> authorize_paid_history(const nc32::Owner&,std::string_view expected_owner,std::string_view expected_epoch,const RefSeq&);
+Execution execute_paid_history(nc32::Owner&,PaidHistoryPermit&,const NativeHooks&);
 }
