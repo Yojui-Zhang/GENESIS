@@ -16,6 +16,21 @@ def audit_controls(records,controls,resolve,ck):
     def work(t,n):
         r=kind(t,'step_receipt');ck('exact actual work receipts and real expiry count',len(r)==len(kind(t,'decision_commit'))==len(kind(t,'observation_receipt'))==len(kind(t,'expiry_receipt'))==n and t[2]['steps']==n and all(x['op'] in ('STATUS','RECALL','EXPLAIN') for x in r));return r
     for name,c in controls.items():
+        # Independently audit every actual control command, not just driver PASS.
+        slot=0;valid_mask=0;prior=None;pid=None
+        for send,events,res in records[name]:
+            z=res['state'];native=[e for e in events if e['kind'] in ('arrival_commit','observation_receipt','decision_commit','step_receipt','expiry_receipt')]
+            ck('control actual single owner PID and native event count',pid is None or res['pid']==pid);pid=res['pid'];ck('no unaccounted control native primitive',len(native)==5*res['steps'] and (not res['steps'] or send[0] in ('demo','demo_partial','work')))
+            for i in range(res['steps']):
+                a,o,d,r,x=native[i*5:i*5+5];slot+=1
+                ck('actual control primitive decision/receipt/expiry chronology',[v['kind'] for v in (a,o,d,r,x)]==['arrival_commit','observation_receipt','decision_commit','step_receipt','expiry_receipt'] and all(v['owner']=='A' and v['context']=='C01-CTL-'+name and v['slot']==slot and v['part']==i+1 for v in (a,o,d,r,x)) and a['event_id']==o['event_id']==r['work_id']==slot and a['phrase']==o['phrase']==r['phrase'] and a['op']==o['op']==r['op'] and r['accepted'] and r['action']==d['action']=='WORK' and d['view']['work']['id']==slot and o['op'] in ('STATUS','RECALL','EXPLAIN') and o['known'] and x['expired']==[])
+                f=r['functional'];ck('real control passive receipt no external authority or false validity',f['operation']==r['op'] and f['status'] in ('accepted','unknown') and r['valid_work']==(f['status']=='accepted') and f['cost']==0 and not f['confirmed'] and not f['source_id'] and not f['handle'] and not r['learning']['question_id'] and o['native']['budget_before']==o['native']['budget_after']==0)
+                ck('control actual primitive from previous exact own admitted binding',prior is not None and any(b['index']==a['binding_index']==r['binding_index'] and b['phrase']==r['phrase'] and b['op']==r['op'] for b in prior['bindings']))
+                if r['valid_work']:valid_mask|=1<<(slot-1)
+            q=z['resource'];ck('actual all control snapshots capped no resource/effect/foreign state',z['owner']=='A' and z['context']=='C01-CTL-'+name and z['slot']==z['arrivals']==slot<=24 and z['memory_clock']==slot and z['known_mask']==z['attempted_mask']==(1<<slot)-1 and z['valid_mask']==valid_mask and z['expired_mask']==z['queue_count']==0 and q['total_granted']==q['spent']==q['remaining']==q['serial']==q['observation']==z['activity_operations']==z['experience_count']==z['belief_count']==z['sequence']==z['evidence_order']==0 and not q['pending_id'] and not z['native_pending_effect'] and not z['goal_active'] and z['total_own_bytes']==z['own_bytes']+z['additional_private_bytes']<=32768 and z['additional_private_bytes']<=2048 and z['management_bytes']<=8192 and z['shared_bytes']<=2048)
+            if res['status']=='rejected':ck('all actual control refusals retain complete prior state',prior==z and res['steps']==0)
+            prior=z
+        ck('control expected actual native attempt denominator',slot=={'PARTIAL':2,'UNKNOWN_TOKEN':6,'INCOMPLETE':1,'CONTRADICTION':4,'STALE':6,'CAP':23,'UNSUPPORTED':0}[name])
         ck('control lives only in isolated actual scope',c['case_id']==name and c['scope']=='control' and name in records)
         setup=[resolve(x) for x in c['refs']['setup']];ck('actually empty independent control created and native teach/resume only',setup[0][0][0]=='create' and all(x[2]['status']=='accepted' and x[2]['steps']==0 for x in setup))
         exit=resolve(c['exit_ref']);ck('actual separate control exit',exit[0]==['exit'] and result(exit,'accepted',0))
