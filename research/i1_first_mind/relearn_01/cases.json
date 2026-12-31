@@ -1,0 +1,331 @@
+{
+  "seed": "3730f6335c3ca390fac66672151d462475b0e88fbc95c0f1d8c640736a77a142",
+  "cases": [
+    {
+      "id": "C01",
+      "owner": "A",
+      "epoch": "blind_E01_7d9df84c",
+      "tokens": [
+        "tda8a54e1",
+        "t1d350983",
+        "tdb27585b"
+      ],
+      "phrases": [
+        "lex 67606343",
+        "lex 75bdf888",
+        "lex f091e39a"
+      ],
+      "scenario": "mapping_change",
+      "old_mapping": [
+        "STATUS",
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "old_direction": "forward",
+      "new_mapping": [
+        "EXPLAIN",
+        "RECALL",
+        "STATUS"
+      ],
+      "new_direction": "forward",
+      "swap_ops": [
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "old_demo_order": [
+        "XZ",
+        "YZ"
+      ],
+      "new_demo_order": [
+        "YZ",
+        "XY"
+      ],
+      "held_pair": "YX"
+    },
+    {
+      "id": "C02",
+      "owner": "B",
+      "epoch": "blind_E02_8786c4a1",
+      "tokens": [
+        "tafcec12b",
+        "tbefddba3",
+        "td56d5a82"
+      ],
+      "phrases": [
+        "lex 65137398",
+        "lex b2ddd7c8",
+        "lex 3ff10e29"
+      ],
+      "scenario": "mapping_change",
+      "old_mapping": [
+        "RECALL",
+        "EXPLAIN",
+        "STATUS"
+      ],
+      "old_direction": "reverse",
+      "new_mapping": [
+        "RECALL",
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "new_direction": "reverse",
+      "swap_ops": [
+        "EXPLAIN",
+        "STATUS"
+      ],
+      "old_demo_order": [
+        "YZ",
+        "XZ"
+      ],
+      "new_demo_order": [
+        "YZ",
+        "XZ"
+      ],
+      "held_pair": "ZY"
+    },
+    {
+      "id": "C03",
+      "owner": "test",
+      "epoch": "blind_E03_208293bb",
+      "tokens": [
+        "t8bf43229",
+        "tf54d773d",
+        "tdbed05a9"
+      ],
+      "phrases": [
+        "lex 31b487a9",
+        "lex cc177cf0",
+        "lex dd0e8e93"
+      ],
+      "scenario": "direction_change",
+      "old_mapping": [
+        "RECALL",
+        "EXPLAIN",
+        "STATUS"
+      ],
+      "old_direction": "reverse",
+      "new_mapping": [
+        "RECALL",
+        "EXPLAIN",
+        "STATUS"
+      ],
+      "new_direction": "forward",
+      "swap_ops": [
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "old_demo_order": [
+        "XY",
+        "XZ"
+      ],
+      "new_demo_order": [
+        "YZ",
+        "XZ"
+      ],
+      "held_pair": "YX"
+    },
+    {
+      "id": "C04",
+      "owner": "B",
+      "epoch": "blind_E04_39d28abe",
+      "tokens": [
+        "tf484002f",
+        "t8f85892f",
+        "t14f09910"
+      ],
+      "phrases": [
+        "lex 399d1000",
+        "lex 7ae75b49",
+        "lex a518e697"
+      ],
+      "scenario": "direction_change",
+      "old_mapping": [
+        "EXPLAIN",
+        "RECALL",
+        "STATUS"
+      ],
+      "old_direction": "reverse",
+      "new_mapping": [
+        "EXPLAIN",
+        "RECALL",
+        "STATUS"
+      ],
+      "new_direction": "forward",
+      "swap_ops": [
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "old_demo_order": [
+        "YZ",
+        "XY"
+      ],
+      "new_demo_order": [
+        "XY",
+        "YZ"
+      ],
+      "held_pair": "YX"
+    },
+    {
+      "id": "C05",
+      "owner": "A",
+      "epoch": "blind_E05_09f1f829",
+      "tokens": [
+        "t61af40be",
+        "t74bf3f73",
+        "ta7e269c5"
+      ],
+      "phrases": [
+        "lex 0e86b6e6",
+        "lex 58a6f7d4",
+        "lex 61ec1e24"
+      ],
+      "scenario": "partial_new",
+      "old_mapping": [
+        "RECALL",
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "old_direction": "reverse",
+      "new_mapping": [
+        "STATUS",
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "new_direction": "forward",
+      "swap_ops": [
+        "STATUS",
+        "RECALL"
+      ],
+      "old_demo_order": [
+        "YZ",
+        "XY"
+      ],
+      "new_demo_order": [
+        "YZ"
+      ],
+      "held_pair": "ZX"
+    },
+    {
+      "id": "C06",
+      "owner": "B",
+      "epoch": "blind_E06_8e892838",
+      "tokens": [
+        "tcc5a412b",
+        "te9b7f0b7",
+        "t25c038ae"
+      ],
+      "phrases": [
+        "lex ecbbcdaa",
+        "lex d598d3ce",
+        "lex de98e689"
+      ],
+      "scenario": "partial_new",
+      "old_mapping": [
+        "RECALL",
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "old_direction": "reverse",
+      "new_mapping": [
+        "STATUS",
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "new_direction": "forward",
+      "swap_ops": [
+        "EXPLAIN",
+        "STATUS"
+      ],
+      "old_demo_order": [
+        "YZ",
+        "XY"
+      ],
+      "new_demo_order": [
+        "XZ"
+      ],
+      "held_pair": "YX"
+    },
+    {
+      "id": "C07",
+      "owner": "test",
+      "epoch": "blind_E07_51d7bb27",
+      "tokens": [
+        "tcaea7f24",
+        "tcdac70b7",
+        "t1ba221d4"
+      ],
+      "phrases": [
+        "lex ea140bbe",
+        "lex d342f88a",
+        "lex 48a6d27c"
+      ],
+      "scenario": "contradictory_new",
+      "old_mapping": [
+        "RECALL",
+        "EXPLAIN",
+        "STATUS"
+      ],
+      "old_direction": "reverse",
+      "new_mapping": [
+        "STATUS",
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "new_direction": "reverse",
+      "swap_ops": [
+        "STATUS",
+        "RECALL"
+      ],
+      "old_demo_order": [
+        "YZ",
+        "XY"
+      ],
+      "new_demo_order": [
+        "YZ",
+        "YZ"
+      ],
+      "held_pair": "ZX"
+    },
+    {
+      "id": "C08",
+      "owner": "A",
+      "epoch": "blind_E08_42d9adf4",
+      "tokens": [
+        "ta68e8540",
+        "tfb057a9f",
+        "tc4259fff"
+      ],
+      "phrases": [
+        "lex a1f1f553",
+        "lex f6298836",
+        "lex 7b2da829"
+      ],
+      "scenario": "contradictory_new",
+      "old_mapping": [
+        "STATUS",
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "old_direction": "reverse",
+      "new_mapping": [
+        "STATUS",
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "new_direction": "reverse",
+      "swap_ops": [
+        "EXPLAIN",
+        "STATUS"
+      ],
+      "old_demo_order": [
+        "XZ",
+        "YZ"
+      ],
+      "new_demo_order": [
+        "XZ",
+        "XZ"
+      ],
+      "held_pair": "ZX"
+    }
+  ]
+}
