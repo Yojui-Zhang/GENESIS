@@ -1,0 +1,4 @@
+{"kind":"checkpoint_commit","command_id":1,"pid":1285267,"operation":"test_negative_resource","name":"source.bridge","requested_owner":"","fresh_epoch":"","owner":"","context":"","destination":"bad.bridge"}
+{"kind":"checkpoint_receipt","command_id":1,"pid":1285267,"operation":"test_negative_resource","name":"source.bridge","requested_owner":"","fresh_epoch":"","owner":"","context":"","destination":"bad.bridge","status":"accepted"}
+{"kind":"result","command_id":1,"pid":1285267,"command":"test_negative_resource","status":"accepted","reason":"isolated rehashed resource-inconsistent file written; source unchanged","reason_zh":"已建立獨立的資源不一致測試副本並重算校驗；原存檔未修改。","steps":0,"display":null,"state":null}
+{"kind":"result","command_id":2,"pid":1285267,"command":"exit","status":"accepted","reason":"explicit exit; no implicit save, activity or automatic answer","reason_zh":"已結束；不會自動儲存、執行或回覆詢問。","steps":0,"display":null,"state":null}

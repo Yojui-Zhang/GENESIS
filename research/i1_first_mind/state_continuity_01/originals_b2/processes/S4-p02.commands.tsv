@@ -1,0 +1,5 @@
+open	mind.bridge	A	continuity-S4-fresh
+answer	A:continuity-S4-origin:1	STATUS
+grant
+inspect
+exit

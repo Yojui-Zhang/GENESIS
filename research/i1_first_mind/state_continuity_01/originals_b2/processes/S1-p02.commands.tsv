@@ -1,0 +1,10 @@
+open	mind.bridge	A	continuity-S1-fresh
+resume
+submit	顯示我的目前狀態
+run	1
+answer	A:continuity-S1-fresh:1	STATUS
+submit	顯示我的目前狀態
+run	1
+grant
+inspect
+exit

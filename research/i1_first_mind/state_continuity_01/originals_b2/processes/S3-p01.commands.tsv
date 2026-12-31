@@ -1,0 +1,10 @@
+create	A	continuity-S3-origin	X	Y	Z
+teach	顯示我的目前狀態	STATUS
+resume
+submit	這個問題尚未學會
+grant
+run	1
+decline	A:continuity-S3-origin:1
+pause	continuity-S3-paused
+save	mind.bridge
+exit

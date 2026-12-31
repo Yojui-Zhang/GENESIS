@@ -1,0 +1,8 @@
+open	mind.bridge	A	continuity-S2-fresh
+resume
+run	1
+submit	顯示我的目前狀態
+run	1
+grant
+inspect
+exit

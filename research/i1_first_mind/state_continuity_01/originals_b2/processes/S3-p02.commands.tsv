@@ -1,0 +1,8 @@
+open	mind.bridge	A	continuity-S3-fresh
+resume
+submit	這個問題尚未學會
+run	1
+submit	顯示我的目前狀態
+run	1
+inspect
+exit
