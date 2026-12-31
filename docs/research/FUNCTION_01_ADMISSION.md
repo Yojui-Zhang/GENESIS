@@ -1,0 +1,17 @@
+# FUNCTION-01 Stage A source admission — STOP
+
+Primary v7.2/v7.3 actual completed turn01a2cac8-75c1-7483-9b61-7473176a482e; fixed base0d99aba306011032dd5e60bea6394aabdce7aa15. Three independent bounded read-only Git-object reviews, no merge execution, candidate, scoring, data manufacture, source-program execution or network fetch. User's new guided-development priority retains this already-started source review only.
+
+**INSUFFICIENT_GROUNDED_FUNCTION_SOURCE.** Actual existing merge history is insufficient. Stage B NOT RUN/HOLD. Do not create extra merge conflicts or split dependent paths to reach count. Historical results are not verified semantic ground truth.
+
+## 01 — Actual source census
+Across 375 existing local origin project refs (main1, dot354, console17, r16 namespace3) and fixed HEAD, 17 unique actual merge commits, 15 two-parent, 2 octopus (4 and11 parents, not independent pairs); one two-parent merge has ancestor parent (4bd2543c), leaving 14 genuine divergent unique-common-base integrations. 13/14 left/base and right/base changed path sets disjoint. Sole overlap d412d66334cdf8b6f93255e31b5451e936cc3e5a, common base9ebb52cb2aa3, four document paths HANDOFF.md, PROJECT_PLAN.md, docs/R14/README.md, docs/R14/RETURN.md. No overlapping core native/genesis_lite/scripts/tests source. Even entire merges as independent yield <=14 (<30), one overlapping family (<5), no two held families. No private/local unverified refs or source content needed.
+
+## 02 — Actual operation/source and observer limits
+Independent census confirms 17 historical merges, 15 two-parent and one overlap family. That only overlapping integration commit (parents8d5d46f2 and51d33b71) resolved the same four distinct existing blobs to exactly RIGHT. Commit description sync main research plan into public branch, frozen evidence retained. Actual conflict at line/semantic level not established; the selected historical result may reflect hidden operator policy or additional decisions, not correctness. No well-founded preserve-both versus choose-side labels; no proven headroom. A legal future actor would receive only common base/left/right, no merged output or future metadata; prospective choice before actual bounded isolated operation, exact output hash and retained independent hunks, explicit abstention means no write. Do not label historical chosen side automatically correct.
+
+## 03 — Strong mature baseline
+Fixed exact HEAD ancestry includes 10 actual two-parent merges with unique common base, zero overlapping changed paths; main ancestry included one only. NC30/31/32 lane integrations were disjoint paths and tightly linked work packages, not independent held samples. Disjoint changes already handled by ordinary deterministic three-way merge without learned decision; conservative explicit conflict stop for unresolved cases. Actual same-base overlapping historical data too sparse to demonstrate new functional learning or family generalization. No candidate/raw corpus generated.
+
+## Final decision
+Stop this source family. No second search or synthetic conflict padding. No architecture change, learner, training, merge operation, main/HOLD/private Genesis-01. Return to primary GROWTH-01 (find a different real consequential functional source with genuine teacher-independent learning headroom). This source-negative result does not deny possibility of guided developmental learning.
