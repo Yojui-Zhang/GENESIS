@@ -1,0 +1,6 @@
+open	prior.continuity	A
+recall	A	1
+recall	A
+explain	A
+inspect
+exit

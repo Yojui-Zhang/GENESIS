@@ -1,0 +1,12 @@
+open	cut1.continuity	B
+recall	B	1
+recall	B
+explain	B
+resume
+propose	t90da5871a0	t294cc61670
+confirm	P6:ede5d99a5e9:1
+recall	B	1
+recall	B
+explain	B
+inspect
+exit

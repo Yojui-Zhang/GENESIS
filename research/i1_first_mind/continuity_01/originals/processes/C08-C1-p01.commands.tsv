@@ -1,0 +1,20 @@
+create	A	ea9ed86194c	t4f9c0506d6	t5c1a10601c	t182febe63c
+teach	Brisk arch.	STATUS
+teach	Faint harbor.	RECALL
+teach	Even beacon.	EXPLAIN
+resume
+recall	A
+explain	A
+demo	t4f9c0506d6	t5c1a10601c	Brisk arch.	Faint harbor.
+recall	A	1
+explain	A
+propose	t5c1a10601c	t4f9c0506d6
+demo	t4f9c0506d6	t5c1a10601c	Faint harbor.	Brisk arch.
+recall	A	2
+explain	A
+recall	A	1
+recall	A
+explain	A
+pause	ea9ed86194c-cut1
+save	cut1.continuity
+exit

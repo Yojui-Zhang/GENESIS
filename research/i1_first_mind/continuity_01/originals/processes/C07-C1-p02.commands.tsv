@@ -1,0 +1,12 @@
+open	cut1.continuity	test
+recall	test	1
+recall	test
+explain	test
+resume
+propose	t73a315d31a	td6984ef100
+confirm	P4:eaf419a5f0d:1
+recall	test	1
+recall	test
+explain	test
+inspect
+exit

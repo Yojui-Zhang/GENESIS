@@ -1,0 +1,21 @@
+open	cut1.continuity	A
+recall	A	1
+recall	A
+explain	A
+resume
+propose	tf02d8f0ec3	t7b7891f989
+propose	tf02d8f0ec3	t0826301fb5
+confirm	P4:e8ea4d2d08a:1
+demo	tf02d8f0ec3	t7b7891f989	Calm jetty.	Hollow beacon.
+recall	A	2
+explain	A
+demo	t0826301fb5	t7b7891f989	Calm jetty.	Opal elm.
+recall	A	3
+explain	A
+propose	tf02d8f0ec3	t0826301fb5
+recall	A	1
+recall	A
+explain	A
+pause	e8ea4d2d08a-cut2
+save	cut2.continuity
+exit

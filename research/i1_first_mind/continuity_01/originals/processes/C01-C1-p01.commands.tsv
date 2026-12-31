@@ -1,0 +1,23 @@
+create	A	e40395fae00	t4f91dc1fc1	tbe5a565d33	t1d486e37cf
+teach	Gentle harbor.	STATUS
+teach	Lunar beacon.	RECALL
+teach	Mellow arch.	EXPLAIN
+resume
+recall	A
+explain	A
+demo	t4f91dc1fc1	t1d486e37cf	Mellow arch.	Gentle harbor.
+recall	A	1
+explain	A
+demo	tbe5a565d33	t1d486e37cf	Mellow arch.	Lunar beacon.
+recall	A	2
+explain	A
+demo	t4f91dc1fc1	tbe5a565d33	Lunar beacon.	Gentle harbor.
+recall	A	3
+explain	A
+propose	tbe5a565d33	t4f91dc1fc1
+recall	A	1
+recall	A
+explain	A
+pause	e40395fae00-cut1
+save	cut1.continuity
+exit

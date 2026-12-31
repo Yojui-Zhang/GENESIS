@@ -1,0 +1,36 @@
+create	B	e858593ec0a	tb557e156f3	t32eee2bdef	t21e5998c5c
+teach	Amber kite.	STATUS
+teach	Jade arch.	RECALL
+teach	Faint meadow.	EXPLAIN
+resume
+recall	B
+explain	B
+demo	tb557e156f3	t32eee2bdef	Amber kite.	Faint meadow.
+recall	B	1
+explain	B
+demo	tb557e156f3	t21e5998c5c	Amber kite.	Jade arch.
+recall	B	2
+explain	B
+demo	t32eee2bdef	t21e5998c5c	Faint meadow.	Jade arch.
+recall	B	3
+explain	B
+propose	t32eee2bdef	tb557e156f3
+correct	Faint meadow.	STATUS
+recall	B	1
+recall	B
+explain	B
+recall	B	1
+recall	B
+explain	B
+pause	e858593ec0a-cut1
+recall	B	1
+recall	B
+explain	B
+resume
+propose	t32eee2bdef	tb557e156f3
+confirm	P6:e858593ec0a:1
+recall	B	1
+recall	B
+explain	B
+inspect
+exit

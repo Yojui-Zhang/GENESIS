@@ -1,0 +1,18 @@
+create	B	e490aa21c03	t55efb0bacb	t735ed1f186	t9235b6410f
+teach	Distant orchard.	STATUS
+teach	Amber lantern.	RECALL
+teach	Even orchard.	EXPLAIN
+resume
+recall	B
+explain	B
+demo	t735ed1f186	t9235b6410f	Amber lantern.	Even orchard.
+recall	B	1
+explain	B
+propose	t55efb0bacb	t735ed1f186
+propose	t9235b6410f	t735ed1f186
+recall	B	1
+recall	B
+explain	B
+pause	e490aa21c03-cut1
+save	cut1.continuity
+exit

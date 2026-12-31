@@ -1,0 +1,36 @@
+create	B	ede5d99a5e9	t294cc61670	t90da5871a0	t6cdedf4af7
+teach	Amber cairn.	STATUS
+teach	Plain lantern.	RECALL
+teach	Kind beacon.	EXPLAIN
+resume
+recall	B
+explain	B
+demo	t294cc61670	t90da5871a0	Plain lantern.	Amber cairn.
+recall	B	1
+explain	B
+demo	t294cc61670	t6cdedf4af7	Plain lantern.	Kind beacon.
+recall	B	2
+explain	B
+demo	t90da5871a0	t6cdedf4af7	Amber cairn.	Kind beacon.
+recall	B	3
+explain	B
+propose	t90da5871a0	t294cc61670
+correct	Amber cairn.	RECALL
+recall	B	1
+recall	B
+explain	B
+recall	B	1
+recall	B
+explain	B
+pause	ede5d99a5e9-cut1
+recall	B	1
+recall	B
+explain	B
+resume
+propose	t90da5871a0	t294cc61670
+confirm	P6:ede5d99a5e9:1
+recall	B	1
+recall	B
+explain	B
+inspect
+exit

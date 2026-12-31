@@ -1,0 +1,21 @@
+open	cut1.continuity	B
+recall	B	1
+recall	B
+explain	B
+resume
+propose	t55efb0bacb	t735ed1f186
+propose	t9235b6410f	t735ed1f186
+confirm	P4:e490aa21c03:1
+demo	t55efb0bacb	t9235b6410f	Amber lantern.	Distant orchard.
+recall	B	2
+explain	B
+demo	t55efb0bacb	t735ed1f186	Even orchard.	Distant orchard.
+recall	B	3
+explain	B
+propose	t735ed1f186	t55efb0bacb
+recall	B	1
+recall	B
+explain	B
+pause	e490aa21c03-cut2
+save	cut2.continuity
+exit

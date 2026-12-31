@@ -1,0 +1,13 @@
+open	cut1.continuity	test
+recall	test	1
+recall	test
+explain	test
+resume
+propose	td1ea94dcbf	tf2674b0dcd
+confirm	P6:e6771fb2587:1
+confirm	P7:e6771fb2587-cut1:1
+recall	test	1
+recall	test
+explain	test
+inspect
+exit

@@ -1,0 +1,13 @@
+open	cut1.continuity	A
+recall	A	1
+recall	A
+explain	A
+resume
+propose	tbe5a565d33	t4f91dc1fc1
+confirm	P6:e40395fae00:1
+confirm	P7:e40395fae00-cut1:1
+recall	A	1
+recall	A
+explain	A
+inspect
+exit

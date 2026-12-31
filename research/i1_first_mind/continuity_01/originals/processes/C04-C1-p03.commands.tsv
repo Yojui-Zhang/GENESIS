@@ -1,0 +1,14 @@
+open	cut2.continuity	A
+recall	A	1
+recall	A
+explain	A
+resume
+propose	tf02d8f0ec3	t0826301fb5
+confirm	P7:e8ea4d2d08a-cut1:2
+confirm	P5:e8ea4d2d08a-cut1:1
+confirm	P8:e8ea4d2d08a-cut2:1
+recall	A	1
+recall	A
+explain	A
+inspect
+exit

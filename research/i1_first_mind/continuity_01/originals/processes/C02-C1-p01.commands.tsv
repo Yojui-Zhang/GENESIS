@@ -1,0 +1,23 @@
+create	test	e6771fb2587	tf2674b0dcd	td1ea94dcbf	td4975c9d15
+teach	Kind fern.	STATUS
+teach	Ivory meadow.	RECALL
+teach	Calm meadow.	EXPLAIN
+resume
+recall	test
+explain	test
+demo	tf2674b0dcd	td4975c9d15	Ivory meadow.	Calm meadow.
+recall	test	1
+explain	test
+demo	td1ea94dcbf	td4975c9d15	Kind fern.	Calm meadow.
+recall	test	2
+explain	test
+demo	tf2674b0dcd	td1ea94dcbf	Ivory meadow.	Kind fern.
+recall	test	3
+explain	test
+propose	td1ea94dcbf	tf2674b0dcd
+recall	test	1
+recall	test
+explain	test
+pause	e6771fb2587-cut1
+save	cut1.continuity
+exit

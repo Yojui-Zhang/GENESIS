@@ -1,0 +1,20 @@
+create	test	eaf419a5f0d	td6984ef100	t73a315d31a	t0fd9abbc5d
+teach	Lunar island.	STATUS
+teach	Ivory kite.	RECALL
+teach	Even dune.	EXPLAIN
+resume
+recall	test
+explain	test
+demo	td6984ef100	t73a315d31a	Ivory kite.	Lunar island.
+recall	test	1
+explain	test
+propose	t73a315d31a	td6984ef100
+demo	td6984ef100	t73a315d31a	Lunar island.	Ivory kite.
+recall	test	2
+explain	test
+recall	test	1
+recall	test
+explain	test
+pause	eaf419a5f0d-cut1
+save	cut1.continuity
+exit

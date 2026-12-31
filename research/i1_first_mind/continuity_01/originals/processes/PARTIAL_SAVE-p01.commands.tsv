@@ -1,0 +1,17 @@
+create	A	C01-CONT-PARTIAL_SAVE	t4f91dc1fc1	tbe5a565d33	t1d486e37cf
+teach	Gentle harbor.	STATUS
+teach	Lunar beacon.	RECALL
+teach	Mellow arch.	EXPLAIN
+resume
+demo	t4f91dc1fc1	tbe5a565d33	Lunar beacon.	Gentle harbor.
+recall	A	1
+explain	A
+pause	C01-CONT-PARTIAL_SAVE-cut1
+save	prior.continuity
+resume
+demo	tbe5a565d33	t1d486e37cf	Mellow arch.	Lunar beacon.
+recall	A	2
+explain	A
+pause	C01-CONT-PARTIAL_SAVE-cut2
+test_partial_save	prior.continuity
+exit

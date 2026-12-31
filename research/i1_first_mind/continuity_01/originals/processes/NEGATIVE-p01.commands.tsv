@@ -1,0 +1,25 @@
+create	A	C01-CONT-NEGATIVE	t4f91dc1fc1	tbe5a565d33	t1d486e37cf
+teach	Gentle harbor.	STATUS
+teach	Lunar beacon.	RECALL
+teach	Mellow arch.	EXPLAIN
+resume
+demo	t4f91dc1fc1	tbe5a565d33	Lunar beacon.	Gentle harbor.
+recall	A	1
+explain	A
+demo	tbe5a565d33	t1d486e37cf	Mellow arch.	Lunar beacon.
+recall	A	2
+explain	A
+demo	t4f91dc1fc1	t1d486e37cf	Mellow arch.	Gentle harbor.
+recall	A	3
+explain	A
+propose	tbe5a565d33	t4f91dc1fc1
+correct	Gentle harbor.	RECALL
+pause	C01-CONT-NEGATIVE-cut1
+save	good.continuity
+test_copy	good.continuity	N01.continuity	N01
+test_copy	good.continuity	N02.continuity	N02
+test_copy	good.continuity	N03.continuity	N03
+test_copy	good.continuity	N04.continuity	N04
+test_copy	good.continuity	N05.continuity	N05
+test_copy	good.continuity	N06.continuity	N06
+exit

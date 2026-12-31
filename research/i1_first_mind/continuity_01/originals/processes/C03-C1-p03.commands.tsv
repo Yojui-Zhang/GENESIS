@@ -1,0 +1,14 @@
+open	cut2.continuity	B
+recall	B	1
+recall	B
+explain	B
+resume
+propose	t735ed1f186	t55efb0bacb
+confirm	P7:e490aa21c03-cut1:2
+confirm	P5:e490aa21c03-cut1:1
+confirm	P8:e490aa21c03-cut2:1
+recall	B	1
+recall	B
+explain	B
+inspect
+exit

@@ -1,0 +1,14 @@
+open	N01.continuity	A
+open	N02.continuity	A
+open	N03.continuity	A
+open	N04.continuity	A
+open	N05.continuity	A
+open	N06.continuity	A
+open	good.continuity	B
+open	good.continuity	A
+recall	B	1
+recall	A	1
+explain	A
+test_copy	good.continuity	forbidden.continuity	N01
+inspect
+exit
