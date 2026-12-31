@@ -1,0 +1,219 @@
+{
+  "seed": "89f2783a58fa111bd5db64885fc017a82678b9b608af54ac2388c2066014d8c8",
+  "cases": [
+    {
+      "id": "C01",
+      "owner": "A",
+      "epoch": "e40395fae00",
+      "tokens": [
+        "t4f91dc1fc1",
+        "tbe5a565d33",
+        "t1d486e37cf"
+      ],
+      "phrases": [
+        "Gentle harbor.",
+        "Lunar beacon.",
+        "Mellow arch."
+      ],
+      "mapping": [
+        "STATUS",
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "direction": "reverse",
+      "scenario": "complete",
+      "demo_order": [
+        "XZ",
+        "YZ",
+        "XY"
+      ]
+    },
+    {
+      "id": "C02",
+      "owner": "test",
+      "epoch": "e6771fb2587",
+      "tokens": [
+        "tf2674b0dcd",
+        "td1ea94dcbf",
+        "td4975c9d15"
+      ],
+      "phrases": [
+        "Kind fern.",
+        "Ivory meadow.",
+        "Calm meadow."
+      ],
+      "mapping": [
+        "RECALL",
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "direction": "forward",
+      "scenario": "complete",
+      "demo_order": [
+        "XZ",
+        "YZ",
+        "XY"
+      ]
+    },
+    {
+      "id": "C03",
+      "owner": "B",
+      "epoch": "e490aa21c03",
+      "tokens": [
+        "t55efb0bacb",
+        "t735ed1f186",
+        "t9235b6410f"
+      ],
+      "phrases": [
+        "Distant orchard.",
+        "Amber lantern.",
+        "Even orchard."
+      ],
+      "mapping": [
+        "STATUS",
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "direction": "reverse",
+      "scenario": "partial",
+      "demo_order": [
+        "YZ",
+        "XZ",
+        "XY"
+      ]
+    },
+    {
+      "id": "C04",
+      "owner": "A",
+      "epoch": "e8ea4d2d08a",
+      "tokens": [
+        "t0826301fb5",
+        "tf02d8f0ec3",
+        "t7b7891f989"
+      ],
+      "phrases": [
+        "Opal elm.",
+        "Calm jetty.",
+        "Hollow beacon."
+      ],
+      "mapping": [
+        "STATUS",
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "direction": "reverse",
+      "scenario": "partial",
+      "demo_order": [
+        "XY",
+        "YZ",
+        "XZ"
+      ]
+    },
+    {
+      "id": "C05",
+      "owner": "B",
+      "epoch": "e858593ec0a",
+      "tokens": [
+        "tb557e156f3",
+        "t32eee2bdef",
+        "t21e5998c5c"
+      ],
+      "phrases": [
+        "Amber kite.",
+        "Jade arch.",
+        "Faint meadow."
+      ],
+      "mapping": [
+        "STATUS",
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "direction": "forward",
+      "scenario": "correction",
+      "demo_order": [
+        "XY",
+        "XZ",
+        "YZ"
+      ]
+    },
+    {
+      "id": "C06",
+      "owner": "B",
+      "epoch": "ede5d99a5e9",
+      "tokens": [
+        "t294cc61670",
+        "t90da5871a0",
+        "t6cdedf4af7"
+      ],
+      "phrases": [
+        "Amber cairn.",
+        "Plain lantern.",
+        "Kind beacon."
+      ],
+      "mapping": [
+        "RECALL",
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "direction": "forward",
+      "scenario": "correction",
+      "demo_order": [
+        "XY",
+        "XZ",
+        "YZ"
+      ]
+    },
+    {
+      "id": "C07",
+      "owner": "test",
+      "epoch": "eaf419a5f0d",
+      "tokens": [
+        "td6984ef100",
+        "t73a315d31a",
+        "t0fd9abbc5d"
+      ],
+      "phrases": [
+        "Lunar island.",
+        "Ivory kite.",
+        "Even dune."
+      ],
+      "mapping": [
+        "RECALL",
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "direction": "forward",
+      "scenario": "contradiction",
+      "demo_order": [
+        "XY",
+        "XY"
+      ]
+    },
+    {
+      "id": "C08",
+      "owner": "A",
+      "epoch": "ea9ed86194c",
+      "tokens": [
+        "t4f9c0506d6",
+        "t5c1a10601c",
+        "t182febe63c"
+      ],
+      "phrases": [
+        "Brisk arch.",
+        "Faint harbor.",
+        "Even beacon."
+      ],
+      "mapping": [
+        "STATUS",
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "direction": "forward",
+      "scenario": "contradiction",
+      "demo_order": [
+        "XY",
+        "XY"
+      ]
+    }
+  ]
+}
