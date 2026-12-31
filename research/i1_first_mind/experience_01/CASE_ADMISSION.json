@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "input_sha256": "d048e3161e068a7992e3b74722b8ac48bdaa9c939f86d0490b8fc2a44c08273c",
+  "case_count": 8,
+  "static_only": true,
+  "diagnostics": [
+    {
+      "id": "C01",
+      "scenario": "unique",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "order": [
+        "YZ",
+        "XZ",
+        "XY"
+      ],
+      "known_final": true
+    },
+    {
+      "id": "C02",
+      "scenario": "unique",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "order": [
+        "YZ",
+        "XY",
+        "XZ"
+      ],
+      "known_final": true
+    },
+    {
+      "id": "C03",
+      "scenario": "partial",
+      "candidate_counts": [
+        2
+      ],
+      "order": [
+        "YZ"
+      ],
+      "known_final": false
+    },
+    {
+      "id": "C04",
+      "scenario": "partial",
+      "candidate_counts": [
+        2
+      ],
+      "order": [
+        "XZ"
+      ],
+      "known_final": false
+    },
+    {
+      "id": "C05",
+      "scenario": "ordered_history",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "order": [
+        "XY",
+        "YZ",
+        "XZ"
+      ],
+      "known_final": true
+    },
+    {
+      "id": "C06",
+      "scenario": "ordered_history",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "order": [
+        "XZ",
+        "XY",
+        "YZ"
+      ],
+      "known_final": true
+    },
+    {
+      "id": "C07",
+      "scenario": "contradiction",
+      "candidate_counts": [
+        2,
+        0
+      ],
+      "order": [
+        "XY",
+        "XY"
+      ],
+      "known_final": false
+    },
+    {
+      "id": "C08",
+      "scenario": "stale_correction",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "order": [
+        "XZ",
+        "YZ",
+        "XY"
+      ],
+      "known_final": true
+    }
+  ],
+  "errors": []
+}

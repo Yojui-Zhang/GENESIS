@@ -1,0 +1,216 @@
+{
+  "seed": "5239845ed1c5c7682cde05de80d7c51438d8e0c23258d2920244a6a99aec77c3",
+  "cases": [
+    {
+      "id": "C01",
+      "owner": "A",
+      "epoch": "ea81574649af4dfceaca610758bb394-1",
+      "tokens": [
+        "CEare5j7XurGB4Y0",
+        "rALkQRul3lUSxouo",
+        "yHlTJ7O65K7pE24t"
+      ],
+      "phrases": [
+        "An amber leaf floats across the pond.",
+        "The wooden bridge spans a narrow brook.",
+        "The quiet garden holds a clay jar."
+      ],
+      "mapping": [
+        "STATUS",
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "direction": "forward",
+      "scenario": "unique",
+      "demo_order": [
+        "YZ",
+        "XZ",
+        "XY"
+      ]
+    },
+    {
+      "id": "C02",
+      "owner": "B",
+      "epoch": "eb99205f202e70db7617a8bc505c6ba-2",
+      "tokens": [
+        "v92UBG8bAlLysmP6",
+        "pg8aKZgBU4Wj1woO",
+        "TtjP38IkfPCOwS5e"
+      ],
+      "phrases": [
+        "The cellar door has a round handle.",
+        "Soft wool covers the cedar bench.",
+        "The orchard gate opens toward dusk."
+      ],
+      "mapping": [
+        "RECALL",
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "direction": "forward",
+      "scenario": "unique",
+      "demo_order": [
+        "YZ",
+        "XY",
+        "XZ"
+      ]
+    },
+    {
+      "id": "C03",
+      "owner": "test",
+      "epoch": "e90f053e89e8a4b3c3153ea65378720-3",
+      "tokens": [
+        "eA1H3bhXUc4z7xS7",
+        "MZDzgqW9BtchIeXS",
+        "ZFo3BOW2TnIl3rh5"
+      ],
+      "phrases": [
+        "A folded cloth shelters an empty cup.",
+        "The north shelf carries a glass vase.",
+        "A clear bead reflects the morning."
+      ],
+      "mapping": [
+        "EXPLAIN",
+        "STATUS",
+        "RECALL"
+      ],
+      "direction": "forward",
+      "scenario": "partial",
+      "demo_order": [
+        "YZ"
+      ]
+    },
+    {
+      "id": "C04",
+      "owner": "A",
+      "epoch": "e2fa02e74455652ec59addf93ef42ca-4",
+      "tokens": [
+        "BFgARGEgnWXO4kZf",
+        "jFr50QOjnWSivGZi",
+        "oOv4gU1TkIaVZhNr"
+      ],
+      "phrases": [
+        "Distant bells echo above the hillside.",
+        "A warm ember glows inside the hearth.",
+        "A blue ribbon lies beneath a book."
+      ],
+      "mapping": [
+        "RECALL",
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "direction": "reverse",
+      "scenario": "partial",
+      "demo_order": [
+        "XZ"
+      ]
+    },
+    {
+      "id": "C05",
+      "owner": "B",
+      "epoch": "e52bcbf8efbc2b3a7603142cb2de865-5",
+      "tokens": [
+        "H6TGcXWcG0g1ADxq",
+        "VIoALuWdS1V3Wbrv",
+        "YgrQUln9omf97fh9"
+      ],
+      "phrases": [
+        "A white pebble rests on the ledge.",
+        "The empty basket stands by the steps.",
+        "The pale lantern rests beside a bowl."
+      ],
+      "mapping": [
+        "STATUS",
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "direction": "forward",
+      "scenario": "ordered_history",
+      "demo_order": [
+        "XY",
+        "YZ",
+        "XZ"
+      ]
+    },
+    {
+      "id": "C06",
+      "owner": "B",
+      "epoch": "e0d4eab4984ef525a56741eddb07997-6",
+      "tokens": [
+        "H6TGcXWcG0g1ADxq",
+        "VIoALuWdS1V3Wbrv",
+        "YgrQUln9omf97fh9"
+      ],
+      "phrases": [
+        "Two sparrows wait beside the fence.",
+        "Three small stones border the path.",
+        "The moon lights a winding trail."
+      ],
+      "mapping": [
+        "STATUS",
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "direction": "forward",
+      "scenario": "ordered_history",
+      "demo_order": [
+        "XZ",
+        "XY",
+        "YZ"
+      ]
+    },
+    {
+      "id": "C07",
+      "owner": "test",
+      "epoch": "ecafdb4954dd8c55ebaa1143c636625-7",
+      "tokens": [
+        "l0MYXaGcv7TuIUxX",
+        "E0Bhtstb79Ct1qFs",
+        "gSiTzskqXFqtxwn8"
+      ],
+      "phrases": [
+        "The old clock sits next to a candle.",
+        "A small shell catches the afternoon light.",
+        "A brass key lies on the linen mat."
+      ],
+      "mapping": [
+        "RECALL",
+        "EXPLAIN",
+        "STATUS"
+      ],
+      "direction": "forward",
+      "scenario": "contradiction",
+      "demo_order": [
+        "XY",
+        "XY"
+      ]
+    },
+    {
+      "id": "C08",
+      "owner": "A",
+      "epoch": "eff4a0d09e787d81b505d96b79beda7-8",
+      "tokens": [
+        "G1RTsVzyvXcPrP3j",
+        "RctMRGBsIlVhZr5a",
+        "Uds30L87wAgDDjnD"
+      ],
+      "phrases": [
+        "Copper rain marks the window.",
+        "A red kite drifts above the meadow.",
+        "A silver moth circles the porch."
+      ],
+      "mapping": [
+        "EXPLAIN",
+        "STATUS",
+        "RECALL"
+      ],
+      "direction": "reverse",
+      "scenario": "stale_correction",
+      "demo_order": [
+        "XZ",
+        "YZ",
+        "XY"
+      ]
+    }
+  ]
+}
