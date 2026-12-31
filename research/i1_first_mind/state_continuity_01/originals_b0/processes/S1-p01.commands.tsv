@@ -1,0 +1,9 @@
+create	A	continuity-S1-origin	X	Y	Z
+teach	回想我的實際學習紀錄	RECALL
+teach	說明我現在的實際理由	EXPLAIN
+resume
+grant
+pause	continuity-S1-paused
+save	mind.bridge
+inspect
+exit
