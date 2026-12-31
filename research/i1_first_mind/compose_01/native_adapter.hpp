@@ -61,6 +61,7 @@ private:
     };
     explicit PaidHistoryPermit(Stamp);
     std::optional<Stamp> stamp_;
+    friend std::optional<PaidHistoryPermit> authorize_paid_pair(const nc32::Owner&,std::string_view,std::string_view,const RefSeq&);
     friend std::optional<PaidHistoryPermit> authorize_paid_history(const nc32::Owner&,std::string_view,std::string_view,const RefSeq&);
     friend Execution execute_paid_history(nc32::Owner&,PaidHistoryPermit&,const NativeHooks&);
 };
@@ -68,5 +69,9 @@ private:
 // mutation on issue/refusal. A valid permit is consumed before first
 // prospective arrival hook; later failure stops, never refunds/replays.
 std::optional<PaidHistoryPermit> authorize_paid_history(const nc32::Owner&,std::string_view expected_owner,std::string_view expected_epoch,const RefSeq&);
+// BRIDGE-02 explicit ordered passive pair only. Prior legacy entry and
+// Stage I fixed RECALL→EXPLAIN consent retain their exact semantics.
+bool can_execute_paid_pair(const nc32::Owner&,const RefSeq&) noexcept;
+std::optional<PaidHistoryPermit> authorize_paid_pair(const nc32::Owner&,std::string_view expected_owner,std::string_view expected_epoch,const RefSeq&);
 Execution execute_paid_history(nc32::Owner&,PaidHistoryPermit&,const NativeHooks&);
 }

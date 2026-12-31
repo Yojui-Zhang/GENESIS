@@ -129,8 +129,15 @@ Execution execute(nc32::Owner& owner,const RefSeq& refs,unsigned count,const Nat
 }
 PaidHistoryPermit::PaidHistoryPermit(Stamp stamp):stamp_(std::move(stamp)){}
 PaidHistoryPermit::PaidHistoryPermit(PaidHistoryPermit&& other) noexcept:stamp_(std::move(other.stamp_)){other.stamp_.reset();}
+bool can_execute_paid_pair(const nc32::Owner& owner,const RefSeq& refs) noexcept{
+    return can_execute_mode(owner,refs,2,true);
+}
 std::optional<PaidHistoryPermit> authorize_paid_history(const nc32::Owner& owner,std::string_view expected_owner,std::string_view expected_epoch,const RefSeq& refs){
-    if(std::string_view(owner.identity())!=expected_owner||std::string_view(owner.context())!=expected_epoch||refs[0].op!=fm17::Op::RECALL||refs[1].op!=fm17::Op::EXPLAIN||!can_execute_mode(owner,refs,2,true))return {};
+    if(refs[0].op!=fm17::Op::RECALL||refs[1].op!=fm17::Op::EXPLAIN)return {};
+    return authorize_paid_pair(owner,expected_owner,expected_epoch,refs);
+}
+std::optional<PaidHistoryPermit> authorize_paid_pair(const nc32::Owner& owner,std::string_view expected_owner,std::string_view expected_epoch,const RefSeq& refs){
+    if(std::string_view(owner.identity())!=expected_owner||std::string_view(owner.context())!=expected_epoch||!can_execute_paid_pair(owner,refs))return {};
     PaidHistoryPermit::Stamp x;const auto& s=owner.state();const auto& q=s.curiosity;
     if(s.autobiography.serial==std::numeric_limits<unsigned>::max())return {};
     x.owner=&owner;x.identity=owner.identity();x.epoch=owner.context();x.refs=refs;
