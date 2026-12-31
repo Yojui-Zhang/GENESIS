@@ -129,9 +129,19 @@ CommandResult Runtime::run(const std::vector<std::string>& f){
     if(!count_)return reject("create or open an individual first","請先建立或開啟個體。");
     auto& o=selected();if(!o.active())return reject("selected individual paused; explicitly resume first","個體已暫停，請先執行 resume。");
     unsigned steps=0;
+#ifdef GENESIS_BRIDGE_02
+    bool binding_full=false;
+#endif
     for(;steps<n;++steps){
         if(o.current_slot()>=max_slots)break;
         const auto v=o.view();if(!v.work_legal&&!v.teach_legal)break;
+#ifdef GENESIS_BRIDGE_02
+        // The native forecast admits up to its own capacity, but a Bridge
+        // answer needs one of the three existing profile binding positions.
+        // Never pay for a question whose answer cannot enter that profile.
+        // Known work retains exactly the original native priority and view.
+        if(bridge_mode_&&!v.work_legal&&v.teach_legal&&o.state().bindings.size()>=3){binding_full=true;break;}
+#endif
         require(v.slot==o.current_slot()+1,"invalid actual prospective activity opportunity");
         const auto a=v.work_legal?Action::WORK:Action::TEACH;
         event("decision_commit",o,v.slot);std::cout<<",\"view\":";native_view(v);field("action",nc31::action_name(a));end();
@@ -142,6 +152,12 @@ CommandResult Runtime::run(const std::vector<std::string>& f){
         require(r.accepted&&r.action==a&&o.current_slot()==v.slot,"actual committed native action failed");
         const auto expired=o.expire();event("expiry_receipt",o,v.slot);std::cout<<",\"expired\":";work_array(expired);end();validate();
     }
+#ifdef GENESIS_BRIDGE_02
+    if(binding_full){
+        if(!steps)return idle("bridge binding capacity full; paid teaching not committed; no time advance","三個橋接映射位置已滿；不會發出付費詢問，時間與狀態不變。");
+        return okay("bounded known work completed; bridge binding capacity full; paid teaching not committed","已完成可用的已知工作；三個橋接映射位置已滿，沒有發出付費詢問。",steps);
+    }
+#endif
     if(!steps)return idle(o.current_slot()>=max_slots?"effective 24 activity opportunities exhausted; save remains available":"no lawful current known work or paid teaching opportunity; no time advance",o.current_slot()>=max_slots?"已達活動步數上限，仍可儲存。":"目前無合法工作或付費詢問；時間與狀態不變。");
     return okay(steps==n?"requested actual activity steps completed":"bounded activity stopped at lawful idle or effective limit",steps==n?"已完成指定的實際活動步數。":"已執行可用活動，在無合法工作或達上限時停止。",steps);
 }
@@ -233,7 +249,12 @@ CommandResult Runtime::command(const std::vector<std::string>& f,bool test_mode,
                     require(o.state().bindings.size()==3&&bridge_old&&bridge_old->op!=op&&bridge_->ledger.can_admit(o)&&o.queue().empty(),"bridge correction must be real, own, closed and have retained evidence capacity");
                     const auto& q=o.state().curiosity;
                     require(q.total_granted==1&&q.spent==1&&!q.remaining&&q.pending_id.empty()&&q.pending_phrase.empty(),"bridge correction requires settled own paid history");
-                }else require(o.state().bindings.size()<3&&!compose_01::binding_ref(o,f[1]),"bridge at most three explicit passive mappings");
+                }else{
+                    // Keep the last position available to the already paid,
+                    // outstanding exact question. It is not a new binding.
+                    const auto reserved=o.state().curiosity.pending_id.empty()?0u:1u;
+                    require(o.state().bindings.size()+reserved<3&&!compose_01::binding_ref(o,f[1]),"bridge at most three explicit passive mappings; pending paid answer position reserved");
+                }
             }
 #endif
             event("teach_commit",o,o.current_slot());field("operation",cmd);field("phrase",f[1]);field("op",f[2]);end();
