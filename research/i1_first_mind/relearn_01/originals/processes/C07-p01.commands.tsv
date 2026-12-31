@@ -1,0 +1,31 @@
+create	test	blind_E07_51d7bb27	tcaea7f24	tcdac70b7	t1ba221d4
+teach	lex ea140bbe	STATUS
+teach	lex d342f88a	RECALL
+teach	lex 48a6d27c	EXPLAIN
+resume
+recall	test
+explain	test
+demo	tcdac70b7	t1ba221d4	lex ea140bbe	lex 48a6d27c
+recall	test	1
+explain	test
+demo	tcaea7f24	tcdac70b7	lex 48a6d27c	lex d342f88a
+recall	test	2
+explain	test
+propose	t1ba221d4	tcaea7f24
+correct	lex ea140bbe	RECALL
+recall	test	1
+recall	test
+explain	test
+demo	tcdac70b7	t1ba221d4	lex ea140bbe	lex d342f88a
+work	lex ea140bbe
+propose	t1ba221d4	tcaea7f24
+confirm	P5:blind_E07_51d7bb27:1
+correct	lex d342f88a	STATUS
+recall	test	1
+recall	test
+explain	test
+propose	t1ba221d4	tcaea7f24
+confirm	P5:blind_E07_51d7bb27:1
+pause	blind_E07_51d7bb27-cut1
+save	pre_new.relearn
+exit

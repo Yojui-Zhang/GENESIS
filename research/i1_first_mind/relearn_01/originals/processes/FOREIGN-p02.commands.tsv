@@ -1,0 +1,13 @@
+open	foreign.relearn	B
+open	foreign.relearn	A
+test_partial_save	foreign.relearn
+recall	B	1
+explain	B
+recall	A	1
+recall	A
+explain	A
+resume
+propose	t1d350983	tda8a54e1
+confirm	P5:C01-RELEARN-FOREIGN:1
+inspect
+exit

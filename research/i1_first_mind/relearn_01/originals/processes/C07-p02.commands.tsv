@@ -1,0 +1,22 @@
+open	pre_new.relearn	test
+recall	test	1
+recall	test
+explain	test
+resume
+propose	t1ba221d4	tcaea7f24
+confirm	P5:blind_E07_51d7bb27:1
+demo	tcdac70b7	t1ba221d4	lex ea140bbe	lex 48a6d27c
+recall	test	5
+explain	test
+propose	tcaea7f24	tcdac70b7
+propose	t1ba221d4	tcdac70b7
+demo	tcdac70b7	t1ba221d4	lex 48a6d27c	lex ea140bbe
+recall	test	6
+explain	test
+propose	t1ba221d4	tcaea7f24
+confirm	P5:blind_E07_51d7bb27:1
+recall	test	1
+recall	test
+explain	test
+inspect
+exit

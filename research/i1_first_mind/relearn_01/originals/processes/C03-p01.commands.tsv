@@ -1,0 +1,31 @@
+create	test	blind_E03_208293bb	t8bf43229	tf54d773d	tdbed05a9
+teach	lex 31b487a9	STATUS
+teach	lex cc177cf0	RECALL
+teach	lex dd0e8e93	EXPLAIN
+resume
+recall	test
+explain	test
+demo	t8bf43229	tf54d773d	lex dd0e8e93	lex cc177cf0
+recall	test	1
+explain	test
+demo	t8bf43229	tdbed05a9	lex 31b487a9	lex cc177cf0
+recall	test	2
+explain	test
+propose	tf54d773d	t8bf43229
+correct	lex dd0e8e93	RECALL
+recall	test	1
+recall	test
+explain	test
+demo	t8bf43229	tf54d773d	lex dd0e8e93	lex cc177cf0
+work	lex dd0e8e93
+propose	tf54d773d	t8bf43229
+confirm	P5:blind_E03_208293bb:1
+correct	lex cc177cf0	EXPLAIN
+recall	test	1
+recall	test
+explain	test
+propose	tf54d773d	t8bf43229
+confirm	P5:blind_E03_208293bb:1
+pause	blind_E03_208293bb-cut1
+save	pre_new.relearn
+exit

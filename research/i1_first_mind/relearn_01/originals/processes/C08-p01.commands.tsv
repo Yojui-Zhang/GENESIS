@@ -1,0 +1,43 @@
+create	A	blind_E08_42d9adf4	ta68e8540	tfb057a9f	tc4259fff
+teach	lex a1f1f553	STATUS
+teach	lex f6298836	RECALL
+teach	lex 7b2da829	EXPLAIN
+resume
+recall	A
+explain	A
+demo	ta68e8540	tc4259fff	lex f6298836	lex a1f1f553
+recall	A	1
+explain	A
+demo	tfb057a9f	tc4259fff	lex f6298836	lex 7b2da829
+recall	A	2
+explain	A
+propose	tc4259fff	ta68e8540
+correct	lex 7b2da829	STATUS
+recall	A	1
+recall	A
+explain	A
+demo	ta68e8540	tc4259fff	lex 7b2da829	lex a1f1f553
+work	lex 7b2da829
+propose	tc4259fff	ta68e8540
+confirm	P5:blind_E08_42d9adf4:1
+correct	lex a1f1f553	EXPLAIN
+recall	A	1
+recall	A
+explain	A
+propose	tc4259fff	ta68e8540
+confirm	P5:blind_E08_42d9adf4:1
+demo	ta68e8540	tc4259fff	lex a1f1f553	lex 7b2da829
+recall	A	5
+explain	A
+propose	ta68e8540	tfb057a9f
+propose	tc4259fff	ta68e8540
+demo	ta68e8540	tc4259fff	lex 7b2da829	lex a1f1f553
+recall	A	6
+explain	A
+propose	tc4259fff	ta68e8540
+confirm	P5:blind_E08_42d9adf4:1
+recall	A	1
+recall	A
+explain	A
+inspect
+exit

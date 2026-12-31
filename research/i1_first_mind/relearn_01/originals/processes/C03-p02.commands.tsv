@@ -1,0 +1,22 @@
+open	pre_new.relearn	test
+recall	test	1
+recall	test
+explain	test
+resume
+propose	tf54d773d	t8bf43229
+confirm	P5:blind_E03_208293bb:1
+demo	tf54d773d	tdbed05a9	lex cc177cf0	lex 31b487a9
+recall	test	5
+explain	test
+propose	t8bf43229	tf54d773d
+propose	tdbed05a9	tf54d773d
+demo	t8bf43229	tdbed05a9	lex dd0e8e93	lex 31b487a9
+recall	test	6
+explain	test
+propose	tf54d773d	t8bf43229
+recall	test	1
+recall	test
+explain	test
+pause	blind_E03_208293bb-cut2
+save	new_unique.relearn
+exit

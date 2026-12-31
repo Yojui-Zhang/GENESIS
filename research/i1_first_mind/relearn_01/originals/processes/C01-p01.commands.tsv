@@ -1,0 +1,31 @@
+create	A	blind_E01_7d9df84c	tda8a54e1	t1d350983	tdb27585b
+teach	lex 67606343	STATUS
+teach	lex 75bdf888	RECALL
+teach	lex f091e39a	EXPLAIN
+resume
+recall	A
+explain	A
+demo	tda8a54e1	tdb27585b	lex 67606343	lex f091e39a
+recall	A	1
+explain	A
+demo	t1d350983	tdb27585b	lex 75bdf888	lex f091e39a
+recall	A	2
+explain	A
+propose	t1d350983	tda8a54e1
+correct	lex 75bdf888	EXPLAIN
+recall	A	1
+recall	A
+explain	A
+demo	tda8a54e1	tdb27585b	lex 75bdf888	lex f091e39a
+work	lex 75bdf888
+propose	t1d350983	tda8a54e1
+confirm	P5:blind_E01_7d9df84c:1
+correct	lex f091e39a	RECALL
+recall	A	1
+recall	A
+explain	A
+propose	t1d350983	tda8a54e1
+confirm	P5:blind_E01_7d9df84c:1
+pause	blind_E01_7d9df84c-cut1
+save	pre_new.relearn
+exit

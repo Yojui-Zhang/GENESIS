@@ -1,0 +1,15 @@
+open	new_unique.relearn	test
+recall	test	1
+recall	test
+explain	test
+resume
+propose	tf54d773d	t8bf43229
+confirm	P5:blind_E03_208293bb:1
+confirm	P10:blind_E03_208293bb-cut1:1
+confirm	P11:blind_E03_208293bb-cut2:1
+confirm	P11:blind_E03_208293bb-cut2:1
+recall	test	1
+recall	test
+explain	test
+inspect
+exit

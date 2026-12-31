@@ -1,0 +1,9 @@
+open	prior.relearn	A
+recall	A	1
+recall	A
+explain	A
+resume
+propose	t1d350983	tda8a54e1
+confirm	P10:C01-RELEARN-PARTIAL_SAVE-cut1:1
+inspect
+exit

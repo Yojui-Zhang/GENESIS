@@ -1,0 +1,22 @@
+open	pre_new.relearn	A
+recall	A	1
+recall	A
+explain	A
+resume
+propose	t1d350983	tda8a54e1
+confirm	P5:blind_E01_7d9df84c:1
+demo	t1d350983	tdb27585b	lex f091e39a	lex 67606343
+recall	A	5
+explain	A
+propose	tda8a54e1	t1d350983
+propose	tdb27585b	t1d350983
+demo	tda8a54e1	t1d350983	lex 75bdf888	lex f091e39a
+recall	A	6
+explain	A
+propose	t1d350983	tda8a54e1
+recall	A	1
+recall	A
+explain	A
+pause	blind_E01_7d9df84c-cut2
+save	new_unique.relearn
+exit

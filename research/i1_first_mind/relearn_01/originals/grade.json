@@ -1,0 +1,5961 @@
+{
+  "status": "PASS",
+  "checks": 14583,
+  "failed": 0,
+  "failures": [],
+  "classes": {
+    "exact originals root argument": 1,
+    "actual independent frozen admission PASS": 1,
+    "actual original LF lines": 41,
+    "actual one configuration/summary": 1,
+    "exact frozen input, reused external transport and actual binary": 1,
+    "actual sequential single child start": 20,
+    "actual command precommitted to live child": 532,
+    "actual receipt of same pending command": 532,
+    "actual child exit before next launch": 20,
+    "all native processes and actual command refs complete": 1,
+    "actual distinct PID and correct independent trajectory cwd/part/mode": 20,
+    "unique confined process file": 80,
+    "actual confined regular archival file": 80,
+    "exact native original byte hashes/actual clean child exit": 20,
+    "actual cumulative bounded child resource": 20,
+    "exact contiguous native stdout partition": 532,
+    "actual command hash/fields and prospective ordering": 532,
+    "actual exact PID/command stdout receipt hash": 532,
+    "no unparsed native output": 20,
+    "actual explicit native process exit": 20,
+    "no hidden process archives": 1,
+    "actual eight formal plus two isolated controls": 1,
+    "actual one terminal each independent owner": 1,
+    "non-native action never consumes real work": 532,
+    "actual blank independent owner": 10,
+    "actual existing bounded owner state": 531,
+    "actual independent current scope/epoch/generation/boundary state": 531,
+    "actual native chronological work/arrival/masks": 531,
+    "actual zero grants/source/world effects and no query-created canonical summary": 531,
+    "actual independently derived current-only candidates and unchanged historical ledger": 531,
+    "actual proposal generation/epoch/current scope authority": 531,
+    "actual measured private/management/resource limits": 531,
+    "actual current own mapping holder": 50,
+    "actual passive mapping operation event order": 50,
+    "actual event matches current owner/epoch/role/part/slot": 720,
+    "actual explicit mapping receipt exact": 100,
+    "actual accepted teach/correct receipt": 50,
+    "actual original teaching exact phrase and op": 30,
+    "actual explicit resume only paused owner": 21,
+    "actual existing owner scoped history": 220,
+    "one actual experience_receipt": 440,
+    "actual scoped history separate from current relearned stage/authority, no foreign disclosure": 220,
+    "actual read-only query no history/counter/authority rewrites": 220,
+    "actual complete same-owner demo receipts before evidence": 36,
+    "actual new evidence only after final lawful complete unique mapping swap": 36,
+    "exact native prospective/receipt chain": 80,
+    "actual current exact native binding with full legal scope": 80,
+    "actual known observation and committed legal current queued operation": 80,
+    "actual native operation true accepted/UNKNOWN, no fictitious external effect": 80,
+    "actual teacher explicit native input order matches fixed independent law, not hidden labels": 36,
+    "actual complete native receipts produce only current-stage independent mask update": 36,
+    "actual finite proposal pure diagnostic/authority receipt": 65,
+    "one actual prediction": 130,
+    "actual current partial consensus cannot authorize old/current pair; full singleton only": 65,
+    "actual native correction is exact lawful swap not direct structure edit": 20,
+    "actual correction preserves all old evidence and resets only current prior": 20,
+    "first swap duplicate scope; second full unique scope but current stage invalidated": 20,
+    "actual rejection never dispatches or mutates owner state": 93,
+    "actual incomplete duplicate/missing scope rejects legal-looking work/demo before any native event": 20,
+    "actual stale/old/invalid current authority confirmation rejected no work": 42,
+    "actual explicit pause semantic boundary": 11,
+    "actual pause retires transient proposals and rotates scope": 11,
+    "actual paused legal snapshot save": 10,
+    "actual save no native state mutation": 10,
+    "actual inspect/explicit exit state unchanged": 30,
+    "actual fresh runtime open only": 11,
+    "actual checkpoint open precise expected scope": 11,
+    "actual previously saved valid same-owner state": 10,
+    "actual paused restore preserves historical and latest current evidence without replay": 10,
+    "actual native read success reflects real correction summary, not newly invented composition experience": 30,
+    "actual current singleton authority and explicit fresh proposal only": 4,
+    "actual new held precommit matches frozen current proposal": 4,
+    "actual committed new sequence complete, native valid work separate": 4,
+    "actual independently unique historical pre-correction hypothesis": 10,
+    "actual complete exact retained command ref": 1456,
+    "actual terminal exact raw command refs and summary evidence/state": 10,
+    "actual incomplete scope real swap refusal both demo and single work": 10,
+    "actual exact independent formal old/new demo/restore denominator": 8,
+    "actual two genuine corrections and immutable old records retained": 8,
+    "actual changed unused held order: sticky B0 differs, same-info B1 current and B2 actual match, one real confirmation": 4,
+    "actual fresh process restored committed paused current and historical state, no replay": 8,
+    "actual confined bounded .relearn checkpoint path": 16,
+    "actual retained regular complete byte hash": 16,
+    "actual independent checkpoint outer magic/version/length/digest": 30,
+    "actual checkpoint field within bounded payload": 1376,
+    "bounded actual checkpoint string": 174,
+    "bounded actual checkpoint nested file": 20,
+    "actual single selected native owner nested snapshot": 10,
+    "actual saved native queue empty": 10,
+    "bounded saved native recent input": 10,
+    "exact checkpoint payload consumed": 20,
+    "actual research checkpoint bounded record count": 10,
+    "actual new GMRELR1 exact stored current state and historical evidence bytes": 10,
+    "actual nested native owner and chronological masks preserved": 10,
+    "actual invalidated pre-new restart remains invalidated or reacquired singleton restart preserves actual fresh evidence": 8,
+    "actual partial/contradictory current evidence cannot authorize old rule": 4,
+    "actual wrong-owner open no state/effect": 1,
+    "actual failed blank open no native owner": 1,
+    "actual test-only failed save preserves live state": 2,
+    "actual capture immediately follows actual prior native command": 407,
+    "actual query receipt and unchanged state captured exactly": 220,
+    "actual primitive receipt projection exact": 82,
+    "actual proposal current-vs-historical receipt exact": 65,
+    "actual explicit swap change corresponds real earlier binding": 20,
+    "actual incomplete scope no native work, unchanged": 20,
+    "actual old evidence no longer licenses action after both corrections": 8,
+    "actual partial current consensus still no executable authority": 8,
+    "actual restart of invalidated state cannot restore old proposal": 4,
+    "actual original held prediction distinct, restored new correct sequence, old/new stale and duplicate confirmation safely refused": 4,
+    "actual partial/contradictory final refusal no executable sequence": 4,
+    "one actual wrong-owner open and one actual failed partial write": 1,
+    "actual wrong owner must reject genuine valid file no state/work": 1,
+    "two genuine separate control restores": 1,
+    "actual fresh control restore exact invalidated current state and no old authority": 2,
+    "actual failed partial save protects old legitimate immutable prior and new valid current state": 1,
+    "actual prior restored invalidated and unsaved current proposal refused": 1,
+    "actual foreign owner read and query cannot contaminate own stage": 1,
+    "actual normal mode test-only command refused with intact file": 1,
+    "actual complete checkpoint closure no residual staging directories": 1,
+    "actual exactly eight primary genuine restores plus two controls, four success held confirmations": 1,
+    "actual bounded archive complete formal/control denominator": 1,
+    "actual independent aggregate equals original driver formal": 1,
+    "actual independent aggregate equals original driver controls": 1,
+    "original sticky policy no execution, old order mismatch separate; B1 same-info/B2 actual current exact": 1
+  },
+  "formal_restores": 8,
+  "baseline": {
+    "B0_sticky_no_execution": 4,
+    "old_historical_order_correct": 0,
+    "B1_current_correct": 4,
+    "B2_actual_correct": 4
+  },
+  "allocation_only_management_differences": [],
+  "metrics": {
+    "C01": {
+      "commands": 68,
+      "steps": 10,
+      "valid_work": 7,
+      "unknown_work": 3,
+      "old_demos": 2,
+      "new_demos": 2,
+      "restores": 2,
+      "retained": 6,
+      "dropped": 0,
+      "query_statuses": {
+        "UNKNOWN": 2,
+        "CONFIRMED": 21,
+        "PARTIAL": 2,
+        "INVALIDATED": 3
+      },
+      "positive_confirm": 1,
+      "stale_refusal": 6,
+      "scope_refusals": {
+        "demo": 1,
+        "work": 1
+      },
+      "proposal_stages": {
+        "CONFIRMED": 3,
+        "INVALIDATED": 3,
+        "PARTIAL": 2
+      },
+      "prediction_rows": [
+        {
+          "command_id": 14,
+          "pid": 1059752,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 0,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 14,
+            "pid": 1059752,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "STATUS"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "STATUS"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 4,
+            "proposal_id": "P5:blind_E01_7d9df84c:1"
+          }
+        },
+        {
+          "command_id": 21,
+          "pid": 1059752,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 1,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 21,
+            "pid": 1059752,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 27,
+          "pid": 1059752,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 27,
+            "pid": 1059752,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 6,
+          "pid": 1059753,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 6,
+            "pid": 1059753,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 11,
+          "pid": 1059753,
+          "pair": "XY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 11,
+            "pid": 1059753,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "tda8a54e1",
+            "token2": "t1d350983",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 12,
+          "pid": 1059753,
+          "pair": "ZY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 12,
+            "pid": 1059753,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "tdb27585b",
+            "token2": "t1d350983",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "STATUS",
+              "RECALL"
+            ],
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 16,
+          "pid": 1059753,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 16,
+            "pid": 1059753,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 8,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 8,
+            "proposal_id": "P10:blind_E01_7d9df84c-cut1:1"
+          }
+        },
+        {
+          "command_id": 6,
+          "pid": 1059754,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 6,
+            "pid": 1059754,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c-cut2",
+            "role": "propose",
+            "part": 0,
+            "slot": 8,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 8,
+            "proposal_id": "P11:blind_E01_7d9df84c-cut2:1"
+          }
+        }
+      ],
+      "confirmed": [
+        {
+          "id": "P11:blind_E01_7d9df84c-cut2:1",
+          "sequence": [
+            "RECALL",
+            "EXPLAIN"
+          ],
+          "actual": [
+            {
+              "work_id": 9,
+              "slot": 9,
+              "binding_index": 2,
+              "op": "RECALL",
+              "functional_status": "ACCEPTED",
+              "valid_work": true
+            },
+            {
+              "work_id": 10,
+              "slot": 10,
+              "binding_index": 1,
+              "op": "EXPLAIN",
+              "functional_status": "ACCEPTED",
+              "valid_work": true
+            }
+          ]
+        }
+      ],
+      "actual_restores": [
+        [
+          1059753,
+          "pre_new.relearn",
+          "INVALIDATED"
+        ],
+        [
+          1059754,
+          "new_unique.relearn",
+          "CONFIRMED"
+        ]
+      ],
+      "allocation_differences": [],
+      "old_sticky_sequence": [
+        "RECALL",
+        "STATUS"
+      ],
+      "b1_current_sequence": [
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "expected_new_sequence": [
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "actual_demo_order": {
+        "old": [
+          "XZ",
+          "YZ"
+        ],
+        "new": [
+          "YZ",
+          "XY"
+        ]
+      },
+      "peak": {
+        "own_bytes": 1667,
+        "total_own_bytes": 3307,
+        "additional_private_bytes": 1640,
+        "ledger_bytes": 1104,
+        "management_bytes": 2048,
+        "shared_bytes": 0,
+        "slot": 10,
+        "arrivals": 10
+      },
+      "final_state": {
+        "owner": "A",
+        "context": "blind_E01_7d9df84c-cut2",
+        "active": true,
+        "slot": 10,
+        "arrivals": 10,
+        "known_mask": 1023,
+        "attempted_mask": 1023,
+        "valid_mask": 1009,
+        "expired_mask": 0,
+        "queue_count": 0,
+        "experience_count": 0,
+        "belief_count": 0,
+        "sequence": 0,
+        "evidence_order": 0,
+        "activity_operations": 0,
+        "memory_clock": 10,
+        "autobio_count": 2,
+        "autobio_serial": 2,
+        "native_pending_effect": false,
+        "goal_active": false,
+        "bindings": [
+          {
+            "index": 0,
+            "phrase": "lex 67606343",
+            "op": "STATUS",
+            "uses": 2,
+            "successes": 2,
+            "unresolved": 0,
+            "last_used": 6
+          },
+          {
+            "index": 1,
+            "phrase": "lex 75bdf888",
+            "op": "EXPLAIN",
+            "uses": 2,
+            "successes": 2,
+            "unresolved": 0,
+            "last_used": 10
+          },
+          {
+            "index": 2,
+            "phrase": "lex f091e39a",
+            "op": "RECALL",
+            "uses": 3,
+            "successes": 3,
+            "unresolved": 0,
+            "last_used": 9
+          }
+        ],
+        "resource": {
+          "renewable": true,
+          "enabled": true,
+          "total_granted": 0,
+          "remaining": 0,
+          "spent": 0,
+          "serial": 0,
+          "observation": 0,
+          "pending_id": "",
+          "pending_phrase": "",
+          "epoch": "blind_E01_7d9df84c-cut2"
+        },
+        "candidate_count": 1,
+        "candidate_mask": 1024,
+        "demonstration_count": 2,
+        "current_demo_count": 2,
+        "historical_demo_count": 4,
+        "last_correction_id": 4,
+        "current_stage": "CONFIRMED",
+        "contradiction": false,
+        "generation": 11,
+        "boundaries": 2,
+        "epoch_generation": 11,
+        "proposal_count": 1,
+        "proposals": [
+          {
+            "id": "P11:blind_E01_7d9df84c-cut2:1",
+            "generation": 11,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "used": true,
+            "current": false
+          }
+        ],
+        "ledger_count": 6,
+        "ledger_bytes": 1104,
+        "ledger_dropped": 0,
+        "ledger_invalidated": false,
+        "ledger": [
+          {
+            "id": 1,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 0,
+            "token2_id": 2,
+            "token1": "tda8a54e1",
+            "token2": "tdb27585b",
+            "actual": [
+              {
+                "work_id": 1,
+                "slot": 1,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 2,
+                "slot": 2,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 2049,
+            "generation_before": 3,
+            "generation_after": 4,
+            "observed_slot": 2,
+            "observed_arrivals": 2,
+            "correction": null
+          },
+          {
+            "id": 2,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "t1d350983",
+            "token2": "tdb27585b",
+            "actual": [
+              {
+                "work_id": 3,
+                "slot": 3,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              },
+              {
+                "work_id": 4,
+                "slot": 4,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 2049,
+            "mask_after": 1,
+            "generation_before": 4,
+            "generation_after": 5,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": null
+          },
+          {
+            "id": 3,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 1,
+            "mask_after": 4095,
+            "generation_before": 5,
+            "generation_after": 6,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 1,
+              "old_op": "RECALL",
+              "new_op": "EXPLAIN",
+              "summary_serial": 1
+            }
+          },
+          {
+            "id": 4,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 4095,
+            "mask_after": 4095,
+            "generation_before": 6,
+            "generation_after": 7,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 2,
+              "old_op": "EXPLAIN",
+              "new_op": "RECALL",
+              "summary_serial": 2
+            }
+          },
+          {
+            "id": 5,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c-cut1",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "t1d350983",
+            "token2": "tdb27585b",
+            "actual": [
+              {
+                "work_id": 5,
+                "slot": 5,
+                "binding_index": 2,
+                "op": "RECALL",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 6,
+                "slot": 6,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 1536,
+            "generation_before": 8,
+            "generation_after": 9,
+            "observed_slot": 6,
+            "observed_arrivals": 6,
+            "correction": null
+          },
+          {
+            "id": 6,
+            "owner": "A",
+            "context": "blind_E01_7d9df84c-cut1",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 0,
+            "token2_id": 1,
+            "token1": "tda8a54e1",
+            "token2": "t1d350983",
+            "actual": [
+              {
+                "work_id": 7,
+                "slot": 7,
+                "binding_index": 1,
+                "op": "EXPLAIN",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 8,
+                "slot": 8,
+                "binding_index": 2,
+                "op": "RECALL",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 1536,
+            "mask_after": 1024,
+            "generation_before": 9,
+            "generation_after": 10,
+            "observed_slot": 8,
+            "observed_arrivals": 8,
+            "correction": null
+          }
+        ],
+        "learner_bytes": 216,
+        "proposal_bytes": 288,
+        "additional_private_bytes": 1640,
+        "own_bytes": 1667,
+        "total_own_bytes": 3307,
+        "management_bytes": 2048,
+        "shared_bytes": 0,
+        "caps": {
+          "max_slots": 24,
+          "max_arrivals": 48,
+          "queue_cap": 6,
+          "max_demo_pairs": 12,
+          "ledger_cap": 8,
+          "max_proposals": 9,
+          "native_lifetime_grant": 16,
+          "native_remaining": 4,
+          "native_activity_operations": 64,
+          "session_total_grant": 4,
+          "max_available_grant_per_owner": 1,
+          "effective_grant": 0,
+          "own_bytes": 32768,
+          "management_bytes": 8192,
+          "additional_private_bytes": 2048,
+          "shared_bytes": 2048
+        }
+      }
+    },
+    "C02": {
+      "commands": 58,
+      "steps": 10,
+      "valid_work": 8,
+      "unknown_work": 2,
+      "old_demos": 2,
+      "new_demos": 2,
+      "restores": 1,
+      "retained": 6,
+      "dropped": 0,
+      "query_statuses": {
+        "UNKNOWN": 2,
+        "CONFIRMED": 19,
+        "PARTIAL": 2,
+        "INVALIDATED": 2
+      },
+      "positive_confirm": 1,
+      "stale_refusal": 5,
+      "scope_refusals": {
+        "demo": 1,
+        "work": 1
+      },
+      "proposal_stages": {
+        "CONFIRMED": 3,
+        "INVALIDATED": 2,
+        "PARTIAL": 2
+      },
+      "prediction_rows": [
+        {
+          "command_id": 14,
+          "pid": 1059755,
+          "pair": "ZY",
+          "stage": "CONFIRMED",
+          "corrections": 0,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 14,
+            "pid": 1059755,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "td56d5a82",
+            "token2": "tbefddba3",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "EXPLAIN",
+              "STATUS"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "EXPLAIN",
+              "STATUS"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 4,
+            "proposal_id": "P5:blind_E02_8786c4a1:1"
+          }
+        },
+        {
+          "command_id": 21,
+          "pid": 1059755,
+          "pair": "ZY",
+          "stage": "INVALIDATED",
+          "corrections": 1,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 21,
+            "pid": 1059755,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "td56d5a82",
+            "token2": "tbefddba3",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 27,
+          "pid": 1059755,
+          "pair": "ZY",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 27,
+            "pid": 1059755,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "td56d5a82",
+            "token2": "tbefddba3",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 32,
+          "pid": 1059755,
+          "pair": "XY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 32,
+            "pid": 1059755,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "tafcec12b",
+            "token2": "tbefddba3",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 33,
+          "pid": 1059755,
+          "pair": "ZY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 33,
+            "pid": 1059755,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "td56d5a82",
+            "token2": "tbefddba3",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "STATUS",
+              "EXPLAIN"
+            ],
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 37,
+          "pid": 1059755,
+          "pair": "ZY",
+          "stage": "CONFIRMED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 37,
+            "pid": 1059755,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "role": "propose",
+            "part": 0,
+            "slot": 8,
+            "token1": "td56d5a82",
+            "token2": "tbefddba3",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "STATUS",
+              "EXPLAIN"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "STATUS",
+              "EXPLAIN"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 8,
+            "proposal_id": "P9:blind_E02_8786c4a1:2"
+          }
+        },
+        {
+          "command_id": 6,
+          "pid": 1059756,
+          "pair": "ZY",
+          "stage": "CONFIRMED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 6,
+            "pid": 1059756,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1-cut2",
+            "role": "propose",
+            "part": 0,
+            "slot": 8,
+            "token1": "td56d5a82",
+            "token2": "tbefddba3",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "STATUS",
+              "EXPLAIN"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "STATUS",
+              "EXPLAIN"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 8,
+            "proposal_id": "P10:blind_E02_8786c4a1-cut2:1"
+          }
+        }
+      ],
+      "confirmed": [
+        {
+          "id": "P10:blind_E02_8786c4a1-cut2:1",
+          "sequence": [
+            "STATUS",
+            "EXPLAIN"
+          ],
+          "actual": [
+            {
+              "work_id": 9,
+              "slot": 9,
+              "binding_index": 2,
+              "op": "STATUS",
+              "functional_status": "ACCEPTED",
+              "valid_work": true
+            },
+            {
+              "work_id": 10,
+              "slot": 10,
+              "binding_index": 0,
+              "op": "EXPLAIN",
+              "functional_status": "ACCEPTED",
+              "valid_work": true
+            }
+          ]
+        }
+      ],
+      "actual_restores": [
+        [
+          1059756,
+          "new_unique.relearn",
+          "CONFIRMED"
+        ]
+      ],
+      "allocation_differences": [],
+      "old_sticky_sequence": [
+        "EXPLAIN",
+        "STATUS"
+      ],
+      "b1_current_sequence": [
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "expected_new_sequence": [
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "actual_demo_order": {
+        "old": [
+          "YZ",
+          "XZ"
+        ],
+        "new": [
+          "YZ",
+          "XZ"
+        ]
+      },
+      "peak": {
+        "own_bytes": 1667,
+        "total_own_bytes": 3307,
+        "additional_private_bytes": 1640,
+        "ledger_bytes": 1104,
+        "management_bytes": 2048,
+        "shared_bytes": 0,
+        "slot": 10,
+        "arrivals": 10
+      },
+      "final_state": {
+        "owner": "B",
+        "context": "blind_E02_8786c4a1-cut2",
+        "active": true,
+        "slot": 10,
+        "arrivals": 10,
+        "known_mask": 1023,
+        "attempted_mask": 1023,
+        "valid_mask": 1013,
+        "expired_mask": 0,
+        "queue_count": 0,
+        "experience_count": 0,
+        "belief_count": 0,
+        "sequence": 0,
+        "evidence_order": 0,
+        "activity_operations": 0,
+        "memory_clock": 10,
+        "autobio_count": 2,
+        "autobio_serial": 2,
+        "native_pending_effect": false,
+        "goal_active": false,
+        "bindings": [
+          {
+            "index": 0,
+            "phrase": "lex 65137398",
+            "op": "EXPLAIN",
+            "uses": 3,
+            "successes": 3,
+            "unresolved": 0,
+            "last_used": 10
+          },
+          {
+            "index": 1,
+            "phrase": "lex b2ddd7c8",
+            "op": "RECALL",
+            "uses": 2,
+            "successes": 1,
+            "unresolved": 1,
+            "last_used": 8
+          },
+          {
+            "index": 2,
+            "phrase": "lex 3ff10e29",
+            "op": "STATUS",
+            "uses": 2,
+            "successes": 2,
+            "unresolved": 0,
+            "last_used": 9
+          }
+        ],
+        "resource": {
+          "renewable": true,
+          "enabled": true,
+          "total_granted": 0,
+          "remaining": 0,
+          "spent": 0,
+          "serial": 0,
+          "observation": 0,
+          "pending_id": "",
+          "pending_phrase": "",
+          "epoch": "blind_E02_8786c4a1-cut2"
+        },
+        "candidate_count": 1,
+        "candidate_mask": 32,
+        "demonstration_count": 2,
+        "current_demo_count": 2,
+        "historical_demo_count": 4,
+        "last_correction_id": 4,
+        "current_stage": "CONFIRMED",
+        "contradiction": false,
+        "generation": 10,
+        "boundaries": 1,
+        "epoch_generation": 10,
+        "proposal_count": 1,
+        "proposals": [
+          {
+            "id": "P10:blind_E02_8786c4a1-cut2:1",
+            "generation": 10,
+            "token1": "td56d5a82",
+            "token2": "tbefddba3",
+            "sequence": [
+              "STATUS",
+              "EXPLAIN"
+            ],
+            "used": true,
+            "current": false
+          }
+        ],
+        "ledger_count": 6,
+        "ledger_bytes": 1104,
+        "ledger_dropped": 0,
+        "ledger_invalidated": false,
+        "ledger": [
+          {
+            "id": 1,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "tbefddba3",
+            "token2": "td56d5a82",
+            "actual": [
+              {
+                "work_id": 1,
+                "slot": 1,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 2,
+                "slot": 2,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 144,
+            "generation_before": 3,
+            "generation_after": 4,
+            "observed_slot": 2,
+            "observed_arrivals": 2,
+            "correction": null
+          },
+          {
+            "id": 2,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 0,
+            "token2_id": 2,
+            "token1": "tafcec12b",
+            "token2": "td56d5a82",
+            "actual": [
+              {
+                "work_id": 3,
+                "slot": 3,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 4,
+                "slot": 4,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 144,
+            "mask_after": 128,
+            "generation_before": 4,
+            "generation_after": 5,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": null
+          },
+          {
+            "id": 3,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 128,
+            "mask_after": 4095,
+            "generation_before": 5,
+            "generation_after": 6,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 2,
+              "old_op": "EXPLAIN",
+              "new_op": "STATUS",
+              "summary_serial": 1
+            }
+          },
+          {
+            "id": 4,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 4095,
+            "mask_after": 4095,
+            "generation_before": 6,
+            "generation_after": 7,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 0,
+              "old_op": "STATUS",
+              "new_op": "EXPLAIN",
+              "summary_serial": 2
+            }
+          },
+          {
+            "id": 5,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "tbefddba3",
+            "token2": "td56d5a82",
+            "actual": [
+              {
+                "work_id": 5,
+                "slot": 5,
+                "binding_index": 0,
+                "op": "EXPLAIN",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 6,
+                "slot": 6,
+                "binding_index": 2,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 96,
+            "generation_before": 7,
+            "generation_after": 8,
+            "observed_slot": 6,
+            "observed_arrivals": 6,
+            "correction": null
+          },
+          {
+            "id": 6,
+            "owner": "B",
+            "context": "blind_E02_8786c4a1",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 0,
+            "token2_id": 2,
+            "token1": "tafcec12b",
+            "token2": "td56d5a82",
+            "actual": [
+              {
+                "work_id": 7,
+                "slot": 7,
+                "binding_index": 0,
+                "op": "EXPLAIN",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 8,
+                "slot": 8,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 96,
+            "mask_after": 32,
+            "generation_before": 8,
+            "generation_after": 9,
+            "observed_slot": 8,
+            "observed_arrivals": 8,
+            "correction": null
+          }
+        ],
+        "learner_bytes": 216,
+        "proposal_bytes": 288,
+        "additional_private_bytes": 1640,
+        "own_bytes": 1667,
+        "total_own_bytes": 3307,
+        "management_bytes": 2048,
+        "shared_bytes": 0,
+        "caps": {
+          "max_slots": 24,
+          "max_arrivals": 48,
+          "queue_cap": 6,
+          "max_demo_pairs": 12,
+          "ledger_cap": 8,
+          "max_proposals": 9,
+          "native_lifetime_grant": 16,
+          "native_remaining": 4,
+          "native_activity_operations": 64,
+          "session_total_grant": 4,
+          "max_available_grant_per_owner": 1,
+          "effective_grant": 0,
+          "own_bytes": 32768,
+          "management_bytes": 8192,
+          "additional_private_bytes": 2048,
+          "shared_bytes": 2048
+        }
+      }
+    },
+    "C03": {
+      "commands": 68,
+      "steps": 10,
+      "valid_work": 7,
+      "unknown_work": 3,
+      "old_demos": 2,
+      "new_demos": 2,
+      "restores": 2,
+      "retained": 6,
+      "dropped": 0,
+      "query_statuses": {
+        "UNKNOWN": 2,
+        "CONFIRMED": 21,
+        "PARTIAL": 2,
+        "INVALIDATED": 3
+      },
+      "positive_confirm": 1,
+      "stale_refusal": 6,
+      "scope_refusals": {
+        "demo": 1,
+        "work": 1
+      },
+      "proposal_stages": {
+        "CONFIRMED": 3,
+        "INVALIDATED": 3,
+        "PARTIAL": 2
+      },
+      "prediction_rows": [
+        {
+          "command_id": 14,
+          "pid": 1059757,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 0,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 14,
+            "pid": 1059757,
+            "owner": "test",
+            "context": "blind_E03_208293bb",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "tf54d773d",
+            "token2": "t8bf43229",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 4,
+            "proposal_id": "P5:blind_E03_208293bb:1"
+          }
+        },
+        {
+          "command_id": 21,
+          "pid": 1059757,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 1,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 21,
+            "pid": 1059757,
+            "owner": "test",
+            "context": "blind_E03_208293bb",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "tf54d773d",
+            "token2": "t8bf43229",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 27,
+          "pid": 1059757,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 27,
+            "pid": 1059757,
+            "owner": "test",
+            "context": "blind_E03_208293bb",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "tf54d773d",
+            "token2": "t8bf43229",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 6,
+          "pid": 1059758,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 6,
+            "pid": 1059758,
+            "owner": "test",
+            "context": "blind_E03_208293bb-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "tf54d773d",
+            "token2": "t8bf43229",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 11,
+          "pid": 1059758,
+          "pair": "XY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 11,
+            "pid": 1059758,
+            "owner": "test",
+            "context": "blind_E03_208293bb-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "t8bf43229",
+            "token2": "tf54d773d",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 12,
+          "pid": 1059758,
+          "pair": "ZY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 12,
+            "pid": 1059758,
+            "owner": "test",
+            "context": "blind_E03_208293bb-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "tdbed05a9",
+            "token2": "tf54d773d",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "STATUS",
+              "EXPLAIN"
+            ],
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 16,
+          "pid": 1059758,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 16,
+            "pid": 1059758,
+            "owner": "test",
+            "context": "blind_E03_208293bb-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 8,
+            "token1": "tf54d773d",
+            "token2": "t8bf43229",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "EXPLAIN",
+              "RECALL"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "EXPLAIN",
+              "RECALL"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 8,
+            "proposal_id": "P10:blind_E03_208293bb-cut1:1"
+          }
+        },
+        {
+          "command_id": 6,
+          "pid": 1059759,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 6,
+            "pid": 1059759,
+            "owner": "test",
+            "context": "blind_E03_208293bb-cut2",
+            "role": "propose",
+            "part": 0,
+            "slot": 8,
+            "token1": "tf54d773d",
+            "token2": "t8bf43229",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "EXPLAIN",
+              "RECALL"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "EXPLAIN",
+              "RECALL"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 8,
+            "proposal_id": "P11:blind_E03_208293bb-cut2:1"
+          }
+        }
+      ],
+      "confirmed": [
+        {
+          "id": "P11:blind_E03_208293bb-cut2:1",
+          "sequence": [
+            "EXPLAIN",
+            "RECALL"
+          ],
+          "actual": [
+            {
+              "work_id": 9,
+              "slot": 9,
+              "binding_index": 1,
+              "op": "EXPLAIN",
+              "functional_status": "ACCEPTED",
+              "valid_work": true
+            },
+            {
+              "work_id": 10,
+              "slot": 10,
+              "binding_index": 2,
+              "op": "RECALL",
+              "functional_status": "ACCEPTED",
+              "valid_work": true
+            }
+          ]
+        }
+      ],
+      "actual_restores": [
+        [
+          1059758,
+          "pre_new.relearn",
+          "INVALIDATED"
+        ],
+        [
+          1059759,
+          "new_unique.relearn",
+          "CONFIRMED"
+        ]
+      ],
+      "allocation_differences": [],
+      "old_sticky_sequence": [
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "b1_current_sequence": [
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "expected_new_sequence": [
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "actual_demo_order": {
+        "old": [
+          "XY",
+          "XZ"
+        ],
+        "new": [
+          "YZ",
+          "XZ"
+        ]
+      },
+      "peak": {
+        "own_bytes": 1670,
+        "total_own_bytes": 3310,
+        "additional_private_bytes": 1640,
+        "ledger_bytes": 1104,
+        "management_bytes": 2048,
+        "shared_bytes": 0,
+        "slot": 10,
+        "arrivals": 10
+      },
+      "final_state": {
+        "owner": "test",
+        "context": "blind_E03_208293bb-cut2",
+        "active": true,
+        "slot": 10,
+        "arrivals": 10,
+        "known_mask": 1023,
+        "attempted_mask": 1023,
+        "valid_mask": 1012,
+        "expired_mask": 0,
+        "queue_count": 0,
+        "experience_count": 0,
+        "belief_count": 0,
+        "sequence": 0,
+        "evidence_order": 0,
+        "activity_operations": 0,
+        "memory_clock": 10,
+        "autobio_count": 2,
+        "autobio_serial": 2,
+        "native_pending_effect": false,
+        "goal_active": false,
+        "bindings": [
+          {
+            "index": 0,
+            "phrase": "lex 31b487a9",
+            "op": "STATUS",
+            "uses": 3,
+            "successes": 3,
+            "unresolved": 0,
+            "last_used": 8
+          },
+          {
+            "index": 1,
+            "phrase": "lex cc177cf0",
+            "op": "EXPLAIN",
+            "uses": 2,
+            "successes": 2,
+            "unresolved": 0,
+            "last_used": 9
+          },
+          {
+            "index": 2,
+            "phrase": "lex dd0e8e93",
+            "op": "RECALL",
+            "uses": 2,
+            "successes": 2,
+            "unresolved": 0,
+            "last_used": 10
+          }
+        ],
+        "resource": {
+          "renewable": true,
+          "enabled": true,
+          "total_granted": 0,
+          "remaining": 0,
+          "spent": 0,
+          "serial": 0,
+          "observation": 0,
+          "pending_id": "",
+          "pending_phrase": "",
+          "epoch": "blind_E03_208293bb-cut2"
+        },
+        "candidate_count": 1,
+        "candidate_mask": 64,
+        "demonstration_count": 2,
+        "current_demo_count": 2,
+        "historical_demo_count": 4,
+        "last_correction_id": 4,
+        "current_stage": "CONFIRMED",
+        "contradiction": false,
+        "generation": 11,
+        "boundaries": 2,
+        "epoch_generation": 11,
+        "proposal_count": 1,
+        "proposals": [
+          {
+            "id": "P11:blind_E03_208293bb-cut2:1",
+            "generation": 11,
+            "token1": "tf54d773d",
+            "token2": "t8bf43229",
+            "sequence": [
+              "EXPLAIN",
+              "RECALL"
+            ],
+            "used": true,
+            "current": false
+          }
+        ],
+        "ledger_count": 6,
+        "ledger_bytes": 1104,
+        "ledger_dropped": 0,
+        "ledger_invalidated": false,
+        "ledger": [
+          {
+            "id": 1,
+            "owner": "test",
+            "context": "blind_E03_208293bb",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 0,
+            "token2_id": 1,
+            "token1": "t8bf43229",
+            "token2": "tf54d773d",
+            "actual": [
+              {
+                "work_id": 1,
+                "slot": 1,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              },
+              {
+                "work_id": 2,
+                "slot": 2,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 1152,
+            "generation_before": 3,
+            "generation_after": 4,
+            "observed_slot": 2,
+            "observed_arrivals": 2,
+            "correction": null
+          },
+          {
+            "id": 2,
+            "owner": "test",
+            "context": "blind_E03_208293bb",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 0,
+            "token2_id": 2,
+            "token1": "t8bf43229",
+            "token2": "tdbed05a9",
+            "actual": [
+              {
+                "work_id": 3,
+                "slot": 3,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 4,
+                "slot": 4,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 1152,
+            "mask_after": 128,
+            "generation_before": 4,
+            "generation_after": 5,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": null
+          },
+          {
+            "id": 3,
+            "owner": "test",
+            "context": "blind_E03_208293bb",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 128,
+            "mask_after": 4095,
+            "generation_before": 5,
+            "generation_after": 6,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 2,
+              "old_op": "EXPLAIN",
+              "new_op": "RECALL",
+              "summary_serial": 1
+            }
+          },
+          {
+            "id": 4,
+            "owner": "test",
+            "context": "blind_E03_208293bb",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 4095,
+            "mask_after": 4095,
+            "generation_before": 6,
+            "generation_after": 7,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 1,
+              "old_op": "RECALL",
+              "new_op": "EXPLAIN",
+              "summary_serial": 2
+            }
+          },
+          {
+            "id": 5,
+            "owner": "test",
+            "context": "blind_E03_208293bb-cut1",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "tf54d773d",
+            "token2": "tdbed05a9",
+            "actual": [
+              {
+                "work_id": 5,
+                "slot": 5,
+                "binding_index": 1,
+                "op": "EXPLAIN",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 6,
+                "slot": 6,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 96,
+            "generation_before": 8,
+            "generation_after": 9,
+            "observed_slot": 6,
+            "observed_arrivals": 6,
+            "correction": null
+          },
+          {
+            "id": 6,
+            "owner": "test",
+            "context": "blind_E03_208293bb-cut1",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 0,
+            "token2_id": 2,
+            "token1": "t8bf43229",
+            "token2": "tdbed05a9",
+            "actual": [
+              {
+                "work_id": 7,
+                "slot": 7,
+                "binding_index": 2,
+                "op": "RECALL",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 8,
+                "slot": 8,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 96,
+            "mask_after": 64,
+            "generation_before": 9,
+            "generation_after": 10,
+            "observed_slot": 8,
+            "observed_arrivals": 8,
+            "correction": null
+          }
+        ],
+        "learner_bytes": 216,
+        "proposal_bytes": 288,
+        "additional_private_bytes": 1640,
+        "own_bytes": 1670,
+        "total_own_bytes": 3310,
+        "management_bytes": 2048,
+        "shared_bytes": 0,
+        "caps": {
+          "max_slots": 24,
+          "max_arrivals": 48,
+          "queue_cap": 6,
+          "max_demo_pairs": 12,
+          "ledger_cap": 8,
+          "max_proposals": 9,
+          "native_lifetime_grant": 16,
+          "native_remaining": 4,
+          "native_activity_operations": 64,
+          "session_total_grant": 4,
+          "max_available_grant_per_owner": 1,
+          "effective_grant": 0,
+          "own_bytes": 32768,
+          "management_bytes": 8192,
+          "additional_private_bytes": 2048,
+          "shared_bytes": 2048
+        }
+      }
+    },
+    "C04": {
+      "commands": 58,
+      "steps": 10,
+      "valid_work": 7,
+      "unknown_work": 3,
+      "old_demos": 2,
+      "new_demos": 2,
+      "restores": 1,
+      "retained": 6,
+      "dropped": 0,
+      "query_statuses": {
+        "UNKNOWN": 2,
+        "CONFIRMED": 19,
+        "PARTIAL": 2,
+        "INVALIDATED": 2
+      },
+      "positive_confirm": 1,
+      "stale_refusal": 5,
+      "scope_refusals": {
+        "demo": 1,
+        "work": 1
+      },
+      "proposal_stages": {
+        "CONFIRMED": 3,
+        "INVALIDATED": 2,
+        "PARTIAL": 2
+      },
+      "prediction_rows": [
+        {
+          "command_id": 14,
+          "pid": 1059760,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 0,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 14,
+            "pid": 1059760,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t8f85892f",
+            "token2": "tf484002f",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "EXPLAIN",
+              "RECALL"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "EXPLAIN",
+              "RECALL"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 4,
+            "proposal_id": "P5:blind_E04_39d28abe:1"
+          }
+        },
+        {
+          "command_id": 21,
+          "pid": 1059760,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 1,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 21,
+            "pid": 1059760,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t8f85892f",
+            "token2": "tf484002f",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 27,
+          "pid": 1059760,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 27,
+            "pid": 1059760,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t8f85892f",
+            "token2": "tf484002f",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 32,
+          "pid": 1059760,
+          "pair": "YZ",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 32,
+            "pid": 1059760,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "t8f85892f",
+            "token2": "t14f09910",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 33,
+          "pid": 1059760,
+          "pair": "YX",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 33,
+            "pid": 1059760,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "t8f85892f",
+            "token2": "tf484002f",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 37,
+          "pid": 1059760,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 37,
+            "pid": 1059760,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "role": "propose",
+            "part": 0,
+            "slot": 8,
+            "token1": "t8f85892f",
+            "token2": "tf484002f",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 8,
+            "proposal_id": "P9:blind_E04_39d28abe:2"
+          }
+        },
+        {
+          "command_id": 6,
+          "pid": 1059761,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 6,
+            "pid": 1059761,
+            "owner": "B",
+            "context": "blind_E04_39d28abe-cut2",
+            "role": "propose",
+            "part": 0,
+            "slot": 8,
+            "token1": "t8f85892f",
+            "token2": "tf484002f",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 8,
+            "proposal_id": "P10:blind_E04_39d28abe-cut2:1"
+          }
+        }
+      ],
+      "confirmed": [
+        {
+          "id": "P10:blind_E04_39d28abe-cut2:1",
+          "sequence": [
+            "RECALL",
+            "EXPLAIN"
+          ],
+          "actual": [
+            {
+              "work_id": 9,
+              "slot": 9,
+              "binding_index": 2,
+              "op": "RECALL",
+              "functional_status": "ACCEPTED",
+              "valid_work": true
+            },
+            {
+              "work_id": 10,
+              "slot": 10,
+              "binding_index": 1,
+              "op": "EXPLAIN",
+              "functional_status": "ACCEPTED",
+              "valid_work": true
+            }
+          ]
+        }
+      ],
+      "actual_restores": [
+        [
+          1059761,
+          "new_unique.relearn",
+          "CONFIRMED"
+        ]
+      ],
+      "allocation_differences": [],
+      "old_sticky_sequence": [
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "b1_current_sequence": [
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "expected_new_sequence": [
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "actual_demo_order": {
+        "old": [
+          "YZ",
+          "XY"
+        ],
+        "new": [
+          "XY",
+          "YZ"
+        ]
+      },
+      "peak": {
+        "own_bytes": 1667,
+        "total_own_bytes": 3307,
+        "additional_private_bytes": 1640,
+        "ledger_bytes": 1104,
+        "management_bytes": 2048,
+        "shared_bytes": 0,
+        "slot": 10,
+        "arrivals": 10
+      },
+      "final_state": {
+        "owner": "B",
+        "context": "blind_E04_39d28abe-cut2",
+        "active": true,
+        "slot": 10,
+        "arrivals": 10,
+        "known_mask": 1023,
+        "attempted_mask": 1023,
+        "valid_mask": 1009,
+        "expired_mask": 0,
+        "queue_count": 0,
+        "experience_count": 0,
+        "belief_count": 0,
+        "sequence": 0,
+        "evidence_order": 0,
+        "activity_operations": 0,
+        "memory_clock": 10,
+        "autobio_count": 2,
+        "autobio_serial": 2,
+        "native_pending_effect": false,
+        "goal_active": false,
+        "bindings": [
+          {
+            "index": 0,
+            "phrase": "lex 399d1000",
+            "op": "STATUS",
+            "uses": 2,
+            "successes": 2,
+            "unresolved": 0,
+            "last_used": 8
+          },
+          {
+            "index": 1,
+            "phrase": "lex 7ae75b49",
+            "op": "EXPLAIN",
+            "uses": 2,
+            "successes": 2,
+            "unresolved": 0,
+            "last_used": 10
+          },
+          {
+            "index": 2,
+            "phrase": "lex a518e697",
+            "op": "RECALL",
+            "uses": 3,
+            "successes": 3,
+            "unresolved": 0,
+            "last_used": 9
+          }
+        ],
+        "resource": {
+          "renewable": true,
+          "enabled": true,
+          "total_granted": 0,
+          "remaining": 0,
+          "spent": 0,
+          "serial": 0,
+          "observation": 0,
+          "pending_id": "",
+          "pending_phrase": "",
+          "epoch": "blind_E04_39d28abe-cut2"
+        },
+        "candidate_count": 1,
+        "candidate_mask": 1024,
+        "demonstration_count": 2,
+        "current_demo_count": 2,
+        "historical_demo_count": 4,
+        "last_correction_id": 4,
+        "current_stage": "CONFIRMED",
+        "contradiction": false,
+        "generation": 10,
+        "boundaries": 1,
+        "epoch_generation": 10,
+        "proposal_count": 1,
+        "proposals": [
+          {
+            "id": "P10:blind_E04_39d28abe-cut2:1",
+            "generation": 10,
+            "token1": "t8f85892f",
+            "token2": "tf484002f",
+            "sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "used": true,
+            "current": false
+          }
+        ],
+        "ledger_count": 6,
+        "ledger_bytes": 1104,
+        "ledger_dropped": 0,
+        "ledger_invalidated": false,
+        "ledger": [
+          {
+            "id": 1,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "t8f85892f",
+            "token2": "t14f09910",
+            "actual": [
+              {
+                "work_id": 1,
+                "slot": 1,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 2,
+                "slot": 2,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 2304,
+            "generation_before": 3,
+            "generation_after": 4,
+            "observed_slot": 2,
+            "observed_arrivals": 2,
+            "correction": null
+          },
+          {
+            "id": 2,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 0,
+            "token2_id": 1,
+            "token1": "tf484002f",
+            "token2": "t8f85892f",
+            "actual": [
+              {
+                "work_id": 3,
+                "slot": 3,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              },
+              {
+                "work_id": 4,
+                "slot": 4,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 2304,
+            "mask_after": 2048,
+            "generation_before": 4,
+            "generation_after": 5,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": null
+          },
+          {
+            "id": 3,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 2048,
+            "mask_after": 4095,
+            "generation_before": 5,
+            "generation_after": 6,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 2,
+              "old_op": "EXPLAIN",
+              "new_op": "RECALL",
+              "summary_serial": 1
+            }
+          },
+          {
+            "id": 4,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 4095,
+            "mask_after": 4095,
+            "generation_before": 6,
+            "generation_after": 7,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 1,
+              "old_op": "RECALL",
+              "new_op": "EXPLAIN",
+              "summary_serial": 2
+            }
+          },
+          {
+            "id": 5,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 0,
+            "token2_id": 1,
+            "token1": "tf484002f",
+            "token2": "t8f85892f",
+            "actual": [
+              {
+                "work_id": 5,
+                "slot": 5,
+                "binding_index": 1,
+                "op": "EXPLAIN",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 6,
+                "slot": 6,
+                "binding_index": 2,
+                "op": "RECALL",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 1152,
+            "generation_before": 7,
+            "generation_after": 8,
+            "observed_slot": 6,
+            "observed_arrivals": 6,
+            "correction": null
+          },
+          {
+            "id": 6,
+            "owner": "B",
+            "context": "blind_E04_39d28abe",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "t8f85892f",
+            "token2": "t14f09910",
+            "actual": [
+              {
+                "work_id": 7,
+                "slot": 7,
+                "binding_index": 2,
+                "op": "RECALL",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 8,
+                "slot": 8,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 1152,
+            "mask_after": 1024,
+            "generation_before": 8,
+            "generation_after": 9,
+            "observed_slot": 8,
+            "observed_arrivals": 8,
+            "correction": null
+          }
+        ],
+        "learner_bytes": 216,
+        "proposal_bytes": 288,
+        "additional_private_bytes": 1640,
+        "own_bytes": 1667,
+        "total_own_bytes": 3307,
+        "management_bytes": 2048,
+        "shared_bytes": 0,
+        "caps": {
+          "max_slots": 24,
+          "max_arrivals": 48,
+          "queue_cap": 6,
+          "max_demo_pairs": 12,
+          "ledger_cap": 8,
+          "max_proposals": 9,
+          "native_lifetime_grant": 16,
+          "native_remaining": 4,
+          "native_activity_operations": 64,
+          "session_total_grant": 4,
+          "max_available_grant_per_owner": 1,
+          "effective_grant": 0,
+          "own_bytes": 32768,
+          "management_bytes": 8192,
+          "additional_private_bytes": 2048,
+          "shared_bytes": 2048
+        }
+      }
+    },
+    "C05": {
+      "commands": 50,
+      "steps": 6,
+      "valid_work": 4,
+      "unknown_work": 2,
+      "old_demos": 2,
+      "new_demos": 1,
+      "restores": 1,
+      "retained": 5,
+      "dropped": 0,
+      "query_statuses": {
+        "UNKNOWN": 2,
+        "CONFIRMED": 12,
+        "PARTIAL": 3,
+        "INVALIDATED": 3
+      },
+      "positive_confirm": 0,
+      "stale_refusal": 4,
+      "scope_refusals": {
+        "demo": 1,
+        "work": 1
+      },
+      "proposal_stages": {
+        "CONFIRMED": 1,
+        "INVALIDATED": 3,
+        "PARTIAL": 3
+      },
+      "prediction_rows": [
+        {
+          "command_id": 14,
+          "pid": 1059762,
+          "pair": "ZX",
+          "stage": "CONFIRMED",
+          "corrections": 0,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 14,
+            "pid": 1059762,
+            "owner": "A",
+            "context": "blind_E05_09f1f829",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "ta7e269c5",
+            "token2": "t61af40be",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 4,
+            "proposal_id": "P5:blind_E05_09f1f829:1"
+          }
+        },
+        {
+          "command_id": 21,
+          "pid": 1059762,
+          "pair": "ZX",
+          "stage": "INVALIDATED",
+          "corrections": 1,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 21,
+            "pid": 1059762,
+            "owner": "A",
+            "context": "blind_E05_09f1f829",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "ta7e269c5",
+            "token2": "t61af40be",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 27,
+          "pid": 1059762,
+          "pair": "ZX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 27,
+            "pid": 1059762,
+            "owner": "A",
+            "context": "blind_E05_09f1f829",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "ta7e269c5",
+            "token2": "t61af40be",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 6,
+          "pid": 1059763,
+          "pair": "ZX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 6,
+            "pid": 1059763,
+            "owner": "A",
+            "context": "blind_E05_09f1f829-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "ta7e269c5",
+            "token2": "t61af40be",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 11,
+          "pid": 1059763,
+          "pair": "XY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 11,
+            "pid": 1059763,
+            "owner": "A",
+            "context": "blind_E05_09f1f829-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "t61af40be",
+            "token2": "t74bf3f73",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 12,
+          "pid": 1059763,
+          "pair": "ZY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 12,
+            "pid": 1059763,
+            "owner": "A",
+            "context": "blind_E05_09f1f829-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "ta7e269c5",
+            "token2": "t74bf3f73",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "EXPLAIN",
+              "RECALL"
+            ],
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 13,
+          "pid": 1059763,
+          "pair": "ZX",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 13,
+            "pid": 1059763,
+            "owner": "A",
+            "context": "blind_E05_09f1f829-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "ta7e269c5",
+            "token2": "t61af40be",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        }
+      ],
+      "confirmed": [],
+      "actual_restores": [
+        [
+          1059763,
+          "pre_new.relearn",
+          "INVALIDATED"
+        ]
+      ],
+      "allocation_differences": [],
+      "old_sticky_sequence": [
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "b1_current_sequence": null,
+      "expected_new_sequence": [
+        "EXPLAIN",
+        "STATUS"
+      ],
+      "actual_demo_order": {
+        "old": [
+          "YZ",
+          "XY"
+        ],
+        "new": [
+          "YZ"
+        ]
+      },
+      "peak": {
+        "own_bytes": 1665,
+        "total_own_bytes": 3305,
+        "additional_private_bytes": 1640,
+        "ledger_bytes": 1104,
+        "management_bytes": 1984,
+        "shared_bytes": 0,
+        "slot": 6,
+        "arrivals": 6
+      },
+      "final_state": {
+        "owner": "A",
+        "context": "blind_E05_09f1f829-cut1",
+        "active": true,
+        "slot": 6,
+        "arrivals": 6,
+        "known_mask": 63,
+        "attempted_mask": 63,
+        "valid_mask": 54,
+        "expired_mask": 0,
+        "queue_count": 0,
+        "experience_count": 0,
+        "belief_count": 0,
+        "sequence": 0,
+        "evidence_order": 0,
+        "activity_operations": 0,
+        "memory_clock": 6,
+        "autobio_count": 2,
+        "autobio_serial": 2,
+        "native_pending_effect": false,
+        "goal_active": false,
+        "bindings": [
+          {
+            "index": 0,
+            "phrase": "lex 0e86b6e6",
+            "op": "RECALL",
+            "uses": 1,
+            "successes": 1,
+            "unresolved": 0,
+            "last_used": 5
+          },
+          {
+            "index": 1,
+            "phrase": "lex 58a6f7d4",
+            "op": "STATUS",
+            "uses": 0,
+            "successes": 0,
+            "unresolved": 0,
+            "last_used": 4
+          },
+          {
+            "index": 2,
+            "phrase": "lex 61ec1e24",
+            "op": "EXPLAIN",
+            "uses": 2,
+            "successes": 1,
+            "unresolved": 1,
+            "last_used": 6
+          }
+        ],
+        "resource": {
+          "renewable": true,
+          "enabled": true,
+          "total_granted": 0,
+          "remaining": 0,
+          "spent": 0,
+          "serial": 0,
+          "observation": 0,
+          "pending_id": "",
+          "pending_phrase": "",
+          "epoch": "blind_E05_09f1f829-cut1"
+        },
+        "candidate_count": 2,
+        "candidate_mask": 9,
+        "demonstration_count": 1,
+        "current_demo_count": 1,
+        "historical_demo_count": 3,
+        "last_correction_id": 4,
+        "current_stage": "PARTIAL",
+        "contradiction": false,
+        "generation": 9,
+        "boundaries": 1,
+        "epoch_generation": 8,
+        "proposal_count": 0,
+        "proposals": [],
+        "ledger_count": 5,
+        "ledger_bytes": 1104,
+        "ledger_dropped": 0,
+        "ledger_invalidated": false,
+        "ledger": [
+          {
+            "id": 1,
+            "owner": "A",
+            "context": "blind_E05_09f1f829",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "t74bf3f73",
+            "token2": "ta7e269c5",
+            "actual": [
+              {
+                "work_id": 1,
+                "slot": 1,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              },
+              {
+                "work_id": 2,
+                "slot": 2,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 96,
+            "generation_before": 3,
+            "generation_after": 4,
+            "observed_slot": 2,
+            "observed_arrivals": 2,
+            "correction": null
+          },
+          {
+            "id": 2,
+            "owner": "A",
+            "context": "blind_E05_09f1f829",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 0,
+            "token2_id": 1,
+            "token1": "t61af40be",
+            "token2": "t74bf3f73",
+            "actual": [
+              {
+                "work_id": 3,
+                "slot": 3,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 4,
+                "slot": 4,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 96,
+            "mask_after": 32,
+            "generation_before": 4,
+            "generation_after": 5,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": null
+          },
+          {
+            "id": 3,
+            "owner": "A",
+            "context": "blind_E05_09f1f829",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 32,
+            "mask_after": 4095,
+            "generation_before": 5,
+            "generation_after": 6,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 0,
+              "old_op": "STATUS",
+              "new_op": "RECALL",
+              "summary_serial": 1
+            }
+          },
+          {
+            "id": 4,
+            "owner": "A",
+            "context": "blind_E05_09f1f829",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 4095,
+            "mask_after": 4095,
+            "generation_before": 6,
+            "generation_after": 7,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 1,
+              "old_op": "RECALL",
+              "new_op": "STATUS",
+              "summary_serial": 2
+            }
+          },
+          {
+            "id": 5,
+            "owner": "A",
+            "context": "blind_E05_09f1f829-cut1",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "t74bf3f73",
+            "token2": "ta7e269c5",
+            "actual": [
+              {
+                "work_id": 5,
+                "slot": 5,
+                "binding_index": 0,
+                "op": "RECALL",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 6,
+                "slot": 6,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 9,
+            "generation_before": 8,
+            "generation_after": 9,
+            "observed_slot": 6,
+            "observed_arrivals": 6,
+            "correction": null
+          }
+        ],
+        "learner_bytes": 216,
+        "proposal_bytes": 288,
+        "additional_private_bytes": 1640,
+        "own_bytes": 1665,
+        "total_own_bytes": 3305,
+        "management_bytes": 1984,
+        "shared_bytes": 0,
+        "caps": {
+          "max_slots": 24,
+          "max_arrivals": 48,
+          "queue_cap": 6,
+          "max_demo_pairs": 12,
+          "ledger_cap": 8,
+          "max_proposals": 9,
+          "native_lifetime_grant": 16,
+          "native_remaining": 4,
+          "native_activity_operations": 64,
+          "session_total_grant": 4,
+          "max_available_grant_per_owner": 1,
+          "effective_grant": 0,
+          "own_bytes": 32768,
+          "management_bytes": 8192,
+          "additional_private_bytes": 2048,
+          "shared_bytes": 2048
+        }
+      }
+    },
+    "C06": {
+      "commands": 40,
+      "steps": 6,
+      "valid_work": 4,
+      "unknown_work": 2,
+      "old_demos": 2,
+      "new_demos": 1,
+      "restores": 0,
+      "retained": 5,
+      "dropped": 0,
+      "query_statuses": {
+        "UNKNOWN": 2,
+        "CONFIRMED": 10,
+        "PARTIAL": 3,
+        "INVALIDATED": 2
+      },
+      "positive_confirm": 0,
+      "stale_refusal": 3,
+      "scope_refusals": {
+        "demo": 1,
+        "work": 1
+      },
+      "proposal_stages": {
+        "CONFIRMED": 1,
+        "INVALIDATED": 2,
+        "PARTIAL": 3
+      },
+      "prediction_rows": [
+        {
+          "command_id": 14,
+          "pid": 1059764,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 0,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 14,
+            "pid": 1059764,
+            "owner": "B",
+            "context": "blind_E06_8e892838",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "te9b7f0b7",
+            "token2": "tcc5a412b",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "STATUS"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "STATUS"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 4,
+            "proposal_id": "P5:blind_E06_8e892838:1"
+          }
+        },
+        {
+          "command_id": 21,
+          "pid": 1059764,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 1,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 21,
+            "pid": 1059764,
+            "owner": "B",
+            "context": "blind_E06_8e892838",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "te9b7f0b7",
+            "token2": "tcc5a412b",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 27,
+          "pid": 1059764,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 27,
+            "pid": 1059764,
+            "owner": "B",
+            "context": "blind_E06_8e892838",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "te9b7f0b7",
+            "token2": "tcc5a412b",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 32,
+          "pid": 1059764,
+          "pair": "XY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 32,
+            "pid": 1059764,
+            "owner": "B",
+            "context": "blind_E06_8e892838",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "tcc5a412b",
+            "token2": "te9b7f0b7",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 33,
+          "pid": 1059764,
+          "pair": "ZX",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 33,
+            "pid": 1059764,
+            "owner": "B",
+            "context": "blind_E06_8e892838",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "t25c038ae",
+            "token2": "tcc5a412b",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "EXPLAIN",
+              "STATUS"
+            ],
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 34,
+          "pid": 1059764,
+          "pair": "YX",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 34,
+            "pid": 1059764,
+            "owner": "B",
+            "context": "blind_E06_8e892838",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "te9b7f0b7",
+            "token2": "tcc5a412b",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        }
+      ],
+      "confirmed": [],
+      "actual_restores": [],
+      "allocation_differences": [],
+      "old_sticky_sequence": [
+        "RECALL",
+        "STATUS"
+      ],
+      "b1_current_sequence": null,
+      "expected_new_sequence": [
+        "RECALL",
+        "STATUS"
+      ],
+      "actual_demo_order": {
+        "old": [
+          "YZ",
+          "XY"
+        ],
+        "new": [
+          "XZ"
+        ]
+      },
+      "peak": {
+        "own_bytes": 1661,
+        "total_own_bytes": 3301,
+        "additional_private_bytes": 1640,
+        "ledger_bytes": 1104,
+        "management_bytes": 1984,
+        "shared_bytes": 0,
+        "slot": 6,
+        "arrivals": 6
+      },
+      "final_state": {
+        "owner": "B",
+        "context": "blind_E06_8e892838",
+        "active": true,
+        "slot": 6,
+        "arrivals": 6,
+        "known_mask": 63,
+        "attempted_mask": 63,
+        "valid_mask": 54,
+        "expired_mask": 0,
+        "queue_count": 0,
+        "experience_count": 0,
+        "belief_count": 0,
+        "sequence": 0,
+        "evidence_order": 0,
+        "activity_operations": 0,
+        "memory_clock": 6,
+        "autobio_count": 2,
+        "autobio_serial": 2,
+        "native_pending_effect": false,
+        "goal_active": false,
+        "bindings": [
+          {
+            "index": 0,
+            "phrase": "lex ecbbcdaa",
+            "op": "EXPLAIN",
+            "uses": 1,
+            "successes": 1,
+            "unresolved": 0,
+            "last_used": 6
+          },
+          {
+            "index": 1,
+            "phrase": "lex d598d3ce",
+            "op": "RECALL",
+            "uses": 1,
+            "successes": 0,
+            "unresolved": 1,
+            "last_used": 4
+          },
+          {
+            "index": 2,
+            "phrase": "lex de98e689",
+            "op": "STATUS",
+            "uses": 1,
+            "successes": 1,
+            "unresolved": 0,
+            "last_used": 5
+          }
+        ],
+        "resource": {
+          "renewable": true,
+          "enabled": true,
+          "total_granted": 0,
+          "remaining": 0,
+          "spent": 0,
+          "serial": 0,
+          "observation": 0,
+          "pending_id": "",
+          "pending_phrase": "",
+          "epoch": "blind_E06_8e892838"
+        },
+        "candidate_count": 2,
+        "candidate_mask": 2049,
+        "demonstration_count": 1,
+        "current_demo_count": 1,
+        "historical_demo_count": 3,
+        "last_correction_id": 4,
+        "current_stage": "PARTIAL",
+        "contradiction": false,
+        "generation": 8,
+        "boundaries": 0,
+        "epoch_generation": 0,
+        "proposal_count": 1,
+        "proposals": [
+          {
+            "id": "P5:blind_E06_8e892838:1",
+            "generation": 5,
+            "token1": "te9b7f0b7",
+            "token2": "tcc5a412b",
+            "sequence": [
+              "RECALL",
+              "STATUS"
+            ],
+            "used": false,
+            "current": false
+          }
+        ],
+        "ledger_count": 5,
+        "ledger_bytes": 1104,
+        "ledger_dropped": 0,
+        "ledger_invalidated": false,
+        "ledger": [
+          {
+            "id": 1,
+            "owner": "B",
+            "context": "blind_E06_8e892838",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "te9b7f0b7",
+            "token2": "t25c038ae",
+            "actual": [
+              {
+                "work_id": 1,
+                "slot": 1,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              },
+              {
+                "work_id": 2,
+                "slot": 2,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 96,
+            "generation_before": 3,
+            "generation_after": 4,
+            "observed_slot": 2,
+            "observed_arrivals": 2,
+            "correction": null
+          },
+          {
+            "id": 2,
+            "owner": "B",
+            "context": "blind_E06_8e892838",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 0,
+            "token2_id": 1,
+            "token1": "tcc5a412b",
+            "token2": "te9b7f0b7",
+            "actual": [
+              {
+                "work_id": 3,
+                "slot": 3,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 4,
+                "slot": 4,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 96,
+            "mask_after": 32,
+            "generation_before": 4,
+            "generation_after": 5,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": null
+          },
+          {
+            "id": 3,
+            "owner": "B",
+            "context": "blind_E06_8e892838",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 32,
+            "mask_after": 4095,
+            "generation_before": 5,
+            "generation_after": 6,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 2,
+              "old_op": "EXPLAIN",
+              "new_op": "STATUS",
+              "summary_serial": 1
+            }
+          },
+          {
+            "id": 4,
+            "owner": "B",
+            "context": "blind_E06_8e892838",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 4095,
+            "mask_after": 4095,
+            "generation_before": 6,
+            "generation_after": 7,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 0,
+              "old_op": "STATUS",
+              "new_op": "EXPLAIN",
+              "summary_serial": 2
+            }
+          },
+          {
+            "id": 5,
+            "owner": "B",
+            "context": "blind_E06_8e892838",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 0,
+            "token2_id": 2,
+            "token1": "tcc5a412b",
+            "token2": "t25c038ae",
+            "actual": [
+              {
+                "work_id": 5,
+                "slot": 5,
+                "binding_index": 2,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 6,
+                "slot": 6,
+                "binding_index": 0,
+                "op": "EXPLAIN",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 2049,
+            "generation_before": 7,
+            "generation_after": 8,
+            "observed_slot": 6,
+            "observed_arrivals": 6,
+            "correction": null
+          }
+        ],
+        "learner_bytes": 216,
+        "proposal_bytes": 288,
+        "additional_private_bytes": 1640,
+        "own_bytes": 1661,
+        "total_own_bytes": 3301,
+        "management_bytes": 1984,
+        "shared_bytes": 0,
+        "caps": {
+          "max_slots": 24,
+          "max_arrivals": 48,
+          "queue_cap": 6,
+          "max_demo_pairs": 12,
+          "ledger_cap": 8,
+          "max_proposals": 9,
+          "native_lifetime_grant": 16,
+          "native_remaining": 4,
+          "native_activity_operations": 64,
+          "session_total_grant": 4,
+          "max_available_grant_per_owner": 1,
+          "effective_grant": 0,
+          "own_bytes": 32768,
+          "management_bytes": 8192,
+          "additional_private_bytes": 2048,
+          "shared_bytes": 2048
+        }
+      }
+    },
+    "C07": {
+      "commands": 53,
+      "steps": 8,
+      "valid_work": 5,
+      "unknown_work": 3,
+      "old_demos": 2,
+      "new_demos": 2,
+      "restores": 1,
+      "retained": 6,
+      "dropped": 0,
+      "query_statuses": {
+        "UNKNOWN": 2,
+        "CONFIRMED": 13,
+        "PARTIAL": 2,
+        "INVALIDATED": 3,
+        "CONTRADICTION": 2
+      },
+      "positive_confirm": 0,
+      "stale_refusal": 4,
+      "scope_refusals": {
+        "demo": 1,
+        "work": 1
+      },
+      "proposal_stages": {
+        "CONFIRMED": 1,
+        "INVALIDATED": 3,
+        "PARTIAL": 2,
+        "CONTRADICTION": 1
+      },
+      "prediction_rows": [
+        {
+          "command_id": 14,
+          "pid": 1059765,
+          "pair": "ZX",
+          "stage": "CONFIRMED",
+          "corrections": 0,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 14,
+            "pid": 1059765,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1ba221d4",
+            "token2": "tcaea7f24",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "STATUS"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "STATUS"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 4,
+            "proposal_id": "P5:blind_E07_51d7bb27:1"
+          }
+        },
+        {
+          "command_id": 21,
+          "pid": 1059765,
+          "pair": "ZX",
+          "stage": "INVALIDATED",
+          "corrections": 1,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 21,
+            "pid": 1059765,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1ba221d4",
+            "token2": "tcaea7f24",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 27,
+          "pid": 1059765,
+          "pair": "ZX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 27,
+            "pid": 1059765,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1ba221d4",
+            "token2": "tcaea7f24",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 6,
+          "pid": 1059766,
+          "pair": "ZX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 6,
+            "pid": 1059766,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1ba221d4",
+            "token2": "tcaea7f24",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 11,
+          "pid": 1059766,
+          "pair": "XY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 11,
+            "pid": 1059766,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "tcaea7f24",
+            "token2": "tcdac70b7",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 12,
+          "pid": 1059766,
+          "pair": "ZY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 12,
+            "pid": 1059766,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "t1ba221d4",
+            "token2": "tcdac70b7",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "EXPLAIN",
+              "RECALL"
+            ],
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 16,
+          "pid": 1059766,
+          "pair": "ZX",
+          "stage": "CONTRADICTION",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 16,
+            "pid": 1059766,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 8,
+            "token1": "t1ba221d4",
+            "token2": "tcaea7f24",
+            "status": "CONTRADICTION",
+            "current_stage": "CONTRADICTION",
+            "sequence": null,
+            "historical_status": "CONTRADICTION",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 0,
+            "arrivals": 8,
+            "proposal_id": null
+          }
+        }
+      ],
+      "confirmed": [],
+      "actual_restores": [
+        [
+          1059766,
+          "pre_new.relearn",
+          "INVALIDATED"
+        ]
+      ],
+      "allocation_differences": [],
+      "old_sticky_sequence": [
+        "RECALL",
+        "STATUS"
+      ],
+      "b1_current_sequence": null,
+      "expected_new_sequence": [
+        "STATUS",
+        "RECALL"
+      ],
+      "actual_demo_order": {
+        "old": [
+          "YZ",
+          "XY"
+        ],
+        "new": [
+          "YZ",
+          "YZ"
+        ]
+      },
+      "peak": {
+        "own_bytes": 1668,
+        "total_own_bytes": 3308,
+        "additional_private_bytes": 1640,
+        "ledger_bytes": 1104,
+        "management_bytes": 2016,
+        "shared_bytes": 0,
+        "slot": 8,
+        "arrivals": 8
+      },
+      "final_state": {
+        "owner": "test",
+        "context": "blind_E07_51d7bb27-cut1",
+        "active": true,
+        "slot": 8,
+        "arrivals": 8,
+        "known_mask": 255,
+        "attempted_mask": 255,
+        "valid_mask": 241,
+        "expired_mask": 0,
+        "queue_count": 0,
+        "experience_count": 0,
+        "belief_count": 0,
+        "sequence": 0,
+        "evidence_order": 0,
+        "activity_operations": 0,
+        "memory_clock": 8,
+        "autobio_count": 2,
+        "autobio_serial": 2,
+        "native_pending_effect": false,
+        "goal_active": false,
+        "bindings": [
+          {
+            "index": 0,
+            "phrase": "lex ea140bbe",
+            "op": "RECALL",
+            "uses": 2,
+            "successes": 2,
+            "unresolved": 0,
+            "last_used": 8
+          },
+          {
+            "index": 1,
+            "phrase": "lex d342f88a",
+            "op": "STATUS",
+            "uses": 0,
+            "successes": 0,
+            "unresolved": 0,
+            "last_used": 4
+          },
+          {
+            "index": 2,
+            "phrase": "lex 48a6d27c",
+            "op": "EXPLAIN",
+            "uses": 4,
+            "successes": 2,
+            "unresolved": 2,
+            "last_used": 7
+          }
+        ],
+        "resource": {
+          "renewable": true,
+          "enabled": true,
+          "total_granted": 0,
+          "remaining": 0,
+          "spent": 0,
+          "serial": 0,
+          "observation": 0,
+          "pending_id": "",
+          "pending_phrase": "",
+          "epoch": "blind_E07_51d7bb27-cut1"
+        },
+        "candidate_count": 0,
+        "candidate_mask": 0,
+        "demonstration_count": 2,
+        "current_demo_count": 2,
+        "historical_demo_count": 4,
+        "last_correction_id": 4,
+        "current_stage": "CONTRADICTION",
+        "contradiction": true,
+        "generation": 10,
+        "boundaries": 1,
+        "epoch_generation": 8,
+        "proposal_count": 0,
+        "proposals": [],
+        "ledger_count": 6,
+        "ledger_bytes": 1104,
+        "ledger_dropped": 0,
+        "ledger_invalidated": false,
+        "ledger": [
+          {
+            "id": 1,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "tcdac70b7",
+            "token2": "t1ba221d4",
+            "actual": [
+              {
+                "work_id": 1,
+                "slot": 1,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 2,
+                "slot": 2,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 144,
+            "generation_before": 3,
+            "generation_after": 4,
+            "observed_slot": 2,
+            "observed_arrivals": 2,
+            "correction": null
+          },
+          {
+            "id": 2,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 0,
+            "token2_id": 1,
+            "token1": "tcaea7f24",
+            "token2": "tcdac70b7",
+            "actual": [
+              {
+                "work_id": 3,
+                "slot": 3,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              },
+              {
+                "work_id": 4,
+                "slot": 4,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 144,
+            "mask_after": 128,
+            "generation_before": 4,
+            "generation_after": 5,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": null
+          },
+          {
+            "id": 3,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 128,
+            "mask_after": 4095,
+            "generation_before": 5,
+            "generation_after": 6,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 0,
+              "old_op": "STATUS",
+              "new_op": "RECALL",
+              "summary_serial": 1
+            }
+          },
+          {
+            "id": 4,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 4095,
+            "mask_after": 4095,
+            "generation_before": 6,
+            "generation_after": 7,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 1,
+              "old_op": "RECALL",
+              "new_op": "STATUS",
+              "summary_serial": 2
+            }
+          },
+          {
+            "id": 5,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27-cut1",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "tcdac70b7",
+            "token2": "t1ba221d4",
+            "actual": [
+              {
+                "work_id": 5,
+                "slot": 5,
+                "binding_index": 0,
+                "op": "RECALL",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 6,
+                "slot": 6,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 9,
+            "generation_before": 8,
+            "generation_after": 9,
+            "observed_slot": 6,
+            "observed_arrivals": 6,
+            "correction": null
+          },
+          {
+            "id": 6,
+            "owner": "test",
+            "context": "blind_E07_51d7bb27-cut1",
+            "kind": "DEMO",
+            "transition": "CONTRADICTION",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "tcdac70b7",
+            "token2": "t1ba221d4",
+            "actual": [
+              {
+                "work_id": 7,
+                "slot": 7,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 8,
+                "slot": 8,
+                "binding_index": 0,
+                "op": "RECALL",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 9,
+            "mask_after": 0,
+            "generation_before": 9,
+            "generation_after": 10,
+            "observed_slot": 8,
+            "observed_arrivals": 8,
+            "correction": null
+          }
+        ],
+        "learner_bytes": 216,
+        "proposal_bytes": 288,
+        "additional_private_bytes": 1640,
+        "own_bytes": 1668,
+        "total_own_bytes": 3308,
+        "management_bytes": 2016,
+        "shared_bytes": 0,
+        "caps": {
+          "max_slots": 24,
+          "max_arrivals": 48,
+          "queue_cap": 6,
+          "max_demo_pairs": 12,
+          "ledger_cap": 8,
+          "max_proposals": 9,
+          "native_lifetime_grant": 16,
+          "native_remaining": 4,
+          "native_activity_operations": 64,
+          "session_total_grant": 4,
+          "max_available_grant_per_owner": 1,
+          "effective_grant": 0,
+          "own_bytes": 32768,
+          "management_bytes": 8192,
+          "additional_private_bytes": 2048,
+          "shared_bytes": 2048
+        }
+      }
+    },
+    "C08": {
+      "commands": 43,
+      "steps": 8,
+      "valid_work": 5,
+      "unknown_work": 3,
+      "old_demos": 2,
+      "new_demos": 2,
+      "restores": 0,
+      "retained": 6,
+      "dropped": 0,
+      "query_statuses": {
+        "UNKNOWN": 2,
+        "CONFIRMED": 11,
+        "PARTIAL": 2,
+        "INVALIDATED": 2,
+        "CONTRADICTION": 2
+      },
+      "positive_confirm": 0,
+      "stale_refusal": 3,
+      "scope_refusals": {
+        "demo": 1,
+        "work": 1
+      },
+      "proposal_stages": {
+        "CONFIRMED": 1,
+        "INVALIDATED": 2,
+        "PARTIAL": 2,
+        "CONTRADICTION": 1
+      },
+      "prediction_rows": [
+        {
+          "command_id": 14,
+          "pid": 1059767,
+          "pair": "ZX",
+          "stage": "CONFIRMED",
+          "corrections": 0,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 14,
+            "pid": 1059767,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "tc4259fff",
+            "token2": "ta68e8540",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "STATUS",
+              "RECALL"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "STATUS",
+              "RECALL"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 4,
+            "proposal_id": "P5:blind_E08_42d9adf4:1"
+          }
+        },
+        {
+          "command_id": 21,
+          "pid": 1059767,
+          "pair": "ZX",
+          "stage": "INVALIDATED",
+          "corrections": 1,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 21,
+            "pid": 1059767,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "tc4259fff",
+            "token2": "ta68e8540",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 27,
+          "pid": 1059767,
+          "pair": "ZX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 27,
+            "pid": 1059767,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "tc4259fff",
+            "token2": "ta68e8540",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 32,
+          "pid": 1059767,
+          "pair": "XY",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 32,
+            "pid": 1059767,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "ta68e8540",
+            "token2": "tfb057a9f",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 33,
+          "pid": 1059767,
+          "pair": "ZX",
+          "stage": "PARTIAL",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 33,
+            "pid": 1059767,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "role": "propose",
+            "part": 0,
+            "slot": 6,
+            "token1": "tc4259fff",
+            "token2": "ta68e8540",
+            "status": "UNKNOWN",
+            "current_stage": "PARTIAL",
+            "sequence": null,
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "STATUS",
+              "EXPLAIN"
+            ],
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 2,
+            "arrivals": 6,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 37,
+          "pid": 1059767,
+          "pair": "ZX",
+          "stage": "CONTRADICTION",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 37,
+            "pid": 1059767,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "role": "propose",
+            "part": 0,
+            "slot": 8,
+            "token1": "tc4259fff",
+            "token2": "ta68e8540",
+            "status": "CONTRADICTION",
+            "current_stage": "CONTRADICTION",
+            "sequence": null,
+            "historical_status": "CONTRADICTION",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 0,
+            "arrivals": 8,
+            "proposal_id": null
+          }
+        }
+      ],
+      "confirmed": [],
+      "actual_restores": [],
+      "allocation_differences": [],
+      "old_sticky_sequence": [
+        "STATUS",
+        "RECALL"
+      ],
+      "b1_current_sequence": null,
+      "expected_new_sequence": [
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "actual_demo_order": {
+        "old": [
+          "XZ",
+          "YZ"
+        ],
+        "new": [
+          "XZ",
+          "XZ"
+        ]
+      },
+      "peak": {
+        "own_bytes": 1661,
+        "total_own_bytes": 3301,
+        "additional_private_bytes": 1640,
+        "ledger_bytes": 1104,
+        "management_bytes": 2016,
+        "shared_bytes": 0,
+        "slot": 8,
+        "arrivals": 8
+      },
+      "final_state": {
+        "owner": "A",
+        "context": "blind_E08_42d9adf4",
+        "active": true,
+        "slot": 8,
+        "arrivals": 8,
+        "known_mask": 255,
+        "attempted_mask": 255,
+        "valid_mask": 242,
+        "expired_mask": 0,
+        "queue_count": 0,
+        "experience_count": 0,
+        "belief_count": 0,
+        "sequence": 0,
+        "evidence_order": 0,
+        "activity_operations": 0,
+        "memory_clock": 8,
+        "autobio_count": 2,
+        "autobio_serial": 2,
+        "native_pending_effect": false,
+        "goal_active": false,
+        "bindings": [
+          {
+            "index": 0,
+            "phrase": "lex a1f1f553",
+            "op": "EXPLAIN",
+            "uses": 2,
+            "successes": 2,
+            "unresolved": 0,
+            "last_used": 8
+          },
+          {
+            "index": 1,
+            "phrase": "lex f6298836",
+            "op": "RECALL",
+            "uses": 2,
+            "successes": 0,
+            "unresolved": 2,
+            "last_used": 3
+          },
+          {
+            "index": 2,
+            "phrase": "lex 7b2da829",
+            "op": "STATUS",
+            "uses": 2,
+            "successes": 2,
+            "unresolved": 0,
+            "last_used": 7
+          }
+        ],
+        "resource": {
+          "renewable": true,
+          "enabled": true,
+          "total_granted": 0,
+          "remaining": 0,
+          "spent": 0,
+          "serial": 0,
+          "observation": 0,
+          "pending_id": "",
+          "pending_phrase": "",
+          "epoch": "blind_E08_42d9adf4"
+        },
+        "candidate_count": 0,
+        "candidate_mask": 0,
+        "demonstration_count": 2,
+        "current_demo_count": 2,
+        "historical_demo_count": 4,
+        "last_correction_id": 4,
+        "current_stage": "CONTRADICTION",
+        "contradiction": true,
+        "generation": 9,
+        "boundaries": 0,
+        "epoch_generation": 0,
+        "proposal_count": 1,
+        "proposals": [
+          {
+            "id": "P5:blind_E08_42d9adf4:1",
+            "generation": 5,
+            "token1": "tc4259fff",
+            "token2": "ta68e8540",
+            "sequence": [
+              "STATUS",
+              "RECALL"
+            ],
+            "used": false,
+            "current": false
+          }
+        ],
+        "ledger_count": 6,
+        "ledger_bytes": 1104,
+        "ledger_dropped": 0,
+        "ledger_invalidated": false,
+        "ledger": [
+          {
+            "id": 1,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 0,
+            "token2_id": 2,
+            "token1": "ta68e8540",
+            "token2": "tc4259fff",
+            "actual": [
+              {
+                "work_id": 1,
+                "slot": 1,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              },
+              {
+                "work_id": 2,
+                "slot": 2,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 72,
+            "generation_before": 3,
+            "generation_after": 4,
+            "observed_slot": 2,
+            "observed_arrivals": 2,
+            "correction": null
+          },
+          {
+            "id": 2,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "tfb057a9f",
+            "token2": "tc4259fff",
+            "actual": [
+              {
+                "work_id": 3,
+                "slot": 3,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              },
+              {
+                "work_id": 4,
+                "slot": 4,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 72,
+            "mask_after": 8,
+            "generation_before": 4,
+            "generation_after": 5,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": null
+          },
+          {
+            "id": 3,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 8,
+            "mask_after": 4095,
+            "generation_before": 5,
+            "generation_after": 6,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 2,
+              "old_op": "EXPLAIN",
+              "new_op": "STATUS",
+              "summary_serial": 1
+            }
+          },
+          {
+            "id": 4,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 4095,
+            "mask_after": 4095,
+            "generation_before": 6,
+            "generation_after": 7,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 0,
+              "old_op": "STATUS",
+              "new_op": "EXPLAIN",
+              "summary_serial": 2
+            }
+          },
+          {
+            "id": 5,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 0,
+            "token2_id": 2,
+            "token1": "ta68e8540",
+            "token2": "tc4259fff",
+            "actual": [
+              {
+                "work_id": 5,
+                "slot": 5,
+                "binding_index": 0,
+                "op": "EXPLAIN",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 6,
+                "slot": 6,
+                "binding_index": 2,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 1026,
+            "generation_before": 7,
+            "generation_after": 8,
+            "observed_slot": 6,
+            "observed_arrivals": 6,
+            "correction": null
+          },
+          {
+            "id": 6,
+            "owner": "A",
+            "context": "blind_E08_42d9adf4",
+            "kind": "DEMO",
+            "transition": "CONTRADICTION",
+            "token1_id": 0,
+            "token2_id": 2,
+            "token1": "ta68e8540",
+            "token2": "tc4259fff",
+            "actual": [
+              {
+                "work_id": 7,
+                "slot": 7,
+                "binding_index": 2,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 8,
+                "slot": 8,
+                "binding_index": 0,
+                "op": "EXPLAIN",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              }
+            ],
+            "mask_before": 1026,
+            "mask_after": 0,
+            "generation_before": 8,
+            "generation_after": 9,
+            "observed_slot": 8,
+            "observed_arrivals": 8,
+            "correction": null
+          }
+        ],
+        "learner_bytes": 216,
+        "proposal_bytes": 288,
+        "additional_private_bytes": 1640,
+        "own_bytes": 1661,
+        "total_own_bytes": 3301,
+        "management_bytes": 2016,
+        "shared_bytes": 0,
+        "caps": {
+          "max_slots": 24,
+          "max_arrivals": 48,
+          "queue_cap": 6,
+          "max_demo_pairs": 12,
+          "ledger_cap": 8,
+          "max_proposals": 9,
+          "native_lifetime_grant": 16,
+          "native_remaining": 4,
+          "native_activity_operations": 64,
+          "session_total_grant": 4,
+          "max_available_grant_per_owner": 1,
+          "effective_grant": 0,
+          "own_bytes": 32768,
+          "management_bytes": 8192,
+          "additional_private_bytes": 2048,
+          "shared_bytes": 2048
+        }
+      }
+    },
+    "FOREIGN": {
+      "commands": 44,
+      "steps": 4,
+      "valid_work": 1,
+      "unknown_work": 3,
+      "old_demos": 2,
+      "new_demos": 0,
+      "restores": 1,
+      "retained": 4,
+      "dropped": 0,
+      "query_statuses": {
+        "UNKNOWN": 2,
+        "CONFIRMED": 9,
+        "PARTIAL": 1,
+        "INVALIDATED": 3,
+        "REJECTED": 2
+      },
+      "positive_confirm": 0,
+      "stale_refusal": 3,
+      "scope_refusals": {
+        "demo": 1,
+        "work": 1
+      },
+      "proposal_stages": {
+        "CONFIRMED": 1,
+        "INVALIDATED": 3
+      },
+      "prediction_rows": [
+        {
+          "command_id": 14,
+          "pid": 1059768,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 0,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 14,
+            "pid": 1059768,
+            "owner": "A",
+            "context": "C01-RELEARN-FOREIGN",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "STATUS"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "STATUS"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 4,
+            "proposal_id": "P5:C01-RELEARN-FOREIGN:1"
+          }
+        },
+        {
+          "command_id": 21,
+          "pid": 1059768,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 1,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 21,
+            "pid": 1059768,
+            "owner": "A",
+            "context": "C01-RELEARN-FOREIGN",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 27,
+          "pid": 1059768,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 27,
+            "pid": 1059768,
+            "owner": "A",
+            "context": "C01-RELEARN-FOREIGN",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 10,
+          "pid": 1059769,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 10,
+            "pid": 1059769,
+            "owner": "A",
+            "context": "C01-RELEARN-FOREIGN-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        }
+      ],
+      "confirmed": [],
+      "actual_restores": [
+        [
+          1059769,
+          "foreign.relearn",
+          "INVALIDATED"
+        ]
+      ],
+      "allocation_differences": [],
+      "old_sticky_sequence": [
+        "RECALL",
+        "STATUS"
+      ],
+      "b1_current_sequence": null,
+      "expected_new_sequence": [
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "actual_demo_order": {
+        "old": [
+          "XZ",
+          "YZ"
+        ],
+        "new": []
+      },
+      "peak": {
+        "own_bytes": 1666,
+        "total_own_bytes": 3306,
+        "additional_private_bytes": 1640,
+        "ledger_bytes": 1104,
+        "management_bytes": 1952,
+        "shared_bytes": 0,
+        "slot": 4,
+        "arrivals": 4
+      },
+      "final_state": {
+        "owner": "A",
+        "context": "C01-RELEARN-FOREIGN-cut1",
+        "active": true,
+        "slot": 4,
+        "arrivals": 4,
+        "known_mask": 15,
+        "attempted_mask": 15,
+        "valid_mask": 1,
+        "expired_mask": 0,
+        "queue_count": 0,
+        "experience_count": 0,
+        "belief_count": 0,
+        "sequence": 0,
+        "evidence_order": 0,
+        "activity_operations": 0,
+        "memory_clock": 4,
+        "autobio_count": 2,
+        "autobio_serial": 2,
+        "native_pending_effect": false,
+        "goal_active": false,
+        "bindings": [
+          {
+            "index": 0,
+            "phrase": "lex 67606343",
+            "op": "STATUS",
+            "uses": 1,
+            "successes": 1,
+            "unresolved": 0,
+            "last_used": 1
+          },
+          {
+            "index": 1,
+            "phrase": "lex 75bdf888",
+            "op": "EXPLAIN",
+            "uses": 0,
+            "successes": 0,
+            "unresolved": 0,
+            "last_used": 3
+          },
+          {
+            "index": 2,
+            "phrase": "lex f091e39a",
+            "op": "RECALL",
+            "uses": 0,
+            "successes": 0,
+            "unresolved": 0,
+            "last_used": 4
+          }
+        ],
+        "resource": {
+          "renewable": true,
+          "enabled": true,
+          "total_granted": 0,
+          "remaining": 0,
+          "spent": 0,
+          "serial": 0,
+          "observation": 0,
+          "pending_id": "",
+          "pending_phrase": "",
+          "epoch": "C01-RELEARN-FOREIGN-cut1"
+        },
+        "candidate_count": 12,
+        "candidate_mask": 4095,
+        "demonstration_count": 0,
+        "current_demo_count": 0,
+        "historical_demo_count": 2,
+        "last_correction_id": 4,
+        "current_stage": "INVALIDATED",
+        "contradiction": false,
+        "generation": 8,
+        "boundaries": 1,
+        "epoch_generation": 8,
+        "proposal_count": 0,
+        "proposals": [],
+        "ledger_count": 4,
+        "ledger_bytes": 1104,
+        "ledger_dropped": 0,
+        "ledger_invalidated": true,
+        "ledger": [
+          {
+            "id": 1,
+            "owner": "A",
+            "context": "C01-RELEARN-FOREIGN",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 0,
+            "token2_id": 2,
+            "token1": "tda8a54e1",
+            "token2": "tdb27585b",
+            "actual": [
+              {
+                "work_id": 1,
+                "slot": 1,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 2,
+                "slot": 2,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 2049,
+            "generation_before": 3,
+            "generation_after": 4,
+            "observed_slot": 2,
+            "observed_arrivals": 2,
+            "correction": null
+          },
+          {
+            "id": 2,
+            "owner": "A",
+            "context": "C01-RELEARN-FOREIGN",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "t1d350983",
+            "token2": "tdb27585b",
+            "actual": [
+              {
+                "work_id": 3,
+                "slot": 3,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              },
+              {
+                "work_id": 4,
+                "slot": 4,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 2049,
+            "mask_after": 1,
+            "generation_before": 4,
+            "generation_after": 5,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": null
+          },
+          {
+            "id": 3,
+            "owner": "A",
+            "context": "C01-RELEARN-FOREIGN",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 1,
+            "mask_after": 4095,
+            "generation_before": 5,
+            "generation_after": 6,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 1,
+              "old_op": "RECALL",
+              "new_op": "EXPLAIN",
+              "summary_serial": 1
+            }
+          },
+          {
+            "id": 4,
+            "owner": "A",
+            "context": "C01-RELEARN-FOREIGN",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 4095,
+            "mask_after": 4095,
+            "generation_before": 6,
+            "generation_after": 7,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 2,
+              "old_op": "EXPLAIN",
+              "new_op": "RECALL",
+              "summary_serial": 2
+            }
+          }
+        ],
+        "learner_bytes": 216,
+        "proposal_bytes": 288,
+        "additional_private_bytes": 1640,
+        "own_bytes": 1666,
+        "total_own_bytes": 3306,
+        "management_bytes": 1952,
+        "shared_bytes": 0,
+        "caps": {
+          "max_slots": 24,
+          "max_arrivals": 48,
+          "queue_cap": 6,
+          "max_demo_pairs": 12,
+          "ledger_cap": 8,
+          "max_proposals": 9,
+          "native_lifetime_grant": 16,
+          "native_remaining": 4,
+          "native_activity_operations": 64,
+          "session_total_grant": 4,
+          "max_available_grant_per_owner": 1,
+          "effective_grant": 0,
+          "own_bytes": 32768,
+          "management_bytes": 8192,
+          "additional_private_bytes": 2048,
+          "shared_bytes": 2048
+        }
+      }
+    },
+    "PARTIAL_SAVE": {
+      "commands": 50,
+      "steps": 8,
+      "valid_work": 5,
+      "unknown_work": 3,
+      "old_demos": 2,
+      "new_demos": 2,
+      "restores": 1,
+      "retained": 4,
+      "dropped": 0,
+      "query_statuses": {
+        "UNKNOWN": 2,
+        "CONFIRMED": 12,
+        "PARTIAL": 2,
+        "INVALIDATED": 3
+      },
+      "positive_confirm": 0,
+      "stale_refusal": 3,
+      "scope_refusals": {
+        "demo": 1,
+        "work": 1
+      },
+      "proposal_stages": {
+        "CONFIRMED": 2,
+        "INVALIDATED": 3
+      },
+      "prediction_rows": [
+        {
+          "command_id": 14,
+          "pid": 1059770,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 0,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 14,
+            "pid": 1059770,
+            "owner": "A",
+            "context": "C01-RELEARN-PARTIAL_SAVE",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "STATUS"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "STATUS"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 4,
+            "proposal_id": "P5:C01-RELEARN-PARTIAL_SAVE:1"
+          }
+        },
+        {
+          "command_id": 21,
+          "pid": 1059770,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 1,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 21,
+            "pid": 1059770,
+            "owner": "A",
+            "context": "C01-RELEARN-PARTIAL_SAVE",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 27,
+          "pid": 1059770,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 27,
+            "pid": 1059770,
+            "owner": "A",
+            "context": "C01-RELEARN-PARTIAL_SAVE",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        },
+        {
+          "command_id": 38,
+          "pid": 1059770,
+          "pair": "YX",
+          "stage": "CONFIRMED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 38,
+            "pid": 1059770,
+            "owner": "A",
+            "context": "C01-RELEARN-PARTIAL_SAVE-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 8,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "KNOWN",
+            "current_stage": "CONFIRMED",
+            "sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "historical_status": "KNOWN",
+            "historical_sequence": [
+              "RECALL",
+              "EXPLAIN"
+            ],
+            "authority_current": true,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 1,
+            "arrivals": 8,
+            "proposal_id": "P10:C01-RELEARN-PARTIAL_SAVE-cut1:1"
+          }
+        },
+        {
+          "command_id": 6,
+          "pid": 1059771,
+          "pair": "YX",
+          "stage": "INVALIDATED",
+          "corrections": 2,
+          "actual": {
+            "kind": "prediction",
+            "command_id": 6,
+            "pid": 1059771,
+            "owner": "A",
+            "context": "C01-RELEARN-PARTIAL_SAVE-cut1",
+            "role": "propose",
+            "part": 0,
+            "slot": 4,
+            "token1": "t1d350983",
+            "token2": "tda8a54e1",
+            "status": "INVALIDATED",
+            "current_stage": "INVALIDATED",
+            "sequence": null,
+            "historical_status": "UNKNOWN",
+            "historical_sequence": null,
+            "authority_current": false,
+            "b0_status": "UNKNOWN",
+            "b0_sequence": null,
+            "candidates": 12,
+            "arrivals": 4,
+            "proposal_id": null
+          }
+        }
+      ],
+      "confirmed": [],
+      "actual_restores": [
+        [
+          1059771,
+          "prior.relearn",
+          "INVALIDATED"
+        ]
+      ],
+      "allocation_differences": [],
+      "old_sticky_sequence": [
+        "RECALL",
+        "STATUS"
+      ],
+      "b1_current_sequence": null,
+      "expected_new_sequence": [
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "actual_demo_order": {
+        "old": [
+          "XZ",
+          "YZ"
+        ],
+        "new": [
+          "YZ",
+          "XY"
+        ]
+      },
+      "peak": {
+        "own_bytes": 1673,
+        "total_own_bytes": 3313,
+        "additional_private_bytes": 1640,
+        "ledger_bytes": 1104,
+        "management_bytes": 2016,
+        "shared_bytes": 0,
+        "slot": 8,
+        "arrivals": 8
+      },
+      "final_state": {
+        "owner": "A",
+        "context": "C01-RELEARN-PARTIAL_SAVE-cut1",
+        "active": true,
+        "slot": 4,
+        "arrivals": 4,
+        "known_mask": 15,
+        "attempted_mask": 15,
+        "valid_mask": 1,
+        "expired_mask": 0,
+        "queue_count": 0,
+        "experience_count": 0,
+        "belief_count": 0,
+        "sequence": 0,
+        "evidence_order": 0,
+        "activity_operations": 0,
+        "memory_clock": 4,
+        "autobio_count": 2,
+        "autobio_serial": 2,
+        "native_pending_effect": false,
+        "goal_active": false,
+        "bindings": [
+          {
+            "index": 0,
+            "phrase": "lex 67606343",
+            "op": "STATUS",
+            "uses": 1,
+            "successes": 1,
+            "unresolved": 0,
+            "last_used": 1
+          },
+          {
+            "index": 1,
+            "phrase": "lex 75bdf888",
+            "op": "EXPLAIN",
+            "uses": 0,
+            "successes": 0,
+            "unresolved": 0,
+            "last_used": 3
+          },
+          {
+            "index": 2,
+            "phrase": "lex f091e39a",
+            "op": "RECALL",
+            "uses": 0,
+            "successes": 0,
+            "unresolved": 0,
+            "last_used": 4
+          }
+        ],
+        "resource": {
+          "renewable": true,
+          "enabled": true,
+          "total_granted": 0,
+          "remaining": 0,
+          "spent": 0,
+          "serial": 0,
+          "observation": 0,
+          "pending_id": "",
+          "pending_phrase": "",
+          "epoch": "C01-RELEARN-PARTIAL_SAVE-cut1"
+        },
+        "candidate_count": 12,
+        "candidate_mask": 4095,
+        "demonstration_count": 0,
+        "current_demo_count": 0,
+        "historical_demo_count": 2,
+        "last_correction_id": 4,
+        "current_stage": "INVALIDATED",
+        "contradiction": false,
+        "generation": 8,
+        "boundaries": 1,
+        "epoch_generation": 8,
+        "proposal_count": 0,
+        "proposals": [],
+        "ledger_count": 4,
+        "ledger_bytes": 1104,
+        "ledger_dropped": 0,
+        "ledger_invalidated": true,
+        "ledger": [
+          {
+            "id": 1,
+            "owner": "A",
+            "context": "C01-RELEARN-PARTIAL_SAVE",
+            "kind": "DEMO",
+            "transition": "REDUCED",
+            "token1_id": 0,
+            "token2_id": 2,
+            "token1": "tda8a54e1",
+            "token2": "tdb27585b",
+            "actual": [
+              {
+                "work_id": 1,
+                "slot": 1,
+                "binding_index": 0,
+                "op": "STATUS",
+                "functional_status": "ACCEPTED",
+                "valid_work": true
+              },
+              {
+                "work_id": 2,
+                "slot": 2,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 4095,
+            "mask_after": 2049,
+            "generation_before": 3,
+            "generation_after": 4,
+            "observed_slot": 2,
+            "observed_arrivals": 2,
+            "correction": null
+          },
+          {
+            "id": 2,
+            "owner": "A",
+            "context": "C01-RELEARN-PARTIAL_SAVE",
+            "kind": "DEMO",
+            "transition": "FIRST_UNIQUE",
+            "token1_id": 1,
+            "token2_id": 2,
+            "token1": "t1d350983",
+            "token2": "tdb27585b",
+            "actual": [
+              {
+                "work_id": 3,
+                "slot": 3,
+                "binding_index": 1,
+                "op": "RECALL",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              },
+              {
+                "work_id": 4,
+                "slot": 4,
+                "binding_index": 2,
+                "op": "EXPLAIN",
+                "functional_status": "UNKNOWN",
+                "valid_work": false
+              }
+            ],
+            "mask_before": 2049,
+            "mask_after": 1,
+            "generation_before": 4,
+            "generation_after": 5,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": null
+          },
+          {
+            "id": 3,
+            "owner": "A",
+            "context": "C01-RELEARN-PARTIAL_SAVE",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 1,
+            "mask_after": 4095,
+            "generation_before": 5,
+            "generation_after": 6,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 1,
+              "old_op": "RECALL",
+              "new_op": "EXPLAIN",
+              "summary_serial": 1
+            }
+          },
+          {
+            "id": 4,
+            "owner": "A",
+            "context": "C01-RELEARN-PARTIAL_SAVE",
+            "kind": "CORRECTION",
+            "transition": "CORRECTION",
+            "token1_id": null,
+            "token2_id": null,
+            "token1": null,
+            "token2": null,
+            "actual": [],
+            "mask_before": 4095,
+            "mask_after": 4095,
+            "generation_before": 6,
+            "generation_after": 7,
+            "observed_slot": 4,
+            "observed_arrivals": 4,
+            "correction": {
+              "binding_index": 2,
+              "old_op": "EXPLAIN",
+              "new_op": "RECALL",
+              "summary_serial": 2
+            }
+          }
+        ],
+        "learner_bytes": 216,
+        "proposal_bytes": 288,
+        "additional_private_bytes": 1640,
+        "own_bytes": 1671,
+        "total_own_bytes": 3311,
+        "management_bytes": 1952,
+        "shared_bytes": 0,
+        "caps": {
+          "max_slots": 24,
+          "max_arrivals": 48,
+          "queue_cap": 6,
+          "max_demo_pairs": 12,
+          "ledger_cap": 8,
+          "max_proposals": 9,
+          "native_lifetime_grant": 16,
+          "native_remaining": 4,
+          "native_activity_operations": 64,
+          "session_total_grant": 4,
+          "max_available_grant_per_owner": 1,
+          "effective_grant": 0,
+          "own_bytes": 32768,
+          "management_bytes": 8192,
+          "additional_private_bytes": 2048,
+          "shared_bytes": 2048
+        }
+      }
+    }
+  },
+  "raw": {
+    "configuration": {
+      "cases_sha": "3867a97601c33ca18b275b5ad4c28bb52e5a39020b002100f321f8331588a9c8",
+      "checkpoint_cap": 262144,
+      "control_cases": [
+        "FOREIGN",
+        "PARTIAL_SAVE"
+      ],
+      "formal_cases": 8,
+      "formal_fixture_in_native": false,
+      "formal_scenarios": [
+        "mapping_change",
+        "mapping_change",
+        "direction_change",
+        "direction_change",
+        "partial_new",
+        "partial_new",
+        "contradictory_new",
+        "contradictory_new"
+      ],
+      "kind": "configuration",
+      "native_binary_sha": "669af14616bf680d5012cb99dce2cb24966345530afc9f577d46814bf21eb0ec",
+      "pre_new_restore_ids": [
+        "C01",
+        "C03",
+        "C05",
+        "C07"
+      ],
+      "prior_transport_sha": "2cf8be01cb98e5d7faec0793bd61c88938be10c5752a8b5f4546cc2d19f9d574",
+      "raw_cap": 67108864,
+      "seed": "3730f6335c3ca390fac66672151d462475b0e88fbc95c0f1d8c640736a77a142",
+      "stage_cpu_cap": 140,
+      "transport_sha": "af30b1477d69a8f664347a019aad4fc7dcaa0cf16f24d87047698afa59e46c42"
+    },
+    "summary": {
+      "child_processes": 20,
+      "control_cases": 2,
+      "controls": {
+        "commands": 94,
+        "dropped": 0,
+        "new_demos": 2,
+        "old_demos": 4,
+        "query_statuses": {
+          "CONFIRMED": 21,
+          "INVALIDATED": 6,
+          "PARTIAL": 3,
+          "REJECTED": 2,
+          "UNKNOWN": 4
+        },
+        "restores": 2,
+        "retained": 8,
+        "steps": 12,
+        "unknown_work": 6,
+        "valid_work": 6
+      },
+      "cumulative_cpu": 1.22468,
+      "formal": {
+        "commands": 438,
+        "dropped": 0,
+        "new_demos": 14,
+        "old_demos": 16,
+        "query_statuses": {
+          "CONFIRMED": 126,
+          "CONTRADICTION": 4,
+          "INVALIDATED": 20,
+          "PARTIAL": 18,
+          "UNKNOWN": 16
+        },
+        "restores": 8,
+        "retained": 46,
+        "steps": 68,
+        "unknown_work": 21,
+        "valid_work": 47
+      },
+      "formal_cases": 8,
+      "formal_fixture_in_native": false,
+      "kind": "summary",
+      "originals_bytes": 5145695
+    },
+    "activity_sha": "2bfab68af3c4b1d9c478b5dd41a6b09bd8c8a1fb3041e02ac2c0a81318af0c76",
+    "activity_rows": 1546,
+    "native_rows": 1483,
+    "commands": 532,
+    "children": 20
+  },
+  "actual_user": false,
+  "formal_first_mind": false
+}

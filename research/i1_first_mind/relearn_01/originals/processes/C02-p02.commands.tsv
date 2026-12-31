@@ -1,0 +1,15 @@
+open	new_unique.relearn	B
+recall	B	1
+recall	B
+explain	B
+resume
+propose	td56d5a82	tbefddba3
+confirm	P5:blind_E02_8786c4a1:1
+confirm	P9:blind_E02_8786c4a1:2
+confirm	P10:blind_E02_8786c4a1-cut2:1
+confirm	P10:blind_E02_8786c4a1-cut2:1
+recall	B	1
+recall	B
+explain	B
+inspect
+exit

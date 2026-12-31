@@ -1,0 +1,41 @@
+create	A	C01-RELEARN-PARTIAL_SAVE	tda8a54e1	t1d350983	tdb27585b
+teach	lex 67606343	STATUS
+teach	lex 75bdf888	RECALL
+teach	lex f091e39a	EXPLAIN
+resume
+recall	A
+explain	A
+demo	tda8a54e1	tdb27585b	lex 67606343	lex f091e39a
+recall	A	1
+explain	A
+demo	t1d350983	tdb27585b	lex 75bdf888	lex f091e39a
+recall	A	2
+explain	A
+propose	t1d350983	tda8a54e1
+correct	lex 75bdf888	EXPLAIN
+recall	A	1
+recall	A
+explain	A
+demo	tda8a54e1	tdb27585b	lex 75bdf888	lex f091e39a
+work	lex 75bdf888
+propose	t1d350983	tda8a54e1
+confirm	P5:C01-RELEARN-PARTIAL_SAVE:1
+correct	lex f091e39a	RECALL
+recall	A	1
+recall	A
+explain	A
+propose	t1d350983	tda8a54e1
+confirm	P5:C01-RELEARN-PARTIAL_SAVE:1
+pause	C01-RELEARN-PARTIAL_SAVE-cut1
+save	prior.relearn
+resume
+demo	t1d350983	tdb27585b	lex f091e39a	lex 67606343
+recall	A	5
+explain	A
+demo	tda8a54e1	t1d350983	lex 75bdf888	lex f091e39a
+recall	A	6
+explain	A
+propose	t1d350983	tda8a54e1
+pause	C01-RELEARN-PARTIAL_SAVE-cut2
+test_partial_save	prior.relearn
+exit

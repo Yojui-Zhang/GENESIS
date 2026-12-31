@@ -1,0 +1,19 @@
+open	pre_new.relearn	A
+recall	A	1
+recall	A
+explain	A
+resume
+propose	ta7e269c5	t61af40be
+confirm	P5:blind_E05_09f1f829:1
+demo	t74bf3f73	ta7e269c5	lex 0e86b6e6	lex 61ec1e24
+recall	A	5
+explain	A
+propose	t61af40be	t74bf3f73
+propose	ta7e269c5	t74bf3f73
+propose	ta7e269c5	t61af40be
+confirm	P5:blind_E05_09f1f829:1
+recall	A	1
+recall	A
+explain	A
+inspect
+exit

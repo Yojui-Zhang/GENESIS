@@ -1,0 +1,31 @@
+create	A	blind_E05_09f1f829	t61af40be	t74bf3f73	ta7e269c5
+teach	lex 0e86b6e6	STATUS
+teach	lex 58a6f7d4	RECALL
+teach	lex 61ec1e24	EXPLAIN
+resume
+recall	A
+explain	A
+demo	t74bf3f73	ta7e269c5	lex 61ec1e24	lex 0e86b6e6
+recall	A	1
+explain	A
+demo	t61af40be	t74bf3f73	lex 0e86b6e6	lex 58a6f7d4
+recall	A	2
+explain	A
+propose	ta7e269c5	t61af40be
+correct	lex 0e86b6e6	RECALL
+recall	A	1
+recall	A
+explain	A
+demo	t74bf3f73	ta7e269c5	lex 0e86b6e6	lex 58a6f7d4
+work	lex 0e86b6e6
+propose	ta7e269c5	t61af40be
+confirm	P5:blind_E05_09f1f829:1
+correct	lex 58a6f7d4	STATUS
+recall	A	1
+recall	A
+explain	A
+propose	ta7e269c5	t61af40be
+confirm	P5:blind_E05_09f1f829:1
+pause	blind_E05_09f1f829-cut1
+save	pre_new.relearn
+exit

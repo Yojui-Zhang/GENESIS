@@ -1,0 +1,40 @@
+create	B	blind_E06_8e892838	tcc5a412b	te9b7f0b7	t25c038ae
+teach	lex ecbbcdaa	STATUS
+teach	lex d598d3ce	RECALL
+teach	lex de98e689	EXPLAIN
+resume
+recall	B
+explain	B
+demo	te9b7f0b7	t25c038ae	lex de98e689	lex ecbbcdaa
+recall	B	1
+explain	B
+demo	tcc5a412b	te9b7f0b7	lex ecbbcdaa	lex d598d3ce
+recall	B	2
+explain	B
+propose	te9b7f0b7	tcc5a412b
+correct	lex de98e689	STATUS
+recall	B	1
+recall	B
+explain	B
+demo	te9b7f0b7	t25c038ae	lex de98e689	lex ecbbcdaa
+work	lex de98e689
+propose	te9b7f0b7	tcc5a412b
+confirm	P5:blind_E06_8e892838:1
+correct	lex ecbbcdaa	EXPLAIN
+recall	B	1
+recall	B
+explain	B
+propose	te9b7f0b7	tcc5a412b
+confirm	P5:blind_E06_8e892838:1
+demo	tcc5a412b	t25c038ae	lex de98e689	lex ecbbcdaa
+recall	B	5
+explain	B
+propose	tcc5a412b	te9b7f0b7
+propose	t25c038ae	tcc5a412b
+propose	te9b7f0b7	tcc5a412b
+confirm	P5:blind_E06_8e892838:1
+recall	B	1
+recall	B
+explain	B
+inspect
+exit

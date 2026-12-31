@@ -1,0 +1,1 @@
+{"status": "PASS", "checks": 14583, "failed": 0, "failures": [], "formal_restores": 8, "baseline": {"B0_sticky_no_execution": 4, "old_historical_order_correct": 0, "B1_current_correct": 4, "B2_actual_correct": 4}}

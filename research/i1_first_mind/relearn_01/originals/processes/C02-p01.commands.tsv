@@ -1,0 +1,43 @@
+create	B	blind_E02_8786c4a1	tafcec12b	tbefddba3	td56d5a82
+teach	lex 65137398	STATUS
+teach	lex b2ddd7c8	RECALL
+teach	lex 3ff10e29	EXPLAIN
+resume
+recall	B
+explain	B
+demo	tbefddba3	td56d5a82	lex 65137398	lex 3ff10e29
+recall	B	1
+explain	B
+demo	tafcec12b	td56d5a82	lex 65137398	lex b2ddd7c8
+recall	B	2
+explain	B
+propose	td56d5a82	tbefddba3
+correct	lex 3ff10e29	STATUS
+recall	B	1
+recall	B
+explain	B
+demo	tbefddba3	td56d5a82	lex 3ff10e29	lex 65137398
+work	lex 3ff10e29
+propose	td56d5a82	tbefddba3
+confirm	P5:blind_E02_8786c4a1:1
+correct	lex 65137398	EXPLAIN
+recall	B	1
+recall	B
+explain	B
+propose	td56d5a82	tbefddba3
+confirm	P5:blind_E02_8786c4a1:1
+demo	tbefddba3	td56d5a82	lex 65137398	lex 3ff10e29
+recall	B	5
+explain	B
+propose	tafcec12b	tbefddba3
+propose	td56d5a82	tbefddba3
+demo	tafcec12b	td56d5a82	lex 65137398	lex b2ddd7c8
+recall	B	6
+explain	B
+propose	td56d5a82	tbefddba3
+recall	B	1
+recall	B
+explain	B
+pause	blind_E02_8786c4a1-cut2
+save	new_unique.relearn
+exit
