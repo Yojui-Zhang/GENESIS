@@ -29,7 +29,7 @@ def audit_raw(root,fixture,ck):
     need('no omitted child/receipt',live is None and pending is None and set(starts)==set(ends) and set(commits)==set(receipts))
     commands={};native_kinds=collections.Counter();files=set();pids=set();formal=set(x['id'] for x in fixture['cases'])
     for p,s in starts.items():
-        e=ends[p];scope=s['scope'];cid=s['case_id'];ck('genuine independent one process and fresh isolated cwd',type(s['pid'])is int and s['pid']>0 and s['pid'] not in pids and p==cid+'-p01' and s['cwd']==f'user_dirs/{cid}' and (root/s['cwd']).resolve()==root/s['cwd'] and (root/s['cwd']).is_dir() and ((scope=='formal')==(cid in formal)));pids.add(s['pid'])
+        e=ends[p];scope=s['scope'];cid=s['case_id'];ck('genuine independent one process and fresh isolated cwd',type(s['pid'])is int and s['pid']>0 and s['pid'] not in pids and p==cid+'-p01' and s['cwd']==f'user_dirs/{cid}' and (root/s['cwd']).resolve()==root/s['cwd'] and (root/s['cwd']).is_dir() and s['argv_mode']=='normal' and s['part']==1 and ((scope=='formal')==(cid in formal)));pids.add(s['pid'])
         for key,suffix in [('commands_path','.commands.tsv'),('stdout_path','.stdout.jsonl'),('stderr_path','.stderr'),('exit_path','.exit.json')]:
             expected=f'processes/{p}{suffix}';need('exact unique process archive path',s[key]==expected and expected not in files);files.add(expected)
         cb,cl=lines(path(s['commands_path']));ob,ol=lines(path(s['stdout_path']));eb=path(s['stderr_path']).read_bytes();ex=json.loads(path(s['exit_path']).read_bytes())
@@ -38,7 +38,7 @@ def audit_raw(root,fixture,ck):
         at=0
         for n,line in enumerate(cl,1):
             key=(p,n);c=commits[key];r=receipts[key];send=line[:-1].decode('utf8').split('\t');first=r['stdout_first_line'];last=r['stdout_last_line'];need('contiguous exact native stdout partition',first==at+1 and first<=last<=len(ol));seg=ol[first-1:last];at=last;vals=[json.loads(x) for x in seg];result=vals[-1];events=vals[:-1];native_kinds.update(x['kind'] for x in vals)
-            ck('prior command exact hash and native receipt ref',c['command_sha']==r['command_sha']==sha(line) and all(r.get(k)==v for k,v in c.items() if k!='kind') and c['command']==send[0] and all(c[k]==s[k] for k in ('case_id','scope','process_id','pid')) and startp[p]<commitp[key]<receiptp[key]<endp[p])
+            ck('prior command exact hash and native receipt ref',c['command_sha']==r['command_sha']==sha(line) and all(r.get(k)==v for k,v in c.items() if k!='kind') and c['command']==send[0] and c['send_requested']==send and all(c[k]==s[k] for k in ('case_id','scope','process_id','pid')) and startp[p]<commitp[key]<receiptp[key]<endp[p])
             ck('actual native rows exact bytes and PID/command attribution',sha(b''.join(seg))==r['stdout_slice_sha'] and sha(seg[-1])==r['result_line_sha'] and all(x['command_id']==n and x['pid']==s['pid'] for x in vals) and result['kind']=='result' and all(x['kind']!='result' for x in events) and result['command']==send[0] and result['status']==r['status'] and result['steps']==r['steps'] and result['status'] in ('accepted','rejected','idle') and type(result['steps'])is int and 0<=result['steps']<=2)
             commands[key]=(send,events,result)
         need('no hidden trailing native lines',at==len(ol));last=commands[p,len(cl)];ck('explicit actual clean exit',last[0]==['exit'] and last[2]['status']=='accepted')
