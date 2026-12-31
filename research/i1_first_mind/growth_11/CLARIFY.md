@@ -1,0 +1,20 @@
+# GNLE09: when the individual requests clarification
+
+**Decision.** A request is worth considering when two still-possible meanings would lead to different first picks *here*. Counting hypotheses alone is not sufficient: several hypotheses can agree on what to pick. This policy chooses **when to ask**, never what the answer should be. It adds no meaning hypothesis, model, reward or teacher.
+
+| Arm | Action after the one initial opportunity per word |
+| --- | --- |
+| B0 | Stop; no candidate observation and no clarification. |
+| B1 | Ask in the first live, complete scene with unequal distances to the addressed station. |
+| B2 | An independent precommitted ordinal (0–5) per word. Ask there only if eligible; stop there even on a miss. No replacement. |
+| B3 = B4 | Ask in the first eligible scene where at least one surviving hypothesis definitely predicts ID 1 and another definitely predicts ID 2. Otherwise continue until the sixth ordinal. B4 is the same decision, not a separate empirical win. |
+
+**Inputs.** The runner presents one current `OwnScene` at a time, from that individual's actual Explorer/public observations. `live` means this context is still available for a real question and first Pick; it carries no goal, legality answer, teacher hint or held score. An eligible scene has both public sightings, the addressed station, a valid cue heading and unequal station distances. The two opaque training forms identify an owner's two separate budgets; a new form is not an invitation to train. The policy cannot inspect a future/peer scene, map, seed, teacher point or answer key. Only B2 retains its assigned ordinal, never a map schedule.
+
+**Request and stopping.** For a fresh policy per owner/arm, read `next_ordinal(word)` **before** scouting. If nonnegative, supply exactly that ordinal to `consider(word, own_meaning, current, ord, live)`, including a spent but unavailable ordinal with `live=false`. A true return reserves this word's only clarification, before any answer. Stop scouting that word immediately, whether answering or grounding succeeds or not. A false return need not mean another candidate is due: B2 closes on its chosen ordinal and all arms close at six. Duplicate/out-of-order calls, unknown forms and calls after stopping have no effect. A diagnostic scan of other contexts belongs to the evaluator, not the stopped policy.
+
+**Evidence.** The two remaining ID prediction masks are disjoint. A surviving hypothesis with no definite referent is reported separately, never counted as opposition or eliminated. When the initial observation is censored, all six hypotheses remain; B3 may still ask at a genuine split. With a singleton, empty mask or only one definite ID, B3 does not ask. No scoring against a hidden target enters this decision.
+
+The runner owns an independent unchanged `gnle8::Meaning` per strategy/owner. It records at most one initial opportunity and one actual clarification per word. A teacher point is not ground truth: only a point matching the individual's own verified first Pick on that live scene may confirm evidence. Abstention or failed grounding leaves the old meaning mask unchanged. Skipped slots are logged as such, not inserted as demonstrations. All arms use the same `Meaning::predict` for held choices; the old `Meaning::choice` baseline IDs denote a different comparison. No queries or learning on held items.
+
+**Accounting.** `considered` counts consumed ordinals; `observed` counts live ones; `eligible` counts legal queries regardless of strategy; `requested_at == -1` means the clarification remained unused. `requests()` counts reserved post-initial requests (0–2 across the two forms), not teacher replies, successful transfers, or confirmations. Those distinct events come from actual runner/teacher/receipt records. The policy retains only two forms and small counters/ordinals; `sizeof(Policy) <= 64` is enforced at compile time. No heap, scene archive or online evaluation metric is added to the individual.
