@@ -1,0 +1,237 @@
+{
+  "seed": "f8ae15738e728cdcd74f8913dae37c3d30056b04cd6801dc81c0f252e04364cd",
+  "cases": [
+    {
+      "id": "C01",
+      "owner": "A",
+      "epoch": "ep-C01-c140fb20ac06950295cf0d23ee84",
+      "tokens": [
+        "murito",
+        "xedibedu",
+        "kegade"
+      ],
+      "phrases": [
+        "Give me the present state for context zivinohe-C01-s.",
+        "Find the earlier record associated with xojari-C01-r.",
+        "Describe the reason for the result in context fukoluha-C01-e."
+      ],
+      "mapping": [
+        "RECALL",
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "direction": "reverse",
+      "held_order": [
+        "ZX",
+        "YY",
+        "YX",
+        "ZY",
+        "ZZ",
+        "XX"
+      ]
+    },
+    {
+      "id": "C02",
+      "owner": "A",
+      "epoch": "ep-C02-bb908e128bbfcb6e6ac4e745a3d7",
+      "tokens": [
+        "murito",
+        "xedibedu",
+        "kegade"
+      ],
+      "phrases": [
+        "Show the state that applies now for tiwasuboko-C02-s.",
+        "Find the earlier record associated with luvaki-C02-r.",
+        "Give the reasoning behind the result for texobego-C02-e."
+      ],
+      "mapping": [
+        "STATUS",
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "direction": "forward",
+      "held_order": [
+        "ZX",
+        "YX",
+        "XX",
+        "ZZ",
+        "YY",
+        "ZY"
+      ]
+    },
+    {
+      "id": "C03",
+      "owner": "B",
+      "epoch": "ep-C03-38bf13fc7edc6b0e497a832d9470",
+      "tokens": [
+        "weromoxa",
+        "lixima",
+        "jofane"
+      ],
+      "phrases": [
+        "Tell me what is current in session kaxeta-C03-s.",
+        "Find the earlier record associated with sahokokihi-C03-r.",
+        "Explain why the outcome holds for paxebixe-C03-e."
+      ],
+      "mapping": [
+        "STATUS",
+        "RECALL",
+        "EXPLAIN"
+      ],
+      "direction": "forward",
+      "held_order": [
+        "YX",
+        "XX",
+        "YY",
+        "ZZ",
+        "ZY",
+        "ZX"
+      ]
+    },
+    {
+      "id": "C04",
+      "owner": "A",
+      "epoch": "ep-C04-8a3c31a207646d5deea08329afda",
+      "tokens": [
+        "hurinelahi",
+        "vetokumo",
+        "siziri"
+      ],
+      "phrases": [
+        "Check the current conditions in context jehizeme-C04-s.",
+        "What was previously remembered in context gurohuvi-C04-r?",
+        "Explain why the outcome holds for fonotabu-C04-e."
+      ],
+      "mapping": [
+        "RECALL",
+        "STATUS",
+        "EXPLAIN"
+      ],
+      "direction": "reverse",
+      "held_order": [
+        "ZY",
+        "YY",
+        "YX",
+        "ZZ",
+        "XX",
+        "ZX"
+      ]
+    },
+    {
+      "id": "C05",
+      "owner": "A",
+      "epoch": "ep-C05-682d4eff0f120e49a7daa819fd33",
+      "tokens": [
+        "gituwi",
+        "mekisuleso",
+        "laluzi"
+      ],
+      "phrases": [
+        "Tell me what is current in session muwuxe-C05-s.",
+        "What was previously remembered in context razilo-C05-r?",
+        "Clarify why this condition follows for jumiko-C05-e."
+      ],
+      "mapping": [
+        "RECALL",
+        "EXPLAIN",
+        "STATUS"
+      ],
+      "direction": "forward",
+      "held_order": [
+        "ZX",
+        "ZY",
+        "YX",
+        "ZZ",
+        "YY",
+        "XX"
+      ]
+    },
+    {
+      "id": "C06",
+      "owner": "A",
+      "epoch": "ep-C06-2faf1c69ad17846a7bb1a11e8063",
+      "tokens": [
+        "weromoxa",
+        "lixima",
+        "jofane"
+      ],
+      "phrases": [
+        "Give me the present state for context jolawufoni-C06-s.",
+        "Bring back the saved information concerning fisilevoku-C06-r.",
+        "Give the reasoning behind the result for dulugoma-C06-e."
+      ],
+      "mapping": [
+        "EXPLAIN",
+        "STATUS",
+        "RECALL"
+      ],
+      "direction": "reverse",
+      "held_order": [
+        "YY",
+        "ZX",
+        "ZZ",
+        "YX",
+        "XX",
+        "ZY"
+      ]
+    },
+    {
+      "id": "C07",
+      "owner": "test",
+      "epoch": "ep-C07-e902d86bdc5c1dc9dd92973890f5",
+      "tokens": [
+        "wirulo",
+        "wifugu",
+        "nenepe"
+      ],
+      "phrases": [
+        "Give me the present state for context vamodevuji-C07-s.",
+        "Bring back the saved information concerning numefi-C07-r.",
+        "Clarify why this condition follows for pawuli-C07-e."
+      ],
+      "mapping": [
+        "EXPLAIN",
+        "RECALL",
+        "STATUS"
+      ],
+      "direction": "reverse",
+      "held_order": [
+        "ZX",
+        "ZY",
+        "YY",
+        "XX",
+        "ZZ",
+        "YX"
+      ]
+    },
+    {
+      "id": "C08",
+      "owner": "test",
+      "epoch": "ep-C08-0811d5d3389967abd470ac0ef1b2",
+      "tokens": [
+        "giwaxa",
+        "xojibobape",
+        "romiwilu"
+      ],
+      "phrases": [
+        "Check the current conditions in context koxona-C08-s.",
+        "Retrieve the earlier information for buvotehi-C08-r.",
+        "Give the reasoning behind the result for kemupopulo-C08-e."
+      ],
+      "mapping": [
+        "STATUS",
+        "EXPLAIN",
+        "RECALL"
+      ],
+      "direction": "forward",
+      "held_order": [
+        "ZY",
+        "XX",
+        "ZZ",
+        "YX",
+        "ZX",
+        "YY"
+      ]
+    }
+  ]
+}

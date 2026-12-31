@@ -1,0 +1,179 @@
+{
+  "status": "PASS",
+  "input_sha256": "0bf645b6352dce66ed055ff0554547e134307987670b4330a92636febab8bfed",
+  "actual_source_review_only": true,
+  "case_count": 8,
+  "paired": [
+    [
+      "C01",
+      "C02"
+    ],
+    [
+      "C03",
+      "C06"
+    ]
+  ],
+  "diagnostics": [
+    {
+      "id": "C01",
+      "direction": "reverse",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "held_pairs": [
+        "ZX",
+        "YY",
+        "YX",
+        "ZY",
+        "ZZ",
+        "XX"
+      ],
+      "b1_exact_count": 3,
+      "max_native_work": 18,
+      "source_only_math": true
+    },
+    {
+      "id": "C02",
+      "direction": "forward",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "held_pairs": [
+        "ZX",
+        "YX",
+        "XX",
+        "ZZ",
+        "YY",
+        "ZY"
+      ],
+      "b1_exact_count": 6,
+      "max_native_work": 18,
+      "source_only_math": true
+    },
+    {
+      "id": "C03",
+      "direction": "forward",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "held_pairs": [
+        "YX",
+        "XX",
+        "YY",
+        "ZZ",
+        "ZY",
+        "ZX"
+      ],
+      "b1_exact_count": 6,
+      "max_native_work": 18,
+      "source_only_math": true
+    },
+    {
+      "id": "C04",
+      "direction": "reverse",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "held_pairs": [
+        "ZY",
+        "YY",
+        "YX",
+        "ZZ",
+        "XX",
+        "ZX"
+      ],
+      "b1_exact_count": 3,
+      "max_native_work": 18,
+      "source_only_math": true
+    },
+    {
+      "id": "C05",
+      "direction": "forward",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "held_pairs": [
+        "ZX",
+        "ZY",
+        "YX",
+        "ZZ",
+        "YY",
+        "XX"
+      ],
+      "b1_exact_count": 6,
+      "max_native_work": 18,
+      "source_only_math": true
+    },
+    {
+      "id": "C06",
+      "direction": "reverse",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "held_pairs": [
+        "YY",
+        "ZX",
+        "ZZ",
+        "YX",
+        "XX",
+        "ZY"
+      ],
+      "b1_exact_count": 3,
+      "max_native_work": 18,
+      "source_only_math": true
+    },
+    {
+      "id": "C07",
+      "direction": "reverse",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "held_pairs": [
+        "ZX",
+        "ZY",
+        "YY",
+        "XX",
+        "ZZ",
+        "YX"
+      ],
+      "b1_exact_count": 3,
+      "max_native_work": 18,
+      "source_only_math": true
+    },
+    {
+      "id": "C08",
+      "direction": "forward",
+      "candidate_counts": [
+        2,
+        1,
+        1
+      ],
+      "held_pairs": [
+        "ZY",
+        "XX",
+        "ZZ",
+        "YX",
+        "ZX",
+        "YY"
+      ],
+      "b1_exact_count": 6,
+      "max_native_work": 18,
+      "source_only_math": true
+    }
+  ],
+  "errors": []
+}
