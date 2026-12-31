@@ -39,14 +39,14 @@ def audit_case(records,case_or_context,ck):
     m=Counter();query_status=Counter();query_rows=[];demo_pairs=[];work_rows=[];corrections=[];prediction_rows=[];peak_native_own=peak_own=peak_management=peak_additional=peak_shared=0
     def mask():return sum(1<<i for i,_ in cands)
     def latest(kind):return next((x['id'] for x in reversed(ledger) if x['kind']==kind),None)
-    def invalidated():return bool(ledger and ledger[-1]['kind']=='CORRECTION')
+    def invalidated():return any(r['kind']=='CORRECTION' for r in ledger)
     def primitive_unique(op):return sum(b['op']==op for b in bindings)==1
     def binding_scope():return all(primitive_unique(op) for op in OPS)
     def authority():return bool(demos and cands and not invalidated() and binding_scope())
     def owner_event(z,role,part,t):C('actual native event exact owner/epoch/role/part/slot',z['owner']==owner and z['context']==epoch and z['role']==role and z['part']==part and z['slot']==t)
     def refresh_props():
         for p in props.values():
-            p['current']=not p['used'] and not invalidated() and p['generation']==generation
+            p['current']=not p['used'] and authority() and p['generation']==generation
     def audit_state(s):
         nonlocal peak_native_own,peak_own,peak_management,peak_additional,peak_shared
         if not created:C('no fabricated native owner',s is None);return
@@ -172,9 +172,9 @@ def audit_case(records,case_or_context,ck):
             query_rows.append({'command_id':res['command_id'],'query':name.upper(),'requested_owner':sent[1],'requested_sequence':requested,'actual_status':q['status'],'expected_status':qstatus,'historical_status':factual,'authority_current':expected['authority_current'],'record_id':selected['id'] if selected else None,'evidence_ids':[x['id'] for x in evidence],'b1_exact':b1_exact,'b2_exact':True,'b3_exact':correct,'actual':actual})
         elif name=='propose':
             C('pure actual proposal never executes',[q['kind'] for q in ev]==['prediction']);q=ev[0];owner_event(q,'propose',0,slot)
-            pair=(names.index(sent[1]),names.index(sent[2]));hist_status,hist_seq=consensus(cands,pair);stale=invalidated();ps='INVALIDATED' if stale else hist_status;pseq=None if stale else hist_seq
+            pair=(names.index(sent[1]),names.index(sent[2]));hist_status,hist_seq=consensus(cands,pair);stale=invalidated() or (demos>0 and not binding_scope());ps='INVALIDATED' if stale else hist_status;pseq=None if stale else hist_seq
             exact_seq=observed.get(pair);b0='UNKNOWN' if pair not in observed else 'CONTRADICTION' if exact_seq is None else 'KNOWN'
-            pid2=None;available=bool(hist_seq is not None and all(primitive_unique(op) for op in hist_seq) and len(props)<9)
+            pid2=None;available=bool(authority() and hist_seq is not None and all(primitive_unique(op) for op in hist_seq) and len(props)<9)
             if not stale and available:
                 pid2='P'+str(len(props)+1);props[pid2]={'id':pid2,'generation':generation,'token1':sent[1],'token2':sent[2],'sequence':hist_seq,'used':False,'current':True}
             C('current proposal exactly actual independent finite history and stale authority separated',q['status']==ps and q['sequence']==pseq and q['historical_status']==hist_status and q['historical_sequence']==hist_seq and q['authority_current']==authority() and q['b0_status']==b0 and q['b0_sequence']==exact_seq and q['candidates']==len(cands) and q['arrivals']==arrivals and q['proposal_id']==pid2 and [q['token1'],q['token2']]==sent[1:3] and status==('rejected' if stale or (hist_status=='KNOWN' and not available) else 'accepted'))
