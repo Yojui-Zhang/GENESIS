@@ -1,0 +1,12 @@
+open	mind.bridge	A	release-fresh-unspent
+resume
+submit	顯示我的目前狀態
+run	1
+answer	A:release-fresh-unspent:1	STATUS
+submit	顯示我的目前狀態
+run	1
+demonstrate	X	Y	顯示我的目前狀態	回想我的實際學習紀錄
+demonstrate	X	Z	顯示我的目前狀態	說明我現在的實際理由
+pause	release-paused-learned
+save	mind.bridge
+exit

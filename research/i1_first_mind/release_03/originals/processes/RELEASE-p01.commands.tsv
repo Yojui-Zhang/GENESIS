@@ -1,0 +1,8 @@
+create	A	release-origin	X	Y	Z
+teach	回想我的實際學習紀錄	RECALL
+teach	說明我現在的實際理由	EXPLAIN
+resume
+grant
+pause	release-paused-unspent
+save	mind.bridge
+exit

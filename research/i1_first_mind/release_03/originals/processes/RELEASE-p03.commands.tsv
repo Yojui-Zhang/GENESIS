@@ -1,0 +1,6 @@
+open	mind.bridge	A	release-fresh-learned
+resume
+propose	Y	Z
+confirm	P9:release-fresh-learned:1
+inspect
+exit
