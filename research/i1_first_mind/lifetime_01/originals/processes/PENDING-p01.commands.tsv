@@ -1,0 +1,10 @@
+create	A	pending-origin	X	Y	Z
+resume
+submit	顯示我的目前狀態
+grant
+run	1
+pause	pending-expiry
+answer	A:pending-origin:1	STATUS
+grant
+inspect
+exit

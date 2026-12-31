@@ -1,0 +1,8 @@
+create	A	queue-epoch	X	Y	Z
+teach	顯示我的目前狀態	STATUS
+resume
+submit	顯示我的目前狀態
+pause	queue-paused
+switch
+inspect
+exit

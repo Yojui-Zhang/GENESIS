@@ -1,0 +1,57 @@
+create	A	lifetime-origin	X	Y	Z
+teach	回想我的實際學習紀錄	RECALL
+teach	說明我現在的實際理由	EXPLAIN
+resume
+submit	回想我的實際學習紀錄
+run	1
+submit	顯示我的目前狀態
+grant
+run	1
+answer	A:lifetime-origin:1	STATUS
+submit	顯示我的目前狀態
+run	1
+submit	我能感知目前的碰撞嗎
+inspect
+demonstrate	X	Y	顯示我的目前狀態	回想我的實際學習紀錄
+demonstrate	X	Z	顯示我的目前狀態	說明我現在的實際理由
+propose	Y	Z
+confirm	P5:lifetime-origin:1
+correct	回想我的實際學習紀錄	EXPLAIN
+correct	說明我現在的實際理由	RECALL
+demonstrate	X	Y	顯示我的目前狀態	回想我的實際學習紀錄
+demonstrate	X	Z	顯示我的目前狀態	說明我現在的實際理由
+submit	我現在有多少可用能量
+submit	說明我現在的實際理由
+run	1
+submit	回想我的實際學習紀錄
+run	1
+submit	我能辨認前方障礙物嗎
+submit	說明我現在的實際理由
+run	1
+submit	回想我的實際學習紀錄
+run	1
+submit	我是否能自主記錄世界事件
+submit	說明我現在的實際理由
+run	1
+submit	回想我的實際學習紀錄
+run	1
+submit	我能否辨認另一個個體
+submit	說明我現在的實際理由
+run	1
+submit	回想我的實際學習紀錄
+run	1
+submit	我能直接查證外部資料嗎
+submit	說明我現在的實際理由
+run	1
+propose	Y	Z
+submit	回想我的實際學習紀錄
+run	1
+submit	顯示我的目前狀態
+run	1
+inspect
+run	1
+submit	顯示我的目前狀態
+pause	lifetime-paused
+switch
+save	mind.lifetime
+exit

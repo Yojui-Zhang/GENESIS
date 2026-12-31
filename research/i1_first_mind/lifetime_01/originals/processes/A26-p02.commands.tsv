@@ -1,0 +1,11 @@
+open	mind.lifetime	A	lifetime-fresh
+grant
+recall	A	1
+recall	A	6
+explain	A
+resume
+confirm	P9:lifetime-origin:2
+propose	Y	Z
+confirm	P11:lifetime-fresh:1
+inspect
+exit
