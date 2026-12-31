@@ -33,7 +33,7 @@ for cid,case in contexts.items():
             q=resolve(x[refkey]);prev=resolve(x['prior_ref']);idx=next(i for i,z in enumerate(rows) if z[2]['command_id']==q[2]['command_id']);ck('actual captured prior timestamp immediately preceding command',idx>0 and rows[idx-1]==prev)
     for _,x in by['query_capture']:
         if x['case_id']!=cid:continue
-        prior=resolve(x['prior_ref']);actual=resolve(x['query_ref']);qrow=ev(actual,'experience_receipt');ck('exact actual structured read-only query capture and no evidence increase',qrow==x['receipt'] and prior[2]['state']==actual[2]['state'] and x['unchanged_state'] and actual[2]['steps']==0 and actual[0][0].upper()==x['query'] and actual[0][1]==x['requested_owner'])
+        prior=resolve(x['prior_ref']);actual=resolve(x['query_ref']);qrow=ev(actual,'experience_receipt');ck('exact actual structured read-only query capture and no evidence increase',qrow==x['receipt'] and prior[2]['state']==actual[2]['state'] and x['unchanged_state'] and actual[2]['steps']==0 and actual[0][0].upper()==x['query'] and actual[0][1]==x['requested_owner'] and (len(actual[0])==2 and x['requested_sequence'] is None and x['invalid_sequence'] is None or len(actual[0])==3 and ((x['requested_sequence'] is not None and actual[0][2]==str(x['requested_sequence']) and x['invalid_sequence'] is None) or (x['requested_sequence'] is None and actual[0][2]==x['invalid_sequence']))))
     for _,x in by['demo_capture']:
         if x['case_id']!=cid:continue
         before=resolve(x['prior_ref']);r=resolve(x['demo_ref']);d=[v for v in r[1] if v['kind']=='demo_receipt'];ck('actual demo capture, own op sequence and ledger not fabricated',x['actual_operations']==actual_ops(r) and x['actual_sequence']==[v['op'] for v in actual_ops(r)] and x['token_pair']==r[0][1:3] and x['complete']==bool(d and d[0]['complete']) and x['admitted']==bool(d and d[0]['admitted']) and x['ledger_before']==before[2]['state']['ledger_count'] and x['ledger_after']==r[2]['state']['ledger_count'])
@@ -52,6 +52,7 @@ for cid,case in contexts.items():
     for _,x in by['stale_confirmation']:
         if x['case_id']!=cid:continue
         prior=resolve(x['prior_ref']);r=resolve(x['confirm_ref']);ck('actual stale confirmation refused unchanged with no native work',r[0]==['confirm',x['proposal_id']] and r[2]['status']=='rejected' and r[2]['steps']==0 and r[2]['state']==prior[2]['state'] and x['unchanged_state'])
+    ck('actual independently expected native missing mapping denominator',sum(x['case_id']==cid for _,x in by['native_work_unavailable'])==metric['expected_native_work_unavailable'])
     actual_agg[scope].update({'commands':len(rows),'steps':len(ops),'valid_work':valid,'unknown_work':unknown,'retained':final['ledger_count'],'dropped':final['ledger_dropped'],'admitted_demos':num_demos,'query_count':len(q),'native_work_unavailable':sum(x['case_id']==cid for _,x in by['native_work_unavailable'])});query_agg[scope].update(qcount)
     if cid in formal:
         sc=case['scenario'];ck('exact prescribed formal actual learning-history outcome',final['ledger_count']==(1 if sc=='partial' else 2 if sc=='contradiction' else 4 if sc=='stale_correction' else 3) and final['candidate_count']==(2 if sc=='partial' else 0 if sc=='contradiction' else 1) and final['ledger_invalidated']==(sc=='stale_correction'))
