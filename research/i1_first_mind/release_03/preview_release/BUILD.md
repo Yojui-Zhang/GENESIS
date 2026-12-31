@@ -1,0 +1,3 @@
+# Rebuild (not an additional formal validation)
+
+The source uses C++17, standard library, Linux/POSIX file primitives, and system OpenSSL `libcrypto` development headers/library. `build.sh` builds only the preview program from the allowlisted source; it does not run it, perform training, obtain documents, or modify native individual state. The actual tested binary is `bin/genesis_mind` and remains unchanged by `build.sh`, whose output is `bin/genesis_mind-rebuilt`. The original is started by `launch.sh`. Build platform notes describe the actual batch compiler and platform, not guarantees for other platforms. No installer or automatic dependency/package changes.
