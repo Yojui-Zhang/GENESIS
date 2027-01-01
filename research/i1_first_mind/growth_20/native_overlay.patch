@@ -1,0 +1,264 @@
+--- a/growth_09/world.hpp
++++ b/growth_09/world.hpp
+@@ -8,7 +8,7 @@
+ // cross the actor boundary; Layout, State, generate and oracle are evaluator-only.
+ namespace gnle {
+ enum class Task { Reach, Pick, Carry };
+-enum class Action { Forward, Left, Right, Pick, Drop, Stop };
++enum class Action { Forward, Left, Right, Pick, Drop, Stop, Draw };
+ struct Pos { int x, y; };
+ struct Cell { int wall=0, station=0, object=0; };
+ struct Layout {
+--- a/growth_09/world.cpp
++++ b/growth_09/world.cpp
+@@ -15,7 +15,7 @@
+ bool walkable(const Layout& l,Pos p){return inside(l,p)&&l.cells[index(l,p)].wall==0;}
+ Pos ahead(Pos p,int d){return {p.x+axes[d].x,p.y+axes[d].y};}
+ bool known(Task t){return t==Task::Reach||t==Task::Pick||t==Task::Carry;}
+-bool known(Action a){return a==Action::Forward||a==Action::Left||a==Action::Right||a==Action::Pick||a==Action::Drop||a==Action::Stop;}
++bool known(Action a){return a==Action::Forward||a==Action::Left||a==Action::Right||a==Action::Pick||a==Action::Drop||a==Action::Stop||a==Action::Draw;}
+ 
+ // Integer center-to-center ray. A wall itself is observable if no earlier
+ // cell blocks it. At an exact corner BOTH orthogonal side cells must be open.
+@@ -134,6 +134,11 @@
+     if(st_.terminal||c.step!=st_.steps||!known(c.action)||c.observation!=obs_hash(old))
+         return {c,false,st_.success,st_.terminal,old,false};
+     auto& l=st_.layout;const Pos p=ahead(st_.pos,st_.dir);const bool open=walkable(l,p);
++    // Seventh physical transaction, never a Stop/Drop/turn. The enclosing
++    // terrain authority admits the source/stock/fee before calling this body.
++    if(c.action==Action::Draw && (l.task!=Task::Carry || st_.holding!=0 ||
++       st_.pos.x!=l.start.x || st_.pos.y!=l.start.y))
++        return {c,false,st_.success,st_.terminal,old,false};
+     bool moved=false;
+     switch(c.action){
+     case Action::Left: st_.dir=(st_.dir+3)%4;break;
+@@ -148,6 +153,7 @@
+         if(open&&st_.holding){auto& dest=l.cells[index(l,p)];if(!dest.object){dest.object=st_.holding;st_.holding=0;if(l.task==Task::Carry&&dest.object==l.target_object&&dest.station==l.target_station)st_.success=true;}}
+         break;
+     case Action::Stop: stopped_=true;break;
++    case Action::Draw: break; // source changes in terrain transaction; shared real clock below
+     }
+     ++st_.steps;st_.terminal=st_.success||stopped_||st_.steps==limit;
+     return {c,true,st_.success,st_.terminal,observe(),moved};
+--- a/growth_09/terrain.hpp
++++ b/growth_09/terrain.hpp
+@@ -17,6 +17,8 @@
+ struct TerrainCommit { gnle::Commit base; std::uint64_t observation; };
+ struct TerrainReceipt { TerrainCommit commit; gnle::Receipt base; TerrainObs next; int cost,total; };
+ std::uint64_t obs_hash(const TerrainObs&);
++enum class Admit18 { Paid, Resource, Illegal };
++struct Ledger18 { int r,s,d,draws; };
+ class TerrainWorld {
+ public:
+     TerrainWorld(TerrainLayout, Law, std::uint64_t owner);
+@@ -24,6 +26,9 @@
+     TerrainReceipt apply(const TerrainCommit&);
+     gnle::State state() const;
+     int total_cost() const;
++    // Trusted only. This result intentionally does not disclose the amount of a refused fee.
++    Admit18 admission18(gnle::Action) const;
++    Ledger18 ledger18() const { return {reserve18_,supply18_,total_,draws18_}; }
+     bool invariant() const;
+     std::uint64_t owner() const;
+     // Stable evaluator binding is established independently at the fresh-world boundary.
+@@ -38,7 +43,11 @@
+     TerrainLayout layout_;
+     Law law_;
+     gnle::World world_;
+-    int total_=0,nonmoves_=0;
++    int total_=0,nonmoves_=0; // D is this exact original aggregate: no second expense ledger.
++    int reserve18_=128,supply18_=64,draws18_=0;
++    int fee18(gnle::Action,const TerrainObs&) const;
++    int transfer18() const;
++    Admit18 admission18(gnle::Action,const gnle::State&,const TerrainObs&) const;
+     std::array<std::array<int,3>,2> entries_{};
+     TerrainObs project(const gnle::Obs&,gnle::Pos) const;
+ };
+--- a/growth_09/terrain.cpp
++++ b/growth_09/terrain.cpp
+@@ -110,6 +110,29 @@
+ gnle::State TerrainWorld::state()const{return world_.state();}
+ int TerrainWorld::total_cost()const{return total_;}
+ std::uint64_t TerrainWorld::owner()const{return world_.owner();}
++int TerrainWorld::fee18(gnle::Action a,const TerrainObs& view)const{
++    // Exact entry is the present native world's one-step geometry and surface,
++    // never an actor estimate. Only a traversable Forward pays an entry fee.
++    return a==gnle::Action::Forward && view.base.cells[17].wall==0
++        ? law_.at(view.base.holding!=0).at(view.surface[17]) : 1;
++}
++int TerrainWorld::transfer18()const{
++    return std::min(32,std::min(supply18_,128-(reserve18_-1)));
++}
++Admit18 TerrainWorld::admission18(gnle::Action a,const gnle::State& st,const TerrainObs& o)const{
++    if(st.terminal||st.steps>=128)return Admit18::Illegal;
++    if(a==gnle::Action::Draw){
++        const auto p=st.layout.start;
++        if(st.layout.task!=gnle::Task::Carry||st.pos.x!=p.x||st.pos.y!=p.y||st.holding)
++            return Admit18::Illegal;
++        if(reserve18_<1)return Admit18::Resource; // supply cannot prepay its own fee
++        if(transfer18()<=1)return Admit18::Illegal; // includes full/no net, depleted
++    }
++    return reserve18_>=fee18(a,o)?Admit18::Paid:Admit18::Resource;
++}
++Admit18 TerrainWorld::admission18(gnle::Action a)const{
++    auto st=world_.state();return admission18(a,st,project(world_.observe(),st.pos));
++}
+ TerrainReceipt TerrainWorld::apply(const TerrainCommit& c){
+     if(c.base.owner!=world_.owner()){
+         auto r=world_.apply(c.base);TerrainObs n{r.next,{}};n.surface.fill(-1);
+@@ -117,30 +140,43 @@
+     }
+     auto old=world_.state();
+     TerrainObs prior=project(world_.observe(),old.pos);
+-    if(c.observation!=obs_hash(prior)){
++    if(c.observation!=obs_hash(prior) ||
++       admission18(c.base.action,old,prior)!=Admit18::Paid){
+         gnle::Receipt r{c.base,false,old.success,old.terminal,prior.base,false};
+         return {c,r,prior,0,total_};
+     }
++    const int fee=fee18(c.base.action,prior);
++    const int q=c.base.action==gnle::Action::Draw?transfer18():0;
+     auto r=world_.apply(c.base); // checks original owner/operation/step/base checksum/terminal
+     if(!r.accepted)return {c,r,prior,0,total_};
+     const auto pos=world_.state().pos;
+     TerrainObs next=project(r.next,pos);
+-    int cost=1;
+     if(r.moved){
+         if(c.base.action!=gnle::Action::Forward||prior.surface[17]!=next.surface[12])
+             throw std::logic_error("native motion disagrees with observed entry");
+         const int hand=old.holding!=0,t=next.surface[12];
+-        cost=law_.at(hand).at(t);++entries_.at(hand).at(t);
+-    }else ++nonmoves_;
+-    total_+=cost;
+-    return {c,r,next,cost,total_};
++        if(fee!=law_.at(hand).at(t))throw std::logic_error("native entry charge disagrees with precommit");
++        ++entries_.at(hand).at(t);
++    }else{
++        if(fee!=1)throw std::logic_error("non-entry charged an entry tariff");
++        ++nonmoves_;
++    }
++    // All checks preceded this one accepted native physical transaction. Its
++    // body/clock, receipt, source and reserve are one synchronous operation.
++    total_+=fee;reserve18_=reserve18_-fee+q;supply18_-=q;
++    if(q)++draws18_;
++    return {c,r,next,fee,total_};
+ }
+ bool TerrainWorld::invariant()const{
+     int charged=nonmoves_,actions=nonmoves_;
+     for(int h=0;h<2;++h)for(int t=0;t<3;++t){
+         actions+=entries_[h][t];charged+=law_[h][t]*entries_[h][t];
+     }
+-    return world_.invariant()&&actions==world_.step()&&charged==total_&&
++    const bool resources=reserve18_>=0&&reserve18_<=128&&supply18_>=0&&supply18_<=64&&
++        total_>=0&&total_<=192&&reserve18_+supply18_+total_==192&&
++        draws18_>=0&&draws18_<=32&&draws18_<=nonmoves_&&
++        2*draws18_<=64-supply18_&&64-supply18_<=32*draws18_;
++    return resources&&world_.invariant()&&actions==world_.step()&&charged==total_&&
+            total_>=actions&&total_<=6*actions;
+ }
+ 
+@@ -308,7 +344,7 @@
+ 
+ // GNLE-07 canonical LE research schema. No seed, oracle, history replay, or actor data.
+ namespace {
+-constexpr std::uint32_t persistent_world_version=1;
++constexpr std::uint32_t persistent_world_version=18;
+ bool snapshot_birth(const TerrainLayout& l,const Law& k){
+     if(!legal(l))return false;
+     bool stable=false;for(int i=0;i<4;++i)if(law(i)==k)stable=true;
+@@ -355,6 +391,7 @@
+         out.u8(static_cast<std::uint8_t>(layout_.surface[i]+1));
+     }
+     world_.write_continuation(out,b);
++    out.i32(reserve18_);out.i32(supply18_);out.i32(total_);out.i32(draws18_);
+     return std::move(out.bytes);
+ }
+ TerrainWorld TerrainWorld::restore_state(const gnle7::Bytes& bytes,std::uint64_t expected_world_id,
+@@ -369,7 +406,7 @@
+     TerrainLayout l{};auto& b=l.base;b.n=r.i32();
+     if(b.n!=7&&b.n!=9&&b.n!=11)throw std::invalid_argument("invalid board dimension");
+     const auto cells=static_cast<std::size_t>(b.n*b.n);
+-    if(bytes.size()!=127+5*cells)throw std::invalid_argument("invalid world payload length");
++    if(bytes.size()!=143+5*cells)throw std::invalid_argument("invalid world payload length");
+     b.start.x=r.i32();b.start.y=r.i32();b.dir=r.i32();int task=r.i32();
+     if(task<0||task>2)throw std::invalid_argument("invalid task");
+     b.task=static_cast<gnle::Task>(task);b.target_object=r.i32();b.target_station=r.i32();
+@@ -381,7 +418,9 @@
+     TerrainWorld result(std::move(l),k,expected_owner);
+     result.bind_world_id(expected_world_id);
+     result.world_=gnle::World::read_continuation(r,result.layout_.base,expected_owner);
+-    r.end();
++    result.reserve18_=r.i32();result.supply18_=r.i32();
++    if(r.i32()!=total)throw std::invalid_argument("spent/charge duplicate disagreement");
++    result.draws18_=r.i32();r.end();
+     result.total_=total;result.nonmoves_=nonmoves;result.entries_=entries;
+     if(!result.invariant())throw std::invalid_argument("step, entry count or movement charge contradiction");
+     return result;
+--- a/growth_13/carry.hpp
++++ b/growth_13/carry.hpp
+@@ -35,13 +35,18 @@
+ public:
+     using Bytes=gnle7::Bytes;
+     static constexpr std::size_t ActorBudget=24*1024;  // owned map/view, routing scratch, sites, codec
+-    static constexpr std::size_t ActorWireLimit=3072, WorldWireLimit=732;
++    static constexpr std::size_t ActorWireLimit=3072, WorldWireLimit=748;
+     static Carry birth(std::uint64_t seed,int reference,bool swap_ids,gnle3::Law law,
+                        std::uint64_t owner,std::uint64_t world);
+     static Carry restore(const Bytes& worldpack,const Bytes& actorpack,
+                          std::uint64_t owner,std::uint64_t world);
+     const gnle8::PublicObs& view()const{return own_.view;}
+     gnle8::OwnScene scene()const;
++    // Isolated trusted boundary. No cost quote, hidden map, or actor setter.
++    gnle3::Admit18 admission18(gnle::Action)const;
++    gnle3::Ledger18 ledger18()const{return authority_.ledger18();}
++    std::optional<gnle::Action> toward_birth18()const;
++    static Carry fixture_birth18(gnle3::TerrainLayout,gnle3::Law,std::uint64_t,std::uint64_t);
+     bool ready()const; bool pending()const{return has_pending_;}
+     bool done()const{return own_.halted;}
+     int step()const{return 128-own_.view.remaining;}
+--- a/growth_13/carry.cpp
++++ b/growth_13/carry.cpp
+@@ -37,7 +37,7 @@
+     v.holding=n.base.holding;v.remaining=n.base.remaining;v.reference=ref;valid_view(v);return v;
+ }
+ bool action(Action a){return a==Action::Forward||a==Action::Left||a==Action::Right||
+-    a==Action::Pick||a==Action::Drop||a==Action::Stop;}
++    a==Action::Pick||a==Action::Drop||a==Action::Stop||a==Action::Draw;}
+ bool eqnative(const gnle::Commit& a,const gnle::Commit& b){
+     return a.owner==b.owner&&a.step==b.step&&a.action==b.action&&a.observation==b.observation;
+ }
+@@ -155,6 +155,25 @@
+ }
+ gnle8::OwnScene Carry::scene()const{return sight(own_);}
+ bool Carry::ready()const{return gnle8::complete(scene());}
++std::optional<Action> Carry::toward_birth18()const{
++    if(pending()||done()||same(own_.body,{}))return {};
++    const Routes routes(own_);int home=ix({});
++    if(routes.dist[home]<=0)return {};
++    return align(view().dir,routes.first[home],Action::Forward);
++}
++gnle3::Admit18 Carry::admission18(Action a)const{
++    if(pending()||done()||!action(a))return gnle3::Admit18::Illegal;
++    const auto front=view().cells[17];
++    if(a==Action::Drop&&view().holding&&front.wall==0&&!front.object&&
++        !ordinary_site(own_,plus(own_.body,view().dir)))return gnle3::Admit18::Illegal;
++    return authority_.admission18(a);
++}
++Carry Carry::fixture_birth18(gnle3::TerrainLayout t,gnle3::Law law,std::uint64_t owner,std::uint64_t world){
++    need(owner&&world,"zero fixture identity");
++    gnle3::TerrainWorld w(std::move(t),law,owner); w.bind_world_id(world);
++    Carry c(std::move(w)); c.own_.owner=owner;c.own_.world=world;
++    auto v=project(c.authority_.observe(),1);ingest(c.own_,v);(void)sight(c.own_);return c;
++}
+ std::optional<Point> Carry::held_origin()const{return own_.has_origin?std::optional<Point>(own_.origin):std::nullopt;}
+ std::optional<int> Carry::item_at(Point p)const{
+     int i=ix(p);if(i<0||own_.map[i].wall<0)return {};
+@@ -223,7 +242,7 @@
+ std::array<std::int8_t,121> saved_surfaces(const gnle7::Bytes& b,int dimension){
+     // Restore-time rejection only. Native v1 export_state is validated FIRST by its own decoder.
+     // Read its terrain column to reject a changed historical own surface, never supply it to a planner.
+-    gnle7::Reader r(b);need(r.u32()==1,"terrain codec changed");(void)r.u64();(void)r.u64();
++    gnle7::Reader r(b);need(r.u32()==18,"GNLE18 terrain codec changed");(void)r.u64();(void)r.u64();
+     for(int i=0;i<14;++i)(void)r.i32(); // total, nonmoves, entry counts (6), native law (6)
+     need(r.i32()==dimension,"world dimension inconsistent");
+     for(int i=0;i<6;++i)(void)r.i32(); // start xy, initial dir, task, target object/station
