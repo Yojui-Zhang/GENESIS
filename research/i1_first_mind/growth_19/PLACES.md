@@ -1,0 +1,29 @@
+# GNLE17 | Two grounded names in one life
+
+The question is whether a life can keep an acquired motor skill, learn two names for places in its own world, and later combine these pieces of knowledge. The teacher provides names, not language rules, motor instructions or a destination coordinate in the subsequent request.
+
+## Where a place comes from
+
+After a genuine first transfer, reuse frozen GNLE16 `prepare(first, kind=1)` strictly as its zero-action owner-observation service. The pool uses the owner's accumulated, birth-relative observations: an empty known floor cell, not a station, not the second object's source, with an approachable stance on the known map. No native map is passed to the teacher or used to choose a “good” target. This is **not** evidence of enough remaining steps for both tasks: a separate, prospective evaluator qualifies that before suffix outcomes. Pool order is canonical (y then x). Fewer than two sites means no lesson; do not redraw. Otherwise take index `d0 % n`, then index `d1 % (n-1)` skipping the first. Keep that order as public labels 0 and 1. Both values are fixed before any sampling outcome; the pair retains its actual owner/world identifiers. The teacher cannot supply replacement coordinates.
+
+## One independent teacher batch
+
+A fresh teacher without previous project or conversation context gets only these public rows, in the predetermined independent ticket order:
+
+    ticket nameA nameB p0x p0y p1x p1y
+
+`ticket` is a batch-local opaque routing ID; `nameA` and `nameB` are distinct nonzero opaque numeric words. Positions are the two selected, already observed birth-relative points. The teacher needs no other map positions, project history, seed, object, hidden target, owner/world identifiers, learner output, budget, requested formal symbol or action. No row-specific answer bit is sent. The teacher **assigns** a name to each displayed point, not vice versa from any later work result. Its preregistered batch instruction is to assign A to 0 in half the eligible tickets and A to 1 in the remainder (counts differ by at most one); it decides which tickets get which bijection. This constraint bars fixed option order from always giving the right answer. The work symbol and which fork is formal are chosen independently, never shown to the teacher. Per valid ticket, the original actual reply must declare exactly two acts, in this order:
+
+    ticket nameA idxA nameB idxB
+
+Each index is 0 or 1 and the two are different. Preserve exact issued and received text (not just a recreated map), the ticket alignment and any malformed/missing/duplicate/out-of-balance response. Do not repair assignments or request another lesson. No new records/second batch on failure. Freeze and retain the original response before exposing any suffix request or observing outcomes. This is a finite explicit naming lesson, not discovery of an unguided convention. No teacher call or binding is performed by the source review.
+
+## What is retained and what is withheld
+
+Per owner, `Places` is born empty, with two immutable entry slots. The first genuine teacher assertion has receipt ordinal 1; the second has ordinal 2. Receipt ordinal and candidate label identify the source declaration within that owner's archived teaching ticket. Each accepted record stores a symbol, the owner's corresponding observed point, public candidate label, source ordinal and validity. Shared identity/world headers bind both. A repeated same name and referent returns Duplicate without adding evidence; a different referent for a known name, or aliasing different names to the same site/label, returns Conflict without overwriting. Foreign identities, foreign observed-pair packets, invalid candidate labels, bad receipt order, and malformed pairs cannot teach. A schema-valid query from an authorized owner is pure: `SymbolWork{object, name, authorized}`. Foreign owner/world, unknown name, invalid object or missing authorization cannot form a goal. The teaching interface has no motor, world-mutation, skill-write, grant or future-work API.
+
+The real candidate maps a taught name directly to its own confirmed point and returns the final relation `FinalGoal{object,point}` internally. Only then may the existing learned skill choose paid operations. Direct lookup (B4) and B3 have the same two immutable unique bindings, exact owner/world/authorization checks, same skill and no other state; there is a single deterministic outcome for either lookup. B2 is genuinely a recency comparator: it checks that the request names a taught symbol but ignores which site was taught under that key, returning the last taught site's coordinate for either. No earlier coordinate is read to form its target. A nominated arrival is not proof of arrival at the independently requested true place. B5 is explicitly the coordinate-informed engineering baseline, not the individual's symbol-only interface.
+
+## Persisted representation
+
+`PL17` v1 uses the existing project byte reader/writer. Little-endian fields: magic `PL17` (4), version (1), owner (8), world (8), count (1); then 9 bytes per record: unsigned symbol (4), signed birth-relative x and y each stored as value + 12 (1 each), candidate label (1), teacher receipt ordinal (1), valid bit as canonical byte (1); then the project's ordinary file checksum (8). Exact length is 30/39/48 bytes for 0/1/2 records. A valid restored record pair must contain two distinct symbols, positions and candidate labels, with receipts in original order and matching owner/world. Reopen decodes records directly; it does not replay or synthesize a teacher. This format is a research component, not a universal identity protocol. `sizeof(Places) <= 128` at compile time. No duplicate world model, navigation tables or replayed learning state are stored here.
