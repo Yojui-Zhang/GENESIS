@@ -1,0 +1,7 @@
+# Three-way static review — 2027-01-01
+All three native Dot lanes completed source-only implementation and cross-review. No sample or physical action occurred before source freeze.
+
+- Life lane: verified interface, single persistent maintenance window, real external cutoff, own-map return, exact matched C2 and fresh process continuation. No blockers.
+- Policy lane: verified unchanged native own-map N/E/S/W route; in-place rotation permutes same visible cells. Expanding known graph only shortens distances. Exact path sandwich or conservative bound includes all turns/entry fees; unknown fees 1–6 and actual local-source contact stock only. No hidden map, price, probe, seed/arm features, or oracle. B4 final inequality algebraic equivalent, not independently implemented forecaster. No blocks.
+- Evaluator lane: source-only verified all four phases, physical controls and wire bindings, C only attributable to same admitted B2/B3, B1-only and total C1/C0 separate. Probe target revealed after actual windows all terminal. No blocks.
+- Root checked all read-only code interfaces and pin scope. Outer watchdog tightened to 238 s plus at most 1 s termination on one core (CPU <=240, wall <=360); earlier source re-used rather than duplicated. Estimator work computed once per shared cut, not multiplied across 5 strategies. Scope remains code-level blinding, not OS isolation certification. Static review is not evidence of capability; single frozen formal batch remains necessary.
