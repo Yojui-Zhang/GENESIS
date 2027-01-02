@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """GNLE23 B1 independent raw-only history/coverage audit (no physics/replay)."""
-import collections as C,json,sys
+import collections as C,hashlib,json,sys
 from pathlib import Path
 checks=C.Counter()
 def ck(x,why):
@@ -28,6 +28,7 @@ def obs(b,o):
     f=b[o];return [f&3,(f>>2)&3,((f>>4)&3)-1,f>>6,b[o+1]-16,b[o+2]-16]
 def coords(b,o):return [b[o]-12,b[o+1]-12]
 P={'SCOUT':0,'EARLY':1,'GUIDE':2,'LATE':3,'NAMED':4}
+ACTIVE=tuple(range(2,9)) # v10.9.1: O1 is a permanently preserved partial original, never replayed
 def cutname(root,k):
     i,a,s=k;return root/f'cut{s}-{i}-{a+1}.bin'
 def decode(raw,key):
@@ -81,12 +82,12 @@ def decode(raw,key):
     return {'body':b,'guided':g,'history':h,'history_loc':(hb,hn),'manager':at,'rows':rows,'consumed':consumed,'early_open':ew[0],'late_open':lw[0],'hand':hand,'hand_loc':(ha,hm),'skill':skill,'skill_loc':(sa,sm),'places':places,'ticket':ticket,'ticket_pin':u(g,65,8),'ticket_body_pin':u(g,49,8),'ticket_count':ticket_count,'end':end,'refs':refs,'edge_refs':[e[0] for e in edges]}
 def state(s):
     ck(s['r']+s['s']+s['d']==192 and 0<=s['r']<=128 and 0<=s['s']<=64 and s['remaining']==128-s['step'] and 0<=s['step']<=128 and s['draws'] in (0,1),'physical conservation/clock')
-def verify_motor(c,r):
+def verify_motor(c,r,birth_xy):
     x,y=c['state'],r['state'];state(x);state(y);ck(all(c[k]==r[k] for k in ('id','arm','context','action')),'one corresponding actual receipt');op=r['action'];q=r['q'];fee=r['fee'];paid=r['accepted'];phase=P[r['context']]
     ck(op in ((0,1,2) if phase==0 else (0,1,2,6) if phase in (1,3) else (0,1,2,3,4)),'legal phase motor')
     if paid:
         ck(r['code']=='PAID' and 1<=fee<=6 and y['step']==x['step']+1 and y['r']==x['r']-fee+q and y['s']==x['s']-q and y['d']==x['d']+fee and not y['guard'],'actual paid accounting')
-        if op==6:ck(q==min(32,x['s'],129-x['r'])>1 and fee==1 and x['x']==x['y']==0 and not x['hand'] and y['draws']==x['draws']+1 and x['draws']==0 and not r['moved'],'actual lawful draw')
+        if op==6:ck(q==min(32,x['s'],129-x['r'])>1 and fee==1 and (x['x'],x['y'])==birth_xy and not x['hand'] and y['draws']==x['draws']+1 and x['draws']==0 and not r['moved'],'actual lawful draw')
         else:ck(q==0 and y['draws']==x['draws'],'ordinary does not mint')
         dx,dy=((0,-1),(1,0),(0,1),(-1,0))[x['dir']]
         ck(y['dir']==(x['dir']+(-1 if op==1 else 1 if op==2 else 0))%4 and y['x']==x['x']+(dx if r['moved'] else 0) and y['y']==x['y']+(dy if r['moved'] else 0),'actual pose/heading')
@@ -100,22 +101,28 @@ def verify_motor(c,r):
     return dict(step=y['step'],phase=phase,action=op,fee=fee,q=q,pre_dir=x['dir'],post_dir=y['dir'],moved=r['moved'],pre_obs=r['pre_obs'],post_obs=r['post_obs']) if paid else None
 
 def main(root):
-    maps=[tuple(map(int,l.split('\t'))) for l in (root/'public.tsv').read_text().splitlines()];ck(len(maps)==8 and [i for i,_,_ in maps]==list(range(1,9)) and len({s for _,s,_ in maps})==8 and all(t==1+(i+1)%2 for i,_,t in maps),'eight original maps');first={i:t for i,_,t in maps}
-    paid=C.defaultdict(list);attempt=C.defaultdict(list);last={};saves={};reopens=set();cut_data={};common={};early={};guide={};named={};late={};teach=C.defaultdict(list);controls={};no_pair=set();birth=set();pids=[];total=0;fees=0;denials=C.Counter();negative=False
+    public=(root/'public.tsv').read_bytes();ck(hashlib.sha256(public).hexdigest()=='ba5ecf289ef390ea2368be09ef94b9a2efcc175860a28ee5a742fcd7eaba9714','unchanged original eight map bytes')
+    maps=[tuple(map(int,l.split('\t'))) for l in public.decode('ascii').splitlines()];ck(len(maps)==8 and [i for i,_,_ in maps]==list(range(1,9)) and len({s for _,s,_ in maps})==8 and all(0<s<=0xffffffff and t==1+(i+1)%2 for i,s,t in maps),'eight original maps');first={i:t for i,_,t in maps};seeds={i:s for i,s,_ in maps}
+    paid=C.defaultdict(list);attempt=C.defaultdict(list);last={};saves={};reopens=set();cut_data={};common={};early={};guide={};named={};late={};teach=C.defaultdict(list);controls={};no_pair=set();birth=set();birth_xy={};pids=[];total=0;fees=0;denials=C.Counter();negative=False
     def ensure(k):
         if k not in last:
-            i,a=k;ck(a in (0,1) and (i,-1) in last,'actual common prefix available');paid[k]=list(paid[i,-1]);attempt[k]=list(attempt[i,-1]);last[k]=dict(last[i,-1])
+            i,a=k;ck(i in ACTIVE and a in (0,1) and (i,-1) in last,'actual common prefix available');paid[k]=list(paid[i,-1]);attempt[k]=list(attempt[i,-1]);last[k]=dict(last[i,-1])
     for p in (1,2,3):
         rows=[json.loads(l) for l in (root/f'p{p}.jsonl').read_text().splitlines()];ck(rows and all(r['seq']==n and r['phase']==p and r['pid']==rows[0]['pid'] for n,r in enumerate(rows,1)),'one pid ordered phase');pid=rows[0]['pid'];ck(pid not in pids,'fresh pid');pids.append(pid)
         prior=[r for r in rows if r['type']=='predecessor'];ck({(r['old_phase'],r['old_pid']) for r in prior}=={(i,pids[i-1]) for i in range(1,p)} and all(r['reaped'] for r in prior),'predecessors reaped')
         done=list(map(int,(root/f'p{p}.done').read_text().split('\t')));ck(done[0]==pid,'actual phase done pid');pending=None;pp=ff=tt=0
         for r in rows:
             t=r['type'];k=(r.get('id'),r.get('arm'));i,a=k
-            if t=='birth':ck(i in first and i not in birth and a==-1 and r['target']==first[i] and r['state']['step']==0 and r['state']['r']==128,'blank all owners');birth.add(i);last[k]=r['state'];state(last[k]);continue
+            if 'id' in r:ck(i in ACTIVE and a in (-1,0,1),'only original unused continuation owners')
+            if t=='birth':
+                ck(i in ACTIVE and i not in birth and a==-1 and r['world']==260000+i and r['seed']==seeds[i] and r['target']==first[i] and r['state']['step']==0 and r['state']['r']==128,'blank continued original owners')
+                identity_key=(i,r['world']);ck(identity_key not in birth_xy,'immutable actual birth identity')
+                x,y=r['state']['x'],r['state']['y'];ck(type(x) is int and type(y) is int,'actual birth coordinate')
+                birth_xy[identity_key]=(x,y);birth.add(i);last[k]=r['state'];state(last[k]);continue
             if t=='commit':
                 ck(pending is None,'no concurrent physical commit');ensure(k);ck(r['state']==last[k] and r['history_count']==len(paid[k]) and not last[k]['guard'],'exact actual branch prior');pending=r;continue
             if t=='receipt':
-                ck(pending is not None,'receipt for one prior commit');e=verify_motor(pending,r);pending=None;last[k]=r['state'];attempt[k].append(r);tt+=1
+                ck(pending is not None,'receipt for one prior commit');ck((i,260000+i) in birth_xy,'actual prior owner/world birth');e=verify_motor(pending,r,birth_xy[i,260000+i]);pending=None;last[k]=r['state'];attempt[k].append(r);tt+=1
                 if e is not None:paid[k].append(e);pp+=1;ff+=e['fee']
                 else:denials[r['code']]+=1
                 continue
@@ -159,10 +166,19 @@ def main(root):
             elif t=='semantic_control':ck(r['name'] not in controls and r['rejected'] and r['paid']==0 and r['original_unchanged'],'actual semantic rejection');controls[r['name']]=r
             elif t=='controls_unverified':negative=True
         ck(pending is None,'settled all motor receipts');agg=rows[-1];ck(agg['type']=='aggregate' and (tt,pp,ff)==(agg['attempts'],agg['paid'],agg['fee'])==tuple(done[1:]) and agg['private_max']<=65536 and agg['history_manager_max']<=4096,'actual aggregate/quota');total+=pp;fees+=ff
-    ck(birth==set(first) and set(common)=={(i,-1) for i in birth} and all((i,-1,0) in saves for i in birth),'all owner common originals retained')
-    expected={(i,a) for i in first if common[i,-1]['prepared'] for a in (0,1) if a==0 or common[i,-1]['early_certified']};ck(set(early)==expected and all((i,a,1) in saves for i,a in expected),'all qualified branches and failures retained')
+    ck(birth==set(ACTIVE) and set(birth_xy)=={(i,260000+i) for i in ACTIVE} and set(common)=={(i,-1) for i in birth} and all((i,-1,0) in saves for i in birth),'all seven continued owner common originals retained')
+    expected={(i,a) for i in ACTIVE if common[i,-1]['prepared'] for a in (0,1) if a==0 or common[i,-1]['early_certified']};ck(set(early)==expected and all((i,a,1) in saves for i,a in expected),'all qualified branches and failures retained')
     ck(set(guide)=={k for k,v in early.items() if v['usable']} and all((i,a,1) in reopens and (i,a,2) in saves for i,a in guide),'all actual guide outcomes kept')
     all_learned={k for k,v in guide.items() if v['learned']};all_named={k for k,v in guide.items() if v['name_eligible']};ck({(i,a) for i,a,s in reopens if s==2}==all_learned and set(named)==set(late)==set(teach)==all_named and no_pair==all_learned-all_named and all((i,a,3) in saves for i,a in named),'all postskill fresh reopens and actual legal names')
+    # Exact original continuation rosters: no renumber, omitted inactive
+    # O1, and each flag independently checked against the actual settled rows.
+    for filename,wanted in (
+        ('PRE_GUIDE.tsv',{k for k,v in early.items() if v['usable']}),
+        ('POST_GUIDE.tsv',all_named),
+        ('POST_SKILL.tsv',all_learned)):
+        roster=[tuple(map(int,l.split('\t'))) for l in (root/filename).read_text().splitlines()]
+        ck(len(roster)==len(ACTIVE) and all(len(x)==3 for x in roster) and [x[0] for x in roster]==list(ACTIVE) and all(v in (0,1) for x in roster for v in x[1:]),'exact original O2-O8 roster')
+        ck({(x[0],a) for x in roster for a in (0,1) if x[a+1]}==wanted,'roster agrees with actual outcomes')
     for k in named:
         i,a=k;d0=cut_data[i,a,2];d1=cut_data[i,a,3];ck(d0['hand']==d1['hand'] and d0['skill']==d1['skill'],'prior skill references unchanged through task')
         pl=d1['places'];ck(pl[21]==2,'two genuine named private places')
@@ -191,7 +207,7 @@ def main(root):
     else:ck(not controls and negative,'natural missing control exposure honestly unknown')
     ck(total<=2048,'physical common + branches maximum');full=early_named&true_return
     gates={'A_paid_history_exact':True,'B_once_conservation':True,'C_two_early_draw_guide_activity':len({i for i,a in early_guide})>=2,'D_true_fresh_pre_guide_and_postskill':bool(early_preopen and any(s==2 for _,_,s in reopens)),'E_early_fresh_named':bool(early_named),'F_legacy_same_actual_stream':bool(legacy),'G_honest_all_cases':True,'six_semantic_controls':len(controls)==6,'genuine_full_return_draw_guide_named':bool(full)}
-    out={'engineering_only':True,'gates':gates,'result':'ENGINEERING_GATES_MET' if all(gates.values()) else 'ENGINEERING_COVERAGE_INSUFFICIENT','independent_owners':8,'actual_branches':len(expected),'actual_paid':total,'actual_charge':fees,'denials':dict(denials),'pids':pids,'checks':dict(checks),'early_draw':sorted(early_draw),'true_return':sorted(true_return),'early_draw_guide_activity':sorted(early_guide),'early_guide_complete':sorted(early_complete),'early_pre_guide_fresh_reopen':sorted(early_preopen),'early_named_success':sorted(early_named),'full_return_draw_guide_named':sorted(full),'legacy_same_actual_stream':sorted(legacy),'semantic_controls':{k:v['reason'] for k,v in controls.items()},'owners':[{'id':i,'common':common[i,-1],'branches':[{'arm':a,'early':early.get((i,a)),'guide':guide.get((i,a)),'named':named.get((i,a))} for a in (0,1) if (i,a) in expected]} for i in sorted(first)],'stage_b2':'HOLD_PRIMARY_REVIEW'}
+    out={'engineering_only':True,'gates':gates,'result':'ENGINEERING_GATES_MET' if all(gates.values()) else 'ENGINEERING_COVERAGE_INSUFFICIENT','original_fixed_generation':8,'initial_engineering_interrupted':1,'continued_formal_owners':len(birth),'replacement_samples':0,'original_batch_complete':False,'interrupted_original_owner_ids':[1],'interrupted_original_classification':'PARTIAL_NATIVE_ACTIVITY_VERIFIER_FAILURE','independent_owners':len(birth),'actual_branches':len(expected),'actual_paid':total,'actual_charge':fees,'denials':dict(denials),'pids':pids,'checks':dict(checks),'early_draw':sorted(early_draw),'true_return':sorted(true_return),'early_draw_guide_activity':sorted(early_guide),'early_guide_complete':sorted(early_complete),'early_pre_guide_fresh_reopen':sorted(early_preopen),'early_named_success':sorted(early_named),'full_return_draw_guide_named':sorted(full),'legacy_same_actual_stream':sorted(legacy),'semantic_controls':{k:v['reason'] for k,v in controls.items()},'owners':[{'id':i,'common':common[i,-1],'branches':[{'arm':a,'early':early.get((i,a)),'guide':guide.get((i,a)),'named':named.get((i,a))} for a in (0,1) if (i,a) in expected]} for i in ACTIVE],'stage_b2':'HOLD_PRIMARY_REVIEW'}
     with (root/'SCORE.json').open('x') as f:json.dump(out,f,ensure_ascii=False,indent=2);f.write('\n')
-    print(json.dumps({k:out[k] for k in ('engineering_only','result','gates','actual_paid','actual_charge','denials','pids','early_draw','early_guide_complete','early_named_success','full_return_draw_guide_named')},separators=(',',':')))
+    print(json.dumps({k:out[k] for k in ('engineering_only','result','gates','original_fixed_generation','initial_engineering_interrupted','continued_formal_owners','replacement_samples','original_batch_complete','actual_paid','actual_charge','denials','pids','early_draw','early_guide_complete','early_named_success','full_return_draw_guide_named')},separators=(',',':')))
 if __name__=='__main__':main(Path(sys.argv[1]))

@@ -21,6 +21,7 @@ U mix(U v){v=(v^(v>>30))*0xbf58476d1ce4e5b9ULL;v=(v^(v>>27))*0x94d049bb133111ebU
 U rank(U seed,U channel){return mix(seed^mix(0x9e3779b97f4a7c15ULL+channel));}
 struct Case{int id;U seed;int target;};
 std::vector<Case> maps(const fs::path& p){std::vector<Case> out;std::set<U> uniq;std::istringstream in(txt(p));std::string s;while(std::getline(in,s)){auto v=split(s);ck(v.size()==3&&out.size()<8,"map shape");U id=num(v[0]),seed=num(v[1]),t=num(v[2]);ck(id==out.size()+1&&seed>0&&seed<=UINT32_MAX&&uniq.insert(seed).second&&t==1+(id+1)%2,"map input");out.push_back({int(id),seed,int(t)});}ck(out.size()==8,"all eight blank owners");return out;}
+std::vector<Case> remaining_maps(const fs::path& p){auto out=maps(p);out.erase(out.begin());ck(out.size()==7&&out.front().id==2&&out.back().id==8,"original unused owners O2-O8");return out;}
 class Journal{
  fs::path dir_;std::ofstream out_;size_t bytes_=0,seq_=0;int phase_,paid_=0,attempts_=0,fee_=0;size_t private_=0,history_=0;
 public:
@@ -38,11 +39,11 @@ std::string seen(const gnle18::Body&b){auto a=b.scene();std::ostringstream s;s<<
 const char* code(gnle18::Code c){switch(c){case gnle18::Code::Paid:return "PAID";case gnle18::Code::Resource:return "RESOURCE";case gnle18::Code::Illegal:return "ILLEGAL";case gnle18::Code::Stale:return "STALE";case gnle18::Code::Blocked:return "BLOCKED";}throw std::runtime_error("unknown native result");}
 void conserved(const gnle18::Body&b){auto a=b.audit();ck(a.r>=0&&a.r<=128&&a.s>=0&&a.s<=64&&a.d==a.cost&&a.r+a.s+a.d==192&&a.step>=0&&a.step<=128&&a.draws>=0&&a.draws<=1,"native accounting");}
 Paid motor(Journal&j,int id,int arm,B&b,A op,const char*ctx){
- const auto&v=b.body();conserved(v);auto a=v.audit();auto bytes=v.physical_bytes_for_recorder();auto orig=v.save();const auto h=b.history().size();ck(!v.done()&&v.step()<128&&v.owner()==U(id)&&v.world()==world(id),"unavailable/foreign actual action");
+ const auto&v=b.body();ck(id>=2&&id<=8,"only unused O2-O8 motors");conserved(v);const bool at_source=v.at_source();auto a=v.audit();auto bytes=v.physical_bytes_for_recorder();auto orig=v.save();const auto h=b.history().size();ck(!v.done()&&v.step()<128&&v.owner()==U(id)&&v.world()==world(id),"unavailable/foreign actual action");
  auto expect=v.commit(op);j.row("commit",mark(id,arm),",\"context\":",js(ctx),",\"action\":",int(op),",\"bind\":",expect.observation,",\"state\":",physical(v),",\"history_count\":",h);
  auto p=b.apply(op);j.receipt(p);const auto r=p.result;auto z=v.audit();conserved(v);ck(p.commit.owner==expect.owner&&p.commit.world==expect.world&&p.commit.step==expect.step&&p.commit.observation==expect.observation&&p.commit.action==op&&p.post_step==z.step,"receipt binding");
  if(r.accepted){ck(r.code==gnle18::Code::Paid&&r.cost>=1&&r.cost<=6&&z.step==a.step+1&&z.d==a.d+r.cost&&z.r==a.r-r.cost+r.q&&z.s==a.s-r.q&&r.total==z.d&&b.history().size()==h+1,"actual paid history/conservation");
-  if(op==gnle18::Draw){int q=std::min({32,a.s,129-a.r});ck(a.x==0&&a.y==0&&!a.holding&&r.cost==1&&q>1&&r.q==q&&z.draws==a.draws+1&&a.draws==0&&!r.picked&&!r.dropped&&!r.moved,"actual paid draw");}
+  if(op==gnle18::Draw){int q=std::min({32,a.s,129-a.r});ck(at_source&&!a.holding&&r.cost==1&&q>1&&r.q==q&&z.draws==a.draws+1&&a.draws==0&&!r.picked&&!r.dropped&&!r.moved,"actual paid draw");}
   else ck(!r.q&&z.draws==a.draws,"ordinary paid action affected stock");
  }else{ck(r.code!=gnle18::Code::Paid&&!r.cost&&!r.q&&!r.moved&&!r.picked&&!r.dropped&&bytes==v.physical_bytes_for_recorder()&&h==b.history().size(),"denial changed physical/history");
   const auto&after=v.save();auto g0=orig[24];auto g1=after[24];const auto desired=r.code==gnle18::Code::Resource?1:(r.code==gnle18::Code::Illegal&&op==gnle18::Draw&&!v.done()?2:g0);
@@ -59,14 +60,14 @@ std::string lifecycle(const B&b){std::ostringstream s;s<<"{\"phase\":"<<js(b.pha
 void budget(Journal&j,const Owner&o){j.budget(B::ActorBudget+o.g.private_bytes(),o.b.history_manager_bytes()+o.g.private_bytes());}
 void record(Journal&j,const char*t,int id,int a,int st,const Owner&o,const Bytes&w){budget(j,o);j.row(t,mark(id,a),",\"stage\":",st,",\"size\":",w.size(),",\"pin\":",pin(w),",\"history_pin\":",pin(o.b.history().save()),",\"history_bytes\":",o.b.history().save().size(),",\"state\":",physical(o.b.body()),",\"life\":",lifecycle(o.b),",\"mind\":",mind(o.g));}
 void save(Journal&j,int id,int a,int st,const Owner&o){auto w=pack(id,a,st,image(o));put(cut(j.dir(),id,a,st),w);record(j,"save",id,a,st,o,w);}
-Owner restore(const Parts&p,int id){auto b=B::restore(p.body,U(id),world(id));auto g=G::restore(p.guide,b);Owner o{std::move(b),std::move(g)};ck(image(o).body==p.body&&image(o).guide==p.guide,"exact canonical joint restore");return o;}
-Owner reopen(Journal&j,int id,int a,int st){auto w=get(cut(j.dir(),id,a,st));auto o=restore(unpack(w,id,a,st),id);record(j,"reopen",id,a,st,o,w);return o;}
+Owner restore(const Parts&p,int id){ck(id>=2&&id<=8,"only unused O2-O8 restore");auto b=B::restore(p.body,U(id),world(id));auto g=G::restore(p.guide,b);Owner o{std::move(b),std::move(g)};ck(image(o).body==p.body&&image(o).guide==p.guide,"exact canonical joint restore");return o;}
+Owner reopen(Journal&j,int id,int a,int st){ck(id>=2&&id<=8,"only unused O2-O8 reopen");auto w=get(cut(j.dir(),id,a,st));auto o=restore(unpack(w,id,a,st),id);record(j,"reopen",id,a,st,o,w);return o;}
 struct Candidate{bool early=false;gnle19::Estimate e;int minnet=0;};
 Candidate early(const B&b){const auto&v=b.body();Candidate c;c.e=gnle19::estimate(v,b.evidence());auto&e=c.e;c.minnet=e.q_lo-e.upper-1;c.early=b.prefix_ok()&&!b.blocked()&&!v.done()&&!v.view().holding&&v.reserve()>0&&e.source&&e.route&&e.upper>=0&&v.reserve()>=e.upper+1&&v.view().remaining>=e.steps_hi+1&&e.q_lo>1&&c.minnet>0;return c;}
 void window(Journal&j,int id,int arm,Owner&o,const char*ctx){while(auto a=o.b.next_window()){ck(*a==A::Forward||*a==A::Left||*a==A::Right||*a==gnle18::Draw,"nonmaintenance action");(void)motor(j,id,arm,o.b,*a,ctx);}}
 struct Ticket{int id,arm,slot;P p;};
 int signed_coord(const std::string&s){int p=0;auto r=std::from_chars(s.data(),s.data()+s.size(),p);ck(r.ec==std::errc{}&&r.ptr==s.data()+s.size()&&p>=-12&&p<=12,"public site coord");return p;}
-std::vector<Ticket> tickets(const fs::path&p){std::vector<Ticket> t;std::istringstream s(txt(p));std::string line;std::set<std::tuple<int,int,int>> seen;while(std::getline(s,line)){auto v=split(line);ck(v.size()==5&&t.size()<32,"teacher packet");int i=int(num(v[0])),a=int(num(v[1])),n=int(num(v[2]));ck(i>=1&&i<=8&&a>=0&&a<=1&&n==(t.size()%2?2:1)&&seen.insert({i,a,n}).second,"teacher ordered slots");if(n==2)ck(t.back().id==i&&t.back().arm==a,"teacher pair");t.push_back({i,a,n,{signed_coord(v[3]),signed_coord(v[4])}});}ck(t.size()%2==0,"two actual observed sites");return t;}
+std::vector<Ticket> tickets(const fs::path&p){std::vector<Ticket> t;std::istringstream s(txt(p));std::string line;std::set<std::tuple<int,int,int>> seen;while(std::getline(s,line)){auto v=split(line);ck(v.size()==5&&t.size()<28,"teacher packet");int i=int(num(v[0])),a=int(num(v[1])),n=int(num(v[2]));ck(i>=2&&i<=8&&a>=0&&a<=1&&n==(t.size()%2?2:1)&&seen.insert({i,a,n}).second,"teacher ordered slots");if(n==2)ck(t.back().id==i&&t.back().arm==a,"teacher pair");t.push_back({i,a,n,{signed_coord(v[3]),signed_coord(v[4])}});}ck(t.size()%2==0,"two actual observed sites");return t;}
 bool cjk_label(const std::string&s){if(!guided01::label_ok(s)||s=="未知"||s=="未命名"||s=="未知地點")return false;unsigned count=0;for(size_t i=0;i<s.size();){unsigned a=static_cast<unsigned char>(s[i++]);if(a<0xe0)return false;unsigned n=a<0xf0?2:3;unsigned cp=a&(n==2?15:7);for(unsigned k=0;k<n;++k)cp=(cp<<6)|(static_cast<unsigned char>(s[i++])&63);if(!((cp>=0x3400&&cp<=0x4dbf)||(cp>=0x4e00&&cp<=0x9fff)||(cp>=0x20000&&cp<=0x2fa1f)||(cp>=0x30000&&cp<=0x323af)))return false;++count;}return count>=2&&count<=16;}
 using Labels=std::map<std::tuple<int,int,int>,std::string>;
 Labels names(const fs::path&p,const std::vector<Ticket>&t){Labels l;std::set<std::string>all;std::istringstream s(txt(p));std::string line;size_t n=0;while(std::getline(s,line)){auto v=split(line);ck(v.size()==4&&n<t.size(),"one teacher response");auto a=t[n++];ck(num(v[0])==U(a.id)&&num(v[1])==U(a.arm)&&num(v[2])==U(a.slot)&&cjk_label(v[3])&&all.insert(v[3]).second,"independent names only");l[{a.id,a.arm,a.slot}]=v[3];}ck(n==t.size(),"missing names");return l;}
@@ -74,7 +75,7 @@ std::uint32_t symbol(int id,int arm,int slot){return std::uint32_t(100+4*id+2*ar
 // Every branch is constructed sequentially from the common actual paid cut.
 // No restoration is used as a second chance for a failed scout.
 void phase1(Journal&j,const fs::path&input){
- auto all=maps(input);puts(j.dir()/"public.tsv",txt(input));std::ostringstream roster;
+ auto all=remaining_maps(input);puts(j.dir()/"public.tsv",txt(input));std::ostringstream roster;
  for(auto c:all){const int i=c.id;Parts common;Candidate decision;U frozen_pin=0;{auto b=B::birth(c.seed,1,false,gnle3::law(0),U(i),world(i));auto g=G::birth(b);Owner o{std::move(b),std::move(g)};const auto&v=o.b.body();conserved(v);ck(v.step()==0&&v.reserve()==128&&v.at_source()&&o.b.history().size()==0,"not blank");
   j.row("birth",mark(i,-1),",\"world\":",world(i),",\"seed\":",c.seed,",\"target\":",c.target,",\"state\":",physical(v),",\"life\":",lifecycle(o.b));
   while(!v.done()&&!o.b.blocked()){auto a=v.scout();auto s=v.scene();if(!a&&!v.step()&&s.object_seen[0]&&s.object_seen[1])a=A::Right;if(!a)break;ck(*a==A::Forward||*a==A::Left||*a==A::Right,"native scout action");auto p=motor(j,i,-1,o.b,*a,"SCOUT");o.g.record_scout(p,o.b);if(!p.result.accepted)break;}
@@ -95,9 +96,9 @@ void phase1(Journal&j,const fs::path&input){
  puts(j.dir()/"PRE_GUIDE.tsv",roster.str());
 }
 using Roster=std::array<std::array<bool,2>,9>;
-Roster roster(const fs::path&p){Roster r{};std::istringstream s(txt(p));std::string line;int i=0;while(std::getline(s,line)){auto v=split(line);ck(v.size()==3&&++i<=8&&num(v[0])==U(i)&&num(v[1])<=1&&num(v[2])<=1,"roster shape");r[i][0]=num(v[1])!=0;r[i][1]=num(v[2])!=0;}ck(i==8,"eight roster rows");return r;}
+Roster roster(const fs::path&p){Roster r{};std::istringstream s(txt(p));std::string line;int i=1;while(std::getline(s,line)){auto v=split(line);ck(v.size()==3&&++i<=8&&num(v[0])==U(i)&&num(v[1])<=1&&num(v[2])<=1,"roster shape");r[i][0]=num(v[1])!=0;r[i][1]=num(v[2])!=0;}ck(i==8,"seven consecutive unused owner roster rows O2-O8");return r;}
 void phase2(Journal&j){
- j.prev(1);auto all=maps(j.dir()/"public.tsv");auto r=roster(j.dir()/"PRE_GUIDE.tsv");std::ostringstream out,skill_roster,packet;
+ j.prev(1);auto all=remaining_maps(j.dir()/"public.tsv");auto r=roster(j.dir()/"PRE_GUIDE.tsv");std::ostringstream out,skill_roster,packet;
  for(auto c:all){const int i=c.id;bool ok[2]={false,false},skill_ready[2]={false,false};for(int a:{0,1}){if(!r[i][a])continue;
   auto o=reopen(j,i,a,1);const auto&v=o.b.body();const auto frozen=o.g.guide_destination();ck(o.b.guiding()&&o.g.prepared()&&o.g.guide_target()==c.target,"invalid actual restored guide descriptor");
   bool grant=o.g.begin_guide(o.b);j.row("guide_grant",mark(i,a),",\"granted\":",bit(grant),",\"target\":",c.target,",\"dest\":",xy(frozen),",\"state\":",physical(v));
@@ -114,7 +115,7 @@ void phase2(Journal&j){
 }
 void semantic_controls(Journal&,const Bytes&,int,int);
 void phase3(Journal&j,const fs::path&namefile){
- j.prev(1);j.prev(2);auto all=maps(j.dir()/"public.tsv");auto r=roster(j.dir()/"POST_GUIDE.tsv");auto skills=roster(j.dir()/"POST_SKILL.tsv");auto ts=tickets(j.dir()/"TEACHER_PACKET.tsv");auto ns=names(namefile,ts);puts(j.dir()/"NAMES.tsv",txt(namefile));
+ j.prev(1);j.prev(2);auto all=remaining_maps(j.dir()/"public.tsv");auto r=roster(j.dir()/"POST_GUIDE.tsv");auto skills=roster(j.dir()/"POST_SKILL.tsv");auto ts=tickets(j.dir()/"TEACHER_PACKET.tsv");auto ns=names(namefile,ts);puts(j.dir()/"NAMES.tsv",txt(namefile));
  std::optional<std::tuple<int,int,Bytes>> tamper;
  for(auto c:all){int i=c.id;for(int a:{0,1}){if(!skills[i][a])continue;auto o=reopen(j,i,a,2);const auto&v=o.b.body();auto h=o.g.hand_bytes(),s=o.g.skill_bytes();auto p=o.g.pair();ck(o.g.guided()&&o.b.teaching(),"not actual postskill teaching cut");
   if(a==1&&v.audit().draws==1&&!tamper)tamper=std::make_tuple(i,a,get(cut(j.dir(),i,a,2)));
