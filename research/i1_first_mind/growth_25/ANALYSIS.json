@@ -1,0 +1,3654 @@
+{
+  "schema": "GNLE23_STAGE_A_1",
+  "archive_sha256": "de6a0719056fe40f595bdb66600f37d28b2c4bd833c9090d4db07f305f757b50",
+  "manifest_sha256": "769f721da2f4e167909020121a2506aa332ec570c44c4de38c38580784a9c3fc",
+  "selected_members": {
+    "native/p1.jsonl": {
+      "sha256": "48aa80914e70ac204f3beabb7e67bb3320156ea31d5c26c1a385c5ca7c1202ff",
+      "bytes": 70227
+    },
+    "native/prefix.jsonl": {
+      "sha256": "8aa0fc7941b47c62bda32c4544d767924d63dbf8d0fbf85630273f6115d73738",
+      "bytes": 2828114
+    }
+  },
+  "records_total": 24,
+  "groups": {
+    "lawful_pre_guide": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24
+    ],
+    "known_source_empty_legal_return": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      15,
+      16,
+      17,
+      19,
+      20,
+      21,
+      23,
+      24
+    ],
+    "known_route_even_if_affordability_unknown": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24
+    ],
+    "definite_return_draw_fee_and_clock": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      15,
+      16,
+      17,
+      19,
+      20,
+      21,
+      23,
+      24
+    ],
+    "conservative_one_way_positive": [
+      1,
+      3,
+      4,
+      7,
+      8,
+      9,
+      12,
+      15,
+      16,
+      17,
+      19,
+      20,
+      23,
+      24
+    ],
+    "conservative_conditional_roundtrip_positive": [
+      7,
+      8,
+      15,
+      16,
+      17,
+      23,
+      24
+    ],
+    "old_certificate_positive_no_threshold": [
+      1,
+      3,
+      4,
+      7,
+      8,
+      9,
+      12,
+      15,
+      16,
+      17,
+      19,
+      20,
+      23,
+      24
+    ],
+    "one_way_positive_with_min2_guide_steps": [
+      1,
+      3,
+      4,
+      7,
+      8,
+      9,
+      12,
+      15,
+      16,
+      17,
+      19,
+      20,
+      23,
+      24
+    ],
+    "roundtrip_positive_with_min2_guide_steps": [
+      7,
+      8,
+      15,
+      16,
+      17,
+      23,
+      24
+    ],
+    "actual_guide_fail_with_pre_opportunity": [
+      1,
+      16,
+      24
+    ],
+    "actual_guide_success_with_pre_opportunity": [
+      3,
+      4,
+      7,
+      8,
+      9,
+      12,
+      15,
+      17,
+      19,
+      20,
+      23
+    ],
+    "strategy_distinct_any": [
+      1,
+      3,
+      4,
+      7,
+      8,
+      9,
+      12,
+      15,
+      16,
+      17,
+      19,
+      20,
+      23,
+      24
+    ],
+    "B1_vs_B2_B3": [
+      3,
+      4,
+      7,
+      8,
+      9,
+      12,
+      15,
+      17,
+      19,
+      20,
+      23
+    ],
+    "threshold_effect_only": [
+      3,
+      4,
+      7,
+      8,
+      9,
+      12,
+      15,
+      17,
+      19,
+      20,
+      23
+    ],
+    "correlation_effect_only": [],
+    "scout_not_completed": [
+      22
+    ],
+    "scout_completed_but_no_viable_cut": []
+  },
+  "gates": {
+    "lawful_pre_guide": {
+      "actual": 23,
+      "minimum": 16,
+      "pass": true
+    },
+    "known_source_empty_legal_return": {
+      "actual": 18,
+      "minimum": 8,
+      "pass": true
+    },
+    "conservative_one_way_positive": {
+      "actual": 14,
+      "minimum": 4,
+      "pass": true
+    },
+    "actual_guide_fail_with_pre_opportunity": {
+      "actual": 3,
+      "minimum": 2,
+      "pass": true
+    },
+    "actual_guide_success_with_pre_opportunity": {
+      "actual": 11,
+      "minimum": 2,
+      "pass": true
+    },
+    "strategy_distinct_any": {
+      "actual": 14,
+      "minimum": 3,
+      "pass": true
+    }
+  },
+  "all_numeric_gates_met": true,
+  "stage_b": "HOLD_REVIEW_REQUIRED",
+  "read_only_scope": {
+    "archive": 1,
+    "native": 0,
+    "new_world": 0,
+    "new_seed": 0,
+    "teacher": 0,
+    "hypothetical_success": 0,
+    "hidden_geometry": 0,
+    "rollback": 0,
+    "extra_resource": 0
+  },
+  "policy_note": "B2/B3 structurally merged: existing R<=64 AND unchanged old q_lo>cost_hi+1 certificate. B1 removes threshold and uses correlated conservative net q(cost_hi)-cost_hi-1; old without threshold is sensitivity only. B0 remains late. At least two remaining guide motor steps is necessary but not sufficient; reported separately. Roundtrip is a conditional known-floor path with final heading, not an executed/certified native rejoin. Need actual native trial for impact.",
+  "check_counts": {
+    "new_output_only": 1,
+    "archive_size": 1,
+    "archive_sha": 1,
+    "member": 3,
+    "member_read": 3,
+    "member_size": 3,
+    "members": 1,
+    "manifest_sha": 1,
+    "manifest_entry": 765,
+    "member_sha": 2,
+    "metadata_order": 97,
+    "metadata_pid": 97,
+    "metadata_unique": 72,
+    "formal_24": 1,
+    "metadata_phase_order": 24,
+    "prefix_init": 24,
+    "prefix_identity": 24,
+    "sight_shape": 511,
+    "sight_cell": 7718,
+    "sight_object": 215,
+    "sight_coordinates": 511,
+    "own_floor": 511,
+    "known_shape": 511,
+    "known_exact": 511,
+    "cut_metadata": 48,
+    "own_object_evidence": 48,
+    "native_conservation": 48,
+    "source_birth": 24,
+    "prefix_order": 806,
+    "prefix_context": 806,
+    "scout_scope": 487,
+    "scout_receipt": 487,
+    "scout_payment": 487,
+    "scout_map_conflict": 487,
+    "scout_novelty": 487,
+    "scout_paid": 486,
+    "scout_forward": 367,
+    "own_unladen_fee": 367,
+    "scout_turn": 119,
+    "scout_ungranted": 24,
+    "scout_formal_end": 24,
+    "route_known_floor": 429,
+    "possible_route_superset": 23,
+    "return_certificate": 23,
+    "draw_range": 23,
+    "correlated_net": 23,
+    "rejoin_endpoint": 23,
+    "actual_guide_completion_receipts": 24,
+    "scout_refused": 1
+  },
+  "records": [
+    {
+      "id": 1,
+      "world": 250001,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 20,
+      "scout_refused": false,
+      "cut": {
+        "R": 23,
+        "S_recorded_external": 64,
+        "D": 105,
+        "step": 20,
+        "remaining": 108,
+        "empty_hand": true,
+        "pose": [
+          2,
+          1,
+          2
+        ],
+        "known_cells": 56,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            21,
+            21
+          ],
+          "steps": [
+            6,
+            6
+          ],
+          "known_hops": 3,
+          "possible_hops": 3,
+          "same_canonical_path": true,
+          "known_path": [
+            0,
+            3,
+            3
+          ],
+          "known_path_turns": 3,
+          "known_path_steps": 6,
+          "known_path_cost": [
+            21,
+            21
+          ],
+          "possible_arrival_headings": [
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          10,
+          10
+        ],
+        "delta_R_old_separate": [
+          10,
+          10
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            1,
+            1,
+            2
+          ],
+          "hops": 3,
+          "cost": [
+            21,
+            21
+          ],
+          "steps": [
+            6,
+            6
+          ],
+          "turns": [
+            3,
+            3
+          ],
+          "restored_pose": [
+            2,
+            1,
+            2
+          ]
+        },
+        "delta_R_roundtrip": [
+          -11,
+          -11
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -11,
+          -11
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_NONPOSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 101,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 95,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "EARLY",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "RESTORED_PAUSED_OR_STRANDED",
+        "actual_receipts": 7,
+        "classification": "ACTUAL_GUIDE_FAILURE",
+        "actual_guided": false,
+        "qualified_later_pair": false,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 2,
+      "world": 250002,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 14,
+      "scout_refused": false,
+      "cut": {
+        "R": 89,
+        "S_recorded_external": 64,
+        "D": 39,
+        "step": 14,
+        "remaining": 114,
+        "empty_hand": true,
+        "pose": [
+          -1,
+          5,
+          1
+        ],
+        "known_cells": 80,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": false,
+        "old_certificate_positive": false,
+        "one_way_positive_and_guide_min2": false,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            28,
+            33
+          ],
+          "steps": [
+            8,
+            8
+          ],
+          "known_hops": 6,
+          "possible_hops": 6,
+          "same_canonical_path": true,
+          "known_path": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "known_path_turns": 2,
+          "known_path_steps": 8,
+          "known_path_cost": [
+            28,
+            33
+          ],
+          "possible_arrival_headings": [
+            1
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          -2,
+          3
+        ],
+        "delta_R_old_separate": [
+          -2,
+          3
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "hops": 6,
+          "cost": [
+            20,
+            25
+          ],
+          "steps": [
+            10,
+            10
+          ],
+          "turns": [
+            4,
+            4
+          ],
+          "restored_pose": [
+            -1,
+            5,
+            1
+          ]
+        },
+        "delta_R_roundtrip": [
+          -27,
+          -17
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -27,
+          -17
+        ],
+        "one_way_status": "UNKNOWN_POSITIVE_NET",
+        "roundtrip_status": "CERTIFIED_NONPOSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 105,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 95,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "WAIT_LATE",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "WAIT_LATE"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 21,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 3,
+      "world": 250003,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 31,
+      "scout_refused": false,
+      "cut": {
+        "R": 67,
+        "S_recorded_external": 64,
+        "D": 61,
+        "step": 31,
+        "remaining": 97,
+        "empty_hand": true,
+        "pose": [
+          2,
+          2,
+          1
+        ],
+        "known_cells": 71,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            11,
+            21
+          ],
+          "steps": [
+            6,
+            6
+          ],
+          "known_hops": 4,
+          "possible_hops": 4,
+          "same_canonical_path": true,
+          "known_path": [
+            0,
+            0,
+            3,
+            3
+          ],
+          "known_path_turns": 2,
+          "known_path_steps": 6,
+          "known_path_cost": [
+            11,
+            21
+          ],
+          "possible_arrival_headings": [
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          10,
+          20
+        ],
+        "delta_R_old_separate": [
+          10,
+          20
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "hops": 4,
+          "cost": [
+            18,
+            28
+          ],
+          "steps": [
+            8,
+            8
+          ],
+          "turns": [
+            4,
+            4
+          ],
+          "restored_pose": [
+            2,
+            2,
+            1
+          ]
+        },
+        "delta_R_roundtrip": [
+          -18,
+          2
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -18,
+          2
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "UNKNOWN_ROUNDTRIP_NET",
+        "one_way_min_remaining_after": 90,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 82,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 21,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 4,
+      "world": 250004,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 6,
+      "scout_refused": false,
+      "cut": {
+        "R": 116,
+        "S_recorded_external": 64,
+        "D": 12,
+        "step": 6,
+        "remaining": 122,
+        "empty_hand": true,
+        "pose": [
+          -2,
+          -1,
+          0
+        ],
+        "known_cells": 20,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "1": 3
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            11,
+            11
+          ],
+          "steps": [
+            5,
+            5
+          ],
+          "known_hops": 3,
+          "possible_hops": 3,
+          "same_canonical_path": true,
+          "known_path": [
+            1,
+            1,
+            2
+          ],
+          "known_path_turns": 2,
+          "known_path_steps": 5,
+          "known_path_cost": [
+            11,
+            11
+          ],
+          "possible_arrival_headings": [
+            2
+          ]
+        },
+        "q": [
+          24,
+          24
+        ],
+        "delta_R": [
+          12,
+          12
+        ],
+        "delta_R_old_separate": [
+          12,
+          12
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            0,
+            3,
+            3
+          ],
+          "hops": 3,
+          "cost": [
+            13,
+            13
+          ],
+          "steps": [
+            7,
+            7
+          ],
+          "turns": [
+            4,
+            4
+          ],
+          "restored_pose": [
+            -2,
+            -1,
+            0
+          ]
+        },
+        "delta_R_roundtrip": [
+          -1,
+          -1
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -1,
+          -1
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_NONPOSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 116,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 109,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 13,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 5,
+      "world": 250005,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 25,
+      "scout_refused": false,
+      "cut": {
+        "R": 4,
+        "S_recorded_external": 64,
+        "D": 124,
+        "step": 25,
+        "remaining": 103,
+        "empty_hand": true,
+        "pose": [
+          -1,
+          2,
+          3
+        ],
+        "known_cells": 69,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "1": 3,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": false,
+        "draw_local_positive_certified": true,
+        "return_candidate": false,
+        "one_way_positive_certified": false,
+        "old_certificate_positive": false,
+        "one_way_positive_and_guide_min2": false,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            15,
+            15
+          ],
+          "steps": [
+            6,
+            6
+          ],
+          "known_hops": 3,
+          "possible_hops": 3,
+          "same_canonical_path": true,
+          "known_path": [
+            0,
+            1,
+            0
+          ],
+          "known_path_turns": 3,
+          "known_path_steps": 6,
+          "known_path_cost": [
+            15,
+            15
+          ],
+          "possible_arrival_headings": [
+            0
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          16,
+          16
+        ],
+        "delta_R_old_separate": [
+          16,
+          16
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            2,
+            2,
+            3
+          ],
+          "hops": 3,
+          "cost": [
+            12,
+            12
+          ],
+          "steps": [
+            6,
+            6
+          ],
+          "turns": [
+            3,
+            3
+          ],
+          "restored_pose": [
+            -1,
+            2,
+            3
+          ]
+        },
+        "delta_R_roundtrip": [
+          4,
+          4
+        ],
+        "delta_R_roundtrip_old_separate": [
+          4,
+          4
+        ],
+        "one_way_status": "INFEASIBLE_RETURN_OR_DRAW_LOWER_BOUND",
+        "roundtrip_status": "NO_CERTIFIED_RETURN_AND_DRAW",
+        "one_way_min_remaining_after": 96,
+        "roundtrip_definitely_affordable": false,
+        "roundtrip_min_remaining_after": 90,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "WAIT_LATE",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "WAIT_LATE"
+        }
+      },
+      "external_later_guide": {
+        "result": "RESTORED_PAUSED_OR_STRANDED",
+        "actual_receipts": 3,
+        "classification": "ACTUAL_GUIDE_FAILURE",
+        "actual_guided": false,
+        "qualified_later_pair": false,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 6,
+      "world": 250006,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 12,
+      "scout_refused": false,
+      "cut": {
+        "R": 96,
+        "S_recorded_external": 64,
+        "D": 32,
+        "step": 12,
+        "remaining": 116,
+        "empty_hand": true,
+        "pose": [
+          -4,
+          3,
+          0
+        ],
+        "known_cells": 35,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": false,
+        "old_certificate_positive": false,
+        "one_way_positive_and_guide_min2": false,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            34,
+            39
+          ],
+          "steps": [
+            9,
+            9
+          ],
+          "known_hops": 7,
+          "possible_hops": 7,
+          "same_canonical_path": true,
+          "known_path": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "known_path_turns": 2,
+          "known_path_steps": 9,
+          "known_path_cost": [
+            34,
+            39
+          ],
+          "possible_arrival_headings": [
+            0
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          -8,
+          -3
+        ],
+        "delta_R_old_separate": [
+          -8,
+          -3
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            2,
+            2,
+            3,
+            3,
+            2,
+            3,
+            3
+          ],
+          "hops": 7,
+          "cost": [
+            38,
+            38
+          ],
+          "steps": [
+            13,
+            13
+          ],
+          "turns": [
+            6,
+            6
+          ],
+          "restored_pose": [
+            -4,
+            3,
+            0
+          ]
+        },
+        "delta_R_roundtrip": [
+          -46,
+          -41
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -46,
+          -41
+        ],
+        "one_way_status": "CERTIFIED_NONPOSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_NONPOSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 106,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 93,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "WAIT_LATE",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "WAIT_LATE"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 8,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 7,
+      "world": 250007,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 17,
+      "scout_refused": false,
+      "cut": {
+        "R": 111,
+        "S_recorded_external": 64,
+        "D": 17,
+        "step": 17,
+        "remaining": 111,
+        "empty_hand": true,
+        "pose": [
+          8,
+          -4,
+          2
+        ],
+        "known_cells": 55,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": true,
+        "roundtrip_positive_and_guide_min2": true,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            14,
+            14
+          ],
+          "steps": [
+            14,
+            14
+          ],
+          "known_hops": 12,
+          "possible_hops": 12,
+          "same_canonical_path": true,
+          "known_path": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2
+          ],
+          "known_path_turns": 2,
+          "known_path_steps": 14,
+          "known_path_cost": [
+            14,
+            14
+          ],
+          "possible_arrival_headings": [
+            2
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          17,
+          17
+        ],
+        "delta_R_old_separate": [
+          17,
+          17
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "hops": 12,
+          "cost": [
+            16,
+            16
+          ],
+          "steps": [
+            16,
+            16
+          ],
+          "turns": [
+            4,
+            4
+          ],
+          "restored_pose": [
+            8,
+            -4,
+            2
+          ]
+        },
+        "delta_R_roundtrip": [
+          1,
+          1
+        ],
+        "delta_R_roundtrip_old_separate": [
+          1,
+          1
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_POSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 96,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 80,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 14,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 8,
+      "world": 250008,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 11,
+      "scout_refused": false,
+      "cut": {
+        "R": 113,
+        "S_recorded_external": 64,
+        "D": 15,
+        "step": 11,
+        "remaining": 117,
+        "empty_hand": true,
+        "pose": [
+          -3,
+          0,
+          3
+        ],
+        "known_cells": 40,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": true,
+        "roundtrip_positive_and_guide_min2": true,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            7,
+            7
+          ],
+          "steps": [
+            5,
+            5
+          ],
+          "known_hops": 3,
+          "possible_hops": 3,
+          "same_canonical_path": true,
+          "known_path": [
+            1,
+            1,
+            1
+          ],
+          "known_path_turns": 2,
+          "known_path_steps": 5,
+          "known_path_cost": [
+            7,
+            7
+          ],
+          "possible_arrival_headings": [
+            1
+          ]
+        },
+        "q": [
+          23,
+          23
+        ],
+        "delta_R": [
+          15,
+          15
+        ],
+        "delta_R_old_separate": [
+          15,
+          15
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            3,
+            3,
+            3
+          ],
+          "hops": 3,
+          "cost": [
+            9,
+            9
+          ],
+          "steps": [
+            5,
+            5
+          ],
+          "turns": [
+            2,
+            2
+          ],
+          "restored_pose": [
+            -3,
+            0,
+            3
+          ]
+        },
+        "delta_R_roundtrip": [
+          6,
+          6
+        ],
+        "delta_R_roundtrip_old_separate": [
+          6,
+          6
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_POSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 111,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 106,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 9,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 9,
+      "world": 250009,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 16,
+      "scout_refused": false,
+      "cut": {
+        "R": 88,
+        "S_recorded_external": 64,
+        "D": 40,
+        "step": 16,
+        "remaining": 112,
+        "empty_hand": true,
+        "pose": [
+          -1,
+          -5,
+          3
+        ],
+        "known_cells": 36,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "1": 3
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            21,
+            21
+          ],
+          "steps": [
+            9,
+            9
+          ],
+          "known_hops": 6,
+          "possible_hops": 6,
+          "same_canonical_path": true,
+          "known_path": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "known_path_turns": 3,
+          "known_path_steps": 9,
+          "known_path_cost": [
+            21,
+            21
+          ],
+          "possible_arrival_headings": [
+            2
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          10,
+          10
+        ],
+        "delta_R_old_separate": [
+          10,
+          10
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "hops": 6,
+          "cost": [
+            21,
+            21
+          ],
+          "steps": [
+            9,
+            9
+          ],
+          "turns": [
+            3,
+            3
+          ],
+          "restored_pose": [
+            -1,
+            -5,
+            3
+          ]
+        },
+        "delta_R_roundtrip": [
+          -11,
+          -11
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -11,
+          -11
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_NONPOSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 102,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 93,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 11,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 10,
+      "world": 250010,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 33,
+      "scout_refused": false,
+      "cut": {
+        "R": 15,
+        "S_recorded_external": 64,
+        "D": 113,
+        "step": 33,
+        "remaining": 95,
+        "empty_hand": true,
+        "pose": [
+          -2,
+          5,
+          3
+        ],
+        "known_cells": 82,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": false,
+        "draw_local_positive_certified": true,
+        "return_candidate": false,
+        "one_way_positive_certified": false,
+        "old_certificate_positive": false,
+        "one_way_positive_and_guide_min2": false,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            45,
+            45
+          ],
+          "steps": [
+            13,
+            13
+          ],
+          "known_hops": 9,
+          "possible_hops": 9,
+          "same_canonical_path": true,
+          "known_path": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "known_path_turns": 4,
+          "known_path_steps": 13,
+          "known_path_cost": [
+            45,
+            45
+          ],
+          "possible_arrival_headings": [
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          -14,
+          -14
+        ],
+        "delta_R_old_separate": [
+          -14,
+          -14
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "hops": 9,
+          "cost": [
+            50,
+            50
+          ],
+          "steps": [
+            13,
+            13
+          ],
+          "turns": [
+            4,
+            4
+          ],
+          "restored_pose": [
+            -2,
+            5,
+            3
+          ]
+        },
+        "delta_R_roundtrip": [
+          -64,
+          -64
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -64,
+          -64
+        ],
+        "one_way_status": "INFEASIBLE_RETURN_OR_DRAW_LOWER_BOUND",
+        "roundtrip_status": "NO_CERTIFIED_RETURN_AND_DRAW",
+        "one_way_min_remaining_after": 81,
+        "roundtrip_definitely_affordable": false,
+        "roundtrip_min_remaining_after": 68,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "WAIT_LATE",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "WAIT_LATE"
+        }
+      },
+      "external_later_guide": {
+        "result": "RESTORED_PAUSED_OR_STRANDED",
+        "actual_receipts": 10,
+        "classification": "ACTUAL_GUIDE_FAILURE",
+        "actual_guided": false,
+        "qualified_later_pair": false,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 11,
+      "world": 250011,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 21,
+      "scout_refused": false,
+      "cut": {
+        "R": 87,
+        "S_recorded_external": 64,
+        "D": 41,
+        "step": 21,
+        "remaining": 107,
+        "empty_hand": true,
+        "pose": [
+          1,
+          -5,
+          1
+        ],
+        "known_cells": 80,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": false,
+        "old_certificate_positive": false,
+        "one_way_positive_and_guide_min2": false,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            35,
+            35
+          ],
+          "steps": [
+            10,
+            10
+          ],
+          "known_hops": 8,
+          "possible_hops": 8,
+          "same_canonical_path": true,
+          "known_path": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3
+          ],
+          "known_path_turns": 2,
+          "known_path_steps": 10,
+          "known_path_cost": [
+            35,
+            35
+          ],
+          "possible_arrival_headings": [
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          -4,
+          -4
+        ],
+        "delta_R_old_separate": [
+          -4,
+          -4
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            3
+          ],
+          "hops": 8,
+          "cost": [
+            34,
+            34
+          ],
+          "steps": [
+            14,
+            14
+          ],
+          "turns": [
+            6,
+            6
+          ],
+          "restored_pose": [
+            1,
+            -5,
+            1
+          ]
+        },
+        "delta_R_roundtrip": [
+          -38,
+          -38
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -38,
+          -38
+        ],
+        "one_way_status": "CERTIFIED_NONPOSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_NONPOSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 96,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 82,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "WAIT_LATE",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "WAIT_LATE"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 12,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 12,
+      "world": 250012,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 18,
+      "scout_refused": false,
+      "cut": {
+        "R": 102,
+        "S_recorded_external": 64,
+        "D": 26,
+        "step": 18,
+        "remaining": 110,
+        "empty_hand": true,
+        "pose": [
+          2,
+          -2,
+          2
+        ],
+        "known_cells": 61,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            5,
+            25
+          ],
+          "steps": [
+            5,
+            5
+          ],
+          "known_hops": 4,
+          "possible_hops": 4,
+          "same_canonical_path": true,
+          "known_path": [
+            2,
+            2,
+            3,
+            3
+          ],
+          "known_path_turns": 1,
+          "known_path_steps": 5,
+          "known_path_cost": [
+            5,
+            25
+          ],
+          "possible_arrival_headings": [
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          6,
+          26
+        ],
+        "delta_R_old_separate": [
+          6,
+          26
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "hops": 4,
+          "cost": [
+            13,
+            13
+          ],
+          "steps": [
+            7,
+            7
+          ],
+          "turns": [
+            3,
+            3
+          ],
+          "restored_pose": [
+            2,
+            -2,
+            2
+          ]
+        },
+        "delta_R_roundtrip": [
+          -7,
+          13
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -7,
+          13
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "UNKNOWN_ROUNDTRIP_NET",
+        "one_way_min_remaining_after": 104,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 97,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 16,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 13,
+      "world": 250013,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 19,
+      "scout_refused": false,
+      "cut": {
+        "R": 92,
+        "S_recorded_external": 64,
+        "D": 36,
+        "step": 19,
+        "remaining": 109,
+        "empty_hand": true,
+        "pose": [
+          -6,
+          8,
+          1
+        ],
+        "known_cells": 68,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": false,
+        "draw_local_positive_certified": true,
+        "return_candidate": false,
+        "one_way_positive_certified": false,
+        "old_certificate_positive": false,
+        "one_way_positive_and_guide_min2": false,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            15,
+            122
+          ],
+          "steps": [
+            15,
+            47
+          ],
+          "known_hops": 16,
+          "possible_hops": 14,
+          "same_canonical_path": false,
+          "known_path": [
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "known_path_turns": 4,
+          "known_path_steps": 20,
+          "known_path_cost": [
+            40,
+            40
+          ],
+          "possible_arrival_headings": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          -91,
+          16
+        ],
+        "delta_R_old_separate": [
+          -91,
+          16
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            2,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            2,
+            2,
+            1,
+            2
+          ],
+          "hops": 16,
+          "cost": [
+            50,
+            52
+          ],
+          "steps": [
+            23,
+            25
+          ],
+          "turns": [
+            7,
+            9
+          ],
+          "restored_pose": [
+            -6,
+            8,
+            1
+          ]
+        },
+        "delta_R_roundtrip": [
+          -143,
+          -34
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -143,
+          -34
+        ],
+        "one_way_status": "UNKNOWN_RETURN_AFFORDABILITY",
+        "roundtrip_status": "NO_CERTIFIED_RETURN_AND_DRAW",
+        "one_way_min_remaining_after": 61,
+        "roundtrip_definitely_affordable": false,
+        "roundtrip_min_remaining_after": 36,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "WAIT_LATE",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "WAIT_LATE"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 21,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 14,
+      "world": 250014,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 23,
+      "scout_refused": false,
+      "cut": {
+        "R": 65,
+        "S_recorded_external": 64,
+        "D": 63,
+        "step": 23,
+        "remaining": 105,
+        "empty_hand": true,
+        "pose": [
+          -5,
+          1,
+          1
+        ],
+        "known_cells": 66,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": false,
+        "draw_local_positive_certified": true,
+        "return_candidate": false,
+        "one_way_positive_certified": false,
+        "old_certificate_positive": false,
+        "one_way_positive_and_guide_min2": false,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            9,
+            108
+          ],
+          "steps": [
+            7,
+            41
+          ],
+          "known_hops": 14,
+          "possible_hops": 6,
+          "same_canonical_path": false,
+          "known_path": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "known_path_turns": 3,
+          "known_path_steps": 17,
+          "known_path_cost": [
+            41,
+            41
+          ],
+          "possible_arrival_headings": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          -77,
+          22
+        ],
+        "delta_R_old_separate": [
+          -77,
+          22
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            0,
+            0,
+            0,
+            0,
+            3,
+            3,
+            2,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "hops": 14,
+          "cost": [
+            47,
+            49
+          ],
+          "steps": [
+            21,
+            23
+          ],
+          "turns": [
+            7,
+            9
+          ],
+          "restored_pose": [
+            -5,
+            1,
+            1
+          ]
+        },
+        "delta_R_roundtrip": [
+          -126,
+          -25
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -126,
+          -25
+        ],
+        "one_way_status": "UNKNOWN_RETURN_AFFORDABILITY",
+        "roundtrip_status": "NO_CERTIFIED_RETURN_AND_DRAW",
+        "one_way_min_remaining_after": 63,
+        "roundtrip_definitely_affordable": false,
+        "roundtrip_min_remaining_after": 40,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "WAIT_LATE",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "WAIT_LATE"
+        }
+      },
+      "external_later_guide": {
+        "result": "RESTORED_PAUSED_OR_STRANDED",
+        "actual_receipts": 25,
+        "classification": "ACTUAL_GUIDE_FAILURE",
+        "actual_guided": false,
+        "qualified_later_pair": false,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 15,
+      "world": 250015,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 27,
+      "scout_refused": false,
+      "cut": {
+        "R": 81,
+        "S_recorded_external": 64,
+        "D": 47,
+        "step": 27,
+        "remaining": 101,
+        "empty_hand": true,
+        "pose": [
+          -1,
+          4,
+          2
+        ],
+        "known_cells": 81,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": true,
+        "roundtrip_positive_and_guide_min2": true,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            8,
+            8
+          ],
+          "steps": [
+            8,
+            8
+          ],
+          "known_hops": 5,
+          "possible_hops": 5,
+          "same_canonical_path": true,
+          "known_path": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "known_path_turns": 3,
+          "known_path_steps": 8,
+          "known_path_cost": [
+            8,
+            8
+          ],
+          "possible_arrival_headings": [
+            1
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          23,
+          23
+        ],
+        "delta_R_old_separate": [
+          23,
+          23
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            3,
+            2,
+            2,
+            2,
+            2
+          ],
+          "hops": 5,
+          "cost": [
+            8,
+            8
+          ],
+          "steps": [
+            8,
+            8
+          ],
+          "turns": [
+            3,
+            3
+          ],
+          "restored_pose": [
+            -1,
+            4,
+            2
+          ]
+        },
+        "delta_R_roundtrip": [
+          15,
+          15
+        ],
+        "delta_R_roundtrip_old_separate": [
+          15,
+          15
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_POSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 92,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 84,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 26,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 16,
+      "world": 250016,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 38,
+      "scout_refused": false,
+      "cut": {
+        "R": 37,
+        "S_recorded_external": 64,
+        "D": 91,
+        "step": 38,
+        "remaining": 90,
+        "empty_hand": true,
+        "pose": [
+          1,
+          1,
+          1
+        ],
+        "known_cells": 98,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": true,
+        "roundtrip_positive_and_guide_min2": true,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            14,
+            14
+          ],
+          "steps": [
+            4,
+            4
+          ],
+          "known_hops": 2,
+          "possible_hops": 2,
+          "same_canonical_path": true,
+          "known_path": [
+            0,
+            3
+          ],
+          "known_path_turns": 2,
+          "known_path_steps": 4,
+          "known_path_cost": [
+            14,
+            14
+          ],
+          "possible_arrival_headings": [
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          17,
+          17
+        ],
+        "delta_R_old_separate": [
+          17,
+          17
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            1,
+            2
+          ],
+          "hops": 2,
+          "cost": [
+            16,
+            16
+          ],
+          "steps": [
+            6,
+            6
+          ],
+          "turns": [
+            4,
+            4
+          ],
+          "restored_pose": [
+            1,
+            1,
+            1
+          ]
+        },
+        "delta_R_roundtrip": [
+          1,
+          1
+        ],
+        "delta_R_roundtrip_old_separate": [
+          1,
+          1
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_POSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 85,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 79,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "EARLY",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "RESTORED_PAUSED_OR_STRANDED",
+        "actual_receipts": 14,
+        "classification": "ACTUAL_GUIDE_FAILURE",
+        "actual_guided": false,
+        "qualified_later_pair": false,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 17,
+      "world": 250017,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 18,
+      "scout_refused": false,
+      "cut": {
+        "R": 73,
+        "S_recorded_external": 64,
+        "D": 55,
+        "step": 18,
+        "remaining": 110,
+        "empty_hand": true,
+        "pose": [
+          2,
+          2,
+          3
+        ],
+        "known_cells": 40,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": true,
+        "roundtrip_positive_and_guide_min2": true,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            6,
+            6
+          ],
+          "steps": [
+            6,
+            6
+          ],
+          "known_hops": 4,
+          "possible_hops": 4,
+          "same_canonical_path": true,
+          "known_path": [
+            0,
+            0,
+            3,
+            3
+          ],
+          "known_path_turns": 2,
+          "known_path_steps": 6,
+          "known_path_cost": [
+            6,
+            6
+          ],
+          "possible_arrival_headings": [
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          25,
+          25
+        ],
+        "delta_R_old_separate": [
+          25,
+          25
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "hops": 4,
+          "cost": [
+            8,
+            8
+          ],
+          "steps": [
+            8,
+            8
+          ],
+          "turns": [
+            4,
+            4
+          ],
+          "restored_pose": [
+            2,
+            2,
+            3
+          ]
+        },
+        "delta_R_roundtrip": [
+          17,
+          17
+        ],
+        "delta_R_roundtrip_old_separate": [
+          17,
+          17
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_POSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 103,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 95,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 10,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 18,
+      "world": 250018,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 26,
+      "scout_refused": false,
+      "cut": {
+        "R": 46,
+        "S_recorded_external": 64,
+        "D": 82,
+        "step": 26,
+        "remaining": 102,
+        "empty_hand": true,
+        "pose": [
+          -3,
+          6,
+          3
+        ],
+        "known_cells": 61,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": false,
+        "draw_local_positive_certified": true,
+        "return_candidate": false,
+        "one_way_positive_certified": false,
+        "old_certificate_positive": false,
+        "one_way_positive_and_guide_min2": false,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            12,
+            68
+          ],
+          "steps": [
+            10,
+            26
+          ],
+          "known_hops": 9,
+          "possible_hops": 9,
+          "same_canonical_path": false,
+          "known_path": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "known_path_turns": 4,
+          "known_path_steps": 13,
+          "known_path_cost": [
+            34,
+            34
+          ],
+          "possible_arrival_headings": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          -37,
+          19
+        ],
+        "delta_R_old_separate": [
+          -37,
+          19
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3,
+            3
+          ],
+          "hops": 9,
+          "cost": [
+            29,
+            31
+          ],
+          "steps": [
+            11,
+            13
+          ],
+          "turns": [
+            2,
+            4
+          ],
+          "restored_pose": [
+            -3,
+            6,
+            3
+          ]
+        },
+        "delta_R_roundtrip": [
+          -68,
+          -10
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -68,
+          -10
+        ],
+        "one_way_status": "UNKNOWN_RETURN_AFFORDABILITY",
+        "roundtrip_status": "NO_CERTIFIED_RETURN_AND_DRAW",
+        "one_way_min_remaining_after": 75,
+        "roundtrip_definitely_affordable": false,
+        "roundtrip_min_remaining_after": 62,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "WAIT_LATE",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "WAIT_LATE"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 13,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 19,
+      "world": 250019,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 13,
+      "scout_refused": false,
+      "cut": {
+        "R": 73,
+        "S_recorded_external": 64,
+        "D": 55,
+        "step": 13,
+        "remaining": 115,
+        "empty_hand": true,
+        "pose": [
+          4,
+          -1,
+          1
+        ],
+        "known_cells": 45,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "1": 3,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            29,
+            29
+          ],
+          "steps": [
+            7,
+            7
+          ],
+          "known_hops": 5,
+          "possible_hops": 5,
+          "same_canonical_path": true,
+          "known_path": [
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "known_path_turns": 2,
+          "known_path_steps": 7,
+          "known_path_cost": [
+            29,
+            29
+          ],
+          "possible_arrival_headings": [
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          2,
+          2
+        ],
+        "delta_R_old_separate": [
+          2,
+          2
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "hops": 5,
+          "cost": [
+            29,
+            29
+          ],
+          "steps": [
+            7,
+            7
+          ],
+          "turns": [
+            2,
+            2
+          ],
+          "restored_pose": [
+            4,
+            -1,
+            1
+          ]
+        },
+        "delta_R_roundtrip": [
+          -27,
+          -27
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -27,
+          -27
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_NONPOSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 107,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 100,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 13,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 20,
+      "world": 250020,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 6,
+      "scout_refused": false,
+      "cut": {
+        "R": 118,
+        "S_recorded_external": 64,
+        "D": 10,
+        "step": 6,
+        "remaining": 122,
+        "empty_hand": true,
+        "pose": [
+          1,
+          -2,
+          1
+        ],
+        "known_cells": 18,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            8,
+            8
+          ],
+          "steps": [
+            6,
+            6
+          ],
+          "known_hops": 3,
+          "possible_hops": 3,
+          "same_canonical_path": true,
+          "known_path": [
+            3,
+            2,
+            2
+          ],
+          "known_path_turns": 3,
+          "known_path_steps": 6,
+          "known_path_cost": [
+            8,
+            8
+          ],
+          "possible_arrival_headings": [
+            2
+          ]
+        },
+        "q": [
+          19,
+          19
+        ],
+        "delta_R": [
+          10,
+          10
+        ],
+        "delta_R_old_separate": [
+          10,
+          10
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            0,
+            0,
+            1
+          ],
+          "hops": 3,
+          "cost": [
+            10,
+            10
+          ],
+          "steps": [
+            6,
+            6
+          ],
+          "turns": [
+            3,
+            3
+          ],
+          "restored_pose": [
+            1,
+            -2,
+            1
+          ]
+        },
+        "delta_R_roundtrip": [
+          0,
+          0
+        ],
+        "delta_R_roundtrip_old_separate": [
+          0,
+          0
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_NONPOSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 115,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 109,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 11,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 21,
+      "world": 250021,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 13,
+      "scout_refused": false,
+      "cut": {
+        "R": 101,
+        "S_recorded_external": 64,
+        "D": 27,
+        "step": 13,
+        "remaining": 115,
+        "empty_hand": true,
+        "pose": [
+          4,
+          -2,
+          1
+        ],
+        "known_cells": 35,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": false,
+        "old_certificate_positive": false,
+        "one_way_positive_and_guide_min2": false,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            10,
+            45
+          ],
+          "steps": [
+            8,
+            18
+          ],
+          "known_hops": 6,
+          "possible_hops": 6,
+          "same_canonical_path": false,
+          "known_path": [
+            3,
+            3,
+            2,
+            2,
+            3,
+            3
+          ],
+          "known_path_turns": 4,
+          "known_path_steps": 10,
+          "known_path_cost": [
+            14,
+            24
+          ],
+          "possible_arrival_headings": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          -14,
+          21
+        ],
+        "delta_R_old_separate": [
+          -14,
+          21
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "hops": 6,
+          "cost": [
+            17,
+            19
+          ],
+          "steps": [
+            7,
+            9
+          ],
+          "turns": [
+            1,
+            3
+          ],
+          "restored_pose": [
+            4,
+            -2,
+            1
+          ]
+        },
+        "delta_R_roundtrip": [
+          -33,
+          4
+        ],
+        "delta_R_roundtrip_old_separate": [
+          -33,
+          4
+        ],
+        "one_way_status": "UNKNOWN_POSITIVE_NET",
+        "roundtrip_status": "UNKNOWN_ROUNDTRIP_NET",
+        "one_way_min_remaining_after": 96,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 87,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "WAIT_LATE",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "WAIT_LATE"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 16,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 22,
+      "world": 250022,
+      "scout_result": "RESOURCE",
+      "scout_receipts": 26,
+      "scout_refused": true,
+      "cut": {
+        "R": 3,
+        "S_recorded_external": 64,
+        "D": 125,
+        "step": 25,
+        "remaining": 103,
+        "empty_hand": true,
+        "pose": [
+          3,
+          1,
+          2
+        ],
+        "known_cells": 67,
+        "own_observed_both": false,
+        "known_tariffs": {
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": false,
+        "pre_guide_reason": "SCOUT_NOT_COMPLETED",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": false,
+        "return_draw_definitely_affordable": false,
+        "draw_local_positive_certified": false,
+        "return_candidate": false,
+        "one_way_positive_certified": false,
+        "old_certificate_positive": false,
+        "one_way_positive_and_guide_min2": false,
+        "roundtrip_positive_certified": false,
+        "roundtrip_positive_and_guide_min2": false,
+        "return": null,
+        "q": null,
+        "delta_R": null,
+        "delta_R_old_separate": null,
+        "rejoin": null,
+        "delta_R_roundtrip": null,
+        "delta_R_roundtrip_old_separate": null,
+        "one_way_status": "INELIGIBLE",
+        "roundtrip_status": "NOT_EVALUATED",
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "WAIT_LATE",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "WAIT_LATE"
+        }
+      },
+      "external_later_guide": {
+        "result": "EXPLORATION_NOT_ADMITTED",
+        "actual_receipts": 0,
+        "classification": "NO_GUIDE_AFTER_SCOUT_FAILURE",
+        "actual_guided": false,
+        "qualified_later_pair": false,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 23,
+      "world": 250023,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 15,
+      "scout_refused": false,
+      "cut": {
+        "R": 109,
+        "S_recorded_external": 64,
+        "D": 19,
+        "step": 15,
+        "remaining": 113,
+        "empty_hand": true,
+        "pose": [
+          -5,
+          -3,
+          3
+        ],
+        "known_cells": 60,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": true,
+        "roundtrip_positive_and_guide_min2": true,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            13,
+            13
+          ],
+          "steps": [
+            11,
+            11
+          ],
+          "known_hops": 8,
+          "possible_hops": 8,
+          "same_canonical_path": true,
+          "known_path": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "known_path_turns": 3,
+          "known_path_steps": 11,
+          "known_path_cost": [
+            13,
+            13
+          ],
+          "possible_arrival_headings": [
+            2
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          18,
+          18
+        ],
+        "delta_R_old_separate": [
+          18,
+          18
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "hops": 8,
+          "cost": [
+            15,
+            15
+          ],
+          "steps": [
+            11,
+            11
+          ],
+          "turns": [
+            3,
+            3
+          ],
+          "restored_pose": [
+            -5,
+            -3,
+            3
+          ]
+        },
+        "delta_R_roundtrip": [
+          3,
+          3
+        ],
+        "delta_R_roundtrip_old_separate": [
+          3,
+          3
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_POSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 101,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 90,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "WAIT_LATE",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "GUIDED",
+        "actual_receipts": 12,
+        "classification": "ACTUAL_GUIDE_SUCCESS",
+        "actual_guided": true,
+        "qualified_later_pair": true,
+        "not_used_by_policy": true
+      }
+    },
+    {
+      "id": 24,
+      "world": 250024,
+      "scout_result": "EXPLORED",
+      "scout_receipts": 39,
+      "scout_refused": false,
+      "cut": {
+        "R": 42,
+        "S_recorded_external": 64,
+        "D": 86,
+        "step": 39,
+        "remaining": 89,
+        "empty_hand": true,
+        "pose": [
+          0,
+          5,
+          3
+        ],
+        "known_cells": 101,
+        "own_observed_both": true,
+        "known_tariffs": {
+          "0": 1,
+          "1": 3,
+          "2": 6
+        }
+      },
+      "proof": {
+        "lawful_pre_guide": true,
+        "pre_guide_reason": "LAWFUL_ACTUAL_PRE_GUIDE",
+        "source_known": true,
+        "last_observed_source_stock": 64,
+        "known_return_route": true,
+        "return_draw_definitely_affordable": true,
+        "draw_local_positive_certified": true,
+        "return_candidate": true,
+        "one_way_positive_certified": true,
+        "old_certificate_positive": true,
+        "one_way_positive_and_guide_min2": true,
+        "roundtrip_positive_certified": true,
+        "roundtrip_positive_and_guide_min2": true,
+        "return": {
+          "certificate": "GNLE19_ADAPTIVE_FROM_OWN_MAP",
+          "cost": [
+            11,
+            11
+          ],
+          "steps": [
+            11,
+            11
+          ],
+          "known_hops": 7,
+          "possible_hops": 7,
+          "same_canonical_path": true,
+          "known_path": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "known_path_turns": 4,
+          "known_path_steps": 11,
+          "known_path_cost": [
+            11,
+            11
+          ],
+          "possible_arrival_headings": [
+            3
+          ]
+        },
+        "q": [
+          32,
+          32
+        ],
+        "delta_R": [
+          20,
+          20
+        ],
+        "delta_R_old_separate": [
+          20,
+          20
+        ],
+        "rejoin": {
+          "certificate": "CONDITIONAL_FIXED_KNOWN_ROUTE_REJOIN",
+          "known_path": [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            3
+          ],
+          "hops": 7,
+          "cost": [
+            11,
+            11
+          ],
+          "steps": [
+            11,
+            11
+          ],
+          "turns": [
+            4,
+            4
+          ],
+          "restored_pose": [
+            0,
+            5,
+            3
+          ]
+        },
+        "delta_R_roundtrip": [
+          9,
+          9
+        ],
+        "delta_R_roundtrip_old_separate": [
+          9,
+          9
+        ],
+        "one_way_status": "CERTIFIED_POSITIVE_ONE_WAY",
+        "roundtrip_status": "CERTIFIED_POSITIVE_CONDITIONAL_REJOIN",
+        "one_way_min_remaining_after": 77,
+        "roundtrip_definitely_affordable": true,
+        "roundtrip_min_remaining_after": 66,
+        "policies": {
+          "B0": "WAIT_LATE",
+          "B1": "EARLY",
+          "B2_B3_MERGED": "EARLY",
+          "old_certificate_no_threshold_sensitivity": "EARLY"
+        }
+      },
+      "external_later_guide": {
+        "result": "RESTORED_PAUSED_OR_STRANDED",
+        "actual_receipts": 13,
+        "classification": "ACTUAL_GUIDE_FAILURE",
+        "actual_guided": false,
+        "qualified_later_pair": false,
+        "not_used_by_policy": true
+      }
+    }
+  ]
+}
