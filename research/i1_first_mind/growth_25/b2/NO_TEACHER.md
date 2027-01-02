@@ -1,0 +1,1 @@
+Predeclared Gate A failed because only 4 natural D2 eligible (<5). No teacher contacted; empty NAMES and empty packet are mechanical proof of intentionally absent input. P3 must emit no paid activity and no names. No replacement, no threshold change, no further efficacy testing.
