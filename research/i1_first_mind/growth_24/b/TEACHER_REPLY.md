@@ -1,0 +1,1 @@
+Single independent Dot operator, names-only. Prompt included only immutable public owner/slot/x/y rows and fixed label constraints. No seed, future task, strategy or raw/model data. Complete one response within 300 seconds; no correction or repeat. NAMES.tsv is exact returned labels/order. No survey guidance or teacher instruction beyond site names.
