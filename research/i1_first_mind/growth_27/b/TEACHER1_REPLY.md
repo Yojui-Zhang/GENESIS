@@ -1,0 +1,1 @@
+Independent name-only Dot operator (not a Stage B implementer). One final TSV response, 42 ordered declarations, no actions or extra text. Only actual TEACHER_PACKET.tsv supplied; no future task information. One response accepted unchanged. Observed operator tool wait less than 60 seconds.
