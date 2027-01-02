@@ -1,0 +1,1 @@
+One names-only independent Dot operator received exact actual public coordinate packet and returned valid labels for its ten eligible owners only. No later demand or hidden world was supplied, no correction or repeat. NAMES.tsv retains exact labels and order.
