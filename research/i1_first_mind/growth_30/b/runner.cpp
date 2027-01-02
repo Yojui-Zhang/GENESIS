@@ -189,7 +189,7 @@ bool take_response(Journal&j,const Spec&s,Life&x,const std::string&arm,bool norm
  if(r.accepted){if(r.packet.kind==MessageKind::REPORT_PLACEMENT)diff=x.minds[a].content_choice_differs(r);change=x.minds[a].receive(r);ck(change,"actual response not consumed");x.received=true;}
  else if(r.code==MessageCode::Expired){change=x.minds[a].expire(r);x.received=change;}
  if(normal_capture&&diff&&clue(x.minds[a])&&x.captured[a])x.pair_ready[a]=true;
- message_row(j,s,x,arm,a,"TAKE_RESPONSE",0,r,before,c0,w0,change,",\"pure_same_private_choice_differs\":"+tf(diff)+",\"actual_clue_unverified\":"+tf(clue(x.minds[a]))+",\"pair_ready\":"+tf(x.pair_ready[a]));
+ message_row(j,s,x,arm,a,"TAKE_RESPONSE",0,r,before,c0,w0,change,std::string(",\"pure_same_private_choice_differs\":")+tf(diff)+",\"actual_clue_unverified\":"+tf(clue(x.minds[a]))+",\"pair_ready\":"+tf(x.pair_ready[a]));
  return r.accepted&&clue(x.minds[a]);
 }
 bool take_ask(Journal&j,const Spec&s,Life&x,const std::string&arm){
